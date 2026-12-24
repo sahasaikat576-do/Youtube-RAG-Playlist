@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 
-# Read previously extracted playlist metadata
+# Read playlist metadata
 with open("data/playlist_metadata.json", "r", encoding="utf-8") as file:
     playlist_data = json.load(file)
 
@@ -14,15 +14,17 @@ audio_folder = Path("data/audio")
 audio_folder.mkdir(parents=True, exist_ok=True)
 
 
-# Download only the first video for initial testing
-MAX_VIDEOS = 1
+# Select ALL videos from the playlist
+videos = playlist_data["videos"]
 
-videos = playlist_data["videos"][:MAX_VIDEOS]
+print("Total videos:", len(videos))
 
 
 # yt-dlp configuration
 ydl_opts = {
     "format": "bestaudio/best",
+    "cookiefile": "cookies.txt",
+    "remote_components": ["ejs:github"],
 
     "outtmpl": str(audio_folder / "%(id)s.%(ext)s"),
 
@@ -40,23 +42,25 @@ ydl_opts = {
 
 
 # Download audio
-
-# Download audio
 with yt_dlp.YoutubeDL(ydl_opts) as ydl:
 
-    for video in videos:
+    for index, video in enumerate(videos, start=1):
 
-        video_url = f"https://www.youtube.com/watch?v={video['video_id']}"
+        video_id = video["video_id"]
+        video_url = f"https://www.youtube.com/watch?v={video_id}"
 
-        print("\nDownloading:", video["title"])
-        print("URL:", video_url)
+        audio_path = audio_folder / f"{video_id}.mp3"
 
-        result = ydl.download([video_url])
+        print(f"\n[{index}/{len(videos)}] Processing: {video['title']}")
 
-        if result == 0:
-            print("Download successful!")
-        else:
-            print("Download failed!")
+        # Skip already downloaded audio
+        if audio_path.exists():
+            print("Audio already exists. Skipping.")
+            continue
+
+        print("Downloading:", video_url)
+
+        ydl.download([video_url])
 
 print("\nAudio downloading process completed!")
 

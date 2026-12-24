@@ -1,0 +1,4438 @@
+{
+    "video_id": "CLmykzpeCCs",
+    "title": "Cheapest Flights Within K Stops | Graph Problem",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve a classical graph problem which is called cheapest flights within K-stops. Now if we want to ask DSC who wants to do DASC then we will get the available in the series. Also there is a list for the company-wise DSC sheet in the description box. So let's start with the problem. The problem is called cheapest flights within K-stops and this is also problem 787 on lead code. So we have a information given within the information in the Svalga which are connected by some number of flights. So let's suppose here in this particular example the end value is equal to 4. So we have 4 cities given is 0, 1, 2 and 3. Now these cities are in their middle flights. So the information of the two flights is given within this particular area. Now the information of the flights is within them we have the information of from 2 and the price or the cost of one city to go to the other city. So let's suppose if we want to go to the first city then we have the cost of going to 100. So from 0 to 1 the cost of going to 100 is equal to similarly from 1 to 2 the cost of going to 100 is equal to 2 to 3 the cost of going to 200. And in this way we have all of this information. Now I have represented the same information here. And definitely this graph clearly I will be able to understand that this is a graph problem. All these flights are basically our edges. If we have n cities then each city has its own graph's vertices. So n vertices are within our graph. And with that each of this is edge information. This is our first edge, our second edge, our third edge. So in this way we have a directed graph which is given to us. And in this directed graph we have to go out that if we have to go to a source or destination given that we can get so many atmacts in the middle. So what will be our minimum cost? For example if we have a source and our destination is 3 then we have to go from 0 to 3. So what is possible from it? One is possible from it which exists. The second is possible from it which is this path. So we can go from here or we can take this path. Now this path which we will only have to stop. We will not count the source and destination in the stop. The middle one which we will count. This path which we will only have to stop. And total cost will be equal to 700. So total cost will be 700. And number of stops will be equal to 1. The second path is our path. In this path we will have 1 and 2 stops. But total cost will be 400. So cost will be equal to 400. But how many stops are there? 2k equal. Now we have to find out the minimum cost given that we cannot exceed the number of stops. So here because number of stops are exceeding the number of stops. So this cannot be the answer. So this will be our final answer. If we do not have the information about stops in this question then definitely this question would be easier to do. Because in that case we had to simply find out the minimum cost by taking the source from destination. So we could use the direct-dictra gel-gordon. What do we do with the direct-dictra gel-gordon? We take some source from destination to destination. We can find out the minimum cost for any graph. If we have given a graph that we should have the weight of all edges in the graph. And that condition already satisfies our question. If we go and look at the constraint then the price information for the flights is always going to be a positive value. Which means the weight of edges is the cost of our edges. So the weight of edges is always a positive value. So we could apply the direct-dictra gel-gordon but in this question we have the condition of stops which we cannot apply the direct-dictra gel-gordon. But the condition of the direct-dictra gel-gordon is a mixed version which we will use to solve this question. And that is basically modified BFS. We will use modified BFS to solve this particular question. Because we have the condition of stops. So we cannot use directly the direct-dictra gel-gordon. Because we have the condition of stops. So we cannot find out the minimum cost of our edges. Now we have to explore all the paths which we will use as BFS. We will write the same similar code but that will not be exactly the direct-dictra gel-gordon. How does the direct-dictra gel-gordon work? We use the priority queue in the direct-dictra gel-gordon. Because we find out the minimum path in the queue. Because it is not the condition of stops. But we will not use any priority queue in the modified BFS. In fact, we will use a normal queue. First of all, let me write the basic code for the direct-dictra gel-gordon which we have already covered in our lectures. The direct-dictra gel-gordon has a priority queue which is basically a min-he. And if we have n vertices with it then we take a distance vector for all the n vertices which we initialize with all the integer max values. In this way, we initialize the integer max values with our distance vector. We initialize the priority queue which is our source value. So, we will push the source value with the distance of 0. And we initialize our distance of source with 0 value. Because the source is always the same as the distance. So, if our source is 0 then 0 to the distance is equal to 0. And the direct-dictra gel-gordon has a loop. Till our priority queue is non-empty that is, the priority queue size is greater than 0. Till then we will pop up and whatever our uit element will be along with its weight. So, we will pop up the priority queue. And for the element which we pop up then we will analyze all the neighbors. So, we will analyze the neighbors. For all the neighbors of u so, we will represent all the neighbors with v. v is going to be basically the neighbor of u. Let me resize this. We are discussing basic logic so that we can modify this logic. After that, we analyze all the v neighbors of u. And wherever we have the distance of v value is greater than distance of u plus whatever we have to reach here, we have the weight. This weight is different from this. We will tell this to our u and our cost. So, this is the step of our edge relaxation where we say that distance of v will now become equal to distance of u plus the weight. And if we push the priority queue in the priority queue we basically push v with its new distance which is distance of v. Now what exactly does it mean? It basically means that if we have a vertex here and there is an edge there, v. So, this edge will be some weight. If u reach there is already a way which exists, let's suppose there is another parallel way where we reach there and its cost is 25. So, if we reach u through v then what is the way to reach u? Which is basically, let's suppose to reach u from 10 to 10 and this edge will be 2 to the equal. So, if we go through u, that will be equal to 10 plus 12. And this way is 25. So, definitely we prefer shorter path in the extra zalgorithm. That is why we will update our distance of v. We will say that we are not able to reach this edge this is the more optimum path. So, we will update the distance of v. 12 equal to this step in the extra zalgorithm we will say edge relaxation step. Which is why we update our weights. So, this is the basic logic of the extra zalgorithm. And this basically will be our loop for all of us. Let's also minimize this a bit. And in terms of loops this will be our loop and this will be our priority to empty all of us. And by the end of the extra zalgorithm our answer is that it is the distance of destination. So, the distance of destination will be the distance that will be the minimum distance which we will return directly in the extra zalgorithm. This is the basic core logic of the extra zalgorithm. But we cannot directly write this logic why? Because we have this stops condition. Basically, we have to perform the same work to give the stops the same. That means, we do not want to consider those paths where we are exceeding the number of stops. We will compute the minimum path within the stops limit which is basically the cheapest flights cost. Now, how will we do this? Basically, in this particular logic instead of using a priority queue because we always want to explore the minimum path. Because it is not necessary that the conditions in the stops are satisfied. So, we use a normal queue in a priority queue and we basically do BFS on our given graph. So, in a priority queue we will keep a minimum queue this is our normal queue and we will store the three values within this queue. Because we have a node which we already had stored. Along with that node, the cost and the weight of the value will be there. So, these two values already are the same as the zalgorithm. Third value we will store will be the current stops that we have stored the stops in this cost to reach the cost. So that we can calculate our stops and track the stops information. Initially, when we initialize our queue instead of a priority queue we are actually going to use a queue and when we initialize the queue then we will have a source of zero value and we will have a more additional value which is the current stops. Now, we know that if we want to go from zero to one if this is the source and this is the destination then if we go directly then how many stops are there? The number of stops is equal to zero. If we go from zero to first let's suppose two and then we go from one to the next then we have so many number of stops and here the number of stops is equal to one. And here the number of stops is equal to zero. But if we say that if we are going from zero to zero then in this case we have so many stops so logically if we are going to use zero stops then we are going to take this value in the code as minus one stops. The logic is that we do not count the source and destination and if we are taking zero then destination and source are the same then we are going to take it as minus one so that our next calculation is going to be. So we are basically going to initialize it with minus one stops. And now we have all the operations we are doing priority queue we will do normal queue we will pop our element from normal queue so we have a U value, a cost value plus we are going to get the stops value now we have so many number of stops and the extra is in the algorithm which was our age relaxation step which basically we see that there is a shorter path exists because we have to calculate the cheapest flight here which will be our ultimate minimum cost we have to calculate the minimum cost like we have to calculate the maximum cost but the cheapest flight is needed so we have to calculate the age relaxation but in the age relaxation we will put another extra condition which is basically the condition of stops how will we place that condition or our age relaxation step in this step which our if condition basically what we are going to do we will keep an additional condition that we already know that if we have come to a U and we have a V which exists with an age like V now here let's suppose we have some number of stops here in the future we have so many stops so now we have to go to V we have to do our stops we have to do plus 1 value because we are doing one and the age including so in the reach of V the number of stops will be the number of stops plus 1 value this should be less than equal to K which is the limit of K the stops so many stops should be less than equal to K so now this path this will be a valid path this will be within K stops so our valid path will be our valid path will be when our current stops plus 1 value will be less than equal to the limit will be less than equal to K value so here we can write an additional condition that whatever we get to reach U this number of stops plus 1 is less than equal to K so now we will consider our Sansir and whenever we push in our QK elements so now this will be a normal Q which is within now we have to add the stops information so for V how many stops will be taken for V stops plus 1 number of stops will be taken so we will modify our Dijkstra Zellgordium code this modified BFS will be because we will use the priority because we will use the normal QK to explore multiple parts and this time for finding valid paths we will include the additional condition and we will include the code now this is the basic logic of the solution we will do this once again now this is the basic logic of the solution we will do this once again but before we apply the entire solution we have to convert the data of our entire flights to the graph and to do that we are going to basically represent this entire graph in the form of an adjacency list so as far as our information of our flights we can write the entire information so that we can simplify the code we will create an adjacency list in the form of an adjacency list so let me quickly write the logic for that basically we have the n values given in our question which is the total number of vertices we have the information given for flight we will convert this information once again we will convert our adjacency list how we will convert we will take a vector of pair of integer and integer values and we will give this vector our graph so this vector will basically be of size n so in this we will convert each one to u which is connected with the vertices which is the vertex v key information and we will convert that edge weight information so to convert this let's traverse all of the edges so here we have the flight dot size which is the edge information stored in this and in the graph basically and first of all we will take our integer u integer v and integer weight information so in the flights index i comma zero we have our u key information this is already given in the question in the first index we have a v key information and in the second index we have a weight information and finally in the graph at index u we want to push back a new pair with value v and weight so for every q we insert the v and weight values in this way so this is basically how we build our graph in the form of edges in the list once we have a graph then our core code is the same code which we already have in this way now let's dry run this once this graph which we already have first of all we will create a q so in this way we have a normal q this is not a priority q and in this we will also have a distance matrix so for all elements i.e. 0, 1, 2 and 3 we have the distance matrix and the stored initially all elements will be distance infinity which we will basically initialize with integer max we will start with our source we already have a question given what is our source and destination so this will be the source value for source we will start so we will push the source and push the source distance which is equal to zero value and number of stops will push which is equal to minus 1 so we have here we are pushing the node we are pushing the weight and we are also pushing the stops we are pushing the stops in the value of k we already have k is equal to 1 and initially the source will be distance that will be equal to zero then we will start popping the elements from the queue so first we will pop the zero and for zero we will analyze all the neighbors so who are the neighbors we will have only one edge which is equal to 1 so we will process this edge so we will process this edge so we will process this neighbor so we will already have 1 distance so we have 1 distance infinity so we will have 1 distance infinity so what is the distance from zero this distance is 100 so this small distance is definitely this is a smaller path and what is the number of stops valid so this is a valid path so the stops from zero were minus 1 if we consider this edge we consider it as 1 to the edge we consider it as 100 to the edge so here the stops were minus 1 if we have another vertex then we will have the stops from here and we will have the stops from here that is, we will add 1 in minus 1 so this zero is less than equal to 1 this zero is less than equal to the k value definitely yes that is, this is a valid path so we can include 1 because we will have 1 in the queue so we will have 1 in the queue how much weight will be, or how much cost will be its distance basically so until 1 distance is going to be 100 and how many stops are zero stops so here 1 distance will be updated to 100 value then next we will pop up from our queue 1 will pop up so until now we have vertex 1 until 1 distance is already 100 equal to 0 stops now we will process all the neighbors 1 is 2 neighbors 2 and 3 so first of all let's look at 2 2 is already passed it is equal to infinity meaning no valid path exists so let's see if 1 can go to 2 so how many stops are already zero stops if we reach 2 then how many stops will be 0 plus 1 so if we go to 2 via this edge 100 so how many stops will be passed we will add another stop in 0 is this value less than equal to k so yes this is less than equal to k meaning here is a valid path so it means 2 can go to 2 and what will be the total cost of 2 it will be 100 plus 100 200 so we will update the cost of 2 which will be equal to 200 and we will add 2 with the cost of 200 and how many valid stops 1 valid stop and then we will process the second neighbor which is 3 now 3 is this valid path 3 is already passed to a distance calculated which is infinity so definitely this path is our smaller path but what is this valid so how many stops are there 1 from 1 if we go to 3 so how many stops will be passed 0 plus 1 is this less than equal to k yes this is less than equal to k meaning this path is also a valid path so we will update the distance of 3 and this value will be equal to 700 this 100 cost plus 600 cost so we will add 700 and we will push this into the QK we will add 3 we will add 700 and how many stops 1 number of stops so we have processed all the neighbors then we will pop up from Q next element next element will pop up so we will have 2 pop up this is a priority Q there is a normal Q which will go first but the extra is still going to apply so internally QK is going to be sorting but this way we are not modifying any sorting next we are going to pop this particular element meaning we have popped 2 2 now the distance is 200 and the stops are equal now let's look at 2 neighbors 2 is 2 neighbors 2 is 1 neighbor is 0 and 1 neighbor is 3 let's first look at the 0 if we go through 2 to 0 so what is the cost of 2 to 0? 2 to 0 is 200 that is this path is 200 this cost is 200 if we go through 200 costs after 1 more 100 costs then the total cost will be 300 but the 0 to 0 we already have a steep path which we are looking for so we will not go from 300 to 0 to 0 so this is not something that we have to process that is here there is no relaxation we will talk about 2 to 2 neighbor 2 to 2 neighbor is 3 so the 3 has already cost of 700 if we go through 2 to 2 the cost of 2 is 200 and if we go through this path then 200 plus 200 that means 400 will be total so 400 is 700 to 0 that is, we can work with the edge relaxation if we only want to see the cost this is definitely a way to go through 3 but is this a valid path for valid path we have to look at number of stops 2 is stops 1 if we go further so what is 1 plus 1 less than equal to k what is the value of k? 1 k equal number of stops 2 will be which is not less than equal to k which means this is not a valid path this path is going from here this is not a valid path so we cannot include this path even though this is a cheap path it is a cost of 400 but we will not include this because of the stops condition because of which we will not process this neighbor after that 2 to 2 we have processed all the neighbors next thing that we are going to do is process 3 we will pop 3 we will process all the neighbors so 3 has no neighbor so our queue will finally be empty and at the end we have all these distances will be calculated if our destination is 3 then what is the distance of 3 3 distance is equal to 700 so finally our answer will be value 700 k so whatever our modified BFS code when we will dry it then it will work in this way and it is going to give us the final answer how will we get the final answer? for the final answer whatever our distance vector we will check our destination value which is basically this value so this can be the case that the cheapest flight within k stops does not exist let's suppose if we have this graph given where we have this zero we have 1 we have 2 and this is the path and the value of k is zero and this source is this destination so the source destination is not possible even within zero stops so in this case our answer will be equal to minus 1 so if this case so if we will run our modified BFS then we will reach to 2 which means what will happen for 2 for 2 the initial value which we will initialize distance will be integer max value infinity value so the value of the distance will be so we have to check if a valid path exists or not so the question is not necessary that if a valid distance exists then we will check if this value is equal to integer max that means if this is equal to infinity then we have to return minus 1 or else in the case we will return the distance of destination value as the answer so this is how we are going to return the answer at the end so let's convert this entire logic along with this information into a C plus code so for the code we have already created a graph after that we will write the code of our modified BFS which first we are going to need a Q because we have to store 3 values so we will store 3 values in the form of pair of pair and integer so we have a pair which we have integer so we have a pair which we have a integer value and a more another pair value so we will have our normal Q so basically we will store the first value of the node and we can store the pairs in which we have to go to the node and what cost and with that we will store the total number of stops so this is how we will store information so these two will be in the same pair so let's initialize let's create a distance vector let's create this integer type and let's name it a distance let's initialize this we have values with integer integer max distance of source we already know will be equal to zero and with that we will push the first set of pair in the Q so first pair we will have node which will be the source value and second value will also be a pair the cost of source to go to source and number of stops will be equal to minus 1 then we will move to the loop until the Q size is greater than zero so what do we do we have to traverse the Q first we will extract these three values so whatever we have we will have node value or in fact current value so in QKF in front we will have the value so first we will have node value so the first pair the first value will be node and we will have cost the second value for value the second value is basically the pair the first value of the pair is the cost value so second dot first and similarly our number of current stops will be value dot second dot second so in this way we have all of this and we will pop this up after that we will process all the nodes to the neighbors so in the graph we will process the neighbors we will basically run the loop i equals zero by i less than graph of node dot size i plus plus and our V value will be graph of node in fact here we can use a for each loop whatever our neighbor is neighbor value will be part of graph of node so neighbor will have V value dot first and weight value will be equal to neighbor dot second in fact this our adjacency list so this is our edge represent so edge will have V value edge will have V value for all the nodes and we can represent this node with U this is the U value and for this U we have V and weight values and after that we will apply our condition which is the edge relaxation condition that if distance of V becomes greater then distance of U plus whatever is the edge's weight and if that path is valid we have to check the stops that stops plus 1 is less than equal to the given K value in the question this is our K this is our destination this is our source given K value then what we will do then we will update our distance so distance of V will be updated to distance of U plus the weight and Q will push and push and pair which will come in V and its weight will come in total cost which will be distance of V plus the number of stops so number of stops now we will go to the stops plus 1 because as far as the stops we have to go ahead so this way our for loop will be completed our for loop will be completed and then we will check if we have distance of destination there is no value of value this value is still equal to integer max in this case I am going to return minus 1 because the question is given if this way we do not exist a valid route then we have to return minus 1 or else we are going to return distance of destination as the final answer and in this way our modified BFS work which we solve our cheapest flight within K stops so we did not do anything simply before the entire flights we have converted the adjacency list this is the point of converting it so that our code is simplified this code is easy to understand we can implement all the codes from the flights and all the codes we can implement all the logic after that the way we work with normal Dax trust code we have written the same code and we have used a priority because of the normal Q use because we want to use BFS and along with you and cost we are also tracking the stops information so as a relaxation we will perform whenever we have a valid path and we are tracking the number of stops for the valid path so let's run this code once so our test cases are accepted let's submit it before we run this code we have to do a small change instead of using distance.u we will include our current cost because it is not necessary that distance of you is already updated so we have a current cost here why? because we store the minimum value within the distance of you that is, the distance vector this will store the minimum value but now we are taking out the cost as a relaxation we are doing it on the current path and because we want to explore multiple paths we are going to explore each and every time we are going through the cheapest path so this is not the smallest path or the cheapest path or the minimum cost path this is just the current path that means we are going through our V value vertex so this is the only change that we need to do let's run the code once and we have submitted our test cases and we have successfully submitted the solution and in this way we solve our cheapest flights within K-Stops I hope you have understood the question and if we have successfully completed this lecture then we can mark our attendance down in the comments and also share your progress with me on Twitter which will be in the description box and we will meet in the next lecture till in the key learning and keep practicing",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 1.8,
+            "text": " Hi everyone and welcome to the complete DSC series"
+        },
+        {
+            "start": 1.8,
+            "end": 4.0600000000000005,
+            "text": " and today we are going to solve a classical graph problem"
+        },
+        {
+            "start": 4.0600000000000005,
+            "end": 6.4,
+            "text": " which is called cheapest flights within K-stops."
+        },
+        {
+            "start": 6.4,
+            "end": 8.8,
+            "text": " Now if we want to ask DSC who wants to do DASC"
+        },
+        {
+            "start": 8.8,
+            "end": 10.8,
+            "text": " then we will get the available in the series."
+        },
+        {
+            "start": 10.8,
+            "end": 12.96,
+            "text": " Also there is a list for the company-wise DSC sheet"
+        },
+        {
+            "start": 12.96,
+            "end": 14.0,
+            "text": " in the description box."
+        },
+        {
+            "start": 14.0,
+            "end": 15.46,
+            "text": " So let's start with the problem."
+        },
+        {
+            "start": 15.46,
+            "end": 18.2,
+            "text": " The problem is called cheapest flights within K-stops"
+        },
+        {
+            "start": 18.2,
+            "end": 21.2,
+            "text": " and this is also problem 787 on lead code."
+        },
+        {
+            "start": 21.2,
+            "end": 24.900000000000002,
+            "text": " So we have a information given within the information in the Svalga"
+        },
+        {
+            "start": 24.900000000000002,
+            "end": 27.0,
+            "text": " which are connected by some number of flights."
+        },
+        {
+            "start": 27.5,
+            "end": 30.8,
+            "text": " So let's suppose here in this particular example"
+        },
+        {
+            "start": 30.8,
+            "end": 33.8,
+            "text": " the end value is equal to 4."
+        },
+        {
+            "start": 34.8,
+            "end": 36.8,
+            "text": " So we have 4 cities given"
+        },
+        {
+            "start": 36.8,
+            "end": 38.8,
+            "text": " is 0, 1, 2 and 3."
+        },
+        {
+            "start": 38.8,
+            "end": 41.3,
+            "text": " Now these cities are in their middle flights."
+        },
+        {
+            "start": 41.3,
+            "end": 44.8,
+            "text": " So the information of the two flights is given within this particular area."
+        },
+        {
+            "start": 44.8,
+            "end": 46.5,
+            "text": " Now the information of the flights is"
+        },
+        {
+            "start": 46.5,
+            "end": 51.2,
+            "text": " within them we have the information of from 2 and the price"
+        },
+        {
+            "start": 51.2,
+            "end": 55.7,
+            "text": " or the cost of one city to go to the other city."
+        },
+        {
+            "start": 56.1,
+            "end": 59.1,
+            "text": " So let's suppose if we want to go to the first city"
+        },
+        {
+            "start": 59.1,
+            "end": 61.1,
+            "text": " then we have the cost of going to 100."
+        },
+        {
+            "start": 61.1,
+            "end": 63.900000000000006,
+            "text": " So from 0 to 1 the cost of going to 100 is equal to"
+        },
+        {
+            "start": 63.900000000000006,
+            "end": 66.9,
+            "text": " similarly from 1 to 2 the cost of going to 100 is equal to"
+        },
+        {
+            "start": 66.9,
+            "end": 69.5,
+            "text": " 2 to 3 the cost of going to 200."
+        },
+        {
+            "start": 69.5,
+            "end": 72.30000000000001,
+            "text": " And in this way we have all of this information."
+        },
+        {
+            "start": 72.30000000000001,
+            "end": 75.5,
+            "text": " Now I have represented the same information here."
+        },
+        {
+            "start": 75.5,
+            "end": 77.7,
+            "text": " And definitely this graph clearly"
+        },
+        {
+            "start": 77.7,
+            "end": 80.5,
+            "text": " I will be able to understand that this is a graph problem."
+        },
+        {
+            "start": 80.5,
+            "end": 84.9,
+            "text": " All these flights are basically our edges."
+        },
+        {
+            "start": 85.9,
+            "end": 90.10000000000001,
+            "text": " If we have n cities then each city has its own graph's vertices."
+        },
+        {
+            "start": 90.10000000000001,
+            "end": 92.60000000000001,
+            "text": " So n vertices are within our graph."
+        },
+        {
+            "start": 92.60000000000001,
+            "end": 95.80000000000001,
+            "text": " And with that each of this is edge information."
+        },
+        {
+            "start": 95.80000000000001,
+            "end": 98.7,
+            "text": " This is our first edge, our second edge, our third edge."
+        },
+        {
+            "start": 98.7,
+            "end": 102.10000000000001,
+            "text": " So in this way we have a directed graph which is given to us."
+        },
+        {
+            "start": 102.10000000000001,
+            "end": 104.60000000000001,
+            "text": " And in this directed graph we have to go out"
+        },
+        {
+            "start": 104.60000000000001,
+            "end": 108.10000000000001,
+            "text": " that if we have to go to a source or destination"
+        },
+        {
+            "start": 108.10000000000001,
+            "end": 112.10000000000001,
+            "text": " given that we can get so many atmacts in the middle."
+        },
+        {
+            "start": 112.10000000000001,
+            "end": 114.7,
+            "text": " So what will be our minimum cost?"
+        },
+        {
+            "start": 115.3,
+            "end": 119.3,
+            "text": " For example if we have a source and our destination is 3"
+        },
+        {
+            "start": 119.3,
+            "end": 121.3,
+            "text": " then we have to go from 0 to 3."
+        },
+        {
+            "start": 121.3,
+            "end": 123.3,
+            "text": " So what is possible from it?"
+        },
+        {
+            "start": 123.3,
+            "end": 125.8,
+            "text": " One is possible from it which exists."
+        },
+        {
+            "start": 125.8,
+            "end": 129.2,
+            "text": " The second is possible from it which is this path."
+        },
+        {
+            "start": 129.2,
+            "end": 132.7,
+            "text": " So we can go from here or we can take this path."
+        },
+        {
+            "start": 132.7,
+            "end": 135.8,
+            "text": " Now this path which we will only have to stop."
+        },
+        {
+            "start": 135.8,
+            "end": 138.9,
+            "text": " We will not count the source and destination in the stop."
+        },
+        {
+            "start": 138.9,
+            "end": 140.9,
+            "text": " The middle one which we will count."
+        },
+        {
+            "start": 140.9,
+            "end": 143.6,
+            "text": " This path which we will only have to stop."
+        },
+        {
+            "start": 143.7,
+            "end": 147.2,
+            "text": " And total cost will be equal to 700."
+        },
+        {
+            "start": 147.2,
+            "end": 149.6,
+            "text": " So total cost will be 700."
+        },
+        {
+            "start": 149.6,
+            "end": 152.79999999999998,
+            "text": " And number of stops will be equal to 1."
+        },
+        {
+            "start": 152.79999999999998,
+            "end": 154.79999999999998,
+            "text": " The second path is our path."
+        },
+        {
+            "start": 154.79999999999998,
+            "end": 157.7,
+            "text": " In this path we will have 1 and 2 stops."
+        },
+        {
+            "start": 157.7,
+            "end": 161.2,
+            "text": " But total cost will be 400."
+        },
+        {
+            "start": 161.2,
+            "end": 163.29999999999998,
+            "text": " So cost will be equal to 400."
+        },
+        {
+            "start": 163.29999999999998,
+            "end": 164.79999999999998,
+            "text": " But how many stops are there?"
+        },
+        {
+            "start": 164.79999999999998,
+            "end": 165.79999999999998,
+            "text": " 2k equal."
+        },
+        {
+            "start": 165.79999999999998,
+            "end": 168.79999999999998,
+            "text": " Now we have to find out the minimum cost given"
+        },
+        {
+            "start": 168.79999999999998,
+            "end": 172.29999999999998,
+            "text": " that we cannot exceed the number of stops."
+        },
+        {
+            "start": 172.3,
+            "end": 174.9,
+            "text": " So here because number of stops are exceeding the number of stops."
+        },
+        {
+            "start": 174.9,
+            "end": 176.4,
+            "text": " So this cannot be the answer."
+        },
+        {
+            "start": 176.4,
+            "end": 178.9,
+            "text": " So this will be our final answer."
+        },
+        {
+            "start": 178.9,
+            "end": 182.9,
+            "text": " If we do not have the information about stops in this question"
+        },
+        {
+            "start": 182.9,
+            "end": 186.5,
+            "text": " then definitely this question would be easier to do."
+        },
+        {
+            "start": 186.5,
+            "end": 189.0,
+            "text": " Because in that case we had to simply"
+        },
+        {
+            "start": 189.0,
+            "end": 192.20000000000002,
+            "text": " find out the minimum cost by taking the source from destination."
+        },
+        {
+            "start": 192.20000000000002,
+            "end": 195.9,
+            "text": " So we could use the direct-dictra gel-gordon."
+        },
+        {
+            "start": 195.9,
+            "end": 197.5,
+            "text": " What do we do with the direct-dictra gel-gordon?"
+        },
+        {
+            "start": 197.5,
+            "end": 201.5,
+            "text": " We take some source from destination to destination."
+        },
+        {
+            "start": 201.5,
+            "end": 205.2,
+            "text": " We can find out the minimum cost for any graph."
+        },
+        {
+            "start": 205.2,
+            "end": 208.5,
+            "text": " If we have given a graph that we should have"
+        },
+        {
+            "start": 208.5,
+            "end": 212.0,
+            "text": " the weight of all edges in the graph."
+        },
+        {
+            "start": 212.0,
+            "end": 214.8,
+            "text": " And that condition already satisfies our question."
+        },
+        {
+            "start": 214.8,
+            "end": 217.3,
+            "text": " If we go and look at the constraint"
+        },
+        {
+            "start": 217.3,
+            "end": 223.7,
+            "text": " then the price information for the flights is always going to be a positive value."
+        },
+        {
+            "start": 223.7,
+            "end": 228.4,
+            "text": " Which means the weight of edges is the cost of our edges."
+        },
+        {
+            "start": 228.4,
+            "end": 230.4,
+            "text": " So the weight of edges is always a positive value."
+        },
+        {
+            "start": 230.5,
+            "end": 233.3,
+            "text": " So we could apply the direct-dictra gel-gordon"
+        },
+        {
+            "start": 233.3,
+            "end": 235.20000000000002,
+            "text": " but in this question"
+        },
+        {
+            "start": 235.20000000000002,
+            "end": 237.20000000000002,
+            "text": " we have the condition of stops"
+        },
+        {
+            "start": 237.20000000000002,
+            "end": 241.6,
+            "text": " which we cannot apply the direct-dictra gel-gordon."
+        },
+        {
+            "start": 241.6,
+            "end": 243.6,
+            "text": " But the condition of the direct-dictra gel-gordon"
+        },
+        {
+            "start": 243.6,
+            "end": 247.4,
+            "text": " is a mixed version which we will use to solve this question."
+        },
+        {
+            "start": 247.4,
+            "end": 251.6,
+            "text": " And that is basically modified BFS."
+        },
+        {
+            "start": 251.6,
+            "end": 257.2,
+            "text": " We will use modified BFS to solve this particular question."
+        },
+        {
+            "start": 257.2,
+            "end": 259.7,
+            "text": " Because we have the condition of stops."
+        },
+        {
+            "start": 259.8,
+            "end": 261.9,
+            "text": " So we cannot use directly the direct-dictra gel-gordon."
+        },
+        {
+            "start": 261.9,
+            "end": 263.9,
+            "text": " Because we have the condition of stops."
+        },
+        {
+            "start": 263.9,
+            "end": 268.59999999999997,
+            "text": " So we cannot find out the minimum cost of our edges."
+        },
+        {
+            "start": 268.59999999999997,
+            "end": 271.09999999999997,
+            "text": " Now we have to explore all the paths"
+        },
+        {
+            "start": 271.09999999999997,
+            "end": 273.3,
+            "text": " which we will use as BFS."
+        },
+        {
+            "start": 273.3,
+            "end": 275.9,
+            "text": " We will write the same similar code"
+        },
+        {
+            "start": 275.9,
+            "end": 278.3,
+            "text": " but that will not be exactly the direct-dictra gel-gordon."
+        },
+        {
+            "start": 278.3,
+            "end": 279.9,
+            "text": " How does the direct-dictra gel-gordon work?"
+        },
+        {
+            "start": 279.9,
+            "end": 282.59999999999997,
+            "text": " We use the priority queue in the direct-dictra gel-gordon."
+        },
+        {
+            "start": 282.59999999999997,
+            "end": 285.0,
+            "text": " Because we find out the minimum path in the queue."
+        },
+        {
+            "start": 285.0,
+            "end": 286.8,
+            "text": " Because it is not the condition of stops."
+        },
+        {
+            "start": 286.90000000000003,
+            "end": 290.2,
+            "text": " But we will not use any priority queue in the modified BFS."
+        },
+        {
+            "start": 290.2,
+            "end": 293.40000000000003,
+            "text": " In fact, we will use a normal queue."
+        },
+        {
+            "start": 293.40000000000003,
+            "end": 296.8,
+            "text": " First of all, let me write the basic code for the direct-dictra gel-gordon"
+        },
+        {
+            "start": 296.8,
+            "end": 299.40000000000003,
+            "text": " which we have already covered in our lectures."
+        },
+        {
+            "start": 299.40000000000003,
+            "end": 302.40000000000003,
+            "text": " The direct-dictra gel-gordon has a priority queue"
+        },
+        {
+            "start": 302.40000000000003,
+            "end": 304.40000000000003,
+            "text": " which is basically a min-he."
+        },
+        {
+            "start": 304.40000000000003,
+            "end": 307.6,
+            "text": " And if we have n vertices with it"
+        },
+        {
+            "start": 307.6,
+            "end": 310.0,
+            "text": " then we take a distance vector"
+        },
+        {
+            "start": 310.0,
+            "end": 313.40000000000003,
+            "text": " for all the n vertices which we initialize"
+        },
+        {
+            "start": 313.40000000000003,
+            "end": 315.6,
+            "text": " with all the integer max values."
+        },
+        {
+            "start": 315.70000000000005,
+            "end": 321.20000000000005,
+            "text": " In this way, we initialize the integer max values"
+        },
+        {
+            "start": 321.20000000000005,
+            "end": 324.40000000000003,
+            "text": " with our distance vector."
+        },
+        {
+            "start": 324.40000000000003,
+            "end": 326.40000000000003,
+            "text": " We initialize the priority queue"
+        },
+        {
+            "start": 326.40000000000003,
+            "end": 329.20000000000005,
+            "text": " which is our source value."
+        },
+        {
+            "start": 329.20000000000005,
+            "end": 332.20000000000005,
+            "text": " So, we will push the source value with the distance of 0."
+        },
+        {
+            "start": 332.20000000000005,
+            "end": 336.8,
+            "text": " And we initialize our distance of source with 0 value."
+        },
+        {
+            "start": 336.8,
+            "end": 339.6,
+            "text": " Because the source is always the same as the distance."
+        },
+        {
+            "start": 339.6,
+            "end": 341.6,
+            "text": " So, if our source is 0"
+        },
+        {
+            "start": 342.6,
+            "end": 345.40000000000003,
+            "text": " then 0 to the distance is equal to 0."
+        },
+        {
+            "start": 345.79999999999995,
+            "end": 348.2,
+            "text": " And the direct-dictra gel-gordon has a loop."
+        },
+        {
+            "start": 348.2,
+            "end": 350.59999999999997,
+            "text": " Till our priority queue is non-empty"
+        },
+        {
+            "start": 350.59999999999997,
+            "end": 352.79999999999995,
+            "text": " that is, the priority queue size is greater than 0."
+        },
+        {
+            "start": 352.79999999999995,
+            "end": 354.0,
+            "text": " Till then we will pop up"
+        },
+        {
+            "start": 354.0,
+            "end": 357.4,
+            "text": " and whatever our uit element will be along with its weight."
+        },
+        {
+            "start": 357.4,
+            "end": 360.59999999999997,
+            "text": " So, we will pop up the priority queue."
+        },
+        {
+            "start": 360.59999999999997,
+            "end": 362.59999999999997,
+            "text": " And for the element which we pop up"
+        },
+        {
+            "start": 362.59999999999997,
+            "end": 365.59999999999997,
+            "text": " then we will analyze all the neighbors."
+        },
+        {
+            "start": 365.59999999999997,
+            "end": 367.2,
+            "text": " So, we will analyze the neighbors."
+        },
+        {
+            "start": 367.2,
+            "end": 370.59999999999997,
+            "text": " For all the neighbors of u"
+        },
+        {
+            "start": 371.59999999999997,
+            "end": 374.59999999999997,
+            "text": " so, we will represent all the neighbors with v."
+        },
+        {
+            "start": 374.6,
+            "end": 377.6,
+            "text": " v is going to be basically the neighbor of u."
+        },
+        {
+            "start": 378.40000000000003,
+            "end": 379.8,
+            "text": " Let me resize this."
+        },
+        {
+            "start": 379.8,
+            "end": 381.20000000000005,
+            "text": " We are discussing basic logic"
+        },
+        {
+            "start": 381.20000000000005,
+            "end": 384.20000000000005,
+            "text": " so that we can modify this logic."
+        },
+        {
+            "start": 384.20000000000005,
+            "end": 387.6,
+            "text": " After that, we analyze all the v neighbors of u."
+        },
+        {
+            "start": 387.6,
+            "end": 391.20000000000005,
+            "text": " And wherever we have the distance of v value"
+        },
+        {
+            "start": 391.20000000000005,
+            "end": 392.8,
+            "text": " is greater than"
+        },
+        {
+            "start": 392.8,
+            "end": 394.8,
+            "text": " distance of u"
+        },
+        {
+            "start": 394.8,
+            "end": 395.8,
+            "text": " plus"
+        },
+        {
+            "start": 395.8,
+            "end": 398.20000000000005,
+            "text": " whatever we have to reach here, we have the weight."
+        },
+        {
+            "start": 398.20000000000005,
+            "end": 400.0,
+            "text": " This weight is different from this."
+        },
+        {
+            "start": 400.0,
+            "end": 403.8,
+            "text": " We will tell this to our u and our cost."
+        },
+        {
+            "start": 403.8,
+            "end": 406.40000000000003,
+            "text": " So, this is the step of our edge relaxation"
+        },
+        {
+            "start": 406.40000000000003,
+            "end": 411.6,
+            "text": " where we say that distance of v will now become equal to distance of u"
+        },
+        {
+            "start": 411.6,
+            "end": 412.8,
+            "text": " plus the weight."
+        },
+        {
+            "start": 412.8,
+            "end": 416.0,
+            "text": " And if we push the priority queue in the priority queue"
+        },
+        {
+            "start": 416.0,
+            "end": 420.8,
+            "text": " we basically push v with its new distance which is distance of v."
+        },
+        {
+            "start": 420.8,
+            "end": 422.40000000000003,
+            "text": " Now what exactly does it mean?"
+        },
+        {
+            "start": 422.40000000000003,
+            "end": 426.0,
+            "text": " It basically means that if we have a vertex here"
+        },
+        {
+            "start": 426.0,
+            "end": 428.2,
+            "text": " and there is an edge there, v."
+        },
+        {
+            "start": 428.2,
+            "end": 429.8,
+            "text": " So, this edge will be some weight."
+        },
+        {
+            "start": 429.8,
+            "end": 432.40000000000003,
+            "text": " If u reach there is already a way"
+        },
+        {
+            "start": 432.4,
+            "end": 435.2,
+            "text": " which exists, let's suppose there is another parallel way"
+        },
+        {
+            "start": 435.2,
+            "end": 437.2,
+            "text": " where we reach there and its cost is 25."
+        },
+        {
+            "start": 437.2,
+            "end": 440.59999999999997,
+            "text": " So, if we reach u through v"
+        },
+        {
+            "start": 440.59999999999997,
+            "end": 442.59999999999997,
+            "text": " then what is the way to reach u?"
+        },
+        {
+            "start": 442.59999999999997,
+            "end": 445.2,
+            "text": " Which is basically, let's suppose to reach u"
+        },
+        {
+            "start": 445.2,
+            "end": 448.2,
+            "text": " from 10 to 10 and this edge will be 2 to the equal."
+        },
+        {
+            "start": 448.2,
+            "end": 452.0,
+            "text": " So, if we go through u, that will be equal to 10 plus 12."
+        },
+        {
+            "start": 452.0,
+            "end": 454.0,
+            "text": " And this way is 25."
+        },
+        {
+            "start": 454.0,
+            "end": 457.2,
+            "text": " So, definitely we prefer shorter path in the extra zalgorithm."
+        },
+        {
+            "start": 457.2,
+            "end": 460.0,
+            "text": " That is why we will update our distance of v."
+        },
+        {
+            "start": 460.0,
+            "end": 462.6,
+            "text": " We will say that we are not able to reach this edge"
+        },
+        {
+            "start": 462.6,
+            "end": 464.2,
+            "text": " this is the more optimum path."
+        },
+        {
+            "start": 464.2,
+            "end": 466.6,
+            "text": " So, we will update the distance of v."
+        },
+        {
+            "start": 466.6,
+            "end": 469.6,
+            "text": " 12 equal to this step in the extra zalgorithm"
+        },
+        {
+            "start": 469.6,
+            "end": 471.8,
+            "text": " we will say edge relaxation step."
+        },
+        {
+            "start": 471.8,
+            "end": 474.2,
+            "text": " Which is why we update our weights."
+        },
+        {
+            "start": 474.2,
+            "end": 476.6,
+            "text": " So, this is the basic logic of the extra zalgorithm."
+        },
+        {
+            "start": 476.6,
+            "end": 480.8,
+            "text": " And this basically will be our loop for all of us."
+        },
+        {
+            "start": 480.8,
+            "end": 483.2,
+            "text": " Let's also minimize this a bit."
+        },
+        {
+            "start": 483.2,
+            "end": 487.4,
+            "text": " And in terms of loops"
+        },
+        {
+            "start": 487.79999999999995,
+            "end": 490.0,
+            "text": " this will be our loop"
+        },
+        {
+            "start": 490.0,
+            "end": 494.4,
+            "text": " and this will be our priority to empty all of us."
+        },
+        {
+            "start": 494.4,
+            "end": 496.0,
+            "text": " And by the end of the extra zalgorithm"
+        },
+        {
+            "start": 496.0,
+            "end": 499.4,
+            "text": " our answer is that it is the distance of destination."
+        },
+        {
+            "start": 499.4,
+            "end": 501.4,
+            "text": " So, the distance of destination will be the distance"
+        },
+        {
+            "start": 501.4,
+            "end": 502.4,
+            "text": " that will be the minimum distance"
+        },
+        {
+            "start": 502.4,
+            "end": 505.0,
+            "text": " which we will return directly in the extra zalgorithm."
+        },
+        {
+            "start": 505.0,
+            "end": 507.59999999999997,
+            "text": " This is the basic core logic of the extra zalgorithm."
+        },
+        {
+            "start": 507.59999999999997,
+            "end": 510.4,
+            "text": " But we cannot directly write this logic why?"
+        },
+        {
+            "start": 510.4,
+            "end": 512.4,
+            "text": " Because we have this stops condition."
+        },
+        {
+            "start": 512.4,
+            "end": 515.4,
+            "text": " Basically, we have to perform the same work"
+        },
+        {
+            "start": 515.4,
+            "end": 517.1999999999999,
+            "text": " to give the stops the same."
+        },
+        {
+            "start": 517.6,
+            "end": 520.2,
+            "text": " That means, we do not want to consider those paths"
+        },
+        {
+            "start": 520.2,
+            "end": 523.6,
+            "text": " where we are exceeding the number of stops."
+        },
+        {
+            "start": 523.6,
+            "end": 527.6,
+            "text": " We will compute the minimum path within the stops limit"
+        },
+        {
+            "start": 527.6,
+            "end": 530.4000000000001,
+            "text": " which is basically the cheapest flights cost."
+        },
+        {
+            "start": 530.4000000000001,
+            "end": 532.4000000000001,
+            "text": " Now, how will we do this?"
+        },
+        {
+            "start": 532.4000000000001,
+            "end": 536.0,
+            "text": " Basically, in this particular logic"
+        },
+        {
+            "start": 536.0,
+            "end": 538.2,
+            "text": " instead of using a priority queue"
+        },
+        {
+            "start": 538.2,
+            "end": 542.0,
+            "text": " because we always want to explore the minimum path."
+        },
+        {
+            "start": 542.0,
+            "end": 545.8000000000001,
+            "text": " Because it is not necessary that the conditions in the stops are satisfied."
+        },
+        {
+            "start": 546.0,
+            "end": 549.1999999999999,
+            "text": " So, we use a normal queue in a priority queue"
+        },
+        {
+            "start": 549.1999999999999,
+            "end": 552.4,
+            "text": " and we basically do BFS on our given graph."
+        },
+        {
+            "start": 552.4,
+            "end": 554.5999999999999,
+            "text": " So, in a priority queue"
+        },
+        {
+            "start": 554.5999999999999,
+            "end": 557.1999999999999,
+            "text": " we will keep a minimum queue"
+        },
+        {
+            "start": 557.1999999999999,
+            "end": 558.8,
+            "text": " this is our normal queue"
+        },
+        {
+            "start": 558.8,
+            "end": 561.5999999999999,
+            "text": " and we will store the three values within this queue."
+        },
+        {
+            "start": 561.5999999999999,
+            "end": 566.5999999999999,
+            "text": " Because we have a node which we already had stored."
+        },
+        {
+            "start": 566.5999999999999,
+            "end": 570.8,
+            "text": " Along with that node, the cost and the weight of the value will be there."
+        },
+        {
+            "start": 570.8,
+            "end": 573.8,
+            "text": " So, these two values already are the same as the zalgorithm."
+        },
+        {
+            "start": 574.0,
+            "end": 578.0,
+            "text": " Third value we will store will be the current stops"
+        },
+        {
+            "start": 578.0,
+            "end": 581.4,
+            "text": " that we have stored the stops in this cost"
+        },
+        {
+            "start": 581.4,
+            "end": 583.4,
+            "text": " to reach the cost."
+        },
+        {
+            "start": 583.4,
+            "end": 586.0,
+            "text": " So that we can calculate our stops"
+        },
+        {
+            "start": 586.0,
+            "end": 588.0,
+            "text": " and track the stops information."
+        },
+        {
+            "start": 588.0,
+            "end": 590.8,
+            "text": " Initially, when we initialize our queue"
+        },
+        {
+            "start": 590.8,
+            "end": 592.4,
+            "text": " instead of a priority queue"
+        },
+        {
+            "start": 592.4,
+            "end": 594.0,
+            "text": " we are actually going to use a queue"
+        },
+        {
+            "start": 594.0,
+            "end": 596.0,
+            "text": " and when we initialize the queue"
+        },
+        {
+            "start": 596.0,
+            "end": 599.0,
+            "text": " then we will have a source of zero value"
+        },
+        {
+            "start": 599.0,
+            "end": 601.1999999999999,
+            "text": " and we will have a more additional value"
+        },
+        {
+            "start": 601.1999999999999,
+            "end": 602.4,
+            "text": " which is the current stops."
+        },
+        {
+            "start": 603.0,
+            "end": 607.0,
+            "text": " Now, we know that if we want to go from zero to one"
+        },
+        {
+            "start": 607.0,
+            "end": 609.8,
+            "text": " if this is the source and this is the destination"
+        },
+        {
+            "start": 609.8,
+            "end": 611.6,
+            "text": " then if we go directly"
+        },
+        {
+            "start": 611.6,
+            "end": 613.0,
+            "text": " then how many stops are there?"
+        },
+        {
+            "start": 613.0,
+            "end": 616.0,
+            "text": " The number of stops is equal to zero."
+        },
+        {
+            "start": 616.0,
+            "end": 618.6,
+            "text": " If we go from zero to first"
+        },
+        {
+            "start": 618.6,
+            "end": 620.8,
+            "text": " let's suppose two and then we go from one to the next"
+        },
+        {
+            "start": 620.8,
+            "end": 622.4,
+            "text": " then we have so many number of stops"
+        },
+        {
+            "start": 622.4,
+            "end": 625.1999999999999,
+            "text": " and here the number of stops is equal to one."
+        },
+        {
+            "start": 625.1999999999999,
+            "end": 627.8,
+            "text": " And here the number of stops is equal to zero."
+        },
+        {
+            "start": 627.8,
+            "end": 630.4,
+            "text": " But if we say that if we are going from zero to zero"
+        },
+        {
+            "start": 630.4,
+            "end": 632.1999999999999,
+            "text": " then in this case we have so many stops"
+        },
+        {
+            "start": 632.2,
+            "end": 634.6,
+            "text": " so logically if we are going to use zero stops"
+        },
+        {
+            "start": 634.6,
+            "end": 637.0,
+            "text": " then we are going to take this value in the code"
+        },
+        {
+            "start": 637.0,
+            "end": 638.8000000000001,
+            "text": " as minus one stops."
+        },
+        {
+            "start": 638.8000000000001,
+            "end": 643.2,
+            "text": " The logic is that we do not count the source and destination"
+        },
+        {
+            "start": 643.2,
+            "end": 646.0,
+            "text": " and if we are taking zero"
+        },
+        {
+            "start": 646.0,
+            "end": 648.8000000000001,
+            "text": " then destination and source are the same"
+        },
+        {
+            "start": 648.8000000000001,
+            "end": 650.8000000000001,
+            "text": " then we are going to take it as minus one"
+        },
+        {
+            "start": 650.8000000000001,
+            "end": 653.4000000000001,
+            "text": " so that our next calculation is going to be."
+        },
+        {
+            "start": 653.4000000000001,
+            "end": 657.8000000000001,
+            "text": " So we are basically going to initialize it with minus one stops."
+        },
+        {
+            "start": 657.8000000000001,
+            "end": 659.4000000000001,
+            "text": " And now we have"
+        },
+        {
+            "start": 659.4000000000001,
+            "end": 660.4000000000001,
+            "text": " all the operations"
+        },
+        {
+            "start": 660.4,
+            "end": 661.8,
+            "text": " we are doing priority queue"
+        },
+        {
+            "start": 661.8,
+            "end": 663.4,
+            "text": " we will do normal queue"
+        },
+        {
+            "start": 663.4,
+            "end": 666.4,
+            "text": " we will pop our element from normal queue"
+        },
+        {
+            "start": 666.4,
+            "end": 669.0,
+            "text": " so we have a U value, a cost value"
+        },
+        {
+            "start": 669.0,
+            "end": 671.1999999999999,
+            "text": " plus we are going to get the stops value"
+        },
+        {
+            "start": 671.1999999999999,
+            "end": 674.0,
+            "text": " now we have so many number of stops"
+        },
+        {
+            "start": 674.0,
+            "end": 675.4,
+            "text": " and the extra is in the algorithm"
+        },
+        {
+            "start": 675.4,
+            "end": 677.6,
+            "text": " which was our age relaxation step"
+        },
+        {
+            "start": 677.6,
+            "end": 680.1999999999999,
+            "text": " which basically we see that there is a shorter path"
+        },
+        {
+            "start": 680.1999999999999,
+            "end": 681.1999999999999,
+            "text": " exists"
+        },
+        {
+            "start": 681.1999999999999,
+            "end": 684.1999999999999,
+            "text": " because we have to calculate the cheapest flight here"
+        },
+        {
+            "start": 684.1999999999999,
+            "end": 686.4,
+            "text": " which will be our ultimate minimum cost"
+        },
+        {
+            "start": 686.4,
+            "end": 688.0,
+            "text": " we have to calculate the minimum cost"
+        },
+        {
+            "start": 688.0,
+            "end": 689.4,
+            "text": " like we have to calculate the maximum cost"
+        },
+        {
+            "start": 689.4,
+            "end": 691.4,
+            "text": " but the cheapest flight is needed"
+        },
+        {
+            "start": 691.4,
+            "end": 693.6,
+            "text": " so we have to calculate the age relaxation"
+        },
+        {
+            "start": 693.6,
+            "end": 695.1999999999999,
+            "text": " but in the age relaxation"
+        },
+        {
+            "start": 695.1999999999999,
+            "end": 697.1999999999999,
+            "text": " we will put another extra condition"
+        },
+        {
+            "start": 697.1999999999999,
+            "end": 699.1999999999999,
+            "text": " which is basically the condition of stops"
+        },
+        {
+            "start": 699.1999999999999,
+            "end": 701.1999999999999,
+            "text": " how will we place that condition"
+        },
+        {
+            "start": 701.1999999999999,
+            "end": 703.1999999999999,
+            "text": " or our age relaxation step"
+        },
+        {
+            "start": 703.1999999999999,
+            "end": 704.1999999999999,
+            "text": " in this step"
+        },
+        {
+            "start": 704.1999999999999,
+            "end": 705.8,
+            "text": " which our if condition"
+        },
+        {
+            "start": 705.8,
+            "end": 708.1999999999999,
+            "text": " basically what we are going to do"
+        },
+        {
+            "start": 708.1999999999999,
+            "end": 711.1999999999999,
+            "text": " we will keep an additional condition"
+        },
+        {
+            "start": 711.1999999999999,
+            "end": 714.4,
+            "text": " that we already know that if we have come to a U"
+        },
+        {
+            "start": 714.4,
+            "end": 716.1999999999999,
+            "text": " and we have a V"
+        },
+        {
+            "start": 716.1999999999999,
+            "end": 719.0,
+            "text": " which exists with an age like V"
+        },
+        {
+            "start": 719.0,
+            "end": 722.8,
+            "text": " now here let's suppose we have some number of stops"
+        },
+        {
+            "start": 722.8,
+            "end": 723.8,
+            "text": " here in the future"
+        },
+        {
+            "start": 723.8,
+            "end": 725.3,
+            "text": " we have so many stops"
+        },
+        {
+            "start": 725.3,
+            "end": 728.8,
+            "text": " so now we have to go to V"
+        },
+        {
+            "start": 728.8,
+            "end": 730.8,
+            "text": " we have to do our stops"
+        },
+        {
+            "start": 730.8,
+            "end": 732.8,
+            "text": " we have to do plus 1 value"
+        },
+        {
+            "start": 732.8,
+            "end": 734.3,
+            "text": " because we are doing one and the age including"
+        },
+        {
+            "start": 734.3,
+            "end": 736.3,
+            "text": " so in the reach of V"
+        },
+        {
+            "start": 736.3,
+            "end": 738.3,
+            "text": " the number of stops will be the number of stops"
+        },
+        {
+            "start": 738.3,
+            "end": 739.3,
+            "text": " plus 1 value"
+        },
+        {
+            "start": 739.3,
+            "end": 742.3,
+            "text": " this should be less than equal to K"
+        },
+        {
+            "start": 742.3,
+            "end": 744.0,
+            "text": " which is the limit of K"
+        },
+        {
+            "start": 744.0,
+            "end": 744.8,
+            "text": " the stops"
+        },
+        {
+            "start": 744.8,
+            "end": 747.8,
+            "text": " so many stops should be less than equal to K"
+        },
+        {
+            "start": 747.9,
+            "end": 749.4,
+            "text": " so now this path"
+        },
+        {
+            "start": 749.4,
+            "end": 751.0,
+            "text": " this will be a valid path"
+        },
+        {
+            "start": 751.0,
+            "end": 753.0,
+            "text": " this will be within K stops"
+        },
+        {
+            "start": 753.0,
+            "end": 755.0,
+            "text": " so our valid path will be"
+        },
+        {
+            "start": 755.0,
+            "end": 757.6999999999999,
+            "text": " our valid path will be"
+        },
+        {
+            "start": 757.6999999999999,
+            "end": 760.5999999999999,
+            "text": " when our current stops"
+        },
+        {
+            "start": 760.5999999999999,
+            "end": 764.3,
+            "text": " plus 1 value will be less than equal to the limit"
+        },
+        {
+            "start": 764.3,
+            "end": 766.3,
+            "text": " will be less than equal to K value"
+        },
+        {
+            "start": 766.3,
+            "end": 768.1999999999999,
+            "text": " so here we can write an additional condition"
+        },
+        {
+            "start": 768.1999999999999,
+            "end": 771.0,
+            "text": " that whatever we get to reach U"
+        },
+        {
+            "start": 771.0,
+            "end": 774.1999999999999,
+            "text": " this number of stops plus 1 is less than equal to K"
+        },
+        {
+            "start": 774.1999999999999,
+            "end": 776.5,
+            "text": " so now we will consider our Sansir"
+        },
+        {
+            "start": 776.6,
+            "end": 778.6,
+            "text": " and whenever we push in our QK"
+        },
+        {
+            "start": 778.6,
+            "end": 779.1,
+            "text": " elements"
+        },
+        {
+            "start": 779.1,
+            "end": 781.3,
+            "text": " so now this will be a normal Q"
+        },
+        {
+            "start": 781.3,
+            "end": 782.3,
+            "text": " which is within"
+        },
+        {
+            "start": 782.3,
+            "end": 785.3,
+            "text": " now we have to add the stops information"
+        },
+        {
+            "start": 785.3,
+            "end": 786.1,
+            "text": " so for V"
+        },
+        {
+            "start": 786.1,
+            "end": 787.1,
+            "text": " how many stops will be taken"
+        },
+        {
+            "start": 787.1,
+            "end": 787.8,
+            "text": " for V"
+        },
+        {
+            "start": 787.8,
+            "end": 789.1,
+            "text": " stops plus 1"
+        },
+        {
+            "start": 789.1,
+            "end": 790.6,
+            "text": " number of stops will be taken"
+        },
+        {
+            "start": 790.6,
+            "end": 794.7,
+            "text": " so we will modify our Dijkstra Zellgordium code"
+        },
+        {
+            "start": 794.7,
+            "end": 796.5,
+            "text": " this modified BFS will be"
+        },
+        {
+            "start": 796.5,
+            "end": 797.3,
+            "text": " because we will use the priority"
+        },
+        {
+            "start": 797.3,
+            "end": 799.3,
+            "text": " because we will use the normal QK"
+        },
+        {
+            "start": 799.3,
+            "end": 800.9,
+            "text": " to explore multiple parts"
+        },
+        {
+            "start": 800.9,
+            "end": 803.0,
+            "text": " and this time for finding valid paths"
+        },
+        {
+            "start": 803.0,
+            "end": 805.0,
+            "text": " we will include the additional condition"
+        },
+        {
+            "start": 805.1,
+            "end": 806.6,
+            "text": " and we will include the code"
+        },
+        {
+            "start": 806.6,
+            "end": 808.6,
+            "text": " now this is the basic logic of the solution"
+        },
+        {
+            "start": 808.6,
+            "end": 810.1,
+            "text": " we will do this once again"
+        },
+        {
+            "start": 810.1,
+            "end": 812.1,
+            "text": " now this is the basic logic of the solution"
+        },
+        {
+            "start": 812.1,
+            "end": 813.4,
+            "text": " we will do this once again"
+        },
+        {
+            "start": 813.4,
+            "end": 816.8,
+            "text": " but before we apply the entire solution"
+        },
+        {
+            "start": 816.8,
+            "end": 819.3,
+            "text": " we have to convert the data of our entire flights"
+        },
+        {
+            "start": 819.3,
+            "end": 820.8,
+            "text": " to the graph"
+        },
+        {
+            "start": 820.8,
+            "end": 821.8,
+            "text": " and to do that"
+        },
+        {
+            "start": 821.8,
+            "end": 823.6,
+            "text": " we are going to basically represent"
+        },
+        {
+            "start": 823.6,
+            "end": 825.1,
+            "text": " this entire graph"
+        },
+        {
+            "start": 825.1,
+            "end": 827.8,
+            "text": " in the form of an adjacency list"
+        },
+        {
+            "start": 827.8,
+            "end": 830.4,
+            "text": " so as far as our information of our flights"
+        },
+        {
+            "start": 830.4,
+            "end": 832.4,
+            "text": " we can write the entire information"
+        },
+        {
+            "start": 832.4,
+            "end": 834.4,
+            "text": " so that we can simplify the code"
+        },
+        {
+            "start": 834.5,
+            "end": 837.1,
+            "text": " we will create an adjacency list in the form of an adjacency list"
+        },
+        {
+            "start": 837.1,
+            "end": 839.5,
+            "text": " so let me quickly write the logic for that"
+        },
+        {
+            "start": 839.5,
+            "end": 842.3,
+            "text": " basically we have the n values given in our question"
+        },
+        {
+            "start": 842.3,
+            "end": 843.6,
+            "text": " which is the total number of vertices"
+        },
+        {
+            "start": 843.6,
+            "end": 845.4,
+            "text": " we have the information given for flight"
+        },
+        {
+            "start": 845.4,
+            "end": 846.6999999999999,
+            "text": " we will convert this information"
+        },
+        {
+            "start": 846.6999999999999,
+            "end": 849.0,
+            "text": " once again we will convert our adjacency list"
+        },
+        {
+            "start": 849.0,
+            "end": 850.1999999999999,
+            "text": " how we will convert"
+        },
+        {
+            "start": 850.1999999999999,
+            "end": 852.6,
+            "text": " we will take a vector of"
+        },
+        {
+            "start": 853.1,
+            "end": 854.1999999999999,
+            "text": " pair of"
+        },
+        {
+            "start": 855.1999999999999,
+            "end": 857.5,
+            "text": " integer and integer values"
+        },
+        {
+            "start": 857.5,
+            "end": 860.3,
+            "text": " and we will give this vector our graph"
+        },
+        {
+            "start": 860.3,
+            "end": 862.6,
+            "text": " so this vector will basically"
+        },
+        {
+            "start": 862.7,
+            "end": 864.4,
+            "text": " be of size n"
+        },
+        {
+            "start": 864.4,
+            "end": 867.0600000000001,
+            "text": " so in this we will convert each"
+        },
+        {
+            "start": 868.1,
+            "end": 870.1,
+            "text": " one to u"
+        },
+        {
+            "start": 870.1,
+            "end": 872.2,
+            "text": " which is connected with the vertices"
+        },
+        {
+            "start": 872.2,
+            "end": 873.9,
+            "text": " which is the vertex v key information"
+        },
+        {
+            "start": 873.9,
+            "end": 876.5,
+            "text": " and we will convert that edge weight information"
+        },
+        {
+            "start": 876.5,
+            "end": 878.0,
+            "text": " so to convert this"
+        },
+        {
+            "start": 878.0,
+            "end": 879.5,
+            "text": " let's traverse"
+        },
+        {
+            "start": 879.5,
+            "end": 881.7,
+            "text": " all of the edges"
+        },
+        {
+            "start": 881.7,
+            "end": 884.1,
+            "text": " so here we have the flight dot size"
+        },
+        {
+            "start": 884.1,
+            "end": 886.3000000000001,
+            "text": " which is the edge information stored in this"
+        },
+        {
+            "start": 886.7,
+            "end": 889.2,
+            "text": " and in the graph"
+        },
+        {
+            "start": 889.9,
+            "end": 891.0,
+            "text": " basically"
+        },
+        {
+            "start": 891.4,
+            "end": 892.4,
+            "text": " and first of all"
+        },
+        {
+            "start": 892.4,
+            "end": 893.7,
+            "text": " we will take our integer u"
+        },
+        {
+            "start": 893.7,
+            "end": 895.7,
+            "text": " integer v"
+        },
+        {
+            "start": 895.7,
+            "end": 898.2,
+            "text": " and integer weight information"
+        },
+        {
+            "start": 898.2,
+            "end": 899.6,
+            "text": " so in the flights"
+        },
+        {
+            "start": 899.6,
+            "end": 901.5,
+            "text": " index i comma zero"
+        },
+        {
+            "start": 901.5,
+            "end": 903.8,
+            "text": " we have our u key information"
+        },
+        {
+            "start": 903.8,
+            "end": 905.8,
+            "text": " this is already given in the question"
+        },
+        {
+            "start": 905.8,
+            "end": 908.4,
+            "text": " in the first index we have a v key information"
+        },
+        {
+            "start": 908.4,
+            "end": 911.4,
+            "text": " and in the second index we have a weight information"
+        },
+        {
+            "start": 911.4,
+            "end": 913.6,
+            "text": " and finally in the graph"
+        },
+        {
+            "start": 913.6,
+            "end": 914.8,
+            "text": " at index u"
+        },
+        {
+            "start": 914.8,
+            "end": 917.2,
+            "text": " we want to push back"
+        },
+        {
+            "start": 917.2,
+            "end": 918.4,
+            "text": " a new pair"
+        },
+        {
+            "start": 918.4,
+            "end": 920.5,
+            "text": " with value v and weight"
+        },
+        {
+            "start": 920.6,
+            "end": 921.7,
+            "text": " so for every q"
+        },
+        {
+            "start": 921.7,
+            "end": 923.1,
+            "text": " we insert the v and weight values"
+        },
+        {
+            "start": 923.1,
+            "end": 924.9,
+            "text": " in this way"
+        },
+        {
+            "start": 924.9,
+            "end": 927.4,
+            "text": " so this is basically how we build our graph"
+        },
+        {
+            "start": 927.4,
+            "end": 928.9,
+            "text": " in the form of edges in the list"
+        },
+        {
+            "start": 928.9,
+            "end": 930.6,
+            "text": " once we have a graph"
+        },
+        {
+            "start": 930.6,
+            "end": 933.0,
+            "text": " then our core code is the same code"
+        },
+        {
+            "start": 933.0,
+            "end": 935.1,
+            "text": " which we already have in this way"
+        },
+        {
+            "start": 935.1,
+            "end": 937.1,
+            "text": " now let's dry run this once"
+        },
+        {
+            "start": 937.1,
+            "end": 939.2,
+            "text": " this graph which we already have"
+        },
+        {
+            "start": 939.2,
+            "end": 941.8,
+            "text": " first of all we will create a q"
+        },
+        {
+            "start": 941.8,
+            "end": 942.7,
+            "text": " so in this way"
+        },
+        {
+            "start": 942.7,
+            "end": 943.9,
+            "text": " we have a normal q"
+        },
+        {
+            "start": 943.9,
+            "end": 945.4,
+            "text": " this is not a priority q"
+        },
+        {
+            "start": 945.4,
+            "end": 948.7,
+            "text": " and in this we will also have a distance matrix"
+        },
+        {
+            "start": 948.8000000000001,
+            "end": 950.3000000000001,
+            "text": " so for all elements"
+        },
+        {
+            "start": 950.3000000000001,
+            "end": 952.5,
+            "text": " i.e. 0, 1, 2 and 3"
+        },
+        {
+            "start": 952.5,
+            "end": 954.5,
+            "text": " we have the distance matrix"
+        },
+        {
+            "start": 954.5,
+            "end": 955.76,
+            "text": " and the stored"
+        },
+        {
+            "start": 955.76,
+            "end": 957.6,
+            "text": " initially all elements"
+        },
+        {
+            "start": 957.6,
+            "end": 958.3000000000001,
+            "text": " will be distance"
+        },
+        {
+            "start": 958.3000000000001,
+            "end": 959.1,
+            "text": " infinity"
+        },
+        {
+            "start": 959.1,
+            "end": 962.6,
+            "text": " which we will basically initialize with integer max"
+        },
+        {
+            "start": 963.7,
+            "end": 965.6,
+            "text": " we will start with our source"
+        },
+        {
+            "start": 965.6,
+            "end": 967.1,
+            "text": " we already have a question given"
+        },
+        {
+            "start": 967.1,
+            "end": 968.9000000000001,
+            "text": " what is our source and destination"
+        },
+        {
+            "start": 968.9000000000001,
+            "end": 970.6,
+            "text": " so this will be the source value"
+        },
+        {
+            "start": 970.6,
+            "end": 972.4000000000001,
+            "text": " for source we will start"
+        },
+        {
+            "start": 972.4000000000001,
+            "end": 974.6,
+            "text": " so we will push the source"
+        },
+        {
+            "start": 974.6,
+            "end": 976.4000000000001,
+            "text": " and push the source distance"
+        },
+        {
+            "start": 976.4000000000001,
+            "end": 977.8000000000001,
+            "text": " which is equal to zero value"
+        },
+        {
+            "start": 977.9,
+            "end": 979.9,
+            "text": " and number of stops will push"
+        },
+        {
+            "start": 979.9,
+            "end": 981.1999999999999,
+            "text": " which is equal to minus 1"
+        },
+        {
+            "start": 981.1999999999999,
+            "end": 982.4,
+            "text": " so we have here"
+        },
+        {
+            "start": 982.4,
+            "end": 983.5999999999999,
+            "text": " we are pushing the node"
+        },
+        {
+            "start": 983.5999999999999,
+            "end": 984.8,
+            "text": " we are pushing the weight"
+        },
+        {
+            "start": 984.8,
+            "end": 987.0999999999999,
+            "text": " and we are also pushing the stops"
+        },
+        {
+            "start": 987.0999999999999,
+            "end": 988.5999999999999,
+            "text": " we are pushing the stops"
+        },
+        {
+            "start": 988.5999999999999,
+            "end": 989.5999999999999,
+            "text": " in the value of k"
+        },
+        {
+            "start": 989.5999999999999,
+            "end": 992.0999999999999,
+            "text": " we already have k is equal to 1"
+        },
+        {
+            "start": 992.0999999999999,
+            "end": 994.6999999999999,
+            "text": " and initially the source will be distance"
+        },
+        {
+            "start": 994.6999999999999,
+            "end": 996.6999999999999,
+            "text": " that will be equal to zero"
+        },
+        {
+            "start": 997.5,
+            "end": 999.9,
+            "text": " then we will start popping the elements"
+        },
+        {
+            "start": 999.9,
+            "end": 1000.8,
+            "text": " from the queue"
+        },
+        {
+            "start": 1000.8,
+            "end": 1003.0,
+            "text": " so first we will pop the zero"
+        },
+        {
+            "start": 1003.0,
+            "end": 1003.9,
+            "text": " and for zero"
+        },
+        {
+            "start": 1003.9,
+            "end": 1006.5,
+            "text": " we will analyze all the neighbors"
+        },
+        {
+            "start": 1006.6,
+            "end": 1007.9,
+            "text": " so who are the neighbors"
+        },
+        {
+            "start": 1007.9,
+            "end": 1009.2,
+            "text": " we will have only one edge"
+        },
+        {
+            "start": 1009.2,
+            "end": 1010.2,
+            "text": " which is equal to 1"
+        },
+        {
+            "start": 1010.2,
+            "end": 1011.2,
+            "text": " so we will process this edge"
+        },
+        {
+            "start": 1011.2,
+            "end": 1012.2,
+            "text": " so we will process this edge"
+        },
+        {
+            "start": 1012.2,
+            "end": 1013.2,
+            "text": " so we will process this neighbor"
+        },
+        {
+            "start": 1013.2,
+            "end": 1015.9,
+            "text": " so we will already have 1 distance"
+        },
+        {
+            "start": 1015.9,
+            "end": 1017.9,
+            "text": " so we have 1 distance infinity"
+        },
+        {
+            "start": 1017.9,
+            "end": 1019.4,
+            "text": " so we will have 1 distance infinity"
+        },
+        {
+            "start": 1019.4,
+            "end": 1020.4,
+            "text": " so what is the distance from zero"
+        },
+        {
+            "start": 1020.4,
+            "end": 1022.3,
+            "text": " this distance is 100"
+        },
+        {
+            "start": 1022.3,
+            "end": 1024.1,
+            "text": " so this small distance is definitely"
+        },
+        {
+            "start": 1024.1,
+            "end": 1025.6,
+            "text": " this is a smaller path"
+        },
+        {
+            "start": 1025.6,
+            "end": 1028.8,
+            "text": " and what is the number of stops valid"
+        },
+        {
+            "start": 1028.8,
+            "end": 1030.4,
+            "text": " so this is a valid path"
+        },
+        {
+            "start": 1030.4,
+            "end": 1033.1,
+            "text": " so the stops from zero were minus 1"
+        },
+        {
+            "start": 1033.1999999999998,
+            "end": 1036.1999999999998,
+            "text": " if we consider this edge"
+        },
+        {
+            "start": 1036.1999999999998,
+            "end": 1038.6999999999998,
+            "text": " we consider it as 1 to the edge"
+        },
+        {
+            "start": 1038.6999999999998,
+            "end": 1040.5,
+            "text": " we consider it as 100 to the edge"
+        },
+        {
+            "start": 1040.5,
+            "end": 1042.5,
+            "text": " so here the stops were minus 1"
+        },
+        {
+            "start": 1042.5,
+            "end": 1045.5,
+            "text": " if we have another vertex"
+        },
+        {
+            "start": 1045.5,
+            "end": 1046.6999999999998,
+            "text": " then we will have the stops from here"
+        },
+        {
+            "start": 1046.6999999999998,
+            "end": 1048.1999999999998,
+            "text": " and we will have the stops from here"
+        },
+        {
+            "start": 1048.1999999999998,
+            "end": 1050.3999999999999,
+            "text": " that is, we will add 1 in minus 1"
+        },
+        {
+            "start": 1050.3999999999999,
+            "end": 1052.6999999999998,
+            "text": " so this zero is less than equal to 1"
+        },
+        {
+            "start": 1052.6999999999998,
+            "end": 1055.0,
+            "text": " this zero is less than equal to the k value"
+        },
+        {
+            "start": 1055.0,
+            "end": 1055.8,
+            "text": " definitely yes"
+        },
+        {
+            "start": 1055.8,
+            "end": 1058.3999999999999,
+            "text": " that is, this is a valid path"
+        },
+        {
+            "start": 1058.3999999999999,
+            "end": 1060.1,
+            "text": " so we can include 1"
+        },
+        {
+            "start": 1060.1,
+            "end": 1062.0,
+            "text": " because we will have 1 in the queue"
+        },
+        {
+            "start": 1062.1,
+            "end": 1063.3,
+            "text": " so we will have 1 in the queue"
+        },
+        {
+            "start": 1063.3,
+            "end": 1065.4,
+            "text": " how much weight will be, or how much cost will be"
+        },
+        {
+            "start": 1065.4,
+            "end": 1066.7,
+            "text": " its distance basically"
+        },
+        {
+            "start": 1066.7,
+            "end": 1069.3,
+            "text": " so until 1 distance is going to be 100"
+        },
+        {
+            "start": 1069.3,
+            "end": 1071.3,
+            "text": " and how many stops are zero stops"
+        },
+        {
+            "start": 1071.3,
+            "end": 1075.1,
+            "text": " so here 1 distance will be updated"
+        },
+        {
+            "start": 1075.1,
+            "end": 1077.6,
+            "text": " to 100 value"
+        },
+        {
+            "start": 1077.6,
+            "end": 1079.1,
+            "text": " then next"
+        },
+        {
+            "start": 1079.1,
+            "end": 1081.4,
+            "text": " we will pop up from our queue"
+        },
+        {
+            "start": 1081.4,
+            "end": 1083.4,
+            "text": " 1 will pop up"
+        },
+        {
+            "start": 1083.4,
+            "end": 1085.9,
+            "text": " so until now we have vertex"
+        },
+        {
+            "start": 1085.9,
+            "end": 1086.5,
+            "text": " 1"
+        },
+        {
+            "start": 1086.5,
+            "end": 1089.9,
+            "text": " until 1 distance is already 100 equal to 0 stops"
+        },
+        {
+            "start": 1090.0,
+            "end": 1092.2,
+            "text": " now we will process all the neighbors"
+        },
+        {
+            "start": 1092.2,
+            "end": 1093.3000000000002,
+            "text": " 1 is 2 neighbors"
+        },
+        {
+            "start": 1093.3000000000002,
+            "end": 1094.3000000000002,
+            "text": " 2 and 3"
+        },
+        {
+            "start": 1094.3000000000002,
+            "end": 1096.0,
+            "text": " so first of all let's look at 2"
+        },
+        {
+            "start": 1096.0,
+            "end": 1098.2,
+            "text": " 2 is already passed"
+        },
+        {
+            "start": 1098.2,
+            "end": 1099.2,
+            "text": " it is equal to infinity"
+        },
+        {
+            "start": 1099.2,
+            "end": 1101.3000000000002,
+            "text": " meaning no valid path exists"
+        },
+        {
+            "start": 1101.3000000000002,
+            "end": 1103.8000000000002,
+            "text": " so let's see if 1 can go to 2"
+        },
+        {
+            "start": 1103.8000000000002,
+            "end": 1106.0,
+            "text": " so how many stops are already"
+        },
+        {
+            "start": 1106.0,
+            "end": 1107.1000000000001,
+            "text": " zero stops"
+        },
+        {
+            "start": 1107.1000000000001,
+            "end": 1109.0,
+            "text": " if we reach 2 then how many stops will be"
+        },
+        {
+            "start": 1109.0,
+            "end": 1110.0,
+            "text": " 0 plus 1"
+        },
+        {
+            "start": 1111.0,
+            "end": 1113.2,
+            "text": " so if we go to 2"
+        },
+        {
+            "start": 1113.2,
+            "end": 1114.9,
+            "text": " via this edge 100"
+        },
+        {
+            "start": 1114.9,
+            "end": 1116.1000000000001,
+            "text": " so how many stops will be passed"
+        },
+        {
+            "start": 1116.1000000000001,
+            "end": 1118.0,
+            "text": " we will add another stop in 0"
+        },
+        {
+            "start": 1118.0,
+            "end": 1119.5,
+            "text": " is this value less than equal to k"
+        },
+        {
+            "start": 1119.6,
+            "end": 1121.1,
+            "text": " so yes this is less than equal to k"
+        },
+        {
+            "start": 1121.1,
+            "end": 1123.6,
+            "text": " meaning here is a valid path"
+        },
+        {
+            "start": 1123.6,
+            "end": 1125.2,
+            "text": " so it means 2 can go to 2"
+        },
+        {
+            "start": 1125.2,
+            "end": 1126.8,
+            "text": " and what will be the total cost of 2"
+        },
+        {
+            "start": 1126.8,
+            "end": 1128.4,
+            "text": " it will be 100 plus 100"
+        },
+        {
+            "start": 1128.4,
+            "end": 1129.4,
+            "text": " 200"
+        },
+        {
+            "start": 1129.4,
+            "end": 1131.4,
+            "text": " so we will update the cost of 2"
+        },
+        {
+            "start": 1131.4,
+            "end": 1132.9,
+            "text": " which will be equal to 200"
+        },
+        {
+            "start": 1132.9,
+            "end": 1135.6,
+            "text": " and we will add 2 with the cost of 200"
+        },
+        {
+            "start": 1135.6,
+            "end": 1136.9,
+            "text": " and how many valid stops"
+        },
+        {
+            "start": 1136.9,
+            "end": 1138.1,
+            "text": " 1 valid stop"
+        },
+        {
+            "start": 1138.1,
+            "end": 1140.4,
+            "text": " and then we will process the second neighbor"
+        },
+        {
+            "start": 1140.4,
+            "end": 1141.4,
+            "text": " which is 3"
+        },
+        {
+            "start": 1141.4,
+            "end": 1144.4,
+            "text": " now 3 is this valid path"
+        },
+        {
+            "start": 1144.4,
+            "end": 1145.4,
+            "text": " 3 is already passed"
+        },
+        {
+            "start": 1145.4,
+            "end": 1146.7,
+            "text": " to a distance calculated"
+        },
+        {
+            "start": 1146.7,
+            "end": 1147.7,
+            "text": " which is infinity"
+        },
+        {
+            "start": 1147.8,
+            "end": 1150.1000000000001,
+            "text": " so definitely this path is our smaller path"
+        },
+        {
+            "start": 1150.1000000000001,
+            "end": 1151.1000000000001,
+            "text": " but what is this valid"
+        },
+        {
+            "start": 1151.1000000000001,
+            "end": 1153.6000000000001,
+            "text": " so how many stops are there"
+        },
+        {
+            "start": 1153.6000000000001,
+            "end": 1154.6000000000001,
+            "text": " 1 from 1"
+        },
+        {
+            "start": 1154.6000000000001,
+            "end": 1156.6000000000001,
+            "text": " if we go to 3"
+        },
+        {
+            "start": 1156.6000000000001,
+            "end": 1157.6000000000001,
+            "text": " so how many stops will be passed"
+        },
+        {
+            "start": 1157.6000000000001,
+            "end": 1158.3,
+            "text": " 0 plus 1"
+        },
+        {
+            "start": 1158.3,
+            "end": 1159.4,
+            "text": " is this less than equal to k"
+        },
+        {
+            "start": 1159.4,
+            "end": 1160.9,
+            "text": " yes this is less than equal to k"
+        },
+        {
+            "start": 1160.9,
+            "end": 1163.3,
+            "text": " meaning this path is also a valid path"
+        },
+        {
+            "start": 1163.3,
+            "end": 1165.6000000000001,
+            "text": " so we will update the distance of 3"
+        },
+        {
+            "start": 1165.6000000000001,
+            "end": 1167.3,
+            "text": " and this value will be equal to"
+        },
+        {
+            "start": 1167.3,
+            "end": 1168.4,
+            "text": " 700"
+        },
+        {
+            "start": 1168.4,
+            "end": 1169.6000000000001,
+            "text": " this 100 cost"
+        },
+        {
+            "start": 1169.6000000000001,
+            "end": 1171.0,
+            "text": " plus 600 cost"
+        },
+        {
+            "start": 1171.0,
+            "end": 1172.7,
+            "text": " so we will add 700"
+        },
+        {
+            "start": 1172.7,
+            "end": 1174.3,
+            "text": " and we will push this into the QK"
+        },
+        {
+            "start": 1174.3,
+            "end": 1175.7,
+            "text": " we will add 3"
+        },
+        {
+            "start": 1175.7,
+            "end": 1177.2,
+            "text": " we will add 700"
+        },
+        {
+            "start": 1177.3,
+            "end": 1178.5,
+            "text": " and how many stops"
+        },
+        {
+            "start": 1178.5,
+            "end": 1179.1000000000001,
+            "text": " 1"
+        },
+        {
+            "start": 1179.1000000000001,
+            "end": 1180.1000000000001,
+            "text": " number of stops"
+        },
+        {
+            "start": 1180.1000000000001,
+            "end": 1183.1000000000001,
+            "text": " so we have processed all the neighbors"
+        },
+        {
+            "start": 1183.1000000000001,
+            "end": 1186.1000000000001,
+            "text": " then we will pop up from Q"
+        },
+        {
+            "start": 1186.1000000000001,
+            "end": 1187.1000000000001,
+            "text": " next element"
+        },
+        {
+            "start": 1187.1000000000001,
+            "end": 1188.6000000000001,
+            "text": " next element will pop up"
+        },
+        {
+            "start": 1188.6000000000001,
+            "end": 1189.9,
+            "text": " so we will have 2 pop up"
+        },
+        {
+            "start": 1189.9,
+            "end": 1191.3,
+            "text": " this is a priority Q"
+        },
+        {
+            "start": 1191.3,
+            "end": 1192.6000000000001,
+            "text": " there is a normal Q"
+        },
+        {
+            "start": 1192.6000000000001,
+            "end": 1193.9,
+            "text": " which will go first"
+        },
+        {
+            "start": 1193.9,
+            "end": 1196.7,
+            "text": " but the extra is still going to apply"
+        },
+        {
+            "start": 1196.7,
+            "end": 1197.7,
+            "text": " so internally"
+        },
+        {
+            "start": 1197.7,
+            "end": 1199.0,
+            "text": " QK is going to be sorting"
+        },
+        {
+            "start": 1199.0,
+            "end": 1199.8,
+            "text": " but this way"
+        },
+        {
+            "start": 1199.8,
+            "end": 1202.3,
+            "text": " we are not modifying any sorting"
+        },
+        {
+            "start": 1202.3,
+            "end": 1205.1000000000001,
+            "text": " next we are going to pop this particular element"
+        },
+        {
+            "start": 1205.1000000000001,
+            "end": 1206.5,
+            "text": " meaning we have popped 2"
+        },
+        {
+            "start": 1207.1,
+            "end": 1207.9,
+            "text": " 2"
+        },
+        {
+            "start": 1207.9,
+            "end": 1209.1,
+            "text": " now the distance is 200"
+        },
+        {
+            "start": 1209.1,
+            "end": 1211.3,
+            "text": " and the stops are equal"
+        },
+        {
+            "start": 1211.3,
+            "end": 1212.7,
+            "text": " now let's look at 2 neighbors"
+        },
+        {
+            "start": 1212.7,
+            "end": 1213.9,
+            "text": " 2 is 2 neighbors"
+        },
+        {
+            "start": 1213.9,
+            "end": 1215.5,
+            "text": " 2 is 1 neighbor is 0"
+        },
+        {
+            "start": 1215.5,
+            "end": 1217.0,
+            "text": " and 1 neighbor is 3"
+        },
+        {
+            "start": 1217.0,
+            "end": 1218.3,
+            "text": " let's first look at the 0"
+        },
+        {
+            "start": 1218.3,
+            "end": 1221.3,
+            "text": " if we go through 2 to 0"
+        },
+        {
+            "start": 1221.3,
+            "end": 1222.6,
+            "text": " so what is the cost of 2 to 0?"
+        },
+        {
+            "start": 1222.6,
+            "end": 1224.0,
+            "text": " 2 to 0 is 200"
+        },
+        {
+            "start": 1224.0,
+            "end": 1226.0,
+            "text": " that is this path is 200"
+        },
+        {
+            "start": 1226.0,
+            "end": 1227.3,
+            "text": " this cost is 200"
+        },
+        {
+            "start": 1227.3,
+            "end": 1229.3,
+            "text": " if we go through 200 costs"
+        },
+        {
+            "start": 1229.3,
+            "end": 1230.8,
+            "text": " after 1 more 100 costs"
+        },
+        {
+            "start": 1230.8,
+            "end": 1233.8,
+            "text": " then the total cost will be 300"
+        },
+        {
+            "start": 1233.8,
+            "end": 1235.0,
+            "text": " but the 0 to 0"
+        },
+        {
+            "start": 1235.1,
+            "end": 1236.8,
+            "text": " we already have a steep path"
+        },
+        {
+            "start": 1236.8,
+            "end": 1238.1,
+            "text": " which we are looking for"
+        },
+        {
+            "start": 1238.1,
+            "end": 1240.1,
+            "text": " so we will not go from 300 to 0 to 0"
+        },
+        {
+            "start": 1240.1,
+            "end": 1243.1,
+            "text": " so this is not something that we have to process"
+        },
+        {
+            "start": 1243.1,
+            "end": 1245.1,
+            "text": " that is here there is no relaxation"
+        },
+        {
+            "start": 1245.1,
+            "end": 1247.1,
+            "text": " we will talk about 2 to 2 neighbor"
+        },
+        {
+            "start": 1247.1,
+            "end": 1248.3,
+            "text": " 2 to 2 neighbor is 3"
+        },
+        {
+            "start": 1248.3,
+            "end": 1251.1,
+            "text": " so the 3 has already cost of 700"
+        },
+        {
+            "start": 1251.1,
+            "end": 1252.6,
+            "text": " if we go through 2 to 2"
+        },
+        {
+            "start": 1252.6,
+            "end": 1254.1,
+            "text": " the cost of 2 is 200"
+        },
+        {
+            "start": 1254.1,
+            "end": 1255.7,
+            "text": " and if we go through this path"
+        },
+        {
+            "start": 1255.7,
+            "end": 1256.9,
+            "text": " then 200 plus 200"
+        },
+        {
+            "start": 1256.9,
+            "end": 1258.5,
+            "text": " that means 400 will be total"
+        },
+        {
+            "start": 1258.5,
+            "end": 1260.8,
+            "text": " so 400 is 700 to 0"
+        },
+        {
+            "start": 1260.8,
+            "end": 1263.3,
+            "text": " that is, we can work with the edge relaxation"
+        },
+        {
+            "start": 1263.3999999999999,
+            "end": 1265.2,
+            "text": " if we only want to see the cost"
+        },
+        {
+            "start": 1265.2,
+            "end": 1269.2,
+            "text": " this is definitely a way to go through 3"
+        },
+        {
+            "start": 1269.2,
+            "end": 1271.2,
+            "text": " but is this a valid path"
+        },
+        {
+            "start": 1271.2,
+            "end": 1272.2,
+            "text": " for valid path"
+        },
+        {
+            "start": 1272.2,
+            "end": 1273.7,
+            "text": " we have to look at number of stops"
+        },
+        {
+            "start": 1273.7,
+            "end": 1275.2,
+            "text": " 2 is stops 1"
+        },
+        {
+            "start": 1275.2,
+            "end": 1278.2,
+            "text": " if we go further"
+        },
+        {
+            "start": 1278.2,
+            "end": 1279.3,
+            "text": " so what is 1 plus 1"
+        },
+        {
+            "start": 1279.3,
+            "end": 1280.3999999999999,
+            "text": " less than equal to k"
+        },
+        {
+            "start": 1280.3999999999999,
+            "end": 1281.3999999999999,
+            "text": " what is the value of k?"
+        },
+        {
+            "start": 1281.3999999999999,
+            "end": 1282.3999999999999,
+            "text": " 1 k equal"
+        },
+        {
+            "start": 1282.3999999999999,
+            "end": 1283.8999999999999,
+            "text": " number of stops 2 will be"
+        },
+        {
+            "start": 1283.8999999999999,
+            "end": 1286.3999999999999,
+            "text": " which is not less than equal to k"
+        },
+        {
+            "start": 1286.3999999999999,
+            "end": 1289.3999999999999,
+            "text": " which means this is not a valid path"
+        },
+        {
+            "start": 1289.3999999999999,
+            "end": 1292.1,
+            "text": " this path is going from here"
+        },
+        {
+            "start": 1292.1999999999998,
+            "end": 1293.6999999999998,
+            "text": " this is not a valid path"
+        },
+        {
+            "start": 1293.6999999999998,
+            "end": 1295.8999999999999,
+            "text": " so we cannot include this path"
+        },
+        {
+            "start": 1295.8999999999999,
+            "end": 1297.8999999999999,
+            "text": " even though this is a cheap path"
+        },
+        {
+            "start": 1297.8999999999999,
+            "end": 1299.5,
+            "text": " it is a cost of 400"
+        },
+        {
+            "start": 1299.5,
+            "end": 1301.3999999999999,
+            "text": " but we will not include this"
+        },
+        {
+            "start": 1301.3999999999999,
+            "end": 1303.8999999999999,
+            "text": " because of the stops condition"
+        },
+        {
+            "start": 1303.8999999999999,
+            "end": 1304.8999999999999,
+            "text": " because of which"
+        },
+        {
+            "start": 1304.8999999999999,
+            "end": 1307.8999999999999,
+            "text": " we will not process this neighbor"
+        },
+        {
+            "start": 1307.8999999999999,
+            "end": 1310.6999999999998,
+            "text": " after that 2 to 2 we have processed all the neighbors"
+        },
+        {
+            "start": 1310.6999999999998,
+            "end": 1312.5,
+            "text": " next thing that we are going to do"
+        },
+        {
+            "start": 1312.5,
+            "end": 1313.6999999999998,
+            "text": " is process 3"
+        },
+        {
+            "start": 1313.6999999999998,
+            "end": 1315.6999999999998,
+            "text": " we will pop 3"
+        },
+        {
+            "start": 1315.6999999999998,
+            "end": 1317.6999999999998,
+            "text": " we will process all the neighbors"
+        },
+        {
+            "start": 1317.6999999999998,
+            "end": 1319.5,
+            "text": " so 3 has no neighbor"
+        },
+        {
+            "start": 1319.5,
+            "end": 1321.6999999999998,
+            "text": " so our queue will finally be empty"
+        },
+        {
+            "start": 1321.8,
+            "end": 1323.1000000000001,
+            "text": " and at the end we have"
+        },
+        {
+            "start": 1323.1000000000001,
+            "end": 1325.6000000000001,
+            "text": " all these distances will be calculated"
+        },
+        {
+            "start": 1325.6000000000001,
+            "end": 1327.6000000000001,
+            "text": " if our destination is 3"
+        },
+        {
+            "start": 1327.6000000000001,
+            "end": 1329.1000000000001,
+            "text": " then what is the distance of 3"
+        },
+        {
+            "start": 1329.1000000000001,
+            "end": 1331.4,
+            "text": " 3 distance is equal to 700"
+        },
+        {
+            "start": 1331.4,
+            "end": 1333.4,
+            "text": " so finally our answer will be value"
+        },
+        {
+            "start": 1333.4,
+            "end": 1334.6000000000001,
+            "text": " 700 k"
+        },
+        {
+            "start": 1334.6000000000001,
+            "end": 1337.0,
+            "text": " so whatever our modified BFS code"
+        },
+        {
+            "start": 1337.0,
+            "end": 1338.3,
+            "text": " when we will dry it"
+        },
+        {
+            "start": 1338.3,
+            "end": 1340.3,
+            "text": " then it will work in this way"
+        },
+        {
+            "start": 1340.3,
+            "end": 1342.6000000000001,
+            "text": " and it is going to give us the final answer"
+        },
+        {
+            "start": 1342.6000000000001,
+            "end": 1344.1000000000001,
+            "text": " how will we get the final answer?"
+        },
+        {
+            "start": 1344.1000000000001,
+            "end": 1345.1000000000001,
+            "text": " for the final answer"
+        },
+        {
+            "start": 1345.1000000000001,
+            "end": 1346.8,
+            "text": " whatever our distance vector"
+        },
+        {
+            "start": 1346.8,
+            "end": 1349.5,
+            "text": " we will check our destination value"
+        },
+        {
+            "start": 1349.5,
+            "end": 1351.1000000000001,
+            "text": " which is basically this value"
+        },
+        {
+            "start": 1351.1999999999998,
+            "end": 1352.6999999999998,
+            "text": " so this can be the case"
+        },
+        {
+            "start": 1352.6999999999998,
+            "end": 1354.8999999999999,
+            "text": " that the cheapest flight within k stops"
+        },
+        {
+            "start": 1354.8999999999999,
+            "end": 1355.8999999999999,
+            "text": " does not exist"
+        },
+        {
+            "start": 1356.5,
+            "end": 1357.5,
+            "text": " let's suppose"
+        },
+        {
+            "start": 1357.5,
+            "end": 1359.3,
+            "text": " if we have this graph given"
+        },
+        {
+            "start": 1359.3,
+            "end": 1360.6999999999998,
+            "text": " where we have this zero"
+        },
+        {
+            "start": 1360.6999999999998,
+            "end": 1361.6999999999998,
+            "text": " we have 1"
+        },
+        {
+            "start": 1361.6999999999998,
+            "end": 1362.6999999999998,
+            "text": " we have 2"
+        },
+        {
+            "start": 1362.6999999999998,
+            "end": 1364.1,
+            "text": " and this is the path"
+        },
+        {
+            "start": 1364.1,
+            "end": 1365.6999999999998,
+            "text": " and the value of k is zero"
+        },
+        {
+            "start": 1365.6999999999998,
+            "end": 1367.6999999999998,
+            "text": " and this source is this destination"
+        },
+        {
+            "start": 1367.6999999999998,
+            "end": 1369.1999999999998,
+            "text": " so the source destination"
+        },
+        {
+            "start": 1369.1999999999998,
+            "end": 1371.8999999999999,
+            "text": " is not possible even within zero stops"
+        },
+        {
+            "start": 1371.8999999999999,
+            "end": 1372.6999999999998,
+            "text": " so in this case"
+        },
+        {
+            "start": 1372.6999999999998,
+            "end": 1375.6999999999998,
+            "text": " our answer will be equal to minus 1"
+        },
+        {
+            "start": 1375.6999999999998,
+            "end": 1377.8999999999999,
+            "text": " so if this case"
+        },
+        {
+            "start": 1377.8999999999999,
+            "end": 1380.8999999999999,
+            "text": " so if we will run our modified BFS"
+        },
+        {
+            "start": 1381.0,
+            "end": 1382.5,
+            "text": " then we will reach to 2"
+        },
+        {
+            "start": 1382.5,
+            "end": 1383.5,
+            "text": " which means"
+        },
+        {
+            "start": 1383.5,
+            "end": 1384.5,
+            "text": " what will happen for 2"
+        },
+        {
+            "start": 1384.5,
+            "end": 1385.3000000000002,
+            "text": " for 2"
+        },
+        {
+            "start": 1385.3000000000002,
+            "end": 1386.3000000000002,
+            "text": " the initial value"
+        },
+        {
+            "start": 1386.3000000000002,
+            "end": 1387.5,
+            "text": " which we will initialize"
+        },
+        {
+            "start": 1387.5,
+            "end": 1389.3000000000002,
+            "text": " distance will be integer max value"
+        },
+        {
+            "start": 1389.3000000000002,
+            "end": 1390.3000000000002,
+            "text": " infinity value"
+        },
+        {
+            "start": 1390.3000000000002,
+            "end": 1392.3000000000002,
+            "text": " so the value of the distance will be"
+        },
+        {
+            "start": 1392.3000000000002,
+            "end": 1393.5,
+            "text": " so we have to check"
+        },
+        {
+            "start": 1393.5,
+            "end": 1395.3000000000002,
+            "text": " if a valid path exists"
+        },
+        {
+            "start": 1395.3000000000002,
+            "end": 1396.3000000000002,
+            "text": " or not"
+        },
+        {
+            "start": 1396.3000000000002,
+            "end": 1397.3000000000002,
+            "text": " so"
+        },
+        {
+            "start": 1398.3000000000002,
+            "end": 1399.9,
+            "text": " the question is not necessary"
+        },
+        {
+            "start": 1399.9,
+            "end": 1401.9,
+            "text": " that if a valid distance exists"
+        },
+        {
+            "start": 1401.9,
+            "end": 1403.5,
+            "text": " then we will check"
+        },
+        {
+            "start": 1403.5,
+            "end": 1405.5,
+            "text": " if this value"
+        },
+        {
+            "start": 1405.5,
+            "end": 1407.9,
+            "text": " is equal to integer max"
+        },
+        {
+            "start": 1407.9,
+            "end": 1409.7,
+            "text": " that means if this is equal to infinity"
+        },
+        {
+            "start": 1409.7,
+            "end": 1411.9,
+            "text": " then we have to return minus 1"
+        },
+        {
+            "start": 1411.9,
+            "end": 1413.3,
+            "text": " or else in the case"
+        },
+        {
+            "start": 1413.3,
+            "end": 1415.1000000000001,
+            "text": " we will return the distance of"
+        },
+        {
+            "start": 1415.1000000000001,
+            "end": 1416.3,
+            "text": " destination value"
+        },
+        {
+            "start": 1416.3,
+            "end": 1418.3,
+            "text": " as the answer"
+        },
+        {
+            "start": 1418.3,
+            "end": 1420.5,
+            "text": " so this is how we are going to return"
+        },
+        {
+            "start": 1420.5,
+            "end": 1421.5,
+            "text": " the answer at the end"
+        },
+        {
+            "start": 1421.5,
+            "end": 1423.5,
+            "text": " so let's convert this entire logic"
+        },
+        {
+            "start": 1423.5,
+            "end": 1424.9,
+            "text": " along with this information"
+        },
+        {
+            "start": 1424.9,
+            "end": 1426.1000000000001,
+            "text": " into a C plus code"
+        },
+        {
+            "start": 1426.1000000000001,
+            "end": 1427.1000000000001,
+            "text": " so for the code"
+        },
+        {
+            "start": 1427.1000000000001,
+            "end": 1429.1000000000001,
+            "text": " we have already created a graph"
+        },
+        {
+            "start": 1429.1000000000001,
+            "end": 1429.9,
+            "text": " after that"
+        },
+        {
+            "start": 1429.9,
+            "end": 1431.7,
+            "text": " we will write the code of our modified BFS"
+        },
+        {
+            "start": 1431.7,
+            "end": 1434.7,
+            "text": " which first we are going to need a Q"
+        },
+        {
+            "start": 1434.7,
+            "end": 1437.1000000000001,
+            "text": " because we have to store 3 values"
+        },
+        {
+            "start": 1437.1000000000001,
+            "end": 1438.9,
+            "text": " so we will store 3 values"
+        },
+        {
+            "start": 1438.9,
+            "end": 1440.7,
+            "text": " in the form of pair"
+        },
+        {
+            "start": 1440.7,
+            "end": 1442.7,
+            "text": " of pair and integer"
+        },
+        {
+            "start": 1442.7,
+            "end": 1445.1000000000001,
+            "text": " so we have a pair"
+        },
+        {
+            "start": 1445.1000000000001,
+            "end": 1446.9,
+            "text": " which we have integer"
+        },
+        {
+            "start": 1446.9,
+            "end": 1448.5,
+            "text": " so we have a pair"
+        },
+        {
+            "start": 1448.5,
+            "end": 1451.1000000000001,
+            "text": " which we have a integer value"
+        },
+        {
+            "start": 1451.1000000000001,
+            "end": 1451.9,
+            "text": " and a more"
+        },
+        {
+            "start": 1451.9,
+            "end": 1453.9,
+            "text": " another pair value"
+        },
+        {
+            "start": 1453.9,
+            "end": 1457.1000000000001,
+            "text": " so we will have our normal Q"
+        },
+        {
+            "start": 1457.1000000000001,
+            "end": 1458.1000000000001,
+            "text": " so basically"
+        },
+        {
+            "start": 1458.1000000000001,
+            "end": 1461.1000000000001,
+            "text": " we will store the first value of the node"
+        },
+        {
+            "start": 1461.1000000000001,
+            "end": 1463.7,
+            "text": " and we can store the pairs"
+        },
+        {
+            "start": 1463.7,
+            "end": 1465.1000000000001,
+            "text": " in which we have to go to the node"
+        },
+        {
+            "start": 1465.1000000000001,
+            "end": 1466.1000000000001,
+            "text": " and what cost"
+        },
+        {
+            "start": 1466.1000000000001,
+            "end": 1467.1000000000001,
+            "text": " and with that"
+        },
+        {
+            "start": 1467.1,
+            "end": 1468.8999999999999,
+            "text": " we will store the total number of stops"
+        },
+        {
+            "start": 1468.8999999999999,
+            "end": 1470.8999999999999,
+            "text": " so this is how we will store information"
+        },
+        {
+            "start": 1470.8999999999999,
+            "end": 1473.5,
+            "text": " so these two will be in the same pair"
+        },
+        {
+            "start": 1473.5,
+            "end": 1474.8999999999999,
+            "text": " so let's initialize"
+        },
+        {
+            "start": 1474.8999999999999,
+            "end": 1476.8999999999999,
+            "text": " let's create a distance vector"
+        },
+        {
+            "start": 1476.8999999999999,
+            "end": 1478.8999999999999,
+            "text": " let's create this"
+        },
+        {
+            "start": 1478.8999999999999,
+            "end": 1479.8999999999999,
+            "text": " integer type"
+        },
+        {
+            "start": 1479.8999999999999,
+            "end": 1481.6999999999998,
+            "text": " and let's name it a distance"
+        },
+        {
+            "start": 1481.6999999999998,
+            "end": 1483.3,
+            "text": " let's initialize this"
+        },
+        {
+            "start": 1483.3,
+            "end": 1485.3,
+            "text": " we have values"
+        },
+        {
+            "start": 1485.3,
+            "end": 1486.3,
+            "text": " with integer"
+        },
+        {
+            "start": 1486.3,
+            "end": 1488.3,
+            "text": " integer"
+        },
+        {
+            "start": 1488.3,
+            "end": 1489.3,
+            "text": " max"
+        },
+        {
+            "start": 1489.3,
+            "end": 1491.5,
+            "text": " distance of source"
+        },
+        {
+            "start": 1491.5,
+            "end": 1492.5,
+            "text": " we already know"
+        },
+        {
+            "start": 1492.5,
+            "end": 1493.8999999999999,
+            "text": " will be equal to zero"
+        },
+        {
+            "start": 1493.8999999999999,
+            "end": 1494.8999999999999,
+            "text": " and with that"
+        },
+        {
+            "start": 1494.9,
+            "end": 1497.5,
+            "text": " we will push the first set of pair"
+        },
+        {
+            "start": 1497.5,
+            "end": 1500.7,
+            "text": " in the Q"
+        },
+        {
+            "start": 1500.7,
+            "end": 1501.7,
+            "text": " so first pair"
+        },
+        {
+            "start": 1501.7,
+            "end": 1503.1000000000001,
+            "text": " we will have node"
+        },
+        {
+            "start": 1503.1000000000001,
+            "end": 1504.3000000000002,
+            "text": " which will be the source value"
+        },
+        {
+            "start": 1504.3000000000002,
+            "end": 1505.3000000000002,
+            "text": " and second value"
+        },
+        {
+            "start": 1505.3000000000002,
+            "end": 1506.9,
+            "text": " will also be a pair"
+        },
+        {
+            "start": 1506.9,
+            "end": 1507.9,
+            "text": " the cost of source"
+        },
+        {
+            "start": 1507.9,
+            "end": 1509.1000000000001,
+            "text": " to go to source"
+        },
+        {
+            "start": 1509.1000000000001,
+            "end": 1510.3000000000002,
+            "text": " and number of stops"
+        },
+        {
+            "start": 1510.3000000000002,
+            "end": 1511.9,
+            "text": " will be equal to minus 1"
+        },
+        {
+            "start": 1511.9,
+            "end": 1513.1000000000001,
+            "text": " then we will move to the loop"
+        },
+        {
+            "start": 1513.1000000000001,
+            "end": 1516.5,
+            "text": " until the Q size is greater than zero"
+        },
+        {
+            "start": 1516.5,
+            "end": 1517.5,
+            "text": " so what do we do"
+        },
+        {
+            "start": 1517.5,
+            "end": 1518.7,
+            "text": " we have to traverse the Q"
+        },
+        {
+            "start": 1518.7,
+            "end": 1521.9,
+            "text": " first we will extract these three values"
+        },
+        {
+            "start": 1521.9,
+            "end": 1523.7,
+            "text": " so whatever we have"
+        },
+        {
+            "start": 1523.7,
+            "end": 1525.3000000000002,
+            "text": " we will have node value"
+        },
+        {
+            "start": 1525.3000000000002,
+            "end": 1527.3000000000002,
+            "text": " or in fact current value"
+        },
+        {
+            "start": 1527.3000000000002,
+            "end": 1528.9,
+            "text": " so in QKF"
+        },
+        {
+            "start": 1528.9,
+            "end": 1531.3000000000002,
+            "text": " in front we will have the value"
+        },
+        {
+            "start": 1531.3000000000002,
+            "end": 1533.5,
+            "text": " so first we will have node value"
+        },
+        {
+            "start": 1533.5,
+            "end": 1536.9,
+            "text": " so the first pair"
+        },
+        {
+            "start": 1536.9,
+            "end": 1539.1000000000001,
+            "text": " the first value will be node"
+        },
+        {
+            "start": 1539.1000000000001,
+            "end": 1541.1000000000001,
+            "text": " and we will have cost"
+        },
+        {
+            "start": 1541.1000000000001,
+            "end": 1543.1000000000001,
+            "text": " the second value for value"
+        },
+        {
+            "start": 1543.1000000000001,
+            "end": 1544.1000000000001,
+            "text": " the second value"
+        },
+        {
+            "start": 1544.1000000000001,
+            "end": 1545.3000000000002,
+            "text": " is basically the pair"
+        },
+        {
+            "start": 1545.3000000000002,
+            "end": 1548.1000000000001,
+            "text": " the first value of the pair is the cost value"
+        },
+        {
+            "start": 1548.1000000000001,
+            "end": 1549.9,
+            "text": " so second dot first"
+        },
+        {
+            "start": 1549.9,
+            "end": 1550.9,
+            "text": " and similarly"
+        },
+        {
+            "start": 1550.9,
+            "end": 1553.1000000000001,
+            "text": " our number of current stops will be"
+        },
+        {
+            "start": 1553.1000000000001,
+            "end": 1557.5,
+            "text": " value dot second dot second"
+        },
+        {
+            "start": 1557.5,
+            "end": 1558.9,
+            "text": " so in this way we have all of this"
+        },
+        {
+            "start": 1558.9,
+            "end": 1560.9,
+            "text": " and we will pop this up"
+        },
+        {
+            "start": 1560.9,
+            "end": 1562.9,
+            "text": " after that we will process all the nodes"
+        },
+        {
+            "start": 1562.9,
+            "end": 1564.5,
+            "text": " to the neighbors"
+        },
+        {
+            "start": 1564.5,
+            "end": 1565.7,
+            "text": " so in the graph"
+        },
+        {
+            "start": 1565.7,
+            "end": 1567.9,
+            "text": " we will process the neighbors"
+        },
+        {
+            "start": 1567.9,
+            "end": 1570.1000000000001,
+            "text": " we will basically run the loop"
+        },
+        {
+            "start": 1570.1000000000001,
+            "end": 1571.1000000000001,
+            "text": " i equals zero"
+        },
+        {
+            "start": 1571.1000000000001,
+            "end": 1572.3000000000002,
+            "text": " by i less than"
+        },
+        {
+            "start": 1572.3000000000002,
+            "end": 1576.7,
+            "text": " graph of node dot size"
+        },
+        {
+            "start": 1576.7,
+            "end": 1578.1000000000001,
+            "text": " i plus plus"
+        },
+        {
+            "start": 1579.1,
+            "end": 1581.3,
+            "text": " and our V value will be"
+        },
+        {
+            "start": 1582.3,
+            "end": 1583.3,
+            "text": " graph of node"
+        },
+        {
+            "start": 1583.3,
+            "end": 1585.8999999999999,
+            "text": " in fact here we can use a for each loop"
+        },
+        {
+            "start": 1587.3,
+            "end": 1589.5,
+            "text": " whatever our neighbor is"
+        },
+        {
+            "start": 1590.5,
+            "end": 1594.5,
+            "text": " neighbor value will be part of graph of node"
+        },
+        {
+            "start": 1595.1,
+            "end": 1598.1,
+            "text": " so neighbor will have V value"
+        },
+        {
+            "start": 1598.1,
+            "end": 1599.3,
+            "text": " dot first"
+        },
+        {
+            "start": 1599.3,
+            "end": 1602.3,
+            "text": " and weight value will be equal to"
+        },
+        {
+            "start": 1602.3,
+            "end": 1605.5,
+            "text": " neighbor dot second"
+        },
+        {
+            "start": 1605.5,
+            "end": 1606.5,
+            "text": " in fact this"
+        },
+        {
+            "start": 1606.7,
+            "end": 1608.1,
+            "text": " our adjacency list"
+        },
+        {
+            "start": 1608.1,
+            "end": 1608.9,
+            "text": " so this is our edge"
+        },
+        {
+            "start": 1608.9,
+            "end": 1610.1,
+            "text": " represent"
+        },
+        {
+            "start": 1610.1,
+            "end": 1611.9,
+            "text": " so edge will have V value"
+        },
+        {
+            "start": 1611.9,
+            "end": 1613.5,
+            "text": " edge will have V value"
+        },
+        {
+            "start": 1613.5,
+            "end": 1614.7,
+            "text": " for all the nodes"
+        },
+        {
+            "start": 1614.7,
+            "end": 1616.7,
+            "text": " and we can represent this node"
+        },
+        {
+            "start": 1616.7,
+            "end": 1617.5,
+            "text": " with U"
+        },
+        {
+            "start": 1617.5,
+            "end": 1618.7,
+            "text": " this is the U value"
+        },
+        {
+            "start": 1618.7,
+            "end": 1619.7,
+            "text": " and for this U"
+        },
+        {
+            "start": 1619.7,
+            "end": 1621.7,
+            "text": " we have V and weight values"
+        },
+        {
+            "start": 1622.9,
+            "end": 1625.1,
+            "text": " and after that we will apply our condition"
+        },
+        {
+            "start": 1625.1,
+            "end": 1626.7,
+            "text": " which is the edge relaxation condition"
+        },
+        {
+            "start": 1626.7,
+            "end": 1629.1,
+            "text": " that if distance of V becomes greater"
+        },
+        {
+            "start": 1629.1,
+            "end": 1631.1,
+            "text": " then distance of U"
+        },
+        {
+            "start": 1631.1,
+            "end": 1633.3,
+            "text": " plus whatever is the edge's weight"
+        },
+        {
+            "start": 1633.3,
+            "end": 1635.1,
+            "text": " and if that path is valid"
+        },
+        {
+            "start": 1635.1,
+            "end": 1636.6999999999998,
+            "text": " we have to check the stops"
+        },
+        {
+            "start": 1636.6999999999998,
+            "end": 1638.8999999999999,
+            "text": " that stops plus 1 is less than equal to"
+        },
+        {
+            "start": 1638.8999999999999,
+            "end": 1640.8999999999999,
+            "text": " the given K value"
+        },
+        {
+            "start": 1640.8999999999999,
+            "end": 1641.8999999999999,
+            "text": " in the question"
+        },
+        {
+            "start": 1641.8999999999999,
+            "end": 1642.5,
+            "text": " this is our K"
+        },
+        {
+            "start": 1642.5,
+            "end": 1643.5,
+            "text": " this is our destination"
+        },
+        {
+            "start": 1643.5,
+            "end": 1644.5,
+            "text": " this is our source"
+        },
+        {
+            "start": 1644.5,
+            "end": 1645.6999999999998,
+            "text": " given K value"
+        },
+        {
+            "start": 1645.6999999999998,
+            "end": 1646.8999999999999,
+            "text": " then what we will do"
+        },
+        {
+            "start": 1646.8999999999999,
+            "end": 1648.6999999999998,
+            "text": " then we will update our distance"
+        },
+        {
+            "start": 1648.6999999999998,
+            "end": 1650.1,
+            "text": " so distance of V will be"
+        },
+        {
+            "start": 1650.1,
+            "end": 1652.3,
+            "text": " updated to distance of U"
+        },
+        {
+            "start": 1652.3,
+            "end": 1654.3,
+            "text": " plus the weight"
+        },
+        {
+            "start": 1654.3,
+            "end": 1656.6999999999998,
+            "text": " and Q will push"
+        },
+        {
+            "start": 1656.6999999999998,
+            "end": 1657.8999999999999,
+            "text": " and push"
+        },
+        {
+            "start": 1657.8999999999999,
+            "end": 1658.8999999999999,
+            "text": " and"
+        },
+        {
+            "start": 1658.8999999999999,
+            "end": 1659.8999999999999,
+            "text": " pair"
+        },
+        {
+            "start": 1659.8999999999999,
+            "end": 1661.1,
+            "text": " which will come in"
+        },
+        {
+            "start": 1661.1,
+            "end": 1661.8999999999999,
+            "text": " V"
+        },
+        {
+            "start": 1661.8999999999999,
+            "end": 1664.3,
+            "text": " and its weight will come in total cost"
+        },
+        {
+            "start": 1664.3,
+            "end": 1666.7,
+            "text": " which will be distance of V"
+        },
+        {
+            "start": 1666.7,
+            "end": 1667.8999999999999,
+            "text": " plus the number of stops"
+        },
+        {
+            "start": 1667.8999999999999,
+            "end": 1668.7,
+            "text": " so number of stops"
+        },
+        {
+            "start": 1668.7,
+            "end": 1670.8999999999999,
+            "text": " now we will go to the stops plus 1"
+        },
+        {
+            "start": 1670.8999999999999,
+            "end": 1671.8999999999999,
+            "text": " because"
+        },
+        {
+            "start": 1671.8999999999999,
+            "end": 1673.1,
+            "text": " as far as the stops"
+        },
+        {
+            "start": 1673.1,
+            "end": 1674.8999999999999,
+            "text": " we have to go ahead"
+        },
+        {
+            "start": 1674.8999999999999,
+            "end": 1675.7,
+            "text": " so this way"
+        },
+        {
+            "start": 1675.7,
+            "end": 1677.3,
+            "text": " our for loop will be completed"
+        },
+        {
+            "start": 1677.3,
+            "end": 1679.3,
+            "text": " our for loop will be completed"
+        },
+        {
+            "start": 1679.3,
+            "end": 1680.7,
+            "text": " and then we will check"
+        },
+        {
+            "start": 1680.7,
+            "end": 1682.7,
+            "text": " if we have distance of"
+        },
+        {
+            "start": 1682.7,
+            "end": 1683.7,
+            "text": " destination"
+        },
+        {
+            "start": 1683.7,
+            "end": 1685.1,
+            "text": " there is no value of value"
+        },
+        {
+            "start": 1685.1,
+            "end": 1688.7,
+            "text": " this value is still equal to integer max"
+        },
+        {
+            "start": 1688.7,
+            "end": 1690.8999999999999,
+            "text": " in this case I am going to return minus 1"
+        },
+        {
+            "start": 1690.8999999999999,
+            "end": 1692.5,
+            "text": " because the question is given"
+        },
+        {
+            "start": 1692.5,
+            "end": 1693.7,
+            "text": " if this way"
+        },
+        {
+            "start": 1693.7,
+            "end": 1695.1,
+            "text": " we do not exist a valid route"
+        },
+        {
+            "start": 1695.1,
+            "end": 1696.7,
+            "text": " then we have to return minus 1"
+        },
+        {
+            "start": 1696.7,
+            "end": 1698.7,
+            "text": " or else"
+        },
+        {
+            "start": 1698.7,
+            "end": 1699.7,
+            "text": " we are going to return"
+        },
+        {
+            "start": 1699.7,
+            "end": 1701.7,
+            "text": " distance of destination as the"
+        },
+        {
+            "start": 1701.7,
+            "end": 1702.7,
+            "text": " final answer"
+        },
+        {
+            "start": 1702.7,
+            "end": 1704.3,
+            "text": " and in this way"
+        },
+        {
+            "start": 1704.3,
+            "end": 1706.1,
+            "text": " our modified BFS work"
+        },
+        {
+            "start": 1706.1,
+            "end": 1707.1,
+            "text": " which we solve"
+        },
+        {
+            "start": 1707.1,
+            "end": 1708.5,
+            "text": " our cheapest flight within K"
+        },
+        {
+            "start": 1708.5,
+            "end": 1710.1,
+            "text": " stops"
+        },
+        {
+            "start": 1710.1,
+            "end": 1712.1,
+            "text": " so we did not do anything"
+        },
+        {
+            "start": 1712.1,
+            "end": 1712.5,
+            "text": " simply"
+        },
+        {
+            "start": 1712.5,
+            "end": 1714.1,
+            "text": " before the entire flights"
+        },
+        {
+            "start": 1714.1,
+            "end": 1715.1,
+            "text": " we have converted the"
+        },
+        {
+            "start": 1715.1,
+            "end": 1716.7,
+            "text": " adjacency list"
+        },
+        {
+            "start": 1716.7,
+            "end": 1718.7,
+            "text": " this is the point of converting it"
+        },
+        {
+            "start": 1718.7,
+            "end": 1719.7,
+            "text": " so that our code"
+        },
+        {
+            "start": 1719.7,
+            "end": 1720.9,
+            "text": " is simplified"
+        },
+        {
+            "start": 1720.9,
+            "end": 1722.1,
+            "text": " this code is easy to understand"
+        },
+        {
+            "start": 1722.1,
+            "end": 1723.1,
+            "text": " we can implement all the"
+        },
+        {
+            "start": 1723.1,
+            "end": 1724.1,
+            "text": " codes from the flights"
+        },
+        {
+            "start": 1724.1,
+            "end": 1725.1,
+            "text": " and all the codes"
+        },
+        {
+            "start": 1725.1,
+            "end": 1726.1,
+            "text": " we can implement all the logic"
+        },
+        {
+            "start": 1726.1,
+            "end": 1727.1,
+            "text": " after that"
+        },
+        {
+            "start": 1727.1,
+            "end": 1728.1,
+            "text": " the way we work"
+        },
+        {
+            "start": 1728.1,
+            "end": 1729.1,
+            "text": " with normal"
+        },
+        {
+            "start": 1729.1,
+            "end": 1730.1,
+            "text": " Dax trust code"
+        },
+        {
+            "start": 1730.1,
+            "end": 1731.1,
+            "text": " we have written the same code"
+        },
+        {
+            "start": 1731.1,
+            "end": 1732.1,
+            "text": " and we have used"
+        },
+        {
+            "start": 1732.1,
+            "end": 1733.3,
+            "text": " a priority"
+        },
+        {
+            "start": 1733.3,
+            "end": 1734.8999999999999,
+            "text": " because of the normal Q use"
+        },
+        {
+            "start": 1734.8999999999999,
+            "end": 1736.8999999999999,
+            "text": " because we want to use BFS"
+        },
+        {
+            "start": 1736.8999999999999,
+            "end": 1738.8999999999999,
+            "text": " and along with you and cost"
+        },
+        {
+            "start": 1738.8999999999999,
+            "end": 1739.8999999999999,
+            "text": " we are also tracking"
+        },
+        {
+            "start": 1739.8999999999999,
+            "end": 1741.3,
+            "text": " the stops information"
+        },
+        {
+            "start": 1741.3,
+            "end": 1742.3,
+            "text": " so as a relaxation"
+        },
+        {
+            "start": 1742.3,
+            "end": 1743.3,
+            "text": " we will perform"
+        },
+        {
+            "start": 1743.3,
+            "end": 1744.3,
+            "text": " whenever we have"
+        },
+        {
+            "start": 1744.3,
+            "end": 1745.3,
+            "text": " a valid path"
+        },
+        {
+            "start": 1745.3,
+            "end": 1746.3,
+            "text": " and we are tracking"
+        },
+        {
+            "start": 1746.3,
+            "end": 1747.3,
+            "text": " the number of stops"
+        },
+        {
+            "start": 1747.3,
+            "end": 1748.3,
+            "text": " for the valid path"
+        },
+        {
+            "start": 1748.3,
+            "end": 1750.8999999999999,
+            "text": " so let's run this code once"
+        },
+        {
+            "start": 1751.3000000000002,
+            "end": 1752.4,
+            "text": " so our test cases"
+        },
+        {
+            "start": 1752.4,
+            "end": 1753.4,
+            "text": " are accepted"
+        },
+        {
+            "start": 1753.4,
+            "end": 1754.4,
+            "text": " let's submit it"
+        },
+        {
+            "start": 1754.4,
+            "end": 1755.5,
+            "text": " before we run this code"
+        },
+        {
+            "start": 1755.5,
+            "end": 1756.5,
+            "text": " we have to do a small change"
+        },
+        {
+            "start": 1756.5,
+            "end": 1759.7,
+            "text": " instead of using distance.u"
+        },
+        {
+            "start": 1759.7,
+            "end": 1760.5,
+            "text": " we will include"
+        },
+        {
+            "start": 1760.5,
+            "end": 1762.9,
+            "text": " our current cost"
+        },
+        {
+            "start": 1762.9,
+            "end": 1763.9,
+            "text": " because it is not necessary"
+        },
+        {
+            "start": 1763.9,
+            "end": 1765.1000000000001,
+            "text": " that distance of you"
+        },
+        {
+            "start": 1765.1000000000001,
+            "end": 1766.1000000000001,
+            "text": " is already updated"
+        },
+        {
+            "start": 1766.1000000000001,
+            "end": 1768.1000000000001,
+            "text": " so we have a current cost here"
+        },
+        {
+            "start": 1768.1000000000001,
+            "end": 1768.6000000000001,
+            "text": " why?"
+        },
+        {
+            "start": 1768.6000000000001,
+            "end": 1769.5,
+            "text": " because we store"
+        },
+        {
+            "start": 1769.5,
+            "end": 1771.5,
+            "text": " the minimum value within the distance of you"
+        },
+        {
+            "start": 1771.5,
+            "end": 1773.5,
+            "text": " that is, the distance vector"
+        },
+        {
+            "start": 1773.5,
+            "end": 1775.3000000000002,
+            "text": " this will store the minimum value"
+        },
+        {
+            "start": 1775.3000000000002,
+            "end": 1776.1000000000001,
+            "text": " but now"
+        },
+        {
+            "start": 1776.1000000000001,
+            "end": 1777.5,
+            "text": " we are taking out the cost"
+        },
+        {
+            "start": 1777.5,
+            "end": 1778.9,
+            "text": " as a relaxation"
+        },
+        {
+            "start": 1778.9,
+            "end": 1780.5,
+            "text": " we are doing it on the current path"
+        },
+        {
+            "start": 1780.5,
+            "end": 1782.5,
+            "text": " and because we want to explore multiple paths"
+        },
+        {
+            "start": 1782.5,
+            "end": 1783.5,
+            "text": " we are going to explore each and every time"
+        },
+        {
+            "start": 1783.5,
+            "end": 1786.3,
+            "text": " we are going through the cheapest path"
+        },
+        {
+            "start": 1786.3,
+            "end": 1788.7,
+            "text": " so this is not the smallest path"
+        },
+        {
+            "start": 1788.7,
+            "end": 1790.2,
+            "text": " or the cheapest path"
+        },
+        {
+            "start": 1790.2,
+            "end": 1791.8,
+            "text": " or the minimum cost path"
+        },
+        {
+            "start": 1791.8,
+            "end": 1793.8,
+            "text": " this is just the current path"
+        },
+        {
+            "start": 1793.8,
+            "end": 1794.8,
+            "text": " that means"
+        },
+        {
+            "start": 1794.8,
+            "end": 1796.3,
+            "text": " we are going through"
+        },
+        {
+            "start": 1796.3,
+            "end": 1798.5,
+            "text": " our V value vertex"
+        },
+        {
+            "start": 1798.5,
+            "end": 1800.9,
+            "text": " so this is the only change that we need to do"
+        },
+        {
+            "start": 1800.9,
+            "end": 1802.9,
+            "text": " let's run the code once"
+        },
+        {
+            "start": 1802.9,
+            "end": 1806.1,
+            "text": " and we have submitted our test cases"
+        },
+        {
+            "start": 1806.1,
+            "end": 1808.9,
+            "text": " and we have successfully submitted the solution"
+        },
+        {
+            "start": 1809.0,
+            "end": 1809.8000000000002,
+            "text": " and in this way"
+        },
+        {
+            "start": 1809.8000000000002,
+            "end": 1811.1000000000001,
+            "text": " we solve our cheapest flights"
+        },
+        {
+            "start": 1811.1000000000001,
+            "end": 1813.2,
+            "text": " within K-Stops"
+        },
+        {
+            "start": 1813.2,
+            "end": 1815.5,
+            "text": " I hope you have understood the question"
+        },
+        {
+            "start": 1815.5,
+            "end": 1817.8000000000002,
+            "text": " and if we have successfully completed this lecture"
+        },
+        {
+            "start": 1817.8000000000002,
+            "end": 1820.1000000000001,
+            "text": " then we can mark our attendance down in the comments"
+        },
+        {
+            "start": 1820.1000000000001,
+            "end": 1822.3000000000002,
+            "text": " and also share your progress with me on Twitter"
+        },
+        {
+            "start": 1822.3000000000002,
+            "end": 1824.7,
+            "text": " which will be in the description box"
+        },
+        {
+            "start": 1824.7,
+            "end": 1826.2,
+            "text": " and we will meet in the next lecture"
+        },
+        {
+            "start": 1826.2,
+            "end": 1827.2,
+            "text": " till in the key learning"
+        },
+        {
+            "start": 1827.2,
+            "end": 1828.2,
+            "text": " and keep practicing"
+        }
+    ]
+}

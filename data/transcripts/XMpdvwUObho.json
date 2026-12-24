@@ -1,0 +1,2518 @@
+{
+    "video_id": "XMpdvwUObho",
+    "title": "Spiral Matrix | 2D Arrays - Part 3 | Leetcode 54 | DSA Series by Shradha Ma'am",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series which is going to be in today's series, one more important question of 2D arrays called spiral matrix. Now this is a very classical question of 2D arrays which are going to be introduced in many interviews. So, today we will be able to learn more about the details of this. So, we will be able to get the data that is available in the playlists. So, let's start with our question. This problem is also a problem number 54 available on lead code. We have a matrix given in this way which is M cross N k. Here, our m value is 4 and our n value is 4. So, here we have 4 k equals and columns as well as 4 k equals. We have to travel the spiral way of this matrix and store all the elements of this. The first thing we will cover is the top boundary to the left. So, we have to get elements of this matrix. So, we have to get 1, 2, 3, 4. Then we will cover the bottom of the top of the matrix to the right. So, we have to get elements of this matrix 8, 12 and 16. So, as we are going on a excel, we are going to store the output of these spaces. After that, we will cover our bottom matrix which we have to get elements of this matrix 15, 14 and 13. And then we will cover our left matrix which we have to get elements of this matrix. So, whenever we travel in the spiral form, we do not repeat any excel. Now, let's suppose we covered our outer boundary. Now, we will cover inner boundary. So, again, we will follow the same format that we have to write top boundary. Then we have to cover the right boundary. Then we have to cover bottom boundary. And then we have to cover the left boundary. So, first we have to get top which will be 6 and 7. Then we have to get right which will be 11 and then bottom will be 10. And then when we will go on top, then we have to already cover 6 because we have already covered it. So, in a way, this is our output which we should produce. For this particular 2D array or a matrix. So, in our given 2D array, we have to cover in the same format in the spiral way that we do not exhaust all the elements of the entire matrix until we travel in the same way. Now, we already know that we have to cover the matrix of the matrix. So, for the top boundary, we have to go on top boundary, then we have to go on the right, then on bottom, then on the left. Now, whenever we talk about boundaries, we always have to know where the boundary is from. For example, first layer of boundaries is to be talked about. So, in this, this is our top boundary which we will take from 0th column to n-1th column and in which our rows number is 0. If we talk about the right boundary, then here we take from 0 to n-1 to our boundary, which is our column number fixed, which is n-1. If we talk about bottom boundary, then this n-1th is 0 and this is our row fixed, which is n-1. And if we talk about the left boundary, then this n-1th will take from 0 to n, which is equal to 0. So, whenever we talk about a boundary, then we have a row fixed or our column fixed. For example, for top boundary, top boundary, we have our row number fixed, bottom boundary, also we have our row number fixed. Column wise, left and right boundaries, then we have our column number fixed. So, we can say that we can take four variables to track this information. Whenever we talk about boundary, we have to have a row and column information below. So, to track this information, we can make use of four variables, which we will track different different rows and columns. We are talking about our outer boundary, we are not talking about the logic of the pattern. We are thinking in this direction, if we had to print the top right bottom left once again, then how would we print it? So, we could have taken a variable, one of our starting row variable, one of our ending row variable. Similarly, one of our variables could have started column and one of our ending columns. We know that in our boundaries terms, our starting will be zero, where our top boundary starts. So, starting row will be zero, starting column will be zero, ending row, where bottom boundary is, that is equal to m minus 1 and ending column is equal to n minus 1. So, four values that we can start with, and we can start traversing all of our our set of boundaries. Now, first of all, we will travel to our top boundary. For top boundary, we can say that we can run a four loop, which is equal to j is equal to zero, or we need to generalize it. So, what we can say is that this is zero, this is our starting column, which is the starting column, which is the ending column, where top boundary will be run to our loop. So, j is equal to zero, we can take our starting column and go to our ending column, and we can access every time, we can start our matrix of starting row, comma j. I hope this is the top boundary logic that we have understood, because our majority code is going to work on similar logic. That is, if I have my starting column and ending column value, so, can we say that our top boundary loop will run, it will run from starting column to ending column, which will be our starting row fixed. So, starting row fixed and j value will be taken from starting column to ending column. This is once we have printed our top boundary. Similar pattern, if we want to print our right boundary, let us write right here. For the right boundary, we know that this cell already has already covered the top boundary. So, can we say that we have to go to our last row from this row, and what is this row? This is starting row plus 1. So, starting row plus 1 will go to ending row and every time our ending column will be fixed for this right boundary. So, we can run a loop, that starts from i is equal to starting row plus 1 to ending row and every time we can access, print, answer, and store our row comma ending column. So, this way our right boundary will be printed. Similarly, if we talk about bottom boundary, then this cell already covered the bottom boundary, so, we basically have to go from here to here. What is this place? This is ending column minus 1 and this is the starting column. And every time our ending row is fixed here. So, if we want to print our bottom boundary values, then our loop will go to j is equal to this is ending column minus 1. So, here we will take our ending column minus 1 to start the loop until starting column. And every time we will access the matrix of, because this is our last row, so ending row and j value. So, in this way we can print our bottom boundary from one set of point of view. And similarly, if we have to print our left boundary, then this is not the value of the left boundary, this is not the value because both of us have already printed top and bottom boundaries. So, basically, we have to go from here to here. What is this value? This is ending row minus 1 and what is this value? This is starting row plus 1. Let us minimize this. So, to print our left boundary, basically, our loop will go to j is equal to our ending row minus 1 to start row plus 1. And every time we have to change the matrix, our row will change, but our concept column will be the same. Our starting column will be the same. So, starting column value can be selected in some way. So, in this way, we will print one set of top, one set of right, one set of bottom and one set of left boundary. So, to print our values, let us now shift our boundaries. We want to print one set of boundaries, but next time we want to make our top boundary, our right boundary, our bottom boundary and our left boundary. So, to change exactly what we want to change next time. Basically, our starting row, which was printed on top of the top boundary, where will we print this starting row, where will we print this starting row, where will we print this top boundary. So, what we can say is that we have to simply stop our starting row and plus, so that we can shift our next boundary. So, we have to plus our starting row. Also, we have to print our bottom boundary, meaning that we have already printed our ending row. We have to get our bottom boundary to one level, to get our ending row to minus minus. Similarly, we do ending row minus minus. Now, if we talk about columns, then column is printed in right boundary. So, now, we have to reverse the ending column in the last column. We have to minus the ending column to get our right boundary here. And first time, if we have left boundary, then next time, we have left boundary here. So, we have to plus our starting column here. So, basically, as we have started row plus, we have started column plus. And as we have to minus the ending row, we have to minus the ending column. And we will perform these four operations, and we will take some of the boundary for our next time. And because we have to print the four boundaries, we have to have fixed value. That means, we have to have this starting row in the end, or at the end, or at the end, or at the end. This code is the whole generic code, which depends on the four variables. Which means, if we are printing the whole loop of each set of boundaries, then when we change our boundaries for next time, then we do not change the code in the same code, we will also print the same code in the same code. So, we have to perform this four loops again and again, so that we can cover our entire array in the spiral format. Now, the question is, we will solve these three steps. The first step was to understand our boundaries logically. How we have decided on a spiral matrix, if we want to print one set of boundaries. So, how can we print the set of boundaries? So, for that, we have already covered the logic of the overall, the second step is to decide what we will write in the while loop. We will tell you the top, right, bottom and left boundary are the code of the code, and we should repeat this code repeatedly. But, this will be the point, when we cover the whole matrix, then what condition is our while loop, we will decide in the second step, and the third step will solve the problem, which is to discuss the special corner case for this specific problem. So, now we have covered the first step of the problem, which is to print our boundaries. So, we write our code for such a long time. In the code, we have already opened this question number 54. So, here we have four variables. One will be starting row, which we will start with, first we take our m and n values, m is the total number of rows, so we take this matrix dot size and let us change it to matrix. And, we take an integer n, which we will take the size of our columns. Starting row will be zero, starting column will also start with zero, ending row will be m minus 1 of m minus m equal, and ending column will be equal to n minus 1. We have to run a loop, a while loop, until we have to jump. Now, what condition is inside a while loop, we are going to discuss it now. But, basically, we have to print out our four boundaries in the while loop. First, we have to print the top, then right, then bottom, and then our left boundary. To print the top boundary, we know that our loop is starting column, j less than equal to my ending column, j co-curdlinge plus plus, every time in this question, we have to return the spiral order. That means, whatever order we have to return to, we will return it to a vector form. So, we have created a vector, called answer, which we will not initialize with any value as such, so simply, we can push back the answer in our value, which is matrix of starting row, comma j. So, from this way, our top boundary is looped. Then, our right boundary will be looped. In the right boundary loop, we will start the value of i, starting row plus 1, until i is less than equal to ending row. All these conditions have already discussed. Matrix of i, comma, our ending column will be same. Then, for our bottom boundary, for bottom boundary, we will start ending column minus 1, until our j is greater than equal to our starting column, j co-curdlinge minus minus minus, here our ending row will be, and we will have our j. So, for our bottom boundary, we will start i equals our ending row minus 1, until i is greater than equal to our starting row plus 1. Every time we will make i minus minus, because we are both starting row and ending row. We have to cover both values because the top boundary is covered in bottom. So, we are starting from here and we are ending here. So, for our bottom boundary, i along with our starting column. So, from this way, we have finished all the boundaries and after printing all the boundaries, we will start the row plus plus, ending row, we will do minus minus, starting column plus plus, and ending column minus minus. So, this is what the entire code looks like, and as we have the answer, we will have the answer in the value of the code, and return it to the end of the code. Now, we have to figure out the major work that we should traverse in this order, but how long we will traverse in this order? What will be the wild condition? For wild condition, we have to think logically that what exactly is in our code? We are starting from here, starting row, the value of the starting row. Here, every time the loop is finished, we will have to do the starting row plus plus, plus plus, and next time, our starting row will be, we will do the ending row minus minus. We will do the ending row here. Similarly, we will print our next bound. Now, next time, when our starting row will be here, and our ending row will be starting from here, as it is bigger, in that case, we will start our elements overlap. So, starting row has already printed in rows, ending row has already printed in rows, so, next time, when the starting row will be here, then we will print the new one already. So, what can we say that, as our starting row value is greater than our ending rows, in that case, our duplicate elements start, and we do not want duplicate elements, we do not want duplicate boundary to be printed. So, what can we say that, in our code, we have to write some conditions in the code, that our starting row will never be as ending rows. Similar case, for our starting column, started with this pattern. Therefore, I say that, this algorithm will come on the list, which will not happen with only these two eggs of all phases. Similarly, if we look at the original information, what is present in the end? What is change between this algorithm scripts? from this ng column to this欲 a VC or a VC means a step... a perfect formula, so, Same way we have showered images to face this workflow. نہیں ہу نہ چے ہیں نہیں تو values duplicate میں print ہوگی now we will control this thing we have coded if a row example yaa to condition lxt that our loop taptak chali japtak our starting row less than ending row yaa for lxt japtak our starting row less than equal to ending row these two conditions hai jo jo isko prevent karti hai top jo next bada saval hai wo ye hai ki doono mesi konsi condition ko logically humme liqna chai abham ishth taryke ki matrix kaagar example ne jasmiju total number of rows hai m ki value ek even number hai wo skesme doono mesi koi bi condition liqyo humme liqko perfect li work karayaka lekin problemati hai ek odd rows valia odd columns vali matrix kaagar jashe agar hum is matrix ka example le jaske anar we have odd number of rows and odd number of columns let's suppose amare pas 1,2,3,4,5,6,7,8 and 9 values hain ne apne starting row ki value start ki aayase and this is my ending row agar humsif ye condition to our top boundary and bottom boundary ye values to print ho jayne per next iteration meh jabhama rha starting row yaha hai ga and ending row yaha hai ga to in that case agar huma rha starting row and ending row same hain to skesme doon code work ii ni karga agar code work ni hi hi kandisjan ki anar to amare jo middle one aayu elements hai ye ko bi print ii woongi boundary ke anar jo violate kar dega spiral order ko and that is why jabbi humme liqyo humme liqyo hume equal to ko zaru liqyo ki even size ke le equal to matter ni garta lign aord size ki jutni bi matrix oti ja se yeh here aayu amki value h3 ii aord value ke equal jutni bi aord matrices oti aayu onke le equal to ki kandisjan zaru ri bhi naa equal to ke jo middle one element oti maitrix ke anar wo ka bi print ii nga paayenge ye to hain roka example diqha same chees apply oti amare column ke ope jabbi hum column ko liqyo hume liqyo leis den equal to ending column kki yeh here per bi diqyo agar this is my starting column this is my ending column agar humne ishe badaakar yeh here per liye ajshe badaakar jeh here to those two the same number of elements poit kainari kkärvanhet her joid uma sâtingro isle ing шul ik jaw ab lan Brend Jo anch e which is 3 x 5 matrix 3m 5 is our n so we have 3 rows and 5 columns Now when we run the first time loop then we will sprint this boundary When we run the second time loop then we will sprint this boundary so if we run the two times we will sprint all our boundaries Now the condition we run the two times is always a small value or if we have a row value then 3 is going to control this condition So whatever is the small value means if we have to start the first ending row equal to the first ending row or if we have to exit from the first loop or if we have to exit from the first starting column then we have to exit from the first loop So we will not have to control the big value which will control the big value the small value will always control the big value because if we have covered the three in the row then we will definitely cover the two times in the columns so we will use the logical hand here Now the third part of the discussion is our problem which is basically a corner case and this corner case will generally be our odd sized matrix cases For example, here we have an odd sized matrix example If we talk about the starting row and ending row So this is my starting row and this is my ending row We will iterate once we start the ending row then this will cover our top boundary or our bottom boundary Next turn, what will happen in the odd size, starting row and ending row will be equal to each other and whenever both of them will be equal we have to look at the distance Both of them are pointing to the same number of elements So if we have 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 and 15 So the starting row ending row is here In the beginning, the starting column was here the ending column was here but the starting column was updated so what can we say, where is our top boundary? Our top boundary is starting column and the starting row is on the row so this is 7, 8, 9, and our top boundary If we talk about the bottom boundary then our bottom boundary is on the ending row so the bottom boundary is also the same number of elements So notice that whenever the starting row value is equal to the value of the ending row in that case, our top boundary is equal to my bottom boundary So if the top boundary is printed on the top then the bottom boundary is going to be printed on the same number of elements which is why our elements are repeated In fact, if we run this problem then we are going to get a wrong solution in one of the test cases and we have 3 rows in this test case odd rows are the case so here our 6 is repeating the element even though the 6 is already in a boundary So we are going to prevent this thing If we have printed the top boundary already and we have come to the bottom boundary So here we first place a check that if our starting row is equal to our ending row in that case, we do not have to print the bottom boundary that is why we want to break out of this bottom boundary The same thing we do for the column in this case the column number is odd or if the element is already in the right boundary then in the left, we check the repetition if the starting column is equal to my ending column in that case, we want to break out of the loop so that our right boundary is not overlap and we do not have duplicate elements So this is a special corner case which we have to consider for odd size matrices Let's run this once and now our code is successfully run So if we do this once and then basically we have started with 4 variables which we are going to track to our boundaries starting row, ending row, starting column, ending column Then we have a vector in which we are going to store our sequence We are going to print the top, right, bottom and left boundary repeatedly after printing the 4, we are updating all our 4 variables so that we can continue to our next boundary till we get our conditions until our starting row is less than equal to ending row and until our starting column is less than equal to ending column because in order of the row, the top boundary is intersected with the bottom and the right boundary intersects with the left so for the bottom and the left, we have a special case when our starting row value is equal to ending row and when our starting column value is equal to ending column In that case, we will print only one boundary and we will not take duplicate elements and in the last we will simply return the answer We submit the score once so in this way we have submitted successfully if we talk about time complexity, it is equal to m into n because we are going to go on a single cell when we traverse the boundaries, we are going into our matrix so logically we are going to travel in this format in this spiral, in this format which is going to travel in every cell we are going to go on the same thing because of that time complexity is equal to total number of cells which is equal to rows into columns of the matrix in this way we solve our spiral order or spiral matrix we can go on different forms we have submitted the answer in this vector we are going to return it in the form of vector we are going to print this particular order so we can answer different variations so I hope that today we will understand the logic of the question in this logic as a beginner, if we are studying the first time to do a race then we are studying the matrices so the question about this method is to solve the problem alone, it is going to be difficult so if someone is thinking that this question is covered in all the concepts and how we will think about it then the things that we are doing with practice we are not expecting to do the same to do the first time to do a race topic and the first time this question will be hit we will hit the logic of this or we will write the solution alone definitely if you are a beginner you are going to require some help in this way we will solve all the questions and then we will start our logic build I hope we will solve this question we have learnt something new I have tried to find out the only corner the condition of the corner in fact, we are using a logical and logical and we have not used it yet we have used it for some other condition I have tried to cover all the things in the lecture and I am not sure that we are remembering every thing has a logical reason why our condition is less than or equal to and when we start understanding these things then we start understanding these things then we start understanding these things and then we start understanding these things and then we start understanding these things so if you have successfully completed the lecture you can mark your attendance down in the comments and share your progress with me on twitter which will be available in the description box and also you can tell me in the comments that we have learnt new things and that we have learnt from the D.S. and today we will learn how to learn new things and keep exploring",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.0,
+            "text": " Hi everyone and welcome to the complete DSC series which is going to be in today's"
+        },
+        {
+            "start": 8.0,
+            "end": 13.0,
+            "text": " series, one more important question of 2D arrays called spiral matrix. Now this is a very"
+        },
+        {
+            "start": 13.0,
+            "end": 17.0,
+            "text": " classical question of 2D arrays which are going to be introduced in many interviews. So, today"
+        },
+        {
+            "start": 17.0,
+            "end": 22.0,
+            "text": " we will be able to learn more about the details of this. So, we will be able to get the"
+        },
+        {
+            "start": 22.0,
+            "end": 26.0,
+            "text": " data that is available in the playlists. So, let's start with our question. This problem is also"
+        },
+        {
+            "start": 26.0,
+            "end": 32.0,
+            "text": " a problem number 54 available on lead code. We have a matrix given in this way which is"
+        },
+        {
+            "start": 32.0,
+            "end": 39.0,
+            "text": " M cross N k. Here, our m value is 4 and our n value is 4. So, here we have"
+        },
+        {
+            "start": 39.0,
+            "end": 44.0,
+            "text": " 4 k equals and columns as well as 4 k equals. We have to travel the spiral way of this matrix"
+        },
+        {
+            "start": 44.0,
+            "end": 50.0,
+            "text": " and store all the elements of this. The first thing we will cover is the top boundary"
+        },
+        {
+            "start": 50.0,
+            "end": 55.0,
+            "text": " to the left. So, we have to get elements of this matrix. So, we have to get 1, 2, 3, 4. Then we will"
+        },
+        {
+            "start": 55.0,
+            "end": 59.0,
+            "text": " cover the bottom of the top of the matrix to the right. So, we have to get elements of this matrix"
+        },
+        {
+            "start": 59.0,
+            "end": 66.0,
+            "text": " 8, 12 and 16. So, as we are going on a excel, we are going to store the output of these"
+        },
+        {
+            "start": 66.0,
+            "end": 71.0,
+            "text": " spaces. After that, we will cover our bottom matrix which we have to get elements of this matrix"
+        },
+        {
+            "start": 71.0,
+            "end": 76.0,
+            "text": " 15, 14 and 13. And then we will cover our left matrix which we have to get elements of this"
+        },
+        {
+            "start": 76.0,
+            "end": 83.0,
+            "text": " matrix. So, whenever we travel in the spiral form, we do not repeat any excel."
+        },
+        {
+            "start": 83.0,
+            "end": 89.0,
+            "text": " Now, let's suppose we covered our outer boundary. Now, we will cover inner boundary. So,"
+        },
+        {
+            "start": 89.0,
+            "end": 93.0,
+            "text": " again, we will follow the same format that we have to write top boundary. Then we have to cover"
+        },
+        {
+            "start": 93.0,
+            "end": 98.0,
+            "text": " the right boundary. Then we have to cover bottom boundary. And then we have to cover the left boundary."
+        },
+        {
+            "start": 98.0,
+            "end": 103.0,
+            "text": " So, first we have to get top which will be 6 and 7. Then we have to get right which"
+        },
+        {
+            "start": 103.0,
+            "end": 108.0,
+            "text": " will be 11 and then bottom will be 10. And then when we will go on top, then we have to"
+        },
+        {
+            "start": 108.0,
+            "end": 113.0,
+            "text": " already cover 6 because we have already covered it. So, in a way, this is our output which"
+        },
+        {
+            "start": 113.0,
+            "end": 119.0,
+            "text": " we should produce. For this particular 2D array or a matrix. So, in our given 2D array,"
+        },
+        {
+            "start": 119.0,
+            "end": 124.0,
+            "text": " we have to cover in the same format in the spiral way that we do not exhaust all the elements of the"
+        },
+        {
+            "start": 124.0,
+            "end": 132.0,
+            "text": " entire matrix until we travel in the same way. Now, we already know that we have to"
+        },
+        {
+            "start": 132.0,
+            "end": 137.0,
+            "text": " cover the matrix of the matrix. So, for the top boundary, we have to go on top boundary,"
+        },
+        {
+            "start": 137.0,
+            "end": 141.0,
+            "text": " then we have to go on the right, then on bottom, then on the left. Now, whenever we talk about"
+        },
+        {
+            "start": 141.0,
+            "end": 150.0,
+            "text": " boundaries, we always have to know where the boundary is from. For example, first layer of"
+        },
+        {
+            "start": 150.0,
+            "end": 155.0,
+            "text": " boundaries is to be talked about. So, in this, this is our top boundary which we will"
+        },
+        {
+            "start": 155.0,
+            "end": 160.0,
+            "text": " take from 0th column to n-1th column and in which our rows number is 0. If we talk about"
+        },
+        {
+            "start": 160.0,
+            "end": 166.0,
+            "text": " the right boundary, then here we take from 0 to n-1 to our boundary, which is our"
+        },
+        {
+            "start": 166.0,
+            "end": 171.0,
+            "text": " column number fixed, which is n-1. If we talk about bottom boundary, then this n-1th"
+        },
+        {
+            "start": 171.0,
+            "end": 177.0,
+            "text": " is 0 and this is our row fixed, which is n-1. And if we talk about the left boundary, then"
+        },
+        {
+            "start": 177.0,
+            "end": 183.0,
+            "text": " this n-1th will take from 0 to n, which is equal to 0. So, whenever we talk about a"
+        },
+        {
+            "start": 183.0,
+            "end": 189.0,
+            "text": " boundary, then we have a row fixed or our column fixed. For example, for top boundary,"
+        },
+        {
+            "start": 189.0,
+            "end": 194.0,
+            "text": " top boundary, we have our row number fixed, bottom boundary, also we have our row number fixed."
+        },
+        {
+            "start": 194.0,
+            "end": 200.0,
+            "text": " Column wise, left and right boundaries, then we have our column number fixed. So,"
+        },
+        {
+            "start": 200.0,
+            "end": 205.0,
+            "text": " we can say that we can take four variables to track this information. Whenever we talk about"
+        },
+        {
+            "start": 205.0,
+            "end": 210.0,
+            "text": " boundary, we have to have a row and column information below. So, to track this information, we can"
+        },
+        {
+            "start": 210.0,
+            "end": 215.0,
+            "text": " make use of four variables, which we will track different different rows and columns."
+        },
+        {
+            "start": 215.0,
+            "end": 220.0,
+            "text": " We are talking about our outer boundary, we are not talking about the logic of the pattern."
+        },
+        {
+            "start": 220.0,
+            "end": 225.0,
+            "text": " We are thinking in this direction, if we had to print the top right bottom left once again,"
+        },
+        {
+            "start": 225.0,
+            "end": 229.0,
+            "text": " then how would we print it? So, we could have taken a variable, one of our starting row"
+        },
+        {
+            "start": 229.0,
+            "end": 234.0,
+            "text": " variable, one of our ending row variable. Similarly, one of our variables could have started"
+        },
+        {
+            "start": 234.0,
+            "end": 239.0,
+            "text": " column and one of our ending columns. We know that in our boundaries terms,"
+        },
+        {
+            "start": 239.0,
+            "end": 244.0,
+            "text": " our starting will be zero, where our top boundary starts. So, starting row"
+        },
+        {
+            "start": 244.0,
+            "end": 249.0,
+            "text": " will be zero, starting column will be zero, ending row, where bottom boundary is,"
+        },
+        {
+            "start": 249.0,
+            "end": 254.0,
+            "text": " that is equal to m minus 1 and ending column is equal to n minus 1. So,"
+        },
+        {
+            "start": 254.0,
+            "end": 258.0,
+            "text": " four values that we can start with, and we can start traversing all of our"
+        },
+        {
+            "start": 258.0,
+            "end": 263.0,
+            "text": " our set of boundaries. Now, first of all, we will travel to our top boundary."
+        },
+        {
+            "start": 263.0,
+            "end": 269.0,
+            "text": " For top boundary, we can say that we can run a four loop, which is equal to"
+        },
+        {
+            "start": 269.0,
+            "end": 275.0,
+            "text": " j is equal to zero, or we need to generalize it. So, what we can say is that"
+        },
+        {
+            "start": 275.0,
+            "end": 278.0,
+            "text": " this is zero, this is our starting column, which is the starting column,"
+        },
+        {
+            "start": 278.0,
+            "end": 283.0,
+            "text": " which is the ending column, where top boundary will be run to our loop. So,"
+        },
+        {
+            "start": 283.0,
+            "end": 288.0,
+            "text": " j is equal to zero, we can take our starting column and go to our ending column,"
+        },
+        {
+            "start": 288.0,
+            "end": 294.0,
+            "text": " and we can access every time, we can start our matrix of starting row,"
+        },
+        {
+            "start": 294.0,
+            "end": 299.0,
+            "text": " comma j. I hope this is the top boundary logic that we have understood, because our majority"
+        },
+        {
+            "start": 299.0,
+            "end": 304.0,
+            "text": " code is going to work on similar logic. That is, if I have my starting column"
+        },
+        {
+            "start": 304.0,
+            "end": 308.0,
+            "text": " and ending column value, so, can we say that our top boundary loop will run,"
+        },
+        {
+            "start": 308.0,
+            "end": 313.0,
+            "text": " it will run from starting column to ending column, which will be our starting row fixed."
+        },
+        {
+            "start": 313.0,
+            "end": 317.0,
+            "text": " So, starting row fixed and j value will be taken from starting column to ending column."
+        },
+        {
+            "start": 317.0,
+            "end": 322.0,
+            "text": " This is once we have printed our top boundary. Similar pattern, if we"
+        },
+        {
+            "start": 322.0,
+            "end": 327.0,
+            "text": " want to print our right boundary, let us write right here."
+        },
+        {
+            "start": 327.0,
+            "end": 332.0,
+            "text": " For the right boundary, we know that this cell already has already covered the top boundary."
+        },
+        {
+            "start": 332.0,
+            "end": 337.0,
+            "text": " So, can we say that we have to go to our last row from this row, and what is this row?"
+        },
+        {
+            "start": 337.0,
+            "end": 342.0,
+            "text": " This is starting row plus 1. So, starting row plus 1 will go to ending row"
+        },
+        {
+            "start": 342.0,
+            "end": 346.0,
+            "text": " and every time our ending column will be fixed for this right boundary."
+        },
+        {
+            "start": 346.0,
+            "end": 353.0,
+            "text": " So, we can run a loop, that starts from i is equal to starting row plus 1 to ending row"
+        },
+        {
+            "start": 353.0,
+            "end": 361.0,
+            "text": " and every time we can access, print, answer, and store our row comma ending column."
+        },
+        {
+            "start": 361.0,
+            "end": 366.0,
+            "text": " So, this way our right boundary will be printed. Similarly, if we talk about bottom boundary,"
+        },
+        {
+            "start": 366.0,
+            "end": 371.0,
+            "text": " then this cell already covered the bottom boundary, so, we basically have to go from here to here."
+        },
+        {
+            "start": 372.0,
+            "end": 377.0,
+            "text": " What is this place? This is ending column minus 1 and this is the starting column."
+        },
+        {
+            "start": 377.0,
+            "end": 385.0,
+            "text": " And every time our ending row is fixed here. So, if we want to print our bottom boundary values,"
+        },
+        {
+            "start": 385.0,
+            "end": 390.0,
+            "text": " then our loop will go to j is equal to this is ending column minus 1."
+        },
+        {
+            "start": 390.0,
+            "end": 396.0,
+            "text": " So, here we will take our ending column minus 1 to start the loop until starting column."
+        },
+        {
+            "start": 396.0,
+            "end": 403.0,
+            "text": " And every time we will access the matrix of, because this is our last row, so ending row and j value."
+        },
+        {
+            "start": 403.0,
+            "end": 407.0,
+            "text": " So, in this way we can print our bottom boundary from one set of point of view."
+        },
+        {
+            "start": 407.0,
+            "end": 411.0,
+            "text": " And similarly, if we have to print our left boundary, then this is not the value of the left boundary,"
+        },
+        {
+            "start": 411.0,
+            "end": 416.0,
+            "text": " this is not the value because both of us have already printed top and bottom boundaries."
+        },
+        {
+            "start": 416.0,
+            "end": 422.0,
+            "text": " So, basically, we have to go from here to here. What is this value? This is ending row minus 1 and what is this value?"
+        },
+        {
+            "start": 422.0,
+            "end": 428.0,
+            "text": " This is starting row plus 1. Let us minimize this. So, to print our left boundary,"
+        },
+        {
+            "start": 428.0,
+            "end": 437.0,
+            "text": " basically, our loop will go to j is equal to our ending row minus 1 to start row plus 1."
+        },
+        {
+            "start": 437.0,
+            "end": 442.0,
+            "text": " And every time we have to change the matrix, our row will change, but our concept column will be the same."
+        },
+        {
+            "start": 442.0,
+            "end": 447.0,
+            "text": " Our starting column will be the same. So, starting column value can be selected in some way."
+        },
+        {
+            "start": 448.0,
+            "end": 454.0,
+            "text": " So, in this way, we will print one set of top, one set of right, one set of bottom and one set of left boundary."
+        },
+        {
+            "start": 454.0,
+            "end": 459.0,
+            "text": " So, to print our values, let us now shift our boundaries."
+        },
+        {
+            "start": 459.0,
+            "end": 465.0,
+            "text": " We want to print one set of boundaries, but next time we want to make our top boundary,"
+        },
+        {
+            "start": 465.0,
+            "end": 470.0,
+            "text": " our right boundary, our bottom boundary and our left boundary."
+        },
+        {
+            "start": 470.0,
+            "end": 473.0,
+            "text": " So, to change exactly what we want to change next time."
+        },
+        {
+            "start": 473.0,
+            "end": 479.0,
+            "text": " Basically, our starting row, which was printed on top of the top boundary,"
+        },
+        {
+            "start": 479.0,
+            "end": 482.0,
+            "text": " where will we print this starting row, where will we print this starting row,"
+        },
+        {
+            "start": 482.0,
+            "end": 484.0,
+            "text": " where will we print this top boundary."
+        },
+        {
+            "start": 484.0,
+            "end": 488.0,
+            "text": " So, what we can say is that we have to simply stop our starting row and plus,"
+        },
+        {
+            "start": 488.0,
+            "end": 490.0,
+            "text": " so that we can shift our next boundary."
+        },
+        {
+            "start": 490.0,
+            "end": 494.0,
+            "text": " So, we have to plus our starting row."
+        },
+        {
+            "start": 494.0,
+            "end": 499.0,
+            "text": " Also, we have to print our bottom boundary, meaning that we have already printed our ending row."
+        },
+        {
+            "start": 500.0,
+            "end": 505.0,
+            "text": " We have to get our bottom boundary to one level, to get our ending row to minus minus."
+        },
+        {
+            "start": 505.0,
+            "end": 509.0,
+            "text": " Similarly, we do ending row minus minus."
+        },
+        {
+            "start": 509.0,
+            "end": 512.0,
+            "text": " Now, if we talk about columns, then column is printed in right boundary."
+        },
+        {
+            "start": 512.0,
+            "end": 515.0,
+            "text": " So, now, we have to reverse the ending column in the last column."
+        },
+        {
+            "start": 515.0,
+            "end": 519.0,
+            "text": " We have to minus the ending column to get our right boundary here."
+        },
+        {
+            "start": 519.0,
+            "end": 523.0,
+            "text": " And first time, if we have left boundary, then next time, we have left boundary here."
+        },
+        {
+            "start": 523.0,
+            "end": 526.0,
+            "text": " So, we have to plus our starting column here."
+        },
+        {
+            "start": 527.0,
+            "end": 531.0,
+            "text": " So, basically, as we have started row plus, we have started column plus."
+        },
+        {
+            "start": 531.0,
+            "end": 535.0,
+            "text": " And as we have to minus the ending row, we have to minus the ending column."
+        },
+        {
+            "start": 535.0,
+            "end": 541.0,
+            "text": " And we will perform these four operations, and we will take some of the boundary for our next time."
+        },
+        {
+            "start": 541.0,
+            "end": 546.0,
+            "text": " And because we have to print the four boundaries, we have to have fixed value."
+        },
+        {
+            "start": 546.0,
+            "end": 551.0,
+            "text": " That means, we have to have this starting row in the end, or at the end, or at the end, or at the end."
+        },
+        {
+            "start": 552.0,
+            "end": 556.0,
+            "text": " This code is the whole generic code, which depends on the four variables."
+        },
+        {
+            "start": 556.0,
+            "end": 561.0,
+            "text": " Which means, if we are printing the whole loop of each set of boundaries,"
+        },
+        {
+            "start": 561.0,
+            "end": 564.0,
+            "text": " then when we change our boundaries for next time,"
+        },
+        {
+            "start": 564.0,
+            "end": 572.0,
+            "text": " then we do not change the code in the same code, we will also print the same code in the same code."
+        },
+        {
+            "start": 572.0,
+            "end": 579.0,
+            "text": " So, we have to perform this four loops again and again, so that we can cover our entire array in the spiral format."
+        },
+        {
+            "start": 580.0,
+            "end": 582.0,
+            "text": " Now, the question is, we will solve these three steps."
+        },
+        {
+            "start": 582.0,
+            "end": 585.0,
+            "text": " The first step was to understand our boundaries logically."
+        },
+        {
+            "start": 585.0,
+            "end": 591.0,
+            "text": " How we have decided on a spiral matrix, if we want to print one set of boundaries."
+        },
+        {
+            "start": 591.0,
+            "end": 594.0,
+            "text": " So, how can we print the set of boundaries?"
+        },
+        {
+            "start": 594.0,
+            "end": 597.0,
+            "text": " So, for that, we have already covered the logic of the overall,"
+        },
+        {
+            "start": 597.0,
+            "end": 602.0,
+            "text": " the second step is to decide what we will write in the while loop."
+        },
+        {
+            "start": 602.0,
+            "end": 606.0,
+            "text": " We will tell you the top, right, bottom and left boundary are the code of the code,"
+        },
+        {
+            "start": 606.0,
+            "end": 608.0,
+            "text": " and we should repeat this code repeatedly."
+        },
+        {
+            "start": 608.0,
+            "end": 611.0,
+            "text": " But, this will be the point, when we cover the whole matrix,"
+        },
+        {
+            "start": 611.0,
+            "end": 616.0,
+            "text": " then what condition is our while loop, we will decide in the second step,"
+        },
+        {
+            "start": 616.0,
+            "end": 623.0,
+            "text": " and the third step will solve the problem, which is to discuss the special corner case for this specific problem."
+        },
+        {
+            "start": 623.0,
+            "end": 628.0,
+            "text": " So, now we have covered the first step of the problem, which is to print our boundaries."
+        },
+        {
+            "start": 628.0,
+            "end": 631.0,
+            "text": " So, we write our code for such a long time."
+        },
+        {
+            "start": 631.0,
+            "end": 634.0,
+            "text": " In the code, we have already opened this question number 54."
+        },
+        {
+            "start": 634.0,
+            "end": 636.0,
+            "text": " So, here we have four variables."
+        },
+        {
+            "start": 636.0,
+            "end": 639.0,
+            "text": " One will be starting row, which we will start with,"
+        },
+        {
+            "start": 639.0,
+            "end": 642.0,
+            "text": " first we take our m and n values,"
+        },
+        {
+            "start": 642.0,
+            "end": 649.0,
+            "text": " m is the total number of rows, so we take this matrix dot size and let us change it to matrix."
+        },
+        {
+            "start": 649.0,
+            "end": 654.0,
+            "text": " And, we take an integer n, which we will take the size of our columns."
+        },
+        {
+            "start": 654.0,
+            "end": 658.0,
+            "text": " Starting row will be zero, starting column will also start with zero,"
+        },
+        {
+            "start": 658.0,
+            "end": 662.0,
+            "text": " ending row will be m minus 1 of m minus m equal,"
+        },
+        {
+            "start": 662.0,
+            "end": 666.0,
+            "text": " and ending column will be equal to n minus 1."
+        },
+        {
+            "start": 666.0,
+            "end": 669.0,
+            "text": " We have to run a loop, a while loop, until we have to jump."
+        },
+        {
+            "start": 669.0,
+            "end": 672.0,
+            "text": " Now, what condition is inside a while loop, we are going to discuss it now."
+        },
+        {
+            "start": 672.0,
+            "end": 676.0,
+            "text": " But, basically, we have to print out our four boundaries in the while loop."
+        },
+        {
+            "start": 676.0,
+            "end": 685.0,
+            "text": " First, we have to print the top, then right, then bottom, and then our left boundary."
+        },
+        {
+            "start": 685.0,
+            "end": 690.0,
+            "text": " To print the top boundary, we know that our loop is starting column,"
+        },
+        {
+            "start": 690.0,
+            "end": 694.0,
+            "text": " j less than equal to my ending column, j co-curdlinge plus plus,"
+        },
+        {
+            "start": 694.0,
+            "end": 698.0,
+            "text": " every time in this question, we have to return the spiral order."
+        },
+        {
+            "start": 698.0,
+            "end": 703.0,
+            "text": " That means, whatever order we have to return to, we will return it to a vector form."
+        },
+        {
+            "start": 703.0,
+            "end": 706.0,
+            "text": " So, we have created a vector, called answer,"
+        },
+        {
+            "start": 706.0,
+            "end": 709.0,
+            "text": " which we will not initialize with any value as such,"
+        },
+        {
+            "start": 709.0,
+            "end": 713.0,
+            "text": " so simply, we can push back the answer in our value,"
+        },
+        {
+            "start": 713.0,
+            "end": 718.0,
+            "text": " which is matrix of starting row, comma j."
+        },
+        {
+            "start": 718.0,
+            "end": 721.0,
+            "text": " So, from this way, our top boundary is looped."
+        },
+        {
+            "start": 721.0,
+            "end": 723.0,
+            "text": " Then, our right boundary will be looped."
+        },
+        {
+            "start": 723.0,
+            "end": 727.0,
+            "text": " In the right boundary loop, we will start the value of i, starting row plus 1,"
+        },
+        {
+            "start": 727.0,
+            "end": 730.0,
+            "text": " until i is less than equal to ending row."
+        },
+        {
+            "start": 730.0,
+            "end": 732.0,
+            "text": " All these conditions have already discussed."
+        },
+        {
+            "start": 732.0,
+            "end": 737.0,
+            "text": " Matrix of i, comma, our ending column will be same."
+        },
+        {
+            "start": 737.0,
+            "end": 740.0,
+            "text": " Then, for our bottom boundary, for bottom boundary,"
+        },
+        {
+            "start": 740.0,
+            "end": 743.0,
+            "text": " we will start ending column minus 1,"
+        },
+        {
+            "start": 743.0,
+            "end": 747.0,
+            "text": " until our j is greater than equal to our starting column,"
+        },
+        {
+            "start": 747.0,
+            "end": 750.0,
+            "text": " j co-curdlinge minus minus minus,"
+        },
+        {
+            "start": 750.0,
+            "end": 753.0,
+            "text": " here our ending row will be, and we will have our j."
+        },
+        {
+            "start": 753.0,
+            "end": 756.0,
+            "text": " So, for our bottom boundary,"
+        },
+        {
+            "start": 756.0,
+            "end": 761.0,
+            "text": " we will start i equals our ending row minus 1,"
+        },
+        {
+            "start": 761.0,
+            "end": 766.0,
+            "text": " until i is greater than equal to our starting row plus 1."
+        },
+        {
+            "start": 766.0,
+            "end": 768.0,
+            "text": " Every time we will make i minus minus,"
+        },
+        {
+            "start": 768.0,
+            "end": 771.0,
+            "text": " because we are both starting row and ending row."
+        },
+        {
+            "start": 771.0,
+            "end": 776.0,
+            "text": " We have to cover both values because the top boundary is covered in bottom."
+        },
+        {
+            "start": 776.0,
+            "end": 779.0,
+            "text": " So, we are starting from here and we are ending here."
+        },
+        {
+            "start": 779.0,
+            "end": 782.0,
+            "text": " So, for our bottom boundary,"
+        },
+        {
+            "start": 782.0,
+            "end": 784.0,
+            "text": " i along with our starting column."
+        },
+        {
+            "start": 784.0,
+            "end": 788.0,
+            "text": " So, from this way, we have finished all the boundaries and after printing all the boundaries,"
+        },
+        {
+            "start": 788.0,
+            "end": 791.0,
+            "text": " we will start the row plus plus,"
+        },
+        {
+            "start": 791.0,
+            "end": 793.0,
+            "text": " ending row, we will do minus minus,"
+        },
+        {
+            "start": 793.0,
+            "end": 798.0,
+            "text": " starting column plus plus, and ending column minus minus."
+        },
+        {
+            "start": 798.0,
+            "end": 800.0,
+            "text": " So, this is what the entire code looks like,"
+        },
+        {
+            "start": 800.0,
+            "end": 802.0,
+            "text": " and as we have the answer,"
+        },
+        {
+            "start": 802.0,
+            "end": 804.0,
+            "text": " we will have the answer in the value of the code,"
+        },
+        {
+            "start": 804.0,
+            "end": 807.0,
+            "text": " and return it to the end of the code."
+        },
+        {
+            "start": 807.0,
+            "end": 812.0,
+            "text": " Now, we have to figure out the major work that we should traverse in this order,"
+        },
+        {
+            "start": 812.0,
+            "end": 814.0,
+            "text": " but how long we will traverse in this order?"
+        },
+        {
+            "start": 814.0,
+            "end": 815.0,
+            "text": " What will be the wild condition?"
+        },
+        {
+            "start": 815.0,
+            "end": 817.0,
+            "text": " For wild condition,"
+        },
+        {
+            "start": 817.0,
+            "end": 821.0,
+            "text": " we have to think logically that what exactly is in our code?"
+        },
+        {
+            "start": 821.0,
+            "end": 823.0,
+            "text": " We are starting from here,"
+        },
+        {
+            "start": 823.0,
+            "end": 825.0,
+            "text": " starting row, the value of the starting row."
+        },
+        {
+            "start": 825.0,
+            "end": 827.0,
+            "text": " Here, every time the loop is finished,"
+        },
+        {
+            "start": 827.0,
+            "end": 829.0,
+            "text": " we will have to do the starting row plus plus,"
+        },
+        {
+            "start": 829.0,
+            "end": 832.0,
+            "text": " plus plus, and next time, our starting row will be,"
+        },
+        {
+            "start": 832.0,
+            "end": 834.0,
+            "text": " we will do the ending row minus minus."
+        },
+        {
+            "start": 834.0,
+            "end": 835.0,
+            "text": " We will do the ending row here."
+        },
+        {
+            "start": 835.0,
+            "end": 838.0,
+            "text": " Similarly, we will print our next bound."
+        },
+        {
+            "start": 838.0,
+            "end": 841.0,
+            "text": " Now, next time, when our starting row will be here,"
+        },
+        {
+            "start": 841.0,
+            "end": 843.0,
+            "text": " and our ending row will be starting from here,"
+        },
+        {
+            "start": 843.0,
+            "end": 844.0,
+            "text": " as it is bigger,"
+        },
+        {
+            "start": 844.0,
+            "end": 848.0,
+            "text": " in that case, we will start our elements overlap."
+        },
+        {
+            "start": 848.0,
+            "end": 851.0,
+            "text": " So, starting row has already printed in rows,"
+        },
+        {
+            "start": 851.0,
+            "end": 853.0,
+            "text": " ending row has already printed in rows,"
+        },
+        {
+            "start": 853.0,
+            "end": 856.0,
+            "text": " so, next time, when the starting row will be here,"
+        },
+        {
+            "start": 856.0,
+            "end": 859.0,
+            "text": " then we will print the new one already."
+        },
+        {
+            "start": 859.0,
+            "end": 861.0,
+            "text": " So, what can we say that,"
+        },
+        {
+            "start": 861.0,
+            "end": 865.0,
+            "text": " as our starting row value is greater than our ending rows,"
+        },
+        {
+            "start": 865.0,
+            "end": 869.0,
+            "text": " in that case, our duplicate elements start,"
+        },
+        {
+            "start": 869.0,
+            "end": 871.0,
+            "text": " and we do not want duplicate elements,"
+        },
+        {
+            "start": 871.0,
+            "end": 873.0,
+            "text": " we do not want duplicate boundary to be printed."
+        },
+        {
+            "start": 873.0,
+            "end": 875.0,
+            "text": " So, what can we say that,"
+        },
+        {
+            "start": 875.0,
+            "end": 877.0,
+            "text": " in our code, we have to write some conditions in the code,"
+        },
+        {
+            "start": 877.0,
+            "end": 881.0,
+            "text": " that our starting row will never be as ending rows."
+        },
+        {
+            "start": 881.0,
+            "end": 883.0,
+            "text": " Similar case, for our starting column,"
+        },
+        {
+            "start": 883.0,
+            "end": 885.0,
+            "text": " started with this pattern."
+        },
+        {
+            "start": 885.0,
+            "end": 886.0,
+            "text": " Therefore, I say that,"
+        },
+        {
+            "start": 886.0,
+            "end": 889.0,
+            "text": " this algorithm will come on the list,"
+        },
+        {
+            "start": 889.0,
+            "end": 892.0,
+            "text": " which will not happen with only these two eggs of all phases."
+        },
+        {
+            "start": 892.0,
+            "end": 896.0,
+            "text": " Similarly, if we look at the original information,"
+        },
+        {
+            "start": 896.0,
+            "end": 897.0,
+            "text": " what is present in the end?"
+        },
+        {
+            "start": 897.0,
+            "end": 900.04,
+            "text": " What is change between this algorithm"
+        },
+        {
+            "start": 900.04,
+            "end": 901.0,
+            "text": " scripts?"
+        },
+        {
+            "start": 901.0,
+            "end": 904.0,
+            "text": " from this ng column to this欲 a VC or a VC means a step..."
+        },
+        {
+            "start": 904.0,
+            "end": 905.0,
+            "text": " a perfect formula,"
+        },
+        {
+            "start": 905.0,
+            "end": 912.0,
+            "text": " so, Same way we have showered images to face this workflow."
+        },
+        {
+            "start": 912.0,
+            "end": 914.1,
+            "text": " نہیں ہу نہ چے ہیں نہیں تو values duplicate میں print"
+        },
+        {
+            "start": 914.1,
+            "end": 916.1,
+            "text": " ہوگی now we will control this thing"
+        },
+        {
+            "start": 916.1,
+            "end": 917.8,
+            "text": " we have coded"
+        },
+        {
+            "start": 917.8,
+            "end": 919.1,
+            "text": " if a row example"
+        },
+        {
+            "start": 919.1,
+            "end": 920.1,
+            "text": " yaa to condition"
+        },
+        {
+            "start": 920.1,
+            "end": 921.3,
+            "text": " lxt that our loop"
+        },
+        {
+            "start": 921.3,
+            "end": 922.1,
+            "text": " taptak chali"
+        },
+        {
+            "start": 922.1,
+            "end": 923.6,
+            "text": " japtak our starting row"
+        },
+        {
+            "start": 923.6,
+            "end": 925.1,
+            "text": " less than ending row"
+        },
+        {
+            "start": 925.1,
+            "end": 926.2,
+            "text": " yaa for lxt"
+        },
+        {
+            "start": 926.2,
+            "end": 927.9,
+            "text": " japtak our starting row"
+        },
+        {
+            "start": 927.9,
+            "end": 929.9,
+            "text": " less than equal to ending row"
+        },
+        {
+            "start": 929.9,
+            "end": 930.9,
+            "text": " these two conditions"
+        },
+        {
+            "start": 930.9,
+            "end": 931.56,
+            "text": " hai jo"
+        },
+        {
+            "start": 931.56,
+            "end": 932.4,
+            "text": " jo isko prevent"
+        },
+        {
+            "start": 932.4,
+            "end": 932.7,
+            "text": " karti hai"
+        },
+        {
+            "start": 932.7,
+            "end": 933.5,
+            "text": " top jo next"
+        },
+        {
+            "start": 933.5,
+            "end": 934.2,
+            "text": " bada saval hai"
+        },
+        {
+            "start": 934.2,
+            "end": 934.7,
+            "text": " wo ye hai ki"
+        },
+        {
+            "start": 934.7,
+            "end": 935.0,
+            "text": " doono"
+        },
+        {
+            "start": 935.0,
+            "end": 935.4,
+            "text": " mesi"
+        },
+        {
+            "start": 935.4,
+            "end": 936.2,
+            "text": " konsi condition"
+        },
+        {
+            "start": 936.2,
+            "end": 936.9,
+            "text": " ko logically"
+        },
+        {
+            "start": 936.9,
+            "end": 937.6,
+            "text": " humme liqna chai"
+        },
+        {
+            "start": 937.6,
+            "end": 938.4,
+            "text": " abham ishth"
+        },
+        {
+            "start": 938.4,
+            "end": 939.3,
+            "text": " taryke ki matrix"
+        },
+        {
+            "start": 939.3,
+            "end": 940.0,
+            "text": " kaagar example"
+        },
+        {
+            "start": 940.0,
+            "end": 940.5,
+            "text": " ne"
+        },
+        {
+            "start": 940.5,
+            "end": 942.0,
+            "text": " jasmiju total number of rows"
+        },
+        {
+            "start": 942.0,
+            "end": 942.3,
+            "text": " hai"
+        },
+        {
+            "start": 942.3,
+            "end": 943.0,
+            "text": " m ki value"
+        },
+        {
+            "start": 943.0,
+            "end": 944.0,
+            "text": " ek even number"
+        },
+        {
+            "start": 944.0,
+            "end": 944.5,
+            "text": " hai"
+        },
+        {
+            "start": 944.5,
+            "end": 945.6,
+            "text": " wo skesme doono mesi"
+        },
+        {
+            "start": 945.6,
+            "end": 946.7,
+            "text": " koi bi condition liqyo"
+        },
+        {
+            "start": 946.7,
+            "end": 948.0,
+            "text": " humme liqko perfect li work"
+        },
+        {
+            "start": 948.0,
+            "end": 948.5,
+            "text": " karayaka"
+        },
+        {
+            "start": 948.5,
+            "end": 949.3,
+            "text": " lekin"
+        },
+        {
+            "start": 949.3,
+            "end": 950.1,
+            "text": " problemati hai"
+        },
+        {
+            "start": 950.1,
+            "end": 951.0,
+            "text": " ek odd"
+        },
+        {
+            "start": 951.0,
+            "end": 951.9,
+            "text": " rows valia"
+        },
+        {
+            "start": 951.9,
+            "end": 952.8,
+            "text": " odd columns"
+        },
+        {
+            "start": 952.8,
+            "end": 953.3,
+            "text": " vali matrix"
+        },
+        {
+            "start": 953.3,
+            "end": 954.0,
+            "text": " kaagar"
+        },
+        {
+            "start": 954.0,
+            "end": 955.0,
+            "text": " jashe agar hum"
+        },
+        {
+            "start": 955.0,
+            "end": 956.2,
+            "text": " is matrix ka example"
+        },
+        {
+            "start": 956.2,
+            "end": 956.8,
+            "text": " le"
+        },
+        {
+            "start": 956.8,
+            "end": 957.5,
+            "text": " jaske anar"
+        },
+        {
+            "start": 957.5,
+            "end": 959.2,
+            "text": " we have odd number of rows"
+        },
+        {
+            "start": 959.2,
+            "end": 960.6,
+            "text": " and odd number of columns"
+        },
+        {
+            "start": 960.6,
+            "end": 961.1,
+            "text": " let's suppose"
+        },
+        {
+            "start": 961.1,
+            "end": 963.6,
+            "text": " amare pas 1,2,3,4,5,6,7,8"
+        },
+        {
+            "start": 963.6,
+            "end": 964.5,
+            "text": " and 9 values"
+        },
+        {
+            "start": 964.5,
+            "end": 965.8,
+            "text": " hain ne apne starting row"
+        },
+        {
+            "start": 965.8,
+            "end": 966.5,
+            "text": " ki value start"
+        },
+        {
+            "start": 966.5,
+            "end": 968.1,
+            "text": " ki aayase and this is my ending row"
+        },
+        {
+            "start": 968.1,
+            "end": 969.5,
+            "text": " agar humsif ye condition"
+        },
+        {
+            "start": 970.0,
+            "end": 971.5,
+            "text": " to our top boundary"
+        },
+        {
+            "start": 971.5,
+            "end": 972.5,
+            "text": " and bottom boundary"
+        },
+        {
+            "start": 972.5,
+            "end": 974.0,
+            "text": " ye values to print ho jayne"
+        },
+        {
+            "start": 974.0,
+            "end": 975.5,
+            "text": " per next iteration meh"
+        },
+        {
+            "start": 975.5,
+            "end": 976.5,
+            "text": " jabhama rha starting row"
+        },
+        {
+            "start": 976.5,
+            "end": 977.0,
+            "text": " yaha hai ga"
+        },
+        {
+            "start": 977.0,
+            "end": 978.5,
+            "text": " and ending row yaha hai ga"
+        },
+        {
+            "start": 978.5,
+            "end": 979.5,
+            "text": " to in that case"
+        },
+        {
+            "start": 979.5,
+            "end": 980.5,
+            "text": " agar huma rha starting row"
+        },
+        {
+            "start": 980.5,
+            "end": 981.7,
+            "text": " and ending row same hain"
+        },
+        {
+            "start": 981.7,
+            "end": 982.5,
+            "text": " to skesme doon code work"
+        },
+        {
+            "start": 982.5,
+            "end": 983.5,
+            "text": " ii ni karga"
+        },
+        {
+            "start": 983.5,
+            "end": 984.5,
+            "text": " agar code work ni hi hi"
+        },
+        {
+            "start": 984.5,
+            "end": 985.5,
+            "text": " kandisjan ki anar to amare"
+        },
+        {
+            "start": 985.5,
+            "end": 986.0,
+            "text": " jo middle one"
+        },
+        {
+            "start": 986.0,
+            "end": 986.9,
+            "text": " aayu elements hai ye"
+        },
+        {
+            "start": 986.9,
+            "end": 987.58,
+            "text": " ko bi print ii"
+        },
+        {
+            "start": 987.58,
+            "end": 988.3,
+            "text": " woongi boundary ke anar"
+        },
+        {
+            "start": 988.3,
+            "end": 990.1,
+            "text": " jo violate kar dega spiral order ko"
+        },
+        {
+            "start": 990.1,
+            "end": 990.9,
+            "text": " and that is why"
+        },
+        {
+            "start": 990.9,
+            "end": 991.5,
+            "text": " jabbi humme liqyo"
+        },
+        {
+            "start": 991.5,
+            "end": 992.5,
+            "text": " humme liqyo"
+        },
+        {
+            "start": 992.5,
+            "end": 993.5,
+            "text": " hume equal to ko"
+        },
+        {
+            "start": 993.5,
+            "end": 994.5,
+            "text": " zaru liqyo"
+        },
+        {
+            "start": 994.5,
+            "end": 996.5,
+            "text": " ki even size ke le equal to matter"
+        },
+        {
+            "start": 996.5,
+            "end": 997.3,
+            "text": " ni garta"
+        },
+        {
+            "start": 997.3,
+            "end": 998.3,
+            "text": " lign aord size ki"
+        },
+        {
+            "start": 998.3,
+            "end": 999.3,
+            "text": " jutni bi matrix oti"
+        },
+        {
+            "start": 999.3,
+            "end": 999.9,
+            "text": " ja se yeh here"
+        },
+        {
+            "start": 999.9,
+            "end": 1000.9,
+            "text": " aayu amki value"
+        },
+        {
+            "start": 1000.9,
+            "end": 1002.9,
+            "text": " h3 ii aord value ke equal"
+        },
+        {
+            "start": 1002.9,
+            "end": 1004.6999999999999,
+            "text": " jutni bi aord matrices oti"
+        },
+        {
+            "start": 1004.6999999999999,
+            "end": 1005.9,
+            "text": " aayu onke le equal to ki"
+        },
+        {
+            "start": 1005.9,
+            "end": 1006.9,
+            "text": " kandisjan zaru ri"
+        },
+        {
+            "start": 1006.9,
+            "end": 1008.0999999999999,
+            "text": " bhi naa equal to ke"
+        },
+        {
+            "start": 1008.0999999999999,
+            "end": 1008.9,
+            "text": " jo middle one"
+        },
+        {
+            "start": 1008.9,
+            "end": 1010.0999999999999,
+            "text": " element oti maitrix ke anar"
+        },
+        {
+            "start": 1010.0999999999999,
+            "end": 1010.9,
+            "text": " wo ka bi print ii"
+        },
+        {
+            "start": 1010.9,
+            "end": 1011.3,
+            "text": " nga"
+        },
+        {
+            "start": 1011.3,
+            "end": 1011.8,
+            "text": " paayenge"
+        },
+        {
+            "start": 1011.8,
+            "end": 1012.38,
+            "text": " ye to hain"
+        },
+        {
+            "start": 1012.38,
+            "end": 1013.3,
+            "text": " roka example diqha"
+        },
+        {
+            "start": 1013.3,
+            "end": 1014.6999999999999,
+            "text": " same chees apply oti amare"
+        },
+        {
+            "start": 1014.6999999999999,
+            "end": 1015.3,
+            "text": " column ke ope"
+        },
+        {
+            "start": 1015.3,
+            "end": 1016.9,
+            "text": " jabbi hum column ko liqyo"
+        },
+        {
+            "start": 1016.9,
+            "end": 1017.4,
+            "text": " hume liqyo"
+        },
+        {
+            "start": 1017.4,
+            "end": 1019.4,
+            "text": " leis den equal to ending column"
+        },
+        {
+            "start": 1019.4,
+            "end": 1020.3,
+            "text": " kki yeh here per bi diqyo"
+        },
+        {
+            "start": 1020.3,
+            "end": 1022.3,
+            "text": " agar this is my starting column"
+        },
+        {
+            "start": 1022.3,
+            "end": 1023.6999999999999,
+            "text": " this is my ending column"
+        },
+        {
+            "start": 1023.6999999999999,
+            "end": 1024.7,
+            "text": " agar humne ishe badaakar"
+        },
+        {
+            "start": 1024.7,
+            "end": 1025.5,
+            "text": " yeh here per liye"
+        },
+        {
+            "start": 1025.62,
+            "end": 1026.78,
+            "text": " ajshe badaakar"
+        },
+        {
+            "start": 1026.78,
+            "end": 1028.58,
+            "text": " jeh here to those two"
+        },
+        {
+            "start": 1028.58,
+            "end": 1029.48,
+            "text": " the same number of elements"
+        },
+        {
+            "start": 1029.48,
+            "end": 1031.5,
+            "text": " poit kainari"
+        },
+        {
+            "start": 1031.5,
+            "end": 1034.24,
+            "text": " kkärvanhet her"
+        },
+        {
+            "start": 1034.24,
+            "end": 1036.9,
+            "text": " joid"
+        },
+        {
+            "start": 1036.9,
+            "end": 1037.34,
+            "text": " uma"
+        },
+        {
+            "start": 1037.34,
+            "end": 1038.06,
+            "text": " sâtingro isle"
+        },
+        {
+            "start": 1038.06,
+            "end": 1041.86,
+            "text": " ing шul"
+        },
+        {
+            "start": 1041.86,
+            "end": 1044.52,
+            "text": " ik jaw"
+        },
+        {
+            "start": 1044.58,
+            "end": 1048.92,
+            "text": " ab lan"
+        },
+        {
+            "start": 1048.92,
+            "end": 1052.0,
+            "text": " Brend Jo"
+        },
+        {
+            "start": 1052.0,
+            "end": 1053.06,
+            "text": " anch e"
+        },
+        {
+            "start": 1053.06,
+            "end": 1056.06,
+            "text": " which is 3 x 5 matrix 3m"
+        },
+        {
+            "start": 1056.06,
+            "end": 1058.06,
+            "text": " 5 is our n"
+        },
+        {
+            "start": 1058.06,
+            "end": 1061.06,
+            "text": " so we have 3 rows and 5 columns"
+        },
+        {
+            "start": 1061.06,
+            "end": 1063.06,
+            "text": " Now when we run the first time loop"
+        },
+        {
+            "start": 1063.06,
+            "end": 1065.06,
+            "text": " then we will sprint this boundary"
+        },
+        {
+            "start": 1065.06,
+            "end": 1067.06,
+            "text": " When we run the second time loop"
+        },
+        {
+            "start": 1067.06,
+            "end": 1068.06,
+            "text": " then we will sprint this boundary"
+        },
+        {
+            "start": 1068.06,
+            "end": 1070.06,
+            "text": " so if we run the two times"
+        },
+        {
+            "start": 1070.06,
+            "end": 1072.06,
+            "text": " we will sprint all our boundaries"
+        },
+        {
+            "start": 1072.06,
+            "end": 1074.06,
+            "text": " Now the condition we run the two times"
+        },
+        {
+            "start": 1074.06,
+            "end": 1076.06,
+            "text": " is always a small value"
+        },
+        {
+            "start": 1076.06,
+            "end": 1079.06,
+            "text": " or if we have a row value"
+        },
+        {
+            "start": 1079.06,
+            "end": 1081.06,
+            "text": " then 3 is going to control this condition"
+        },
+        {
+            "start": 1081.06,
+            "end": 1083.06,
+            "text": " So whatever is the small value"
+        },
+        {
+            "start": 1083.06,
+            "end": 1085.06,
+            "text": " means if we have to start the first"
+        },
+        {
+            "start": 1085.06,
+            "end": 1087.06,
+            "text": " ending row equal to the first ending row"
+        },
+        {
+            "start": 1087.06,
+            "end": 1089.06,
+            "text": " or if we have to exit from the first loop"
+        },
+        {
+            "start": 1089.06,
+            "end": 1091.06,
+            "text": " or if we have to exit from the first starting column"
+        },
+        {
+            "start": 1091.06,
+            "end": 1093.06,
+            "text": " then we have to exit from the first loop"
+        },
+        {
+            "start": 1093.06,
+            "end": 1095.06,
+            "text": " So we will not have to control the big value"
+        },
+        {
+            "start": 1095.06,
+            "end": 1097.06,
+            "text": " which will control the big value"
+        },
+        {
+            "start": 1097.06,
+            "end": 1099.06,
+            "text": " the small value will always control the big value"
+        },
+        {
+            "start": 1099.06,
+            "end": 1102.06,
+            "text": " because if we have covered the three in the row"
+        },
+        {
+            "start": 1102.06,
+            "end": 1105.06,
+            "text": " then we will definitely cover the two times"
+        },
+        {
+            "start": 1105.06,
+            "end": 1106.06,
+            "text": " in the columns"
+        },
+        {
+            "start": 1106.06,
+            "end": 1108.06,
+            "text": " so we will use the logical hand here"
+        },
+        {
+            "start": 1108.06,
+            "end": 1110.06,
+            "text": " Now the third part of the discussion"
+        },
+        {
+            "start": 1110.06,
+            "end": 1113.06,
+            "text": " is our problem which is basically a corner case"
+        },
+        {
+            "start": 1113.06,
+            "end": 1116.06,
+            "text": " and this corner case will generally be our"
+        },
+        {
+            "start": 1116.06,
+            "end": 1119.06,
+            "text": " odd sized matrix cases"
+        },
+        {
+            "start": 1119.06,
+            "end": 1122.06,
+            "text": " For example, here we have an odd sized matrix example"
+        },
+        {
+            "start": 1122.06,
+            "end": 1125.06,
+            "text": " If we talk about the starting row and ending row"
+        },
+        {
+            "start": 1125.06,
+            "end": 1127.06,
+            "text": " So this is my starting row"
+        },
+        {
+            "start": 1127.06,
+            "end": 1128.06,
+            "text": " and this is my ending row"
+        },
+        {
+            "start": 1128.06,
+            "end": 1131.06,
+            "text": " We will iterate once we start the ending row"
+        },
+        {
+            "start": 1131.06,
+            "end": 1133.06,
+            "text": " then this will cover our top boundary"
+        },
+        {
+            "start": 1133.06,
+            "end": 1135.06,
+            "text": " or our bottom boundary"
+        },
+        {
+            "start": 1135.06,
+            "end": 1137.06,
+            "text": " Next turn, what will happen"
+        },
+        {
+            "start": 1137.06,
+            "end": 1139.06,
+            "text": " in the odd size, starting row and ending row"
+        },
+        {
+            "start": 1139.06,
+            "end": 1141.06,
+            "text": " will be equal to each other"
+        },
+        {
+            "start": 1141.06,
+            "end": 1143.06,
+            "text": " and whenever both of them will be equal"
+        },
+        {
+            "start": 1143.06,
+            "end": 1145.06,
+            "text": " we have to look at the distance"
+        },
+        {
+            "start": 1145.06,
+            "end": 1149.06,
+            "text": " Both of them are pointing to the same number of elements"
+        },
+        {
+            "start": 1149.06,
+            "end": 1158.06,
+            "text": " So if we have 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 and 15"
+        },
+        {
+            "start": 1158.06,
+            "end": 1161.06,
+            "text": " So the starting row ending row is here"
+        },
+        {
+            "start": 1161.06,
+            "end": 1163.06,
+            "text": " In the beginning, the starting column was here"
+        },
+        {
+            "start": 1163.06,
+            "end": 1164.06,
+            "text": " the ending column was here"
+        },
+        {
+            "start": 1164.06,
+            "end": 1166.06,
+            "text": " but the starting column was updated"
+        },
+        {
+            "start": 1166.06,
+            "end": 1170.06,
+            "text": " so what can we say, where is our top boundary?"
+        },
+        {
+            "start": 1170.06,
+            "end": 1172.06,
+            "text": " Our top boundary is starting column"
+        },
+        {
+            "start": 1172.06,
+            "end": 1175.06,
+            "text": " and the starting row is on the row"
+        },
+        {
+            "start": 1175.06,
+            "end": 1179.06,
+            "text": " so this is 7, 8, 9, and our top boundary"
+        },
+        {
+            "start": 1179.06,
+            "end": 1181.06,
+            "text": " If we talk about the bottom boundary"
+        },
+        {
+            "start": 1181.06,
+            "end": 1184.06,
+            "text": " then our bottom boundary is on the ending row"
+        },
+        {
+            "start": 1184.06,
+            "end": 1187.06,
+            "text": " so the bottom boundary is also the same number of elements"
+        },
+        {
+            "start": 1187.06,
+            "end": 1191.06,
+            "text": " So notice that whenever the starting row value"
+        },
+        {
+            "start": 1191.06,
+            "end": 1195.06,
+            "text": " is equal to the value of the ending row"
+        },
+        {
+            "start": 1195.06,
+            "end": 1200.06,
+            "text": " in that case, our top boundary is equal to my bottom boundary"
+        },
+        {
+            "start": 1200.06,
+            "end": 1202.06,
+            "text": " So if the top boundary is printed on the top"
+        },
+        {
+            "start": 1202.06,
+            "end": 1206.06,
+            "text": " then the bottom boundary is going to be printed on the same number of elements"
+        },
+        {
+            "start": 1206.06,
+            "end": 1210.06,
+            "text": " which is why our elements are repeated"
+        },
+        {
+            "start": 1210.06,
+            "end": 1213.06,
+            "text": " In fact, if we run this problem"
+        },
+        {
+            "start": 1213.06,
+            "end": 1216.06,
+            "text": " then we are going to get a wrong solution in one of the test cases"
+        },
+        {
+            "start": 1216.06,
+            "end": 1219.06,
+            "text": " and we have 3 rows in this test case"
+        },
+        {
+            "start": 1219.06,
+            "end": 1221.06,
+            "text": " odd rows are the case"
+        },
+        {
+            "start": 1221.06,
+            "end": 1224.06,
+            "text": " so here our 6 is repeating the element"
+        },
+        {
+            "start": 1224.06,
+            "end": 1227.06,
+            "text": " even though the 6 is already in a boundary"
+        },
+        {
+            "start": 1227.06,
+            "end": 1229.06,
+            "text": " So we are going to prevent this thing"
+        },
+        {
+            "start": 1229.06,
+            "end": 1232.06,
+            "text": " If we have printed the top boundary already"
+        },
+        {
+            "start": 1232.06,
+            "end": 1234.06,
+            "text": " and we have come to the bottom boundary"
+        },
+        {
+            "start": 1234.06,
+            "end": 1236.06,
+            "text": " So here we first place a check"
+        },
+        {
+            "start": 1236.06,
+            "end": 1239.06,
+            "text": " that if our starting row is equal to our ending row"
+        },
+        {
+            "start": 1239.06,
+            "end": 1242.06,
+            "text": " in that case, we do not have to print the bottom boundary"
+        },
+        {
+            "start": 1242.06,
+            "end": 1246.06,
+            "text": " that is why we want to break out of this bottom boundary"
+        },
+        {
+            "start": 1246.06,
+            "end": 1248.06,
+            "text": " The same thing we do for the column"
+        },
+        {
+            "start": 1248.06,
+            "end": 1250.06,
+            "text": " in this case the column number is odd"
+        },
+        {
+            "start": 1250.06,
+            "end": 1252.06,
+            "text": " or if the element is already in the right boundary"
+        },
+        {
+            "start": 1252.06,
+            "end": 1255.06,
+            "text": " then in the left, we check the repetition"
+        },
+        {
+            "start": 1255.06,
+            "end": 1259.06,
+            "text": " if the starting column is equal to my ending column"
+        },
+        {
+            "start": 1259.06,
+            "end": 1262.06,
+            "text": " in that case, we want to break out of the loop"
+        },
+        {
+            "start": 1262.06,
+            "end": 1264.06,
+            "text": " so that our right boundary is not overlap"
+        },
+        {
+            "start": 1264.06,
+            "end": 1266.06,
+            "text": " and we do not have duplicate elements"
+        },
+        {
+            "start": 1266.06,
+            "end": 1268.06,
+            "text": " So this is a special corner case"
+        },
+        {
+            "start": 1268.06,
+            "end": 1271.06,
+            "text": " which we have to consider for odd size matrices"
+        },
+        {
+            "start": 1271.06,
+            "end": 1276.06,
+            "text": " Let's run this once and now our code is successfully run"
+        },
+        {
+            "start": 1276.06,
+            "end": 1279.06,
+            "text": " So if we do this once and then basically"
+        },
+        {
+            "start": 1279.06,
+            "end": 1281.06,
+            "text": " we have started with 4 variables"
+        },
+        {
+            "start": 1281.06,
+            "end": 1283.06,
+            "text": " which we are going to track to our boundaries"
+        },
+        {
+            "start": 1283.06,
+            "end": 1286.06,
+            "text": " starting row, ending row, starting column, ending column"
+        },
+        {
+            "start": 1286.06,
+            "end": 1290.06,
+            "text": " Then we have a vector in which we are going to store our sequence"
+        },
+        {
+            "start": 1290.06,
+            "end": 1295.06,
+            "text": " We are going to print the top, right, bottom and left boundary repeatedly"
+        },
+        {
+            "start": 1295.06,
+            "end": 1299.06,
+            "text": " after printing the 4, we are updating all our 4 variables"
+        },
+        {
+            "start": 1299.06,
+            "end": 1301.06,
+            "text": " so that we can continue to our next boundary"
+        },
+        {
+            "start": 1301.06,
+            "end": 1303.06,
+            "text": " till we get our conditions"
+        },
+        {
+            "start": 1303.06,
+            "end": 1306.06,
+            "text": " until our starting row is less than equal to ending row"
+        },
+        {
+            "start": 1306.06,
+            "end": 1308.06,
+            "text": " and until our starting column is less than equal to ending column"
+        },
+        {
+            "start": 1308.06,
+            "end": 1312.06,
+            "text": " because in order of the row, the top boundary is intersected with the bottom"
+        },
+        {
+            "start": 1312.06,
+            "end": 1315.06,
+            "text": " and the right boundary intersects with the left"
+        },
+        {
+            "start": 1315.06,
+            "end": 1318.06,
+            "text": " so for the bottom and the left, we have a special case"
+        },
+        {
+            "start": 1318.06,
+            "end": 1322.06,
+            "text": " when our starting row value is equal to ending row"
+        },
+        {
+            "start": 1322.06,
+            "end": 1325.06,
+            "text": " and when our starting column value is equal to ending column"
+        },
+        {
+            "start": 1325.06,
+            "end": 1327.06,
+            "text": " In that case, we will print only one boundary"
+        },
+        {
+            "start": 1327.06,
+            "end": 1330.06,
+            "text": " and we will not take duplicate elements"
+        },
+        {
+            "start": 1330.06,
+            "end": 1332.06,
+            "text": " and in the last we will simply return the answer"
+        },
+        {
+            "start": 1332.06,
+            "end": 1334.06,
+            "text": " We submit the score once"
+        },
+        {
+            "start": 1334.06,
+            "end": 1337.06,
+            "text": " so in this way we have submitted successfully"
+        },
+        {
+            "start": 1337.06,
+            "end": 1340.06,
+            "text": " if we talk about time complexity, it is equal to m into n"
+        },
+        {
+            "start": 1340.06,
+            "end": 1343.06,
+            "text": " because we are going to go on a single cell"
+        },
+        {
+            "start": 1343.06,
+            "end": 1347.06,
+            "text": " when we traverse the boundaries, we are going into our matrix"
+        },
+        {
+            "start": 1347.06,
+            "end": 1349.06,
+            "text": " so logically we are going to travel in this format"
+        },
+        {
+            "start": 1349.06,
+            "end": 1351.06,
+            "text": " in this spiral, in this format"
+        },
+        {
+            "start": 1351.06,
+            "end": 1354.06,
+            "text": " which is going to travel in every cell"
+        },
+        {
+            "start": 1354.06,
+            "end": 1356.06,
+            "text": " we are going to go on the same thing"
+        },
+        {
+            "start": 1356.06,
+            "end": 1360.06,
+            "text": " because of that time complexity is equal to total number of cells"
+        },
+        {
+            "start": 1360.06,
+            "end": 1364.06,
+            "text": " which is equal to rows into columns of the matrix"
+        },
+        {
+            "start": 1364.06,
+            "end": 1368.06,
+            "text": " in this way we solve our spiral order or spiral matrix"
+        },
+        {
+            "start": 1368.06,
+            "end": 1370.06,
+            "text": " we can go on different forms"
+        },
+        {
+            "start": 1370.06,
+            "end": 1374.06,
+            "text": " we have submitted the answer in this vector"
+        },
+        {
+            "start": 1374.06,
+            "end": 1377.06,
+            "text": " we are going to return it in the form of vector"
+        },
+        {
+            "start": 1377.06,
+            "end": 1381.06,
+            "text": " we are going to print this particular order"
+        },
+        {
+            "start": 1381.06,
+            "end": 1383.06,
+            "text": " so we can answer different variations"
+        },
+        {
+            "start": 1383.06,
+            "end": 1386.06,
+            "text": " so I hope that today we will understand the logic of the question"
+        },
+        {
+            "start": 1386.06,
+            "end": 1387.06,
+            "text": " in this logic"
+        },
+        {
+            "start": 1387.06,
+            "end": 1389.06,
+            "text": " as a beginner, if we are studying the first time to do a race"
+        },
+        {
+            "start": 1389.06,
+            "end": 1391.06,
+            "text": " then we are studying the matrices"
+        },
+        {
+            "start": 1391.06,
+            "end": 1393.06,
+            "text": " so the question about this method is"
+        },
+        {
+            "start": 1393.06,
+            "end": 1395.06,
+            "text": " to solve the problem alone, it is going to be difficult"
+        },
+        {
+            "start": 1395.06,
+            "end": 1397.06,
+            "text": " so if someone is thinking that"
+        },
+        {
+            "start": 1397.06,
+            "end": 1399.06,
+            "text": " this question is covered in all the concepts"
+        },
+        {
+            "start": 1399.06,
+            "end": 1401.06,
+            "text": " and how we will think about it"
+        },
+        {
+            "start": 1401.06,
+            "end": 1404.06,
+            "text": " then the things that we are doing with practice"
+        },
+        {
+            "start": 1404.06,
+            "end": 1406.06,
+            "text": " we are not expecting to do the same"
+        },
+        {
+            "start": 1406.06,
+            "end": 1408.06,
+            "text": " to do the first time to do a race topic"
+        },
+        {
+            "start": 1408.06,
+            "end": 1410.06,
+            "text": " and the first time this question will be hit"
+        },
+        {
+            "start": 1410.06,
+            "end": 1412.06,
+            "text": " we will hit the logic of this"
+        },
+        {
+            "start": 1412.06,
+            "end": 1414.06,
+            "text": " or we will write the solution alone"
+        },
+        {
+            "start": 1414.06,
+            "end": 1416.06,
+            "text": " definitely if you are a beginner"
+        },
+        {
+            "start": 1416.06,
+            "end": 1418.06,
+            "text": " you are going to require some help"
+        },
+        {
+            "start": 1418.06,
+            "end": 1420.06,
+            "text": " in this way we will solve all the questions"
+        },
+        {
+            "start": 1420.06,
+            "end": 1422.06,
+            "text": " and then we will start our logic build"
+        },
+        {
+            "start": 1422.06,
+            "end": 1424.06,
+            "text": " I hope we will solve this question"
+        },
+        {
+            "start": 1424.06,
+            "end": 1426.06,
+            "text": " we have learnt something new"
+        },
+        {
+            "start": 1426.06,
+            "end": 1428.06,
+            "text": " I have tried to find out the only corner"
+        },
+        {
+            "start": 1428.06,
+            "end": 1430.06,
+            "text": " the condition of the corner"
+        },
+        {
+            "start": 1430.06,
+            "end": 1433.06,
+            "text": " in fact, we are using a logical and logical"
+        },
+        {
+            "start": 1433.06,
+            "end": 1435.06,
+            "text": " and we have not used it yet"
+        },
+        {
+            "start": 1435.06,
+            "end": 1437.06,
+            "text": " we have used it for some other condition"
+        },
+        {
+            "start": 1437.06,
+            "end": 1439.06,
+            "text": " I have tried to cover all the things in the lecture"
+        },
+        {
+            "start": 1439.06,
+            "end": 1441.06,
+            "text": " and I am not sure that we are remembering"
+        },
+        {
+            "start": 1441.06,
+            "end": 1443.06,
+            "text": " every thing has a logical reason"
+        },
+        {
+            "start": 1443.06,
+            "end": 1445.06,
+            "text": " why our condition is less than or equal to"
+        },
+        {
+            "start": 1445.06,
+            "end": 1447.06,
+            "text": " and when we start understanding these things"
+        },
+        {
+            "start": 1447.06,
+            "end": 1449.06,
+            "text": " then we start understanding these things"
+        },
+        {
+            "start": 1449.06,
+            "end": 1451.06,
+            "text": " then we start understanding these things"
+        },
+        {
+            "start": 1451.06,
+            "end": 1453.06,
+            "text": " and then we start understanding these things"
+        },
+        {
+            "start": 1453.06,
+            "end": 1455.06,
+            "text": " and then we start understanding these things"
+        },
+        {
+            "start": 1455.06,
+            "end": 1457.06,
+            "text": " so if you have successfully completed the lecture"
+        },
+        {
+            "start": 1457.06,
+            "end": 1459.06,
+            "text": " you can mark your attendance down in the comments"
+        },
+        {
+            "start": 1459.06,
+            "end": 1461.06,
+            "text": " and share your progress with me on twitter"
+        },
+        {
+            "start": 1461.06,
+            "end": 1463.06,
+            "text": " which will be available in the description box"
+        },
+        {
+            "start": 1463.06,
+            "end": 1465.06,
+            "text": " and also you can tell me in the comments"
+        },
+        {
+            "start": 1465.06,
+            "end": 1467.06,
+            "text": " that we have learnt new things"
+        },
+        {
+            "start": 1467.06,
+            "end": 1469.06,
+            "text": " and that we have learnt from the D.S."
+        },
+        {
+            "start": 1469.06,
+            "end": 1471.06,
+            "text": " and today we will learn how to learn new things"
+        },
+        {
+            "start": 1471.06,
+            "end": 1473.06,
+            "text": " and keep exploring"
+        }
+    ]
+}

@@ -1,0 +1,2318 @@
+{
+    "video_id": "ynnWDBTdVi0",
+    "title": "Count Inversions Problem | Brute and Optimal",
+    "language": "hi",
+    "text": " I would run and welcome to the complete DSS series and today we are going to cover one more important recursion problem called count inversions. Now if we want to learn some more DSS concept then it will be available in this playlist which is in the description box. Also there is a link for a company wise DSS sheet in the description box. This question is called count inversion which is given in this array and this array we have visualized like this. We have to take the count of inversions from our array. Now what are the inversions? inversions basically are two numbers of pairs in the array where if the first number is array of i and the second number is array of j. So these two numbers should meet these two conditions. First condition is that i should be less than j and second condition is that array of i should be greater than array of j. Basically we have to take out the pairs of numbers where the first number that comes in the index is the first one. The second number of the value should be bigger. So if we analyze in this array let us analyze this six. So if we pair six with pair of three then definitely six is the index three but six value three is the bigger one. So our first one is a conversion. If we pair six with five then our first one will be a more pair. So that means one more conversion will be added. If we pair six with two then we will get one more inversion. Similarly if we take an example of three then three can pair up with two then we have one more inversion. If we talk about five then we can pair five with two then we have one more inversion. For this particular array our total number of inversions will be the count of five and we have to return this count to the same number of inversions. Now to solve the question we are going to discuss two approaches. First we are going to have our brute force approach and second approach we will discuss will be our optimized approach. In the optimal approach we will basically be using an algorithm which is already already read called Merch sort. We did the last lecture in our series which we talked about in detail about how Merch sort works, does it have time complexity and we also wrote the code for it. So when students have to know the optimal approach directly you can look at the time stands and you can directly go to the optimal approach. So first of all we talk about our brute force approach. In brute force basically we know that we have to take out such numbers where I, less than J should be and array of I value greater than array of J k equal to this. So in this way the numbers which satisfy these two conditions, how we will take out brute force approach. Basically we pick up every single number and compare all the rest of the numbers. If we know that we have picked up any number as array of I. Let's suppose this is my index I and now we have become six. Our array of I now is to find out the second number in the array of I. So what will be the technique of finding the second number? Basically we have to analyze all the indexes from the remaining array where index value is greater than I. That is index is the index of I. If we want to exist in the next part and the value of index is the array of I, less than I. So we have to analyze the number of I equals zero. We take J equals one and we can take J equals n minus one to one loop. And we can analyze each element by analyzing what the elements are. We can perform one pair with six. So basically we will have an outer loop for I equals zero to n. Where first of all I will be equal to zero. Then I will be equal to I1, then I will be equal to 2, then I will be equal to 3, then I will be equal to 4. And for each array of I we will try to find the array of J of I. So for any I, we can start with the pair where J equals I plus one. Where J is less than n, J plus plus. And this pair will be formed. This pair will be formed when our array of I value will always be greater than array of J. If this happens, we can do our inversion count plus plus. Let's call it inversion count. And in this way we can take the value of our inversion count from our array. Similarly, the one that we had created the brute force. For 6 we will do the inversion count. When we will pair it with 3, with 5, with 2, with 2. Similarly for 3 we will do the inversion count. When we will pair it up with 2. For 5 we will do the inversion count. When we are going to pair it up with 2. And 2 and 7 can be a pair of indexes that we can't do. So when we use this brute force, then our answer is equal to 5. And this brute force approach. Because we are using a nested loop. So our time complexity will be BGF n2. In the brute force approach, we can solve our question with the time complexity of the n2. Now let's talk about the optimal approach. Which we actually solve. Basically we are going to use the optimal approach of the existing merge sort algorithm. And if we are more specific, then merge sort algorithm's merge step. In which we try to sort the left half and right half. We can do the same with the help of the step. First let's revise what exactly merge sort was. Let's suppose we have this array. So we divide this array in 2 parts with the help of a mid pointer. We have our array start, we have our array end. We calculate the mid and divide the array into 2 parts. 1 half is left half, 1 half is right half. And then recursively we call our left and right half for the merge sort. When our call comes back from merge sort, then our left half is now sorted to 3, 5 and 6. And our right half is also sorted with us. And then finally we come to our merge step, which we merge our left half with our right half. So basically we merge 2 sorted half of the array to form a bigger sorted array. Now how is this merge step important to find out the count of total inversions? Let's look at it in detail. Let us take an example of this array. Suppose we have defined this array, then here we will be cut. This is our left half of the array, which has 4 elements. This is the right half, which has 4 elements. And this index will be our middle index. Generally if we have any array start and end, then the mid is going to be equal to start plus end divided by 2. Which we are saying start plus end minus start divided by 2, which is the same value. Suppose we are performing our merge step, which has sorted from our left half. From left to one, we have 1, 3, 5 and 10. Similarly we have some elements in the right half, 2, 6, 8 and 9. Now we have to perform the merge step, which means we are going to merge these two sorted areas to form a bigger sorted array. So for that we have 1 important value, which we have tracked, which is our mid value. Along with that we have our array start, end of our array. We take 2 pointers, 1 pointer is our i pointer, 1 pointer is our j pointer. And in the merge step, we compare both the individual elements of the array. Basically inside the merge step, we compare this array of i with this array of j. And all the small values in the array, we store the temporary array inside the merge step. So inside the merge step, we have the storage to basically store 8 elements. Now whenever we compare our array of i with j, or we can do two cases in which we exist. Or our array of i's value will be less than equal to the array of j. In this case we know, for example 1 and 2, so we know the value of 1 is the value of 1. If the value of 1 is the value of 1, then we have to store 1 here. We have to store 1 in our new array and we increase our i. In this case we need to take action. Because now we don't get our inversion. Inversion is found when our array has some element, which is indexed before. But the value of that element is very large. So in this case, the first value of the element will be small. The value of i will be small. In that case, we don't do anything. In that case, the temporary array will be assigned to our array of i. But this is an else case. L's case basically means that when our array of i's value is greater, then the array of j. And because we know that i represents the left half and the first half, j represents the right half and the second half. So all the values that are inside the left half are indexed by default. The value that is in the second half is indexed by default. And for our inversion, we have to track the two conditions. Indexed by default, we have track the conditions. Second condition, which we have to track, is basically the value condition. And when will this condition come in the first half? This will come in the case when our array of i becomes greater than the array of j. For example, let us suppose we are comparing three to two. Now we know that two is lesser in value as compared to three. So we know that we should add the element next to us to make a short cut. We should add two here. But here we get our inversion count. If we talk about inversion count, we know that we can make a pair of two here. So here we should add one in inversion count. But interestingly, the merge sort algorithm is its merge step. It helps us to calculate the inversion count. Plus, in the merge step, we count multiple inversions together. How do we count together? This is an important step because we know that three pairs can be made together. Because three values are too big and indexed. But we know that three elements are the same in the first half. Like 5 and 10. Their values will be by default three because our left and right half are sorted. So after three, the first half and left half are the same in the first half. All these elements are arranged in a sorted fashion. And these are going to be greater in value. Now, three or two pairs can be made together because three is too big. So, five and two pairs can be made together because five is too big. Ten and two pairs can be made together. So basically, if we get this element, which is the value of the array of J.C. So, after this element, the elements that are still left in the first half, will form an inversion in the entire area with this particular element. Can I say that if our array size is total size mid-equal? Because this is the last index of the array. And we are standing on an i-th index. So, the more elements mid and i exist in the middle, this value is equal to mid-minus i. And if we have to connect the i-th index element, then this value is equal to mid-minus i plus 1. So, suppose if our start is zero, if our end is five, then our mid-value will be 3k equal to 0, 1, 2 and 3. Our i-value is 1k equal. If we have to find out the count, then these three elements, because these three form the same inversion with our two. So basically, that count will be equal to mid-minus i plus 1. Can I say mid is equal to 3? Minus 1 plus 1, this value is equal to 3. So, we have counted three inversions with 1 and 1 single step. And this is the major benefit of using merge-sort for inversions. So, here, in the inversion count, we will add our mid-minus i plus 1 value and with this, we will count the multiple inversions in this case. So, suppose here, when we compared the three with two, then in the start, our inversion count was equal to zero. Now, we know that we can add three other elements in the inversion count. And we will do the same here. Update. Next time, we will compare this three with this six. So, we know that the three values are small. So, the three will be here. This is the condition of the inversion, which I will not get. We will update the i, which will be in 5 and 6. We will get 5 first. We will update the i again. Now, when we compare the ten and six, we will know that the six will be in the same value. But once again, we have reached a condition to count inversions. Now, for this inversion, the value is definitely the one that is in the right place. The value of inversions will be equal to mid minus i plus 1. What is the value of i? The value of i is equal to this time. So, it will be equal to mid minus mid plus 1. That is equal to 1. So, we will add 1. Basically, from six perspective, we will get the same number, which is equal to 10, which can be made with our inversion. We have already added six. We will update the j. Now, we will compare ten with eight. Again, we will get a inversion, ten or eight. In which we will add mid minus mid plus 1. So, we will have one more add in answer. Here, we will write eight. We will place j here plus plus. Again, we will get another inversion, which we will add plus plus. And j will move forward. We will add nine. Finally, we will have ten. Total inversions count will be equal to six. So, the answer is going to be equal to six for this particular array. In fact, you can count it as well, which way will it be? But, from the help of the merge step, when our else condition is there, then we will get the same amount of inversions as well. Now, let us see what we will change in the code. We already wrote the merge sort code. The merge function in the code of merge function was written in this way. In this function, this was the if condition and this was the else condition. Basically, in the same function, here, we can make a variable in the integer. Let us call it inversion count. We will initialize it with the need. And whenever our else case is there, we will add the inversion count in the else case plus equal to the plus and plus one of the plus and plus. So, in this way, we can count our inversion. We can type the return type of the integer. And in the last, we are going to return the inversion count from this function. So, these four changes are the four changes that we have to do in the existing merge function. Now, let us talk about an important thing. Basically, two already sorted areas will be so much inversion count. We will find out from the merge function. But we do not need our left half and right half already sorted. We have sorted these two halves to get the merge sort in it. We have called it recursively. So, when we are sorted, the individual left and right half can be an individual inversion count. And we will get the inversion count from the recursion. How will we get the recursion? And this is the merge sort function that we write. Here, we call the merge sort for the left half for the right half and then merge function. Now, if the merge function is a inversion count return happens. But when we call the left half and right half to sort the call, we will get the left count, left inversion count. And we can get a right inversion count from here. And the total inversion count of the entire area is going to be a sum of all three values. So, in this way, we calculate our inversion count recursively for the entire area. So, basically, we have to change this function to a return type to integer. And at the end, we are going to return my left count plus my right count plus the current inversion count. And not, if we have any invalid area or single element area, in that case, we will not get the inversion count. In that case, we will get the one value. So, let us convert this entire logic into the code. And after that, we will drive the same logic to our original area. So, basically, we have to write the entire code in the code. For the code, let us start with the function, we call it merge sort. In merge sort, we will get a vector of integer by reference pass, this is temporary. And then, our start and our end. Now, the merge sort function is, we will return this inversion count to be calculated and then we will change this return type and then we will get integer. The condition of merge sort is, if start is less than end, then we will work on merge sort. In which, we will calculate our mid, which is start plus n minus start divided by 2. First, we will call it for left half. So, we will call it merge sort. With, this will be array. With our array, left half starts start is mid, it is over. Similarly, we will call it merge sort. For array, mid plus 1, and then end. And from here, we will get left inversion count return. Similarly, from here, we will get right inversion count return. We will call it a function called the merge function. The merge function will start, mid and end. And this will be our current half. Inversion count return. We will get total inversion count. We will get total inversion count. That will be equal to left inversion count. plus right inversion count. plus the current inversion count. And if this is not the case, if an invalid index exists, in that case inversion count is going to remain zero. Now let us create this merge function. Merge function will also be a integer type function. This is merge, which is in parameters, we have, this is going to get a mid value. Now, in the merge function, we will create a temporary vector of integer. i is going to start with start, and j is going to start with mid plus 1. We will get loop. Till r i is less than equal to mid, and j is less than equal to my. And if our array of i value is less than equal to array of j, in that case, we will get the temporary vector of i and i will do plus plus. In the same case, we will get temporary vector of i. We will get the temporary vector of j and j plus plus. In this case, we have to get additional step to count the inversion count. Let us create a variable called inversion count and we will initialize it with zero. Here, we will get the inversion count plus equal to mid minus i plus 1. This way, we will get the value of 1. And this way, we will get the count multiple inversions at once. Now, we will get a loop for the left element. We will get the merge step in the merge, while my i is less than equal to my mid. We have to perform these two steps repeatedly. The same loop, j is less than equal to my, while my j is less than equal to my, while my j is less than equal to my, while my j is less than equal to my mid. I will do this for the next step. Finally, we have to copy our original array to the value of the temporary. For integer i equals zero. Let us call it index equals zero. Index less than my temporary dot size index plus plus. تو اس کے لے جا کر ہم اپنے سیریس کے پریویس لیکچس کو دیکھ سکھے پیم. We already know that array of index plus start is equal to my temporary of index. And last may we are going to return the inversion count. Let us save it. It says, when we minimize it, so this is the entire merge stop step, just that we have changed it and this is our merge stop function, just can there say we are returning the inversion count. Now we are going to call the merge stop function, just can there we will pass our array start and array ending index. From here we will get our answer return hooker and we will see the answer. And let us write inversion count. Count. Let us save it. Now let us run it for our array. We know that our answer is already equal to 5. So this is the answer. We can also run it for the second array, which is equal to 6. So this is the inversion count which is equal to 6. Now let us dry run our code on this particular array, the original array that we started with. So this is the original array. If we find the mid to 5, just can there we have elements 6, 3 and 5, this will be our right half, which will be elements 2 and 7. Similarly, if we take mid, this will be the left half with 6 and 3. And this is the right half with 5. If we calculate the mid value again, we will get 6. We will get 3. Individual elements are not calculated for today. Similarly, we will get 2 from the left, we will get 7. Now when we will go back and track, then when we go back and then we will get 6 and 3. So we know that 6 is already equal to 3. 6 is already equal to 3. So here, the left inversion count is equal to 1. So from left, we will get 1. And the left half is 6 and 3. This will be the right half with 5. Such a shorting will not be possible. So here, we will get 3, 6 and 5. When we will get 3, 6 and 5, we will get 3, 6 and 5. So the inversion count will be added in 1. And the left inversion count was added, so we added 1. The right inversion count was added to the equal. So here, the array will be completely sorted. It will become 3, 5 and 6. And our inversion count will be equal to 2. So from left half, the inversion count will be equal to 2. In the right half, the inversion count will be equal to 2. In the right half, the inversion count will be equal to 2. These two will be merged in 2 and 7. So the array will be the same. Which is 2 and 7. So here, the inversion count will be returned to the right half. If we consider the level of this, the inversion count is left half. The inversion count is left half. So the inversion count is already added to 2 and 2. Now, we have to merge 3, 5, 6 and 2. So we focus only on this merge step. 3, 5, 6 and 2 are merged. So we compare 3 to 2. 3 is greater than 2. So we can pair 2 with 3, 5 and 6. So we will add 3 in the inversion count. So we will start the array. Then we will get 3. Then we will get 5. And finally, we have the value of 7. So there is no other inversion pair in these two areas. Finally, the answer is going to be 2 plus 0 plus 3. Which is equal to 5. So our answer will be 5 for this particular array. And in this way, we calculate the inversion count for our algorithm. If we talk about the time and space complexity, we are not really doing anything extra in terms of time and space. So basically, in terms of time complexity, which will be the time complexity here. That is equal to the merge sort time complexity, which is n log n. Space complexity will also be merge sort, which is big of n. So definitely as compared to the brute force approach, in terms of time complexity, merge sort algorithm is a better algorithm to find out the count of total inversions in the entire array. So I hope that we have successfully understood the entire concept of counting inversions. And your count inversions concept is very important. And we also help to understand the merge sort more deeply. Because it makes us understand the entire logic on which merge sort time is. And we also help to understand the entire logic on which merge step is performed inside the merge sort algorithm. So I hope that we have successfully completed today's algorithm. You can mark your attendance down in the comments. And also share your progress with me on Twitter. Which is coming up on each description box. And then we will get to know. So for now, I will see you in the next lecture. And that will keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.56,
+            "text": " I would run and welcome to the complete DSS series and today we are going to cover one more"
+        },
+        {
+            "start": 8.56,
+            "end": 11.120000000000001,
+            "text": " important recursion problem called count inversions."
+        },
+        {
+            "start": 11.120000000000001,
+            "end": 15.8,
+            "text": " Now if we want to learn some more DSS concept then it will be available in this playlist"
+        },
+        {
+            "start": 15.8,
+            "end": 17.8,
+            "text": " which is in the description box."
+        },
+        {
+            "start": 17.8,
+            "end": 20.84,
+            "text": " Also there is a link for a company wise DSS sheet in the description box."
+        },
+        {
+            "start": 20.84,
+            "end": 24.560000000000002,
+            "text": " This question is called count inversion which is given in this array and this array we"
+        },
+        {
+            "start": 24.56,
+            "end": 26.08,
+            "text": " have visualized like this."
+        },
+        {
+            "start": 26.08,
+            "end": 30.68,
+            "text": " We have to take the count of inversions from our array."
+        },
+        {
+            "start": 30.68,
+            "end": 32.36,
+            "text": " Now what are the inversions?"
+        },
+        {
+            "start": 32.36,
+            "end": 38.48,
+            "text": " inversions basically are two numbers of pairs in the array where if the first number is"
+        },
+        {
+            "start": 38.48,
+            "end": 41.879999999999995,
+            "text": " array of i and the second number is array of j."
+        },
+        {
+            "start": 41.879999999999995,
+            "end": 45.2,
+            "text": " So these two numbers should meet these two conditions."
+        },
+        {
+            "start": 45.2,
+            "end": 50.18,
+            "text": " First condition is that i should be less than j and second condition is that"
+        },
+        {
+            "start": 50.18,
+            "end": 56.14,
+            "text": " array of i should be greater than array of j."
+        },
+        {
+            "start": 56.14,
+            "end": 60.62,
+            "text": " Basically we have to take out the pairs of numbers where the first number that comes"
+        },
+        {
+            "start": 60.62,
+            "end": 61.82,
+            "text": " in the index is the first one."
+        },
+        {
+            "start": 61.82,
+            "end": 64.22,
+            "text": " The second number of the value should be bigger."
+        },
+        {
+            "start": 64.22,
+            "end": 67.66,
+            "text": " So if we analyze in this array let us analyze this six."
+        },
+        {
+            "start": 67.66,
+            "end": 72.5,
+            "text": " So if we pair six with pair of three then definitely six is the index three but"
+        },
+        {
+            "start": 72.5,
+            "end": 74.22,
+            "text": " six value three is the bigger one."
+        },
+        {
+            "start": 74.22,
+            "end": 75.7,
+            "text": " So our first one is a conversion."
+        },
+        {
+            "start": 75.7,
+            "end": 79.02,
+            "text": " If we pair six with five then our first one will be a more pair."
+        },
+        {
+            "start": 79.02,
+            "end": 80.94,
+            "text": " So that means one more conversion will be added."
+        },
+        {
+            "start": 80.94,
+            "end": 84.22,
+            "text": " If we pair six with two then we will get one more inversion."
+        },
+        {
+            "start": 84.22,
+            "end": 89.22,
+            "text": " Similarly if we take an example of three then three can pair up with two then we have"
+        },
+        {
+            "start": 89.22,
+            "end": 91.02,
+            "text": " one more inversion."
+        },
+        {
+            "start": 91.02,
+            "end": 96.82,
+            "text": " If we talk about five then we can pair five with two then we have one more inversion."
+        },
+        {
+            "start": 96.82,
+            "end": 101.58,
+            "text": " For this particular array our total number of inversions will be the count of five and"
+        },
+        {
+            "start": 101.58,
+            "end": 104.42,
+            "text": " we have to return this count to the same number of inversions."
+        },
+        {
+            "start": 104.42,
+            "end": 107.17999999999999,
+            "text": " Now to solve the question we are going to discuss two approaches."
+        },
+        {
+            "start": 107.18,
+            "end": 112.14,
+            "text": " First we are going to have our brute force approach and second approach we will discuss"
+        },
+        {
+            "start": 112.14,
+            "end": 114.74000000000001,
+            "text": " will be our optimized approach."
+        },
+        {
+            "start": 114.74000000000001,
+            "end": 118.42,
+            "text": " In the optimal approach we will basically be using an algorithm which is already"
+        },
+        {
+            "start": 118.42,
+            "end": 120.42,
+            "text": " already read called Merch sort."
+        },
+        {
+            "start": 120.42,
+            "end": 125.12,
+            "text": " We did the last lecture in our series which we talked about in detail about how"
+        },
+        {
+            "start": 125.12,
+            "end": 129.06,
+            "text": " Merch sort works, does it have time complexity and we also wrote the code for it."
+        },
+        {
+            "start": 129.06,
+            "end": 132.62,
+            "text": " So when students have to know the optimal approach directly you can look at the time"
+        },
+        {
+            "start": 132.62,
+            "end": 135.5,
+            "text": " stands and you can directly go to the optimal approach."
+        },
+        {
+            "start": 135.5,
+            "end": 138.18,
+            "text": " So first of all we talk about our brute force approach."
+        },
+        {
+            "start": 138.18,
+            "end": 142.62,
+            "text": " In brute force basically we know that we have to take out such numbers where I, less"
+        },
+        {
+            "start": 142.62,
+            "end": 149.14000000000001,
+            "text": " than J should be and array of I value greater than array of J k equal to this."
+        },
+        {
+            "start": 149.14000000000001,
+            "end": 153.5,
+            "text": " So in this way the numbers which satisfy these two conditions, how we will take out brute force"
+        },
+        {
+            "start": 153.5,
+            "end": 154.5,
+            "text": " approach."
+        },
+        {
+            "start": 154.5,
+            "end": 159.3,
+            "text": " Basically we pick up every single number and compare all the rest of the numbers."
+        },
+        {
+            "start": 159.3,
+            "end": 163.3,
+            "text": " If we know that we have picked up any number as array of I."
+        },
+        {
+            "start": 163.3,
+            "end": 167.66000000000003,
+            "text": " Let's suppose this is my index I and now we have become six."
+        },
+        {
+            "start": 167.66000000000003,
+            "end": 172.5,
+            "text": " Our array of I now is to find out the second number in the array of I."
+        },
+        {
+            "start": 172.5,
+            "end": 174.5,
+            "text": " So what will be the technique of finding the second number?"
+        },
+        {
+            "start": 174.5,
+            "end": 179.54000000000002,
+            "text": " Basically we have to analyze all the indexes from the remaining array where index value is greater"
+        },
+        {
+            "start": 179.54000000000002,
+            "end": 180.54000000000002,
+            "text": " than I."
+        },
+        {
+            "start": 180.54000000000002,
+            "end": 182.54000000000002,
+            "text": " That is index is the index of I."
+        },
+        {
+            "start": 182.54000000000002,
+            "end": 187.94,
+            "text": " If we want to exist in the next part and the value of index is the array of I, less"
+        },
+        {
+            "start": 187.94,
+            "end": 188.94,
+            "text": " than I."
+        },
+        {
+            "start": 188.94,
+            "end": 190.94,
+            "text": " So we have to analyze the number of I equals zero."
+        },
+        {
+            "start": 190.94,
+            "end": 194.94,
+            "text": " We take J equals one and we can take J equals n minus one to one loop."
+        },
+        {
+            "start": 194.94,
+            "end": 198.94,
+            "text": " And we can analyze each element by analyzing what the elements are."
+        },
+        {
+            "start": 198.94,
+            "end": 200.94,
+            "text": " We can perform one pair with six."
+        },
+        {
+            "start": 200.94,
+            "end": 206.94,
+            "text": " So basically we will have an outer loop for I equals zero to n."
+        },
+        {
+            "start": 206.94,
+            "end": 209.94,
+            "text": " Where first of all I will be equal to zero."
+        },
+        {
+            "start": 209.94,
+            "end": 213.94,
+            "text": " Then I will be equal to I1, then I will be equal to 2, then I will be equal to 3, then I will be equal to 4."
+        },
+        {
+            "start": 213.94,
+            "end": 217.94,
+            "text": " And for each array of I we will try to find the array of J of I."
+        },
+        {
+            "start": 217.94,
+            "end": 222.94,
+            "text": " So for any I, we can start with the pair where J equals I plus one."
+        },
+        {
+            "start": 222.94,
+            "end": 225.94,
+            "text": " Where J is less than n, J plus plus."
+        },
+        {
+            "start": 225.94,
+            "end": 227.94,
+            "text": " And this pair will be formed."
+        },
+        {
+            "start": 227.94,
+            "end": 234.94,
+            "text": " This pair will be formed when our array of I value will always be greater than array of J."
+        },
+        {
+            "start": 234.94,
+            "end": 238.94,
+            "text": " If this happens, we can do our inversion count plus plus."
+        },
+        {
+            "start": 238.94,
+            "end": 240.94,
+            "text": " Let's call it inversion count."
+        },
+        {
+            "start": 240.94,
+            "end": 245.94,
+            "text": " And in this way we can take the value of our inversion count from our array."
+        },
+        {
+            "start": 245.94,
+            "end": 247.94,
+            "text": " Similarly, the one that we had created the brute force."
+        },
+        {
+            "start": 247.94,
+            "end": 249.94,
+            "text": " For 6 we will do the inversion count."
+        },
+        {
+            "start": 249.94,
+            "end": 252.94,
+            "text": " When we will pair it with 3, with 5, with 2, with 2."
+        },
+        {
+            "start": 252.94,
+            "end": 254.94,
+            "text": " Similarly for 3 we will do the inversion count."
+        },
+        {
+            "start": 254.94,
+            "end": 256.94,
+            "text": " When we will pair it up with 2."
+        },
+        {
+            "start": 256.94,
+            "end": 258.94,
+            "text": " For 5 we will do the inversion count."
+        },
+        {
+            "start": 258.94,
+            "end": 260.94,
+            "text": " When we are going to pair it up with 2."
+        },
+        {
+            "start": 260.94,
+            "end": 264.94,
+            "text": " And 2 and 7 can be a pair of indexes that we can't do."
+        },
+        {
+            "start": 264.94,
+            "end": 269.94,
+            "text": " So when we use this brute force, then our answer is equal to 5."
+        },
+        {
+            "start": 269.94,
+            "end": 271.94,
+            "text": " And this brute force approach."
+        },
+        {
+            "start": 271.94,
+            "end": 274.94,
+            "text": " Because we are using a nested loop."
+        },
+        {
+            "start": 274.94,
+            "end": 278.94,
+            "text": " So our time complexity will be BGF n2."
+        },
+        {
+            "start": 278.94,
+            "end": 282.94,
+            "text": " In the brute force approach, we can solve our question with the time complexity of the n2."
+        },
+        {
+            "start": 282.94,
+            "end": 285.94,
+            "text": " Now let's talk about the optimal approach."
+        },
+        {
+            "start": 285.94,
+            "end": 287.94,
+            "text": " Which we actually solve."
+        },
+        {
+            "start": 287.94,
+            "end": 292.94,
+            "text": " Basically we are going to use the optimal approach of the existing merge sort algorithm."
+        },
+        {
+            "start": 292.94,
+            "end": 296.94,
+            "text": " And if we are more specific, then merge sort algorithm's merge step."
+        },
+        {
+            "start": 296.94,
+            "end": 301.94,
+            "text": " In which we try to sort the left half and right half."
+        },
+        {
+            "start": 301.94,
+            "end": 305.94,
+            "text": " We can do the same with the help of the step."
+        },
+        {
+            "start": 305.94,
+            "end": 308.94,
+            "text": " First let's revise what exactly merge sort was."
+        },
+        {
+            "start": 308.94,
+            "end": 310.94,
+            "text": " Let's suppose we have this array."
+        },
+        {
+            "start": 310.94,
+            "end": 315.94,
+            "text": " So we divide this array in 2 parts with the help of a mid pointer."
+        },
+        {
+            "start": 315.94,
+            "end": 319.94,
+            "text": " We have our array start, we have our array end."
+        },
+        {
+            "start": 319.94,
+            "end": 323.94,
+            "text": " We calculate the mid and divide the array into 2 parts."
+        },
+        {
+            "start": 323.94,
+            "end": 327.94,
+            "text": " 1 half is left half, 1 half is right half."
+        },
+        {
+            "start": 328.94,
+            "end": 332.94,
+            "text": " And then recursively we call our left and right half for the merge sort."
+        },
+        {
+            "start": 332.94,
+            "end": 334.94,
+            "text": " When our call comes back from merge sort,"
+        },
+        {
+            "start": 334.94,
+            "end": 340.94,
+            "text": " then our left half is now sorted to 3, 5 and 6."
+        },
+        {
+            "start": 340.94,
+            "end": 344.94,
+            "text": " And our right half is also sorted with us."
+        },
+        {
+            "start": 344.94,
+            "end": 346.94,
+            "text": " And then finally we come to our merge step,"
+        },
+        {
+            "start": 346.94,
+            "end": 350.94,
+            "text": " which we merge our left half with our right half."
+        },
+        {
+            "start": 350.94,
+            "end": 356.94,
+            "text": " So basically we merge 2 sorted half of the array to form a bigger sorted array."
+        },
+        {
+            "start": 356.94,
+            "end": 361.94,
+            "text": " Now how is this merge step important to find out the count of total inversions?"
+        },
+        {
+            "start": 361.94,
+            "end": 363.94,
+            "text": " Let's look at it in detail."
+        },
+        {
+            "start": 363.94,
+            "end": 365.94,
+            "text": " Let us take an example of this array."
+        },
+        {
+            "start": 365.94,
+            "end": 369.94,
+            "text": " Suppose we have defined this array, then here we will be cut."
+        },
+        {
+            "start": 369.94,
+            "end": 372.94,
+            "text": " This is our left half of the array, which has 4 elements."
+        },
+        {
+            "start": 372.94,
+            "end": 374.94,
+            "text": " This is the right half, which has 4 elements."
+        },
+        {
+            "start": 374.94,
+            "end": 377.94,
+            "text": " And this index will be our middle index."
+        },
+        {
+            "start": 377.94,
+            "end": 380.94,
+            "text": " Generally if we have any array start and end,"
+        },
+        {
+            "start": 380.94,
+            "end": 385.94,
+            "text": " then the mid is going to be equal to start plus end divided by 2."
+        },
+        {
+            "start": 385.94,
+            "end": 390.94,
+            "text": " Which we are saying start plus end minus start divided by 2, which is the same value."
+        },
+        {
+            "start": 390.94,
+            "end": 393.94,
+            "text": " Suppose we are performing our merge step,"
+        },
+        {
+            "start": 393.94,
+            "end": 395.94,
+            "text": " which has sorted from our left half."
+        },
+        {
+            "start": 395.94,
+            "end": 399.94,
+            "text": " From left to one, we have 1, 3, 5 and 10."
+        },
+        {
+            "start": 399.94,
+            "end": 402.94,
+            "text": " Similarly we have some elements in the right half,"
+        },
+        {
+            "start": 402.94,
+            "end": 405.94,
+            "text": " 2, 6, 8 and 9."
+        },
+        {
+            "start": 405.94,
+            "end": 408.94,
+            "text": " Now we have to perform the merge step,"
+        },
+        {
+            "start": 408.94,
+            "end": 413.94,
+            "text": " which means we are going to merge these two sorted areas to form a bigger sorted array."
+        },
+        {
+            "start": 413.94,
+            "end": 418.94,
+            "text": " So for that we have 1 important value, which we have tracked, which is our mid value."
+        },
+        {
+            "start": 418.94,
+            "end": 422.94,
+            "text": " Along with that we have our array start, end of our array."
+        },
+        {
+            "start": 422.94,
+            "end": 427.94,
+            "text": " We take 2 pointers, 1 pointer is our i pointer, 1 pointer is our j pointer."
+        },
+        {
+            "start": 427.94,
+            "end": 431.94,
+            "text": " And in the merge step, we compare both the individual elements of the array."
+        },
+        {
+            "start": 431.94,
+            "end": 436.94,
+            "text": " Basically inside the merge step, we compare this array of i with this array of j."
+        },
+        {
+            "start": 436.94,
+            "end": 439.94,
+            "text": " And all the small values in the array,"
+        },
+        {
+            "start": 439.94,
+            "end": 443.94,
+            "text": " we store the temporary array inside the merge step."
+        },
+        {
+            "start": 443.94,
+            "end": 448.94,
+            "text": " So inside the merge step, we have the storage to basically store 8 elements."
+        },
+        {
+            "start": 448.94,
+            "end": 452.94,
+            "text": " Now whenever we compare our array of i with j,"
+        },
+        {
+            "start": 452.94,
+            "end": 454.94,
+            "text": " or we can do two cases in which we exist."
+        },
+        {
+            "start": 454.94,
+            "end": 460.94,
+            "text": " Or our array of i's value will be less than equal to the array of j."
+        },
+        {
+            "start": 460.94,
+            "end": 463.94,
+            "text": " In this case we know, for example 1 and 2,"
+        },
+        {
+            "start": 463.94,
+            "end": 465.94,
+            "text": " so we know the value of 1 is the value of 1."
+        },
+        {
+            "start": 465.94,
+            "end": 468.94,
+            "text": " If the value of 1 is the value of 1, then we have to store 1 here."
+        },
+        {
+            "start": 468.94,
+            "end": 472.94,
+            "text": " We have to store 1 in our new array and we increase our i."
+        },
+        {
+            "start": 472.94,
+            "end": 474.94,
+            "text": " In this case we need to take action."
+        },
+        {
+            "start": 474.94,
+            "end": 477.94,
+            "text": " Because now we don't get our inversion."
+        },
+        {
+            "start": 477.94,
+            "end": 481.94,
+            "text": " Inversion is found when our array has some element, which is indexed before."
+        },
+        {
+            "start": 481.94,
+            "end": 485.94,
+            "text": " But the value of that element is very large."
+        },
+        {
+            "start": 485.94,
+            "end": 488.94,
+            "text": " So in this case, the first value of the element will be small."
+        },
+        {
+            "start": 488.94,
+            "end": 491.94,
+            "text": " The value of i will be small. In that case, we don't do anything."
+        },
+        {
+            "start": 491.94,
+            "end": 496.94,
+            "text": " In that case, the temporary array will be assigned to our array of i."
+        },
+        {
+            "start": 496.94,
+            "end": 499.94,
+            "text": " But this is an else case."
+        },
+        {
+            "start": 499.94,
+            "end": 505.94,
+            "text": " L's case basically means that when our array of i's value is greater,"
+        },
+        {
+            "start": 505.94,
+            "end": 507.94,
+            "text": " then the array of j."
+        },
+        {
+            "start": 507.94,
+            "end": 511.94,
+            "text": " And because we know that i represents the left half and the first half,"
+        },
+        {
+            "start": 511.94,
+            "end": 514.94,
+            "text": " j represents the right half and the second half."
+        },
+        {
+            "start": 514.94,
+            "end": 518.94,
+            "text": " So all the values that are inside the left half are indexed by default."
+        },
+        {
+            "start": 518.94,
+            "end": 522.94,
+            "text": " The value that is in the second half is indexed by default."
+        },
+        {
+            "start": 522.94,
+            "end": 525.94,
+            "text": " And for our inversion, we have to track the two conditions."
+        },
+        {
+            "start": 525.94,
+            "end": 527.94,
+            "text": " Indexed by default, we have track the conditions."
+        },
+        {
+            "start": 527.94,
+            "end": 530.94,
+            "text": " Second condition, which we have to track, is basically the value condition."
+        },
+        {
+            "start": 530.94,
+            "end": 533.94,
+            "text": " And when will this condition come in the first half?"
+        },
+        {
+            "start": 533.94,
+            "end": 538.94,
+            "text": " This will come in the case when our array of i becomes greater than the array of j."
+        },
+        {
+            "start": 538.94,
+            "end": 542.94,
+            "text": " For example, let us suppose we are comparing three to two."
+        },
+        {
+            "start": 542.94,
+            "end": 546.94,
+            "text": " Now we know that two is lesser in value as compared to three."
+        },
+        {
+            "start": 546.94,
+            "end": 550.94,
+            "text": " So we know that we should add the element next to us to make a short cut."
+        },
+        {
+            "start": 550.94,
+            "end": 552.94,
+            "text": " We should add two here."
+        },
+        {
+            "start": 552.94,
+            "end": 555.94,
+            "text": " But here we get our inversion count."
+        },
+        {
+            "start": 555.94,
+            "end": 559.94,
+            "text": " If we talk about inversion count, we know that we can make a pair of two here."
+        },
+        {
+            "start": 559.94,
+            "end": 562.94,
+            "text": " So here we should add one in inversion count."
+        },
+        {
+            "start": 562.94,
+            "end": 566.94,
+            "text": " But interestingly, the merge sort algorithm is its merge step."
+        },
+        {
+            "start": 566.94,
+            "end": 569.94,
+            "text": " It helps us to calculate the inversion count."
+        },
+        {
+            "start": 569.94,
+            "end": 574.94,
+            "text": " Plus, in the merge step, we count multiple inversions together."
+        },
+        {
+            "start": 574.94,
+            "end": 576.94,
+            "text": " How do we count together?"
+        },
+        {
+            "start": 576.94,
+            "end": 581.94,
+            "text": " This is an important step because we know that three pairs can be made together."
+        },
+        {
+            "start": 581.94,
+            "end": 586.94,
+            "text": " Because three values are too big and indexed."
+        },
+        {
+            "start": 586.94,
+            "end": 594.94,
+            "text": " But we know that three elements are the same in the first half."
+        },
+        {
+            "start": 594.94,
+            "end": 596.94,
+            "text": " Like 5 and 10."
+        },
+        {
+            "start": 596.94,
+            "end": 600.94,
+            "text": " Their values will be by default three because our left and right half are sorted."
+        },
+        {
+            "start": 600.94,
+            "end": 603.94,
+            "text": " So after three, the first half and left half are the same in the first half."
+        },
+        {
+            "start": 603.94,
+            "end": 605.94,
+            "text": " All these elements are arranged in a sorted fashion."
+        },
+        {
+            "start": 605.94,
+            "end": 607.94,
+            "text": " And these are going to be greater in value."
+        },
+        {
+            "start": 607.94,
+            "end": 610.94,
+            "text": " Now, three or two pairs can be made together because three is too big."
+        },
+        {
+            "start": 610.94,
+            "end": 614.94,
+            "text": " So, five and two pairs can be made together because five is too big."
+        },
+        {
+            "start": 614.94,
+            "end": 616.94,
+            "text": " Ten and two pairs can be made together."
+        },
+        {
+            "start": 616.94,
+            "end": 621.94,
+            "text": " So basically, if we get this element, which is the value of the array of J.C."
+        },
+        {
+            "start": 621.94,
+            "end": 625.94,
+            "text": " So, after this element, the elements that are still left in the first half,"
+        },
+        {
+            "start": 625.94,
+            "end": 630.94,
+            "text": " will form an inversion in the entire area with this particular element."
+        },
+        {
+            "start": 660.94,
+            "end": 665.94,
+            "text": " Can I say that if our array size is total size mid-equal?"
+        },
+        {
+            "start": 665.94,
+            "end": 667.94,
+            "text": " Because this is the last index of the array."
+        },
+        {
+            "start": 667.94,
+            "end": 669.94,
+            "text": " And we are standing on an i-th index."
+        },
+        {
+            "start": 669.94,
+            "end": 672.94,
+            "text": " So, the more elements mid and i exist in the middle,"
+        },
+        {
+            "start": 672.94,
+            "end": 675.94,
+            "text": " this value is equal to mid-minus i."
+        },
+        {
+            "start": 675.94,
+            "end": 678.94,
+            "text": " And if we have to connect the i-th index element,"
+        },
+        {
+            "start": 678.94,
+            "end": 681.94,
+            "text": " then this value is equal to mid-minus i plus 1."
+        },
+        {
+            "start": 681.94,
+            "end": 685.94,
+            "text": " So, suppose if our start is zero, if our end is five,"
+        },
+        {
+            "start": 685.94,
+            "end": 689.94,
+            "text": " then our mid-value will be 3k equal to 0, 1, 2 and 3."
+        },
+        {
+            "start": 689.94,
+            "end": 691.94,
+            "text": " Our i-value is 1k equal."
+        },
+        {
+            "start": 691.94,
+            "end": 694.94,
+            "text": " If we have to find out the count, then these three elements,"
+        },
+        {
+            "start": 694.94,
+            "end": 697.94,
+            "text": " because these three form the same inversion with our two."
+        },
+        {
+            "start": 697.94,
+            "end": 701.94,
+            "text": " So basically, that count will be equal to mid-minus i plus 1."
+        },
+        {
+            "start": 701.94,
+            "end": 703.94,
+            "text": " Can I say mid is equal to 3?"
+        },
+        {
+            "start": 703.94,
+            "end": 705.94,
+            "text": " Minus 1 plus 1, this value is equal to 3."
+        },
+        {
+            "start": 705.94,
+            "end": 709.94,
+            "text": " So, we have counted three inversions with 1 and 1 single step."
+        },
+        {
+            "start": 709.94,
+            "end": 712.94,
+            "text": " And this is the major benefit of using merge-sort for inversions."
+        },
+        {
+            "start": 712.94,
+            "end": 718.94,
+            "text": " So, here, in the inversion count, we will add our mid-minus i plus 1 value"
+        },
+        {
+            "start": 718.94,
+            "end": 722.94,
+            "text": " and with this, we will count the multiple inversions in this case."
+        },
+        {
+            "start": 722.94,
+            "end": 726.94,
+            "text": " So, suppose here, when we compared the three with two,"
+        },
+        {
+            "start": 726.94,
+            "end": 730.94,
+            "text": " then in the start, our inversion count was equal to zero."
+        },
+        {
+            "start": 730.94,
+            "end": 736.94,
+            "text": " Now, we know that we can add three other elements in the inversion count."
+        },
+        {
+            "start": 736.94,
+            "end": 738.94,
+            "text": " And we will do the same here."
+        },
+        {
+            "start": 738.94,
+            "end": 739.94,
+            "text": " Update."
+        },
+        {
+            "start": 739.94,
+            "end": 742.94,
+            "text": " Next time, we will compare this three with this six."
+        },
+        {
+            "start": 742.94,
+            "end": 744.94,
+            "text": " So, we know that the three values are small."
+        },
+        {
+            "start": 744.94,
+            "end": 745.94,
+            "text": " So, the three will be here."
+        },
+        {
+            "start": 745.94,
+            "end": 749.94,
+            "text": " This is the condition of the inversion, which I will not get."
+        },
+        {
+            "start": 749.94,
+            "end": 751.94,
+            "text": " We will update the i, which will be in 5 and 6."
+        },
+        {
+            "start": 751.94,
+            "end": 753.94,
+            "text": " We will get 5 first."
+        },
+        {
+            "start": 753.94,
+            "end": 755.94,
+            "text": " We will update the i again."
+        },
+        {
+            "start": 755.94,
+            "end": 757.94,
+            "text": " Now, when we compare the ten and six,"
+        },
+        {
+            "start": 757.94,
+            "end": 760.94,
+            "text": " we will know that the six will be in the same value."
+        },
+        {
+            "start": 760.94,
+            "end": 763.94,
+            "text": " But once again, we have reached a condition to count inversions."
+        },
+        {
+            "start": 763.94,
+            "end": 766.94,
+            "text": " Now, for this inversion, the value is definitely the one that is in the right place."
+        },
+        {
+            "start": 766.94,
+            "end": 769.94,
+            "text": " The value of inversions will be equal to mid minus i plus 1."
+        },
+        {
+            "start": 769.94,
+            "end": 771.94,
+            "text": " What is the value of i?"
+        },
+        {
+            "start": 771.94,
+            "end": 773.94,
+            "text": " The value of i is equal to this time."
+        },
+        {
+            "start": 773.94,
+            "end": 776.94,
+            "text": " So, it will be equal to mid minus mid plus 1."
+        },
+        {
+            "start": 776.94,
+            "end": 777.94,
+            "text": " That is equal to 1."
+        },
+        {
+            "start": 777.94,
+            "end": 779.94,
+            "text": " So, we will add 1."
+        },
+        {
+            "start": 779.94,
+            "end": 782.94,
+            "text": " Basically, from six perspective, we will get the same number,"
+        },
+        {
+            "start": 782.94,
+            "end": 785.94,
+            "text": " which is equal to 10, which can be made with our inversion."
+        },
+        {
+            "start": 785.94,
+            "end": 787.94,
+            "text": " We have already added six."
+        },
+        {
+            "start": 787.94,
+            "end": 788.94,
+            "text": " We will update the j."
+        },
+        {
+            "start": 788.94,
+            "end": 790.94,
+            "text": " Now, we will compare ten with eight."
+        },
+        {
+            "start": 790.94,
+            "end": 793.94,
+            "text": " Again, we will get a inversion, ten or eight."
+        },
+        {
+            "start": 793.94,
+            "end": 796.94,
+            "text": " In which we will add mid minus mid plus 1."
+        },
+        {
+            "start": 796.94,
+            "end": 799.94,
+            "text": " So, we will have one more add in answer."
+        },
+        {
+            "start": 799.94,
+            "end": 801.94,
+            "text": " Here, we will write eight."
+        },
+        {
+            "start": 801.94,
+            "end": 802.94,
+            "text": " We will place j here plus plus."
+        },
+        {
+            "start": 802.94,
+            "end": 805.94,
+            "text": " Again, we will get another inversion, which we will add plus plus."
+        },
+        {
+            "start": 805.94,
+            "end": 808.94,
+            "text": " And j will move forward."
+        },
+        {
+            "start": 808.94,
+            "end": 809.94,
+            "text": " We will add nine."
+        },
+        {
+            "start": 809.94,
+            "end": 810.94,
+            "text": " Finally, we will have ten."
+        },
+        {
+            "start": 810.94,
+            "end": 813.94,
+            "text": " Total inversions count will be equal to six."
+        },
+        {
+            "start": 813.94,
+            "end": 816.94,
+            "text": " So, the answer is going to be equal to six for this particular array."
+        },
+        {
+            "start": 816.94,
+            "end": 819.94,
+            "text": " In fact, you can count it as well, which way will it be?"
+        },
+        {
+            "start": 819.94,
+            "end": 822.94,
+            "text": " But, from the help of the merge step,"
+        },
+        {
+            "start": 822.94,
+            "end": 824.94,
+            "text": " when our else condition is there,"
+        },
+        {
+            "start": 824.94,
+            "end": 827.94,
+            "text": " then we will get the same amount of inversions as well."
+        },
+        {
+            "start": 827.94,
+            "end": 830.94,
+            "text": " Now, let us see what we will change in the code."
+        },
+        {
+            "start": 830.94,
+            "end": 833.94,
+            "text": " We already wrote the merge sort code."
+        },
+        {
+            "start": 833.94,
+            "end": 836.94,
+            "text": " The merge function in the code of merge function"
+        },
+        {
+            "start": 836.94,
+            "end": 838.94,
+            "text": " was written in this way."
+        },
+        {
+            "start": 838.94,
+            "end": 840.94,
+            "text": " In this function, this was the if condition"
+        },
+        {
+            "start": 840.94,
+            "end": 842.94,
+            "text": " and this was the else condition."
+        },
+        {
+            "start": 842.94,
+            "end": 844.94,
+            "text": " Basically, in the same function,"
+        },
+        {
+            "start": 844.94,
+            "end": 848.94,
+            "text": " here, we can make a variable in the integer."
+        },
+        {
+            "start": 848.94,
+            "end": 851.94,
+            "text": " Let us call it inversion count."
+        },
+        {
+            "start": 851.94,
+            "end": 853.94,
+            "text": " We will initialize it with the need."
+        },
+        {
+            "start": 853.94,
+            "end": 855.94,
+            "text": " And whenever our else case is there,"
+        },
+        {
+            "start": 855.94,
+            "end": 858.94,
+            "text": " we will add the inversion count in the else case"
+        },
+        {
+            "start": 858.94,
+            "end": 863.94,
+            "text": " plus equal to the plus and plus one of the plus and plus."
+        },
+        {
+            "start": 863.94,
+            "end": 866.94,
+            "text": " So, in this way, we can count our inversion."
+        },
+        {
+            "start": 866.94,
+            "end": 869.94,
+            "text": " We can type the return type of the integer."
+        },
+        {
+            "start": 869.94,
+            "end": 873.94,
+            "text": " And in the last, we are going to return the inversion count"
+        },
+        {
+            "start": 873.94,
+            "end": 875.94,
+            "text": " from this function."
+        },
+        {
+            "start": 875.94,
+            "end": 877.94,
+            "text": " So, these four changes are the four changes"
+        },
+        {
+            "start": 877.94,
+            "end": 879.94,
+            "text": " that we have to do in the existing merge function."
+        },
+        {
+            "start": 879.94,
+            "end": 882.94,
+            "text": " Now, let us talk about an important thing."
+        },
+        {
+            "start": 882.94,
+            "end": 885.94,
+            "text": " Basically, two already sorted areas"
+        },
+        {
+            "start": 885.94,
+            "end": 887.94,
+            "text": " will be so much inversion count."
+        },
+        {
+            "start": 887.94,
+            "end": 889.94,
+            "text": " We will find out from the merge function."
+        },
+        {
+            "start": 889.94,
+            "end": 892.94,
+            "text": " But we do not need our left half and right half already sorted."
+        },
+        {
+            "start": 892.94,
+            "end": 894.94,
+            "text": " We have sorted these two halves"
+        },
+        {
+            "start": 894.94,
+            "end": 896.94,
+            "text": " to get the merge sort in it."
+        },
+        {
+            "start": 896.94,
+            "end": 898.94,
+            "text": " We have called it recursively."
+        },
+        {
+            "start": 898.94,
+            "end": 900.94,
+            "text": " So, when we are sorted,"
+        },
+        {
+            "start": 900.94,
+            "end": 902.94,
+            "text": " the individual left and right half"
+        },
+        {
+            "start": 902.94,
+            "end": 904.94,
+            "text": " can be an individual inversion count."
+        },
+        {
+            "start": 904.94,
+            "end": 908.94,
+            "text": " And we will get the inversion count from the recursion."
+        },
+        {
+            "start": 908.94,
+            "end": 910.94,
+            "text": " How will we get the recursion?"
+        },
+        {
+            "start": 910.94,
+            "end": 912.94,
+            "text": " And this is the merge sort function that we write."
+        },
+        {
+            "start": 912.94,
+            "end": 914.94,
+            "text": " Here, we call the merge sort for the left half"
+        },
+        {
+            "start": 914.94,
+            "end": 917.94,
+            "text": " for the right half and then merge function."
+        },
+        {
+            "start": 917.94,
+            "end": 919.94,
+            "text": " Now, if the merge function is a inversion count"
+        },
+        {
+            "start": 919.94,
+            "end": 921.94,
+            "text": " return happens."
+        },
+        {
+            "start": 921.94,
+            "end": 923.94,
+            "text": " But when we call the left half and right half"
+        },
+        {
+            "start": 923.94,
+            "end": 925.94,
+            "text": " to sort the call,"
+        },
+        {
+            "start": 925.94,
+            "end": 927.94,
+            "text": " we will get the left count,"
+        },
+        {
+            "start": 927.94,
+            "end": 929.94,
+            "text": " left inversion count."
+        },
+        {
+            "start": 929.94,
+            "end": 932.94,
+            "text": " And we can get a right inversion count from here."
+        },
+        {
+            "start": 932.94,
+            "end": 935.94,
+            "text": " And the total inversion count of the entire area"
+        },
+        {
+            "start": 935.94,
+            "end": 938.94,
+            "text": " is going to be a sum of all three values."
+        },
+        {
+            "start": 938.94,
+            "end": 941.94,
+            "text": " So, in this way, we calculate our inversion count"
+        },
+        {
+            "start": 941.94,
+            "end": 943.94,
+            "text": " recursively for the entire area."
+        },
+        {
+            "start": 943.94,
+            "end": 944.94,
+            "text": " So, basically, we have to change this function"
+        },
+        {
+            "start": 944.94,
+            "end": 947.94,
+            "text": " to a return type to integer."
+        },
+        {
+            "start": 947.94,
+            "end": 951.94,
+            "text": " And at the end, we are going to return"
+        },
+        {
+            "start": 951.94,
+            "end": 956.94,
+            "text": " my left count plus my right count plus the current inversion count."
+        },
+        {
+            "start": 956.94,
+            "end": 958.94,
+            "text": " And not,"
+        },
+        {
+            "start": 958.94,
+            "end": 961.94,
+            "text": " if we have any invalid area or single element area,"
+        },
+        {
+            "start": 961.94,
+            "end": 964.94,
+            "text": " in that case, we will not get the inversion count."
+        },
+        {
+            "start": 964.94,
+            "end": 966.94,
+            "text": " In that case, we will get the one value."
+        },
+        {
+            "start": 966.94,
+            "end": 968.94,
+            "text": " So, let us convert this entire logic into the code."
+        },
+        {
+            "start": 968.94,
+            "end": 970.94,
+            "text": " And after that, we will drive the same logic"
+        },
+        {
+            "start": 970.94,
+            "end": 972.94,
+            "text": " to our original area."
+        },
+        {
+            "start": 972.94,
+            "end": 975.94,
+            "text": " So, basically, we have to write the entire code"
+        },
+        {
+            "start": 975.94,
+            "end": 976.94,
+            "text": " in the code."
+        },
+        {
+            "start": 976.94,
+            "end": 978.94,
+            "text": " For the code, let us start with the function,"
+        },
+        {
+            "start": 978.94,
+            "end": 980.94,
+            "text": " we call it merge sort."
+        },
+        {
+            "start": 980.94,
+            "end": 982.94,
+            "text": " In merge sort, we will get a vector of integer"
+        },
+        {
+            "start": 982.94,
+            "end": 985.94,
+            "text": " by reference pass, this is temporary."
+        },
+        {
+            "start": 985.94,
+            "end": 988.94,
+            "text": " And then, our start and our end."
+        },
+        {
+            "start": 988.94,
+            "end": 989.94,
+            "text": " Now, the merge sort function is,"
+        },
+        {
+            "start": 989.94,
+            "end": 991.94,
+            "text": " we will return this inversion count"
+        },
+        {
+            "start": 991.94,
+            "end": 994.94,
+            "text": " to be calculated and then we will change this return type"
+        },
+        {
+            "start": 994.94,
+            "end": 996.94,
+            "text": " and then we will get integer."
+        },
+        {
+            "start": 996.94,
+            "end": 997.94,
+            "text": " The condition of merge sort is,"
+        },
+        {
+            "start": 997.94,
+            "end": 1000.94,
+            "text": " if start is less than end, then we will work on merge sort."
+        },
+        {
+            "start": 1000.94,
+            "end": 1002.94,
+            "text": " In which, we will calculate our mid,"
+        },
+        {
+            "start": 1002.94,
+            "end": 1006.94,
+            "text": " which is start plus n minus start divided by 2."
+        },
+        {
+            "start": 1006.94,
+            "end": 1009.94,
+            "text": " First, we will call it for left half."
+        },
+        {
+            "start": 1009.94,
+            "end": 1012.94,
+            "text": " So, we will call it merge sort."
+        },
+        {
+            "start": 1012.94,
+            "end": 1015.94,
+            "text": " With, this will be array."
+        },
+        {
+            "start": 1015.94,
+            "end": 1016.94,
+            "text": " With our array,"
+        },
+        {
+            "start": 1016.94,
+            "end": 1018.94,
+            "text": " left half starts start is mid,"
+        },
+        {
+            "start": 1018.94,
+            "end": 1019.94,
+            "text": " it is over."
+        },
+        {
+            "start": 1019.94,
+            "end": 1021.94,
+            "text": " Similarly, we will call it merge sort."
+        },
+        {
+            "start": 1021.94,
+            "end": 1022.94,
+            "text": " For array,"
+        },
+        {
+            "start": 1022.94,
+            "end": 1024.94,
+            "text": " mid plus 1,"
+        },
+        {
+            "start": 1024.94,
+            "end": 1026.94,
+            "text": " and then end."
+        },
+        {
+            "start": 1026.94,
+            "end": 1029.94,
+            "text": " And from here, we will get left inversion count return."
+        },
+        {
+            "start": 1029.94,
+            "end": 1031.94,
+            "text": " Similarly,"
+        },
+        {
+            "start": 1031.94,
+            "end": 1036.94,
+            "text": " from here, we will get right inversion count return."
+        },
+        {
+            "start": 1036.94,
+            "end": 1039.94,
+            "text": " We will call it a function called the merge function."
+        },
+        {
+            "start": 1039.94,
+            "end": 1042.94,
+            "text": " The merge function will start, mid and end."
+        },
+        {
+            "start": 1042.94,
+            "end": 1046.94,
+            "text": " And this will be our current half."
+        },
+        {
+            "start": 1046.94,
+            "end": 1049.94,
+            "text": " Inversion count return."
+        },
+        {
+            "start": 1049.94,
+            "end": 1051.94,
+            "text": " We will get total inversion count."
+        },
+        {
+            "start": 1051.94,
+            "end": 1053.94,
+            "text": " We will get total inversion count."
+        },
+        {
+            "start": 1053.94,
+            "end": 1056.94,
+            "text": " That will be equal to left inversion count."
+        },
+        {
+            "start": 1056.94,
+            "end": 1058.94,
+            "text": " plus right inversion count."
+        },
+        {
+            "start": 1058.94,
+            "end": 1060.94,
+            "text": " plus the current inversion count."
+        },
+        {
+            "start": 1060.94,
+            "end": 1062.94,
+            "text": " And if this is not the case,"
+        },
+        {
+            "start": 1062.94,
+            "end": 1064.94,
+            "text": " if an invalid index exists,"
+        },
+        {
+            "start": 1064.94,
+            "end": 1066.94,
+            "text": " in that case inversion count is going to remain zero."
+        },
+        {
+            "start": 1066.94,
+            "end": 1068.94,
+            "text": " Now let us create this merge function."
+        },
+        {
+            "start": 1068.94,
+            "end": 1071.94,
+            "text": " Merge function will also be a integer type function."
+        },
+        {
+            "start": 1071.94,
+            "end": 1072.94,
+            "text": " This is merge,"
+        },
+        {
+            "start": 1072.94,
+            "end": 1074.94,
+            "text": " which is in parameters,"
+        },
+        {
+            "start": 1074.94,
+            "end": 1075.94,
+            "text": " we have,"
+        },
+        {
+            "start": 1075.94,
+            "end": 1079.94,
+            "text": " this is going to get a mid value."
+        },
+        {
+            "start": 1079.94,
+            "end": 1081.94,
+            "text": " Now, in the merge function,"
+        },
+        {
+            "start": 1081.94,
+            "end": 1086.94,
+            "text": " we will create a temporary vector of integer."
+        },
+        {
+            "start": 1086.94,
+            "end": 1088.94,
+            "text": " i is going to start with start,"
+        },
+        {
+            "start": 1088.94,
+            "end": 1091.94,
+            "text": " and j is going to start with mid plus 1."
+        },
+        {
+            "start": 1091.94,
+            "end": 1093.94,
+            "text": " We will get loop."
+        },
+        {
+            "start": 1093.94,
+            "end": 1096.94,
+            "text": " Till r i is less than equal to mid,"
+        },
+        {
+            "start": 1096.94,
+            "end": 1099.94,
+            "text": " and j is less than equal to my."
+        },
+        {
+            "start": 1099.94,
+            "end": 1103.94,
+            "text": " And if our array of i value is less than equal to"
+        },
+        {
+            "start": 1103.94,
+            "end": 1105.94,
+            "text": " array of j,"
+        },
+        {
+            "start": 1105.94,
+            "end": 1107.94,
+            "text": " in that case,"
+        },
+        {
+            "start": 1107.94,
+            "end": 1110.94,
+            "text": " we will get the temporary vector of i"
+        },
+        {
+            "start": 1110.94,
+            "end": 1112.94,
+            "text": " and i will do plus plus."
+        },
+        {
+            "start": 1112.94,
+            "end": 1114.94,
+            "text": " In the same case,"
+        },
+        {
+            "start": 1114.94,
+            "end": 1117.94,
+            "text": " we will get temporary vector of i."
+        },
+        {
+            "start": 1117.94,
+            "end": 1119.94,
+            "text": " We will get the temporary vector of j"
+        },
+        {
+            "start": 1119.94,
+            "end": 1121.94,
+            "text": " and j plus plus."
+        },
+        {
+            "start": 1121.94,
+            "end": 1123.94,
+            "text": " In this case, we have to get additional step"
+        },
+        {
+            "start": 1123.94,
+            "end": 1125.94,
+            "text": " to count the inversion count."
+        },
+        {
+            "start": 1125.94,
+            "end": 1128.94,
+            "text": " Let us create a variable called inversion count"
+        },
+        {
+            "start": 1128.94,
+            "end": 1131.94,
+            "text": " and we will initialize it with zero."
+        },
+        {
+            "start": 1131.94,
+            "end": 1132.94,
+            "text": " Here,"
+        },
+        {
+            "start": 1132.94,
+            "end": 1134.94,
+            "text": " we will get the inversion count"
+        },
+        {
+            "start": 1134.94,
+            "end": 1138.94,
+            "text": " plus equal to mid minus i plus 1."
+        },
+        {
+            "start": 1138.94,
+            "end": 1140.94,
+            "text": " This way, we will get the value of 1."
+        },
+        {
+            "start": 1140.94,
+            "end": 1143.94,
+            "text": " And this way, we will get the count multiple inversions at once."
+        },
+        {
+            "start": 1143.94,
+            "end": 1145.94,
+            "text": " Now, we will get a loop for the left element."
+        },
+        {
+            "start": 1145.94,
+            "end": 1147.94,
+            "text": " We will get the merge step in the merge,"
+        },
+        {
+            "start": 1147.94,
+            "end": 1149.94,
+            "text": " while my i is less than equal to my mid."
+        },
+        {
+            "start": 1149.94,
+            "end": 1153.94,
+            "text": " We have to perform these two steps repeatedly."
+        },
+        {
+            "start": 1153.94,
+            "end": 1157.94,
+            "text": " The same loop, j is less than equal to my,"
+        },
+        {
+            "start": 1157.94,
+            "end": 1159.94,
+            "text": " while my j is less than equal to my,"
+        },
+        {
+            "start": 1159.94,
+            "end": 1161.94,
+            "text": " while my j is less than equal to my,"
+        },
+        {
+            "start": 1161.94,
+            "end": 1164.94,
+            "text": " while my j is less than equal to my mid."
+        },
+        {
+            "start": 1164.94,
+            "end": 1169.94,
+            "text": " I will do this for the next step."
+        },
+        {
+            "start": 1169.94,
+            "end": 1173.94,
+            "text": " Finally, we have to copy our original array"
+        },
+        {
+            "start": 1173.94,
+            "end": 1177.94,
+            "text": " to the value of the temporary."
+        },
+        {
+            "start": 1177.94,
+            "end": 1179.94,
+            "text": " For integer i equals zero."
+        },
+        {
+            "start": 1179.94,
+            "end": 1181.94,
+            "text": " Let us call it index equals zero."
+        },
+        {
+            "start": 1181.94,
+            "end": 1186.94,
+            "text": " Index less than my temporary dot size index plus plus."
+        },
+        {
+            "start": 1186.94,
+            "end": 1189.94,
+            "text": " تو اس کے لے جا کر ہم اپنے سیریس کے پریویس لیکچس کو دیکھ سکھے"
+        },
+        {
+            "start": 1189.94,
+            "end": 1195.94,
+            "text": " پیم. We already know that array of index plus start is equal to my"
+        },
+        {
+            "start": 1195.94,
+            "end": 1202.94,
+            "text": " temporary of index. And last may we are going to return the inversion count."
+        },
+        {
+            "start": 1202.94,
+            "end": 1207.94,
+            "text": " Let us save it. It says, when we minimize it, so this is the entire"
+        },
+        {
+            "start": 1207.94,
+            "end": 1212.94,
+            "text": " merge stop step, just that we have changed it and this is our merge"
+        },
+        {
+            "start": 1212.94,
+            "end": 1215.94,
+            "text": " stop function, just can there say we are returning the inversion count."
+        },
+        {
+            "start": 1215.94,
+            "end": 1220.94,
+            "text": " Now we are going to call the merge stop function, just can there"
+        },
+        {
+            "start": 1220.94,
+            "end": 1225.94,
+            "text": " we will pass our array start and array ending index."
+        },
+        {
+            "start": 1225.94,
+            "end": 1230.94,
+            "text": " From here we will get our answer return hooker and we will"
+        },
+        {
+            "start": 1230.94,
+            "end": 1238.94,
+            "text": " see the answer. And let us write inversion count."
+        },
+        {
+            "start": 1239.94,
+            "end": 1243.94,
+            "text": " Count. Let us save it. Now let us run it for our array."
+        },
+        {
+            "start": 1243.94,
+            "end": 1246.94,
+            "text": " We know that our answer is already equal to 5. So this is the answer."
+        },
+        {
+            "start": 1246.94,
+            "end": 1252.94,
+            "text": " We can also run it for the second array, which is equal to 6."
+        },
+        {
+            "start": 1252.94,
+            "end": 1255.94,
+            "text": " So this is the inversion count which is equal to 6."
+        },
+        {
+            "start": 1255.94,
+            "end": 1260.94,
+            "text": " Now let us dry run our code on this particular array, the original array that we started with."
+        },
+        {
+            "start": 1260.94,
+            "end": 1264.94,
+            "text": " So this is the original array. If we find the mid to 5, just can there"
+        },
+        {
+            "start": 1264.94,
+            "end": 1268.94,
+            "text": " we have elements 6, 3 and 5, this will be our right half, which will be elements"
+        },
+        {
+            "start": 1268.94,
+            "end": 1275.94,
+            "text": " 2 and 7. Similarly, if we take mid, this will be the left half with 6 and 3."
+        },
+        {
+            "start": 1275.94,
+            "end": 1277.94,
+            "text": " And this is the right half with 5."
+        },
+        {
+            "start": 1277.94,
+            "end": 1280.94,
+            "text": " If we calculate the mid value again, we will get 6."
+        },
+        {
+            "start": 1280.94,
+            "end": 1285.94,
+            "text": " We will get 3. Individual elements are not calculated for today."
+        },
+        {
+            "start": 1285.94,
+            "end": 1290.94,
+            "text": " Similarly, we will get 2 from the left, we will get 7."
+        },
+        {
+            "start": 1291.94,
+            "end": 1297.94,
+            "text": " Now when we will go back and track, then when we go back and then we will get 6 and 3."
+        },
+        {
+            "start": 1297.94,
+            "end": 1300.94,
+            "text": " So we know that 6 is already equal to 3."
+        },
+        {
+            "start": 1300.94,
+            "end": 1304.94,
+            "text": " 6 is already equal to 3. So here, the left inversion count is equal to 1."
+        },
+        {
+            "start": 1304.94,
+            "end": 1307.94,
+            "text": " So from left, we will get 1."
+        },
+        {
+            "start": 1307.94,
+            "end": 1313.94,
+            "text": " And the left half is 6 and 3. This will be the right half with 5."
+        },
+        {
+            "start": 1313.94,
+            "end": 1315.94,
+            "text": " Such a shorting will not be possible."
+        },
+        {
+            "start": 1316.94,
+            "end": 1319.94,
+            "text": " So here, we will get 3, 6 and 5."
+        },
+        {
+            "start": 1319.94,
+            "end": 1322.94,
+            "text": " When we will get 3, 6 and 5, we will get 3, 6 and 5."
+        },
+        {
+            "start": 1322.94,
+            "end": 1326.94,
+            "text": " So the inversion count will be added in 1."
+        },
+        {
+            "start": 1326.94,
+            "end": 1330.94,
+            "text": " And the left inversion count was added, so we added 1."
+        },
+        {
+            "start": 1330.94,
+            "end": 1333.94,
+            "text": " The right inversion count was added to the equal."
+        },
+        {
+            "start": 1333.94,
+            "end": 1336.94,
+            "text": " So here, the array will be completely sorted."
+        },
+        {
+            "start": 1336.94,
+            "end": 1338.94,
+            "text": " It will become 3, 5 and 6."
+        },
+        {
+            "start": 1338.94,
+            "end": 1341.94,
+            "text": " And our inversion count will be equal to 2."
+        },
+        {
+            "start": 1341.94,
+            "end": 1344.94,
+            "text": " So from left half, the inversion count will be equal to 2."
+        },
+        {
+            "start": 1345.94,
+            "end": 1347.94,
+            "text": " In the right half, the inversion count will be equal to 2."
+        },
+        {
+            "start": 1347.94,
+            "end": 1350.94,
+            "text": " In the right half, the inversion count will be equal to 2."
+        },
+        {
+            "start": 1350.94,
+            "end": 1352.94,
+            "text": " These two will be merged in 2 and 7."
+        },
+        {
+            "start": 1352.94,
+            "end": 1354.94,
+            "text": " So the array will be the same."
+        },
+        {
+            "start": 1354.94,
+            "end": 1356.94,
+            "text": " Which is 2 and 7."
+        },
+        {
+            "start": 1356.94,
+            "end": 1359.94,
+            "text": " So here, the inversion count will be returned to the right half."
+        },
+        {
+            "start": 1359.94,
+            "end": 1363.94,
+            "text": " If we consider the level of this, the inversion count is left half."
+        },
+        {
+            "start": 1363.94,
+            "end": 1365.94,
+            "text": " The inversion count is left half."
+        },
+        {
+            "start": 1365.94,
+            "end": 1369.94,
+            "text": " So the inversion count is already added to 2 and 2."
+        },
+        {
+            "start": 1369.94,
+            "end": 1372.94,
+            "text": " Now, we have to merge 3, 5, 6 and 2."
+        },
+        {
+            "start": 1372.94,
+            "end": 1375.94,
+            "text": " So we focus only on this merge step."
+        },
+        {
+            "start": 1375.94,
+            "end": 1378.94,
+            "text": " 3, 5, 6 and 2 are merged."
+        },
+        {
+            "start": 1378.94,
+            "end": 1380.94,
+            "text": " So we compare 3 to 2."
+        },
+        {
+            "start": 1380.94,
+            "end": 1382.94,
+            "text": " 3 is greater than 2."
+        },
+        {
+            "start": 1382.94,
+            "end": 1385.94,
+            "text": " So we can pair 2 with 3, 5 and 6."
+        },
+        {
+            "start": 1385.94,
+            "end": 1387.94,
+            "text": " So we will add 3 in the inversion count."
+        },
+        {
+            "start": 1387.94,
+            "end": 1389.94,
+            "text": " So we will start the array."
+        },
+        {
+            "start": 1389.94,
+            "end": 1391.94,
+            "text": " Then we will get 3."
+        },
+        {
+            "start": 1391.94,
+            "end": 1393.94,
+            "text": " Then we will get 5."
+        },
+        {
+            "start": 1393.94,
+            "end": 1396.94,
+            "text": " And finally, we have the value of 7."
+        },
+        {
+            "start": 1396.94,
+            "end": 1400.94,
+            "text": " So there is no other inversion pair in these two areas."
+        },
+        {
+            "start": 1400.94,
+            "end": 1403.94,
+            "text": " Finally, the answer is going to be 2 plus 0 plus 3."
+        },
+        {
+            "start": 1403.94,
+            "end": 1404.94,
+            "text": " Which is equal to 5."
+        },
+        {
+            "start": 1404.94,
+            "end": 1407.94,
+            "text": " So our answer will be 5 for this particular array."
+        },
+        {
+            "start": 1407.94,
+            "end": 1411.94,
+            "text": " And in this way, we calculate the inversion count for our algorithm."
+        },
+        {
+            "start": 1411.94,
+            "end": 1413.94,
+            "text": " If we talk about the time and space complexity,"
+        },
+        {
+            "start": 1413.94,
+            "end": 1416.94,
+            "text": " we are not really doing anything extra in terms of time and space."
+        },
+        {
+            "start": 1416.94,
+            "end": 1418.94,
+            "text": " So basically, in terms of time complexity,"
+        },
+        {
+            "start": 1418.94,
+            "end": 1420.94,
+            "text": " which will be the time complexity here."
+        },
+        {
+            "start": 1420.94,
+            "end": 1424.94,
+            "text": " That is equal to the merge sort time complexity, which is n log n."
+        },
+        {
+            "start": 1424.94,
+            "end": 1427.94,
+            "text": " Space complexity will also be merge sort, which is big of n."
+        },
+        {
+            "start": 1427.94,
+            "end": 1430.94,
+            "text": " So definitely as compared to the brute force approach,"
+        },
+        {
+            "start": 1430.94,
+            "end": 1432.94,
+            "text": " in terms of time complexity,"
+        },
+        {
+            "start": 1432.94,
+            "end": 1438.94,
+            "text": " merge sort algorithm is a better algorithm to find out the count of total inversions in the entire array."
+        },
+        {
+            "start": 1438.94,
+            "end": 1442.94,
+            "text": " So I hope that we have successfully understood the entire concept of counting inversions."
+        },
+        {
+            "start": 1442.94,
+            "end": 1445.94,
+            "text": " And your count inversions concept is very important."
+        },
+        {
+            "start": 1445.94,
+            "end": 1449.94,
+            "text": " And we also help to understand the merge sort more deeply."
+        },
+        {
+            "start": 1449.94,
+            "end": 1454.94,
+            "text": " Because it makes us understand the entire logic on which merge sort time is."
+        },
+        {
+            "start": 1454.94,
+            "end": 1459.94,
+            "text": " And we also help to understand the entire logic on which merge step is performed inside the merge sort algorithm."
+        },
+        {
+            "start": 1459.94,
+            "end": 1461.94,
+            "text": " So I hope that we have successfully completed today's algorithm."
+        },
+        {
+            "start": 1461.94,
+            "end": 1463.94,
+            "text": " You can mark your attendance down in the comments."
+        },
+        {
+            "start": 1463.94,
+            "end": 1465.94,
+            "text": " And also share your progress with me on Twitter."
+        },
+        {
+            "start": 1465.94,
+            "end": 1467.94,
+            "text": " Which is coming up on each description box."
+        },
+        {
+            "start": 1467.94,
+            "end": 1468.94,
+            "text": " And then we will get to know."
+        },
+        {
+            "start": 1468.94,
+            "end": 1469.94,
+            "text": " So for now, I will see you in the next lecture."
+        },
+        {
+            "start": 1469.94,
+            "end": 1471.94,
+            "text": " And that will keep learning and keep exploring."
+        }
+    ]
+}

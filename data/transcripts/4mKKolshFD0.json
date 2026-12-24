@@ -1,0 +1,2353 @@
+{
+    "video_id": "4mKKolshFD0",
+    "title": "L78. Circular Queue in Data Strucuture",
+    "language": "hi",
+    "text": " Hi everyone and today we are going to understand the concept and implementation of a circular queue. Now if you want to question D.S.Ka, then the warmest players will be available. Also there is a link for a company-wise DSC sheet in the description box. So let's start with the concept. Today we are going to understand the concept of a circular queue. Now let's talk about a normal queue before we imagine a circular queue. Whenever we talk about our normal queue, we see a queue like this. In which we generally have a front and we have a rear end. We insert some elements from the rear end. If we want to pop elements, we are popping them from the front. So this is how a normal queue functions and this is a fee for type of structure. Whenever we talk about a circular queue, we imagine a structure like this which is circular nature. In which we can store different elements. In this circular queue, we have a front and we also have a rear end. In a normal queue, whenever we push, we always know that the push operation is on the rear. The reason is that wherever we exist, we push our new element. Then we push the next element to push the rear end. Then we update our rear end. So the normal queue in the push operation is on the rear end. Similarly, we work with circular queue. If we talk about pop, then the normal queue in pop is from the front. Similarly, the circular queue in which we pop elements, we pop one. And we simply update the front. So this way we have a element that will be deleted. Whenever we want the front value, as we get a normal queue in front, we can print a front value with a circular queue. Now we can print a total of two. Similarly, like normal queue, our circular queue is also a fee for structure. But there is a slight difference between a normal queue and a circular queue. That is that generally, when we implement the circular queue, its fixed size will be the sense of the circular queue. So in circular queue, we can insert our elements in a circular manner. Similarly, we can insert our elements in this way. It has a fixed capacity. And generally, the last element is there. Then we can also go to our first element and reverse it. So this is how the concept of a circular queue works. Now we can implement the circular queue in this way. Basically, to implement the circular queue, we will use an area. We can create a fixed size general structure, which can be stored in it. So, for implementing our circular queue, we can use an area, which has a fixed size or fixed capacity. So, the size of the area will be the capacity of the circular queue. Similarly, we can imagine that the circular queue we have created, we have created a new layer, which is basically our area structure. Now, we will start storing our data in this area. So, the circular queue, like a normal queue, should have two pointers. One of them should have a front pointer, a rear pointer, which can be tracked from where we need to insert the data, where to push and where to pop. So, for that, we will make two pointers. One of our front pointers is the one of our rear pointer. So, let us suppose we created an area with the capacity of six. So, in this way, we have the circular queue of the area, we will start with the front and rear pointers. Now, in the beginning of the queue, we have the entire empty empty empty. So, in that case, the front and rear value we want, we can initialize it with minus one. So, that we know that they are not pointing to any valid value. Along with that, we always store the current size with our circular queue. We can track the current size basically, how many empty spaces and how many data can be inserted. We will track the current size, which we will initialize with the value of zero. Along with that, we have our queue capacity, which is basically equal to the six, which is the size of the area. Now, to implement the circular queue, we have to implement these three functions. With a time complexity of big of fun. So, let us talk about our push function. Push cany means that we want to insert the queue in the element in the queue, at the rear end. For example, we decrease the capacity a little by decreasing the queue. Let us suppose that the circular queue is the capacity of the queue. So, we will start by pushing one element, which is equal to one. Now, to push the single element, we know that we push the element in the queue. We always add the rear end. Now, our rear pointer is currently pointing to this index minus one. Minus one is not valid index. So, whenever we want to push the element in any way, first of all, we have to press the rear pointer. And then, the rear pointer will also point the area in the area, where we will store our new data. Basically, to press the rear, we will take it here. And here, we will store the data one. Similarly, if we want to push the element two from the second, then we will press the rear and push the second data. We will push the new data again, and then we will press the rear again. And now, we will push a new element, which is equal to three. So, in this way, we will follow the basic concept of the queue, whenever we want to insert our new elements into the queue. So, this is the general concept of push. If we talk about the pop function, then we know that the element pop should be from the front. Now, the front is initialized with minus one. So, we don't have any valid index for the front. So, what can we do? We can initialize the front to the initialize of the minus one. We will initialize it from zero. We will initialize it from zero. Because we know that the front element of the front will be on the index of the area. If the front changes, then we will just press the front, but we will always be in the initialize index. So, whenever we initialize, we will initialize the front with zero, and we will initialize the rear with minus one. So, if we initialize the front from zero, then we will always have our front value. So, whenever we want to pop elements, we can simply do the front plus plus plus. So, our basic logic is that we will plus the front plus. So, automatically, whatever element is going to be pointed towards the old front, this will be discarded. Next time, we want to update the circular manner here and here. And there is also one more important thing, which we don't remember in the point of circular queue. Let us suppose, the rear was from the start of this pointer, then it came here, then it came here. Now, if we look at the size of our queue, then this element already has already been deleted, we know that our current queue size is equal to 2. 2 is the meaning of 2 size, if capacity is 3, size 2 is 2. That means, it can be another element insert. So, to insert the element, what we will do with the second push function, we will plus plus plus. So, what we want to do after pop here, is to push the other element 4. Now, to push, we have to increase our pointer. But, when we increase this pointer by 1, then it will go to invalid index, but we don't want to send it to invalid index. We want to return it to the start of the queue. So, to do that, whenever we update our pointers, whether it is our rear pointer, or our front pointer, we will update our pointers, R plus 1, Module of the capacity. Whenever we do R plus 1, we know that the range we are in, is always between 0 and capacity. Whenever we take any number, with any number, like here, capacity 3 is equal to, if we take the number of modules, then we will always have 1 or 2, this is basic mathematics, which we have studied in primary school. Whenever we value R, if we do 2, then the answer is equal to 0, which means, from the second, our rear pointer will reach the index. And our new element is 4, we will push it here, and after that, we are going to increase the capacity. So, in this circular manner, we will update our pointers, to implement a circular queue. So, first of all, to implement the circular queue, we write a basic push function. Push is known that we have some data, which we want to push. In the push function, what do we need to do? We need to increase R by 1, to increase R, so that we can always move on the array. So, R is going to be R plus 1, modulo, the capacity. And after that, we will also insert our array, where we will also be there, and then we will insert our data. After inserting the data, whatever our current queue size will be, we will increase it. So, this is how we are going to insert the data. Now, before inserting the data, we can first put an extra check in the push function, that our queue will not be full. Like, if we push 5 here, then we know that our queue already has already reached its capacity, so that we cannot insert 5 in it. So, the capacity is not full. The capacity is not full. When our current size becomes equal to the total capacity. So, here we can put a check here. If the queue size becomes equal to the capacity, in that case, we will simply return it here, because here, the queue here is full. So, in this way, we are going to implement the push function. If we talk about the pop function, then we also need to do the same thing that we did for Push. That is, we will do the front to the pop function. So, in the place of the plus plus, what do we need to do? We need to do the front plus one modulo capacity. So, in this way, we will move the two pointers in the circular manner, inside RQ. So, here, after Push 4, if we perform the next operation, which is pop, then we will simply do the f plus for pop. Here, our two will be deleted. If we pop one more, in that case, we will do the f plus plus, but we will say that, we will move in the circular manner with the help of this formula. So, again, we can assume that this element will be deleted for us. So, at this point, after performing all these operations, we are now pointing to the real and front two, these four elements. So, what we need to do in the pop function? We have to create this pop function, which will be in front of us, front plus one modulo capacity. And, in that case, the current size, we will decrease the minus minus, so that we can always track our current size. Now, we have to delete the elements before we start. Here, we have an extra check, which basically is, what is our Q empty? So, Q empty is not, we can put a basic check here. If our current size is equal to zero, in that case, we know that our Q empty is, in that case, we will simply return here. Because the Q is empty, we cannot delete any element here. So, these two major functions, in which we can implement the circular Q. We can also create a third function, which is the front function, which we will return the front element in which we will return. The meaning of the front is, here, this is of integer type. And, here, we will simply return, we will return our AR of front. So, this becomes the front of the circular Q. And, here, we can also add a more additional check here. So, we can implement these three functions, we can implement the circular Q, which we can implement. So, this is how the general pseudo code is going to look like. Let us convert it into actual code. For actual code, we are going to make a class, which we will do, our circular Q. In the circular Q, we will first have to create an integer array to implement the Q. So, we will create it in the form of pointers. So, we will allocate the memory dynamically, with this pointer array, which will point our array. And, here, we have the current size, which is a property, which is a capacity, which is our Q. And, we should have two pointers, which are the initialized, which will initialize our area, which will initialize the minus one. So, now, let us create some public properties. First of all, we will make a constructor for the circular Q. Whenever we initialize the circular Q, we will have to pass the size of the circle. So, here, we have the size, which will become the capacity of our array. And, to initialize the memory in the array, we can allocate some sort of memory. So, the capacity of the equal size of the array will be created for us. In fact, we want this front and rear initialization, which we are going to do here. So, here, we will only write two pointers, f and r, showing r, front and rear value. So, in this way, this is the constructor, which we want to create. And, with this, we have to implement three main functions. One of our void push function, which we will insert in our data. One void pop function, which will be integer data. And, one of our integers, will be front function. Along with that, we want to implement a Boolean empty function. Now, we know how our empty function works. We will simply check, whenever the current size of the array is going to be equal to zero, in that case, the circular Q is empty. First of all, we implement our push function. In the push function, we will first check, that the current size of the capacity is not equal. If the current size of the capacity is equal, in that case, we have to see out, that the circular Q is full. That means, we will do the return, which we have the capacity in which we have the capacity. In that case, we always insert, from the rear end, we will update our pointer with r plus 1, modulo capacity. And, after that, we will insert our data on the ARR of R, and we will also implement our current size. Plus plus. To implement the pop function, we can first check, that the circular Q is empty. If it is empty, in that case, we can simply print it. That the circular Q is empty. That means, no element can pop. And, if the element can pop, first, we will update the front. So, the front plus plus. So, automatically, as our pointer is updated, we know that the old data is not relevant for us now, and we will do the current size, minus minus. In some way. If we want to return the front, in this case, we simply return the array of the front value. And, here, the empty value we can insert in this, in that case, we do not have the value of the value. In that case, the front does not exist, that means, the circular Q empty, in that case, we are going to return minus one. If we analyze the time complexity, our pop function, we have implemented it in the constant time complexity. Our push function, we have implemented it in the constant time complexity. Similarly, the pop function is also in constant time complexity. The front is also in constant time complexity. And, empty function is also in constant time complexity. So, let us create a new circular Q. With a fixed size, we will have a fixed size of 3K. First of all, we will push the circular Q inside. Let us suppose we have pushed one. Then, 2, 3. So, in this way, we will try to push, let us suppose four elements. We will tell our circular Q inside, 1, 2, 3, so push, but as soon as we push the four, we will have a Q is full. So, before we run this, we have to do a small change, which we will have to do in our constructor. We also need to initialize the current size with a value of 0. So, let us save it. And, here, let us run this. So, 1, 2, 3, we have pushed the Q inside. As soon as we push the four, we have a circular Q is full. So, basically, we have performed three operations. Which is push 1, 2, 3. So, we have performed these three operations. Now, the current size is equal to 3. And, in this way, we have three elements. Our front is here, our rear is here. And, after this, if we try to pop one element, what will happen to us? Our front will increase and one will be removed from here. So, here, we have a pop function, which is going to be written, circular Q dot pop. Now, our Q is shown in some way, and along with it, the size of the inside is also updated. And, next, we want to push another element, which is equal to 4. The fourth element is, the rear will come here, and our new element will come here, and the current size will become equal to 3. So, to perform all these operations, we have to write, circular Q dot push 4. And, now, we are going to print our array, and the elements inside our array, will come here in the same order. So, we can make another extra function. Let us call this print array, which will print all the elements inside our array. So, let us create a loop i equals 0, i less than the capacity. i plus plus, we will always see out our ARR, ARR of i, with some space, and see out, end of line. So, here, we are going to call the circular Q, and we are going to call the print array function. So, we have 423. In the same similar order, the elements that we have printed are here. Now, why is the circular Q? We have printed the array elements. According to a Q, we always have front print, so, Q is in the order of the elements inside the Q. There is a front, there is a 3, there is a 4. Here, our front exists, here, our rear exists. This is the same array, if we imagine the circular Q. So, once we print the elements, we have 2, 3, 4, in this order, we have to print the elements. So, let us comment here, we will run a loop, until our circular Q is not empty, till then, we have to print the circular Q, front, with some space, and we will pop the circular Q, and we will see out our values, and off, line, let us save it and run. So, 2, 3, 4, for the order circular Q, we have visualized the elements, we have printed the two, 3, 4, in this order, we have printed the elements, in this way, we implement our circular Q, in C++. Now, circular Q, we do not have that many questions in such a coding test, but sometimes, there are some interviews, circular Q, which is the concept, the implementation is asked. So, that is why the concept of a circular Q, is also important for us to understand. So, I hope that today's lecture, you can market in the comments. This is also shared with me on Twitter, which is coming up in the description box. Today, we will meet again in a few weeks, till then, keep learning, and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 9.0,
+            "text": " Hi everyone and today we are going to understand the concept and implementation of a circular queue."
+        },
+        {
+            "start": 9.0,
+            "end": 13.0,
+            "text": " Now if you want to question D.S.Ka, then the warmest players will be available."
+        },
+        {
+            "start": 13.0,
+            "end": 16.0,
+            "text": " Also there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 16.0,
+            "end": 17.0,
+            "text": " So let's start with the concept."
+        },
+        {
+            "start": 17.0,
+            "end": 21.0,
+            "text": " Today we are going to understand the concept of a circular queue."
+        },
+        {
+            "start": 21.0,
+            "end": 24.0,
+            "text": " Now let's talk about a normal queue before we imagine a circular queue."
+        },
+        {
+            "start": 24.0,
+            "end": 27.0,
+            "text": " Whenever we talk about our normal queue, we see a queue like this."
+        },
+        {
+            "start": 27.0,
+            "end": 31.0,
+            "text": " In which we generally have a front and we have a rear end."
+        },
+        {
+            "start": 31.0,
+            "end": 35.0,
+            "text": " We insert some elements from the rear end."
+        },
+        {
+            "start": 35.0,
+            "end": 38.0,
+            "text": " If we want to pop elements, we are popping them from the front."
+        },
+        {
+            "start": 38.0,
+            "end": 43.0,
+            "text": " So this is how a normal queue functions and this is a fee for type of structure."
+        },
+        {
+            "start": 43.0,
+            "end": 50.0,
+            "text": " Whenever we talk about a circular queue, we imagine a structure like this which is circular nature."
+        },
+        {
+            "start": 50.0,
+            "end": 54.0,
+            "text": " In which we can store different elements."
+        },
+        {
+            "start": 54.0,
+            "end": 61.0,
+            "text": " In this circular queue, we have a front and we also have a rear end."
+        },
+        {
+            "start": 61.0,
+            "end": 68.0,
+            "text": " In a normal queue, whenever we push, we always know that the push operation is on the rear."
+        },
+        {
+            "start": 68.0,
+            "end": 72.0,
+            "text": " The reason is that wherever we exist, we push our new element."
+        },
+        {
+            "start": 72.0,
+            "end": 76.0,
+            "text": " Then we push the next element to push the rear end."
+        },
+        {
+            "start": 76.0,
+            "end": 80.0,
+            "text": " Then we update our rear end."
+        },
+        {
+            "start": 80.0,
+            "end": 83.0,
+            "text": " So the normal queue in the push operation is on the rear end."
+        },
+        {
+            "start": 83.0,
+            "end": 85.0,
+            "text": " Similarly, we work with circular queue."
+        },
+        {
+            "start": 85.0,
+            "end": 90.0,
+            "text": " If we talk about pop, then the normal queue in pop is from the front."
+        },
+        {
+            "start": 90.0,
+            "end": 95.0,
+            "text": " Similarly, the circular queue in which we pop elements, we pop one."
+        },
+        {
+            "start": 95.0,
+            "end": 98.0,
+            "text": " And we simply update the front."
+        },
+        {
+            "start": 98.0,
+            "end": 101.0,
+            "text": " So this way we have a element that will be deleted."
+        },
+        {
+            "start": 102.0,
+            "end": 106.0,
+            "text": " Whenever we want the front value, as we get a normal queue in front,"
+        },
+        {
+            "start": 106.0,
+            "end": 109.0,
+            "text": " we can print a front value with a circular queue."
+        },
+        {
+            "start": 109.0,
+            "end": 112.0,
+            "text": " Now we can print a total of two."
+        },
+        {
+            "start": 112.0,
+            "end": 116.0,
+            "text": " Similarly, like normal queue, our circular queue is also a fee for structure."
+        },
+        {
+            "start": 116.0,
+            "end": 119.0,
+            "text": " But there is a slight difference between a normal queue and a circular queue."
+        },
+        {
+            "start": 119.0,
+            "end": 122.0,
+            "text": " That is that generally, when we implement the circular queue,"
+        },
+        {
+            "start": 122.0,
+            "end": 126.0,
+            "text": " its fixed size will be the sense of the circular queue."
+        },
+        {
+            "start": 126.0,
+            "end": 131.0,
+            "text": " So in circular queue, we can insert our elements in a circular manner."
+        },
+        {
+            "start": 131.0,
+            "end": 134.0,
+            "text": " Similarly, we can insert our elements in this way."
+        },
+        {
+            "start": 134.0,
+            "end": 135.0,
+            "text": " It has a fixed capacity."
+        },
+        {
+            "start": 135.0,
+            "end": 138.0,
+            "text": " And generally, the last element is there."
+        },
+        {
+            "start": 138.0,
+            "end": 141.0,
+            "text": " Then we can also go to our first element and reverse it."
+        },
+        {
+            "start": 141.0,
+            "end": 144.0,
+            "text": " So this is how the concept of a circular queue works."
+        },
+        {
+            "start": 144.0,
+            "end": 147.0,
+            "text": " Now we can implement the circular queue in this way."
+        },
+        {
+            "start": 147.0,
+            "end": 152.0,
+            "text": " Basically, to implement the circular queue, we will use an area."
+        },
+        {
+            "start": 152.0,
+            "end": 157.0,
+            "text": " We can create a fixed size general structure, which can be stored in it."
+        },
+        {
+            "start": 157.0,
+            "end": 162.0,
+            "text": " So, for implementing our circular queue, we can use an area,"
+        },
+        {
+            "start": 162.0,
+            "end": 167.0,
+            "text": " which has a fixed size or fixed capacity."
+        },
+        {
+            "start": 167.0,
+            "end": 171.0,
+            "text": " So, the size of the area will be the capacity of the circular queue."
+        },
+        {
+            "start": 171.0,
+            "end": 175.0,
+            "text": " Similarly, we can imagine that the circular queue we have created,"
+        },
+        {
+            "start": 175.0,
+            "end": 182.0,
+            "text": " we have created a new layer, which is basically our area structure."
+        },
+        {
+            "start": 182.0,
+            "end": 185.0,
+            "text": " Now, we will start storing our data in this area."
+        },
+        {
+            "start": 185.0,
+            "end": 188.0,
+            "text": " So, the circular queue, like a normal queue, should have two pointers."
+        },
+        {
+            "start": 188.0,
+            "end": 191.0,
+            "text": " One of them should have a front pointer, a rear pointer,"
+        },
+        {
+            "start": 191.0,
+            "end": 195.0,
+            "text": " which can be tracked from where we need to insert the data,"
+        },
+        {
+            "start": 195.0,
+            "end": 197.0,
+            "text": " where to push and where to pop."
+        },
+        {
+            "start": 197.0,
+            "end": 199.0,
+            "text": " So, for that, we will make two pointers."
+        },
+        {
+            "start": 199.0,
+            "end": 203.0,
+            "text": " One of our front pointers is the one of our rear pointer."
+        },
+        {
+            "start": 203.0,
+            "end": 207.0,
+            "text": " So, let us suppose we created an area with the capacity of six."
+        },
+        {
+            "start": 207.0,
+            "end": 210.0,
+            "text": " So, in this way, we have the circular queue of the area,"
+        },
+        {
+            "start": 210.0,
+            "end": 213.0,
+            "text": " we will start with the front and rear pointers."
+        },
+        {
+            "start": 213.0,
+            "end": 216.0,
+            "text": " Now, in the beginning of the queue, we have the entire empty empty empty."
+        },
+        {
+            "start": 216.0,
+            "end": 220.0,
+            "text": " So, in that case, the front and rear value we want,"
+        },
+        {
+            "start": 220.0,
+            "end": 222.0,
+            "text": " we can initialize it with minus one."
+        },
+        {
+            "start": 222.0,
+            "end": 225.0,
+            "text": " So, that we know that they are not pointing to any valid value."
+        },
+        {
+            "start": 225.0,
+            "end": 230.0,
+            "text": " Along with that, we always store the current size with our circular queue."
+        },
+        {
+            "start": 230.0,
+            "end": 232.0,
+            "text": " We can track the current size basically,"
+        },
+        {
+            "start": 232.0,
+            "end": 236.0,
+            "text": " how many empty spaces and how many data can be inserted."
+        },
+        {
+            "start": 236.0,
+            "end": 240.0,
+            "text": " We will track the current size, which we will initialize with the value of zero."
+        },
+        {
+            "start": 240.0,
+            "end": 245.0,
+            "text": " Along with that, we have our queue capacity, which is basically equal to the six,"
+        },
+        {
+            "start": 245.0,
+            "end": 247.0,
+            "text": " which is the size of the area."
+        },
+        {
+            "start": 247.0,
+            "end": 251.0,
+            "text": " Now, to implement the circular queue, we have to implement these three functions."
+        },
+        {
+            "start": 251.0,
+            "end": 253.0,
+            "text": " With a time complexity of big of fun."
+        },
+        {
+            "start": 253.0,
+            "end": 256.0,
+            "text": " So, let us talk about our push function."
+        },
+        {
+            "start": 256.0,
+            "end": 260.0,
+            "text": " Push cany means that we want to insert the queue in the element in the queue,"
+        },
+        {
+            "start": 260.0,
+            "end": 262.0,
+            "text": " at the rear end."
+        },
+        {
+            "start": 262.0,
+            "end": 266.0,
+            "text": " For example, we decrease the capacity a little by decreasing the queue."
+        },
+        {
+            "start": 266.0,
+            "end": 269.0,
+            "text": " Let us suppose that the circular queue is the capacity of the queue."
+        },
+        {
+            "start": 269.0,
+            "end": 273.0,
+            "text": " So, we will start by pushing one element, which is equal to one."
+        },
+        {
+            "start": 273.0,
+            "end": 277.0,
+            "text": " Now, to push the single element, we know that we push the element in the queue."
+        },
+        {
+            "start": 277.0,
+            "end": 279.0,
+            "text": " We always add the rear end."
+        },
+        {
+            "start": 279.0,
+            "end": 282.0,
+            "text": " Now, our rear pointer is currently pointing to this index minus one."
+        },
+        {
+            "start": 282.0,
+            "end": 284.0,
+            "text": " Minus one is not valid index."
+        },
+        {
+            "start": 284.0,
+            "end": 287.0,
+            "text": " So, whenever we want to push the element in any way,"
+        },
+        {
+            "start": 287.0,
+            "end": 290.0,
+            "text": " first of all, we have to press the rear pointer."
+        },
+        {
+            "start": 290.0,
+            "end": 293.0,
+            "text": " And then, the rear pointer will also point the area in the area,"
+        },
+        {
+            "start": 293.0,
+            "end": 296.0,
+            "text": " where we will store our new data."
+        },
+        {
+            "start": 296.0,
+            "end": 299.0,
+            "text": " Basically, to press the rear, we will take it here."
+        },
+        {
+            "start": 299.0,
+            "end": 302.0,
+            "text": " And here, we will store the data one."
+        },
+        {
+            "start": 302.0,
+            "end": 306.0,
+            "text": " Similarly, if we want to push the element two from the second,"
+        },
+        {
+            "start": 306.0,
+            "end": 310.0,
+            "text": " then we will press the rear and push the second data."
+        },
+        {
+            "start": 311.0,
+            "end": 316.0,
+            "text": " We will push the new data again, and then we will press the rear again."
+        },
+        {
+            "start": 316.0,
+            "end": 319.0,
+            "text": " And now, we will push a new element, which is equal to three."
+        },
+        {
+            "start": 319.0,
+            "end": 322.0,
+            "text": " So, in this way, we will follow the basic concept of the queue,"
+        },
+        {
+            "start": 322.0,
+            "end": 325.0,
+            "text": " whenever we want to insert our new elements into the queue."
+        },
+        {
+            "start": 325.0,
+            "end": 327.0,
+            "text": " So, this is the general concept of push."
+        },
+        {
+            "start": 327.0,
+            "end": 332.0,
+            "text": " If we talk about the pop function, then we know that the element pop should be from the front."
+        },
+        {
+            "start": 332.0,
+            "end": 335.0,
+            "text": " Now, the front is initialized with minus one."
+        },
+        {
+            "start": 335.0,
+            "end": 337.0,
+            "text": " So, we don't have any valid index for the front."
+        },
+        {
+            "start": 337.0,
+            "end": 340.0,
+            "text": " So, what can we do? We can initialize the front to the initialize of the minus one."
+        },
+        {
+            "start": 340.0,
+            "end": 342.0,
+            "text": " We will initialize it from zero."
+        },
+        {
+            "start": 342.0,
+            "end": 344.0,
+            "text": " We will initialize it from zero."
+        },
+        {
+            "start": 344.0,
+            "end": 349.0,
+            "text": " Because we know that the front element of the front will be on the index of the area."
+        },
+        {
+            "start": 349.0,
+            "end": 352.0,
+            "text": " If the front changes, then we will just press the front,"
+        },
+        {
+            "start": 352.0,
+            "end": 354.0,
+            "text": " but we will always be in the initialize index."
+        },
+        {
+            "start": 354.0,
+            "end": 358.0,
+            "text": " So, whenever we initialize, we will initialize the front with zero,"
+        },
+        {
+            "start": 358.0,
+            "end": 361.0,
+            "text": " and we will initialize the rear with minus one."
+        },
+        {
+            "start": 361.0,
+            "end": 366.0,
+            "text": " So, if we initialize the front from zero, then we will always have our front value."
+        },
+        {
+            "start": 366.0,
+            "end": 370.0,
+            "text": " So, whenever we want to pop elements, we can simply do the front plus plus plus."
+        },
+        {
+            "start": 370.0,
+            "end": 373.0,
+            "text": " So, our basic logic is that we will plus the front plus."
+        },
+        {
+            "start": 373.0,
+            "end": 378.0,
+            "text": " So, automatically, whatever element is going to be pointed towards the old front,"
+        },
+        {
+            "start": 378.0,
+            "end": 379.0,
+            "text": " this will be discarded."
+        },
+        {
+            "start": 379.0,
+            "end": 384.0,
+            "text": " Next time, we want to update the circular manner here and here."
+        },
+        {
+            "start": 384.0,
+            "end": 386.0,
+            "text": " And there is also one more important thing,"
+        },
+        {
+            "start": 386.0,
+            "end": 389.0,
+            "text": " which we don't remember in the point of circular queue."
+        },
+        {
+            "start": 389.0,
+            "end": 392.0,
+            "text": " Let us suppose, the rear was from the start of this pointer,"
+        },
+        {
+            "start": 392.0,
+            "end": 394.0,
+            "text": " then it came here, then it came here."
+        },
+        {
+            "start": 394.0,
+            "end": 396.0,
+            "text": " Now, if we look at the size of our queue,"
+        },
+        {
+            "start": 396.0,
+            "end": 398.0,
+            "text": " then this element already has already been deleted,"
+        },
+        {
+            "start": 398.0,
+            "end": 401.0,
+            "text": " we know that our current queue size is equal to 2."
+        },
+        {
+            "start": 401.0,
+            "end": 404.0,
+            "text": " 2 is the meaning of 2 size, if capacity is 3,"
+        },
+        {
+            "start": 404.0,
+            "end": 405.0,
+            "text": " size 2 is 2."
+        },
+        {
+            "start": 405.0,
+            "end": 407.0,
+            "text": " That means, it can be another element insert."
+        },
+        {
+            "start": 407.0,
+            "end": 410.0,
+            "text": " So, to insert the element, what we will do with the second push function,"
+        },
+        {
+            "start": 410.0,
+            "end": 411.0,
+            "text": " we will plus plus plus."
+        },
+        {
+            "start": 411.0,
+            "end": 415.0,
+            "text": " So, what we want to do after pop here,"
+        },
+        {
+            "start": 415.0,
+            "end": 418.0,
+            "text": " is to push the other element 4."
+        },
+        {
+            "start": 418.0,
+            "end": 421.0,
+            "text": " Now, to push, we have to increase our pointer."
+        },
+        {
+            "start": 421.0,
+            "end": 424.0,
+            "text": " But, when we increase this pointer by 1,"
+        },
+        {
+            "start": 424.0,
+            "end": 426.0,
+            "text": " then it will go to invalid index,"
+        },
+        {
+            "start": 426.0,
+            "end": 428.0,
+            "text": " but we don't want to send it to invalid index."
+        },
+        {
+            "start": 428.0,
+            "end": 431.0,
+            "text": " We want to return it to the start of the queue."
+        },
+        {
+            "start": 431.0,
+            "end": 435.0,
+            "text": " So, to do that, whenever we update our pointers,"
+        },
+        {
+            "start": 435.0,
+            "end": 437.0,
+            "text": " whether it is our rear pointer,"
+        },
+        {
+            "start": 437.0,
+            "end": 439.0,
+            "text": " or our front pointer,"
+        },
+        {
+            "start": 439.0,
+            "end": 441.0,
+            "text": " we will update our pointers,"
+        },
+        {
+            "start": 441.0,
+            "end": 444.0,
+            "text": " R plus 1, Module of the capacity."
+        },
+        {
+            "start": 444.0,
+            "end": 446.0,
+            "text": " Whenever we do R plus 1,"
+        },
+        {
+            "start": 446.0,
+            "end": 448.0,
+            "text": " we know that the range we are in,"
+        },
+        {
+            "start": 448.0,
+            "end": 451.0,
+            "text": " is always between 0 and capacity."
+        },
+        {
+            "start": 451.0,
+            "end": 453.0,
+            "text": " Whenever we take any number,"
+        },
+        {
+            "start": 453.0,
+            "end": 455.0,
+            "text": " with any number,"
+        },
+        {
+            "start": 455.0,
+            "end": 457.0,
+            "text": " like here, capacity 3 is equal to,"
+        },
+        {
+            "start": 457.0,
+            "end": 459.0,
+            "text": " if we take the number of modules,"
+        },
+        {
+            "start": 459.0,
+            "end": 461.0,
+            "text": " then we will always have 1 or 2,"
+        },
+        {
+            "start": 461.0,
+            "end": 463.0,
+            "text": " this is basic mathematics,"
+        },
+        {
+            "start": 463.0,
+            "end": 465.0,
+            "text": " which we have studied in primary school."
+        },
+        {
+            "start": 465.0,
+            "end": 467.0,
+            "text": " Whenever we value R,"
+        },
+        {
+            "start": 467.0,
+            "end": 469.0,
+            "text": " if we do 2,"
+        },
+        {
+            "start": 469.0,
+            "end": 472.0,
+            "text": " then the answer is equal to 0,"
+        },
+        {
+            "start": 472.0,
+            "end": 474.0,
+            "text": " which means, from the second,"
+        },
+        {
+            "start": 474.0,
+            "end": 476.0,
+            "text": " our rear pointer will reach the index."
+        },
+        {
+            "start": 476.0,
+            "end": 478.0,
+            "text": " And our new element is 4,"
+        },
+        {
+            "start": 478.0,
+            "end": 479.0,
+            "text": " we will push it here,"
+        },
+        {
+            "start": 479.0,
+            "end": 482.0,
+            "text": " and after that, we are going to increase the capacity."
+        },
+        {
+            "start": 482.0,
+            "end": 484.0,
+            "text": " So, in this circular manner,"
+        },
+        {
+            "start": 484.0,
+            "end": 486.0,
+            "text": " we will update our pointers,"
+        },
+        {
+            "start": 486.0,
+            "end": 488.0,
+            "text": " to implement a circular queue."
+        },
+        {
+            "start": 488.0,
+            "end": 490.0,
+            "text": " So, first of all, to implement the circular queue,"
+        },
+        {
+            "start": 490.0,
+            "end": 492.0,
+            "text": " we write a basic push function."
+        },
+        {
+            "start": 492.0,
+            "end": 494.0,
+            "text": " Push is known that we have some data,"
+        },
+        {
+            "start": 494.0,
+            "end": 496.0,
+            "text": " which we want to push."
+        },
+        {
+            "start": 496.0,
+            "end": 498.0,
+            "text": " In the push function, what do we need to do?"
+        },
+        {
+            "start": 498.0,
+            "end": 500.0,
+            "text": " We need to increase R by 1,"
+        },
+        {
+            "start": 500.0,
+            "end": 502.0,
+            "text": " to increase R,"
+        },
+        {
+            "start": 502.0,
+            "end": 504.0,
+            "text": " so that we can always move"
+        },
+        {
+            "start": 504.0,
+            "end": 505.0,
+            "text": " on the array."
+        },
+        {
+            "start": 505.0,
+            "end": 507.0,
+            "text": " So, R is going to be R plus 1,"
+        },
+        {
+            "start": 507.0,
+            "end": 509.0,
+            "text": " modulo, the capacity."
+        },
+        {
+            "start": 509.0,
+            "end": 510.0,
+            "text": " And after that,"
+        },
+        {
+            "start": 510.0,
+            "end": 511.0,
+            "text": " we will also insert our array,"
+        },
+        {
+            "start": 511.0,
+            "end": 512.0,
+            "text": " where we will also be there,"
+        },
+        {
+            "start": 512.0,
+            "end": 514.0,
+            "text": " and then we will insert our data."
+        },
+        {
+            "start": 514.0,
+            "end": 515.0,
+            "text": " After inserting the data,"
+        },
+        {
+            "start": 515.0,
+            "end": 517.0,
+            "text": " whatever our current queue size will be,"
+        },
+        {
+            "start": 517.0,
+            "end": 519.0,
+            "text": " we will increase it."
+        },
+        {
+            "start": 519.0,
+            "end": 521.0,
+            "text": " So, this is how we are going to insert the data."
+        },
+        {
+            "start": 521.0,
+            "end": 523.0,
+            "text": " Now, before inserting the data,"
+        },
+        {
+            "start": 523.0,
+            "end": 525.0,
+            "text": " we can first put an extra check in the push function,"
+        },
+        {
+            "start": 525.0,
+            "end": 527.0,
+            "text": " that our queue will not be full."
+        },
+        {
+            "start": 527.0,
+            "end": 529.0,
+            "text": " Like, if we push 5 here,"
+        },
+        {
+            "start": 529.0,
+            "end": 531.0,
+            "text": " then we know that our queue already"
+        },
+        {
+            "start": 531.0,
+            "end": 533.0,
+            "text": " has already reached its capacity,"
+        },
+        {
+            "start": 533.0,
+            "end": 535.0,
+            "text": " so that we cannot insert 5 in it."
+        },
+        {
+            "start": 535.0,
+            "end": 537.0,
+            "text": " So, the capacity is not full."
+        },
+        {
+            "start": 537.0,
+            "end": 538.0,
+            "text": " The capacity is not full."
+        },
+        {
+            "start": 538.0,
+            "end": 540.0,
+            "text": " When our current size becomes equal"
+        },
+        {
+            "start": 540.0,
+            "end": 541.0,
+            "text": " to the total capacity."
+        },
+        {
+            "start": 541.0,
+            "end": 543.0,
+            "text": " So, here we can put a check here."
+        },
+        {
+            "start": 543.0,
+            "end": 547.0,
+            "text": " If the queue size becomes equal to the capacity,"
+        },
+        {
+            "start": 547.0,
+            "end": 548.0,
+            "text": " in that case,"
+        },
+        {
+            "start": 548.0,
+            "end": 550.0,
+            "text": " we will simply return it here,"
+        },
+        {
+            "start": 550.0,
+            "end": 551.0,
+            "text": " because here,"
+        },
+        {
+            "start": 551.0,
+            "end": 553.0,
+            "text": " the queue here is full."
+        },
+        {
+            "start": 553.0,
+            "end": 554.0,
+            "text": " So, in this way,"
+        },
+        {
+            "start": 554.0,
+            "end": 556.0,
+            "text": " we are going to implement the push function."
+        },
+        {
+            "start": 556.0,
+            "end": 557.0,
+            "text": " If we talk about the pop function,"
+        },
+        {
+            "start": 557.0,
+            "end": 559.0,
+            "text": " then we also need to do the same thing"
+        },
+        {
+            "start": 559.0,
+            "end": 560.0,
+            "text": " that we did for Push."
+        },
+        {
+            "start": 560.0,
+            "end": 561.0,
+            "text": " That is,"
+        },
+        {
+            "start": 561.0,
+            "end": 563.0,
+            "text": " we will do the front to the pop function."
+        },
+        {
+            "start": 563.0,
+            "end": 564.0,
+            "text": " So, in the place of the plus plus,"
+        },
+        {
+            "start": 564.0,
+            "end": 565.0,
+            "text": " what do we need to do?"
+        },
+        {
+            "start": 565.0,
+            "end": 569.0,
+            "text": " We need to do the front plus one modulo capacity."
+        },
+        {
+            "start": 569.0,
+            "end": 570.0,
+            "text": " So, in this way,"
+        },
+        {
+            "start": 570.0,
+            "end": 573.0,
+            "text": " we will move the two pointers"
+        },
+        {
+            "start": 573.0,
+            "end": 574.0,
+            "text": " in the circular manner,"
+        },
+        {
+            "start": 574.0,
+            "end": 575.0,
+            "text": " inside RQ."
+        },
+        {
+            "start": 575.0,
+            "end": 576.0,
+            "text": " So, here,"
+        },
+        {
+            "start": 576.0,
+            "end": 577.0,
+            "text": " after Push 4,"
+        },
+        {
+            "start": 577.0,
+            "end": 579.0,
+            "text": " if we perform the next operation,"
+        },
+        {
+            "start": 579.0,
+            "end": 580.0,
+            "text": " which is pop,"
+        },
+        {
+            "start": 580.0,
+            "end": 582.0,
+            "text": " then we will simply do the f plus for pop."
+        },
+        {
+            "start": 582.0,
+            "end": 584.0,
+            "text": " Here, our two will be deleted."
+        },
+        {
+            "start": 584.0,
+            "end": 586.0,
+            "text": " If we pop one more,"
+        },
+        {
+            "start": 586.0,
+            "end": 587.0,
+            "text": " in that case,"
+        },
+        {
+            "start": 587.0,
+            "end": 589.0,
+            "text": " we will do the f plus plus,"
+        },
+        {
+            "start": 589.0,
+            "end": 590.0,
+            "text": " but we will say that,"
+        },
+        {
+            "start": 590.0,
+            "end": 592.0,
+            "text": " we will move in the circular manner"
+        },
+        {
+            "start": 592.0,
+            "end": 593.0,
+            "text": " with the help of this formula."
+        },
+        {
+            "start": 593.0,
+            "end": 596.0,
+            "text": " So, again, we can assume that this element will be deleted for us."
+        },
+        {
+            "start": 596.0,
+            "end": 597.0,
+            "text": " So, at this point,"
+        },
+        {
+            "start": 597.0,
+            "end": 599.0,
+            "text": " after performing all these operations,"
+        },
+        {
+            "start": 599.0,
+            "end": 601.0,
+            "text": " we are now pointing to the real and front two,"
+        },
+        {
+            "start": 601.0,
+            "end": 602.0,
+            "text": " these four elements."
+        },
+        {
+            "start": 602.0,
+            "end": 605.0,
+            "text": " So, what we need to do in the pop function?"
+        },
+        {
+            "start": 605.0,
+            "end": 607.0,
+            "text": " We have to create this pop function,"
+        },
+        {
+            "start": 607.0,
+            "end": 609.0,
+            "text": " which will be in front of us,"
+        },
+        {
+            "start": 609.0,
+            "end": 611.0,
+            "text": " front plus one modulo capacity."
+        },
+        {
+            "start": 611.0,
+            "end": 612.0,
+            "text": " And,"
+        },
+        {
+            "start": 612.0,
+            "end": 613.0,
+            "text": " in that case,"
+        },
+        {
+            "start": 613.0,
+            "end": 614.0,
+            "text": " the current size,"
+        },
+        {
+            "start": 614.0,
+            "end": 616.0,
+            "text": " we will decrease the minus minus,"
+        },
+        {
+            "start": 616.0,
+            "end": 619.0,
+            "text": " so that we can always track our current size."
+        },
+        {
+            "start": 619.0,
+            "end": 621.0,
+            "text": " Now, we have to delete the elements before we start."
+        },
+        {
+            "start": 621.0,
+            "end": 623.0,
+            "text": " Here, we have an extra check,"
+        },
+        {
+            "start": 623.0,
+            "end": 624.0,
+            "text": " which basically is,"
+        },
+        {
+            "start": 624.0,
+            "end": 626.0,
+            "text": " what is our Q empty?"
+        },
+        {
+            "start": 626.0,
+            "end": 628.0,
+            "text": " So, Q empty is not,"
+        },
+        {
+            "start": 628.0,
+            "end": 631.0,
+            "text": " we can put a basic check here."
+        },
+        {
+            "start": 631.0,
+            "end": 634.0,
+            "text": " If our current size is equal to zero,"
+        },
+        {
+            "start": 634.0,
+            "end": 636.0,
+            "text": " in that case, we know that our Q empty is,"
+        },
+        {
+            "start": 636.0,
+            "end": 637.0,
+            "text": " in that case,"
+        },
+        {
+            "start": 637.0,
+            "end": 639.0,
+            "text": " we will simply return here."
+        },
+        {
+            "start": 639.0,
+            "end": 640.0,
+            "text": " Because the Q is empty,"
+        },
+        {
+            "start": 640.0,
+            "end": 643.0,
+            "text": " we cannot delete any element here."
+        },
+        {
+            "start": 643.0,
+            "end": 644.0,
+            "text": " So, these two major functions,"
+        },
+        {
+            "start": 644.0,
+            "end": 646.0,
+            "text": " in which we can implement the circular Q."
+        },
+        {
+            "start": 646.0,
+            "end": 648.0,
+            "text": " We can also create a third function,"
+        },
+        {
+            "start": 648.0,
+            "end": 649.0,
+            "text": " which is the front function,"
+        },
+        {
+            "start": 649.0,
+            "end": 651.0,
+            "text": " which we will return the front element in which we will return."
+        },
+        {
+            "start": 651.0,
+            "end": 653.0,
+            "text": " The meaning of the front is,"
+        },
+        {
+            "start": 653.0,
+            "end": 655.0,
+            "text": " here,"
+        },
+        {
+            "start": 655.0,
+            "end": 658.0,
+            "text": " this is of integer type."
+        },
+        {
+            "start": 658.0,
+            "end": 660.0,
+            "text": " And, here, we will simply return,"
+        },
+        {
+            "start": 660.0,
+            "end": 663.0,
+            "text": " we will return our AR of front."
+        },
+        {
+            "start": 663.0,
+            "end": 665.0,
+            "text": " So, this becomes the front of the circular Q."
+        },
+        {
+            "start": 665.0,
+            "end": 666.0,
+            "text": " And, here,"
+        },
+        {
+            "start": 666.0,
+            "end": 670.0,
+            "text": " we can also add a more additional check here."
+        },
+        {
+            "start": 670.0,
+            "end": 672.0,
+            "text": " So, we can implement these three functions,"
+        },
+        {
+            "start": 672.0,
+            "end": 673.0,
+            "text": " we can implement the circular Q,"
+        },
+        {
+            "start": 673.0,
+            "end": 675.0,
+            "text": " which we can implement."
+        },
+        {
+            "start": 675.0,
+            "end": 677.0,
+            "text": " So, this is how the general pseudo code is going to look like."
+        },
+        {
+            "start": 677.0,
+            "end": 679.0,
+            "text": " Let us convert it into actual code."
+        },
+        {
+            "start": 679.0,
+            "end": 680.0,
+            "text": " For actual code,"
+        },
+        {
+            "start": 680.0,
+            "end": 682.0,
+            "text": " we are going to make a class,"
+        },
+        {
+            "start": 682.0,
+            "end": 683.0,
+            "text": " which we will do,"
+        },
+        {
+            "start": 683.0,
+            "end": 685.0,
+            "text": " our circular Q."
+        },
+        {
+            "start": 685.0,
+            "end": 687.0,
+            "text": " In the circular Q,"
+        },
+        {
+            "start": 687.0,
+            "end": 690.0,
+            "text": " we will first have to create an integer array"
+        },
+        {
+            "start": 690.0,
+            "end": 691.0,
+            "text": " to implement the Q."
+        },
+        {
+            "start": 691.0,
+            "end": 694.0,
+            "text": " So, we will create it in the form of pointers."
+        },
+        {
+            "start": 694.0,
+            "end": 696.0,
+            "text": " So, we will allocate the memory dynamically,"
+        },
+        {
+            "start": 696.0,
+            "end": 697.0,
+            "text": " with this pointer array,"
+        },
+        {
+            "start": 697.0,
+            "end": 698.0,
+            "text": " which will point our array."
+        },
+        {
+            "start": 698.0,
+            "end": 700.0,
+            "text": " And, here, we have the current size,"
+        },
+        {
+            "start": 700.0,
+            "end": 701.0,
+            "text": " which is a property,"
+        },
+        {
+            "start": 701.0,
+            "end": 702.0,
+            "text": " which is a capacity,"
+        },
+        {
+            "start": 702.0,
+            "end": 703.0,
+            "text": " which is our Q."
+        },
+        {
+            "start": 703.0,
+            "end": 705.0,
+            "text": " And, we should have two pointers,"
+        },
+        {
+            "start": 705.0,
+            "end": 707.0,
+            "text": " which are the initialized,"
+        },
+        {
+            "start": 707.0,
+            "end": 709.0,
+            "text": " which will initialize our area,"
+        },
+        {
+            "start": 709.0,
+            "end": 711.0,
+            "text": " which will initialize the minus one."
+        },
+        {
+            "start": 711.0,
+            "end": 713.0,
+            "text": " So, now, let us create some public properties."
+        },
+        {
+            "start": 713.0,
+            "end": 716.0,
+            "text": " First of all, we will make a constructor for the circular Q."
+        },
+        {
+            "start": 716.0,
+            "end": 718.0,
+            "text": " Whenever we initialize the circular Q,"
+        },
+        {
+            "start": 718.0,
+            "end": 720.0,
+            "text": " we will have to pass the size of the circle."
+        },
+        {
+            "start": 720.0,
+            "end": 722.0,
+            "text": " So, here, we have the size,"
+        },
+        {
+            "start": 722.0,
+            "end": 724.0,
+            "text": " which will become the capacity"
+        },
+        {
+            "start": 724.0,
+            "end": 726.0,
+            "text": " of our array."
+        },
+        {
+            "start": 726.0,
+            "end": 729.0,
+            "text": " And, to initialize the memory in the array,"
+        },
+        {
+            "start": 729.0,
+            "end": 731.0,
+            "text": " we can allocate some sort of memory."
+        },
+        {
+            "start": 731.0,
+            "end": 733.0,
+            "text": " So, the capacity of the equal size of the array"
+        },
+        {
+            "start": 733.0,
+            "end": 734.0,
+            "text": " will be created for us."
+        },
+        {
+            "start": 734.0,
+            "end": 737.0,
+            "text": " In fact, we want this front and rear initialization,"
+        },
+        {
+            "start": 737.0,
+            "end": 740.0,
+            "text": " which we are going to do here."
+        },
+        {
+            "start": 742.0,
+            "end": 745.0,
+            "text": " So, here, we will only write two pointers,"
+        },
+        {
+            "start": 745.0,
+            "end": 749.0,
+            "text": " f and r, showing r, front and rear value."
+        },
+        {
+            "start": 749.0,
+            "end": 752.0,
+            "text": " So, in this way, this is the constructor,"
+        },
+        {
+            "start": 752.0,
+            "end": 753.0,
+            "text": " which we want to create."
+        },
+        {
+            "start": 753.0,
+            "end": 756.0,
+            "text": " And, with this, we have to implement three main functions."
+        },
+        {
+            "start": 756.0,
+            "end": 758.0,
+            "text": " One of our void push function,"
+        },
+        {
+            "start": 758.0,
+            "end": 760.0,
+            "text": " which we will insert in our data."
+        },
+        {
+            "start": 760.0,
+            "end": 762.0,
+            "text": " One void pop function,"
+        },
+        {
+            "start": 762.0,
+            "end": 765.0,
+            "text": " which will be integer data."
+        },
+        {
+            "start": 765.0,
+            "end": 767.0,
+            "text": " And, one of our integers,"
+        },
+        {
+            "start": 767.0,
+            "end": 769.0,
+            "text": " will be front function."
+        },
+        {
+            "start": 769.0,
+            "end": 771.0,
+            "text": " Along with that, we want to implement"
+        },
+        {
+            "start": 771.0,
+            "end": 775.0,
+            "text": " a Boolean empty function."
+        },
+        {
+            "start": 775.0,
+            "end": 778.0,
+            "text": " Now, we know how our empty function works."
+        },
+        {
+            "start": 778.0,
+            "end": 780.0,
+            "text": " We will simply check,"
+        },
+        {
+            "start": 780.0,
+            "end": 783.0,
+            "text": " whenever the current size of the array"
+        },
+        {
+            "start": 783.0,
+            "end": 785.0,
+            "text": " is going to be equal to zero,"
+        },
+        {
+            "start": 785.0,
+            "end": 786.0,
+            "text": " in that case,"
+        },
+        {
+            "start": 786.0,
+            "end": 788.0,
+            "text": " the circular Q is empty."
+        },
+        {
+            "start": 788.0,
+            "end": 790.0,
+            "text": " First of all, we implement our push function."
+        },
+        {
+            "start": 790.0,
+            "end": 792.0,
+            "text": " In the push function, we will first check,"
+        },
+        {
+            "start": 792.0,
+            "end": 795.0,
+            "text": " that the current size of the capacity is not equal."
+        },
+        {
+            "start": 795.0,
+            "end": 797.0,
+            "text": " If the current size of the capacity is equal,"
+        },
+        {
+            "start": 797.0,
+            "end": 799.0,
+            "text": " in that case, we have to see out,"
+        },
+        {
+            "start": 799.0,
+            "end": 802.0,
+            "text": " that the circular Q is full."
+        },
+        {
+            "start": 802.0,
+            "end": 805.0,
+            "text": " That means, we will do the return,"
+        },
+        {
+            "start": 805.0,
+            "end": 809.0,
+            "text": " which we have the capacity in which we have the capacity."
+        },
+        {
+            "start": 809.0,
+            "end": 812.0,
+            "text": " In that case, we always insert,"
+        },
+        {
+            "start": 812.0,
+            "end": 813.0,
+            "text": " from the rear end,"
+        },
+        {
+            "start": 813.0,
+            "end": 817.0,
+            "text": " we will update our pointer with r plus 1,"
+        },
+        {
+            "start": 818.0,
+            "end": 820.0,
+            "text": " modulo capacity."
+        },
+        {
+            "start": 820.0,
+            "end": 823.0,
+            "text": " And, after that, we will insert our data"
+        },
+        {
+            "start": 823.0,
+            "end": 824.0,
+            "text": " on the ARR of R,"
+        },
+        {
+            "start": 824.0,
+            "end": 826.0,
+            "text": " and we will also implement our current size."
+        },
+        {
+            "start": 826.0,
+            "end": 827.0,
+            "text": " Plus plus."
+        },
+        {
+            "start": 827.0,
+            "end": 829.0,
+            "text": " To implement the pop function,"
+        },
+        {
+            "start": 829.0,
+            "end": 830.0,
+            "text": " we can first check,"
+        },
+        {
+            "start": 830.0,
+            "end": 832.0,
+            "text": " that the circular Q is empty."
+        },
+        {
+            "start": 832.0,
+            "end": 833.0,
+            "text": " If it is empty,"
+        },
+        {
+            "start": 833.0,
+            "end": 834.0,
+            "text": " in that case,"
+        },
+        {
+            "start": 834.0,
+            "end": 837.0,
+            "text": " we can simply print it."
+        },
+        {
+            "start": 837.0,
+            "end": 839.0,
+            "text": " That the circular Q is empty."
+        },
+        {
+            "start": 839.0,
+            "end": 841.0,
+            "text": " That means, no element can pop."
+        },
+        {
+            "start": 841.0,
+            "end": 843.0,
+            "text": " And, if the element can pop,"
+        },
+        {
+            "start": 843.0,
+            "end": 846.0,
+            "text": " first, we will update the front."
+        },
+        {
+            "start": 846.0,
+            "end": 848.0,
+            "text": " So, the front plus plus."
+        },
+        {
+            "start": 848.0,
+            "end": 849.0,
+            "text": " So, automatically,"
+        },
+        {
+            "start": 849.0,
+            "end": 851.0,
+            "text": " as our pointer is updated,"
+        },
+        {
+            "start": 851.0,
+            "end": 853.0,
+            "text": " we know that the old data is not relevant for us now,"
+        },
+        {
+            "start": 853.0,
+            "end": 855.0,
+            "text": " and we will do the current size,"
+        },
+        {
+            "start": 855.0,
+            "end": 856.0,
+            "text": " minus minus."
+        },
+        {
+            "start": 856.0,
+            "end": 857.0,
+            "text": " In some way."
+        },
+        {
+            "start": 857.0,
+            "end": 859.0,
+            "text": " If we want to return the front,"
+        },
+        {
+            "start": 859.0,
+            "end": 860.0,
+            "text": " in this case,"
+        },
+        {
+            "start": 860.0,
+            "end": 863.0,
+            "text": " we simply return the array of the front value."
+        },
+        {
+            "start": 863.0,
+            "end": 864.0,
+            "text": " And, here,"
+        },
+        {
+            "start": 864.0,
+            "end": 866.0,
+            "text": " the empty value we can insert in this,"
+        },
+        {
+            "start": 866.0,
+            "end": 868.0,
+            "text": " in that case, we do not have the value of the value."
+        },
+        {
+            "start": 868.0,
+            "end": 870.0,
+            "text": " In that case, the front does not exist,"
+        },
+        {
+            "start": 870.0,
+            "end": 871.0,
+            "text": " that means,"
+        },
+        {
+            "start": 871.0,
+            "end": 872.0,
+            "text": " the circular Q empty,"
+        },
+        {
+            "start": 872.0,
+            "end": 874.0,
+            "text": " in that case, we are going to return minus one."
+        },
+        {
+            "start": 874.0,
+            "end": 876.0,
+            "text": " If we analyze the time complexity,"
+        },
+        {
+            "start": 876.0,
+            "end": 877.0,
+            "text": " our pop function,"
+        },
+        {
+            "start": 877.0,
+            "end": 881.0,
+            "text": " we have implemented it in the constant time complexity."
+        },
+        {
+            "start": 881.0,
+            "end": 883.0,
+            "text": " Our push function,"
+        },
+        {
+            "start": 883.0,
+            "end": 886.0,
+            "text": " we have implemented it in the constant time complexity."
+        },
+        {
+            "start": 886.0,
+            "end": 889.0,
+            "text": " Similarly, the pop function is also in constant time complexity."
+        },
+        {
+            "start": 889.0,
+            "end": 891.0,
+            "text": " The front is also in constant time complexity."
+        },
+        {
+            "start": 891.0,
+            "end": 894.0,
+            "text": " And, empty function is also in constant time complexity."
+        },
+        {
+            "start": 894.0,
+            "end": 898.0,
+            "text": " So, let us create a new circular Q."
+        },
+        {
+            "start": 898.0,
+            "end": 900.0,
+            "text": " With a fixed size,"
+        },
+        {
+            "start": 900.0,
+            "end": 902.0,
+            "text": " we will have a fixed size of 3K."
+        },
+        {
+            "start": 902.0,
+            "end": 905.0,
+            "text": " First of all, we will push the circular Q inside."
+        },
+        {
+            "start": 905.0,
+            "end": 907.0,
+            "text": " Let us suppose we have pushed one."
+        },
+        {
+            "start": 907.0,
+            "end": 910.0,
+            "text": " Then, 2, 3."
+        },
+        {
+            "start": 910.0,
+            "end": 913.0,
+            "text": " So, in this way, we will try to push,"
+        },
+        {
+            "start": 913.0,
+            "end": 915.0,
+            "text": " let us suppose four elements."
+        },
+        {
+            "start": 915.0,
+            "end": 917.0,
+            "text": " We will tell our circular Q inside,"
+        },
+        {
+            "start": 917.0,
+            "end": 918.0,
+            "text": " 1, 2, 3, so push,"
+        },
+        {
+            "start": 918.0,
+            "end": 920.0,
+            "text": " but as soon as we push the four,"
+        },
+        {
+            "start": 920.0,
+            "end": 921.0,
+            "text": " we will have a Q is full."
+        },
+        {
+            "start": 921.0,
+            "end": 922.0,
+            "text": " So, before we run this,"
+        },
+        {
+            "start": 922.0,
+            "end": 923.0,
+            "text": " we have to do a small change,"
+        },
+        {
+            "start": 923.0,
+            "end": 925.0,
+            "text": " which we will have to do in our constructor."
+        },
+        {
+            "start": 925.0,
+            "end": 929.0,
+            "text": " We also need to initialize the current size"
+        },
+        {
+            "start": 929.0,
+            "end": 931.0,
+            "text": " with a value of 0."
+        },
+        {
+            "start": 931.0,
+            "end": 933.0,
+            "text": " So, let us save it."
+        },
+        {
+            "start": 933.0,
+            "end": 935.0,
+            "text": " And, here, let us run this."
+        },
+        {
+            "start": 935.0,
+            "end": 937.0,
+            "text": " So, 1, 2, 3, we have pushed the Q inside."
+        },
+        {
+            "start": 937.0,
+            "end": 939.0,
+            "text": " As soon as we push the four,"
+        },
+        {
+            "start": 939.0,
+            "end": 941.0,
+            "text": " we have a circular Q is full."
+        },
+        {
+            "start": 941.0,
+            "end": 944.0,
+            "text": " So, basically, we have performed three operations."
+        },
+        {
+            "start": 944.0,
+            "end": 946.0,
+            "text": " Which is push 1, 2, 3."
+        },
+        {
+            "start": 946.0,
+            "end": 949.0,
+            "text": " So, we have performed these three operations."
+        },
+        {
+            "start": 949.0,
+            "end": 952.0,
+            "text": " Now, the current size is equal to 3."
+        },
+        {
+            "start": 952.0,
+            "end": 955.0,
+            "text": " And, in this way, we have three elements."
+        },
+        {
+            "start": 955.0,
+            "end": 958.0,
+            "text": " Our front is here, our rear is here."
+        },
+        {
+            "start": 958.0,
+            "end": 960.0,
+            "text": " And, after this, if we try to pop one element,"
+        },
+        {
+            "start": 960.0,
+            "end": 961.0,
+            "text": " what will happen to us?"
+        },
+        {
+            "start": 961.0,
+            "end": 964.0,
+            "text": " Our front will increase and one will be removed from here."
+        },
+        {
+            "start": 964.0,
+            "end": 967.0,
+            "text": " So, here, we have a pop function,"
+        },
+        {
+            "start": 967.0,
+            "end": 968.0,
+            "text": " which is going to be written,"
+        },
+        {
+            "start": 968.0,
+            "end": 970.0,
+            "text": " circular Q dot pop."
+        },
+        {
+            "start": 970.0,
+            "end": 972.0,
+            "text": " Now, our Q is shown in some way,"
+        },
+        {
+            "start": 972.0,
+            "end": 973.0,
+            "text": " and along with it,"
+        },
+        {
+            "start": 973.0,
+            "end": 975.0,
+            "text": " the size of the inside is also updated."
+        },
+        {
+            "start": 975.0,
+            "end": 978.0,
+            "text": " And, next, we want to push another element,"
+        },
+        {
+            "start": 978.0,
+            "end": 980.0,
+            "text": " which is equal to 4."
+        },
+        {
+            "start": 980.0,
+            "end": 981.0,
+            "text": " The fourth element is,"
+        },
+        {
+            "start": 981.0,
+            "end": 982.0,
+            "text": " the rear will come here,"
+        },
+        {
+            "start": 982.0,
+            "end": 984.0,
+            "text": " and our new element will come here,"
+        },
+        {
+            "start": 984.0,
+            "end": 986.0,
+            "text": " and the current size will become equal to 3."
+        },
+        {
+            "start": 986.0,
+            "end": 988.0,
+            "text": " So, to perform all these operations,"
+        },
+        {
+            "start": 988.0,
+            "end": 992.0,
+            "text": " we have to write, circular Q dot push 4."
+        },
+        {
+            "start": 992.0,
+            "end": 994.0,
+            "text": " And, now, we are going to print our array,"
+        },
+        {
+            "start": 994.0,
+            "end": 996.0,
+            "text": " and the elements inside our array,"
+        },
+        {
+            "start": 996.0,
+            "end": 998.0,
+            "text": " will come here in the same order."
+        },
+        {
+            "start": 998.0,
+            "end": 1000.0,
+            "text": " So, we can make another extra function."
+        },
+        {
+            "start": 1000.0,
+            "end": 1003.0,
+            "text": " Let us call this print array,"
+        },
+        {
+            "start": 1003.0,
+            "end": 1006.0,
+            "text": " which will print all the elements inside our array."
+        },
+        {
+            "start": 1006.0,
+            "end": 1011.0,
+            "text": " So, let us create a loop i equals 0, i less than the capacity."
+        },
+        {
+            "start": 1011.0,
+            "end": 1015.0,
+            "text": " i plus plus, we will always see out our ARR,"
+        },
+        {
+            "start": 1015.0,
+            "end": 1018.0,
+            "text": " ARR of i, with some space,"
+        },
+        {
+            "start": 1018.0,
+            "end": 1021.0,
+            "text": " and see out, end of line."
+        },
+        {
+            "start": 1021.0,
+            "end": 1024.0,
+            "text": " So, here, we are going to call the circular Q,"
+        },
+        {
+            "start": 1024.0,
+            "end": 1026.0,
+            "text": " and we are going to call the print array function."
+        },
+        {
+            "start": 1026.0,
+            "end": 1028.0,
+            "text": " So, we have 423."
+        },
+        {
+            "start": 1028.0,
+            "end": 1029.0,
+            "text": " In the same similar order,"
+        },
+        {
+            "start": 1029.0,
+            "end": 1031.0,
+            "text": " the elements that we have printed are here."
+        },
+        {
+            "start": 1031.0,
+            "end": 1033.0,
+            "text": " Now, why is the circular Q?"
+        },
+        {
+            "start": 1033.0,
+            "end": 1035.0,
+            "text": " We have printed the array elements."
+        },
+        {
+            "start": 1035.0,
+            "end": 1036.0,
+            "text": " According to a Q,"
+        },
+        {
+            "start": 1036.0,
+            "end": 1038.0,
+            "text": " we always have front print,"
+        },
+        {
+            "start": 1038.0,
+            "end": 1040.0,
+            "text": " so, Q is in the order of the elements inside the Q."
+        },
+        {
+            "start": 1040.0,
+            "end": 1041.0,
+            "text": " There is a front,"
+        },
+        {
+            "start": 1041.0,
+            "end": 1042.0,
+            "text": " there is a 3,"
+        },
+        {
+            "start": 1042.0,
+            "end": 1044.0,
+            "text": " there is a 4."
+        },
+        {
+            "start": 1044.0,
+            "end": 1045.0,
+            "text": " Here, our front exists,"
+        },
+        {
+            "start": 1045.0,
+            "end": 1047.0,
+            "text": " here, our rear exists."
+        },
+        {
+            "start": 1047.0,
+            "end": 1048.0,
+            "text": " This is the same array,"
+        },
+        {
+            "start": 1048.0,
+            "end": 1050.0,
+            "text": " if we imagine the circular Q."
+        },
+        {
+            "start": 1050.0,
+            "end": 1052.0,
+            "text": " So, once we print the elements,"
+        },
+        {
+            "start": 1052.0,
+            "end": 1053.0,
+            "text": " we have 2, 3, 4,"
+        },
+        {
+            "start": 1053.0,
+            "end": 1055.0,
+            "text": " in this order, we have to print the elements."
+        },
+        {
+            "start": 1055.0,
+            "end": 1057.0,
+            "text": " So, let us comment here,"
+        },
+        {
+            "start": 1057.0,
+            "end": 1059.0,
+            "text": " we will run a loop,"
+        },
+        {
+            "start": 1059.0,
+            "end": 1063.0,
+            "text": " until our circular Q is not empty,"
+        },
+        {
+            "start": 1063.0,
+            "end": 1067.0,
+            "text": " till then, we have to print the circular Q,"
+        },
+        {
+            "start": 1067.0,
+            "end": 1069.0,
+            "text": " front, with some space,"
+        },
+        {
+            "start": 1069.0,
+            "end": 1071.0,
+            "text": " and we will pop the circular Q,"
+        },
+        {
+            "start": 1071.0,
+            "end": 1073.0,
+            "text": " and we will see out our values,"
+        },
+        {
+            "start": 1073.0,
+            "end": 1074.0,
+            "text": " and off,"
+        },
+        {
+            "start": 1074.0,
+            "end": 1076.0,
+            "text": " line, let us save it and run."
+        },
+        {
+            "start": 1076.0,
+            "end": 1078.0,
+            "text": " So, 2, 3, 4,"
+        },
+        {
+            "start": 1078.0,
+            "end": 1079.0,
+            "text": " for the order circular Q,"
+        },
+        {
+            "start": 1079.0,
+            "end": 1080.0,
+            "text": " we have visualized the elements,"
+        },
+        {
+            "start": 1080.0,
+            "end": 1081.0,
+            "text": " we have printed the two, 3, 4,"
+        },
+        {
+            "start": 1081.0,
+            "end": 1082.0,
+            "text": " in this order,"
+        },
+        {
+            "start": 1082.0,
+            "end": 1083.0,
+            "text": " we have printed the elements,"
+        },
+        {
+            "start": 1083.0,
+            "end": 1084.0,
+            "text": " in this way,"
+        },
+        {
+            "start": 1084.0,
+            "end": 1086.0,
+            "text": " we implement our circular Q,"
+        },
+        {
+            "start": 1086.0,
+            "end": 1087.0,
+            "text": " in C++."
+        },
+        {
+            "start": 1087.0,
+            "end": 1088.0,
+            "text": " Now, circular Q,"
+        },
+        {
+            "start": 1088.0,
+            "end": 1090.0,
+            "text": " we do not have that many questions in such a coding test,"
+        },
+        {
+            "start": 1090.0,
+            "end": 1091.0,
+            "text": " but sometimes,"
+        },
+        {
+            "start": 1091.0,
+            "end": 1092.0,
+            "text": " there are some interviews,"
+        },
+        {
+            "start": 1092.0,
+            "end": 1093.0,
+            "text": " circular Q,"
+        },
+        {
+            "start": 1093.0,
+            "end": 1094.0,
+            "text": " which is the concept,"
+        },
+        {
+            "start": 1094.0,
+            "end": 1096.0,
+            "text": " the implementation is asked."
+        },
+        {
+            "start": 1096.0,
+            "end": 1098.0,
+            "text": " So, that is why the concept of a circular Q,"
+        },
+        {
+            "start": 1098.0,
+            "end": 1100.0,
+            "text": " is also important for us to understand."
+        },
+        {
+            "start": 1100.0,
+            "end": 1101.0,
+            "text": " So, I hope that today's lecture,"
+        },
+        {
+            "start": 1101.0,
+            "end": 1103.0,
+            "text": " you can market in the comments."
+        },
+        {
+            "start": 1103.0,
+            "end": 1105.0,
+            "text": " This is also shared with me on Twitter,"
+        },
+        {
+            "start": 1105.0,
+            "end": 1107.0,
+            "text": " which is coming up in the description box."
+        },
+        {
+            "start": 1107.0,
+            "end": 1109.0,
+            "text": " Today, we will meet again in a few weeks,"
+        },
+        {
+            "start": 1109.0,
+            "end": 1110.0,
+            "text": " till then, keep learning,"
+        },
+        {
+            "start": 1110.0,
+            "end": 1111.0,
+            "text": " and keep exploring."
+        }
+    ]
+}

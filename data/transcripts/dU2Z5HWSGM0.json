@@ -1,0 +1,1473 @@
+{
+    "video_id": "dU2Z5HWSGM0",
+    "title": "Flatten Binary Tree to Linked List | DSA Series : L.95",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSS series and today we are going to solve one more important problem which is called Flatten binary tree to linked list. Now if we want to question any other D.C.C.C, then we will get those players in the available list. Also there is a link for a company-wise DSS in the description box. So let's start with the question in the question in which we have a binary tree given, which is a link list in which we need to convert. This is also a problem 114 on lead code. Now in this way we are given this binary tree and in this we are given this root of the tree. Now to convert this link list, we basically have to follow pre-order traversal. Pre-order traversal means that on the top of the top of the top of the tree we need to have the entire left of the tree and then we need the entire right of the tree. And this link list we will make as a new data structure which we will not create. Our tree nodes are used to use the same as the link list nodes. Basically if we follow pre-order traversal, then our top tree will be the root of which we will also have the link list. The top value will be 1. Then all the left subtrees will be followed by the pre-order traversal. Also to convert the next node of our link list, we will have the right pointer of our tree. If we want to convert this tree in the whole link list, then we need to convert the root of our pre-order. Then we need to complete the entire left subtrees. To complete the left subtrees, we will convert the pre-order into the form of the tree. So this is going to be 2, 3 and 4. And because the right pointer becomes the next pointer, then 1 will be the same as 2, 3, 3, 4. Similarly, if we convert the right subtrees, then 4 is going to point to 5 and 5 is going to point to 6. So the final link list of our structure will be the same. So we need to re-utilize the same tree nodes, which means we need to change the connections. So basically, we need to point to the left subtrees. And the next node of our link list will be represented by the right pointer. So this is what we want as the final result. Now to solve this problem, we are going to use a very optimized approach. And this is probably one of the most unique approaches to solve this problem. Now the approach we are going to use is a little difficult to understand it directly. So first of all, we will talk about its overall approach. We will try to drive it once and see so that we can understand intuitively how to solve the problem. Basically, we have a pre-order traversal in our own link list. But what we will do is, we are going to follow the reverse of this. Because we want to start building the link list from the bottom to the top. Because when we start building the link from the bottom to the top, we will start building our link list easy. And we are going to look into that queue. First of all, we will follow the pre-order traversal. If we stand on the root, we will convert the right subtrees into the link list. Then we will convert the left subtrees into the link list. And then finally, we will make the root part of the link list. Basically, the approach we will follow, the reverse order is going to be the first. Our right subtrees will be built. Then our left subtrees will be converted into the link list. And then we will make the root part of it. And how are we going to do that? We are going to do it recursively. We have this function in which we are completing. And we are going to perform the recursion in this function. Basically, we have this function called flatten. Its return type is void. And we have the root available in which we have the root. Now, when we flatten the right subtrees, we will know that we have some structure in this way. When we flatten the left subtrees, we will assume the recursion. We will give 2, 3 and 4. In fact, the approach we will follow, when we flatten the right subtrees, the right subtrees will be connected with the left subtrees. So, in this way, we have the whole link list of the subtrees. And we have to connect the root in it. So, in our root, we will attach the whole link list in the right subtrees. And we will initialize the left subtrees with the null value. And we are going to solve the problem in this way. So, basically, within our function, first of all, we will call the same function as flatten. For root, right, because we are going to follow the reverse pre-order traversal sequence. And then we will call the root for the left subtrees. And along with these two calls, we will track the important additional value, which is called the next right value. Next right value is basically the last visited node in the sequence. The last visited node, why do we need it? Basically, when we will pre-order the reverse, we will know that whatever our root is, we will come back and come back. So, we will attach the right child to the node, which we need to attach. If we talk about this sequence, we know that the right child of one node should be the two nodes. This sequence already has an idea. So, we will always make the next right. Basically, for the one node, the new tree will be the next right node. We will track it and the next right node in reverse pre-order is always the last visited node in the sequence. So, whenever we are recording, we always make our root our last visited node. When we are going to backtrack. The step, the variable's significance is that we will now try to make it dry. But this is a node pointer, which we will create. And we will initialize this value with the null. So, there is this next right value, which we will track with the same. Now, once we know that we have our right subtrees and the left subtrees in the form of the list, which means we have to have two, three, four, five and six return. And our next right is that it should be ideally, if we are working on our recursion size, that should be ideally pointing to this two value. We simply have to attach it to our root right and to attach the null to the left. Which means, as our recursion will end, the left and right subtrees, the root left will be equal to null. And we will attach the root right to the root right, our next right pointer. This next right is basically a global pointer, which will be updated with the recursion level. So, in reverse pre-order, if we go to 5th to 6th, then this will be our next right. Then we will track back and reverse it, which means this will be our next right. Then we will go from the left side, then we will go from the right side, then this will be our next right. So, as we normally traverse the nodes, in normal pre-order traversal. Similarly, in reverse pre-order traversal, we have to travel the nodes, and then we have to store them in the next right. And then finally, for the next iteration, we will always have the next right value, that will be updated to the current root node. So, this is the logic that we have to follow to flatten our entire tree into a linked list. Now, in this whole logic, we will have a null case in our case, which will be the root value of the same node. So, we will try to access some of the leaves, or our tree is empty. In this case, we don't need to do anything, simply return from here. So, this is the logic that we are going to follow. Let us try to dry run this or our entire tree. So, let us resize it and let us write it down here. We will take two variables, one is our next right variable, which we have initialized with null. Along with that, we will display the next right from this way. So, this is the root value, this is the next right variable. We will start with root. First of all, we will try to go to the right of root in reverse pre-order. So, what will we do? We will try to go to one in our right, what will we do? We will try to go to five in our right, what will we do? We will try to go to six in our right, because we will get null back from six. Similarly, we will go to six left in the left, that too, we will get null back from six. Now, for six, the root left is going to be null. So, simply redraw your tree. For us, the sixth node will be from the same way, which has null value in the left, and the root right is going to be next right. Next right right now is equal to null value, so the sixth is also going to be equal to null. And for the next iteration, we will update the next right. Root, now we will get the equal of six, so the next right value will be the same. Six is equal, and here we will remove this value and place it in six. So, we will go back and go back from root to the last level. Root was first five, for five, the right is completely complete, it is already completed, because there is no existing in the left, so this call will be completed. Now, when there is five root, so the left of five is going to be equal to null. So, the five node, let's draw here once. Five is equal to null, five is equal to next right. What is next right? Last visited node. Last visited node is equal to six, which we have marked. So, five is equal to the last visited node, which is six. So, let's take this value here. Six, and then next right update will be the root. So, before we go back, we will update our last visited node to five. So, basically, this next right is now going to point to this five, and this value will also be updated here. So, we will go back from root to one, and for one, the right of the whole node is completed. Now, for one, we will visit the left of the node. When we visit the left node, the root will be called for two, the root will be called for two, the right of the node will be called for two, similarly, for four, the left and right will be called for four, so, we will go back to the return. Then, the root left will be called for four, the four node is the most important step. The four node is called for four, but for four, the right is going to be the next right, which is the last visited node, and this is the most important connection. The last visited node is five, so, the four right will be called for four, with this five. So, the four right is going to point to the last visited node, which is equal to five. So, in this way, our new connections have started to form. And, we will update the next right to root, that is, this time, the next right will be called for four, and we will go back from root to the top, so, the next right will be the value of four. Now, if we look at what we have done till now, we have connected this four with five, with five, with six. Now, normally, if we reverse the pre-ordered, then, we have to form these connections as simple as possible, but because we are reversing the reverse order, so, we have already built this thing, we have to form a simple connection, so that we can connect the right to the left and right nodes. Now, we have come back to root to the right, we have visited the root to the right, now, we will visit the left. The root is going to be three, for three, we will go to null calls for these two, the left is going to be equal to null, so, if this is the three nodes, the left is going to be equal to null, and the right is going to be the last visited node, which is next right. Next right is four right now, so, we will connect three directly to four, and we will go to the next right to update the root, the next right will be update to root, which means, the value of the root will be updated to three. And with the root, we will go up and take a back track from the root, now, for two, it means, right is also visited, left is also visited, the root left is equal to null, which means, the two nodes that we have here, this is the two value nodes, the left is equal to null, the right will be equal to next right, which is the last visited node. So, the two right and last visited node, which means, we will point the three nodes, and, as we go, we will go to the last visit node, because, we have visited it within the recursion, so, the next right and last visited 2 & root vaapas se upek ki taraf chalaa jaa hai ga here we update kaldi tein, this is going to be 2. A finally, this root per main root parmaaage, right ko wizard ka liya left ko wizard ka liya, wizard kaare ke baad, hamaare pas sub trees ko chai sa dikaya de tein. Then root ka left is going to be equal to null, hamaare pas one maali node hai, his ka left is going to be equal to null. And root ka right will point to the last visited node which is next right, madhap tu ki taraf ye point karega, and next right will become equal to root. So next right, madhap last visited will be equal to root. And root ka ye haasin, hamaar ritaun ka chaienge. Piaapar last me jati jati, value is going to be 1. And this is the link list that we are going to build. So this is how the dry run of this entire approach is going to look like. This approach ke under 2 hishin subseip wanted, subsepe lah, directly pre-order ko agar am follow-up gari. To is the structure build ka na, to it is a difficult day. But agar am pre-order ka reverse follow-up karete hai, which is right left and then root. To fit directly, cheze hamaarilye chalti jali jati hai. And reverse pre-order karene ke saat saath hamae, hamae shaapne last visited node ko track kar nae, jo hamaarilye hamaara next right child, or the next pointer in the link list banne ga. To is the sari kese hamaaripas hamae sha last visited node ki access rei ki, to mo se directly apne link list ke under attach katae vi chal saaktae. And in this way, since we are going to visit every node once, so the time complexity of this solution is going to be big of n, madhap linear time complexity ke under sawalkom sol krsaktae. And this is a very interesting approach. This approach is not very intuitive. Kya garam first time baan re-trees ka jo chaptae rai ho padrae hai, to ye directly hamae hit kar jai ka. Is sari kee ki, approach ko is sari kee ke clean solution ko, as a beginner kutsi sos na, is going to be very difficult. Yeh hama par agar me fiilore hai ki, sos lu shing ko hama kutsi kye nae sos pae, to osme zada goi gabraani ki baat nahi hai. This is a very complex solution, jis ko first time me imagine kar nae is difficult. But kye ki, aajam ne seekliya ki jo mae ne normal traversals hai, unka reverse kar na bhi possible hai. To yeh kle learning hai, jis ko mae kar jasakne ki kye sari kye se, doose re bhi solu shins ke, an da reverse ordem hai travel kar na hamaare lii beneficial osa hai. Now let us convert this pseudo code into actual cpluses code. To code ke an da, this is the function that we have to complete. Sabse pale base case likle hai, ki agar hamaari root ki value bekom z equal to null. To ske isme simplei hamae hamae hamae ritaan kar jai hai. Saat ke saat sabse palei hama flatin ko call kareng ge, for root ka, right. Then we are going to call flatin for root ka left. And we are also going to create a global variable, tree node star. Let us call it next right. We can also call it last visited, jise hama initialize kar dingaapni null value ke saat. Abhar bar. Sabse palei to root ka jo left hai, se hamae hamae hamae shan null kar naay. This is going to be null. Root ka jo right hai, it will now point to the last visited node, which is next right. And backtrack kane se palei next right will be updated to. So this is the entire solution. Let us now run this and submit it. So this is how we solve the problem of flattening our binary tree to a simple plain link list. If you have successfully completed today's liquor, then you can market and is down the comments. Iskis haatme can also share your progress with me on Twitter. Which is calling Kapko Neja description box. And there will be a lot of knowledge. Aaj ke late naay, Miltani flexure ke and there tillin ki, Blu and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 11.0,
+            "text": " Hi everyone and welcome to the complete DSS series and today we are going to solve one more important problem which is called Flatten binary tree to linked list."
+        },
+        {
+            "start": 11.0,
+            "end": 18.0,
+            "text": " Now if we want to question any other D.C.C.C, then we will get those players in the available list. Also there is a link for a company-wise DSS in the description box."
+        },
+        {
+            "start": 18.0,
+            "end": 25.0,
+            "text": " So let's start with the question in the question in which we have a binary tree given, which is a link list in which we need to convert."
+        },
+        {
+            "start": 26.0,
+            "end": 35.0,
+            "text": " This is also a problem 114 on lead code. Now in this way we are given this binary tree and in this we are given this root of the tree."
+        },
+        {
+            "start": 35.0,
+            "end": 41.0,
+            "text": " Now to convert this link list, we basically have to follow pre-order traversal."
+        },
+        {
+            "start": 41.0,
+            "end": 49.0,
+            "text": " Pre-order traversal means that on the top of the top of the top of the tree we need to have the entire left of the tree and then we need the entire right of the tree."
+        },
+        {
+            "start": 49.0,
+            "end": 58.0,
+            "text": " And this link list we will make as a new data structure which we will not create. Our tree nodes are used to use the same as the link list nodes."
+        },
+        {
+            "start": 58.0,
+            "end": 64.0,
+            "text": " Basically if we follow pre-order traversal, then our top tree will be the root of which we will also have the link list."
+        },
+        {
+            "start": 64.0,
+            "end": 70.0,
+            "text": " The top value will be 1. Then all the left subtrees will be followed by the pre-order traversal."
+        },
+        {
+            "start": 70.0,
+            "end": 76.0,
+            "text": " Also to convert the next node of our link list, we will have the right pointer of our tree."
+        },
+        {
+            "start": 77.0,
+            "end": 83.0,
+            "text": " If we want to convert this tree in the whole link list, then we need to convert the root of our pre-order."
+        },
+        {
+            "start": 83.0,
+            "end": 86.0,
+            "text": " Then we need to complete the entire left subtrees."
+        },
+        {
+            "start": 86.0,
+            "end": 91.0,
+            "text": " To complete the left subtrees, we will convert the pre-order into the form of the tree."
+        },
+        {
+            "start": 91.0,
+            "end": 94.0,
+            "text": " So this is going to be 2, 3 and 4."
+        },
+        {
+            "start": 94.0,
+            "end": 100.0,
+            "text": " And because the right pointer becomes the next pointer, then 1 will be the same as 2, 3, 3, 4."
+        },
+        {
+            "start": 101.0,
+            "end": 108.0,
+            "text": " Similarly, if we convert the right subtrees, then 4 is going to point to 5 and 5 is going to point to 6."
+        },
+        {
+            "start": 108.0,
+            "end": 113.0,
+            "text": " So the final link list of our structure will be the same."
+        },
+        {
+            "start": 113.0,
+            "end": 119.0,
+            "text": " So we need to re-utilize the same tree nodes, which means we need to change the connections."
+        },
+        {
+            "start": 119.0,
+            "end": 126.0,
+            "text": " So basically, we need to point to the left subtrees."
+        },
+        {
+            "start": 126.0,
+            "end": 130.0,
+            "text": " And the next node of our link list will be represented by the right pointer."
+        },
+        {
+            "start": 130.0,
+            "end": 133.0,
+            "text": " So this is what we want as the final result."
+        },
+        {
+            "start": 133.0,
+            "end": 137.0,
+            "text": " Now to solve this problem, we are going to use a very optimized approach."
+        },
+        {
+            "start": 137.0,
+            "end": 141.0,
+            "text": " And this is probably one of the most unique approaches to solve this problem."
+        },
+        {
+            "start": 141.0,
+            "end": 145.0,
+            "text": " Now the approach we are going to use is a little difficult to understand it directly."
+        },
+        {
+            "start": 145.0,
+            "end": 148.0,
+            "text": " So first of all, we will talk about its overall approach."
+        },
+        {
+            "start": 148.0,
+            "end": 154.0,
+            "text": " We will try to drive it once and see so that we can understand intuitively how to solve the problem."
+        },
+        {
+            "start": 154.0,
+            "end": 160.0,
+            "text": " Basically, we have a pre-order traversal in our own link list."
+        },
+        {
+            "start": 160.0,
+            "end": 164.0,
+            "text": " But what we will do is, we are going to follow the reverse of this."
+        },
+        {
+            "start": 164.0,
+            "end": 169.0,
+            "text": " Because we want to start building the link list from the bottom to the top."
+        },
+        {
+            "start": 169.0,
+            "end": 172.0,
+            "text": " Because when we start building the link from the bottom to the top,"
+        },
+        {
+            "start": 172.0,
+            "end": 175.0,
+            "text": " we will start building our link list easy."
+        },
+        {
+            "start": 175.0,
+            "end": 178.0,
+            "text": " And we are going to look into that queue."
+        },
+        {
+            "start": 178.0,
+            "end": 183.0,
+            "text": " First of all, we will follow the pre-order traversal."
+        },
+        {
+            "start": 183.0,
+            "end": 189.0,
+            "text": " If we stand on the root, we will convert the right subtrees into the link list."
+        },
+        {
+            "start": 189.0,
+            "end": 192.0,
+            "text": " Then we will convert the left subtrees into the link list."
+        },
+        {
+            "start": 192.0,
+            "end": 196.0,
+            "text": " And then finally, we will make the root part of the link list."
+        },
+        {
+            "start": 196.0,
+            "end": 199.0,
+            "text": " Basically, the approach we will follow,"
+        },
+        {
+            "start": 199.0,
+            "end": 202.0,
+            "text": " the reverse order is going to be the first."
+        },
+        {
+            "start": 202.0,
+            "end": 204.0,
+            "text": " Our right subtrees will be built."
+        },
+        {
+            "start": 204.0,
+            "end": 207.0,
+            "text": " Then our left subtrees will be converted into the link list."
+        },
+        {
+            "start": 207.0,
+            "end": 209.0,
+            "text": " And then we will make the root part of it."
+        },
+        {
+            "start": 209.0,
+            "end": 212.0,
+            "text": " And how are we going to do that? We are going to do it recursively."
+        },
+        {
+            "start": 212.0,
+            "end": 214.0,
+            "text": " We have this function in which we are completing."
+        },
+        {
+            "start": 214.0,
+            "end": 217.0,
+            "text": " And we are going to perform the recursion in this function."
+        },
+        {
+            "start": 217.0,
+            "end": 220.0,
+            "text": " Basically, we have this function called flatten."
+        },
+        {
+            "start": 220.0,
+            "end": 222.0,
+            "text": " Its return type is void."
+        },
+        {
+            "start": 222.0,
+            "end": 225.0,
+            "text": " And we have the root available in which we have the root."
+        },
+        {
+            "start": 225.0,
+            "end": 228.0,
+            "text": " Now, when we flatten the right subtrees,"
+        },
+        {
+            "start": 228.0,
+            "end": 232.0,
+            "text": " we will know that we have some structure in this way."
+        },
+        {
+            "start": 232.0,
+            "end": 236.0,
+            "text": " When we flatten the left subtrees, we will assume the recursion."
+        },
+        {
+            "start": 236.0,
+            "end": 238.0,
+            "text": " We will give 2, 3 and 4."
+        },
+        {
+            "start": 238.0,
+            "end": 240.0,
+            "text": " In fact, the approach we will follow,"
+        },
+        {
+            "start": 240.0,
+            "end": 243.0,
+            "text": " when we flatten the right subtrees,"
+        },
+        {
+            "start": 243.0,
+            "end": 246.0,
+            "text": " the right subtrees will be connected with the left subtrees."
+        },
+        {
+            "start": 246.0,
+            "end": 251.0,
+            "text": " So, in this way, we have the whole link list of the subtrees."
+        },
+        {
+            "start": 251.0,
+            "end": 254.0,
+            "text": " And we have to connect the root in it."
+        },
+        {
+            "start": 254.0,
+            "end": 260.0,
+            "text": " So, in our root, we will attach the whole link list in the right subtrees."
+        },
+        {
+            "start": 260.0,
+            "end": 263.0,
+            "text": " And we will initialize the left subtrees with the null value."
+        },
+        {
+            "start": 263.0,
+            "end": 266.0,
+            "text": " And we are going to solve the problem in this way."
+        },
+        {
+            "start": 266.0,
+            "end": 268.0,
+            "text": " So, basically, within our function,"
+        },
+        {
+            "start": 268.0,
+            "end": 272.0,
+            "text": " first of all, we will call the same function as flatten."
+        },
+        {
+            "start": 272.0,
+            "end": 279.0,
+            "text": " For root, right, because we are going to follow the reverse pre-order traversal sequence."
+        },
+        {
+            "start": 280.0,
+            "end": 284.0,
+            "text": " And then we will call the root for the left subtrees."
+        },
+        {
+            "start": 284.0,
+            "end": 288.0,
+            "text": " And along with these two calls, we will track the important additional value,"
+        },
+        {
+            "start": 288.0,
+            "end": 291.0,
+            "text": " which is called the next right value."
+        },
+        {
+            "start": 291.0,
+            "end": 297.0,
+            "text": " Next right value is basically the last visited node in the sequence."
+        },
+        {
+            "start": 297.0,
+            "end": 300.0,
+            "text": " The last visited node, why do we need it?"
+        },
+        {
+            "start": 300.0,
+            "end": 303.0,
+            "text": " Basically, when we will pre-order the reverse, we will know that"
+        },
+        {
+            "start": 303.0,
+            "end": 306.0,
+            "text": " whatever our root is, we will come back and come back."
+        },
+        {
+            "start": 306.0,
+            "end": 309.0,
+            "text": " So, we will attach the right child to the node,"
+        },
+        {
+            "start": 309.0,
+            "end": 311.0,
+            "text": " which we need to attach."
+        },
+        {
+            "start": 311.0,
+            "end": 315.0,
+            "text": " If we talk about this sequence, we know that the right child of one node should be the two nodes."
+        },
+        {
+            "start": 315.0,
+            "end": 317.0,
+            "text": " This sequence already has an idea."
+        },
+        {
+            "start": 317.0,
+            "end": 320.0,
+            "text": " So, we will always make the next right."
+        },
+        {
+            "start": 320.0,
+            "end": 324.0,
+            "text": " Basically, for the one node, the new tree will be the next right node."
+        },
+        {
+            "start": 324.0,
+            "end": 332.0,
+            "text": " We will track it and the next right node in reverse pre-order is always the last visited node in the sequence."
+        },
+        {
+            "start": 332.0,
+            "end": 338.0,
+            "text": " So, whenever we are recording, we always make our root our last visited node."
+        },
+        {
+            "start": 338.0,
+            "end": 340.0,
+            "text": " When we are going to backtrack."
+        },
+        {
+            "start": 340.0,
+            "end": 345.0,
+            "text": " The step, the variable's significance is that we will now try to make it dry."
+        },
+        {
+            "start": 345.0,
+            "end": 348.0,
+            "text": " But this is a node pointer, which we will create."
+        },
+        {
+            "start": 348.0,
+            "end": 350.0,
+            "text": " And we will initialize this value with the null."
+        },
+        {
+            "start": 350.0,
+            "end": 354.0,
+            "text": " So, there is this next right value, which we will track with the same."
+        },
+        {
+            "start": 354.0,
+            "end": 359.0,
+            "text": " Now, once we know that we have our right subtrees and the left subtrees in the form of the list,"
+        },
+        {
+            "start": 359.0,
+            "end": 365.0,
+            "text": " which means we have to have two, three, four, five and six return."
+        },
+        {
+            "start": 365.0,
+            "end": 370.0,
+            "text": " And our next right is that it should be ideally, if we are working on our recursion size,"
+        },
+        {
+            "start": 370.0,
+            "end": 373.0,
+            "text": " that should be ideally pointing to this two value."
+        },
+        {
+            "start": 373.0,
+            "end": 379.0,
+            "text": " We simply have to attach it to our root right and to attach the null to the left."
+        },
+        {
+            "start": 379.0,
+            "end": 384.0,
+            "text": " Which means, as our recursion will end, the left and right subtrees,"
+        },
+        {
+            "start": 384.0,
+            "end": 387.0,
+            "text": " the root left will be equal to null."
+        },
+        {
+            "start": 387.0,
+            "end": 393.0,
+            "text": " And we will attach the root right to the root right, our next right pointer."
+        },
+        {
+            "start": 393.0,
+            "end": 398.0,
+            "text": " This next right is basically a global pointer, which will be updated with the recursion level."
+        },
+        {
+            "start": 398.0,
+            "end": 403.0,
+            "text": " So, in reverse pre-order, if we go to 5th to 6th, then this will be our next right."
+        },
+        {
+            "start": 403.0,
+            "end": 406.0,
+            "text": " Then we will track back and reverse it, which means this will be our next right."
+        },
+        {
+            "start": 406.0,
+            "end": 411.0,
+            "text": " Then we will go from the left side, then we will go from the right side, then this will be our next right."
+        },
+        {
+            "start": 411.0,
+            "end": 416.0,
+            "text": " So, as we normally traverse the nodes, in normal pre-order traversal."
+        },
+        {
+            "start": 416.0,
+            "end": 420.0,
+            "text": " Similarly, in reverse pre-order traversal, we have to travel the nodes,"
+        },
+        {
+            "start": 420.0,
+            "end": 422.0,
+            "text": " and then we have to store them in the next right."
+        },
+        {
+            "start": 422.0,
+            "end": 427.0,
+            "text": " And then finally, for the next iteration, we will always have the next right value,"
+        },
+        {
+            "start": 427.0,
+            "end": 430.0,
+            "text": " that will be updated to the current root node."
+        },
+        {
+            "start": 430.0,
+            "end": 435.0,
+            "text": " So, this is the logic that we have to follow to flatten our entire tree into a linked list."
+        },
+        {
+            "start": 435.0,
+            "end": 438.0,
+            "text": " Now, in this whole logic, we will have a null case in our case,"
+        },
+        {
+            "start": 438.0,
+            "end": 441.0,
+            "text": " which will be the root value of the same node."
+        },
+        {
+            "start": 441.0,
+            "end": 445.0,
+            "text": " So, we will try to access some of the leaves, or our tree is empty."
+        },
+        {
+            "start": 445.0,
+            "end": 448.0,
+            "text": " In this case, we don't need to do anything, simply return from here."
+        },
+        {
+            "start": 448.0,
+            "end": 451.0,
+            "text": " So, this is the logic that we are going to follow."
+        },
+        {
+            "start": 451.0,
+            "end": 454.0,
+            "text": " Let us try to dry run this or our entire tree."
+        },
+        {
+            "start": 454.0,
+            "end": 457.0,
+            "text": " So, let us resize it and let us write it down here."
+        },
+        {
+            "start": 457.0,
+            "end": 461.0,
+            "text": " We will take two variables, one is our next right variable,"
+        },
+        {
+            "start": 461.0,
+            "end": 463.0,
+            "text": " which we have initialized with null."
+        },
+        {
+            "start": 463.0,
+            "end": 466.0,
+            "text": " Along with that, we will display the next right from this way."
+        },
+        {
+            "start": 466.0,
+            "end": 469.0,
+            "text": " So, this is the root value, this is the next right variable."
+        },
+        {
+            "start": 469.0,
+            "end": 471.0,
+            "text": " We will start with root."
+        },
+        {
+            "start": 471.0,
+            "end": 475.0,
+            "text": " First of all, we will try to go to the right of root in reverse pre-order."
+        },
+        {
+            "start": 475.0,
+            "end": 477.0,
+            "text": " So, what will we do?"
+        },
+        {
+            "start": 477.0,
+            "end": 479.0,
+            "text": " We will try to go to one in our right, what will we do?"
+        },
+        {
+            "start": 479.0,
+            "end": 482.0,
+            "text": " We will try to go to five in our right, what will we do?"
+        },
+        {
+            "start": 482.0,
+            "end": 487.0,
+            "text": " We will try to go to six in our right, because we will get null back from six."
+        },
+        {
+            "start": 487.0,
+            "end": 491.0,
+            "text": " Similarly, we will go to six left in the left, that too, we will get null back from six."
+        },
+        {
+            "start": 491.0,
+            "end": 494.0,
+            "text": " Now, for six, the root left is going to be null."
+        },
+        {
+            "start": 494.0,
+            "end": 497.0,
+            "text": " So, simply redraw your tree."
+        },
+        {
+            "start": 497.0,
+            "end": 500.0,
+            "text": " For us, the sixth node will be from the same way,"
+        },
+        {
+            "start": 500.0,
+            "end": 505.0,
+            "text": " which has null value in the left, and the root right is going to be next right."
+        },
+        {
+            "start": 505.0,
+            "end": 511.0,
+            "text": " Next right right now is equal to null value, so the sixth is also going to be equal to null."
+        },
+        {
+            "start": 511.0,
+            "end": 514.0,
+            "text": " And for the next iteration, we will update the next right."
+        },
+        {
+            "start": 514.0,
+            "end": 519.0,
+            "text": " Root, now we will get the equal of six, so the next right value will be the same."
+        },
+        {
+            "start": 519.0,
+            "end": 526.0,
+            "text": " Six is equal, and here we will remove this value and place it in six."
+        },
+        {
+            "start": 526.0,
+            "end": 530.0,
+            "text": " So, we will go back and go back from root to the last level."
+        },
+        {
+            "start": 530.0,
+            "end": 534.0,
+            "text": " Root was first five, for five, the right is completely complete,"
+        },
+        {
+            "start": 534.0,
+            "end": 538.0,
+            "text": " it is already completed, because there is no existing in the left, so this call will be completed."
+        },
+        {
+            "start": 538.0,
+            "end": 542.0,
+            "text": " Now, when there is five root, so the left of five is going to be equal to null."
+        },
+        {
+            "start": 542.0,
+            "end": 546.0,
+            "text": " So, the five node, let's draw here once."
+        },
+        {
+            "start": 546.0,
+            "end": 551.0,
+            "text": " Five is equal to null, five is equal to next right."
+        },
+        {
+            "start": 551.0,
+            "end": 554.0,
+            "text": " What is next right? Last visited node."
+        },
+        {
+            "start": 554.0,
+            "end": 557.0,
+            "text": " Last visited node is equal to six, which we have marked."
+        },
+        {
+            "start": 557.0,
+            "end": 563.0,
+            "text": " So, five is equal to the last visited node, which is six."
+        },
+        {
+            "start": 563.0,
+            "end": 567.0,
+            "text": " So, let's take this value here."
+        },
+        {
+            "start": 567.0,
+            "end": 571.0,
+            "text": " Six, and then next right update will be the root."
+        },
+        {
+            "start": 571.0,
+            "end": 575.0,
+            "text": " So, before we go back, we will update our last visited node to five."
+        },
+        {
+            "start": 576.0,
+            "end": 580.0,
+            "text": " So, basically, this next right is now going to point to this five,"
+        },
+        {
+            "start": 580.0,
+            "end": 583.0,
+            "text": " and this value will also be updated here."
+        },
+        {
+            "start": 583.0,
+            "end": 590.0,
+            "text": " So, we will go back from root to one, and for one, the right of the whole node is completed."
+        },
+        {
+            "start": 590.0,
+            "end": 593.0,
+            "text": " Now, for one, we will visit the left of the node."
+        },
+        {
+            "start": 593.0,
+            "end": 596.0,
+            "text": " When we visit the left node, the root will be called for two,"
+        },
+        {
+            "start": 596.0,
+            "end": 599.0,
+            "text": " the root will be called for two, the right of the node will be called for two,"
+        },
+        {
+            "start": 599.0,
+            "end": 604.0,
+            "text": " similarly, for four, the left and right will be called for four,"
+        },
+        {
+            "start": 604.0,
+            "end": 606.0,
+            "text": " so, we will go back to the return."
+        },
+        {
+            "start": 606.0,
+            "end": 612.0,
+            "text": " Then, the root left will be called for four, the four node is the most important step."
+        },
+        {
+            "start": 612.0,
+            "end": 618.0,
+            "text": " The four node is called for four, but for four, the right is going to be the next right,"
+        },
+        {
+            "start": 618.0,
+            "end": 622.0,
+            "text": " which is the last visited node, and this is the most important connection."
+        },
+        {
+            "start": 622.0,
+            "end": 627.0,
+            "text": " The last visited node is five, so, the four right will be called for four,"
+        },
+        {
+            "start": 627.0,
+            "end": 629.0,
+            "text": " with this five."
+        },
+        {
+            "start": 629.0,
+            "end": 634.0,
+            "text": " So, the four right is going to point to the last visited node, which is equal to five."
+        },
+        {
+            "start": 634.0,
+            "end": 638.0,
+            "text": " So, in this way, our new connections have started to form."
+        },
+        {
+            "start": 638.0,
+            "end": 641.0,
+            "text": " And, we will update the next right to root,"
+        },
+        {
+            "start": 641.0,
+            "end": 645.0,
+            "text": " that is, this time, the next right will be called for four,"
+        },
+        {
+            "start": 645.0,
+            "end": 648.0,
+            "text": " and we will go back from root to the top,"
+        },
+        {
+            "start": 648.0,
+            "end": 651.0,
+            "text": " so, the next right will be the value of four."
+        },
+        {
+            "start": 651.0,
+            "end": 654.0,
+            "text": " Now, if we look at what we have done till now,"
+        },
+        {
+            "start": 654.0,
+            "end": 658.0,
+            "text": " we have connected this four with five, with five, with six."
+        },
+        {
+            "start": 658.0,
+            "end": 661.0,
+            "text": " Now, normally, if we reverse the pre-ordered,"
+        },
+        {
+            "start": 661.0,
+            "end": 663.0,
+            "text": " then, we have to form these connections as simple as possible,"
+        },
+        {
+            "start": 663.0,
+            "end": 666.0,
+            "text": " but because we are reversing the reverse order,"
+        },
+        {
+            "start": 666.0,
+            "end": 669.0,
+            "text": " so, we have already built this thing,"
+        },
+        {
+            "start": 669.0,
+            "end": 672.0,
+            "text": " we have to form a simple connection,"
+        },
+        {
+            "start": 672.0,
+            "end": 676.0,
+            "text": " so that we can connect the right to the left and right nodes."
+        },
+        {
+            "start": 676.0,
+            "end": 679.0,
+            "text": " Now, we have come back to root to the right,"
+        },
+        {
+            "start": 679.0,
+            "end": 681.0,
+            "text": " we have visited the root to the right, now, we will visit the left."
+        },
+        {
+            "start": 681.0,
+            "end": 684.0,
+            "text": " The root is going to be three,"
+        },
+        {
+            "start": 684.0,
+            "end": 686.0,
+            "text": " for three, we will go to null calls for these two,"
+        },
+        {
+            "start": 686.0,
+            "end": 689.0,
+            "text": " the left is going to be equal to null,"
+        },
+        {
+            "start": 689.0,
+            "end": 691.0,
+            "text": " so, if this is the three nodes,"
+        },
+        {
+            "start": 691.0,
+            "end": 693.0,
+            "text": " the left is going to be equal to null,"
+        },
+        {
+            "start": 693.0,
+            "end": 696.0,
+            "text": " and the right is going to be the last visited node,"
+        },
+        {
+            "start": 696.0,
+            "end": 697.0,
+            "text": " which is next right."
+        },
+        {
+            "start": 697.0,
+            "end": 699.0,
+            "text": " Next right is four right now,"
+        },
+        {
+            "start": 699.0,
+            "end": 702.0,
+            "text": " so, we will connect three directly to four,"
+        },
+        {
+            "start": 702.0,
+            "end": 704.0,
+            "text": " and we will go to the next right to update the root,"
+        },
+        {
+            "start": 704.0,
+            "end": 706.0,
+            "text": " the next right will be update to root,"
+        },
+        {
+            "start": 706.0,
+            "end": 708.0,
+            "text": " which means, the value of the root will be updated to three."
+        },
+        {
+            "start": 708.0,
+            "end": 711.0,
+            "text": " And with the root, we will go up and take a back track from the root,"
+        },
+        {
+            "start": 711.0,
+            "end": 714.0,
+            "text": " now, for two, it means, right is also visited,"
+        },
+        {
+            "start": 714.0,
+            "end": 716.0,
+            "text": " left is also visited,"
+        },
+        {
+            "start": 716.0,
+            "end": 717.0,
+            "text": " the root left is equal to null,"
+        },
+        {
+            "start": 717.0,
+            "end": 720.0,
+            "text": " which means, the two nodes that we have here,"
+        },
+        {
+            "start": 720.0,
+            "end": 722.0,
+            "text": " this is the two value nodes,"
+        },
+        {
+            "start": 722.0,
+            "end": 724.0,
+            "text": " the left is equal to null, the right will be equal to next right,"
+        },
+        {
+            "start": 724.0,
+            "end": 726.0,
+            "text": " which is the last visited node."
+        },
+        {
+            "start": 726.0,
+            "end": 728.0,
+            "text": " So, the two right and last visited node,"
+        },
+        {
+            "start": 728.0,
+            "end": 729.0,
+            "text": " which means, we will point the three nodes,"
+        },
+        {
+            "start": 729.0,
+            "end": 732.0,
+            "text": " and, as we go, we will go to the last visit node,"
+        },
+        {
+            "start": 732.0,
+            "end": 735.0,
+            "text": " because, we have visited it within the recursion,"
+        },
+        {
+            "start": 735.0,
+            "end": 737.0,
+            "text": " so, the next right and last visited"
+        },
+        {
+            "start": 737.0,
+            "end": 739.72,
+            "text": " 2 & root vaapas se upek ki taraf chalaa jaa hai ga"
+        },
+        {
+            "start": 739.72,
+            "end": 741.92,
+            "text": " here we update kaldi tein, this is going to be 2."
+        },
+        {
+            "start": 741.92,
+            "end": 744.66,
+            "text": " A finally, this root per main root parmaaage,"
+        },
+        {
+            "start": 744.66,
+            "end": 746.72,
+            "text": " right ko wizard ka liya left ko wizard ka liya,"
+        },
+        {
+            "start": 746.72,
+            "end": 748.02,
+            "text": " wizard kaare ke baad,"
+        },
+        {
+            "start": 748.02,
+            "end": 751.16,
+            "text": " hamaare pas sub trees ko chai sa dikaya de tein."
+        },
+        {
+            "start": 751.16,
+            "end": 753.38,
+            "text": " Then root ka left is going to be equal to null,"
+        },
+        {
+            "start": 753.38,
+            "end": 754.86,
+            "text": " hamaare pas one maali node hai,"
+        },
+        {
+            "start": 754.86,
+            "end": 756.8,
+            "text": " his ka left is going to be equal to null."
+        },
+        {
+            "start": 756.8,
+            "end": 759.38,
+            "text": " And root ka right will point to the last visited node"
+        },
+        {
+            "start": 759.38,
+            "end": 760.16,
+            "text": " which is next right,"
+        },
+        {
+            "start": 760.16,
+            "end": 761.82,
+            "text": " madhap tu ki taraf ye point karega,"
+        },
+        {
+            "start": 761.82,
+            "end": 764.46,
+            "text": " and next right will become equal to root."
+        },
+        {
+            "start": 764.86,
+            "end": 765.5400000000001,
+            "text": " So next right,"
+        },
+        {
+            "start": 765.5400000000001,
+            "end": 767.6600000000001,
+            "text": " madhap last visited will be equal to root."
+        },
+        {
+            "start": 767.6600000000001,
+            "end": 769.08,
+            "text": " And root ka ye haasin,"
+        },
+        {
+            "start": 769.08,
+            "end": 771.2,
+            "text": " hamaar ritaun ka chaienge."
+        },
+        {
+            "start": 771.2,
+            "end": 773.26,
+            "text": " Piaapar last me jati jati,"
+        },
+        {
+            "start": 773.26,
+            "end": 774.46,
+            "text": " value is going to be 1."
+        },
+        {
+            "start": 774.46,
+            "end": 777.76,
+            "text": " And this is the link list that we are going to build."
+        },
+        {
+            "start": 777.76,
+            "end": 780.86,
+            "text": " So this is how the dry run of this entire approach"
+        },
+        {
+            "start": 780.86,
+            "end": 781.76,
+            "text": " is going to look like."
+        },
+        {
+            "start": 781.76,
+            "end": 784.3000000000001,
+            "text": " This approach ke under 2 hishin subseip wanted,"
+        },
+        {
+            "start": 784.3000000000001,
+            "end": 785.2,
+            "text": " subsepe lah,"
+        },
+        {
+            "start": 785.2,
+            "end": 787.36,
+            "text": " directly pre-order ko agar am follow-up gari."
+        },
+        {
+            "start": 787.36,
+            "end": 788.72,
+            "text": " To is the structure build ka na,"
+        },
+        {
+            "start": 788.72,
+            "end": 789.7,
+            "text": " to it is a difficult day."
+        },
+        {
+            "start": 789.7,
+            "end": 791.6800000000001,
+            "text": " But agar am pre-order ka reverse follow-up"
+        },
+        {
+            "start": 791.6800000000001,
+            "end": 792.1800000000001,
+            "text": " karete hai,"
+        },
+        {
+            "start": 792.1800000000001,
+            "end": 793.86,
+            "text": " which is right left and then root."
+        },
+        {
+            "start": 794.26,
+            "end": 795.0600000000001,
+            "text": " To fit directly,"
+        },
+        {
+            "start": 795.0600000000001,
+            "end": 796.96,
+            "text": " cheze hamaarilye chalti jali jati hai."
+        },
+        {
+            "start": 796.96,
+            "end": 798.96,
+            "text": " And reverse pre-order karene ke saat saath hamae,"
+        },
+        {
+            "start": 798.96,
+            "end": 801.16,
+            "text": " hamae shaapne last visited node ko track kar nae,"
+        },
+        {
+            "start": 801.16,
+            "end": 803.76,
+            "text": " jo hamaarilye hamaara next right child,"
+        },
+        {
+            "start": 803.76,
+            "end": 806.5600000000001,
+            "text": " or the next pointer in the link list banne ga."
+        },
+        {
+            "start": 806.5600000000001,
+            "end": 809.1,
+            "text": " To is the sari kese hamaaripas hamae sha last visited node ki"
+        },
+        {
+            "start": 809.1,
+            "end": 810.0600000000001,
+            "text": " access rei ki,"
+        },
+        {
+            "start": 810.0600000000001,
+            "end": 813.36,
+            "text": " to mo se directly apne link list ke under attach katae vi chal saaktae."
+        },
+        {
+            "start": 813.36,
+            "end": 814.16,
+            "text": " And in this way,"
+        },
+        {
+            "start": 814.16,
+            "end": 817.46,
+            "text": " since we are going to visit every node once,"
+        },
+        {
+            "start": 817.46,
+            "end": 819.86,
+            "text": " so the time complexity of this solution"
+        },
+        {
+            "start": 819.86,
+            "end": 821.5600000000001,
+            "text": " is going to be big of n,"
+        },
+        {
+            "start": 821.5600000000001,
+            "end": 823.1,
+            "text": " madhap linear time complexity ke under"
+        },
+        {
+            "start": 823.1,
+            "end": 824.5,
+            "text": " sawalkom sol krsaktae."
+        },
+        {
+            "start": 824.5,
+            "end": 827.3000000000001,
+            "text": " And this is a very interesting approach."
+        },
+        {
+            "start": 827.3000000000001,
+            "end": 829.7,
+            "text": " This approach is not very intuitive."
+        },
+        {
+            "start": 829.7,
+            "end": 832.2,
+            "text": " Kya garam first time baan re-trees ka jo chaptae rai ho padrae hai,"
+        },
+        {
+            "start": 832.2,
+            "end": 833.9,
+            "text": " to ye directly hamae hit kar jai ka."
+        },
+        {
+            "start": 833.9,
+            "end": 834.9,
+            "text": " Is sari kee ki,"
+        },
+        {
+            "start": 834.9,
+            "end": 837.4,
+            "text": " approach ko is sari kee ke clean solution ko,"
+        },
+        {
+            "start": 837.4,
+            "end": 838.9,
+            "text": " as a beginner kutsi sos na,"
+        },
+        {
+            "start": 838.9,
+            "end": 840.2,
+            "text": " is going to be very difficult."
+        },
+        {
+            "start": 840.2,
+            "end": 841.7,
+            "text": " Yeh hama par agar me fiilore hai ki,"
+        },
+        {
+            "start": 841.7,
+            "end": 843.4,
+            "text": " sos lu shing ko hama kutsi kye nae sos pae,"
+        },
+        {
+            "start": 843.4,
+            "end": 845.4,
+            "text": " to osme zada goi gabraani ki baat nahi hai."
+        },
+        {
+            "start": 845.4,
+            "end": 847.2,
+            "text": " This is a very complex solution,"
+        },
+        {
+            "start": 847.2,
+            "end": 849.5,
+            "text": " jis ko first time me imagine kar nae is difficult."
+        },
+        {
+            "start": 849.5,
+            "end": 850.0,
+            "text": " But kye ki,"
+        },
+        {
+            "start": 850.0,
+            "end": 852.1,
+            "text": " aajam ne seekliya ki jo mae ne normal traversals hai,"
+        },
+        {
+            "start": 852.1,
+            "end": 854.1,
+            "text": " unka reverse kar na bhi possible hai."
+        },
+        {
+            "start": 854.1,
+            "end": 855.1,
+            "text": " To yeh kle learning hai,"
+        },
+        {
+            "start": 855.1,
+            "end": 857.1,
+            "text": " jis ko mae kar jasakne ki kye sari kye se,"
+        },
+        {
+            "start": 857.1,
+            "end": 858.6,
+            "text": " doose re bhi solu shins ke,"
+        },
+        {
+            "start": 858.6,
+            "end": 861.9,
+            "text": " an da reverse ordem hai travel kar na hamaare lii beneficial osa hai."
+        },
+        {
+            "start": 861.9,
+            "end": 864.6,
+            "text": " Now let us convert this pseudo code into actual cpluses code."
+        },
+        {
+            "start": 864.6,
+            "end": 865.1,
+            "text": " To code ke an da,"
+        },
+        {
+            "start": 865.1,
+            "end": 866.9,
+            "text": " this is the function that we have to complete."
+        },
+        {
+            "start": 866.9,
+            "end": 868.4,
+            "text": " Sabse pale base case likle hai,"
+        },
+        {
+            "start": 868.4,
+            "end": 871.1,
+            "text": " ki agar hamaari root ki value bekom z equal to null."
+        },
+        {
+            "start": 871.1,
+            "end": 874.4,
+            "text": " To ske isme simplei hamae hamae hamae ritaan kar jai hai."
+        },
+        {
+            "start": 875.4,
+            "end": 878.4,
+            "text": " Saat ke saat sabse palei hama flatin ko call kareng ge,"
+        },
+        {
+            "start": 878.4,
+            "end": 879.6,
+            "text": " for root ka,"
+        },
+        {
+            "start": 880.6,
+            "end": 881.6,
+            "text": " right."
+        },
+        {
+            "start": 881.6,
+            "end": 885.6,
+            "text": " Then we are going to call flatin for root ka left."
+        },
+        {
+            "start": 886.6,
+            "end": 890.4,
+            "text": " And we are also going to create a global variable,"
+        },
+        {
+            "start": 890.4,
+            "end": 891.8,
+            "text": " tree node star."
+        },
+        {
+            "start": 891.8,
+            "end": 893.1999999999999,
+            "text": " Let us call it next right."
+        },
+        {
+            "start": 893.1999999999999,
+            "end": 895.0,
+            "text": " We can also call it last visited,"
+        },
+        {
+            "start": 895.0,
+            "end": 898.0,
+            "text": " jise hama initialize kar dingaapni null value ke saat."
+        },
+        {
+            "start": 898.6,
+            "end": 899.6,
+            "text": " Abhar bar."
+        },
+        {
+            "start": 899.6,
+            "end": 901.8,
+            "text": " Sabse palei to root ka jo left hai,"
+        },
+        {
+            "start": 901.8,
+            "end": 904.0,
+            "text": " se hamae hamae hamae shan null kar naay."
+        },
+        {
+            "start": 904.0,
+            "end": 907.8,
+            "text": " This is going to be null."
+        },
+        {
+            "start": 908.1999999999999,
+            "end": 909.5999999999999,
+            "text": " Root ka jo right hai,"
+        },
+        {
+            "start": 909.5999999999999,
+            "end": 912.4,
+            "text": " it will now point to the last visited node,"
+        },
+        {
+            "start": 912.4,
+            "end": 913.5999999999999,
+            "text": " which is next right."
+        },
+        {
+            "start": 915.4,
+            "end": 918.4,
+            "text": " And backtrack kane se palei next right"
+        },
+        {
+            "start": 918.4,
+            "end": 920.4,
+            "text": " will be updated to."
+        },
+        {
+            "start": 920.4,
+            "end": 922.5999999999999,
+            "text": " So this is the entire solution."
+        },
+        {
+            "start": 922.5999999999999,
+            "end": 926.0,
+            "text": " Let us now run this and submit it."
+        },
+        {
+            "start": 926.0,
+            "end": 929.4,
+            "text": " So this is how we solve the problem of flattening our binary tree"
+        },
+        {
+            "start": 929.4,
+            "end": 930.8,
+            "text": " to a simple plain link list."
+        },
+        {
+            "start": 930.8,
+            "end": 932.4,
+            "text": " If you have successfully completed today's liquor,"
+        },
+        {
+            "start": 932.4,
+            "end": 934.1999999999999,
+            "text": " then you can market and is down the comments."
+        },
+        {
+            "start": 934.1999999999999,
+            "end": 936.4,
+            "text": " Iskis haatme can also share your progress with me on Twitter."
+        },
+        {
+            "start": 936.4,
+            "end": 937.8,
+            "text": " Which is calling Kapko Neja description box."
+        },
+        {
+            "start": 937.8,
+            "end": 938.8,
+            "text": " And there will be a lot of knowledge."
+        },
+        {
+            "start": 938.8,
+            "end": 939.4,
+            "text": " Aaj ke late naay,"
+        },
+        {
+            "start": 939.4,
+            "end": 940.8,
+            "text": " Miltani flexure ke and there tillin ki,"
+        },
+        {
+            "start": 940.8,
+            "end": 942.0,
+            "text": " Blu and keep exploring."
+        }
+    ]
+}

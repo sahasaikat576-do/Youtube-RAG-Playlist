@@ -1,0 +1,1458 @@
+{
+    "video_id": "ORxkZ12FrU4",
+    "title": "Lowest Common Ancestor in BST | DSA Series : L.101",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve an important DSA problem which is called lowest common ancestor in a BST. Now if we have to question someone in DSA, then we will get the playlist available. Also there is a link for a company-wise DSA sheet in the description box. To start with our question, we have a binary search tree, that is, BST given and we will also be given two notes P and Q. For example, here P is given as 2 and Q is given as 8. So for these two notes, we have to find the lowest common ancestor in BST. This is also a problem 2.35 on lead-code which is in which we have to complete this function which will have a root of tree and we will have two notes P and Q. Now the lowest common ancestor is exactly what? For some two notes, when we look at the common ancestors, for example, if we consider the same note as the ancestor, then two two are the ancestor of the same and six are the ancestor for eight and six are the ancestor for eight and six. So both of them are common ancestors and the lowest level is the sixth note. So we have to return 6 as LCA from our function. Now the question is the lowest common ancestor. We have already solved this when we were studying about binary trees. So for the plain binary trees, we will find LCA in this way. That is already covered in a different lecture. The link will also be found in the description box. So in the first lecture, we found LCA for a plain binary tree. Here we will find LCA for a binary search tree. That is, in this question, we will use some of the binary properties of binary search tree and we will find a different approach from our LCA. For example, let us take a different example. Let us suppose that P is equal to 0 to 0 and Q to 5 to 5. Now for P and Q, if this is P and this is Q, we will find out that in common ancestors, 2B and 6B, then here 2 is going to be our LCA because this is the common ancestor at the lowest level. So this is the lowest common ancestor for these two notes. Now whenever we try to find out the lowest common ancestor from our binary search tree, then we can use the properties of BST. Basically, we call it the property of BST. All the lesser values of the notes are used in our left sub tree. Roots say, all the big notes of our right sub tree exist. So if we want to find out the lowest common ancestor for both our notes and Q, then basically, we have to find P and Q first and then we have to track all of the ancestors of those notes. For example, if we have a root, then we have to reach P on our P value note, Q value note, and when we will track back, then we will go through both our notes and ancestors. Because trees are hierarchical structures, so we cannot directly find the ancestors. We first have to find out the note and then we track back and then we go through our ancestors. So first, we have to find out our notes. So when we find out our notes, what we can say is that the lowest common ancestor is going to be the first note which is within our sub trees, between our two P and Q notes. Our LCA is basically the same note, which is the first note that exists within our sub trees and Q. If we exist in the left and right sub trees, that means this is the first note which will be common on the ancestor level. And this is going to be the answer. We can take another example. Let us suppose, if we have this, this is P and this is Q. Now, which note is the note that exists within our sub trees and Q? So, 6 is the note which exists in the left sub tree. It exists in the right sub tree which means 6 is our LCA. So whenever we solve the LCA problem, we first have to find out the note which exists within the sub trees and Q. If we have another example, then let us suppose, P7 will be Q9. Now, the success note is that the sub trees and Q2 exist within the P and Q. But it is not the first note. The first note from the leaf level is this 8 note which exists within the left and right sub trees. So basically, we have to find that first note which within the sub trees we can get Q values of P and Q. Now, to find such a note here, when we will find P and Q, then we will use our BST properties here. Basically, to find P and Q, we can compare these values with the root note. Let us suppose, if we start with 6, then we know that we have to find P and Q. That means, we have to find 0 and 5. So, we will compare 0 and 5 with 6. 0 and 5 because the value of both is 6 to the right, 6 is smaller. So, we know that P and Q are left sub trees within the sub trees. That means, we can discard the whole right sub trees completely. So, this is the first case which can be used within the answer. That means, if the root value is greater than P, and the root value is also greater than Q, in that case, we have our guaranteed answer which will be found within the left sub tree. So, basically, we can use the recursive call from the left sub tree and the left sub tree which also returns us, that is the answer that we have to return back. So, this is the first case and in fact, the opposite case can be used in this case. That means, if P value is 7 and 9, then both the values in that case will be greater than root. That means, the answer that we have to find within the right sub tree, that is the second case of this case. Else, if the root, the root value becomes less than P value, and the root value becomes less than Q value. So, in that case, our answer is that will exist in the right sub tree call. And the right sub tree call will be the answer that we will return to our level. Same for the left sub tree call. So, when we compare P and Q from 6 to P, we will first know the case which means, we will find the answer in the left sub tree. So, we will write the call of our left sub tree. When we write the call of the left sub tree, then we will compare the two values from the other two to the other two. Now, if we compare P and Q from the other two, then we will not get the first case or the second case. So, basically, this will be a third case. Which third case? Where we know that our root value is, our P, we exist in the left side and our Q, we exist in the right side. If we get the first node, where we exist in the left sub tree, we exist in the right sub tree, this is the exact condition for being an LC. Lowest common ancestor is the same. The node in the right sub tree will exist in the other sub tree, in the second node. So, if we have a third case, which is basically the else case, then we can return directly to our root as the LC. So, this is the final answer that we have to return. So, these three cases, on which we will find out our LC. So, basically, two becomes the LC, then we will return the two values here. If we have the left sub tree from the sixth to the other two, then we will return the six B, our main function to the two to the other two, and two is our final answer. If we want to do this, we can see another example. Let us suppose that P is equal to 3 and Q is equal to 5. So, in this case, we will start with 6. 6 to the three and five, so, both values will exist on the left side. So, we will find our answer from the left sub tree. After that, we will start with the left call. 2 to the right, when we compare the three and five, the two values are in the same size, then, the second case will be the one, which means, we will find our answer in the right sub tree. Then, we are going to make the call for the right sub tree. 4 to the right, when we compare the three and five, then, the first case will be the first or second case, and we will come in the other condition, which means, 4 is going to be our LC, and we will return the same 4 to the other. We will return the QB4, we will return the 6B4, we will return the final answer. Now, we can make a exceptional case here, which is the case, where P or Q is equal to 1, which is the same LC value. For example, if P6 and Q is 9, then we know that in the 9, in the 9, in the 6, we will do the first common in the 6, if we allow the nodes to be the same in the 6, which is given in the question. So, in this case, we have to return 6 as an answer. Now, this case, this is already handled in our conditions. That means, if we compare 6 to 6, then we will compare 9. So, this is not lesser in value, it will be equal to 6, so we will not be able to call it left. And this is not greater, so we will not be able to call it right. Which means, if we compare 6 to 6, then our else value condition will be true, then we will return the root, which is equal to 6. So, this particular case, in which P or Q is equal to 1, the node is equal to LC, that is already handled by our else condition. So, to convert these conditions in a pseudo-code, we simply have to complete our function. Let us call this function LC. So, in LC, we want to return the node pointer, we have root value, we have P value, we have Q value. So, these are the three cases, which we want to handle. Let us resize this. So, basically, the first case is, if our values are lesser, then what we will do? We will call the left sub-tree, we will call LC for root, where we will pass P and Q, and whatever answer we have, we will return the left sub-tree, we will return the function itself. The same thing, we will call the right sub-tree, we will call the right sub-tree, if we return the right sub-tree, we will return the LC from the function, we will return the same value from our level. In the other case, we are simply going to return the root as the, final answer. Now, obviously, we will do a base case here, that we can sometimes say, that our BST is a null value, or we will reach a leaf node, in this case, if the root becomes equal to null, we are also going to return a null value as the final answer. So, this is the overall function, which we are going to write, because in this function, we are making a call to either go towards the left sub-tree, or to go towards the right sub-tree. So, here, the worst case time complexity, which we will come to, we will traverse the height of our entire body once. Which means, our time complexity will be, that will be big of height, and in case of a balanced BST, this is going to be big of log in. So, let us convert this pseudo code into C++ code. So, this is the function that we have to complete. This can then, first of all, let us write the base case, if the root value is not given, if it is not given, then in that case, we are also going to return a null value. So, first of all, we will check the first condition. If the root value is greater than, P's value, and root value, is greater than, Q's value. In that case, we are going to return, whatever will be the answer from the left sub-tree call. So, here, we will pass the root of the left sub-tree, P pass, and Q pass. The same conditions we will write, are not for the right sub-tree. So, if the root value becomes less than, P's value, and becomes less than, Q's value, then in that case, this is the condition for the left sub-tree, and this is the condition for the answer being present in the right sub-tree. So, here, we will return, lowest common insister, which will exist in the right sub-tree for P and Q. Otherwise, our else's case, that the lowest common insister, that the root node will exist in that case, we will return the root code. This is the overall logic, which we can solve on our own, let us run the code, and submit it. So, this is how we solve the problem of finding the lowest common insister in a binary search tree. Now, if you have successfully completed today's lecture, you can mark attendance down in the comments. Let me repeat this. The second, the lowest common insister, which is covered in binary trees, is the important question, which we should solve with this. You can also share your progress with me on Twitter, which will be available in the description box. Today, we will meet in the next lecture, and keep learning, and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.040000000000001,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve an"
+        },
+        {
+            "start": 8.040000000000001,
+            "end": 11.8,
+            "text": " important DSA problem which is called lowest common ancestor in a BST."
+        },
+        {
+            "start": 11.8,
+            "end": 16.4,
+            "text": " Now if we have to question someone in DSA, then we will get the playlist available."
+        },
+        {
+            "start": 16.4,
+            "end": 19.740000000000002,
+            "text": " Also there is a link for a company-wise DSA sheet in the description box."
+        },
+        {
+            "start": 19.740000000000002,
+            "end": 25.44,
+            "text": " To start with our question, we have a binary search tree, that is, BST given and we will"
+        },
+        {
+            "start": 25.44,
+            "end": 28.32,
+            "text": " also be given two notes P and Q."
+        },
+        {
+            "start": 28.32,
+            "end": 34.12,
+            "text": " For example, here P is given as 2 and Q is given as 8."
+        },
+        {
+            "start": 34.12,
+            "end": 40.52,
+            "text": " So for these two notes, we have to find the lowest common ancestor in BST."
+        },
+        {
+            "start": 40.52,
+            "end": 44.72,
+            "text": " This is also a problem 2.35 on lead-code which is in which we have to complete this function"
+        },
+        {
+            "start": 44.72,
+            "end": 48.92,
+            "text": " which will have a root of tree and we will have two notes P and Q."
+        },
+        {
+            "start": 48.92,
+            "end": 51.92,
+            "text": " Now the lowest common ancestor is exactly what?"
+        },
+        {
+            "start": 51.92,
+            "end": 56.32,
+            "text": " For some two notes, when we look at the common ancestors,"
+        },
+        {
+            "start": 56.32,
+            "end": 61.12,
+            "text": " for example, if we consider the same note as the ancestor, then two two are the ancestor of the same"
+        },
+        {
+            "start": 61.12,
+            "end": 65.12,
+            "text": " and six are the ancestor for eight and six are the ancestor for eight and six."
+        },
+        {
+            "start": 65.12,
+            "end": 69.72,
+            "text": " So both of them are common ancestors and the lowest level is the sixth note."
+        },
+        {
+            "start": 69.72,
+            "end": 73.92,
+            "text": " So we have to return 6 as LCA from our function."
+        },
+        {
+            "start": 73.92,
+            "end": 75.92,
+            "text": " Now the question is the lowest common ancestor."
+        },
+        {
+            "start": 75.92,
+            "end": 79.32,
+            "text": " We have already solved this when we were studying about binary trees."
+        },
+        {
+            "start": 79.32,
+            "end": 82.32,
+            "text": " So for the plain binary trees, we will find LCA in this way."
+        },
+        {
+            "start": 82.32,
+            "end": 84.32,
+            "text": " That is already covered in a different lecture."
+        },
+        {
+            "start": 84.52,
+            "end": 86.91999999999999,
+            "text": " The link will also be found in the description box."
+        },
+        {
+            "start": 86.91999999999999,
+            "end": 90.72,
+            "text": " So in the first lecture, we found LCA for a plain binary tree."
+        },
+        {
+            "start": 90.72,
+            "end": 93.91999999999999,
+            "text": " Here we will find LCA for a binary search tree."
+        },
+        {
+            "start": 93.91999999999999,
+            "end": 98.11999999999999,
+            "text": " That is, in this question, we will use some of the binary properties of binary search tree"
+        },
+        {
+            "start": 98.11999999999999,
+            "end": 101.52,
+            "text": " and we will find a different approach from our LCA."
+        },
+        {
+            "start": 101.52,
+            "end": 104.11999999999999,
+            "text": " For example, let us take a different example."
+        },
+        {
+            "start": 104.11999999999999,
+            "end": 108.52,
+            "text": " Let us suppose that P is equal to 0 to 0 and Q to 5 to 5."
+        },
+        {
+            "start": 108.52,
+            "end": 114.11999999999999,
+            "text": " Now for P and Q, if this is P and this is Q,"
+        },
+        {
+            "start": 114.12,
+            "end": 117.12,
+            "text": " we will find out that in common ancestors, 2B and 6B,"
+        },
+        {
+            "start": 117.12,
+            "end": 122.72,
+            "text": " then here 2 is going to be our LCA because this is the common ancestor at the lowest level."
+        },
+        {
+            "start": 122.72,
+            "end": 126.12,
+            "text": " So this is the lowest common ancestor for these two notes."
+        },
+        {
+            "start": 126.12,
+            "end": 130.92000000000002,
+            "text": " Now whenever we try to find out the lowest common ancestor from our binary search tree,"
+        },
+        {
+            "start": 130.92000000000002,
+            "end": 133.12,
+            "text": " then we can use the properties of BST."
+        },
+        {
+            "start": 133.12,
+            "end": 136.12,
+            "text": " Basically, we call it the property of BST."
+        },
+        {
+            "start": 136.12,
+            "end": 140.72,
+            "text": " All the lesser values of the notes are used in our left sub tree."
+        },
+        {
+            "start": 141.12,
+            "end": 145.12,
+            "text": " Roots say, all the big notes of our right sub tree exist."
+        },
+        {
+            "start": 145.12,
+            "end": 149.12,
+            "text": " So if we want to find out the lowest common ancestor for both our notes and Q,"
+        },
+        {
+            "start": 149.12,
+            "end": 155.52,
+            "text": " then basically, we have to find P and Q first and then we have to track all of the ancestors of those notes."
+        },
+        {
+            "start": 155.52,
+            "end": 158.52,
+            "text": " For example, if we have a root,"
+        },
+        {
+            "start": 158.52,
+            "end": 162.52,
+            "text": " then we have to reach P on our P value note, Q value note,"
+        },
+        {
+            "start": 162.52,
+            "end": 167.32,
+            "text": " and when we will track back, then we will go through both our notes and ancestors."
+        },
+        {
+            "start": 167.32,
+            "end": 171.12,
+            "text": " Because trees are hierarchical structures, so we cannot directly find the ancestors."
+        },
+        {
+            "start": 171.12,
+            "end": 177.32,
+            "text": " We first have to find out the note and then we track back and then we go through our ancestors."
+        },
+        {
+            "start": 177.32,
+            "end": 179.51999999999998,
+            "text": " So first, we have to find out our notes."
+        },
+        {
+            "start": 179.51999999999998,
+            "end": 181.51999999999998,
+            "text": " So when we find out our notes,"
+        },
+        {
+            "start": 181.51999999999998,
+            "end": 188.32,
+            "text": " what we can say is that the lowest common ancestor is going to be the first note"
+        },
+        {
+            "start": 188.32,
+            "end": 190.92,
+            "text": " which is within our sub trees,"
+        },
+        {
+            "start": 190.92,
+            "end": 194.51999999999998,
+            "text": " between our two P and Q notes."
+        },
+        {
+            "start": 194.52,
+            "end": 196.72,
+            "text": " Our LCA is basically the same note,"
+        },
+        {
+            "start": 196.72,
+            "end": 199.72,
+            "text": " which is the first note that exists within our sub trees and Q."
+        },
+        {
+            "start": 199.72,
+            "end": 202.72,
+            "text": " If we exist in the left and right sub trees,"
+        },
+        {
+            "start": 202.72,
+            "end": 206.92000000000002,
+            "text": " that means this is the first note which will be common on the ancestor level."
+        },
+        {
+            "start": 206.92000000000002,
+            "end": 208.72,
+            "text": " And this is going to be the answer."
+        },
+        {
+            "start": 208.72,
+            "end": 210.92000000000002,
+            "text": " We can take another example."
+        },
+        {
+            "start": 210.92000000000002,
+            "end": 215.52,
+            "text": " Let us suppose, if we have this, this is P and this is Q."
+        },
+        {
+            "start": 215.52,
+            "end": 220.52,
+            "text": " Now, which note is the note that exists within our sub trees and Q?"
+        },
+        {
+            "start": 220.52,
+            "end": 224.32000000000002,
+            "text": " So, 6 is the note which exists in the left sub tree."
+        },
+        {
+            "start": 224.32,
+            "end": 228.51999999999998,
+            "text": " It exists in the right sub tree which means 6 is our LCA."
+        },
+        {
+            "start": 228.51999999999998,
+            "end": 231.51999999999998,
+            "text": " So whenever we solve the LCA problem,"
+        },
+        {
+            "start": 231.51999999999998,
+            "end": 237.51999999999998,
+            "text": " we first have to find out the note which exists within the sub trees and Q."
+        },
+        {
+            "start": 237.51999999999998,
+            "end": 239.51999999999998,
+            "text": " If we have another example,"
+        },
+        {
+            "start": 239.51999999999998,
+            "end": 241.92,
+            "text": " then let us suppose, P7 will be Q9."
+        },
+        {
+            "start": 241.92,
+            "end": 245.12,
+            "text": " Now, the success note is that the sub trees and Q2 exist within the P and Q."
+        },
+        {
+            "start": 245.12,
+            "end": 246.32,
+            "text": " But it is not the first note."
+        },
+        {
+            "start": 246.32,
+            "end": 251.92,
+            "text": " The first note from the leaf level is this 8 note which exists within the left and right sub trees."
+        },
+        {
+            "start": 252.11999999999998,
+            "end": 256.12,
+            "text": " So basically, we have to find that first note which within the sub trees"
+        },
+        {
+            "start": 256.12,
+            "end": 259.71999999999997,
+            "text": " we can get Q values of P and Q."
+        },
+        {
+            "start": 259.71999999999997,
+            "end": 262.12,
+            "text": " Now, to find such a note here,"
+        },
+        {
+            "start": 262.12,
+            "end": 263.71999999999997,
+            "text": " when we will find P and Q,"
+        },
+        {
+            "start": 263.71999999999997,
+            "end": 266.12,
+            "text": " then we will use our BST properties here."
+        },
+        {
+            "start": 266.12,
+            "end": 268.32,
+            "text": " Basically, to find P and Q,"
+        },
+        {
+            "start": 268.32,
+            "end": 271.12,
+            "text": " we can compare these values with the root note."
+        },
+        {
+            "start": 271.12,
+            "end": 273.52,
+            "text": " Let us suppose, if we start with 6,"
+        },
+        {
+            "start": 273.52,
+            "end": 275.52,
+            "text": " then we know that we have to find P and Q."
+        },
+        {
+            "start": 275.52,
+            "end": 277.12,
+            "text": " That means, we have to find 0 and 5."
+        },
+        {
+            "start": 277.12,
+            "end": 280.32,
+            "text": " So, we will compare 0 and 5 with 6."
+        },
+        {
+            "start": 280.52,
+            "end": 284.12,
+            "text": " 0 and 5 because the value of both is 6 to the right,"
+        },
+        {
+            "start": 284.12,
+            "end": 285.12,
+            "text": " 6 is smaller."
+        },
+        {
+            "start": 285.12,
+            "end": 288.12,
+            "text": " So, we know that P and Q"
+        },
+        {
+            "start": 288.12,
+            "end": 290.92,
+            "text": " are left sub trees within the sub trees."
+        },
+        {
+            "start": 290.92,
+            "end": 295.52,
+            "text": " That means, we can discard the whole right sub trees completely."
+        },
+        {
+            "start": 295.52,
+            "end": 298.12,
+            "text": " So, this is the first case which can be used within the answer."
+        },
+        {
+            "start": 298.12,
+            "end": 299.12,
+            "text": " That means,"
+        },
+        {
+            "start": 299.12,
+            "end": 303.12,
+            "text": " if the root value is greater than P,"
+        },
+        {
+            "start": 303.71999999999997,
+            "end": 306.12,
+            "text": " and the root value"
+        },
+        {
+            "start": 306.92,
+            "end": 309.12,
+            "text": " is also greater than Q,"
+        },
+        {
+            "start": 309.32,
+            "end": 312.12,
+            "text": " in that case, we have our guaranteed answer"
+        },
+        {
+            "start": 312.12,
+            "end": 314.92,
+            "text": " which will be found within the left sub tree."
+        },
+        {
+            "start": 314.92,
+            "end": 318.12,
+            "text": " So, basically, we can use the recursive call from the left sub tree"
+        },
+        {
+            "start": 318.12,
+            "end": 320.72,
+            "text": " and the left sub tree which also returns us,"
+        },
+        {
+            "start": 320.72,
+            "end": 323.12,
+            "text": " that is the answer that we have to return back."
+        },
+        {
+            "start": 323.12,
+            "end": 324.92,
+            "text": " So, this is the first case and in fact,"
+        },
+        {
+            "start": 324.92,
+            "end": 326.92,
+            "text": " the opposite case can be used in this case."
+        },
+        {
+            "start": 326.92,
+            "end": 329.32,
+            "text": " That means, if P value is 7 and 9,"
+        },
+        {
+            "start": 329.32,
+            "end": 332.12,
+            "text": " then both the values in that case will be greater than root."
+        },
+        {
+            "start": 332.12,
+            "end": 336.52,
+            "text": " That means, the answer that we have to find within the right sub tree,"
+        },
+        {
+            "start": 336.52,
+            "end": 338.72,
+            "text": " that is the second case of this case."
+        },
+        {
+            "start": 339.32,
+            "end": 341.32,
+            "text": " Else, if the root,"
+        },
+        {
+            "start": 342.72,
+            "end": 345.92,
+            "text": " the root value becomes less than P value,"
+        },
+        {
+            "start": 346.72,
+            "end": 350.32,
+            "text": " and the root value becomes less than Q value."
+        },
+        {
+            "start": 350.32,
+            "end": 352.72,
+            "text": " So, in that case, our answer is that will"
+        },
+        {
+            "start": 353.92,
+            "end": 357.12,
+            "text": " exist in the right sub tree call."
+        },
+        {
+            "start": 357.12,
+            "end": 361.92,
+            "text": " And the right sub tree call will be the answer that we will return to our level."
+        },
+        {
+            "start": 361.92,
+            "end": 363.92,
+            "text": " Same for the left sub tree call."
+        },
+        {
+            "start": 363.92,
+            "end": 366.52,
+            "text": " So, when we compare P and Q from 6 to P,"
+        },
+        {
+            "start": 366.52,
+            "end": 368.52,
+            "text": " we will first know the case which means,"
+        },
+        {
+            "start": 368.52,
+            "end": 370.71999999999997,
+            "text": " we will find the answer in the left sub tree."
+        },
+        {
+            "start": 370.71999999999997,
+            "end": 372.71999999999997,
+            "text": " So, we will write the call of our left sub tree."
+        },
+        {
+            "start": 372.71999999999997,
+            "end": 374.71999999999997,
+            "text": " When we write the call of the left sub tree,"
+        },
+        {
+            "start": 374.71999999999997,
+            "end": 377.52,
+            "text": " then we will compare the two values from the other two to the other two."
+        },
+        {
+            "start": 377.52,
+            "end": 379.91999999999996,
+            "text": " Now, if we compare P and Q from the other two,"
+        },
+        {
+            "start": 379.91999999999996,
+            "end": 382.32,
+            "text": " then we will not get the first case or the second case."
+        },
+        {
+            "start": 382.32,
+            "end": 384.32,
+            "text": " So, basically, this will be a third case."
+        },
+        {
+            "start": 384.32,
+            "end": 385.32,
+            "text": " Which third case?"
+        },
+        {
+            "start": 385.32,
+            "end": 388.32,
+            "text": " Where we know that our root value is,"
+        },
+        {
+            "start": 389.71999999999997,
+            "end": 393.32,
+            "text": " our P, we exist in the left side and our Q,"
+        },
+        {
+            "start": 393.32,
+            "end": 394.91999999999996,
+            "text": " we exist in the right side."
+        },
+        {
+            "start": 395.32,
+            "end": 397.92,
+            "text": " If we get the first node,"
+        },
+        {
+            "start": 397.92,
+            "end": 400.92,
+            "text": " where we exist in the left sub tree,"
+        },
+        {
+            "start": 400.92,
+            "end": 402.72,
+            "text": " we exist in the right sub tree,"
+        },
+        {
+            "start": 402.72,
+            "end": 406.12,
+            "text": " this is the exact condition for being an LC."
+        },
+        {
+            "start": 406.12,
+            "end": 408.12,
+            "text": " Lowest common ancestor is the same."
+        },
+        {
+            "start": 408.12,
+            "end": 411.72,
+            "text": " The node in the right sub tree will exist in the other sub tree,"
+        },
+        {
+            "start": 411.72,
+            "end": 413.52000000000004,
+            "text": " in the second node."
+        },
+        {
+            "start": 413.52000000000004,
+            "end": 415.92,
+            "text": " So, if we have a third case,"
+        },
+        {
+            "start": 415.92,
+            "end": 417.72,
+            "text": " which is basically the else case,"
+        },
+        {
+            "start": 417.72,
+            "end": 423.72,
+            "text": " then we can return directly to our root as the LC."
+        },
+        {
+            "start": 423.92,
+            "end": 426.52000000000004,
+            "text": " So, this is the final answer that we have to return."
+        },
+        {
+            "start": 426.52000000000004,
+            "end": 427.52000000000004,
+            "text": " So, these three cases,"
+        },
+        {
+            "start": 427.52000000000004,
+            "end": 429.72,
+            "text": " on which we will find out our LC."
+        },
+        {
+            "start": 429.72,
+            "end": 431.52000000000004,
+            "text": " So, basically, two becomes the LC,"
+        },
+        {
+            "start": 431.52000000000004,
+            "end": 433.32000000000005,
+            "text": " then we will return the two values here."
+        },
+        {
+            "start": 433.32000000000005,
+            "end": 435.52000000000004,
+            "text": " If we have the left sub tree from the sixth to the other two,"
+        },
+        {
+            "start": 435.52000000000004,
+            "end": 436.32000000000005,
+            "text": " then we will return the six B,"
+        },
+        {
+            "start": 436.32000000000005,
+            "end": 438.52000000000004,
+            "text": " our main function to the two to the other two,"
+        },
+        {
+            "start": 438.52000000000004,
+            "end": 440.32000000000005,
+            "text": " and two is our final answer."
+        },
+        {
+            "start": 440.32000000000005,
+            "end": 441.12,
+            "text": " If we want to do this,"
+        },
+        {
+            "start": 441.12,
+            "end": 442.32000000000005,
+            "text": " we can see another example."
+        },
+        {
+            "start": 442.32000000000005,
+            "end": 443.32000000000005,
+            "text": " Let us suppose"
+        },
+        {
+            "start": 444.32000000000005,
+            "end": 447.92,
+            "text": " that P is equal to 3 and Q is equal to 5."
+        },
+        {
+            "start": 447.92,
+            "end": 449.72,
+            "text": " So, in this case, we will start with 6."
+        },
+        {
+            "start": 449.72,
+            "end": 452.32000000000005,
+            "text": " 6 to the three and five,"
+        },
+        {
+            "start": 452.32,
+            "end": 454.32,
+            "text": " so, both values will exist on the left side."
+        },
+        {
+            "start": 454.32,
+            "end": 456.52,
+            "text": " So, we will find our answer from the left sub tree."
+        },
+        {
+            "start": 456.52,
+            "end": 458.52,
+            "text": " After that, we will start with the left call."
+        },
+        {
+            "start": 458.52,
+            "end": 460.92,
+            "text": " 2 to the right, when we compare the three and five,"
+        },
+        {
+            "start": 460.92,
+            "end": 462.32,
+            "text": " the two values are in the same size,"
+        },
+        {
+            "start": 462.32,
+            "end": 464.12,
+            "text": " then, the second case will be the one,"
+        },
+        {
+            "start": 464.12,
+            "end": 466.52,
+            "text": " which means, we will find our answer in the right sub tree."
+        },
+        {
+            "start": 466.52,
+            "end": 468.92,
+            "text": " Then, we are going to make the call for the right sub tree."
+        },
+        {
+            "start": 468.92,
+            "end": 471.32,
+            "text": " 4 to the right, when we compare the three and five,"
+        },
+        {
+            "start": 471.32,
+            "end": 474.12,
+            "text": " then, the first case will be the first or second case,"
+        },
+        {
+            "start": 474.12,
+            "end": 475.92,
+            "text": " and we will come in the other condition,"
+        },
+        {
+            "start": 475.92,
+            "end": 477.32,
+            "text": " which means,"
+        },
+        {
+            "start": 477.32,
+            "end": 479.32,
+            "text": " 4 is going to be our LC,"
+        },
+        {
+            "start": 479.32,
+            "end": 481.32,
+            "text": " and we will return the same 4 to the other."
+        },
+        {
+            "start": 481.32,
+            "end": 482.32,
+            "text": " We will return the QB4,"
+        },
+        {
+            "start": 482.32,
+            "end": 483.32,
+            "text": " we will return the 6B4,"
+        },
+        {
+            "start": 483.32,
+            "end": 484.32,
+            "text": " we will return the final answer."
+        },
+        {
+            "start": 484.32,
+            "end": 487.32,
+            "text": " Now, we can make a exceptional case here,"
+        },
+        {
+            "start": 487.32,
+            "end": 489.32,
+            "text": " which is the case,"
+        },
+        {
+            "start": 489.32,
+            "end": 491.32,
+            "text": " where P or Q is equal to 1,"
+        },
+        {
+            "start": 491.32,
+            "end": 493.32,
+            "text": " which is the same LC value."
+        },
+        {
+            "start": 493.32,
+            "end": 495.32,
+            "text": " For example, if P6 and Q is 9,"
+        },
+        {
+            "start": 495.32,
+            "end": 497.32,
+            "text": " then we know that in the 9,"
+        },
+        {
+            "start": 497.32,
+            "end": 498.32,
+            "text": " in the 9, in the 6,"
+        },
+        {
+            "start": 498.32,
+            "end": 500.32,
+            "text": " we will do the first common in the 6,"
+        },
+        {
+            "start": 500.32,
+            "end": 503.32,
+            "text": " if we allow the nodes to be the same in the 6,"
+        },
+        {
+            "start": 503.32,
+            "end": 505.32,
+            "text": " which is given in the question."
+        },
+        {
+            "start": 505.32,
+            "end": 508.32,
+            "text": " So, in this case, we have to return 6 as an answer."
+        },
+        {
+            "start": 508.32,
+            "end": 509.32,
+            "text": " Now, this case,"
+        },
+        {
+            "start": 509.32,
+            "end": 511.32,
+            "text": " this is already handled in our conditions."
+        },
+        {
+            "start": 511.32,
+            "end": 513.3199999999999,
+            "text": " That means, if we compare 6 to 6,"
+        },
+        {
+            "start": 513.3199999999999,
+            "end": 514.3199999999999,
+            "text": " then we will compare 9."
+        },
+        {
+            "start": 514.3199999999999,
+            "end": 516.3199999999999,
+            "text": " So, this is not lesser in value,"
+        },
+        {
+            "start": 516.3199999999999,
+            "end": 517.3199999999999,
+            "text": " it will be equal to 6,"
+        },
+        {
+            "start": 517.3199999999999,
+            "end": 519.3199999999999,
+            "text": " so we will not be able to call it left."
+        },
+        {
+            "start": 519.3199999999999,
+            "end": 520.3199999999999,
+            "text": " And this is not greater,"
+        },
+        {
+            "start": 520.3199999999999,
+            "end": 522.3199999999999,
+            "text": " so we will not be able to call it right."
+        },
+        {
+            "start": 522.3199999999999,
+            "end": 524.3199999999999,
+            "text": " Which means, if we compare 6 to 6,"
+        },
+        {
+            "start": 524.3199999999999,
+            "end": 526.3199999999999,
+            "text": " then our else value condition will be true,"
+        },
+        {
+            "start": 526.3199999999999,
+            "end": 528.3199999999999,
+            "text": " then we will return the root,"
+        },
+        {
+            "start": 528.3199999999999,
+            "end": 529.3199999999999,
+            "text": " which is equal to 6."
+        },
+        {
+            "start": 529.3199999999999,
+            "end": 531.3199999999999,
+            "text": " So, this particular case,"
+        },
+        {
+            "start": 531.3199999999999,
+            "end": 533.3199999999999,
+            "text": " in which P or Q is equal to 1,"
+        },
+        {
+            "start": 533.3199999999999,
+            "end": 535.3199999999999,
+            "text": " the node is equal to LC,"
+        },
+        {
+            "start": 535.3199999999999,
+            "end": 537.3199999999999,
+            "text": " that is already handled by our else condition."
+        },
+        {
+            "start": 537.32,
+            "end": 539.32,
+            "text": " So, to convert these conditions in a pseudo-code,"
+        },
+        {
+            "start": 539.32,
+            "end": 541.32,
+            "text": " we simply have to complete our function."
+        },
+        {
+            "start": 541.32,
+            "end": 543.32,
+            "text": " Let us call this function LC."
+        },
+        {
+            "start": 543.32,
+            "end": 546.32,
+            "text": " So, in LC, we want to return the node pointer,"
+        },
+        {
+            "start": 546.32,
+            "end": 548.32,
+            "text": " we have root value, we have P value,"
+        },
+        {
+            "start": 548.32,
+            "end": 549.32,
+            "text": " we have Q value."
+        },
+        {
+            "start": 549.32,
+            "end": 551.32,
+            "text": " So, these are the three cases,"
+        },
+        {
+            "start": 551.32,
+            "end": 553.32,
+            "text": " which we want to handle."
+        },
+        {
+            "start": 553.32,
+            "end": 555.32,
+            "text": " Let us resize this."
+        },
+        {
+            "start": 556.32,
+            "end": 558.32,
+            "text": " So, basically, the first case is,"
+        },
+        {
+            "start": 558.32,
+            "end": 560.32,
+            "text": " if our values are lesser,"
+        },
+        {
+            "start": 560.32,
+            "end": 561.32,
+            "text": " then what we will do?"
+        },
+        {
+            "start": 561.32,
+            "end": 563.32,
+            "text": " We will call the left sub-tree,"
+        },
+        {
+            "start": 563.32,
+            "end": 565.32,
+            "text": " we will call LC for root,"
+        },
+        {
+            "start": 565.32,
+            "end": 568.32,
+            "text": " where we will pass P and Q,"
+        },
+        {
+            "start": 568.32,
+            "end": 570.32,
+            "text": " and whatever answer we have,"
+        },
+        {
+            "start": 570.32,
+            "end": 572.32,
+            "text": " we will return the left sub-tree,"
+        },
+        {
+            "start": 572.32,
+            "end": 574.32,
+            "text": " we will return the function itself."
+        },
+        {
+            "start": 574.32,
+            "end": 576.32,
+            "text": " The same thing, we will call the right sub-tree,"
+        },
+        {
+            "start": 576.32,
+            "end": 578.32,
+            "text": " we will call the right sub-tree,"
+        },
+        {
+            "start": 578.32,
+            "end": 580.32,
+            "text": " if we return the right sub-tree,"
+        },
+        {
+            "start": 580.32,
+            "end": 583.32,
+            "text": " we will return the LC from the function,"
+        },
+        {
+            "start": 583.32,
+            "end": 588.32,
+            "text": " we will return the same value from our level."
+        },
+        {
+            "start": 588.32,
+            "end": 590.32,
+            "text": " In the other case,"
+        },
+        {
+            "start": 590.32,
+            "end": 594.32,
+            "text": " we are simply going to return the root as the,"
+        },
+        {
+            "start": 594.32,
+            "end": 596.32,
+            "text": " final answer."
+        },
+        {
+            "start": 596.32,
+            "end": 599.32,
+            "text": " Now, obviously, we will do a base case here,"
+        },
+        {
+            "start": 599.32,
+            "end": 600.32,
+            "text": " that we can sometimes say,"
+        },
+        {
+            "start": 600.32,
+            "end": 602.32,
+            "text": " that our BST is a null value,"
+        },
+        {
+            "start": 602.32,
+            "end": 604.32,
+            "text": " or we will reach a leaf node,"
+        },
+        {
+            "start": 604.32,
+            "end": 605.32,
+            "text": " in this case,"
+        },
+        {
+            "start": 605.32,
+            "end": 609.32,
+            "text": " if the root becomes equal to null,"
+        },
+        {
+            "start": 609.32,
+            "end": 614.32,
+            "text": " we are also going to return a null value as the final answer."
+        },
+        {
+            "start": 614.32,
+            "end": 616.32,
+            "text": " So, this is the overall function,"
+        },
+        {
+            "start": 616.32,
+            "end": 617.32,
+            "text": " which we are going to write,"
+        },
+        {
+            "start": 617.32,
+            "end": 618.32,
+            "text": " because in this function,"
+        },
+        {
+            "start": 618.32,
+            "end": 623.32,
+            "text": " we are making a call to either go towards the left sub-tree,"
+        },
+        {
+            "start": 623.32,
+            "end": 625.32,
+            "text": " or to go towards the right sub-tree."
+        },
+        {
+            "start": 625.32,
+            "end": 627.32,
+            "text": " So, here, the worst case time complexity,"
+        },
+        {
+            "start": 627.32,
+            "end": 628.32,
+            "text": " which we will come to,"
+        },
+        {
+            "start": 628.32,
+            "end": 631.32,
+            "text": " we will traverse the height of our entire body once."
+        },
+        {
+            "start": 631.32,
+            "end": 632.32,
+            "text": " Which means,"
+        },
+        {
+            "start": 632.32,
+            "end": 634.32,
+            "text": " our time complexity will be,"
+        },
+        {
+            "start": 634.32,
+            "end": 635.32,
+            "text": " that will be big of height,"
+        },
+        {
+            "start": 635.32,
+            "end": 637.32,
+            "text": " and in case of a balanced BST,"
+        },
+        {
+            "start": 637.32,
+            "end": 640.32,
+            "text": " this is going to be big of log in."
+        },
+        {
+            "start": 640.32,
+            "end": 642.32,
+            "text": " So, let us convert this pseudo code into C++ code."
+        },
+        {
+            "start": 642.32,
+            "end": 644.32,
+            "text": " So, this is the function that we have to complete."
+        },
+        {
+            "start": 644.32,
+            "end": 645.32,
+            "text": " This can then,"
+        },
+        {
+            "start": 645.32,
+            "end": 646.32,
+            "text": " first of all,"
+        },
+        {
+            "start": 646.32,
+            "end": 648.32,
+            "text": " let us write the base case,"
+        },
+        {
+            "start": 648.32,
+            "end": 650.32,
+            "text": " if the root value is not given,"
+        },
+        {
+            "start": 650.32,
+            "end": 651.32,
+            "text": " if it is not given,"
+        },
+        {
+            "start": 651.32,
+            "end": 652.32,
+            "text": " then in that case,"
+        },
+        {
+            "start": 652.32,
+            "end": 654.32,
+            "text": " we are also going to return a null value."
+        },
+        {
+            "start": 654.32,
+            "end": 655.32,
+            "text": " So, first of all,"
+        },
+        {
+            "start": 655.32,
+            "end": 657.32,
+            "text": " we will check the first condition."
+        },
+        {
+            "start": 657.32,
+            "end": 659.32,
+            "text": " If the root value is greater than,"
+        },
+        {
+            "start": 659.32,
+            "end": 661.32,
+            "text": " P's value,"
+        },
+        {
+            "start": 661.32,
+            "end": 663.32,
+            "text": " and root value,"
+        },
+        {
+            "start": 663.32,
+            "end": 664.32,
+            "text": " is greater than,"
+        },
+        {
+            "start": 664.32,
+            "end": 666.32,
+            "text": " Q's value."
+        },
+        {
+            "start": 666.32,
+            "end": 667.32,
+            "text": " In that case,"
+        },
+        {
+            "start": 667.32,
+            "end": 669.32,
+            "text": " we are going to return,"
+        },
+        {
+            "start": 669.32,
+            "end": 671.32,
+            "text": " whatever will be the answer"
+        },
+        {
+            "start": 671.32,
+            "end": 673.32,
+            "text": " from the left sub-tree call."
+        },
+        {
+            "start": 673.32,
+            "end": 675.32,
+            "text": " So, here, we will pass the root of the left sub-tree,"
+        },
+        {
+            "start": 675.32,
+            "end": 677.32,
+            "text": " P pass, and Q pass."
+        },
+        {
+            "start": 677.32,
+            "end": 679.32,
+            "text": " The same conditions we will write,"
+        },
+        {
+            "start": 679.32,
+            "end": 681.32,
+            "text": " are not for the right sub-tree."
+        },
+        {
+            "start": 681.32,
+            "end": 683.32,
+            "text": " So, if the root value becomes less than,"
+        },
+        {
+            "start": 683.32,
+            "end": 684.32,
+            "text": " P's value,"
+        },
+        {
+            "start": 684.32,
+            "end": 685.32,
+            "text": " and becomes less than,"
+        },
+        {
+            "start": 685.32,
+            "end": 686.32,
+            "text": " Q's value,"
+        },
+        {
+            "start": 686.32,
+            "end": 687.32,
+            "text": " then in that case,"
+        },
+        {
+            "start": 687.32,
+            "end": 690.32,
+            "text": " this is the condition for the left sub-tree,"
+        },
+        {
+            "start": 690.32,
+            "end": 693.32,
+            "text": " and this is the condition for the answer being present"
+        },
+        {
+            "start": 693.32,
+            "end": 695.32,
+            "text": " in the right sub-tree."
+        },
+        {
+            "start": 695.32,
+            "end": 697.32,
+            "text": " So, here, we will return,"
+        },
+        {
+            "start": 697.32,
+            "end": 700.32,
+            "text": " lowest common insister,"
+        },
+        {
+            "start": 700.32,
+            "end": 704.32,
+            "text": " which will exist in the right sub-tree for P and Q."
+        },
+        {
+            "start": 704.32,
+            "end": 706.32,
+            "text": " Otherwise, our else's case,"
+        },
+        {
+            "start": 706.32,
+            "end": 708.32,
+            "text": " that the lowest common insister,"
+        },
+        {
+            "start": 708.32,
+            "end": 710.32,
+            "text": " that the root node will exist in that case,"
+        },
+        {
+            "start": 710.32,
+            "end": 712.32,
+            "text": " we will return the root code."
+        },
+        {
+            "start": 712.32,
+            "end": 714.32,
+            "text": " This is the overall logic,"
+        },
+        {
+            "start": 714.32,
+            "end": 716.32,
+            "text": " which we can solve on our own,"
+        },
+        {
+            "start": 716.32,
+            "end": 718.32,
+            "text": " let us run the code,"
+        },
+        {
+            "start": 718.32,
+            "end": 720.32,
+            "text": " and submit it."
+        },
+        {
+            "start": 720.32,
+            "end": 722.32,
+            "text": " So, this is how we solve the problem of finding"
+        },
+        {
+            "start": 722.32,
+            "end": 725.32,
+            "text": " the lowest common insister in a binary search tree."
+        },
+        {
+            "start": 725.32,
+            "end": 727.32,
+            "text": " Now, if you have successfully completed today's lecture,"
+        },
+        {
+            "start": 727.32,
+            "end": 729.32,
+            "text": " you can mark attendance down in the comments."
+        },
+        {
+            "start": 729.32,
+            "end": 731.32,
+            "text": " Let me repeat this."
+        },
+        {
+            "start": 731.32,
+            "end": 733.32,
+            "text": " The second,"
+        },
+        {
+            "start": 733.32,
+            "end": 735.32,
+            "text": " the lowest common insister,"
+        },
+        {
+            "start": 735.32,
+            "end": 737.32,
+            "text": " which is covered in binary trees,"
+        },
+        {
+            "start": 737.32,
+            "end": 739.32,
+            "text": " is the important question,"
+        },
+        {
+            "start": 739.32,
+            "end": 741.32,
+            "text": " which we should solve with this."
+        },
+        {
+            "start": 741.32,
+            "end": 743.32,
+            "text": " You can also share your progress with me on Twitter,"
+        },
+        {
+            "start": 743.32,
+            "end": 745.32,
+            "text": " which will be available in the description box."
+        },
+        {
+            "start": 745.32,
+            "end": 747.32,
+            "text": " Today, we will meet in the next lecture,"
+        },
+        {
+            "start": 747.32,
+            "end": 749.32,
+            "text": " and keep learning, and keep exploring."
+        }
+    ]
+}

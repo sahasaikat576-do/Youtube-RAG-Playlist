@@ -1,0 +1,2293 @@
+{
+    "video_id": "iZBXd-vjHUA",
+    "title": "Floyd Warshall Algorithm | All Pairs Shortest Path in Graph",
+    "language": "hi",
+    "text": " Hi, everyone. In Realtime is a complete DSC series and today we are going to learn about an important graph algorithm which is called Floyd Warshall algorithm. Now if we want to ask some of you about DSC, then we will get the help of those players. Also, there is a link for a company-wise DSC sheet in the description box. So let's talk about the algorithm. Floyd Warshall algorithm, we use to find out the shortest distance between every pair of vertices. We use this as a weighted graph. Basically, the shortest distance is logic. That sentence will be made when we have some weight in our graph. For example, we have taken this graph. If we want to take 3-thousand shortest distance from this graph, then we will take 1-thousand shortest distance from this path. 2-thousand-alternative path will be this. And the 3-thousand-alternative path is this. Definitely, this is the shortest distance which is 4 plus 2, 6 plus 3-9. So, take 0-thousand-alternative path from this point to 3-thousand shortest distance and that is equal to 9. So, Floyd Warshall helps us to so that we can calculate the shortest distance of every single pair of vertices. Floyd Warshall algorithm is actually a dynamic programming based algorithm. We can use this for our undirected graphs. We can use this algorithm for our directed graphs. If we use this algorithm as our weight negative or as our weight positive, we can use both cases for that. So, even if we have any graph of the same way, which can apply the shortest distance logic, then we can use our Floyd Warshall algorithm. In the same case, we can use Floyd Warshall algorithm. And that is the case of negative weighted cycles. We have already discussed the concept of negative weighted cycles. When we discussed our Bellman-Fodal algorithm. But in the case of negative weighted cycles, we can't use Floyd Warshall algorithm as well. Because whenever we have a negative weighted cycle, we can't make the shortest distance sense. What is the negative weighted cycle? Let's suppose we have node 1, node 2, and this is the cycle of this way. And this cycle is the overall weight of this cycle. Like here, minus 1, minus 2, minus 5. So, we will reverse this cycle again and again and again, the total weight or the total distance will go to a more negative state. So, here, we can use the graphs and the negative cycles that are being made there. We cannot calculate the shortest distance. So, in this graph, we cannot use Floyd Warshall algorithm. Now, the concept of the shortest distance is already discussed. We have discussed the first two algorithms. First is the Dijkstra's algorithm. We used the shortest distance calculation from a single source to all the destinations. That means, within our graph, if we want to calculate the shortest distance from one node to the rest of the nodes, and the edges of the graph are positive weighted. So, here, we used the Dijkstra's algorithm. After that, we discussed the Bellman-Fodil algorithm where we also worked on the same thing that if we want to calculate the shortest distance from one node to the rest of the nodes, but this time, we can calculate the distance for the shortest distance. We used the Bellman-Fodil there. Now, in the Dijkstra's and Bellman-Fodil, we were talking about the single node in the shortest distance. But, in Floyd Warshall, we want to calculate every single pair of vertices of the single node of the node of the node. So, basically, whenever we have a graph with a single node, where we want to calculate the shortest distance for all possible pair of vertices in a graph, then we have to use the Floyd Warshall algorithm. So, Floyd Warshall algorithm is our dynamic programming based algorithm. Now, in-depth programming, we will start a series in a few days. So, in this month, we will also start with dynamic programming and we will also end up with dynamic programming which is the entire series of graph. So, in the Floyd Warshall algorithm, basically, the core logic of the algorithm is that, suppose, we have a-C-Laker B-Tuck. So, A-C-Laker B-Tuck, A-C-B-Tuck, if we want to find the shortest path. So, one of the two is the direct path. It can be said that this is the distance of the 10th, or 10th, or 10th, or 10th. So, in Floyd Warshall, we say that does this path exist in the indirect path? Which is the intermediate vertex through this. This is the number of vertices through this. So, the one in which we have a node, or two nodes, or three nodes, this is the direct path of this node, which is the shorter path. This path is the distance of this path. So, we compare the direct and indirect paths and the shorter path in which we will be is going to be our final answer. So, definitely, this is the shorter path. So, we will say that A-C-Laker B-Tuck, the shortest path, is the minimum distance, or shortest distance, is equal to three. So, in this way, we find the shortest distance. And this step, in which we compare the direct path and the indirect path, and finally, we pick the shortest path. We say this step, our edge relaxation step. We have discussed the first graph algorithms in the edge relaxation step. There is no fancy term, just to compare the direct and indirect paths and to pick the minimum. And this edge relaxation is something that we perform for every pair of vertices for all possible paths. Now, let's discuss the flowed watch. So, we are going to take this example to understand the flowed watch. This is a directed graph, this is definitely a weighted graph, in which there is a weight in which there is a weight. So, the shortest distance will be the distance. So, what do you do first in the flowed watch? We create a distance matrix. We create a distance matrix of size V cross V cross. Here, what is the value of V here? The value of V is equal to 4. We have 4 vertices. So, here, we will create a distance matrix, which will have 4 rows and 4 columns. So, this is our distance matrix. Now, we initialize some values within this matrix. We know that every node will always be the distance of the node, which is the distance from me to the one. So, the distance is going to be 0, the shortest distance. The distance from 2 to the power of the two is the shortest distance will be 0. So, first of all, we take all the nodes from the node to the distances of the node. So, the distance from 0 to the power of the two is 0, and the distance from 1 to the power of the one. Basically, the distance matrix is in this, we are saying that the distance of I comma J, this is represented by the value of the shortest distance from vertex I to J. From I to J, we are storing the shortest distance from the node to the power of the one. So, the value of the node is stored. So, we initialize the distance matrix in the first row. We will store the direct path. So, we know that the distance from 0 to 1 is the direct path of the node. So, we will store the same distance from the node to the power of the one. So, we will store the direct path in the first row. So, for 0, we have the distance from 1 to the power of the one. 0 to 2 to the power of the one. This is not exactly the shortest distance, but the direct path. 1 to 2 to the power of the two is the equal. 1 to 3 to the power of the two is the equal of 8. Similarly, 2 to 3 to the power of the two is the equal of 3. And 3 to the power of the two is the same. So, all these are our direct paths. And, we will store all the values in the infinity. So, I am going to call all of these values as infinity. So, in the beginning, we initialize the distance matrix. Now, we do not know any shortest distance. We only know that from 1 node to 0, the distance is the direct path. So, the flowed virtual algorithm is actually one of the easiest graph algorithm to remember. Basically, in the flowed virtual, we have to store 3 loops. First loop is for k equals 0 to v. Then, in the second loop, we take the value of i into the second loop. And, in the third loop, we take j into the value of j into the zero. So, we have 3 variables. k, i and j. We will explain these 3 variables now. And, in these 3 loops, these are our nested loops. This is the nested loop. In these 3 loops, we perform our edge relaxation. We compare edge relaxation and indirect paths. Basically, we say that distance of i, j will be equal to minimum of. We had said that, a, or in fact, we take the i, or j to the point of the path. Or, in the middle of i and j, we can see that in some k vertex, we compare our direct path to our indirect path. So, what is the direct path? The direct path is basically, let's bring it here. The direct path is basically, distance of i, j is our direct path. So, what is the distance of i, j, and indirect path? The indirect path will be, i, j, and distance of i, plus k, j. So, the indirect path will be, distance of i, j, plus distance of k, j. And, both of them, the minimum value of the distance of i, j will be our final distance from i, j. We say this, our edge relaxation step. And, this is actually very logical. As such, I don't think we will doubt what we wrote for this logical. Basically, we are saying that, one, already distance of i, j, is our direct path. The other, we are travelling through the path of k vertex. So, the two, all the shorter distances of i, j, are our final distance from i, j. And, this step, we have to perform this, for our ING. And, this is our entire algorithm. This is entire Floyd Wartial algorithm. This is completely logic. We have to put in 3 loops. We will analyze all k for all k as an intermediate stop. We will analyze all i for all k, j for all k. And, these loops, these are in the same order. Outer loop will always be k. Second loop will never be k. Third loop will never be k. We cannot change this i and j. But, the outer loop Floyd Wartial algorithm will always be k. We will always represent k. We will never represent i, j, j. And, that is because this is our dynamic programming based algorithm. The outer loop logic, we will discuss it in a short time. But, this is the entire logic of Floyd Wartial. Now, we apply this logic again to our graph. Basically, first of all, we will start k equal to zero. Let us suppose, first of all, we have traversed for k equal to zero. Let us minimize this to zero. And, our main formula is, we will copy it once and get it back. So, this is our main formula, which we have to apply repeatedly. Now, when we have the k value of zero here, and the k is zero, if we keep the zero, we know all i, j. i, j, values, which we have, which we have, which we have, which we have, which we have, which we have, which we have, all infinity values. So, in these values, each of these values will be infinity, then, we will never be smaller. Which means, if we are checking for a k value in our matrix, then we will not have any change. So, k is equal to zero, in our matrix, we are going to get no change. You can pause here, and you can try to dry run for each and every step here. But, we will not dry run for a k, j, j, j. Because, in that, it will take a lot of time. But, I am simply telling you, because whenever there is a zero, this is the whole of the whole, and there are only infinity values. So, we will not have any change. Then, if we are doing the second reversal, which will have k value 1. So, for the k value 1, the first change will come, when our i value is equal to zero, and j value is equal to 3. Basically, if we see zero, 3, then the value of this is infinity. Which means, from zero to three, no direct path exists. So, what we will do is, k is equal to 1, and we will take an indirect path. So, for zero, 3, what is the value of the distance ij? The value of this is also infinity k. And, if we talk about indirect path, then this will be zero, 1. Zero, 1 means, we have value here, 4. So, this will be equal to 4. Here, 1, 3. So, k value 1 will come, j value 3 will come. So, 1, 3 means, this value 8. So, here we will come, we have value 8, which means 12. So, definitely, if we compare infinity and 12, then we will have final answer, which will come out of 12. So, here instead of infinity, let's remove this. Instead of infinity, we are going to get value 12. Now, what we have done logically? We have done this logically, that we have compared zero to three, we have compared five. We have not done three to three, so, here we had infinity. But, we explored indirect path through k equal to 1. Where, zero to 1 was 4, and 1 to 3 was 8. So, 4 and 8, when we added both the total path length becomes equal to 12. Because, we have given the infinity to 12, so, we have updated it here. And, the same thing, we are basically doing all of the same thing in the algorithm. The second thing that we have added, in fact, it will be the first one. That will be for i equal zero and j equal to 2. This one has already been changed. In this case, if we look at the distance of zero to two to the direct, then, the distance of zero to two to the direct is now 11. So, zero to two to the direct distance is currently 11, which is the shortest distance. So, this value is our 11th equal. In direct distance, see, via 1, so, via 1, the indirect distance will be that is this. This means, in indirect distance, we are going from zero to 1 and then from 1 to 2. From zero to 1, what distance is 4? From zero to 1, direct distance 4, which is written here, plus 1 to 2 to the direct distance, what is that equal to 2? So, 1 to 2 to the direct distance is equal to 2. This becomes equal to 6. So, this value is smaller as compared to the direct distance. So, in this direct distance, we will perform this relaxation. So, we have an indirect path, which is shorter path. So, here, we are going to update 11 and then from zero to two to the shortest distance, we are going to do equal to 6. Other steps, I am not discussing, because in other cases, our value will not be changed. Then, we have our third iteration, which is k equal to 2. k is equal to 2, in other cases, we have our first change, where will we come? i is equal to 0 and j is equal to 3. So, i is equal to 0 and 3 in the case of three values. Now, what is the shortest distance? If we keep i's value 0 and j's value 3, then the shortest distance currently is equal to 12, which is which distance? This is our distance. Now, we will calculate the alternate distance. We will see the alternate path, via this vertex 2. What will be the path? The path will be our equal path. Basically, we will see that, from zero to two, the shortest distance is equal to 2. So, from zero to two, the shortest distance is 6. From zero to three, the shortest distance is equal to 3. So, plus 3. Basically, from here, the distance is 6. From zero to three, the total distance is 9. The first distance, that is 12, but the shorter path is equal to 9. So, we are going to update this value to 9. So, here, we will have 12 and we are going to get value 9 as the shorter distance. The second change will be equal to i equals 1 and j equals 3. What will be the case of 1, 3? If we look at the shortest distance, then for 1, 3, the shortest distance currently is equal to 8. So, 1, 3 is going to be a direct path, which is 8. But if we look at the distance of 2, then this path is already with us. But if we explore this path, then we will see that, 2 plus 3, a shorter distance will come out, which is equal to 5. So, definitely, here, the answer to this path will be equal to value 5. So, after removing this 8, we have a shorter distance, which is equal to 5. Other values will be infinity, because there is no distance from 1 to zero. If we start from 1, we cannot reach until we need it, because in this graph, there is no direct and indirect path that exists from 1 to zero. Similarly, we cannot reach from 3 to 1. We cannot reach from 3 to 1, which is not the same as the outgoing edge. That is why the distance is infinity. Our fourth iteration will come for k is equal to 3. But in that case, we cannot reach from 3 to 1, so we will not perform any action. And finally, we will have the shortest distances for this particular graph. Those are going to be these distances. So, we simply have to dry out these distances. And this process is the entire process of the edge relaxation process. It is the entire pair of i, j, which is going to be the intermediate vertex. In our way, the alternate path is the vertex. Now, whenever we perform the Floyd Marshall algorithm, we already talked about this is a dynamic programming based algorithm. We will be able to understand this intuitively when we have already done the dynamic programming. Because we use the DP tabulation, which basically we are saying that we are calculating our distance of i, j. It means that we are not just seeing the distance of i, j. It means that we are seeing the distance of i, j, when we have done the intermediate vertices. So, basically, in the Floyd Marshall algorithm, the variable that controls our dynamic programming logic, that is this k variable. That is why in our algorithm, the outer loop is always called k variable. We cannot change the algorithm in this way that the i-value will come and the k-value will come. If we do the algorithm in this way, then it is not going to work. So, the algorithm will always remain like this because this is dynamic programming tabulation logic, which is following. And if we want to do more deep dive in this algorithm, then we will not do anything else. We will see the dynamic programming that will come and we will understand completely what is the way we work here. But this is basically the core logic of dynamic programming, which we just need to remember, that we are performing edge relaxation, which means that we are doing this direct path for all possible pair of vertices. And that is what is shorter than that, we store the final distance inside. So, in this way, our algorithm works. If we talk about its time-gumlicity, then the time-gumlicity of this algorithm is big of vq. This time-gumlicity is this is worse as compared to dixtras and bellwind-phodel-gurdom. So, this is why if we have a question of such a graph, which we have to remove from one node from the shortest distance. Then we will have to use the bellwind-phodel-gurdom as well. But this is the question that we have to remove all the shortest distance of pairs. So, we have to use the Floyd-Warshal here. So, this is why we calculate all the distances within this time-gumlicity. So, let's convert the pseudo-code into actual C-pluses code. For the code of Floyd-Warshal, I have already created this graph class. In this graph class, I have created an adjacency matrix, which we will store all the edges within us. We have a graph that is initialized with v-vortices. It is an ad-edge-name function, which we are storing all the edges along with their weight. In this way, I have created the same graph that we have already made. And this is the function that we have to complete. Now, in this function, I have taken up the infinity code as this value, which is 1e9. 1e9 basically means that we are taking 1 billion values. So, 1 billion basically represents our infinity value in our code. So, whenever we have to show infinity, we will take this value. So, here, what exactly do we have to do? First of all, we will create our distance matrix. So, the distance matrix is to create a vector of integer, which we call our distance. And we will initialize it with v-values. And we will initialize the vector of integer values, where we are initially marking all the values as infinity. So, in the beginning, we have all the matrix-infinity values. After that, we will store our distance of i to i. So, for integer i equals i less than v, i plus plus. We know that the distance of i to i is always equal to i. So, the same vertex is equal to the direct path from the same vertex. Plus, the distance we have already had here is the edges of the store. Let us see them once. For integer u equals 0, u less than v. u plus plus. We will take all the neighbors for we have the edge value, edge of adjacency list of u. Now, our adjacency list is stored pair. The first value is the neighbor and the second value is the weight. So, if we want to say integer v, that is going to be edge dot first. If we want to say integer v, that is going to be edge dot second. So, we know that the distance of u, v is equal to the weight value. Now, these two steps are the extra steps, because I have represented some of the graphs in this way. But if we have such a question, which already has given our graph in this form. So, in this case, we can skip both the steps. So, a lot of graph algorithms, they also depend on the way we have structured our graph. So, many times, if we look at the code on line, then these two steps are now, because graph has been represented in some other way. So, in this way, we have initialized our distance matrix. Now, we will write our core logic. So, core logic basically is that we take an integer k equals 0, k less than v, k plus plus. So, after that, our integer i equals 0, i less than v, i plus plus, and j equals 0, j less than v, j plus plus. And, we will perform edge relaxation, which is basically distance of i, j will be equal to minimum of direct distance, which is i, j versus indirect distance, distance of i to k plus distance of k to j. Or, we can shift this to the next line. So, this direct distance and this indirect distance, we will compare these two. After that, after our entire logic will be finished, then let's print the shortest distances. All these distances will be calculated from this logic. So, we can directly print the integer i equals 0, i less than p, i plus plus, j equals 0, j less than v. And, we will print the first thing, that if our distance of i, j value is equal to infinity, in this case, I am just going to see out infinity with some space. And, we will just directly see out whatever is the distance of i, j with some space. And, after each line, let's also give an end of line. So, in this way, we will have all the shortest distances. So, we will recap, we did not do anything in the algorithm, all initial distance values are initialized, which is the direct path, and the path of the vertex is the same. And, after that, our core logic is done, then we are printing all of the distances. So, we are already calling the Floyd Warshall, let's print this out. So, we have this matrix print from this way. And, we compare it to our dry run, we are getting the same values, same values we have dry run, and this same values we have here are printed. Also, we use Floyd Warshall to track our negative weighted cycles. Like, if we want to check that our graph does not exist in the negative weighted cycle, then whatever Floyd Warshall algorithm is, we can write a loop, in which we can do what? Basically, in Floyd Warshall, we know that our distance of i, i is the same. That should always remain zero, because logically, we should always have the same distance of i but, when we run Floyd Warshall, and if we have a negative weighted cycle, which does not exist, because the negative weighted cycle is where there is no logic of our shortest distance. So, when we have a negative weighted cycle, when we have a negative weighted cycle, then we can write a check in the last, to do what? To basically check for negative weighted cycles. So, i less than v i plus plus, if we also know that distance of i, i is less than zero, in this case, we can see out, there was a negative weighted cycle that exists in the graph. Now, for now, in our graph, there is no negative weighted cycle. So, if i run this, this line will not be printed, because there is no cycle. But, if we change the graph, and take this cycle, for example, in our graph, let's make a change. What we will change? We will reverse this edge, let me just reverse this edge, and reverse this edge, if i make this minus 8, then what will happen? This will be a negative weighted cycle, in which the total of this cycle will be sum, this cycle will be sum, 2 plus 3 minus 8, which is equal to minus 3. If we change this, where 1 to 3 is the place, now we have 3 to 1 to the edge, which is the minus 8. Let's save it, clear, and run the code again. So, we have a print here, negative weighted cycle exists. Here, we can just simply break, if we get this cycle once, there is a negative weighted cycle that exists, because of which, the shortest distance concept, will not be made by this particular graph. So, in this way, our Floyd-Warshal algorithm works, so, I hope that, till now, we have the logic of the algorithm, which is very good, I will understand, we will understand multiple use cases, and definitely, since we will see the lectures of the dynamic programming, this algorithm's nuanced logic, nuanced concept, we will understand, better, better, so, I hope that we have successfully completed today's lecture, you can mark your tenets down in the comments. This way, we can also share a progress with me on Twitter, which will be in the description box, in which we will get the next lecture. So, till then, keep learning and keep practicing.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 1.7,
+            "text": " Hi, everyone. In Realtime is a complete DSC series"
+        },
+        {
+            "start": 1.7,
+            "end": 4.2,
+            "text": " and today we are going to learn about an important graph algorithm"
+        },
+        {
+            "start": 4.2,
+            "end": 6.1000000000000005,
+            "text": " which is called Floyd Warshall algorithm."
+        },
+        {
+            "start": 6.4,
+            "end": 8.5,
+            "text": " Now if we want to ask some of you about DSC,"
+        },
+        {
+            "start": 8.5,
+            "end": 10.5,
+            "text": " then we will get the help of those players."
+        },
+        {
+            "start": 10.700000000000001,
+            "end": 13.6,
+            "text": " Also, there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 13.9,
+            "end": 15.4,
+            "text": " So let's talk about the algorithm."
+        },
+        {
+            "start": 15.700000000000001,
+            "end": 16.9,
+            "text": " Floyd Warshall algorithm,"
+        },
+        {
+            "start": 16.9,
+            "end": 19.900000000000002,
+            "text": " we use to find out the shortest distance"
+        },
+        {
+            "start": 19.900000000000002,
+            "end": 22.1,
+            "text": " between every pair of vertices."
+        },
+        {
+            "start": 22.6,
+            "end": 24.7,
+            "text": " We use this as a weighted graph."
+        },
+        {
+            "start": 25.1,
+            "end": 27.3,
+            "text": " Basically, the shortest distance is logic."
+        },
+        {
+            "start": 27.3,
+            "end": 30.8,
+            "text": " That sentence will be made when we have some weight in our graph."
+        },
+        {
+            "start": 31.1,
+            "end": 33.0,
+            "text": " For example, we have taken this graph."
+        },
+        {
+            "start": 33.3,
+            "end": 37.8,
+            "text": " If we want to take 3-thousand shortest distance from this graph,"
+        },
+        {
+            "start": 38.1,
+            "end": 41.1,
+            "text": " then we will take 1-thousand shortest distance from this path."
+        },
+        {
+            "start": 41.3,
+            "end": 43.1,
+            "text": " 2-thousand-alternative path will be this."
+        },
+        {
+            "start": 43.1,
+            "end": 44.900000000000006,
+            "text": " And the 3-thousand-alternative path is this."
+        },
+        {
+            "start": 45.2,
+            "end": 48.2,
+            "text": " Definitely, this is the shortest distance which is 4 plus 2,"
+        },
+        {
+            "start": 48.400000000000006,
+            "end": 49.7,
+            "text": " 6 plus 3-9."
+        },
+        {
+            "start": 50.0,
+            "end": 53.0,
+            "text": " So, take 0-thousand-alternative path from this point to 3-thousand shortest distance"
+        },
+        {
+            "start": 53.0,
+            "end": 53.900000000000006,
+            "text": " and that is equal to 9."
+        },
+        {
+            "start": 54.0,
+            "end": 55.9,
+            "text": " So, Floyd Warshall helps us to"
+        },
+        {
+            "start": 55.9,
+            "end": 60.1,
+            "text": " so that we can calculate the shortest distance of every single pair of vertices."
+        },
+        {
+            "start": 60.6,
+            "end": 64.4,
+            "text": " Floyd Warshall algorithm is actually a dynamic programming based algorithm."
+        },
+        {
+            "start": 64.7,
+            "end": 69.2,
+            "text": " We can use this for our undirected graphs."
+        },
+        {
+            "start": 69.5,
+            "end": 73.4,
+            "text": " We can use this algorithm for our directed graphs."
+        },
+        {
+            "start": 73.6,
+            "end": 78.6,
+            "text": " If we use this algorithm as our weight negative or as our weight positive,"
+        },
+        {
+            "start": 78.6,
+            "end": 80.6,
+            "text": " we can use both cases for that."
+        },
+        {
+            "start": 80.6,
+            "end": 83.1,
+            "text": " So, even if we have any graph of the same way,"
+        },
+        {
+            "start": 83.1,
+            "end": 86.3,
+            "text": " which can apply the shortest distance logic,"
+        },
+        {
+            "start": 86.6,
+            "end": 89.3,
+            "text": " then we can use our Floyd Warshall algorithm."
+        },
+        {
+            "start": 89.8,
+            "end": 92.8,
+            "text": " In the same case, we can use Floyd Warshall algorithm."
+        },
+        {
+            "start": 93.1,
+            "end": 98.8,
+            "text": " And that is the case of negative weighted cycles."
+        },
+        {
+            "start": 99.19999999999999,
+            "end": 102.5,
+            "text": " We have already discussed the concept of negative weighted cycles."
+        },
+        {
+            "start": 102.8,
+            "end": 105.0,
+            "text": " When we discussed our Bellman-Fodal algorithm."
+        },
+        {
+            "start": 105.5,
+            "end": 107.3,
+            "text": " But in the case of negative weighted cycles,"
+        },
+        {
+            "start": 107.3,
+            "end": 110.8,
+            "text": " we can't use Floyd Warshall algorithm as well."
+        },
+        {
+            "start": 110.8,
+            "end": 114.0,
+            "text": " Because whenever we have a negative weighted cycle,"
+        },
+        {
+            "start": 114.0,
+            "end": 116.5,
+            "text": " we can't make the shortest distance sense."
+        },
+        {
+            "start": 116.8,
+            "end": 118.5,
+            "text": " What is the negative weighted cycle?"
+        },
+        {
+            "start": 118.5,
+            "end": 122.0,
+            "text": " Let's suppose we have node 1, node 2,"
+        },
+        {
+            "start": 122.0,
+            "end": 124.0,
+            "text": " and this is the cycle of this way."
+        },
+        {
+            "start": 124.0,
+            "end": 127.0,
+            "text": " And this cycle is the overall weight of this cycle."
+        },
+        {
+            "start": 127.0,
+            "end": 130.7,
+            "text": " Like here, minus 1, minus 2, minus 5."
+        },
+        {
+            "start": 130.7,
+            "end": 134.0,
+            "text": " So, we will reverse this cycle again and again"
+        },
+        {
+            "start": 134.0,
+            "end": 137.0,
+            "text": " and again, the total weight or the total distance"
+        },
+        {
+            "start": 137.0,
+            "end": 139.5,
+            "text": " will go to a more negative state."
+        },
+        {
+            "start": 139.5,
+            "end": 141.0,
+            "text": " So, here, we can use the graphs"
+        },
+        {
+            "start": 141.0,
+            "end": 143.5,
+            "text": " and the negative cycles that are being made there."
+        },
+        {
+            "start": 143.5,
+            "end": 146.0,
+            "text": " We cannot calculate the shortest distance."
+        },
+        {
+            "start": 146.5,
+            "end": 149.5,
+            "text": " So, in this graph, we cannot use Floyd Warshall algorithm."
+        },
+        {
+            "start": 150.0,
+            "end": 153.5,
+            "text": " Now, the concept of the shortest distance is already discussed."
+        },
+        {
+            "start": 153.5,
+            "end": 155.5,
+            "text": " We have discussed the first two algorithms."
+        },
+        {
+            "start": 155.5,
+            "end": 157.5,
+            "text": " First is the Dijkstra's algorithm."
+        },
+        {
+            "start": 158.0,
+            "end": 160.5,
+            "text": " We used the shortest distance calculation"
+        },
+        {
+            "start": 161.0,
+            "end": 165.5,
+            "text": " from a single source to all the destinations."
+        },
+        {
+            "start": 165.5,
+            "end": 167.0,
+            "text": " That means, within our graph,"
+        },
+        {
+            "start": 167.0,
+            "end": 170.0,
+            "text": " if we want to calculate the shortest distance"
+        },
+        {
+            "start": 170.0,
+            "end": 172.0,
+            "text": " from one node to the rest of the nodes,"
+        },
+        {
+            "start": 172.0,
+            "end": 174.0,
+            "text": " and the edges of the graph are positive weighted."
+        },
+        {
+            "start": 174.0,
+            "end": 176.0,
+            "text": " So, here, we used the Dijkstra's algorithm."
+        },
+        {
+            "start": 176.0,
+            "end": 179.0,
+            "text": " After that, we discussed the Bellman-Fodil algorithm"
+        },
+        {
+            "start": 179.0,
+            "end": 181.0,
+            "text": " where we also worked on the same thing"
+        },
+        {
+            "start": 181.0,
+            "end": 184.0,
+            "text": " that if we want to calculate the shortest distance"
+        },
+        {
+            "start": 184.0,
+            "end": 186.0,
+            "text": " from one node to the rest of the nodes,"
+        },
+        {
+            "start": 186.0,
+            "end": 189.0,
+            "text": " but this time, we can calculate the distance"
+        },
+        {
+            "start": 189.0,
+            "end": 190.5,
+            "text": " for the shortest distance."
+        },
+        {
+            "start": 190.5,
+            "end": 192.5,
+            "text": " We used the Bellman-Fodil there."
+        },
+        {
+            "start": 193.5,
+            "end": 195.5,
+            "text": " Now, in the Dijkstra's and Bellman-Fodil,"
+        },
+        {
+            "start": 195.5,
+            "end": 197.0,
+            "text": " we were talking about the single node"
+        },
+        {
+            "start": 197.0,
+            "end": 198.5,
+            "text": " in the shortest distance."
+        },
+        {
+            "start": 198.5,
+            "end": 200.0,
+            "text": " But, in Floyd Warshall,"
+        },
+        {
+            "start": 200.0,
+            "end": 204.0,
+            "text": " we want to calculate every single pair of vertices"
+        },
+        {
+            "start": 204.0,
+            "end": 206.5,
+            "text": " of the single node of the node of the node."
+        },
+        {
+            "start": 206.5,
+            "end": 208.5,
+            "text": " So, basically, whenever we have a graph"
+        },
+        {
+            "start": 208.5,
+            "end": 210.0,
+            "text": " with a single node,"
+        },
+        {
+            "start": 210.0,
+            "end": 212.5,
+            "text": " where we want to calculate the shortest distance"
+        },
+        {
+            "start": 212.5,
+            "end": 214.5,
+            "text": " for all possible pair of vertices in a graph,"
+        },
+        {
+            "start": 214.5,
+            "end": 218.0,
+            "text": " then we have to use the Floyd Warshall algorithm."
+        },
+        {
+            "start": 218.0,
+            "end": 221.5,
+            "text": " So, Floyd Warshall algorithm is our dynamic programming based algorithm."
+        },
+        {
+            "start": 221.5,
+            "end": 224.5,
+            "text": " Now, in-depth programming, we will start a series"
+        },
+        {
+            "start": 224.5,
+            "end": 225.5,
+            "text": " in a few days."
+        },
+        {
+            "start": 225.5,
+            "end": 228.5,
+            "text": " So, in this month, we will also start with dynamic programming"
+        },
+        {
+            "start": 228.5,
+            "end": 230.5,
+            "text": " and we will also end up with dynamic programming"
+        },
+        {
+            "start": 230.5,
+            "end": 232.5,
+            "text": " which is the entire series of graph."
+        },
+        {
+            "start": 232.5,
+            "end": 234.5,
+            "text": " So, in the Floyd Warshall algorithm,"
+        },
+        {
+            "start": 234.5,
+            "end": 238.0,
+            "text": " basically, the core logic of the algorithm is"
+        },
+        {
+            "start": 238.0,
+            "end": 241.5,
+            "text": " that, suppose, we have a-C-Laker B-Tuck."
+        },
+        {
+            "start": 241.5,
+            "end": 244.0,
+            "text": " So, A-C-Laker B-Tuck,"
+        },
+        {
+            "start": 244.0,
+            "end": 246.5,
+            "text": " A-C-B-Tuck, if we want to find the shortest path."
+        },
+        {
+            "start": 246.5,
+            "end": 249.0,
+            "text": " So, one of the two is the direct path."
+        },
+        {
+            "start": 249.0,
+            "end": 251.0,
+            "text": " It can be said that this is the distance of the 10th,"
+        },
+        {
+            "start": 251.0,
+            "end": 253.0,
+            "text": " or 10th, or 10th, or 10th."
+        },
+        {
+            "start": 253.0,
+            "end": 255.0,
+            "text": " So, in Floyd Warshall, we say that"
+        },
+        {
+            "start": 255.0,
+            "end": 258.0,
+            "text": " does this path exist in the indirect path?"
+        },
+        {
+            "start": 258.0,
+            "end": 262.0,
+            "text": " Which is the intermediate vertex through this."
+        },
+        {
+            "start": 262.0,
+            "end": 264.0,
+            "text": " This is the number of vertices through this."
+        },
+        {
+            "start": 264.0,
+            "end": 265.0,
+            "text": " So, the one in which we have a node,"
+        },
+        {
+            "start": 265.0,
+            "end": 267.0,
+            "text": " or two nodes, or three nodes,"
+        },
+        {
+            "start": 267.0,
+            "end": 269.0,
+            "text": " this is the direct path of this node,"
+        },
+        {
+            "start": 269.0,
+            "end": 270.0,
+            "text": " which is the shorter path."
+        },
+        {
+            "start": 270.0,
+            "end": 273.0,
+            "text": " This path is the distance of this path."
+        },
+        {
+            "start": 273.0,
+            "end": 276.0,
+            "text": " So, we compare the direct and indirect paths"
+        },
+        {
+            "start": 276.0,
+            "end": 279.0,
+            "text": " and the shorter path in which we will be"
+        },
+        {
+            "start": 279.0,
+            "end": 280.5,
+            "text": " is going to be our final answer."
+        },
+        {
+            "start": 280.5,
+            "end": 282.5,
+            "text": " So, definitely, this is the shorter path."
+        },
+        {
+            "start": 282.5,
+            "end": 285.0,
+            "text": " So, we will say that A-C-Laker B-Tuck,"
+        },
+        {
+            "start": 285.0,
+            "end": 287.5,
+            "text": " the shortest path, is the minimum distance,"
+        },
+        {
+            "start": 287.5,
+            "end": 290.5,
+            "text": " or shortest distance, is equal to three."
+        },
+        {
+            "start": 290.5,
+            "end": 293.0,
+            "text": " So, in this way, we find the shortest distance."
+        },
+        {
+            "start": 293.0,
+            "end": 295.5,
+            "text": " And this step, in which we compare the direct path"
+        },
+        {
+            "start": 295.5,
+            "end": 296.5,
+            "text": " and the indirect path,"
+        },
+        {
+            "start": 296.5,
+            "end": 299.5,
+            "text": " and finally, we pick the shortest path."
+        },
+        {
+            "start": 299.5,
+            "end": 301.0,
+            "text": " We say this step,"
+        },
+        {
+            "start": 301.0,
+            "end": 303.5,
+            "text": " our edge relaxation step."
+        },
+        {
+            "start": 304.0,
+            "end": 307.5,
+            "text": " We have discussed the first graph algorithms in the edge relaxation step."
+        },
+        {
+            "start": 307.5,
+            "end": 309.5,
+            "text": " There is no fancy term,"
+        },
+        {
+            "start": 309.5,
+            "end": 312.5,
+            "text": " just to compare the direct and indirect paths"
+        },
+        {
+            "start": 312.5,
+            "end": 314.5,
+            "text": " and to pick the minimum."
+        },
+        {
+            "start": 314.5,
+            "end": 317.0,
+            "text": " And this edge relaxation is something that we perform"
+        },
+        {
+            "start": 317.0,
+            "end": 320.5,
+            "text": " for every pair of vertices for all possible paths."
+        },
+        {
+            "start": 320.5,
+            "end": 323.0,
+            "text": " Now, let's discuss the flowed watch."
+        },
+        {
+            "start": 323.0,
+            "end": 326.0,
+            "text": " So, we are going to take this example to understand the flowed watch."
+        },
+        {
+            "start": 326.0,
+            "end": 327.5,
+            "text": " This is a directed graph,"
+        },
+        {
+            "start": 327.5,
+            "end": 329.0,
+            "text": " this is definitely a weighted graph,"
+        },
+        {
+            "start": 329.0,
+            "end": 331.0,
+            "text": " in which there is a weight in which there is a weight."
+        },
+        {
+            "start": 331.0,
+            "end": 333.0,
+            "text": " So, the shortest distance will be the distance."
+        },
+        {
+            "start": 333.0,
+            "end": 336.0,
+            "text": " So, what do you do first in the flowed watch?"
+        },
+        {
+            "start": 336.0,
+            "end": 338.0,
+            "text": " We create a distance matrix."
+        },
+        {
+            "start": 338.0,
+            "end": 342.0,
+            "text": " We create a distance matrix of size V cross V cross."
+        },
+        {
+            "start": 342.0,
+            "end": 345.0,
+            "text": " Here, what is the value of V here?"
+        },
+        {
+            "start": 345.0,
+            "end": 346.0,
+            "text": " The value of V is equal to 4."
+        },
+        {
+            "start": 346.0,
+            "end": 347.5,
+            "text": " We have 4 vertices."
+        },
+        {
+            "start": 347.5,
+            "end": 351.0,
+            "text": " So, here, we will create a distance matrix,"
+        },
+        {
+            "start": 351.0,
+            "end": 354.5,
+            "text": " which will have 4 rows and 4 columns."
+        },
+        {
+            "start": 354.5,
+            "end": 356.5,
+            "text": " So, this is our distance matrix."
+        },
+        {
+            "start": 356.5,
+            "end": 359.0,
+            "text": " Now, we initialize some values within this matrix."
+        },
+        {
+            "start": 359.0,
+            "end": 363.0,
+            "text": " We know that every node will always be the distance of the node,"
+        },
+        {
+            "start": 363.0,
+            "end": 366.0,
+            "text": " which is the distance from me to the one."
+        },
+        {
+            "start": 366.0,
+            "end": 368.0,
+            "text": " So, the distance is going to be 0, the shortest distance."
+        },
+        {
+            "start": 368.0,
+            "end": 371.0,
+            "text": " The distance from 2 to the power of the two is the shortest distance will be 0."
+        },
+        {
+            "start": 371.0,
+            "end": 377.0,
+            "text": " So, first of all, we take all the nodes from the node to the distances of the node."
+        },
+        {
+            "start": 377.0,
+            "end": 379.0,
+            "text": " So, the distance from 0 to the power of the two is 0,"
+        },
+        {
+            "start": 379.0,
+            "end": 381.0,
+            "text": " and the distance from 1 to the power of the one."
+        },
+        {
+            "start": 381.0,
+            "end": 384.0,
+            "text": " Basically, the distance matrix is in this,"
+        },
+        {
+            "start": 384.0,
+            "end": 387.0,
+            "text": " we are saying that the distance of I comma J,"
+        },
+        {
+            "start": 387.0,
+            "end": 395.0,
+            "text": " this is represented by the value of the shortest distance from vertex I to J."
+        },
+        {
+            "start": 395.0,
+            "end": 400.0,
+            "text": " From I to J, we are storing the shortest distance from the node to the power of the one."
+        },
+        {
+            "start": 400.0,
+            "end": 402.0,
+            "text": " So, the value of the node is stored."
+        },
+        {
+            "start": 402.0,
+            "end": 405.0,
+            "text": " So, we initialize the distance matrix in the first row."
+        },
+        {
+            "start": 405.0,
+            "end": 407.0,
+            "text": " We will store the direct path."
+        },
+        {
+            "start": 407.0,
+            "end": 411.0,
+            "text": " So, we know that the distance from 0 to 1 is the direct path of the node."
+        },
+        {
+            "start": 411.0,
+            "end": 414.0,
+            "text": " So, we will store the same distance from the node to the power of the one."
+        },
+        {
+            "start": 414.0,
+            "end": 417.0,
+            "text": " So, we will store the direct path in the first row."
+        },
+        {
+            "start": 417.0,
+            "end": 421.0,
+            "text": " So, for 0, we have the distance from 1 to the power of the one."
+        },
+        {
+            "start": 421.0,
+            "end": 424.0,
+            "text": " 0 to 2 to the power of the one."
+        },
+        {
+            "start": 424.0,
+            "end": 427.0,
+            "text": " This is not exactly the shortest distance, but the direct path."
+        },
+        {
+            "start": 427.0,
+            "end": 430.0,
+            "text": " 1 to 2 to the power of the two is the equal."
+        },
+        {
+            "start": 430.0,
+            "end": 433.0,
+            "text": " 1 to 3 to the power of the two is the equal of 8."
+        },
+        {
+            "start": 433.0,
+            "end": 437.0,
+            "text": " Similarly, 2 to 3 to the power of the two is the equal of 3."
+        },
+        {
+            "start": 437.0,
+            "end": 440.0,
+            "text": " And 3 to the power of the two is the same."
+        },
+        {
+            "start": 440.0,
+            "end": 442.0,
+            "text": " So, all these are our direct paths."
+        },
+        {
+            "start": 442.0,
+            "end": 445.0,
+            "text": " And, we will store all the values in the infinity."
+        },
+        {
+            "start": 445.0,
+            "end": 450.0,
+            "text": " So, I am going to call all of these values as infinity."
+        },
+        {
+            "start": 450.0,
+            "end": 453.0,
+            "text": " So, in the beginning, we initialize the distance matrix."
+        },
+        {
+            "start": 453.0,
+            "end": 455.0,
+            "text": " Now, we do not know any shortest distance."
+        },
+        {
+            "start": 455.0,
+            "end": 459.0,
+            "text": " We only know that from 1 node to 0, the distance is the direct path."
+        },
+        {
+            "start": 459.0,
+            "end": 464.0,
+            "text": " So, the flowed virtual algorithm is actually one of the easiest graph algorithm to remember."
+        },
+        {
+            "start": 464.0,
+            "end": 467.0,
+            "text": " Basically, in the flowed virtual, we have to store 3 loops."
+        },
+        {
+            "start": 467.0,
+            "end": 472.0,
+            "text": " First loop is for k equals 0 to v."
+        },
+        {
+            "start": 472.0,
+            "end": 477.0,
+            "text": " Then, in the second loop, we take the value of i into the second loop."
+        },
+        {
+            "start": 477.0,
+            "end": 482.0,
+            "text": " And, in the third loop, we take j into the value of j into the zero."
+        },
+        {
+            "start": 482.0,
+            "end": 484.0,
+            "text": " So, we have 3 variables."
+        },
+        {
+            "start": 484.0,
+            "end": 487.0,
+            "text": " k, i and j."
+        },
+        {
+            "start": 487.0,
+            "end": 490.0,
+            "text": " We will explain these 3 variables now."
+        },
+        {
+            "start": 490.0,
+            "end": 493.0,
+            "text": " And, in these 3 loops, these are our nested loops."
+        },
+        {
+            "start": 493.0,
+            "end": 495.0,
+            "text": " This is the nested loop."
+        },
+        {
+            "start": 495.0,
+            "end": 499.0,
+            "text": " In these 3 loops, we perform our edge relaxation."
+        },
+        {
+            "start": 499.0,
+            "end": 503.0,
+            "text": " We compare edge relaxation and indirect paths."
+        },
+        {
+            "start": 503.0,
+            "end": 511.0,
+            "text": " Basically, we say that distance of i, j will be equal to minimum of."
+        },
+        {
+            "start": 511.0,
+            "end": 515.0,
+            "text": " We had said that, a, or in fact,"
+        },
+        {
+            "start": 515.0,
+            "end": 520.0,
+            "text": " we take the i, or j to the point of the path."
+        },
+        {
+            "start": 520.0,
+            "end": 524.0,
+            "text": " Or, in the middle of i and j,"
+        },
+        {
+            "start": 524.0,
+            "end": 533.0,
+            "text": " we can see that in some k vertex, we compare our direct path to our indirect path."
+        },
+        {
+            "start": 533.0,
+            "end": 535.0,
+            "text": " So, what is the direct path?"
+        },
+        {
+            "start": 535.0,
+            "end": 538.0,
+            "text": " The direct path is basically, let's bring it here."
+        },
+        {
+            "start": 538.0,
+            "end": 546.0,
+            "text": " The direct path is basically, distance of i, j is our direct path."
+        },
+        {
+            "start": 546.0,
+            "end": 551.0,
+            "text": " So, what is the distance of i, j, and indirect path?"
+        },
+        {
+            "start": 551.0,
+            "end": 557.0,
+            "text": " The indirect path will be, i, j, and distance of i, plus k, j."
+        },
+        {
+            "start": 557.0,
+            "end": 566.0,
+            "text": " So, the indirect path will be, distance of i, j, plus distance of k, j."
+        },
+        {
+            "start": 566.0,
+            "end": 572.0,
+            "text": " And, both of them, the minimum value of the distance of i, j will be our final distance from i, j."
+        },
+        {
+            "start": 573.0,
+            "end": 576.0,
+            "text": " We say this, our edge relaxation step."
+        },
+        {
+            "start": 576.0,
+            "end": 578.0,
+            "text": " And, this is actually very logical."
+        },
+        {
+            "start": 578.0,
+            "end": 583.0,
+            "text": " As such, I don't think we will doubt what we wrote for this logical."
+        },
+        {
+            "start": 583.0,
+            "end": 587.0,
+            "text": " Basically, we are saying that, one, already distance of i, j, is our direct path."
+        },
+        {
+            "start": 587.0,
+            "end": 591.0,
+            "text": " The other, we are travelling through the path of k vertex."
+        },
+        {
+            "start": 591.0,
+            "end": 597.0,
+            "text": " So, the two, all the shorter distances of i, j, are our final distance from i, j."
+        },
+        {
+            "start": 597.0,
+            "end": 603.0,
+            "text": " And, this step, we have to perform this, for our ING."
+        },
+        {
+            "start": 603.0,
+            "end": 606.0,
+            "text": " And, this is our entire algorithm."
+        },
+        {
+            "start": 606.0,
+            "end": 608.0,
+            "text": " This is entire Floyd Wartial algorithm."
+        },
+        {
+            "start": 608.0,
+            "end": 609.0,
+            "text": " This is completely logic."
+        },
+        {
+            "start": 609.0,
+            "end": 611.0,
+            "text": " We have to put in 3 loops."
+        },
+        {
+            "start": 611.0,
+            "end": 615.0,
+            "text": " We will analyze all k for all k as an intermediate stop."
+        },
+        {
+            "start": 615.0,
+            "end": 619.0,
+            "text": " We will analyze all i for all k, j for all k."
+        },
+        {
+            "start": 619.0,
+            "end": 623.0,
+            "text": " And, these loops, these are in the same order."
+        },
+        {
+            "start": 623.0,
+            "end": 625.0,
+            "text": " Outer loop will always be k."
+        },
+        {
+            "start": 625.0,
+            "end": 627.0,
+            "text": " Second loop will never be k."
+        },
+        {
+            "start": 627.0,
+            "end": 629.0,
+            "text": " Third loop will never be k."
+        },
+        {
+            "start": 629.0,
+            "end": 631.0,
+            "text": " We cannot change this i and j."
+        },
+        {
+            "start": 631.0,
+            "end": 635.0,
+            "text": " But, the outer loop Floyd Wartial algorithm will always be k."
+        },
+        {
+            "start": 635.0,
+            "end": 637.0,
+            "text": " We will always represent k."
+        },
+        {
+            "start": 637.0,
+            "end": 639.0,
+            "text": " We will never represent i, j, j."
+        },
+        {
+            "start": 639.0,
+            "end": 642.0,
+            "text": " And, that is because this is our dynamic programming based algorithm."
+        },
+        {
+            "start": 642.0,
+            "end": 645.0,
+            "text": " The outer loop logic, we will discuss it in a short time."
+        },
+        {
+            "start": 645.0,
+            "end": 648.0,
+            "text": " But, this is the entire logic of Floyd Wartial."
+        },
+        {
+            "start": 648.0,
+            "end": 651.0,
+            "text": " Now, we apply this logic again to our graph."
+        },
+        {
+            "start": 651.0,
+            "end": 654.0,
+            "text": " Basically, first of all, we will start k equal to zero."
+        },
+        {
+            "start": 654.0,
+            "end": 659.0,
+            "text": " Let us suppose, first of all, we have traversed for k equal to zero."
+        },
+        {
+            "start": 659.0,
+            "end": 661.0,
+            "text": " Let us minimize this to zero."
+        },
+        {
+            "start": 661.0,
+            "end": 666.0,
+            "text": " And, our main formula is, we will copy it once and get it back."
+        },
+        {
+            "start": 666.0,
+            "end": 671.0,
+            "text": " So, this is our main formula, which we have to apply repeatedly."
+        },
+        {
+            "start": 671.0,
+            "end": 675.0,
+            "text": " Now, when we have the k value of zero here, and the k is zero,"
+        },
+        {
+            "start": 675.0,
+            "end": 679.0,
+            "text": " if we keep the zero, we know all i, j."
+        },
+        {
+            "start": 679.0,
+            "end": 682.0,
+            "text": " i, j, values, which we have, which we have, which we have,"
+        },
+        {
+            "start": 682.0,
+            "end": 685.0,
+            "text": " which we have, which we have, which we have, which we have, all infinity values."
+        },
+        {
+            "start": 685.0,
+            "end": 687.0,
+            "text": " So, in these values, each of these values will be infinity,"
+        },
+        {
+            "start": 687.0,
+            "end": 689.0,
+            "text": " then, we will never be smaller."
+        },
+        {
+            "start": 689.0,
+            "end": 693.0,
+            "text": " Which means, if we are checking for a k value in our matrix,"
+        },
+        {
+            "start": 693.0,
+            "end": 696.0,
+            "text": " then we will not have any change."
+        },
+        {
+            "start": 696.0,
+            "end": 700.0,
+            "text": " So, k is equal to zero, in our matrix, we are going to get no change."
+        },
+        {
+            "start": 700.0,
+            "end": 705.0,
+            "text": " You can pause here, and you can try to dry run for each and every step here."
+        },
+        {
+            "start": 705.0,
+            "end": 708.0,
+            "text": " But, we will not dry run for a k, j, j, j."
+        },
+        {
+            "start": 708.0,
+            "end": 710.0,
+            "text": " Because, in that, it will take a lot of time."
+        },
+        {
+            "start": 710.0,
+            "end": 713.0,
+            "text": " But, I am simply telling you, because whenever there is a zero,"
+        },
+        {
+            "start": 713.0,
+            "end": 716.0,
+            "text": " this is the whole of the whole, and there are only infinity values."
+        },
+        {
+            "start": 716.0,
+            "end": 718.0,
+            "text": " So, we will not have any change."
+        },
+        {
+            "start": 718.0,
+            "end": 722.0,
+            "text": " Then, if we are doing the second reversal, which will have k value 1."
+        },
+        {
+            "start": 722.0,
+            "end": 725.0,
+            "text": " So, for the k value 1, the first change will come,"
+        },
+        {
+            "start": 725.0,
+            "end": 728.0,
+            "text": " when our i value is equal to zero, and j value is equal to 3."
+        },
+        {
+            "start": 728.0,
+            "end": 732.0,
+            "text": " Basically, if we see zero, 3, then the value of this is infinity."
+        },
+        {
+            "start": 732.0,
+            "end": 737.0,
+            "text": " Which means, from zero to three, no direct path exists."
+        },
+        {
+            "start": 737.0,
+            "end": 740.0,
+            "text": " So, what we will do is, k is equal to 1,"
+        },
+        {
+            "start": 740.0,
+            "end": 743.0,
+            "text": " and we will take an indirect path."
+        },
+        {
+            "start": 743.0,
+            "end": 746.0,
+            "text": " So, for zero, 3, what is the value of the distance ij?"
+        },
+        {
+            "start": 746.0,
+            "end": 748.0,
+            "text": " The value of this is also infinity k."
+        },
+        {
+            "start": 748.0,
+            "end": 751.0,
+            "text": " And, if we talk about indirect path, then this will be zero, 1."
+        },
+        {
+            "start": 751.0,
+            "end": 754.0,
+            "text": " Zero, 1 means, we have value here, 4."
+        },
+        {
+            "start": 754.0,
+            "end": 757.0,
+            "text": " So, this will be equal to 4."
+        },
+        {
+            "start": 757.0,
+            "end": 760.0,
+            "text": " Here, 1, 3."
+        },
+        {
+            "start": 760.0,
+            "end": 762.0,
+            "text": " So, k value 1 will come, j value 3 will come."
+        },
+        {
+            "start": 762.0,
+            "end": 765.0,
+            "text": " So, 1, 3 means, this value 8."
+        },
+        {
+            "start": 765.0,
+            "end": 768.0,
+            "text": " So, here we will come, we have value 8, which means 12."
+        },
+        {
+            "start": 768.0,
+            "end": 771.0,
+            "text": " So, definitely, if we compare infinity and 12,"
+        },
+        {
+            "start": 771.0,
+            "end": 774.0,
+            "text": " then we will have final answer, which will come out of 12."
+        },
+        {
+            "start": 774.0,
+            "end": 779.0,
+            "text": " So, here instead of infinity, let's remove this."
+        },
+        {
+            "start": 779.0,
+            "end": 782.0,
+            "text": " Instead of infinity, we are going to get value 12."
+        },
+        {
+            "start": 782.0,
+            "end": 784.0,
+            "text": " Now, what we have done logically?"
+        },
+        {
+            "start": 784.0,
+            "end": 787.0,
+            "text": " We have done this logically, that we have compared zero to three,"
+        },
+        {
+            "start": 787.0,
+            "end": 788.0,
+            "text": " we have compared five."
+        },
+        {
+            "start": 788.0,
+            "end": 791.0,
+            "text": " We have not done three to three, so, here we had infinity."
+        },
+        {
+            "start": 792.0,
+            "end": 797.0,
+            "text": " But, we explored indirect path through k equal to 1."
+        },
+        {
+            "start": 797.0,
+            "end": 803.0,
+            "text": " Where, zero to 1 was 4, and 1 to 3 was 8."
+        },
+        {
+            "start": 803.0,
+            "end": 808.0,
+            "text": " So, 4 and 8, when we added both the total path length becomes equal to 12."
+        },
+        {
+            "start": 808.0,
+            "end": 812.0,
+            "text": " Because, we have given the infinity to 12, so, we have updated it here."
+        },
+        {
+            "start": 812.0,
+            "end": 817.0,
+            "text": " And, the same thing, we are basically doing all of the same thing in the algorithm."
+        },
+        {
+            "start": 817.0,
+            "end": 821.0,
+            "text": " The second thing that we have added, in fact, it will be the first one."
+        },
+        {
+            "start": 821.0,
+            "end": 826.0,
+            "text": " That will be for i equal zero and j equal to 2."
+        },
+        {
+            "start": 826.0,
+            "end": 828.0,
+            "text": " This one has already been changed."
+        },
+        {
+            "start": 828.0,
+            "end": 832.0,
+            "text": " In this case, if we look at the distance of zero to two to the direct,"
+        },
+        {
+            "start": 832.0,
+            "end": 835.0,
+            "text": " then, the distance of zero to two to the direct is now 11."
+        },
+        {
+            "start": 835.0,
+            "end": 839.0,
+            "text": " So, zero to two to the direct distance is currently 11,"
+        },
+        {
+            "start": 839.0,
+            "end": 841.0,
+            "text": " which is the shortest distance."
+        },
+        {
+            "start": 841.0,
+            "end": 843.0,
+            "text": " So, this value is our 11th equal."
+        },
+        {
+            "start": 843.0,
+            "end": 848.0,
+            "text": " In direct distance, see, via 1, so, via 1, the indirect distance will be that is this."
+        },
+        {
+            "start": 848.0,
+            "end": 853.0,
+            "text": " This means, in indirect distance, we are going from zero to 1 and then from 1 to 2."
+        },
+        {
+            "start": 853.0,
+            "end": 855.0,
+            "text": " From zero to 1, what distance is 4?"
+        },
+        {
+            "start": 855.0,
+            "end": 862.0,
+            "text": " From zero to 1, direct distance 4, which is written here, plus 1 to 2 to the direct distance,"
+        },
+        {
+            "start": 862.0,
+            "end": 864.0,
+            "text": " what is that equal to 2?"
+        },
+        {
+            "start": 864.0,
+            "end": 866.0,
+            "text": " So, 1 to 2 to the direct distance is equal to 2."
+        },
+        {
+            "start": 866.0,
+            "end": 868.0,
+            "text": " This becomes equal to 6."
+        },
+        {
+            "start": 868.0,
+            "end": 872.0,
+            "text": " So, this value is smaller as compared to the direct distance."
+        },
+        {
+            "start": 872.0,
+            "end": 876.0,
+            "text": " So, in this direct distance, we will perform this relaxation."
+        },
+        {
+            "start": 876.0,
+            "end": 879.0,
+            "text": " So, we have an indirect path, which is shorter path."
+        },
+        {
+            "start": 879.0,
+            "end": 884.0,
+            "text": " So, here, we are going to update 11 and then from zero to two to the shortest distance,"
+        },
+        {
+            "start": 884.0,
+            "end": 886.0,
+            "text": " we are going to do equal to 6."
+        },
+        {
+            "start": 886.0,
+            "end": 889.0,
+            "text": " Other steps, I am not discussing, because in other cases,"
+        },
+        {
+            "start": 889.0,
+            "end": 891.0,
+            "text": " our value will not be changed."
+        },
+        {
+            "start": 891.0,
+            "end": 895.0,
+            "text": " Then, we have our third iteration, which is k equal to 2."
+        },
+        {
+            "start": 895.0,
+            "end": 899.0,
+            "text": " k is equal to 2, in other cases, we have our first change, where will we come?"
+        },
+        {
+            "start": 899.0,
+            "end": 902.0,
+            "text": " i is equal to 0 and j is equal to 3."
+        },
+        {
+            "start": 902.0,
+            "end": 904.0,
+            "text": " So, i is equal to 0 and 3 in the case of three values."
+        },
+        {
+            "start": 904.0,
+            "end": 906.0,
+            "text": " Now, what is the shortest distance?"
+        },
+        {
+            "start": 906.0,
+            "end": 913.0,
+            "text": " If we keep i's value 0 and j's value 3, then the shortest distance currently is equal to 12,"
+        },
+        {
+            "start": 913.0,
+            "end": 915.0,
+            "text": " which is which distance?"
+        },
+        {
+            "start": 915.0,
+            "end": 917.0,
+            "text": " This is our distance."
+        },
+        {
+            "start": 917.0,
+            "end": 920.0,
+            "text": " Now, we will calculate the alternate distance."
+        },
+        {
+            "start": 920.0,
+            "end": 924.0,
+            "text": " We will see the alternate path, via this vertex 2."
+        },
+        {
+            "start": 924.0,
+            "end": 925.0,
+            "text": " What will be the path?"
+        },
+        {
+            "start": 925.0,
+            "end": 927.0,
+            "text": " The path will be our equal path."
+        },
+        {
+            "start": 927.0,
+            "end": 936.0,
+            "text": " Basically, we will see that, from zero to two, the shortest distance is equal to 2."
+        },
+        {
+            "start": 936.0,
+            "end": 939.0,
+            "text": " So, from zero to two, the shortest distance is 6."
+        },
+        {
+            "start": 939.0,
+            "end": 945.0,
+            "text": " From zero to three, the shortest distance is equal to 3."
+        },
+        {
+            "start": 945.0,
+            "end": 947.0,
+            "text": " So, plus 3."
+        },
+        {
+            "start": 947.0,
+            "end": 949.0,
+            "text": " Basically, from here, the distance is 6."
+        },
+        {
+            "start": 949.0,
+            "end": 952.0,
+            "text": " From zero to three, the total distance is 9."
+        },
+        {
+            "start": 952.0,
+            "end": 956.0,
+            "text": " The first distance, that is 12, but the shorter path is equal to 9."
+        },
+        {
+            "start": 956.0,
+            "end": 959.0,
+            "text": " So, we are going to update this value to 9."
+        },
+        {
+            "start": 959.0,
+            "end": 965.0,
+            "text": " So, here, we will have 12 and we are going to get value 9 as the shorter distance."
+        },
+        {
+            "start": 965.0,
+            "end": 970.0,
+            "text": " The second change will be equal to i equals 1 and j equals 3."
+        },
+        {
+            "start": 970.0,
+            "end": 973.0,
+            "text": " What will be the case of 1, 3?"
+        },
+        {
+            "start": 973.0,
+            "end": 979.0,
+            "text": " If we look at the shortest distance, then for 1, 3, the shortest distance currently is equal to 8."
+        },
+        {
+            "start": 979.0,
+            "end": 983.0,
+            "text": " So, 1, 3 is going to be a direct path, which is 8."
+        },
+        {
+            "start": 984.0,
+            "end": 989.0,
+            "text": " But if we look at the distance of 2, then this path is already with us."
+        },
+        {
+            "start": 989.0,
+            "end": 998.0,
+            "text": " But if we explore this path, then we will see that, 2 plus 3, a shorter distance will come out, which is equal to 5."
+        },
+        {
+            "start": 998.0,
+            "end": 1001.0,
+            "text": " So, definitely, here, the answer to this path will be equal to value 5."
+        },
+        {
+            "start": 1001.0,
+            "end": 1006.0,
+            "text": " So, after removing this 8, we have a shorter distance, which is equal to 5."
+        },
+        {
+            "start": 1006.0,
+            "end": 1012.0,
+            "text": " Other values will be infinity, because there is no distance from 1 to zero."
+        },
+        {
+            "start": 1012.0,
+            "end": 1021.0,
+            "text": " If we start from 1, we cannot reach until we need it, because in this graph, there is no direct and indirect path that exists from 1 to zero."
+        },
+        {
+            "start": 1021.0,
+            "end": 1024.0,
+            "text": " Similarly, we cannot reach from 3 to 1."
+        },
+        {
+            "start": 1024.0,
+            "end": 1027.0,
+            "text": " We cannot reach from 3 to 1, which is not the same as the outgoing edge."
+        },
+        {
+            "start": 1027.0,
+            "end": 1030.0,
+            "text": " That is why the distance is infinity."
+        },
+        {
+            "start": 1030.0,
+            "end": 1033.0,
+            "text": " Our fourth iteration will come for k is equal to 3."
+        },
+        {
+            "start": 1033.0,
+            "end": 1038.0,
+            "text": " But in that case, we cannot reach from 3 to 1, so we will not perform any action."
+        },
+        {
+            "start": 1038.0,
+            "end": 1043.0,
+            "text": " And finally, we will have the shortest distances for this particular graph."
+        },
+        {
+            "start": 1043.0,
+            "end": 1046.0,
+            "text": " Those are going to be these distances."
+        },
+        {
+            "start": 1046.0,
+            "end": 1051.0,
+            "text": " So, we simply have to dry out these distances."
+        },
+        {
+            "start": 1051.0,
+            "end": 1055.0,
+            "text": " And this process is the entire process of the edge relaxation process."
+        },
+        {
+            "start": 1055.0,
+            "end": 1062.0,
+            "text": " It is the entire pair of i, j, which is going to be the intermediate vertex."
+        },
+        {
+            "start": 1062.0,
+            "end": 1066.0,
+            "text": " In our way, the alternate path is the vertex."
+        },
+        {
+            "start": 1066.0,
+            "end": 1073.0,
+            "text": " Now, whenever we perform the Floyd Marshall algorithm, we already talked about this is a dynamic programming based algorithm."
+        },
+        {
+            "start": 1073.0,
+            "end": 1078.0,
+            "text": " We will be able to understand this intuitively when we have already done the dynamic programming."
+        },
+        {
+            "start": 1078.0,
+            "end": 1088.0,
+            "text": " Because we use the DP tabulation, which basically we are saying that we are calculating our distance of i, j."
+        },
+        {
+            "start": 1088.0,
+            "end": 1092.0,
+            "text": " It means that we are not just seeing the distance of i, j."
+        },
+        {
+            "start": 1092.0,
+            "end": 1098.0,
+            "text": " It means that we are seeing the distance of i, j, when we have done the intermediate vertices."
+        },
+        {
+            "start": 1098.0,
+            "end": 1104.0,
+            "text": " So, basically, in the Floyd Marshall algorithm, the variable that controls our dynamic programming logic, that is this k variable."
+        },
+        {
+            "start": 1104.0,
+            "end": 1108.0,
+            "text": " That is why in our algorithm, the outer loop is always called k variable."
+        },
+        {
+            "start": 1108.0,
+            "end": 1113.0,
+            "text": " We cannot change the algorithm in this way that the i-value will come and the k-value will come."
+        },
+        {
+            "start": 1113.0,
+            "end": 1117.0,
+            "text": " If we do the algorithm in this way, then it is not going to work."
+        },
+        {
+            "start": 1117.0,
+            "end": 1124.0,
+            "text": " So, the algorithm will always remain like this because this is dynamic programming tabulation logic, which is following."
+        },
+        {
+            "start": 1124.0,
+            "end": 1127.0,
+            "text": " And if we want to do more deep dive in this algorithm, then we will not do anything else."
+        },
+        {
+            "start": 1127.0,
+            "end": 1135.0,
+            "text": " We will see the dynamic programming that will come and we will understand completely what is the way we work here."
+        },
+        {
+            "start": 1135.0,
+            "end": 1140.0,
+            "text": " But this is basically the core logic of dynamic programming, which we just need to remember,"
+        },
+        {
+            "start": 1140.0,
+            "end": 1147.0,
+            "text": " that we are performing edge relaxation, which means that we are doing this direct path for all possible pair of vertices."
+        },
+        {
+            "start": 1147.0,
+            "end": 1151.0,
+            "text": " And that is what is shorter than that, we store the final distance inside."
+        },
+        {
+            "start": 1151.0,
+            "end": 1153.0,
+            "text": " So, in this way, our algorithm works."
+        },
+        {
+            "start": 1153.0,
+            "end": 1158.0,
+            "text": " If we talk about its time-gumlicity, then the time-gumlicity of this algorithm is big of vq."
+        },
+        {
+            "start": 1158.0,
+            "end": 1162.0,
+            "text": " This time-gumlicity is this is worse as compared to dixtras and bellwind-phodel-gurdom."
+        },
+        {
+            "start": 1162.0,
+            "end": 1167.0,
+            "text": " So, this is why if we have a question of such a graph, which we have to remove from one node from the shortest distance."
+        },
+        {
+            "start": 1167.0,
+            "end": 1170.0,
+            "text": " Then we will have to use the bellwind-phodel-gurdom as well."
+        },
+        {
+            "start": 1170.0,
+            "end": 1174.0,
+            "text": " But this is the question that we have to remove all the shortest distance of pairs."
+        },
+        {
+            "start": 1174.0,
+            "end": 1176.0,
+            "text": " So, we have to use the Floyd-Warshal here."
+        },
+        {
+            "start": 1176.0,
+            "end": 1180.0,
+            "text": " So, this is why we calculate all the distances within this time-gumlicity."
+        },
+        {
+            "start": 1180.0,
+            "end": 1183.0,
+            "text": " So, let's convert the pseudo-code into actual C-pluses code."
+        },
+        {
+            "start": 1183.0,
+            "end": 1187.0,
+            "text": " For the code of Floyd-Warshal, I have already created this graph class."
+        },
+        {
+            "start": 1187.0,
+            "end": 1193.0,
+            "text": " In this graph class, I have created an adjacency matrix, which we will store all the edges within us."
+        },
+        {
+            "start": 1193.0,
+            "end": 1196.0,
+            "text": " We have a graph that is initialized with v-vortices."
+        },
+        {
+            "start": 1196.0,
+            "end": 1203.0,
+            "text": " It is an ad-edge-name function, which we are storing all the edges along with their weight."
+        },
+        {
+            "start": 1203.0,
+            "end": 1207.0,
+            "text": " In this way, I have created the same graph that we have already made."
+        },
+        {
+            "start": 1207.0,
+            "end": 1210.0,
+            "text": " And this is the function that we have to complete."
+        },
+        {
+            "start": 1210.0,
+            "end": 1214.0,
+            "text": " Now, in this function, I have taken up the infinity code as this value, which is 1e9."
+        },
+        {
+            "start": 1214.0,
+            "end": 1218.0,
+            "text": " 1e9 basically means that we are taking 1 billion values."
+        },
+        {
+            "start": 1218.0,
+            "end": 1221.0,
+            "text": " So, 1 billion basically represents our infinity value in our code."
+        },
+        {
+            "start": 1221.0,
+            "end": 1225.0,
+            "text": " So, whenever we have to show infinity, we will take this value."
+        },
+        {
+            "start": 1225.0,
+            "end": 1228.0,
+            "text": " So, here, what exactly do we have to do?"
+        },
+        {
+            "start": 1228.0,
+            "end": 1230.0,
+            "text": " First of all, we will create our distance matrix."
+        },
+        {
+            "start": 1230.0,
+            "end": 1237.0,
+            "text": " So, the distance matrix is to create a vector of integer, which we call our distance."
+        },
+        {
+            "start": 1237.0,
+            "end": 1240.0,
+            "text": " And we will initialize it with v-values."
+        },
+        {
+            "start": 1240.0,
+            "end": 1248.0,
+            "text": " And we will initialize the vector of integer values, where we are initially marking all the values as infinity."
+        },
+        {
+            "start": 1248.0,
+            "end": 1251.0,
+            "text": " So, in the beginning, we have all the matrix-infinity values."
+        },
+        {
+            "start": 1251.0,
+            "end": 1255.0,
+            "text": " After that, we will store our distance of i to i."
+        },
+        {
+            "start": 1255.0,
+            "end": 1260.0,
+            "text": " So, for integer i equals i less than v, i plus plus."
+        },
+        {
+            "start": 1260.0,
+            "end": 1265.0,
+            "text": " We know that the distance of i to i is always equal to i."
+        },
+        {
+            "start": 1265.0,
+            "end": 1267.0,
+            "text": " So, the same vertex is equal to the direct path from the same vertex."
+        },
+        {
+            "start": 1267.0,
+            "end": 1271.0,
+            "text": " Plus, the distance we have already had here is the edges of the store."
+        },
+        {
+            "start": 1271.0,
+            "end": 1272.0,
+            "text": " Let us see them once."
+        },
+        {
+            "start": 1272.0,
+            "end": 1277.0,
+            "text": " For integer u equals 0, u less than v."
+        },
+        {
+            "start": 1277.0,
+            "end": 1280.0,
+            "text": " u plus plus."
+        },
+        {
+            "start": 1280.0,
+            "end": 1291.0,
+            "text": " We will take all the neighbors for we have the edge value, edge of adjacency list of u."
+        },
+        {
+            "start": 1291.0,
+            "end": 1295.0,
+            "text": " Now, our adjacency list is stored pair."
+        },
+        {
+            "start": 1295.0,
+            "end": 1299.0,
+            "text": " The first value is the neighbor and the second value is the weight."
+        },
+        {
+            "start": 1299.0,
+            "end": 1304.0,
+            "text": " So, if we want to say integer v, that is going to be edge dot first."
+        },
+        {
+            "start": 1304.0,
+            "end": 1309.0,
+            "text": " If we want to say integer v, that is going to be edge dot second."
+        },
+        {
+            "start": 1309.0,
+            "end": 1316.0,
+            "text": " So, we know that the distance of u, v is equal to the weight value."
+        },
+        {
+            "start": 1316.0,
+            "end": 1321.0,
+            "text": " Now, these two steps are the extra steps, because I have represented some of the graphs in this way."
+        },
+        {
+            "start": 1321.0,
+            "end": 1326.0,
+            "text": " But if we have such a question, which already has given our graph in this form."
+        },
+        {
+            "start": 1326.0,
+            "end": 1329.0,
+            "text": " So, in this case, we can skip both the steps."
+        },
+        {
+            "start": 1329.0,
+            "end": 1333.0,
+            "text": " So, a lot of graph algorithms, they also depend on the way we have structured our graph."
+        },
+        {
+            "start": 1333.0,
+            "end": 1338.0,
+            "text": " So, many times, if we look at the code on line, then these two steps are now,"
+        },
+        {
+            "start": 1338.0,
+            "end": 1341.0,
+            "text": " because graph has been represented in some other way."
+        },
+        {
+            "start": 1341.0,
+            "end": 1344.0,
+            "text": " So, in this way, we have initialized our distance matrix."
+        },
+        {
+            "start": 1344.0,
+            "end": 1347.0,
+            "text": " Now, we will write our core logic."
+        },
+        {
+            "start": 1347.0,
+            "end": 1355.0,
+            "text": " So, core logic basically is that we take an integer k equals 0, k less than v, k plus plus."
+        },
+        {
+            "start": 1355.0,
+            "end": 1369.0,
+            "text": " So, after that, our integer i equals 0, i less than v, i plus plus, and j equals 0, j less than v, j plus plus."
+        },
+        {
+            "start": 1369.0,
+            "end": 1377.0,
+            "text": " And, we will perform edge relaxation, which is basically distance of i, j will be equal to minimum of direct distance,"
+        },
+        {
+            "start": 1377.0,
+            "end": 1384.0,
+            "text": " which is i, j versus indirect distance, distance of i to k plus distance of k to j."
+        },
+        {
+            "start": 1384.0,
+            "end": 1390.0,
+            "text": " Or, we can shift this to the next line."
+        },
+        {
+            "start": 1390.0,
+            "end": 1395.0,
+            "text": " So, this direct distance and this indirect distance, we will compare these two."
+        },
+        {
+            "start": 1395.0,
+            "end": 1402.0,
+            "text": " After that, after our entire logic will be finished, then let's print the shortest distances."
+        },
+        {
+            "start": 1402.0,
+            "end": 1405.0,
+            "text": " All these distances will be calculated from this logic."
+        },
+        {
+            "start": 1406.0,
+            "end": 1418.0,
+            "text": " So, we can directly print the integer i equals 0, i less than p, i plus plus, j equals 0, j less than v."
+        },
+        {
+            "start": 1418.0,
+            "end": 1426.0,
+            "text": " And, we will print the first thing, that if our distance of i, j value is equal to infinity,"
+        },
+        {
+            "start": 1427.0,
+            "end": 1433.0,
+            "text": " in this case, I am just going to see out infinity with some space."
+        },
+        {
+            "start": 1433.0,
+            "end": 1443.0,
+            "text": " And, we will just directly see out whatever is the distance of i, j with some space."
+        },
+        {
+            "start": 1443.0,
+            "end": 1448.0,
+            "text": " And, after each line, let's also give an end of line."
+        },
+        {
+            "start": 1448.0,
+            "end": 1452.0,
+            "text": " So, in this way, we will have all the shortest distances."
+        },
+        {
+            "start": 1452.0,
+            "end": 1457.0,
+            "text": " So, we will recap, we did not do anything in the algorithm, all initial distance values are initialized,"
+        },
+        {
+            "start": 1457.0,
+            "end": 1460.0,
+            "text": " which is the direct path, and the path of the vertex is the same."
+        },
+        {
+            "start": 1460.0,
+            "end": 1464.0,
+            "text": " And, after that, our core logic is done, then we are printing all of the distances."
+        },
+        {
+            "start": 1464.0,
+            "end": 1468.0,
+            "text": " So, we are already calling the Floyd Warshall, let's print this out."
+        },
+        {
+            "start": 1468.0,
+            "end": 1471.0,
+            "text": " So, we have this matrix print from this way."
+        },
+        {
+            "start": 1471.0,
+            "end": 1475.0,
+            "text": " And, we compare it to our dry run, we are getting the same values,"
+        },
+        {
+            "start": 1475.0,
+            "end": 1479.0,
+            "text": " same values we have dry run, and this same values we have here are printed."
+        },
+        {
+            "start": 1480.0,
+            "end": 1484.0,
+            "text": " Also, we use Floyd Warshall to track our negative weighted cycles."
+        },
+        {
+            "start": 1484.0,
+            "end": 1488.0,
+            "text": " Like, if we want to check that our graph does not exist in the negative weighted cycle,"
+        },
+        {
+            "start": 1488.0,
+            "end": 1493.0,
+            "text": " then whatever Floyd Warshall algorithm is, we can write a loop,"
+        },
+        {
+            "start": 1493.0,
+            "end": 1495.0,
+            "text": " in which we can do what?"
+        },
+        {
+            "start": 1495.0,
+            "end": 1502.0,
+            "text": " Basically, in Floyd Warshall, we know that our distance of i, i is the same."
+        },
+        {
+            "start": 1502.0,
+            "end": 1508.0,
+            "text": " That should always remain zero, because logically, we should always have the same distance of i"
+        },
+        {
+            "start": 1508.0,
+            "end": 1514.0,
+            "text": " but, when we run Floyd Warshall, and if we have a negative weighted cycle,"
+        },
+        {
+            "start": 1514.0,
+            "end": 1519.0,
+            "text": " which does not exist, because the negative weighted cycle is where there is no logic of our shortest distance."
+        },
+        {
+            "start": 1519.0,
+            "end": 1526.0,
+            "text": " So, when we have a negative weighted cycle, when we have a negative weighted cycle,"
+        },
+        {
+            "start": 1526.0,
+            "end": 1531.0,
+            "text": " then we can write a check in the last, to do what?"
+        },
+        {
+            "start": 1531.0,
+            "end": 1538.0,
+            "text": " To basically check for negative weighted cycles."
+        },
+        {
+            "start": 1538.0,
+            "end": 1540.0,
+            "text": " So, i less than v i plus plus,"
+        },
+        {
+            "start": 1540.0,
+            "end": 1545.0,
+            "text": " if we also know that distance of i, i is less than zero,"
+        },
+        {
+            "start": 1545.0,
+            "end": 1558.0,
+            "text": " in this case, we can see out, there was a negative weighted cycle that exists in the graph."
+        },
+        {
+            "start": 1559.0,
+            "end": 1564.0,
+            "text": " Now, for now, in our graph, there is no negative weighted cycle."
+        },
+        {
+            "start": 1564.0,
+            "end": 1568.0,
+            "text": " So, if i run this, this line will not be printed, because there is no cycle."
+        },
+        {
+            "start": 1568.0,
+            "end": 1571.0,
+            "text": " But, if we change the graph, and take this cycle,"
+        },
+        {
+            "start": 1571.0,
+            "end": 1575.0,
+            "text": " for example, in our graph, let's make a change."
+        },
+        {
+            "start": 1575.0,
+            "end": 1576.0,
+            "text": " What we will change?"
+        },
+        {
+            "start": 1576.0,
+            "end": 1582.0,
+            "text": " We will reverse this edge, let me just reverse this edge,"
+        },
+        {
+            "start": 1582.0,
+            "end": 1585.0,
+            "text": " and reverse this edge, if i make this minus 8,"
+        },
+        {
+            "start": 1585.0,
+            "end": 1588.0,
+            "text": " then what will happen? This will be a negative weighted cycle,"
+        },
+        {
+            "start": 1588.0,
+            "end": 1590.0,
+            "text": " in which the total of this cycle will be sum,"
+        },
+        {
+            "start": 1590.0,
+            "end": 1595.0,
+            "text": " this cycle will be sum, 2 plus 3 minus 8, which is equal to minus 3."
+        },
+        {
+            "start": 1595.0,
+            "end": 1598.0,
+            "text": " If we change this, where 1 to 3 is the place,"
+        },
+        {
+            "start": 1598.0,
+            "end": 1602.0,
+            "text": " now we have 3 to 1 to the edge, which is the minus 8."
+        },
+        {
+            "start": 1602.0,
+            "end": 1606.0,
+            "text": " Let's save it, clear, and run the code again."
+        },
+        {
+            "start": 1606.0,
+            "end": 1610.0,
+            "text": " So, we have a print here, negative weighted cycle exists."
+        },
+        {
+            "start": 1611.0,
+            "end": 1616.0,
+            "text": " Here, we can just simply break, if we get this cycle once,"
+        },
+        {
+            "start": 1616.0,
+            "end": 1619.0,
+            "text": " there is a negative weighted cycle that exists,"
+        },
+        {
+            "start": 1619.0,
+            "end": 1622.0,
+            "text": " because of which, the shortest distance concept,"
+        },
+        {
+            "start": 1622.0,
+            "end": 1625.0,
+            "text": " will not be made by this particular graph."
+        },
+        {
+            "start": 1625.0,
+            "end": 1628.0,
+            "text": " So, in this way, our Floyd-Warshal algorithm works,"
+        },
+        {
+            "start": 1628.0,
+            "end": 1631.0,
+            "text": " so, I hope that, till now, we have the logic of the algorithm,"
+        },
+        {
+            "start": 1631.0,
+            "end": 1633.0,
+            "text": " which is very good, I will understand,"
+        },
+        {
+            "start": 1633.0,
+            "end": 1635.0,
+            "text": " we will understand multiple use cases,"
+        },
+        {
+            "start": 1635.0,
+            "end": 1638.0,
+            "text": " and definitely, since we will see the lectures of the dynamic programming,"
+        },
+        {
+            "start": 1638.0,
+            "end": 1640.0,
+            "text": " this algorithm's nuanced logic,"
+        },
+        {
+            "start": 1640.0,
+            "end": 1643.0,
+            "text": " nuanced concept, we will understand, better, better,"
+        },
+        {
+            "start": 1643.0,
+            "end": 1646.0,
+            "text": " so, I hope that we have successfully completed today's lecture,"
+        },
+        {
+            "start": 1646.0,
+            "end": 1648.0,
+            "text": " you can mark your tenets down in the comments."
+        },
+        {
+            "start": 1648.0,
+            "end": 1650.0,
+            "text": " This way, we can also share a progress with me on Twitter,"
+        },
+        {
+            "start": 1650.0,
+            "end": 1652.0,
+            "text": " which will be in the description box, in which we will get the next lecture."
+        },
+        {
+            "start": 1652.0,
+            "end": 1656.0,
+            "text": " So, till then, keep learning and keep practicing."
+        }
+    ]
+}

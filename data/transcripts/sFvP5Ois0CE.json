@@ -1,0 +1,1448 @@
+{
+    "video_id": "sFvP5Ois0CE",
+    "title": "L79. Implement Queue using Stack & Stack using Queue",
+    "language": "hi",
+    "text": " Hi everyone and today we are going to solve two important questions how to implement a stack using Qs and how to implement a Q using stacks. Now if we have to learn how to implement a stack using Qs. Also there is a link for a company-wise DSC sheet in the description box. Now let's start with the first problem which is to implement a stack using two Qs. Now the similar ECK parallel problem is how to implement a Q using two stacks if you want to directly jump to the second problem. You will get time stamps and you can go to the second problem. So this is also problem number 2 to 5 on lead code. We basically need to implement a stack. So this is the stack that we need to implement. The stack means that the basic basic four important functions are our push function, our pop function, our top function and our empty function. So the stack is to implement these four functions. Now we will implement these four functions for the stack. So our overall functionality is the same. The stack is to implement the structure that will be the last enforced out, the Levo type of structure. But internally we will use two Qs for the structure. So in the question we have to implement the stack using two Qs. So we can create two Qs like this. This will be our Q1, this will be our Q2. And in this way we have to insert these Qs into the data, to delete the data that is the functionality that is the stack that is to implement. So in the code we have to complete this class called my stack. My stack is a constructor, we have the basic headers for these four functions which we have to complete. One of our push functions, which we will push into the data. One of our pop functions, which we will return to the data that is the top function, which will be the top data, the stack that will return to it, and our empty function. Now in this way we will implement our stack. For that our basic strategy will be that we know that the most important piece of data in the stack is the top element. So what we will try to do is to pick one Q in both of them. And the most important data is to map the top element with it. For example, we will take Q1. So our Q1 will be our primary data structure. And we will try to create our final data. This Q2 is one of our helper data structures. Now what we are going to do is to know that the most important piece of data is basically the front element. We know that Q is the first in first out data structures, which we will re-arrange from back and say. We will push our data to pop the front. And our most important element is the front element. So we will insert the Qs in this way that whatever the stack is logically top, we will have to come up with the same element on our QK front. So this is the basic strategy that we are going to use. And we will implement these four functions using this strategy. Now when we implement these functions, our empty and top function will be one big of one. We have a general implementation that we will have to implement two functions in a linear and pop function. And we can implement them in a constant time. Because the functionalities are almost reverse of each other. Leafo and FIFO functionalities are opposite of each other. So we will have to insert a loop in the push function or pop. We will try to insert a loop in the push function. So basically what we are going to do. Let us suppose we have operations from this way that we want to push our stack in element 1. So what we will do is push our stack in element 1. Now the stack does not exist. This is the thing that we are basically visualizing. In fact, we can also separate this. This is our visualization that is the actual implementation that we want to do. So as we push our stack in element 1, we want to enter the front of the queue. Because whatever is on the top of the stack, in this case we have one. That should be at the front of our queue 1. This is also our pre-decided. So whenever we return to our top, the top will basically be equal to queue 1's front element. Now next time when we push, we will do some next element 2. So we should enter the stack in element 2. Now the queue is at the front. We do not have to push the front. We have double-ended queue for the unless and until we have double-ended. But here we are talking about single-ended queue. That is, we are talking about normal queue. In normal queue, we cannot push it in front. So how we are taking this two data from our queue 1's front? For that, what we are going to do is, first of all we will take the first step of all the queue 1 elements. We will copy it in our queue 2. Which means, here this one exists. So we will copy it in queue 2 and our queue 1 will be empty. Then we will do queue 1. We will push the data in our queue 1. So whatever the data is, in this case, we have to push the two in our queue 1. And then we are going to copy the elements of queue 2 back to queue 1. So we will copy the elements from the queue 2. Copy the elements from the queue 2. And then we will insert queue 2 in the queue 2. Because the queue is insertion from the rear end. So after the two, we have one insert here. And then we will get the queue 1. So whenever we implement our push operation, we have to implement our push operation in 3 steps. So what will happen with this? Whatever the top element of our stack should be, we will come to our queue front. Let us suppose, next time we will push the queue 3. We will have to do what we have to push 3. We know that this should be pushed at the top of the stack. So first of all, we will copy all the elements of queue 1 in queue 2. So if we copy the queue 2 first, then we will go to queue 2. And then we will go to queue 1. And eventually we will go to queue 1. Then we will insert our data into queue 1. So we are going to insert this data 3 inside queue 1. Then we will copy the elements of queue 2 in queue 1. So to copy the elements, we will pop the two here. We will pop the two here. We will pop the two here. And in this way, if we look at the order of elements, it is the same as the stack data structure. And if we want to see our top, then we can see the top from here. If we want to pop the elements, then we will pop the queue 1 from our element. Because the data is where the top of the stack is. So if we want to delete the top of the stack, then we can delete the queue from here. And now we will have to delete the queue 2 and 1, 2 and 1 elements inside. So this is how we are going to implement the stack. So in our implementation, the stack work is for us to do the queue 1. And queue 2, as a helper data structure, will work. When we want to check the top of the queue 1, we will pop the elements from the queue 1. When we want to check the stack empty, then we will check the queue 1 empty. So we will use the queue 2 in this operation, and in 3 steps, we will push the data. So now let us convert this entire logic into C++ code. So we have a class inside the code, which we want to complete. To complete this class, we are going to create 2 queue 2. queue of integers, queue 1 and queue of integer, queue 2. We can leave the constructor as it is. First of all, we will implement our push function, which will be the complexity of the queue. Because we will use the loop inside. Our first step is to copy all the elements of queue 1 to queue 2. So we can run a loop. And the loop will basically be that when our queue 1 is not empty, then what we are going to do is that the element on the queue 1 is the element of queue 2. So we will push the queue 2. The element on the queue 1 is the element of queue 1. And then we will pop the element from queue 1. So we will copy all the elements of queue 2. Then we are going to push the new element, which is x. And then we have to repeat the same thing. That is, when our queue 2 is not empty. Till then we will push all the elements in queue 1. So the element on the queue 2 is the element on the front. We will push it and pop the element from queue 2. So this is how we are going to implement the push function. For the pop function, we simply store the element, which we want to pop. So queue 1.front.jubi element. We want to pop this element. So we will pop this element from here. For the top, we can simply return the queue 1.front element. And for the empty, we can simply return the queue 1.empty value. So this is big of one constant time complexity. This is constant time complexity. This is constant time complexity. And in this way, we have implemented the stack of our entire system. Let us now run the code and submit it. In this way, we solve the problem of creating a stack using 2 queue. This is how we get a second question, which is to implement or queue using 2 stacks. Now, let us talk about the second question. So here, we have to implement a queue with 2 stacks. Here, we will also use the same logic that we have used in the last question. Which is basically this. Let us suppose we have to implement a queue. So this is the queue that we want to implement. We know that the queue is first and first out. Our logic is followed. So we will push elements. Because the most important element in the queue is the front of the queue. Because the front of the queue exists on which element. So let us minimize this a bit. And let us take this here. We will try to use the two stacks. In those two stacks, we will pick up a primary stack. Let us suppose that this is our primary stack for us. Now we will try to make the top element of the S1 map with the front of this queue. So whenever we want a queue, we will consider the top of the S1. So this is going to be the front of the queue. Whenever we want to check the queue, what is the empty? We will consider the primary queue as the operations. So there are 4 operations that we have to perform. Push, pop, front and empty. Now, we will say the front operation is going to be easier. The front operation means that whenever we want a queue front element, we can just return the top element of our stack to the top. So in a way, whatever is our queue front element, that is going to become equals to stack 1's top element. And in this way, we will create a mapping. So whenever we want to push the elements inside our queue, let us consider the push function first. Push function means that we have pushed the elements inside our queue. So the simple thing is that our stack will also be created. Now our queue front is also the top of our stack. Now, as soon as we push the element inside our queue, we will follow the feefo. But the design of the stack is followed, which means that we will push the stack inside our queue. Now, who is on the top of our stack? Who is on the top? When the queue front is still the same. The logic we want to follow is not that. If we push the stack 1 directly directly, then we also have to have some difference in the logic of the push. And how will the difference come? Whenever we want to push the new element, let us suppose this is the two we want to push. We will push the three steps inside. The first step that we have is that we will have two copies of all the elements of S1 to S2. So the stack 1 is the same element, this is our helper data structure of S2. We will copy the elements inside of S1. So, here, one will be removed for us, and one will copy the stack if we copy it. The second step is that we will push the S1 inside the stack, the data we want to add. Let us consider it to be X. So, we will push this two here. Now, we have two of our stack top. And the third step is that we will copy the elements of S2 in S1. So, here, one will be removed and this will be the top of the stack top. S2 will be empty and this is what the stack is going to look like. And this stack is now making a queues behavior. So, here, the top of the element is one, and the queue should be the one on the front. One more example, let us suppose next time we want to push three. So, three is the element that we want to push. So, first step, we will copy all the elements in S2. So, first, this one will be removed. Our top element is popped. Then, this two will be removed. And this way, we have elements. Then, we will push three. In the stack 1, we will have this one element. And then, we will copy back the elements from S2 to S1. So, the top two is, first, we will pop it. This will be here. Then, after that, we will pop it. This will be here. And this way, S2 will be empty and our elements will be in the same order. Because the front is the same. If we push three, and the top of the stack is the same element. So, these are the steps that we will follow. We have to implement the push function. How to implement the front function? We have to turn the top of the stack 1. We have to implement the pop function very easily. We have to delete the front element. The point is that we delete the top element from the stack 1. So, whenever we want to pop, we will pop it from S1. Whenever we want to check, why is our empty? So, why is it called, why is it called, why is it called, why is our stack 1? So, we can simply check that our stack 1 is empty. So, in four functions, we will implement this way. So, let us convert this logic into Actual C++ code. So, in the code, this is the class, which we have to implement. We have to complete this class. In the class, we can create two stacks. Stack of integer S1 and stack of integer S2. These are the two stacks. First, we implement the push function. Basically, we have to copy S1 elements in S2. So, whenever our S1 empty is not empty. Till then, we want to push S2 into S1's top element. And, from S1 to the element, we will pop it. After that, we are going to push the new element, which is X. And, from the time we will copy the elements, we will copy the elements. Till then, S2 is not empty. Till then, S1, we are going to push S2's top element. And, from S2 to the element, we will pop it. So, this is how we will implement the push function, which we have done in linear time complexity. Because, in the worst case, we will have n number of elements, which we will have to change. Now, for the pop function, we will simply store the value, which is the top of S1. Then, from S1, we will pop the value. And, finally, we will return the answer from this function. For peak, we can simply return the top element of S1. Peak basically is the front element, which we have to return. And, for Boolean empty, we can simply return S1. This is empty. So, this is the entire logic. These three functions are implemented in our constant time complexity, and this is in linear time complexity. Let us now run our code and submit it. So, this is how we solve the problem of implementing a queue using two stacks. So, both of them are very important problems, when we talk about data structures and algorithms, especially, in DSA questions, we use stacks and queues. So, I hope that today's lecture has come in detail in the concept of a lecture. If you have successfully completed the lecture, then you can market and is down in the comments. Also, share your progress with me on Twitter, which will be in the description box. Today, we will have a meeting lecture with Till then keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 9.28,
+            "text": " Hi everyone and today we are going to solve two important questions how to implement a stack"
+        },
+        {
+            "start": 9.28,
+            "end": 12.68,
+            "text": " using Qs and how to implement a Q using stacks."
+        },
+        {
+            "start": 12.68,
+            "end": 17.0,
+            "text": " Now if we have to learn how to implement a stack using Qs."
+        },
+        {
+            "start": 17.0,
+            "end": 19.68,
+            "text": " Also there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 19.68,
+            "end": 24.0,
+            "text": " Now let's start with the first problem which is to implement a stack using two Qs."
+        },
+        {
+            "start": 24.0,
+            "end": 28.36,
+            "text": " Now the similar ECK parallel problem is how to implement a Q using two stacks if you"
+        },
+        {
+            "start": 28.36,
+            "end": 30.36,
+            "text": " want to directly jump to the second problem."
+        },
+        {
+            "start": 30.36,
+            "end": 33.36,
+            "text": " You will get time stamps and you can go to the second problem."
+        },
+        {
+            "start": 33.36,
+            "end": 36.36,
+            "text": " So this is also problem number 2 to 5 on lead code."
+        },
+        {
+            "start": 36.36,
+            "end": 39.36,
+            "text": " We basically need to implement a stack."
+        },
+        {
+            "start": 39.36,
+            "end": 42.36,
+            "text": " So this is the stack that we need to implement."
+        },
+        {
+            "start": 42.36,
+            "end": 49.36,
+            "text": " The stack means that the basic basic four important functions are our push function,"
+        },
+        {
+            "start": 49.36,
+            "end": 54.36,
+            "text": " our pop function, our top function and our empty function."
+        },
+        {
+            "start": 54.36,
+            "end": 58.36,
+            "text": " So the stack is to implement these four functions."
+        },
+        {
+            "start": 58.36,
+            "end": 61.36,
+            "text": " Now we will implement these four functions for the stack."
+        },
+        {
+            "start": 61.36,
+            "end": 64.36,
+            "text": " So our overall functionality is the same."
+        },
+        {
+            "start": 64.36,
+            "end": 71.36,
+            "text": " The stack is to implement the structure that will be the last enforced out,"
+        },
+        {
+            "start": 71.36,
+            "end": 73.36,
+            "text": " the Levo type of structure."
+        },
+        {
+            "start": 73.36,
+            "end": 78.36,
+            "text": " But internally we will use two Qs for the structure."
+        },
+        {
+            "start": 78.36,
+            "end": 81.36,
+            "text": " So in the question we have to implement the stack using two Qs."
+        },
+        {
+            "start": 82.36,
+            "end": 84.36,
+            "text": " So we can create two Qs like this."
+        },
+        {
+            "start": 84.36,
+            "end": 87.36,
+            "text": " This will be our Q1, this will be our Q2."
+        },
+        {
+            "start": 87.36,
+            "end": 91.36,
+            "text": " And in this way we have to insert these Qs into the data,"
+        },
+        {
+            "start": 91.36,
+            "end": 96.36,
+            "text": " to delete the data that is the functionality that is the stack that is to implement."
+        },
+        {
+            "start": 96.36,
+            "end": 99.36,
+            "text": " So in the code we have to complete this class called my stack."
+        },
+        {
+            "start": 99.36,
+            "end": 104.36,
+            "text": " My stack is a constructor, we have the basic headers for these four functions which we have to complete."
+        },
+        {
+            "start": 104.36,
+            "end": 107.36,
+            "text": " One of our push functions, which we will push into the data."
+        },
+        {
+            "start": 107.36,
+            "end": 112.36,
+            "text": " One of our pop functions, which we will return to the data that is the top function,"
+        },
+        {
+            "start": 112.36,
+            "end": 116.36,
+            "text": " which will be the top data, the stack that will return to it, and our empty function."
+        },
+        {
+            "start": 116.36,
+            "end": 119.36,
+            "text": " Now in this way we will implement our stack."
+        },
+        {
+            "start": 119.36,
+            "end": 129.36,
+            "text": " For that our basic strategy will be that we know that the most important piece of data in the stack is the top element."
+        },
+        {
+            "start": 129.36,
+            "end": 132.36,
+            "text": " So what we will try to do is to pick one Q in both of them."
+        },
+        {
+            "start": 133.36,
+            "end": 138.36,
+            "text": " And the most important data is to map the top element with it."
+        },
+        {
+            "start": 138.36,
+            "end": 141.36,
+            "text": " For example, we will take Q1."
+        },
+        {
+            "start": 141.36,
+            "end": 144.36,
+            "text": " So our Q1 will be our primary data structure."
+        },
+        {
+            "start": 144.36,
+            "end": 147.36,
+            "text": " And we will try to create our final data."
+        },
+        {
+            "start": 147.36,
+            "end": 151.36,
+            "text": " This Q2 is one of our helper data structures."
+        },
+        {
+            "start": 151.36,
+            "end": 157.36,
+            "text": " Now what we are going to do is to know that the most important piece of data is basically the front element."
+        },
+        {
+            "start": 157.36,
+            "end": 162.36,
+            "text": " We know that Q is the first in first out data structures, which we will re-arrange from back and say."
+        },
+        {
+            "start": 162.36,
+            "end": 164.36,
+            "text": " We will push our data to pop the front."
+        },
+        {
+            "start": 164.36,
+            "end": 167.36,
+            "text": " And our most important element is the front element."
+        },
+        {
+            "start": 167.36,
+            "end": 172.36,
+            "text": " So we will insert the Qs in this way that whatever the stack is logically top,"
+        },
+        {
+            "start": 172.36,
+            "end": 175.36,
+            "text": " we will have to come up with the same element on our QK front."
+        },
+        {
+            "start": 175.36,
+            "end": 178.36,
+            "text": " So this is the basic strategy that we are going to use."
+        },
+        {
+            "start": 178.36,
+            "end": 181.36,
+            "text": " And we will implement these four functions using this strategy."
+        },
+        {
+            "start": 181.36,
+            "end": 186.36,
+            "text": " Now when we implement these functions, our empty and top function will be one big of one."
+        },
+        {
+            "start": 186.36,
+            "end": 193.36,
+            "text": " We have a general implementation that we will have to implement two functions in a linear and pop function."
+        },
+        {
+            "start": 193.36,
+            "end": 196.36,
+            "text": " And we can implement them in a constant time."
+        },
+        {
+            "start": 196.36,
+            "end": 199.36,
+            "text": " Because the functionalities are almost reverse of each other."
+        },
+        {
+            "start": 199.36,
+            "end": 203.36,
+            "text": " Leafo and FIFO functionalities are opposite of each other."
+        },
+        {
+            "start": 203.36,
+            "end": 207.36,
+            "text": " So we will have to insert a loop in the push function or pop."
+        },
+        {
+            "start": 207.36,
+            "end": 211.36,
+            "text": " We will try to insert a loop in the push function."
+        },
+        {
+            "start": 211.36,
+            "end": 213.36,
+            "text": " So basically what we are going to do."
+        },
+        {
+            "start": 213.36,
+            "end": 218.36,
+            "text": " Let us suppose we have operations from this way that we want to push our stack in element 1."
+        },
+        {
+            "start": 218.36,
+            "end": 222.36,
+            "text": " So what we will do is push our stack in element 1."
+        },
+        {
+            "start": 222.36,
+            "end": 224.36,
+            "text": " Now the stack does not exist."
+        },
+        {
+            "start": 224.36,
+            "end": 226.36,
+            "text": " This is the thing that we are basically visualizing."
+        },
+        {
+            "start": 226.36,
+            "end": 228.36,
+            "text": " In fact, we can also separate this."
+        },
+        {
+            "start": 228.36,
+            "end": 236.36,
+            "text": " This is our visualization that is the actual implementation that we want to do."
+        },
+        {
+            "start": 236.36,
+            "end": 239.36,
+            "text": " So as we push our stack in element 1,"
+        },
+        {
+            "start": 239.36,
+            "end": 241.36,
+            "text": " we want to enter the front of the queue."
+        },
+        {
+            "start": 241.36,
+            "end": 245.36,
+            "text": " Because whatever is on the top of the stack, in this case we have one."
+        },
+        {
+            "start": 245.36,
+            "end": 248.36,
+            "text": " That should be at the front of our queue 1."
+        },
+        {
+            "start": 248.36,
+            "end": 250.36,
+            "text": " This is also our pre-decided."
+        },
+        {
+            "start": 250.36,
+            "end": 252.36,
+            "text": " So whenever we return to our top,"
+        },
+        {
+            "start": 252.36,
+            "end": 256.36,
+            "text": " the top will basically be equal to queue 1's front element."
+        },
+        {
+            "start": 256.36,
+            "end": 260.36,
+            "text": " Now next time when we push, we will do some next element 2."
+        },
+        {
+            "start": 260.36,
+            "end": 263.36,
+            "text": " So we should enter the stack in element 2."
+        },
+        {
+            "start": 263.36,
+            "end": 265.36,
+            "text": " Now the queue is at the front."
+        },
+        {
+            "start": 265.36,
+            "end": 266.36,
+            "text": " We do not have to push the front."
+        },
+        {
+            "start": 266.36,
+            "end": 268.36,
+            "text": " We have double-ended queue for the unless and until we have double-ended."
+        },
+        {
+            "start": 268.36,
+            "end": 270.36,
+            "text": " But here we are talking about single-ended queue."
+        },
+        {
+            "start": 270.36,
+            "end": 272.36,
+            "text": " That is, we are talking about normal queue."
+        },
+        {
+            "start": 272.36,
+            "end": 274.36,
+            "text": " In normal queue, we cannot push it in front."
+        },
+        {
+            "start": 274.36,
+            "end": 279.36,
+            "text": " So how we are taking this two data from our queue 1's front?"
+        },
+        {
+            "start": 279.36,
+            "end": 281.36,
+            "text": " For that, what we are going to do is,"
+        },
+        {
+            "start": 281.36,
+            "end": 286.36,
+            "text": " first of all we will take the first step of all the queue 1 elements."
+        },
+        {
+            "start": 286.36,
+            "end": 290.36,
+            "text": " We will copy it in our queue 2."
+        },
+        {
+            "start": 290.36,
+            "end": 292.36,
+            "text": " Which means, here this one exists."
+        },
+        {
+            "start": 292.36,
+            "end": 296.36,
+            "text": " So we will copy it in queue 2 and our queue 1 will be empty."
+        },
+        {
+            "start": 297.36,
+            "end": 299.36,
+            "text": " Then we will do queue 1."
+        },
+        {
+            "start": 299.36,
+            "end": 302.36,
+            "text": " We will push the data in our queue 1."
+        },
+        {
+            "start": 302.36,
+            "end": 304.36,
+            "text": " So whatever the data is,"
+        },
+        {
+            "start": 304.36,
+            "end": 308.36,
+            "text": " in this case, we have to push the two in our queue 1."
+        },
+        {
+            "start": 308.36,
+            "end": 314.36,
+            "text": " And then we are going to copy the elements of queue 2 back to queue 1."
+        },
+        {
+            "start": 314.36,
+            "end": 317.36,
+            "text": " So we will copy the elements from the queue 2."
+        },
+        {
+            "start": 317.36,
+            "end": 320.36,
+            "text": " Copy the elements from the queue 2."
+        },
+        {
+            "start": 320.36,
+            "end": 322.36,
+            "text": " And then we will insert queue 2 in the queue 2."
+        },
+        {
+            "start": 322.36,
+            "end": 325.36,
+            "text": " Because the queue is insertion from the rear end."
+        },
+        {
+            "start": 325.36,
+            "end": 328.36,
+            "text": " So after the two, we have one insert here."
+        },
+        {
+            "start": 328.36,
+            "end": 330.36,
+            "text": " And then we will get the queue 1."
+        },
+        {
+            "start": 330.36,
+            "end": 333.36,
+            "text": " So whenever we implement our push operation,"
+        },
+        {
+            "start": 333.36,
+            "end": 336.36,
+            "text": " we have to implement our push operation in 3 steps."
+        },
+        {
+            "start": 336.36,
+            "end": 338.36,
+            "text": " So what will happen with this?"
+        },
+        {
+            "start": 338.36,
+            "end": 341.36,
+            "text": " Whatever the top element of our stack should be,"
+        },
+        {
+            "start": 341.36,
+            "end": 343.36,
+            "text": " we will come to our queue front."
+        },
+        {
+            "start": 343.36,
+            "end": 346.36,
+            "text": " Let us suppose, next time we will push the queue 3."
+        },
+        {
+            "start": 346.36,
+            "end": 348.36,
+            "text": " We will have to do what we have to push 3."
+        },
+        {
+            "start": 348.36,
+            "end": 351.36,
+            "text": " We know that this should be pushed at the top of the stack."
+        },
+        {
+            "start": 351.36,
+            "end": 354.36,
+            "text": " So first of all, we will copy all the elements of queue 1 in queue 2."
+        },
+        {
+            "start": 354.36,
+            "end": 357.36,
+            "text": " So if we copy the queue 2 first, then we will go to queue 2."
+        },
+        {
+            "start": 357.36,
+            "end": 360.36,
+            "text": " And then we will go to queue 1."
+        },
+        {
+            "start": 360.36,
+            "end": 362.36,
+            "text": " And eventually we will go to queue 1."
+        },
+        {
+            "start": 362.36,
+            "end": 365.36,
+            "text": " Then we will insert our data into queue 1."
+        },
+        {
+            "start": 365.36,
+            "end": 368.36,
+            "text": " So we are going to insert this data 3 inside queue 1."
+        },
+        {
+            "start": 368.36,
+            "end": 371.36,
+            "text": " Then we will copy the elements of queue 2 in queue 1."
+        },
+        {
+            "start": 371.36,
+            "end": 373.36,
+            "text": " So to copy the elements, we will pop the two here."
+        },
+        {
+            "start": 373.36,
+            "end": 375.36,
+            "text": " We will pop the two here."
+        },
+        {
+            "start": 375.36,
+            "end": 377.36,
+            "text": " We will pop the two here."
+        },
+        {
+            "start": 377.36,
+            "end": 379.36,
+            "text": " And in this way, if we look at the order of elements,"
+        },
+        {
+            "start": 379.36,
+            "end": 381.36,
+            "text": " it is the same as the stack data structure."
+        },
+        {
+            "start": 381.36,
+            "end": 385.36,
+            "text": " And if we want to see our top, then we can see the top from here."
+        },
+        {
+            "start": 385.36,
+            "end": 390.36,
+            "text": " If we want to pop the elements, then we will pop the queue 1 from our element."
+        },
+        {
+            "start": 390.36,
+            "end": 392.36,
+            "text": " Because the data is where the top of the stack is."
+        },
+        {
+            "start": 392.36,
+            "end": 398.36,
+            "text": " So if we want to delete the top of the stack, then we can delete the queue from here."
+        },
+        {
+            "start": 398.36,
+            "end": 401.36,
+            "text": " And now we will have to delete the queue 2 and 1, 2 and 1 elements inside."
+        },
+        {
+            "start": 401.36,
+            "end": 404.36,
+            "text": " So this is how we are going to implement the stack."
+        },
+        {
+            "start": 404.36,
+            "end": 409.36,
+            "text": " So in our implementation, the stack work is for us to do the queue 1."
+        },
+        {
+            "start": 409.36,
+            "end": 412.36,
+            "text": " And queue 2, as a helper data structure, will work."
+        },
+        {
+            "start": 412.36,
+            "end": 417.36,
+            "text": " When we want to check the top of the queue 1, we will pop the elements from the queue 1."
+        },
+        {
+            "start": 417.36,
+            "end": 421.36,
+            "text": " When we want to check the stack empty, then we will check the queue 1 empty."
+        },
+        {
+            "start": 421.36,
+            "end": 427.36,
+            "text": " So we will use the queue 2 in this operation, and in 3 steps, we will push the data."
+        },
+        {
+            "start": 427.36,
+            "end": 430.36,
+            "text": " So now let us convert this entire logic into C++ code."
+        },
+        {
+            "start": 430.36,
+            "end": 433.36,
+            "text": " So we have a class inside the code, which we want to complete."
+        },
+        {
+            "start": 433.36,
+            "end": 438.36,
+            "text": " To complete this class, we are going to create 2 queue 2."
+        },
+        {
+            "start": 438.36,
+            "end": 443.36,
+            "text": " queue of integers, queue 1 and queue of integer, queue 2."
+        },
+        {
+            "start": 443.36,
+            "end": 446.36,
+            "text": " We can leave the constructor as it is."
+        },
+        {
+            "start": 446.36,
+            "end": 451.36,
+            "text": " First of all, we will implement our push function, which will be the complexity of the queue."
+        },
+        {
+            "start": 451.36,
+            "end": 453.36,
+            "text": " Because we will use the loop inside."
+        },
+        {
+            "start": 453.36,
+            "end": 456.36,
+            "text": " Our first step is to copy all the elements of queue 1 to queue 2."
+        },
+        {
+            "start": 456.36,
+            "end": 458.36,
+            "text": " So we can run a loop."
+        },
+        {
+            "start": 458.36,
+            "end": 464.36,
+            "text": " And the loop will basically be that when our queue 1 is not empty,"
+        },
+        {
+            "start": 464.36,
+            "end": 470.36,
+            "text": " then what we are going to do is that the element on the queue 1 is the element of queue 2."
+        },
+        {
+            "start": 470.36,
+            "end": 473.36,
+            "text": " So we will push the queue 2."
+        },
+        {
+            "start": 473.36,
+            "end": 476.36,
+            "text": " The element on the queue 1 is the element of queue 1."
+        },
+        {
+            "start": 476.36,
+            "end": 479.36,
+            "text": " And then we will pop the element from queue 1."
+        },
+        {
+            "start": 479.36,
+            "end": 482.36,
+            "text": " So we will copy all the elements of queue 2."
+        },
+        {
+            "start": 482.36,
+            "end": 486.36,
+            "text": " Then we are going to push the new element, which is x."
+        },
+        {
+            "start": 486.36,
+            "end": 489.36,
+            "text": " And then we have to repeat the same thing."
+        },
+        {
+            "start": 489.36,
+            "end": 492.36,
+            "text": " That is, when our queue 2 is not empty."
+        },
+        {
+            "start": 492.36,
+            "end": 496.36,
+            "text": " Till then we will push all the elements in queue 1."
+        },
+        {
+            "start": 496.36,
+            "end": 499.36,
+            "text": " So the element on the queue 2 is the element on the front."
+        },
+        {
+            "start": 499.36,
+            "end": 502.36,
+            "text": " We will push it and pop the element from queue 2."
+        },
+        {
+            "start": 502.36,
+            "end": 504.36,
+            "text": " So this is how we are going to implement the push function."
+        },
+        {
+            "start": 504.36,
+            "end": 510.36,
+            "text": " For the pop function, we simply store the element, which we want to pop."
+        },
+        {
+            "start": 510.36,
+            "end": 512.36,
+            "text": " So queue 1.front.jubi element."
+        },
+        {
+            "start": 512.36,
+            "end": 514.36,
+            "text": " We want to pop this element."
+        },
+        {
+            "start": 514.36,
+            "end": 517.36,
+            "text": " So we will pop this element from here."
+        },
+        {
+            "start": 518.36,
+            "end": 521.36,
+            "text": " For the top, we can simply return the queue 1.front element."
+        },
+        {
+            "start": 521.36,
+            "end": 526.36,
+            "text": " And for the empty, we can simply return the queue 1.empty value."
+        },
+        {
+            "start": 526.36,
+            "end": 528.36,
+            "text": " So this is big of one constant time complexity."
+        },
+        {
+            "start": 528.36,
+            "end": 530.36,
+            "text": " This is constant time complexity."
+        },
+        {
+            "start": 530.36,
+            "end": 531.36,
+            "text": " This is constant time complexity."
+        },
+        {
+            "start": 531.36,
+            "end": 534.36,
+            "text": " And in this way, we have implemented the stack of our entire system."
+        },
+        {
+            "start": 534.36,
+            "end": 537.36,
+            "text": " Let us now run the code and submit it."
+        },
+        {
+            "start": 537.36,
+            "end": 542.36,
+            "text": " In this way, we solve the problem of creating a stack using 2 queue."
+        },
+        {
+            "start": 542.36,
+            "end": 546.36,
+            "text": " This is how we get a second question, which is to implement or queue using 2 stacks."
+        },
+        {
+            "start": 546.36,
+            "end": 548.36,
+            "text": " Now, let us talk about the second question."
+        },
+        {
+            "start": 548.36,
+            "end": 552.36,
+            "text": " So here, we have to implement a queue with 2 stacks."
+        },
+        {
+            "start": 552.36,
+            "end": 556.36,
+            "text": " Here, we will also use the same logic that we have used in the last question."
+        },
+        {
+            "start": 556.36,
+            "end": 558.36,
+            "text": " Which is basically this."
+        },
+        {
+            "start": 558.36,
+            "end": 561.36,
+            "text": " Let us suppose we have to implement a queue."
+        },
+        {
+            "start": 561.36,
+            "end": 563.36,
+            "text": " So this is the queue that we want to implement."
+        },
+        {
+            "start": 563.36,
+            "end": 567.36,
+            "text": " We know that the queue is first and first out."
+        },
+        {
+            "start": 567.36,
+            "end": 568.36,
+            "text": " Our logic is followed."
+        },
+        {
+            "start": 568.36,
+            "end": 570.36,
+            "text": " So we will push elements."
+        },
+        {
+            "start": 570.36,
+            "end": 575.36,
+            "text": " Because the most important element in the queue is the front of the queue."
+        },
+        {
+            "start": 575.36,
+            "end": 577.36,
+            "text": " Because the front of the queue exists on which element."
+        },
+        {
+            "start": 577.36,
+            "end": 579.36,
+            "text": " So let us minimize this a bit."
+        },
+        {
+            "start": 579.36,
+            "end": 581.36,
+            "text": " And let us take this here."
+        },
+        {
+            "start": 581.36,
+            "end": 584.36,
+            "text": " We will try to use the two stacks."
+        },
+        {
+            "start": 584.36,
+            "end": 589.36,
+            "text": " In those two stacks, we will pick up a primary stack."
+        },
+        {
+            "start": 589.36,
+            "end": 592.36,
+            "text": " Let us suppose that this is our primary stack for us."
+        },
+        {
+            "start": 592.36,
+            "end": 599.36,
+            "text": " Now we will try to make the top element of the S1 map with the front of this queue."
+        },
+        {
+            "start": 599.36,
+            "end": 603.36,
+            "text": " So whenever we want a queue, we will consider the top of the S1."
+        },
+        {
+            "start": 603.36,
+            "end": 605.36,
+            "text": " So this is going to be the front of the queue."
+        },
+        {
+            "start": 605.36,
+            "end": 608.36,
+            "text": " Whenever we want to check the queue, what is the empty?"
+        },
+        {
+            "start": 608.36,
+            "end": 612.36,
+            "text": " We will consider the primary queue as the operations."
+        },
+        {
+            "start": 612.36,
+            "end": 615.36,
+            "text": " So there are 4 operations that we have to perform."
+        },
+        {
+            "start": 615.36,
+            "end": 619.36,
+            "text": " Push, pop, front and empty."
+        },
+        {
+            "start": 619.36,
+            "end": 622.36,
+            "text": " Now, we will say the front operation is going to be easier."
+        },
+        {
+            "start": 622.36,
+            "end": 625.36,
+            "text": " The front operation means that whenever we want a queue front element,"
+        },
+        {
+            "start": 625.36,
+            "end": 629.36,
+            "text": " we can just return the top element of our stack to the top."
+        },
+        {
+            "start": 630.36,
+            "end": 633.36,
+            "text": " So in a way, whatever is our queue front element,"
+        },
+        {
+            "start": 633.36,
+            "end": 637.36,
+            "text": " that is going to become equals to stack 1's top element."
+        },
+        {
+            "start": 637.36,
+            "end": 640.36,
+            "text": " And in this way, we will create a mapping."
+        },
+        {
+            "start": 640.36,
+            "end": 643.36,
+            "text": " So whenever we want to push the elements inside our queue,"
+        },
+        {
+            "start": 643.36,
+            "end": 645.36,
+            "text": " let us consider the push function first."
+        },
+        {
+            "start": 645.36,
+            "end": 649.36,
+            "text": " Push function means that we have pushed the elements inside our queue."
+        },
+        {
+            "start": 649.36,
+            "end": 652.36,
+            "text": " So the simple thing is that our stack will also be created."
+        },
+        {
+            "start": 652.36,
+            "end": 655.36,
+            "text": " Now our queue front is also the top of our stack."
+        },
+        {
+            "start": 655.36,
+            "end": 658.36,
+            "text": " Now, as soon as we push the element inside our queue,"
+        },
+        {
+            "start": 658.36,
+            "end": 660.36,
+            "text": " we will follow the feefo."
+        },
+        {
+            "start": 660.36,
+            "end": 664.36,
+            "text": " But the design of the stack is followed,"
+        },
+        {
+            "start": 664.36,
+            "end": 667.36,
+            "text": " which means that we will push the stack inside our queue."
+        },
+        {
+            "start": 667.36,
+            "end": 669.36,
+            "text": " Now, who is on the top of our stack?"
+        },
+        {
+            "start": 669.36,
+            "end": 670.36,
+            "text": " Who is on the top?"
+        },
+        {
+            "start": 670.36,
+            "end": 672.36,
+            "text": " When the queue front is still the same."
+        },
+        {
+            "start": 672.36,
+            "end": 675.36,
+            "text": " The logic we want to follow is not that."
+        },
+        {
+            "start": 675.36,
+            "end": 678.36,
+            "text": " If we push the stack 1 directly directly,"
+        },
+        {
+            "start": 678.36,
+            "end": 681.36,
+            "text": " then we also have to have some difference in the logic of the push."
+        },
+        {
+            "start": 681.36,
+            "end": 683.36,
+            "text": " And how will the difference come?"
+        },
+        {
+            "start": 683.36,
+            "end": 686.36,
+            "text": " Whenever we want to push the new element,"
+        },
+        {
+            "start": 686.36,
+            "end": 689.36,
+            "text": " let us suppose this is the two we want to push."
+        },
+        {
+            "start": 689.36,
+            "end": 691.36,
+            "text": " We will push the three steps inside."
+        },
+        {
+            "start": 691.36,
+            "end": 697.36,
+            "text": " The first step that we have is that we will have two copies of all the elements of S1 to S2."
+        },
+        {
+            "start": 697.36,
+            "end": 699.36,
+            "text": " So the stack 1 is the same element,"
+        },
+        {
+            "start": 699.36,
+            "end": 701.36,
+            "text": " this is our helper data structure of S2."
+        },
+        {
+            "start": 701.36,
+            "end": 703.36,
+            "text": " We will copy the elements inside of S1."
+        },
+        {
+            "start": 703.36,
+            "end": 705.36,
+            "text": " So, here, one will be removed for us,"
+        },
+        {
+            "start": 705.36,
+            "end": 708.36,
+            "text": " and one will copy the stack if we copy it."
+        },
+        {
+            "start": 708.36,
+            "end": 711.36,
+            "text": " The second step is that we will push the S1 inside the stack,"
+        },
+        {
+            "start": 711.36,
+            "end": 713.36,
+            "text": " the data we want to add."
+        },
+        {
+            "start": 713.36,
+            "end": 715.36,
+            "text": " Let us consider it to be X."
+        },
+        {
+            "start": 715.36,
+            "end": 717.36,
+            "text": " So, we will push this two here."
+        },
+        {
+            "start": 717.36,
+            "end": 720.36,
+            "text": " Now, we have two of our stack top."
+        },
+        {
+            "start": 720.36,
+            "end": 726.36,
+            "text": " And the third step is that we will copy the elements of S2 in S1."
+        },
+        {
+            "start": 726.36,
+            "end": 729.36,
+            "text": " So, here, one will be removed and this will be the top of the stack top."
+        },
+        {
+            "start": 729.36,
+            "end": 733.36,
+            "text": " S2 will be empty and this is what the stack is going to look like."
+        },
+        {
+            "start": 733.36,
+            "end": 736.36,
+            "text": " And this stack is now making a queues behavior."
+        },
+        {
+            "start": 736.36,
+            "end": 738.36,
+            "text": " So, here, the top of the element is one,"
+        },
+        {
+            "start": 738.36,
+            "end": 741.36,
+            "text": " and the queue should be the one on the front."
+        },
+        {
+            "start": 741.36,
+            "end": 745.36,
+            "text": " One more example, let us suppose next time we want to push three."
+        },
+        {
+            "start": 745.36,
+            "end": 748.36,
+            "text": " So, three is the element that we want to push."
+        },
+        {
+            "start": 748.36,
+            "end": 752.36,
+            "text": " So, first step, we will copy all the elements in S2."
+        },
+        {
+            "start": 752.36,
+            "end": 754.36,
+            "text": " So, first, this one will be removed."
+        },
+        {
+            "start": 754.36,
+            "end": 756.36,
+            "text": " Our top element is popped."
+        },
+        {
+            "start": 756.36,
+            "end": 758.36,
+            "text": " Then, this two will be removed."
+        },
+        {
+            "start": 758.36,
+            "end": 760.36,
+            "text": " And this way, we have elements."
+        },
+        {
+            "start": 760.36,
+            "end": 762.36,
+            "text": " Then, we will push three."
+        },
+        {
+            "start": 762.36,
+            "end": 765.36,
+            "text": " In the stack 1, we will have this one element."
+        },
+        {
+            "start": 765.36,
+            "end": 768.36,
+            "text": " And then, we will copy back the elements from S2 to S1."
+        },
+        {
+            "start": 768.36,
+            "end": 770.36,
+            "text": " So, the top two is, first, we will pop it."
+        },
+        {
+            "start": 770.36,
+            "end": 771.36,
+            "text": " This will be here."
+        },
+        {
+            "start": 771.36,
+            "end": 773.36,
+            "text": " Then, after that, we will pop it."
+        },
+        {
+            "start": 773.36,
+            "end": 774.36,
+            "text": " This will be here."
+        },
+        {
+            "start": 774.36,
+            "end": 778.36,
+            "text": " And this way, S2 will be empty and our elements will be in the same order."
+        },
+        {
+            "start": 778.36,
+            "end": 779.36,
+            "text": " Because the front is the same."
+        },
+        {
+            "start": 779.36,
+            "end": 783.36,
+            "text": " If we push three, and the top of the stack is the same element."
+        },
+        {
+            "start": 783.36,
+            "end": 785.36,
+            "text": " So, these are the steps that we will follow."
+        },
+        {
+            "start": 785.36,
+            "end": 787.36,
+            "text": " We have to implement the push function."
+        },
+        {
+            "start": 787.36,
+            "end": 789.36,
+            "text": " How to implement the front function?"
+        },
+        {
+            "start": 789.36,
+            "end": 791.36,
+            "text": " We have to turn the top of the stack 1."
+        },
+        {
+            "start": 791.36,
+            "end": 794.36,
+            "text": " We have to implement the pop function very easily."
+        },
+        {
+            "start": 794.36,
+            "end": 798.36,
+            "text": " We have to delete the front element."
+        },
+        {
+            "start": 798.36,
+            "end": 803.36,
+            "text": " The point is that we delete the top element from the stack 1."
+        },
+        {
+            "start": 803.36,
+            "end": 807.36,
+            "text": " So, whenever we want to pop, we will pop it from S1."
+        },
+        {
+            "start": 807.36,
+            "end": 810.36,
+            "text": " Whenever we want to check, why is our empty?"
+        },
+        {
+            "start": 810.36,
+            "end": 813.36,
+            "text": " So, why is it called, why is it called, why is it called, why is our stack 1?"
+        },
+        {
+            "start": 813.36,
+            "end": 817.36,
+            "text": " So, we can simply check that our stack 1 is empty."
+        },
+        {
+            "start": 817.36,
+            "end": 821.36,
+            "text": " So, in four functions, we will implement this way."
+        },
+        {
+            "start": 821.36,
+            "end": 824.36,
+            "text": " So, let us convert this logic into Actual C++ code."
+        },
+        {
+            "start": 825.36,
+            "end": 828.36,
+            "text": " So, in the code, this is the class, which we have to implement."
+        },
+        {
+            "start": 828.36,
+            "end": 829.36,
+            "text": " We have to complete this class."
+        },
+        {
+            "start": 829.36,
+            "end": 831.36,
+            "text": " In the class, we can create two stacks."
+        },
+        {
+            "start": 831.36,
+            "end": 838.36,
+            "text": " Stack of integer S1 and stack of integer S2."
+        },
+        {
+            "start": 838.36,
+            "end": 839.36,
+            "text": " These are the two stacks."
+        },
+        {
+            "start": 839.36,
+            "end": 841.36,
+            "text": " First, we implement the push function."
+        },
+        {
+            "start": 841.36,
+            "end": 844.36,
+            "text": " Basically, we have to copy S1 elements in S2."
+        },
+        {
+            "start": 844.36,
+            "end": 847.36,
+            "text": " So, whenever our S1 empty is not empty."
+        },
+        {
+            "start": 847.36,
+            "end": 852.36,
+            "text": " Till then, we want to push S2 into S1's top element."
+        },
+        {
+            "start": 852.36,
+            "end": 855.36,
+            "text": " And, from S1 to the element, we will pop it."
+        },
+        {
+            "start": 855.36,
+            "end": 860.36,
+            "text": " After that, we are going to push the new element, which is X."
+        },
+        {
+            "start": 860.36,
+            "end": 863.36,
+            "text": " And, from the time we will copy the elements, we will copy the elements."
+        },
+        {
+            "start": 863.36,
+            "end": 866.36,
+            "text": " Till then, S2 is not empty."
+        },
+        {
+            "start": 869.36,
+            "end": 874.36,
+            "text": " Till then, S1, we are going to push S2's top element."
+        },
+        {
+            "start": 874.36,
+            "end": 877.36,
+            "text": " And, from S2 to the element, we will pop it."
+        },
+        {
+            "start": 877.36,
+            "end": 879.36,
+            "text": " So, this is how we will implement the push function,"
+        },
+        {
+            "start": 879.36,
+            "end": 881.36,
+            "text": " which we have done in linear time complexity."
+        },
+        {
+            "start": 881.36,
+            "end": 885.36,
+            "text": " Because, in the worst case, we will have n number of elements, which we will have to change."
+        },
+        {
+            "start": 885.36,
+            "end": 891.36,
+            "text": " Now, for the pop function, we will simply store the value, which is the top of S1."
+        },
+        {
+            "start": 891.36,
+            "end": 894.36,
+            "text": " Then, from S1, we will pop the value."
+        },
+        {
+            "start": 894.36,
+            "end": 898.36,
+            "text": " And, finally, we will return the answer from this function."
+        },
+        {
+            "start": 898.36,
+            "end": 902.36,
+            "text": " For peak, we can simply return the top element of S1."
+        },
+        {
+            "start": 902.36,
+            "end": 906.36,
+            "text": " Peak basically is the front element, which we have to return."
+        },
+        {
+            "start": 906.36,
+            "end": 910.36,
+            "text": " And, for Boolean empty, we can simply return S1."
+        },
+        {
+            "start": 910.36,
+            "end": 911.36,
+            "text": " This is empty."
+        },
+        {
+            "start": 911.36,
+            "end": 913.36,
+            "text": " So, this is the entire logic."
+        },
+        {
+            "start": 913.36,
+            "end": 917.36,
+            "text": " These three functions are implemented in our constant time complexity, and this is in linear time complexity."
+        },
+        {
+            "start": 917.36,
+            "end": 921.36,
+            "text": " Let us now run our code and submit it."
+        },
+        {
+            "start": 921.36,
+            "end": 925.36,
+            "text": " So, this is how we solve the problem of implementing a queue using two stacks."
+        },
+        {
+            "start": 925.36,
+            "end": 927.36,
+            "text": " So, both of them are very important problems,"
+        },
+        {
+            "start": 927.36,
+            "end": 930.36,
+            "text": " when we talk about data structures and algorithms, especially,"
+        },
+        {
+            "start": 930.36,
+            "end": 932.36,
+            "text": " in DSA questions, we use stacks and queues."
+        },
+        {
+            "start": 932.36,
+            "end": 935.36,
+            "text": " So, I hope that today's lecture has come in detail in the concept of a lecture."
+        },
+        {
+            "start": 935.36,
+            "end": 938.36,
+            "text": " If you have successfully completed the lecture, then you can market and is down in the comments."
+        },
+        {
+            "start": 938.36,
+            "end": 942.36,
+            "text": " Also, share your progress with me on Twitter, which will be in the description box."
+        },
+        {
+            "start": 942.36,
+            "end": 946.36,
+            "text": " Today, we will have a meeting lecture with Till then keep learning and keep exploring."
+        }
+    ]
+}

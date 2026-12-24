@@ -1,0 +1,2378 @@
+{
+    "video_id": "I8b0rff5F9M",
+    "title": "Flatten a Doubly Linked List | Leetcode 430 | DSA Series by @shradhaKD",
+    "language": "hi",
+    "text": " Hi everyone, welcome to the complete DSC series and today we are going to solve one more important linked list problem which is called flatten or multi level W linked list. Now if we have to learn some more about DSC then we will get the available list in the playlist. Also there is a link for a company-wise DSC sheet in the description box. So let's start with our question. In question, we have a W linked list given. W linked list generally is the linked list which is in every node. We have a next pointer or every node knows which node is next and which node is next. And every node has its own previous pointer. Which means every node has the information which is the previous node. But this is a special W linked list because it is a multi level W linked list. Which is called the child pointer. Now this is also problem number 430 on lead code. Now here every node has three special information which is stored. Now we are all familiar with the general concept of a W linked list. We know what the next and previous pointer is. Now this child pointer is exactly what it is stored. Basically the child pointer or you can store the null value or you can store the valid node value. For example, our one node is its own child pointer. It is pointing to null. Similarly we have shown these double headed arrows which means that both of the next and previous pointers are pointing between these two nodes. The two nodes are not as child pointers either. The three node's child pointer is pointing to the six value. The seven node's child pointer is pointing to the nine value node. So basically whenever we have the child pointer we are in a different level form. Here we are portraying in this diagram. So this way we have a multi level W linked list available which is stored in every node. We simply have to flatten this link list. The meaning of flattening the link list means that we will convert it into a linear structure which will not have any levels. It means all the nodes in the end are the same. All the nodes should be null eventually. So a single level exists at the end. Now in this way we can flatten this link list. Now we have a rule given to flatten this link list. Whenever a node's child pointer is created. So the next node of the link list is first we have to find all the nodes in the child. We will first take one node and then flatten it into the link list. Then we have two nodes. Then we have three nodes. Now we have three nodes because it is a valid child pointer which exists. So first of all we have to include four. So here next we have six. After six we have to include all the nodes of the child level. So after six we will include our seven node. After seven because seven is also a child node which exists. So after seven we will include our nine nodes. After nine we will include our ten nodes. After ten we have completed a level like this. We will come to the first level and include eight. We have included eight. We have included eight. Our level is over. So we will come to the previous level and now we will include four. So we have included four. Then we have included five. And in this way we have a linear structure created. So this is what we call a flattened link list. And in this way we flatten our multi level W link list. Now we have to solve this question. We have seen a general way that we will flatten our link list. Basically we have to move forward and move forward by one and then we have to include our nodes in our answer. Till we have no child pointer. As we have a child pointer we will do what we will do. We will try to include the levels of the child pointer. And then this is the same process that we have to repeat. We will go to the linear again till we have no child pointer. As we will come to the child pointer, that is valid child pointer. So we will try to include the next level of the nodes. As we have included one level of the nodes, we will come to the old level by subtracting. We will come to the old level by subtracting this. So this is our process. And this process reminds us of recursion. This process is very similar to what recursion looks like. So we can use these two approaches to solve this question. In which we can give almost the same time complexity. One is that we can solve this question with recursion. The other is that we can use the stacks to solve this question. Now if the recursion has already been in the implicit stack, then the logic between the two approaches will be same. We will solve this question with recursion because that is going to be more intuitive for us. And we have already read the recursion in our D.S.S.E.R.E.s. Now to solve this question with recursion, basically we are going to start with the head of the linked list. So in the question of the function given, in which we have the head given of our linked list. So we will start with the head. Basically our function is the last node that we need to return to. So as soon as the linked list is fully flattened, we will return the head. So we can call this function flattened linked list. And within flattened linked list, we have the head given of our linked list. And we have to complete this function. Now to complete our function, we can start with the head. And we will start to traverse our linked list. Now to traverse our linked list, let us create another pointer. This will be our head. And we take another pointer, which we will say our current pointer. Basically we can initialize our head value with our current. And we will include our current in the answer. Until we have a valid child node. Now to include the answer, we will not create duplicate linked list. Basically, the current we will mark is the node in the linked list. In the beginning, we are pointing our current here. So we have included our current in the answer. So if the current node is pointing to one, we have included it. After that, we will update the current and come to us. Because we will not have a valid child node. We will also include the two. Now when we include one and two, then we will have the connections as it is. So it will be like a double linked list. After that, we will update the current. We will bring three times. We will include three here. So we will have three in the double linked list. Now, three times because a valid child node exists. So what we will do is, we will include four valid nodes. We will include all the child nodes. We will try to flatten these child nodes in a flat way. And then we will insert them in the middle. After that, we will insert our four valid nodes. So basically, we have done the process of the previous child node. We have done this process of the current node. Which is called current. Which is, we have initialized it from the head. And now we want to run the loop on our whole linked list. Until our current value is zero, it is not equal to zero. Because we will traverse every single node with the help of current. So we can run a loop. Until our current is not equal to zero. Whenever we are in the loop, we have two cases. When we have a valid child node, which exists in our first case, and the second case, which does not exist in the valid child node. Now, in this case, we do not have any valid child node. In that case, we do not perform any action in it. We simply update our current. We will update our current. We will update our current. We will update our current. Next, we will repeat the next case. Now we will discuss the difference between the two. If we have valid child node, what action do we perform in that case? Whenever we have a valid child node, then basically what we desire? We desire that our entire child nodes are there. If we have a valid child, then we have a valid child node. We also want to point out the entire child node. This is the part of the linked list. We have to flatten this automatically. If we have flattened this automatically, then what will be the simple work for us? What will be the simple work for us? We will insert this flattened part here between 3 and 4. So why not we have to complete the entire linked list? For the child node node, we call the same function recursively from the second to the third. Because the recursion is logic, the recursion is logic, we have to keep faith on our recursive function. We have to keep faith on our recursion. If we have to flatten this entire linked list, then what can we say? We can say that the same recursive function is passed at the same time as we have had. And we can pass this much linked list. So we can return it to flatten it. This is a given because if we can solve our recursive function problem, then our recursive function can solve this small problem. And that is why the first thing that we are going to do is, we will call our recursive function for such a part, and expect from that function, which we expect from our function, that we have flattened the entire linked list. So what is the first function that we will do? The function that we will call flattened, and what will be passed in this function? We will pass it in this function as the new head. So basically, all our current nodes are going to be passed, which is the child pointer, and we will pass it as the head. Now, we have passed this much in our function call, so we will expect that this linked list is flattened for us. The first thing to do is, we should have 6 after 6, and then we should have 7, and then we should have 9, and then we should have 10, and then we should have 8. We don't know how this function will work, but we have believed that this recursive function will work for us. Now, as the recursive function will return this flattened linked list. The flatend linked list will return, which means that we have the head return of this linked list. So this function will work for us, and we will return this linked list. Eventually, we also have to do this in our recursive function, we have to flatten this linked list, and we have to return this head. So that is why we are doing all our recursive functions. Now, as we have this linked list of the part returns. What can we say? We already know that what is the next three? The next three is the current, which is the next point? This is the point 4. But now, we want to point the next three, and now we want to point the next six, and we want to create a single level linked list. So basically, the entire flattened linked list is here. Now, three should point to this six-value node, which is the head return, and the next three is the node, and we will be able to flatten it. Now, as we try to change the next three, our node can be the address of this node. So what we will do is, we will take another special pointer, let us call it next pointer, which is the first thing we will do to store the current next to us. So let us remove this head. What can we do? We can make a new pointer before calling it flat. Let us call it node star next, which is the second thing we will do to store the current next to us. Now, as we will give this flattened linked list, we will point the next to our current, where we will hit the head of the flattened linked list. So, the next pointer of our current, now it should be equal to the result of the flattened function. So let us minimize this a bit. So basically, these two actions we have performed, which we have stored in the first action, we have stored in the next pointer, in the second action, the next one of the current, it is pointing to the head of the flattened linked list. Now, we have to note one thing here, this is a double linked list, not a single linked list. So, we have pointed the next to the current, but we also have to have a previous pointer. That is, the node that we have to point is also a three-key point. So, we have to pay attention to the previous pointer in the double linked list. Basically, we have a reverse connection, which we have to establish, so that both of us point the list. So what is this node? Currently, what is this node? This is our current next node, where our current is also, now the current is in 3, so the current node of the next node should be equal to current. So basically, the current node of the next node, the previous node of the next node, the current of the next is 6, the previous one, to point it towards the third, to point it towards the third, that is, the current node. And now, we can finally say that the third child pointer is to cut the child pointer கண்டிஞ்சம் கோட்கின் அந்தர் கண்டிர் கர்டிர் சக்கிறார் Basically, how can we get to know the current node of child node? We can simply check if the current child is not equal to null. We have a valid child node. So, here we have to perform this four steps. This four steps are to perform in a proper way. When we have a condition of the first part of the problem, if we have a valid child node, then we have to flatten all the child nodes and connect them to our current node. We will copy the pseudo code once and let us paste it inside our function. So, this is the logic that we are going to follow. Now, as we have understood, let us remove this. As we have understood that all the nodes of our current node are flattened Now, what should be the next step? The next step is to obtain the last layer of flattened linked to the next layer. Now, what should be connected with the next layer? This is the next layer of the next layer. So, first of all, we have to find the next layer of the next layer. We don't really know what the next layer of the next layer is. Now, let us show the answer to this. And here, this is currently our current node. We can basically increase our current to our current node. We can then take the next layer and go to our current node. Till the current node is not flattened, then we will find out the current node of our current node. So, we can run a loop. Till the current node is not equal to the node, we will simply update the current node to the current node. As soon as the loop is finished, we will point the current node to the current node. Now, what is the next step? The next step is to point the current node to the current node. The current node is the next point. That will now be equal to this next point. So, what will happen after 8? After 8, we will have 4. Now, there is a double linked connection. We will also have to give a backward connection. The backward connection means what should be the node's previous node? What should be the current node's previous node? Basically, the next node should now be equal to the current node. The conditions before writing them, we have to check here that our next node is not null. I mean, it could be that we have a child pointer in the last node. If we were to point the last node, then where would we point the next node? Where would we point the next null? So, before writing these two statements, that our next should not be equal to a null pointer. So, we have to form these two connections. And we will repeatedly do this work. Now, we will do a single current node. So, after 8, we have a backward connection, we have established a backward connection. Now, what will we do? We will simply update the current to the current node. Next, so, the current value of the current node will come to 4. Similarly, this next pointer will be cut and our current will come to 4. For 4, we will see that no child node will be updated. Then, we will come to 5. For 5, we will come to 4 and 5 connected. Our current will come to 5. If the current is on 5, then we will see that no child node will come to 5. And then, we will update the current to the null. And in this way, we will be able to write the whole W in English. So, this is the second and third part of the pseudo code, which we have to write. So, let us paste it here. Basically, we solved the three parts of our problem. First of all, we have taken our current node. We are increasing the current repeatedly in this loop. This is a continuous loop. The one in which the current node of the current is not null. That is, the valid condition is in that case, we have to work three. That is, in this if condition, we are going to work multiple. Basically, this is where the if condition is going to start. From here, our if condition is starting. The first thing we need to do is to flatten all the nodes of our child node. And connect them in this way. So, this is the first part of the problem. What we will do in the second part is to find our tail. This is also part of our if condition. We will find our tail node. And once we find our tail node. This is the second part, which we are looking for in our tail node. Then, in the third part, what we will do in this if statement. We will connect our tail with the if condition. With the next node. And here, our if condition will end. This is the third part and here, our if condition will end. And then, we will update our current every time. And this way, our loop will go. In this function, we can write an extra base case. If we have a head value of our if the head value turns out to be null. In this case, we do not flatten any such link. So, we can simply return it here. Or you can return it to your head. So, this is what the entire logic to flatten and doubly linked looks like. If we want to go to this code, we can quickly dry run it. Basically, to dry run it, we will try to visualize our recursive process. So, in the beginning, we have our head of the linked list. This is our current node. So, we will check every time. After that, we will update our current. We have two. We will update our current. We have three. After that, we know that we exist a valid child point. That is, as we have this if condition is the same. Now, we have three steps to perform. First step, we will do recursively. We will try to flatten all our child nodes. So, what we do? We will do recursively call our function for these nodes. We will do second recursive call. In which, our head of the linked list becomes this value node. Now, we have a second problem that we have to flatten this linked list. To flatten this linked list, we will simply go to 6th. We will take the same current node. So, here, we will say, this is my current node. So, we have 6th. We will update the 6th. So, in similar way, we will have 7th node. This was the first level. This is the second level of recursion. We will know for 7th. That is, we will know that this is a valid child node that exists. So, what we will do? We will call recursively for such a linked list. Now, here, the second one is our head node. I have given the current. In the third level of recursion, we will start with 9th. 9th already connected with 10th. So, our current node will be updated here. And in the last, what we will return? In the last, we will return the head of our linked list. So, basically, this linked list had a head node. Similarly, this linked list had a head node. So, in the third level of recursion, we will return the head of the linked list. In the last, we can add a line in our pseudo code. In the last, we will return the head of our linked list. The head node has been returned. This means, this is the whole linked list of 9th. Here, after returning, we can remove these nodes now. So, after returning 9th and 10th, we will know that we have to connect 9th and 10th. So, this connection, we have established here. So, our first part is complete. In the second part, our current will point to our tail. That is, the current will point to the 10th. And we will point it to our next point. That is, we will connect 10th to our 8th. Similarly, the current will come to 8th. And we will have our flattened linked list in the second part. Similarly, as we have flattened the linked list, we will return the head of the linked list. That is, we will return the 6th. So, this level will be removed. And finally, we will return the linked list here. As we have come, we will know that we have to return the whole linked list. Now, our current will point to our last tail. And we will attach 8 to 4th and 5th. And this is how we are going to recursively form a single level, doubly linked list, which has all of its child pointers marked as null. So, in this way, we will flatten our linked list. Now, let us convert this entire pseudo code into actual C++ code. So, the code that we have already given us the structure of our linked list. This is the function that we want to complete. The first function that we can test in our base is that if we have the head value of the head, then in that case, if we have the head value of the head, then we are going to return the head value. Otherwise, we will take a current node, which we will start with the head. Then, we are going to run a loop, until our current is not equal to null value. First of all, we want to check, what is our current child pointer? Is it a valid value or not? So, if this is not equal to null, in that case, we have to perform our three steps. Otherwise, we will simply update the current to current next. And in the last, we can return our head of the linked list. So, this is the part that is our overall logic. If the child node exists here, then this is the most important part. Basically, we will do three steps. First step, we are going to flatten the child nodes. Second part, we will find the tail of the new linked list. And third part, attach the tail with the tail. Next pointer, these three parts, we will perform the link. First of all, we will store the next pointer value. So, we will store the current next to it. Then, we are going to call the same function, which is flattened. We will pass the current node inside the child node. And, we will return the current value to it. Similarly, the next previous point, will now point to the current node. And, we will assign the current child node to the current value. So, this is the first part. Second part, we will go into a loop. Until the current is next, it is not equal to null. Till then, we will update the current to the current next to find the tail. As soon as our current is pointed to the tail node, we will check if our next is not equal to null. In that case, we will do the next, in that case, the current next. We will start pointing to the next node. And, the next, the previous one, will start pointing to the current node. So, in this way, we will write the entire recursive function. And, we will write the three steps, this is the major logic of this entire function. We will flatten our link list. Let us run our code and submit it. In this way, we can flatten our multi-level link list with the help of recursion. Now, to analyze the time, we will perform this code basically. We have got the current point. And, again and again, we are updating our current. As we change the current, we call our next recursive level. And, we are visiting every single node once every single time. So, basically, the recursion, we call it as many as possible. But, we are traversing every single node once every time. In our recursive calls. And, that is why, if we exist in our link list, then our time complexity will be the same. So, we have solved this question with the help of recursion. And, this is one of the most optimal solutions to this problem. So, I hope that we have understood the entire solution in depth. In this question, the recursion of the link list is not necessary to be strong in the recursion. Because, the entire solution lies upon the basic fundamentals of how recursion works internally. So, if you are successfully completed today's lecture, you can mark it and is down in the comments. Also, I can share your progress with me on the video, which we will get in the description box. Today, we will not meet you in a lecture, till then keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.28,
+            "text": " Hi everyone, welcome to the complete DSC series and today we are going to solve one more"
+        },
+        {
+            "start": 8.28,
+            "end": 11.92,
+            "text": " important linked list problem which is called flatten or multi level W linked list."
+        },
+        {
+            "start": 11.92,
+            "end": 16.0,
+            "text": " Now if we have to learn some more about DSC then we will get the available list in the"
+        },
+        {
+            "start": 16.0,
+            "end": 19.240000000000002,
+            "text": " playlist. Also there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 19.240000000000002,
+            "end": 20.88,
+            "text": " So let's start with our question."
+        },
+        {
+            "start": 20.88,
+            "end": 23.88,
+            "text": " In question, we have a W linked list given."
+        },
+        {
+            "start": 23.88,
+            "end": 27.88,
+            "text": " W linked list generally is the linked list which is in every node."
+        },
+        {
+            "start": 27.88,
+            "end": 34.04,
+            "text": " We have a next pointer or every node knows which node is next and which node is next."
+        },
+        {
+            "start": 34.04,
+            "end": 36.84,
+            "text": " And every node has its own previous pointer."
+        },
+        {
+            "start": 36.84,
+            "end": 41.44,
+            "text": " Which means every node has the information which is the previous node."
+        },
+        {
+            "start": 41.44,
+            "end": 46.120000000000005,
+            "text": " But this is a special W linked list because it is a multi level W linked list."
+        },
+        {
+            "start": 46.120000000000005,
+            "end": 50.72,
+            "text": " Which is called the child pointer."
+        },
+        {
+            "start": 50.72,
+            "end": 53.76,
+            "text": " Now this is also problem number 430 on lead code."
+        },
+        {
+            "start": 53.76,
+            "end": 58.04,
+            "text": " Now here every node has three special information which is stored."
+        },
+        {
+            "start": 58.04,
+            "end": 60.64,
+            "text": " Now we are all familiar with the general concept of a W linked list."
+        },
+        {
+            "start": 60.64,
+            "end": 63.0,
+            "text": " We know what the next and previous pointer is."
+        },
+        {
+            "start": 63.0,
+            "end": 65.16,
+            "text": " Now this child pointer is exactly what it is stored."
+        },
+        {
+            "start": 65.16,
+            "end": 72.32,
+            "text": " Basically the child pointer or you can store the null value or you can store the valid node value."
+        },
+        {
+            "start": 72.32,
+            "end": 75.88,
+            "text": " For example, our one node is its own child pointer."
+        },
+        {
+            "start": 75.88,
+            "end": 77.12,
+            "text": " It is pointing to null."
+        },
+        {
+            "start": 77.12,
+            "end": 82.03999999999999,
+            "text": " Similarly we have shown these double headed arrows which means that both of the next and previous"
+        },
+        {
+            "start": 82.04,
+            "end": 85.12,
+            "text": " pointers are pointing between these two nodes."
+        },
+        {
+            "start": 85.12,
+            "end": 88.52000000000001,
+            "text": " The two nodes are not as child pointers either."
+        },
+        {
+            "start": 88.52000000000001,
+            "end": 93.0,
+            "text": " The three node's child pointer is pointing to the six value."
+        },
+        {
+            "start": 93.0,
+            "end": 97.16000000000001,
+            "text": " The seven node's child pointer is pointing to the nine value node."
+        },
+        {
+            "start": 97.16000000000001,
+            "end": 101.68,
+            "text": " So basically whenever we have the child pointer we are in a different level form."
+        },
+        {
+            "start": 101.68,
+            "end": 103.80000000000001,
+            "text": " Here we are portraying in this diagram."
+        },
+        {
+            "start": 103.80000000000001,
+            "end": 109.96000000000001,
+            "text": " So this way we have a multi level W linked list available which is stored in every node."
+        },
+        {
+            "start": 109.96,
+            "end": 112.52,
+            "text": " We simply have to flatten this link list."
+        },
+        {
+            "start": 112.52,
+            "end": 117.19999999999999,
+            "text": " The meaning of flattening the link list means that we will convert it into a linear structure"
+        },
+        {
+            "start": 117.19999999999999,
+            "end": 118.91999999999999,
+            "text": " which will not have any levels."
+        },
+        {
+            "start": 118.91999999999999,
+            "end": 122.0,
+            "text": " It means all the nodes in the end are the same."
+        },
+        {
+            "start": 122.0,
+            "end": 125.75999999999999,
+            "text": " All the nodes should be null eventually."
+        },
+        {
+            "start": 125.75999999999999,
+            "end": 128.24,
+            "text": " So a single level exists at the end."
+        },
+        {
+            "start": 128.24,
+            "end": 130.92,
+            "text": " Now in this way we can flatten this link list."
+        },
+        {
+            "start": 130.92,
+            "end": 133.44,
+            "text": " Now we have a rule given to flatten this link list."
+        },
+        {
+            "start": 133.44,
+            "end": 136.35999999999999,
+            "text": " Whenever a node's child pointer is created."
+        },
+        {
+            "start": 136.4,
+            "end": 142.0,
+            "text": " So the next node of the link list is first we have to find all the nodes in the child."
+        },
+        {
+            "start": 142.0,
+            "end": 145.92000000000002,
+            "text": " We will first take one node and then flatten it into the link list."
+        },
+        {
+            "start": 145.92000000000002,
+            "end": 147.96,
+            "text": " Then we have two nodes."
+        },
+        {
+            "start": 147.96,
+            "end": 149.76000000000002,
+            "text": " Then we have three nodes."
+        },
+        {
+            "start": 149.76000000000002,
+            "end": 153.88000000000002,
+            "text": " Now we have three nodes because it is a valid child pointer which exists."
+        },
+        {
+            "start": 153.88000000000002,
+            "end": 157.8,
+            "text": " So first of all we have to include four."
+        },
+        {
+            "start": 157.8,
+            "end": 160.84,
+            "text": " So here next we have six."
+        },
+        {
+            "start": 160.84,
+            "end": 164.52,
+            "text": " After six we have to include all the nodes of the child level."
+        },
+        {
+            "start": 164.52,
+            "end": 167.44,
+            "text": " So after six we will include our seven node."
+        },
+        {
+            "start": 167.44,
+            "end": 171.4,
+            "text": " After seven because seven is also a child node which exists."
+        },
+        {
+            "start": 171.4,
+            "end": 173.96,
+            "text": " So after seven we will include our nine nodes."
+        },
+        {
+            "start": 173.96,
+            "end": 176.08,
+            "text": " After nine we will include our ten nodes."
+        },
+        {
+            "start": 176.08,
+            "end": 178.32000000000002,
+            "text": " After ten we have completed a level like this."
+        },
+        {
+            "start": 178.32000000000002,
+            "end": 181.52,
+            "text": " We will come to the first level and include eight."
+        },
+        {
+            "start": 181.52,
+            "end": 183.0,
+            "text": " We have included eight."
+        },
+        {
+            "start": 183.0,
+            "end": 184.24,
+            "text": " We have included eight."
+        },
+        {
+            "start": 184.24,
+            "end": 185.48000000000002,
+            "text": " Our level is over."
+        },
+        {
+            "start": 185.48000000000002,
+            "end": 189.08,
+            "text": " So we will come to the previous level and now we will include four."
+        },
+        {
+            "start": 189.08,
+            "end": 190.52,
+            "text": " So we have included four."
+        },
+        {
+            "start": 190.52,
+            "end": 192.68,
+            "text": " Then we have included five."
+        },
+        {
+            "start": 192.72,
+            "end": 196.52,
+            "text": " And in this way we have a linear structure created."
+        },
+        {
+            "start": 196.52,
+            "end": 200.44,
+            "text": " So this is what we call a flattened link list."
+        },
+        {
+            "start": 200.44,
+            "end": 203.88,
+            "text": " And in this way we flatten our multi level W link list."
+        },
+        {
+            "start": 203.88,
+            "end": 205.4,
+            "text": " Now we have to solve this question."
+        },
+        {
+            "start": 205.4,
+            "end": 209.84,
+            "text": " We have seen a general way that we will flatten our link list."
+        },
+        {
+            "start": 209.84,
+            "end": 217.16,
+            "text": " Basically we have to move forward and move forward by one and then we have to include our nodes in our answer."
+        },
+        {
+            "start": 217.16,
+            "end": 219.84,
+            "text": " Till we have no child pointer."
+        },
+        {
+            "start": 219.88,
+            "end": 222.72,
+            "text": " As we have a child pointer we will do what we will do."
+        },
+        {
+            "start": 222.72,
+            "end": 226.44,
+            "text": " We will try to include the levels of the child pointer."
+        },
+        {
+            "start": 226.44,
+            "end": 229.2,
+            "text": " And then this is the same process that we have to repeat."
+        },
+        {
+            "start": 229.2,
+            "end": 232.96,
+            "text": " We will go to the linear again till we have no child pointer."
+        },
+        {
+            "start": 232.96,
+            "end": 236.0,
+            "text": " As we will come to the child pointer, that is valid child pointer."
+        },
+        {
+            "start": 236.0,
+            "end": 239.92000000000002,
+            "text": " So we will try to include the next level of the nodes."
+        },
+        {
+            "start": 239.92000000000002,
+            "end": 245.32,
+            "text": " As we have included one level of the nodes, we will come to the old level by subtracting."
+        },
+        {
+            "start": 245.32,
+            "end": 248.84,
+            "text": " We will come to the old level by subtracting this."
+        },
+        {
+            "start": 248.88,
+            "end": 250.88,
+            "text": " So this is our process."
+        },
+        {
+            "start": 250.88,
+            "end": 254.44,
+            "text": " And this process reminds us of recursion."
+        },
+        {
+            "start": 254.44,
+            "end": 257.88,
+            "text": " This process is very similar to what recursion looks like."
+        },
+        {
+            "start": 257.88,
+            "end": 261.04,
+            "text": " So we can use these two approaches to solve this question."
+        },
+        {
+            "start": 261.04,
+            "end": 264.04,
+            "text": " In which we can give almost the same time complexity."
+        },
+        {
+            "start": 264.04,
+            "end": 267.16,
+            "text": " One is that we can solve this question with recursion."
+        },
+        {
+            "start": 267.16,
+            "end": 270.96,
+            "text": " The other is that we can use the stacks to solve this question."
+        },
+        {
+            "start": 270.96,
+            "end": 273.96,
+            "text": " Now if the recursion has already been in the implicit stack,"
+        },
+        {
+            "start": 273.96,
+            "end": 276.72,
+            "text": " then the logic between the two approaches will be same."
+        },
+        {
+            "start": 276.72,
+            "end": 280.96000000000004,
+            "text": " We will solve this question with recursion because that is going to be more intuitive for us."
+        },
+        {
+            "start": 280.96000000000004,
+            "end": 284.48,
+            "text": " And we have already read the recursion in our D.S.S.E.R.E.s."
+        },
+        {
+            "start": 284.48,
+            "end": 290.8,
+            "text": " Now to solve this question with recursion, basically we are going to start with the head of the linked list."
+        },
+        {
+            "start": 290.8,
+            "end": 293.52000000000004,
+            "text": " So in the question of the function given,"
+        },
+        {
+            "start": 293.52000000000004,
+            "end": 296.96000000000004,
+            "text": " in which we have the head given of our linked list."
+        },
+        {
+            "start": 296.96000000000004,
+            "end": 298.64000000000004,
+            "text": " So we will start with the head."
+        },
+        {
+            "start": 298.64000000000004,
+            "end": 304.40000000000003,
+            "text": " Basically our function is the last node that we need to return to."
+        },
+        {
+            "start": 304.4,
+            "end": 308.15999999999997,
+            "text": " So as soon as the linked list is fully flattened, we will return the head."
+        },
+        {
+            "start": 308.15999999999997,
+            "end": 311.03999999999996,
+            "text": " So we can call this function flattened linked list."
+        },
+        {
+            "start": 311.03999999999996,
+            "end": 315.91999999999996,
+            "text": " And within flattened linked list, we have the head given of our linked list."
+        },
+        {
+            "start": 315.91999999999996,
+            "end": 317.79999999999995,
+            "text": " And we have to complete this function."
+        },
+        {
+            "start": 317.79999999999995,
+            "end": 321.71999999999997,
+            "text": " Now to complete our function, we can start with the head."
+        },
+        {
+            "start": 321.71999999999997,
+            "end": 324.4,
+            "text": " And we will start to traverse our linked list."
+        },
+        {
+            "start": 324.4,
+            "end": 327.59999999999997,
+            "text": " Now to traverse our linked list, let us create another pointer."
+        },
+        {
+            "start": 327.59999999999997,
+            "end": 329.76,
+            "text": " This will be our head."
+        },
+        {
+            "start": 329.76,
+            "end": 333.47999999999996,
+            "text": " And we take another pointer, which we will say our current pointer."
+        },
+        {
+            "start": 333.48,
+            "end": 338.28000000000003,
+            "text": " Basically we can initialize our head value with our current."
+        },
+        {
+            "start": 338.28000000000003,
+            "end": 341.96000000000004,
+            "text": " And we will include our current in the answer."
+        },
+        {
+            "start": 341.96000000000004,
+            "end": 345.32,
+            "text": " Until we have a valid child node."
+        },
+        {
+            "start": 345.32,
+            "end": 349.52000000000004,
+            "text": " Now to include the answer, we will not create duplicate linked list."
+        },
+        {
+            "start": 349.52000000000004,
+            "end": 355.44,
+            "text": " Basically, the current we will mark is the node in the linked list."
+        },
+        {
+            "start": 355.44,
+            "end": 357.8,
+            "text": " In the beginning, we are pointing our current here."
+        },
+        {
+            "start": 357.8,
+            "end": 360.84000000000003,
+            "text": " So we have included our current in the answer."
+        },
+        {
+            "start": 360.84,
+            "end": 364.23999999999995,
+            "text": " So if the current node is pointing to one, we have included it."
+        },
+        {
+            "start": 364.23999999999995,
+            "end": 367.03999999999996,
+            "text": " After that, we will update the current and come to us."
+        },
+        {
+            "start": 367.03999999999996,
+            "end": 369.03999999999996,
+            "text": " Because we will not have a valid child node."
+        },
+        {
+            "start": 369.03999999999996,
+            "end": 370.47999999999996,
+            "text": " We will also include the two."
+        },
+        {
+            "start": 370.47999999999996,
+            "end": 374.35999999999996,
+            "text": " Now when we include one and two, then we will have the connections as it is."
+        },
+        {
+            "start": 374.35999999999996,
+            "end": 376.76,
+            "text": " So it will be like a double linked list."
+        },
+        {
+            "start": 376.76,
+            "end": 378.55999999999995,
+            "text": " After that, we will update the current."
+        },
+        {
+            "start": 378.55999999999995,
+            "end": 379.67999999999995,
+            "text": " We will bring three times."
+        },
+        {
+            "start": 379.67999999999995,
+            "end": 381.71999999999997,
+            "text": " We will include three here."
+        },
+        {
+            "start": 381.71999999999997,
+            "end": 385.03999999999996,
+            "text": " So we will have three in the double linked list."
+        },
+        {
+            "start": 385.03999999999996,
+            "end": 388.67999999999995,
+            "text": " Now, three times because a valid child node exists."
+        },
+        {
+            "start": 388.72,
+            "end": 392.24,
+            "text": " So what we will do is, we will include four valid nodes."
+        },
+        {
+            "start": 392.24,
+            "end": 395.84000000000003,
+            "text": " We will include all the child nodes."
+        },
+        {
+            "start": 395.84000000000003,
+            "end": 398.68,
+            "text": " We will try to flatten these child nodes in a flat way."
+        },
+        {
+            "start": 398.68,
+            "end": 401.2,
+            "text": " And then we will insert them in the middle."
+        },
+        {
+            "start": 401.2,
+            "end": 404.2,
+            "text": " After that, we will insert our four valid nodes."
+        },
+        {
+            "start": 404.2,
+            "end": 408.32,
+            "text": " So basically, we have done the process of the previous child node."
+        },
+        {
+            "start": 408.32,
+            "end": 412.16,
+            "text": " We have done this process of the current node."
+        },
+        {
+            "start": 412.16,
+            "end": 413.12,
+            "text": " Which is called current."
+        },
+        {
+            "start": 413.12,
+            "end": 414.84000000000003,
+            "text": " Which is, we have initialized it from the head."
+        },
+        {
+            "start": 414.84,
+            "end": 417.59999999999997,
+            "text": " And now we want to run the loop on our whole linked list."
+        },
+        {
+            "start": 417.59999999999997,
+            "end": 420.4,
+            "text": " Until our current value is zero, it is not equal to zero."
+        },
+        {
+            "start": 420.4,
+            "end": 424.23999999999995,
+            "text": " Because we will traverse every single node with the help of current."
+        },
+        {
+            "start": 424.23999999999995,
+            "end": 425.91999999999996,
+            "text": " So we can run a loop."
+        },
+        {
+            "start": 425.91999999999996,
+            "end": 430.59999999999997,
+            "text": " Until our current is not equal to zero."
+        },
+        {
+            "start": 430.59999999999997,
+            "end": 433.03999999999996,
+            "text": " Whenever we are in the loop, we have two cases."
+        },
+        {
+            "start": 433.03999999999996,
+            "end": 438.59999999999997,
+            "text": " When we have a valid child node, which exists in our first case,"
+        },
+        {
+            "start": 438.59999999999997,
+            "end": 441.79999999999995,
+            "text": " and the second case, which does not exist in the valid child node."
+        },
+        {
+            "start": 441.8,
+            "end": 444.56,
+            "text": " Now, in this case, we do not have any valid child node."
+        },
+        {
+            "start": 444.56,
+            "end": 446.64,
+            "text": " In that case, we do not perform any action in it."
+        },
+        {
+            "start": 446.64,
+            "end": 448.56,
+            "text": " We simply update our current."
+        },
+        {
+            "start": 448.56,
+            "end": 450.04,
+            "text": " We will update our current."
+        },
+        {
+            "start": 450.04,
+            "end": 452.04,
+            "text": " We will update our current."
+        },
+        {
+            "start": 452.04,
+            "end": 453.04,
+            "text": " We will update our current."
+        },
+        {
+            "start": 453.04,
+            "end": 457.28000000000003,
+            "text": " Next, we will repeat the next case."
+        },
+        {
+            "start": 457.28000000000003,
+            "end": 459.44,
+            "text": " Now we will discuss the difference between the two."
+        },
+        {
+            "start": 459.44,
+            "end": 463.64,
+            "text": " If we have valid child node, what action do we perform in that case?"
+        },
+        {
+            "start": 463.64,
+            "end": 467.76,
+            "text": " Whenever we have a valid child node, then basically what we desire?"
+        },
+        {
+            "start": 467.76,
+            "end": 470.76,
+            "text": " We desire that our entire child nodes are there."
+        },
+        {
+            "start": 470.76,
+            "end": 475.24,
+            "text": " If we have a valid child, then we have a valid child node."
+        },
+        {
+            "start": 475.24,
+            "end": 478.96,
+            "text": " We also want to point out the entire child node."
+        },
+        {
+            "start": 478.96,
+            "end": 480.44,
+            "text": " This is the part of the linked list."
+        },
+        {
+            "start": 480.44,
+            "end": 483.08,
+            "text": " We have to flatten this automatically."
+        },
+        {
+            "start": 483.08,
+            "end": 487.88,
+            "text": " If we have flattened this automatically, then what will be the simple work for us?"
+        },
+        {
+            "start": 487.88,
+            "end": 489.2,
+            "text": " What will be the simple work for us?"
+        },
+        {
+            "start": 489.2,
+            "end": 493.36,
+            "text": " We will insert this flattened part here between 3 and 4."
+        },
+        {
+            "start": 493.36,
+            "end": 496.56,
+            "text": " So why not we have to complete the entire linked list?"
+        },
+        {
+            "start": 496.56,
+            "end": 499.0,
+            "text": " For the child node node,"
+        },
+        {
+            "start": 499.0,
+            "end": 502.24,
+            "text": " we call the same function recursively from the second to the third."
+        },
+        {
+            "start": 502.24,
+            "end": 505.72,
+            "text": " Because the recursion is logic, the recursion is logic,"
+        },
+        {
+            "start": 505.72,
+            "end": 508.36,
+            "text": " we have to keep faith on our recursive function."
+        },
+        {
+            "start": 508.36,
+            "end": 511.28,
+            "text": " We have to keep faith on our recursion."
+        },
+        {
+            "start": 511.28,
+            "end": 514.76,
+            "text": " If we have to flatten this entire linked list,"
+        },
+        {
+            "start": 514.76,
+            "end": 515.76,
+            "text": " then what can we say?"
+        },
+        {
+            "start": 515.76,
+            "end": 519.68,
+            "text": " We can say that the same recursive function is passed at the same time as we have had."
+        },
+        {
+            "start": 519.68,
+            "end": 521.48,
+            "text": " And we can pass this much linked list."
+        },
+        {
+            "start": 521.48,
+            "end": 523.96,
+            "text": " So we can return it to flatten it."
+        },
+        {
+            "start": 523.96,
+            "end": 528.04,
+            "text": " This is a given because if we can solve our recursive function problem,"
+        },
+        {
+            "start": 528.0799999999999,
+            "end": 531.5999999999999,
+            "text": " then our recursive function can solve this small problem."
+        },
+        {
+            "start": 531.5999999999999,
+            "end": 534.24,
+            "text": " And that is why the first thing that we are going to do is,"
+        },
+        {
+            "start": 534.24,
+            "end": 538.88,
+            "text": " we will call our recursive function for such a part,"
+        },
+        {
+            "start": 538.88,
+            "end": 541.16,
+            "text": " and expect from that function,"
+        },
+        {
+            "start": 541.16,
+            "end": 543.12,
+            "text": " which we expect from our function,"
+        },
+        {
+            "start": 543.12,
+            "end": 546.24,
+            "text": " that we have flattened the entire linked list."
+        },
+        {
+            "start": 546.24,
+            "end": 548.88,
+            "text": " So what is the first function that we will do?"
+        },
+        {
+            "start": 548.88,
+            "end": 551.5999999999999,
+            "text": " The function that we will call flattened,"
+        },
+        {
+            "start": 551.5999999999999,
+            "end": 553.1999999999999,
+            "text": " and what will be passed in this function?"
+        },
+        {
+            "start": 553.1999999999999,
+            "end": 556.52,
+            "text": " We will pass it in this function as the new head."
+        },
+        {
+            "start": 556.52,
+            "end": 559.16,
+            "text": " So basically, all our current nodes are going to be passed,"
+        },
+        {
+            "start": 559.16,
+            "end": 560.76,
+            "text": " which is the child pointer,"
+        },
+        {
+            "start": 560.76,
+            "end": 562.64,
+            "text": " and we will pass it as the head."
+        },
+        {
+            "start": 562.64,
+            "end": 565.36,
+            "text": " Now, we have passed this much in our function call,"
+        },
+        {
+            "start": 565.36,
+            "end": 569.52,
+            "text": " so we will expect that this linked list is flattened for us."
+        },
+        {
+            "start": 569.52,
+            "end": 571.12,
+            "text": " The first thing to do is,"
+        },
+        {
+            "start": 571.12,
+            "end": 572.8,
+            "text": " we should have 6 after 6,"
+        },
+        {
+            "start": 572.8,
+            "end": 574.28,
+            "text": " and then we should have 7,"
+        },
+        {
+            "start": 574.28,
+            "end": 575.92,
+            "text": " and then we should have 9,"
+        },
+        {
+            "start": 575.92,
+            "end": 577.4,
+            "text": " and then we should have 10,"
+        },
+        {
+            "start": 577.4,
+            "end": 579.0799999999999,
+            "text": " and then we should have 8."
+        },
+        {
+            "start": 579.0799999999999,
+            "end": 580.76,
+            "text": " We don't know how this function will work,"
+        },
+        {
+            "start": 580.76,
+            "end": 584.4399999999999,
+            "text": " but we have believed that this recursive function will work for us."
+        },
+        {
+            "start": 584.48,
+            "end": 587.8800000000001,
+            "text": " Now, as the recursive function will return this flattened linked list."
+        },
+        {
+            "start": 587.8800000000001,
+            "end": 589.6400000000001,
+            "text": " The flatend linked list will return,"
+        },
+        {
+            "start": 589.6400000000001,
+            "end": 593.6800000000001,
+            "text": " which means that we have the head return of this linked list."
+        },
+        {
+            "start": 593.6800000000001,
+            "end": 595.84,
+            "text": " So this function will work for us,"
+        },
+        {
+            "start": 595.84,
+            "end": 598.2,
+            "text": " and we will return this linked list."
+        },
+        {
+            "start": 598.2,
+            "end": 600.5600000000001,
+            "text": " Eventually, we also have to do this in our recursive function,"
+        },
+        {
+            "start": 600.5600000000001,
+            "end": 602.12,
+            "text": " we have to flatten this linked list,"
+        },
+        {
+            "start": 602.12,
+            "end": 603.36,
+            "text": " and we have to return this head."
+        },
+        {
+            "start": 603.36,
+            "end": 606.4000000000001,
+            "text": " So that is why we are doing all our recursive functions."
+        },
+        {
+            "start": 606.4000000000001,
+            "end": 609.72,
+            "text": " Now, as we have this linked list of the part returns."
+        },
+        {
+            "start": 609.72,
+            "end": 610.72,
+            "text": " What can we say?"
+        },
+        {
+            "start": 610.72,
+            "end": 613.36,
+            "text": " We already know that what is the next three?"
+        },
+        {
+            "start": 613.4,
+            "end": 615.0,
+            "text": " The next three is the current,"
+        },
+        {
+            "start": 615.0,
+            "end": 616.24,
+            "text": " which is the next point?"
+        },
+        {
+            "start": 616.24,
+            "end": 617.28,
+            "text": " This is the point 4."
+        },
+        {
+            "start": 617.28,
+            "end": 620.0,
+            "text": " But now, we want to point the next three,"
+        },
+        {
+            "start": 620.0,
+            "end": 623.0,
+            "text": " and now we want to point the next six,"
+        },
+        {
+            "start": 623.0,
+            "end": 627.52,
+            "text": " and we want to create a single level linked list."
+        },
+        {
+            "start": 627.52,
+            "end": 631.24,
+            "text": " So basically, the entire flattened linked list is here."
+        },
+        {
+            "start": 631.24,
+            "end": 635.4,
+            "text": " Now, three should point to this six-value node,"
+        },
+        {
+            "start": 635.4,
+            "end": 636.84,
+            "text": " which is the head return,"
+        },
+        {
+            "start": 636.84,
+            "end": 638.84,
+            "text": " and the next three is the node,"
+        },
+        {
+            "start": 638.84,
+            "end": 640.36,
+            "text": " and we will be able to flatten it."
+        },
+        {
+            "start": 640.36,
+            "end": 643.6800000000001,
+            "text": " Now, as we try to change the next three,"
+        },
+        {
+            "start": 643.6800000000001,
+            "end": 647.04,
+            "text": " our node can be the address of this node."
+        },
+        {
+            "start": 647.04,
+            "end": 649.92,
+            "text": " So what we will do is, we will take another special pointer,"
+        },
+        {
+            "start": 649.92,
+            "end": 652.52,
+            "text": " let us call it next pointer,"
+        },
+        {
+            "start": 652.52,
+            "end": 656.4,
+            "text": " which is the first thing we will do to store the current next to us."
+        },
+        {
+            "start": 656.4,
+            "end": 658.92,
+            "text": " So let us remove this head."
+        },
+        {
+            "start": 658.92,
+            "end": 659.8000000000001,
+            "text": " What can we do?"
+        },
+        {
+            "start": 659.8000000000001,
+            "end": 663.72,
+            "text": " We can make a new pointer before calling it flat."
+        },
+        {
+            "start": 663.72,
+            "end": 665.6800000000001,
+            "text": " Let us call it node star next,"
+        },
+        {
+            "start": 665.6800000000001,
+            "end": 669.52,
+            "text": " which is the second thing we will do to store the current next to us."
+        },
+        {
+            "start": 669.56,
+            "end": 672.4399999999999,
+            "text": " Now, as we will give this flattened linked list,"
+        },
+        {
+            "start": 672.4399999999999,
+            "end": 674.68,
+            "text": " we will point the next to our current,"
+        },
+        {
+            "start": 674.68,
+            "end": 676.56,
+            "text": " where we will hit the head of the flattened linked list."
+        },
+        {
+            "start": 676.56,
+            "end": 680.0,
+            "text": " So, the next pointer of our current,"
+        },
+        {
+            "start": 680.0,
+            "end": 683.12,
+            "text": " now it should be equal to the result of the flattened function."
+        },
+        {
+            "start": 683.12,
+            "end": 686.56,
+            "text": " So let us minimize this a bit."
+        },
+        {
+            "start": 686.56,
+            "end": 689.36,
+            "text": " So basically, these two actions we have performed,"
+        },
+        {
+            "start": 689.36,
+            "end": 690.92,
+            "text": " which we have stored in the first action,"
+        },
+        {
+            "start": 690.92,
+            "end": 693.16,
+            "text": " we have stored in the next pointer,"
+        },
+        {
+            "start": 693.16,
+            "end": 695.6,
+            "text": " in the second action, the next one of the current,"
+        },
+        {
+            "start": 695.6,
+            "end": 698.4,
+            "text": " it is pointing to the head of the flattened linked list."
+        },
+        {
+            "start": 698.4399999999999,
+            "end": 699.9599999999999,
+            "text": " Now, we have to note one thing here,"
+        },
+        {
+            "start": 699.9599999999999,
+            "end": 702.3199999999999,
+            "text": " this is a double linked list, not a single linked list."
+        },
+        {
+            "start": 702.3199999999999,
+            "end": 705.3199999999999,
+            "text": " So, we have pointed the next to the current,"
+        },
+        {
+            "start": 705.3199999999999,
+            "end": 708.12,
+            "text": " but we also have to have a previous pointer."
+        },
+        {
+            "start": 708.12,
+            "end": 711.84,
+            "text": " That is, the node that we have to point is also a three-key point."
+        },
+        {
+            "start": 711.84,
+            "end": 715.12,
+            "text": " So, we have to pay attention to the previous pointer in the double linked list."
+        },
+        {
+            "start": 715.12,
+            "end": 717.56,
+            "text": " Basically, we have a reverse connection,"
+        },
+        {
+            "start": 717.56,
+            "end": 719.24,
+            "text": " which we have to establish,"
+        },
+        {
+            "start": 719.24,
+            "end": 721.56,
+            "text": " so that both of us point the list."
+        },
+        {
+            "start": 721.56,
+            "end": 722.92,
+            "text": " So what is this node?"
+        },
+        {
+            "start": 722.92,
+            "end": 724.48,
+            "text": " Currently, what is this node?"
+        },
+        {
+            "start": 724.48,
+            "end": 727.0,
+            "text": " This is our current next node,"
+        },
+        {
+            "start": 727.0,
+            "end": 728.36,
+            "text": " where our current is also,"
+        },
+        {
+            "start": 728.36,
+            "end": 730.0,
+            "text": " now the current is in 3,"
+        },
+        {
+            "start": 730.0,
+            "end": 736.32,
+            "text": " so the current node of the next node should be equal to current."
+        },
+        {
+            "start": 736.32,
+            "end": 739.92,
+            "text": " So basically, the current node of the next node,"
+        },
+        {
+            "start": 739.92,
+            "end": 741.92,
+            "text": " the previous node of the next node,"
+        },
+        {
+            "start": 741.92,
+            "end": 743.32,
+            "text": " the current of the next is 6,"
+        },
+        {
+            "start": 743.32,
+            "end": 744.6,
+            "text": " the previous one,"
+        },
+        {
+            "start": 744.6,
+            "end": 747.0,
+            "text": " to point it towards the third,"
+        },
+        {
+            "start": 747.0,
+            "end": 748.52,
+            "text": " to point it towards the third,"
+        },
+        {
+            "start": 748.52,
+            "end": 750.4,
+            "text": " that is, the current node."
+        },
+        {
+            "start": 750.4,
+            "end": 752.14,
+            "text": " And now, we can finally say that"
+        },
+        {
+            "start": 752.14,
+            "end": 756.2,
+            "text": " the third child pointer is to cut the child pointer"
+        },
+        {
+            "start": 786.2,
+            "end": 788.2,
+            "text": " கண்டிஞ்சம் கோட்கின் அந்தர் கண்டிர் கர்டிர் சக்கிறார்"
+        },
+        {
+            "start": 788.2,
+            "end": 791.2,
+            "text": " Basically, how can we get to know the current node of child node?"
+        },
+        {
+            "start": 791.2,
+            "end": 797.2,
+            "text": " We can simply check if the current child is not equal to null."
+        },
+        {
+            "start": 797.2,
+            "end": 799.2,
+            "text": " We have a valid child node."
+        },
+        {
+            "start": 799.2,
+            "end": 801.2,
+            "text": " So, here we have to perform this four steps."
+        },
+        {
+            "start": 801.2,
+            "end": 803.2,
+            "text": " This four steps are to perform in a proper way."
+        },
+        {
+            "start": 803.2,
+            "end": 808.2,
+            "text": " When we have a condition of the first part of the problem,"
+        },
+        {
+            "start": 808.2,
+            "end": 813.2,
+            "text": " if we have a valid child node,"
+        },
+        {
+            "start": 813.2,
+            "end": 819.2,
+            "text": " then we have to flatten all the child nodes and connect them to our current node."
+        },
+        {
+            "start": 819.2,
+            "end": 825.2,
+            "text": " We will copy the pseudo code once and let us paste it inside our function."
+        },
+        {
+            "start": 825.2,
+            "end": 828.2,
+            "text": " So, this is the logic that we are going to follow."
+        },
+        {
+            "start": 828.2,
+            "end": 832.2,
+            "text": " Now, as we have understood, let us remove this."
+        },
+        {
+            "start": 832.2,
+            "end": 837.2,
+            "text": " As we have understood that all the nodes of our current node are flattened"
+        },
+        {
+            "start": 837.2,
+            "end": 839.2,
+            "text": " Now, what should be the next step?"
+        },
+        {
+            "start": 839.2,
+            "end": 844.2,
+            "text": " The next step is to obtain the last layer of flattened linked to the next layer."
+        },
+        {
+            "start": 844.2,
+            "end": 846.2,
+            "text": " Now, what should be connected with the next layer?"
+        },
+        {
+            "start": 846.2,
+            "end": 849.2,
+            "text": " This is the next layer of the next layer."
+        },
+        {
+            "start": 849.2,
+            "end": 854.2,
+            "text": " So, first of all, we have to find the next layer of the next layer."
+        },
+        {
+            "start": 854.2,
+            "end": 857.2,
+            "text": " We don't really know what the next layer of the next layer is."
+        },
+        {
+            "start": 857.2,
+            "end": 859.2,
+            "text": " Now, let us show the answer to this."
+        },
+        {
+            "start": 859.2,
+            "end": 862.2,
+            "text": " And here, this is currently our current node."
+        },
+        {
+            "start": 862.2,
+            "end": 866.2,
+            "text": " We can basically increase our current to our current node."
+        },
+        {
+            "start": 866.2,
+            "end": 869.2,
+            "text": " We can then take the next layer and go to our current node."
+        },
+        {
+            "start": 869.2,
+            "end": 872.2,
+            "text": " Till the current node is not flattened,"
+        },
+        {
+            "start": 872.2,
+            "end": 875.2,
+            "text": " then we will find out the current node of our current node."
+        },
+        {
+            "start": 875.2,
+            "end": 877.2,
+            "text": " So, we can run a loop."
+        },
+        {
+            "start": 877.2,
+            "end": 883.2,
+            "text": " Till the current node is not equal to the node,"
+        },
+        {
+            "start": 883.2,
+            "end": 888.2,
+            "text": " we will simply update the current node to the current node."
+        },
+        {
+            "start": 888.2,
+            "end": 891.2,
+            "text": " As soon as the loop is finished,"
+        },
+        {
+            "start": 891.2,
+            "end": 894.2,
+            "text": " we will point the current node to the current node."
+        },
+        {
+            "start": 894.2,
+            "end": 896.2,
+            "text": " Now, what is the next step?"
+        },
+        {
+            "start": 896.2,
+            "end": 900.2,
+            "text": " The next step is to point the current node to the current node."
+        },
+        {
+            "start": 900.2,
+            "end": 903.2,
+            "text": " The current node is the next point."
+        },
+        {
+            "start": 903.2,
+            "end": 906.2,
+            "text": " That will now be equal to this next point."
+        },
+        {
+            "start": 906.2,
+            "end": 909.2,
+            "text": " So, what will happen after 8?"
+        },
+        {
+            "start": 909.2,
+            "end": 911.2,
+            "text": " After 8, we will have 4."
+        },
+        {
+            "start": 911.2,
+            "end": 913.2,
+            "text": " Now, there is a double linked connection."
+        },
+        {
+            "start": 913.2,
+            "end": 915.2,
+            "text": " We will also have to give a backward connection."
+        },
+        {
+            "start": 915.2,
+            "end": 917.2,
+            "text": " The backward connection means"
+        },
+        {
+            "start": 917.2,
+            "end": 919.2,
+            "text": " what should be the node's previous node?"
+        },
+        {
+            "start": 919.2,
+            "end": 921.2,
+            "text": " What should be the current node's previous node?"
+        },
+        {
+            "start": 922.2,
+            "end": 929.2,
+            "text": " Basically, the next node should now be equal to the current node."
+        },
+        {
+            "start": 929.2,
+            "end": 931.2,
+            "text": " The conditions before writing them,"
+        },
+        {
+            "start": 931.2,
+            "end": 935.2,
+            "text": " we have to check here that our next node is not null."
+        },
+        {
+            "start": 935.2,
+            "end": 939.2,
+            "text": " I mean, it could be that we have a child pointer in the last node."
+        },
+        {
+            "start": 939.2,
+            "end": 941.2,
+            "text": " If we were to point the last node,"
+        },
+        {
+            "start": 941.2,
+            "end": 943.2,
+            "text": " then where would we point the next node?"
+        },
+        {
+            "start": 943.2,
+            "end": 945.2,
+            "text": " Where would we point the next null?"
+        },
+        {
+            "start": 945.2,
+            "end": 947.2,
+            "text": " So, before writing these two statements,"
+        },
+        {
+            "start": 947.2,
+            "end": 951.2,
+            "text": " that our next should not be equal to a null pointer."
+        },
+        {
+            "start": 951.2,
+            "end": 955.2,
+            "text": " So, we have to form these two connections."
+        },
+        {
+            "start": 955.2,
+            "end": 957.2,
+            "text": " And we will repeatedly do this work."
+        },
+        {
+            "start": 957.2,
+            "end": 959.2,
+            "text": " Now, we will do a single current node."
+        },
+        {
+            "start": 959.2,
+            "end": 962.2,
+            "text": " So, after 8, we have a backward connection,"
+        },
+        {
+            "start": 962.2,
+            "end": 964.2,
+            "text": " we have established a backward connection."
+        },
+        {
+            "start": 964.2,
+            "end": 965.2,
+            "text": " Now, what will we do?"
+        },
+        {
+            "start": 965.2,
+            "end": 969.2,
+            "text": " We will simply update the current to the current node."
+        },
+        {
+            "start": 969.2,
+            "end": 972.2,
+            "text": " Next, so, the current value of the current node will come to 4."
+        },
+        {
+            "start": 972.2,
+            "end": 976.2,
+            "text": " Similarly, this next pointer will be cut and our current will come to 4."
+        },
+        {
+            "start": 976.2,
+            "end": 980.2,
+            "text": " For 4, we will see that no child node will be updated."
+        },
+        {
+            "start": 980.2,
+            "end": 982.2,
+            "text": " Then, we will come to 5."
+        },
+        {
+            "start": 982.2,
+            "end": 985.2,
+            "text": " For 5, we will come to 4 and 5 connected."
+        },
+        {
+            "start": 985.2,
+            "end": 987.2,
+            "text": " Our current will come to 5."
+        },
+        {
+            "start": 987.2,
+            "end": 990.2,
+            "text": " If the current is on 5, then we will see that no child node will come to 5."
+        },
+        {
+            "start": 990.2,
+            "end": 993.2,
+            "text": " And then, we will update the current to the null."
+        },
+        {
+            "start": 993.2,
+            "end": 996.2,
+            "text": " And in this way, we will be able to write the whole W in English."
+        },
+        {
+            "start": 996.2,
+            "end": 1000.2,
+            "text": " So, this is the second and third part of the pseudo code,"
+        },
+        {
+            "start": 1000.2,
+            "end": 1002.2,
+            "text": " which we have to write."
+        },
+        {
+            "start": 1002.2,
+            "end": 1003.2,
+            "text": " So, let us paste it here."
+        },
+        {
+            "start": 1003.2,
+            "end": 1006.2,
+            "text": " Basically, we solved the three parts of our problem."
+        },
+        {
+            "start": 1006.2,
+            "end": 1008.2,
+            "text": " First of all, we have taken our current node."
+        },
+        {
+            "start": 1008.2,
+            "end": 1011.2,
+            "text": " We are increasing the current repeatedly in this loop."
+        },
+        {
+            "start": 1011.2,
+            "end": 1012.2,
+            "text": " This is a continuous loop."
+        },
+        {
+            "start": 1012.2,
+            "end": 1016.2,
+            "text": " The one in which the current node of the current is not null."
+        },
+        {
+            "start": 1016.2,
+            "end": 1020.2,
+            "text": " That is, the valid condition is in that case, we have to work three."
+        },
+        {
+            "start": 1020.2,
+            "end": 1023.2,
+            "text": " That is, in this if condition, we are going to work multiple."
+        },
+        {
+            "start": 1023.2,
+            "end": 1027.2,
+            "text": " Basically, this is where the if condition is going to start."
+        },
+        {
+            "start": 1027.2,
+            "end": 1031.2,
+            "text": " From here, our if condition is starting."
+        },
+        {
+            "start": 1031.2,
+            "end": 1036.2,
+            "text": " The first thing we need to do is to flatten all the nodes of our child node."
+        },
+        {
+            "start": 1036.2,
+            "end": 1039.2,
+            "text": " And connect them in this way."
+        },
+        {
+            "start": 1039.2,
+            "end": 1041.2,
+            "text": " So, this is the first part of the problem."
+        },
+        {
+            "start": 1041.2,
+            "end": 1044.2,
+            "text": " What we will do in the second part is to find our tail."
+        },
+        {
+            "start": 1044.2,
+            "end": 1046.2,
+            "text": " This is also part of our if condition."
+        },
+        {
+            "start": 1046.2,
+            "end": 1047.2,
+            "text": " We will find our tail node."
+        },
+        {
+            "start": 1047.2,
+            "end": 1049.2,
+            "text": " And once we find our tail node."
+        },
+        {
+            "start": 1049.2,
+            "end": 1052.2,
+            "text": " This is the second part, which we are looking for in our tail node."
+        },
+        {
+            "start": 1052.2,
+            "end": 1056.2,
+            "text": " Then, in the third part, what we will do in this if statement."
+        },
+        {
+            "start": 1056.2,
+            "end": 1060.2,
+            "text": " We will connect our tail with the if condition."
+        },
+        {
+            "start": 1060.2,
+            "end": 1063.2,
+            "text": " With the next node."
+        },
+        {
+            "start": 1063.2,
+            "end": 1067.2,
+            "text": " And here, our if condition will end."
+        },
+        {
+            "start": 1067.2,
+            "end": 1070.2,
+            "text": " This is the third part and here, our if condition will end."
+        },
+        {
+            "start": 1070.2,
+            "end": 1073.2,
+            "text": " And then, we will update our current every time."
+        },
+        {
+            "start": 1073.2,
+            "end": 1075.2,
+            "text": " And this way, our loop will go."
+        },
+        {
+            "start": 1075.2,
+            "end": 1078.2,
+            "text": " In this function, we can write an extra base case."
+        },
+        {
+            "start": 1078.2,
+            "end": 1084.2,
+            "text": " If we have a head value of our if the head value turns out to be null."
+        },
+        {
+            "start": 1084.2,
+            "end": 1087.2,
+            "text": " In this case, we do not flatten any such link."
+        },
+        {
+            "start": 1087.2,
+            "end": 1090.2,
+            "text": " So, we can simply return it here."
+        },
+        {
+            "start": 1090.2,
+            "end": 1093.2,
+            "text": " Or you can return it to your head."
+        },
+        {
+            "start": 1093.2,
+            "end": 1096.2,
+            "text": " So, this is what the entire logic to flatten and doubly linked looks like."
+        },
+        {
+            "start": 1096.2,
+            "end": 1099.2,
+            "text": " If we want to go to this code, we can quickly dry run it."
+        },
+        {
+            "start": 1099.2,
+            "end": 1104.2,
+            "text": " Basically, to dry run it, we will try to visualize our recursive process."
+        },
+        {
+            "start": 1104.2,
+            "end": 1108.2,
+            "text": " So, in the beginning, we have our head of the linked list."
+        },
+        {
+            "start": 1108.2,
+            "end": 1110.2,
+            "text": " This is our current node."
+        },
+        {
+            "start": 1110.2,
+            "end": 1112.2,
+            "text": " So, we will check every time."
+        },
+        {
+            "start": 1112.2,
+            "end": 1115.2,
+            "text": " After that, we will update our current."
+        },
+        {
+            "start": 1115.2,
+            "end": 1116.2,
+            "text": " We have two."
+        },
+        {
+            "start": 1116.2,
+            "end": 1118.2,
+            "text": " We will update our current."
+        },
+        {
+            "start": 1118.2,
+            "end": 1120.2,
+            "text": " We have three."
+        },
+        {
+            "start": 1120.2,
+            "end": 1123.2,
+            "text": " After that, we know that we exist a valid child point."
+        },
+        {
+            "start": 1123.2,
+            "end": 1126.2,
+            "text": " That is, as we have this if condition is the same."
+        },
+        {
+            "start": 1126.2,
+            "end": 1128.2,
+            "text": " Now, we have three steps to perform."
+        },
+        {
+            "start": 1128.2,
+            "end": 1130.2,
+            "text": " First step, we will do recursively."
+        },
+        {
+            "start": 1130.2,
+            "end": 1133.2,
+            "text": " We will try to flatten all our child nodes."
+        },
+        {
+            "start": 1133.2,
+            "end": 1134.2,
+            "text": " So, what we do?"
+        },
+        {
+            "start": 1134.2,
+            "end": 1138.2,
+            "text": " We will do recursively call our function for these nodes."
+        },
+        {
+            "start": 1138.2,
+            "end": 1140.2,
+            "text": " We will do second recursive call."
+        },
+        {
+            "start": 1140.2,
+            "end": 1144.2,
+            "text": " In which, our head of the linked list becomes this value node."
+        },
+        {
+            "start": 1144.2,
+            "end": 1147.2,
+            "text": " Now, we have a second problem that we have to flatten this linked list."
+        },
+        {
+            "start": 1147.2,
+            "end": 1151.2,
+            "text": " To flatten this linked list, we will simply go to 6th."
+        },
+        {
+            "start": 1151.2,
+            "end": 1153.2,
+            "text": " We will take the same current node."
+        },
+        {
+            "start": 1153.2,
+            "end": 1156.2,
+            "text": " So, here, we will say, this is my current node."
+        },
+        {
+            "start": 1156.2,
+            "end": 1157.2,
+            "text": " So, we have 6th."
+        },
+        {
+            "start": 1157.2,
+            "end": 1158.2,
+            "text": " We will update the 6th."
+        },
+        {
+            "start": 1158.2,
+            "end": 1161.2,
+            "text": " So, in similar way, we will have 7th node."
+        },
+        {
+            "start": 1161.2,
+            "end": 1162.2,
+            "text": " This was the first level."
+        },
+        {
+            "start": 1162.2,
+            "end": 1164.2,
+            "text": " This is the second level of recursion."
+        },
+        {
+            "start": 1164.2,
+            "end": 1165.2,
+            "text": " We will know for 7th."
+        },
+        {
+            "start": 1165.2,
+            "end": 1168.2,
+            "text": " That is, we will know that this is a valid child node that exists."
+        },
+        {
+            "start": 1168.2,
+            "end": 1169.2,
+            "text": " So, what we will do?"
+        },
+        {
+            "start": 1169.2,
+            "end": 1172.2,
+            "text": " We will call recursively for such a linked list."
+        },
+        {
+            "start": 1173.2,
+            "end": 1175.2,
+            "text": " Now, here, the second one is our head node."
+        },
+        {
+            "start": 1175.2,
+            "end": 1176.2,
+            "text": " I have given the current."
+        },
+        {
+            "start": 1176.2,
+            "end": 1179.2,
+            "text": " In the third level of recursion, we will start with 9th."
+        },
+        {
+            "start": 1179.2,
+            "end": 1181.2,
+            "text": " 9th already connected with 10th."
+        },
+        {
+            "start": 1181.2,
+            "end": 1183.2,
+            "text": " So, our current node will be updated here."
+        },
+        {
+            "start": 1183.2,
+            "end": 1185.2,
+            "text": " And in the last, what we will return?"
+        },
+        {
+            "start": 1185.2,
+            "end": 1188.2,
+            "text": " In the last, we will return the head of our linked list."
+        },
+        {
+            "start": 1188.2,
+            "end": 1191.2,
+            "text": " So, basically, this linked list had a head node."
+        },
+        {
+            "start": 1191.2,
+            "end": 1194.2,
+            "text": " Similarly, this linked list had a head node."
+        },
+        {
+            "start": 1194.2,
+            "end": 1198.2,
+            "text": " So, in the third level of recursion, we will return the head of the linked list."
+        },
+        {
+            "start": 1198.2,
+            "end": 1201.2,
+            "text": " In the last, we can add a line in our pseudo code."
+        },
+        {
+            "start": 1201.2,
+            "end": 1204.2,
+            "text": " In the last, we will return the head of our linked list."
+        },
+        {
+            "start": 1204.2,
+            "end": 1205.2,
+            "text": " The head node has been returned."
+        },
+        {
+            "start": 1205.2,
+            "end": 1208.2,
+            "text": " This means, this is the whole linked list of 9th."
+        },
+        {
+            "start": 1208.2,
+            "end": 1212.2,
+            "text": " Here, after returning, we can remove these nodes now."
+        },
+        {
+            "start": 1212.2,
+            "end": 1217.2,
+            "text": " So, after returning 9th and 10th, we will know that we have to connect 9th and 10th."
+        },
+        {
+            "start": 1217.2,
+            "end": 1220.2,
+            "text": " So, this connection, we have established here."
+        },
+        {
+            "start": 1220.2,
+            "end": 1221.2,
+            "text": " So, our first part is complete."
+        },
+        {
+            "start": 1221.2,
+            "end": 1223.2,
+            "text": " In the second part, our current will point to our tail."
+        },
+        {
+            "start": 1223.2,
+            "end": 1225.2,
+            "text": " That is, the current will point to the 10th."
+        },
+        {
+            "start": 1225.2,
+            "end": 1228.2,
+            "text": " And we will point it to our next point."
+        },
+        {
+            "start": 1228.2,
+            "end": 1230.2,
+            "text": " That is, we will connect 10th to our 8th."
+        },
+        {
+            "start": 1230.2,
+            "end": 1233.2,
+            "text": " Similarly, the current will come to 8th."
+        },
+        {
+            "start": 1233.2,
+            "end": 1236.2,
+            "text": " And we will have our flattened linked list in the second part."
+        },
+        {
+            "start": 1236.2,
+            "end": 1239.2,
+            "text": " Similarly, as we have flattened the linked list, we will return the head of the linked list."
+        },
+        {
+            "start": 1239.2,
+            "end": 1241.2,
+            "text": " That is, we will return the 6th."
+        },
+        {
+            "start": 1241.2,
+            "end": 1243.2,
+            "text": " So, this level will be removed."
+        },
+        {
+            "start": 1243.2,
+            "end": 1246.2,
+            "text": " And finally, we will return the linked list here."
+        },
+        {
+            "start": 1246.2,
+            "end": 1251.2,
+            "text": " As we have come, we will know that we have to return the whole linked list."
+        },
+        {
+            "start": 1251.2,
+            "end": 1255.2,
+            "text": " Now, our current will point to our last tail."
+        },
+        {
+            "start": 1255.2,
+            "end": 1258.2,
+            "text": " And we will attach 8 to 4th and 5th."
+        },
+        {
+            "start": 1258.2,
+            "end": 1262.2,
+            "text": " And this is how we are going to recursively form a single level,"
+        },
+        {
+            "start": 1262.2,
+            "end": 1266.2,
+            "text": " doubly linked list, which has all of its child pointers marked as null."
+        },
+        {
+            "start": 1266.2,
+            "end": 1269.2,
+            "text": " So, in this way, we will flatten our linked list."
+        },
+        {
+            "start": 1269.2,
+            "end": 1273.2,
+            "text": " Now, let us convert this entire pseudo code into actual C++ code."
+        },
+        {
+            "start": 1273.2,
+            "end": 1276.2,
+            "text": " So, the code that we have already given us the structure of our linked list."
+        },
+        {
+            "start": 1276.2,
+            "end": 1279.2,
+            "text": " This is the function that we want to complete."
+        },
+        {
+            "start": 1279.2,
+            "end": 1282.2,
+            "text": " The first function that we can test in our base is that"
+        },
+        {
+            "start": 1282.2,
+            "end": 1285.2,
+            "text": " if we have the head value of the head, then in that case,"
+        },
+        {
+            "start": 1285.2,
+            "end": 1288.2,
+            "text": " if we have the head value of the head, then we are going to return the head value."
+        },
+        {
+            "start": 1288.2,
+            "end": 1292.2,
+            "text": " Otherwise, we will take a current node, which we will start with the head."
+        },
+        {
+            "start": 1292.2,
+            "end": 1296.2,
+            "text": " Then, we are going to run a loop, until our current is not equal to null value."
+        },
+        {
+            "start": 1296.2,
+            "end": 1300.2,
+            "text": " First of all, we want to check, what is our current child pointer?"
+        },
+        {
+            "start": 1300.2,
+            "end": 1302.2,
+            "text": " Is it a valid value or not?"
+        },
+        {
+            "start": 1302.2,
+            "end": 1307.2,
+            "text": " So, if this is not equal to null, in that case, we have to perform our three steps."
+        },
+        {
+            "start": 1307.2,
+            "end": 1311.2,
+            "text": " Otherwise, we will simply update the current to current next."
+        },
+        {
+            "start": 1311.2,
+            "end": 1314.2,
+            "text": " And in the last, we can return our head of the linked list."
+        },
+        {
+            "start": 1314.2,
+            "end": 1317.2,
+            "text": " So, this is the part that is our overall logic."
+        },
+        {
+            "start": 1317.2,
+            "end": 1320.2,
+            "text": " If the child node exists here, then this is the most important part."
+        },
+        {
+            "start": 1320.2,
+            "end": 1322.2,
+            "text": " Basically, we will do three steps."
+        },
+        {
+            "start": 1322.2,
+            "end": 1328.2,
+            "text": " First step, we are going to flatten the child nodes."
+        },
+        {
+            "start": 1328.2,
+            "end": 1333.2,
+            "text": " Second part, we will find the tail of the new linked list."
+        },
+        {
+            "start": 1333.2,
+            "end": 1337.2,
+            "text": " And third part, attach the tail with the tail."
+        },
+        {
+            "start": 1337.2,
+            "end": 1341.2,
+            "text": " Next pointer, these three parts, we will perform the link."
+        },
+        {
+            "start": 1342.2,
+            "end": 1347.2,
+            "text": " First of all, we will store the next pointer value."
+        },
+        {
+            "start": 1347.2,
+            "end": 1349.2,
+            "text": " So, we will store the current next to it."
+        },
+        {
+            "start": 1349.2,
+            "end": 1352.2,
+            "text": " Then, we are going to call the same function, which is flattened."
+        },
+        {
+            "start": 1352.2,
+            "end": 1358.2,
+            "text": " We will pass the current node inside the child node."
+        },
+        {
+            "start": 1358.2,
+            "end": 1362.2,
+            "text": " And, we will return the current value to it."
+        },
+        {
+            "start": 1362.2,
+            "end": 1370.2,
+            "text": " Similarly, the next previous point, will now point to the current node."
+        },
+        {
+            "start": 1370.2,
+            "end": 1374.2,
+            "text": " And, we will assign the current child node to the current value."
+        },
+        {
+            "start": 1374.2,
+            "end": 1376.2,
+            "text": " So, this is the first part."
+        },
+        {
+            "start": 1376.2,
+            "end": 1378.2,
+            "text": " Second part, we will go into a loop."
+        },
+        {
+            "start": 1378.2,
+            "end": 1381.2,
+            "text": " Until the current is next, it is not equal to null."
+        },
+        {
+            "start": 1381.2,
+            "end": 1386.2,
+            "text": " Till then, we will update the current to the current next to find the tail."
+        },
+        {
+            "start": 1386.2,
+            "end": 1393.2,
+            "text": " As soon as our current is pointed to the tail node, we will check if our next is not equal to null."
+        },
+        {
+            "start": 1393.2,
+            "end": 1397.2,
+            "text": " In that case, we will do the next, in that case, the current next."
+        },
+        {
+            "start": 1397.2,
+            "end": 1399.2,
+            "text": " We will start pointing to the next node."
+        },
+        {
+            "start": 1399.2,
+            "end": 1403.2,
+            "text": " And, the next, the previous one, will start pointing to the current node."
+        },
+        {
+            "start": 1403.2,
+            "end": 1408.2,
+            "text": " So, in this way, we will write the entire recursive function."
+        },
+        {
+            "start": 1408.2,
+            "end": 1413.2,
+            "text": " And, we will write the three steps, this is the major logic of this entire function."
+        },
+        {
+            "start": 1413.2,
+            "end": 1415.2,
+            "text": " We will flatten our link list."
+        },
+        {
+            "start": 1415.2,
+            "end": 1418.2,
+            "text": " Let us run our code and submit it."
+        },
+        {
+            "start": 1418.2,
+            "end": 1423.2,
+            "text": " In this way, we can flatten our multi-level link list with the help of recursion."
+        },
+        {
+            "start": 1423.2,
+            "end": 1426.2,
+            "text": " Now, to analyze the time, we will perform this code basically."
+        },
+        {
+            "start": 1426.2,
+            "end": 1428.2,
+            "text": " We have got the current point."
+        },
+        {
+            "start": 1428.2,
+            "end": 1431.2,
+            "text": " And, again and again, we are updating our current."
+        },
+        {
+            "start": 1431.2,
+            "end": 1435.2,
+            "text": " As we change the current, we call our next recursive level."
+        },
+        {
+            "start": 1435.2,
+            "end": 1439.2,
+            "text": " And, we are visiting every single node once every single time."
+        },
+        {
+            "start": 1439.2,
+            "end": 1442.2,
+            "text": " So, basically, the recursion, we call it as many as possible."
+        },
+        {
+            "start": 1442.2,
+            "end": 1445.2,
+            "text": " But, we are traversing every single node once every time."
+        },
+        {
+            "start": 1445.2,
+            "end": 1446.2,
+            "text": " In our recursive calls."
+        },
+        {
+            "start": 1446.2,
+            "end": 1453.2,
+            "text": " And, that is why, if we exist in our link list, then our time complexity will be the same."
+        },
+        {
+            "start": 1454.2,
+            "end": 1459.2,
+            "text": " So, we have solved this question with the help of recursion."
+        },
+        {
+            "start": 1459.2,
+            "end": 1462.2,
+            "text": " And, this is one of the most optimal solutions to this problem."
+        },
+        {
+            "start": 1462.2,
+            "end": 1465.2,
+            "text": " So, I hope that we have understood the entire solution in depth."
+        },
+        {
+            "start": 1465.2,
+            "end": 1470.2,
+            "text": " In this question, the recursion of the link list is not necessary to be strong in the recursion."
+        },
+        {
+            "start": 1470.2,
+            "end": 1476.2,
+            "text": " Because, the entire solution lies upon the basic fundamentals of how recursion works internally."
+        },
+        {
+            "start": 1476.2,
+            "end": 1479.2,
+            "text": " So, if you are successfully completed today's lecture, you can mark it and is down in the comments."
+        },
+        {
+            "start": 1479.2,
+            "end": 1483.2,
+            "text": " Also, I can share your progress with me on the video, which we will get in the description box."
+        },
+        {
+            "start": 1483.2,
+            "end": 1486.2,
+            "text": " Today, we will not meet you in a lecture, till then keep learning and keep exploring."
+        }
+    ]
+}

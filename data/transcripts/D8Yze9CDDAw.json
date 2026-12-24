@@ -1,0 +1,5693 @@
+{
+    "video_id": "D8Yze9CDDAw",
+    "title": "Rat in a Maze Problem | Backtracking",
+    "language": "hi",
+    "text": " Hi everyone, welcome to the completely DSS series and today we are going to solve one more important recursion and backtracking problem called RAT in a maze. Now if we have to do any other concept of DSS, then we will get the same challenge in the playlist. Also, there is a link for a company-wise DSS sheet in the description box. So, let us try to understand the question. This problem is called RAT in a maze and this is a very classical problem. This problem can be understood by the concept of graph, because we do not have a graph now, then we will try to solve this problem purely with recursion point of view. Now, in the question of the maze, we have a maze given. We can also call it a maze, we can call it matrix, this is basically a vector of vector or a 2D area, which we have some numbers in it and the size of this matrix is n cross n. So, equal number of rows and equal number of columns. So, we have drawn the same maze here. Each cell is a cell, it exists in one or one or one. The question is that if we have a starting cell, it is zero comma zero. That is, if we start from the top left cell, and finish our journey, we finish the bottom right cell. So, from this starting cell to this ending cell, how many possible paths exist? And we can take the move, which one is the one? If we stand on any cell, then we can go into the four directions from each cell. Let us suppose if this is my cell, then we can go up or down, we can go from the cell to the right, we can go down, we can go down, we cannot allow diagonal movements. So, in these four directions, we can go and see how many paths exist from our starting cell. Now, in the question, there are two additional conditions. First of all, we cannot go to the zero cell. Let us suppose if this is our zero cell, if we stand here, then we cannot go to the right movement and go to the zero cell. And in fact, if we go to the right, then there is no movement allowed further ahead of the cell. That is, we cannot go through the zero cell and there is no path. Second condition allowed is that in one particular path, we will visit one cell once. Which means that we are going to the loop and travelling in the same cell twice. In this way, we have to find the exact paths that exist to move from the starting to this ending cell. Now, let's look at our paths. First of all, the paths that exist, we will start from this starting cell. Here, we can go in the down direction, let us keep writing our path. We can go down, then we can go down once more. Then we will go right, we can go down once more, we can go right, we can go down once more and one more right. So, in this way, our first path that exists. The second path that exists, we can go down once more. This time, we can go right. Then we can go down once more, we can go down once more. Then again, one more right and the last right. This is the second path that exists. So, basically, we have two answers to this question. Both of these answers have to be stored in a string form and returned to their function. So, basically, all the directions that are left and right, they have to be stored in their final answer like the characters. So, we have to follow this question exactly to our approach. Basically, we will use the recursion within the approach, we will use the recursion because we want to explore all the paths that exist in the ending cell by starting from the end. Whenever we have questions like this, where we have to remove all the possible combinations, remove all the possible answers, remove all the possible paths, we will prefer the recursion there. This is the same thing that we saw in the end queens' question. We saw in the last lecture, we saw in the end of the solver. Basically, when we want to explore all the possible answers, then recursion is a very popular solution. Now, we will use recursion to solve our questions. Basically, this method is given to us by matrix, which is that we have the starting cell and the ending cell. Now, once we see that we have to go exactly the way we want to go. We know that we have to go exactly the way we want to go. From there, we have to remove all the possible paths. All the possible paths are meant to be that the four directions left, right, up and down. In these four directions, we will try to travel our cells. So, if we are standing on an arbitrary position, let's suppose we are standing on this cell and standing on the R and C column in this cell. So, if we want to go now, what does it mean to go now? We are trying to go on our previous row. So, basically, if we are standing on an arbitrary position, we are standing on an arbitrary position, because we track the cell from row and column. That means, we are trying to move to cell number R minus 1 comma C. Downward is the direction of the direction, which is always called as row plus 1. So, downward is the direction of the direction of the direction, which means, we are trying to shift the next column. Like, if we want to go on this cell and go on our right, then what we are trying to do, we are trying to increase the column number within the same row. So, the right is the same row, we are going on C plus 1 and similarly, left is the same row, which means, we are going on R comma C minus 1. So, we have to take these four choices, that is, we have to move in four different directions. Now, let's forget that the boundary of matrix exists. Because, definitely, we cannot move out of this boundary to reach the ending cell. We have to move in the direction of the boundary, but now, we forget. Now, we forget that we exist some rules that we cannot go on the right, or we can go on the right, and forget the condition of this way. So, basically, if all these conditions are set, then we have to have four different directions of each cell, that we can move in these four different directions. So, if we imagine a recursive function, where we have to take all the possible paths, which are taken from this cell to this cell, when we have not got the boundary condition, when we have no condition of E0, then, in that case, how will we write that recursive function? Basically, we should first know the recursive function to write the recursive function. How will we know the recursive function? We should know the row and column of that cell. So, the recursive function that we will write, let's call it get answer, is get answer function, and then we have to have matrix, which is a 2D vector. Along with that, we have to have a current row, and a current column should be there, so, there are two things that we always need. Because, we will tell you that we are now standing on the cell. Now, we know that we can take all the cell and take these four different choices. The recursive function that we have to take in the choice, is that we will write a call, which we will go in the upward direction, and we will write a call, and similarly, we are going to have four different calls, for four different choices. We will always start with 0,0. So, in the beginning, our value of R is also important, and our column value is also important. Now, standing here, we can take four different choices on this cell. We can go to the bottom, we can go to the right, we can go to the top, we can go to the left, because we are not thinking about the number of the boundary, we are not thinking about the number of the boundary. So, from here, four different choices are the meaning of taking, that basically, first choice, which we are going down, we are going to R plus 1 comma C, second choice, which we are going to, we are trying to go to R comma C plus 1, third choice, which we are going to, R comma C minus 1, fourth choice, which we are going up, that is equal to R minus 1 comma C. So, we will put these four different calls from our recursive function, which we will form in our recursion, this is basically a representation of two levels of the recursion. So, from here, we will take four choices, that we will put our get answer function in four times call, first of all, we are going to get down call, this is my down call, this is my up call, this is my left call, and this is my right call. So, we will pass the get answer in matrix, down to R plus 1 and call them. Similarly, we will pass the get answer in matrix, for now, R minus 1 and call them, we will call the get answer in left to R matrix, left to R, same R, but C minus 1, and right to go, matrix call will go to R, right, same R, but call them plus 1. So, these four calls, which we will put in recursively, take four different choices. So, we defined that we will do exactly what we will do. Now, we focus on our conditions, because what will be the recursion of the recursion calls? In charge of the recursion calls, we are going to start with Rho 0 and call them 0. So, in this way, our recursion tree, which will form start. Now, here, definitely, we will start with R, and we will start with C, which we will initialize, we will start with C, which we will initialize with R, so, here we have called this call, we will start with C, if we start with C, let's suppose, first, we go down in the direction, then we have to make another one, another one is made, then we can take the same choices, we will go down, left, right, we can take all the choices, then we can work in the same manner, we see in which we are going in the right direction. From here, if we go to the right direction, then what we are trying to do, what we have here, we have to do here, as we have hit the zero, according to the question conditions, we cannot go further in this cell, that is, as we come to the right direction in this cell, we cannot go further in this cell, that is, we have to return from here, and interestingly, if we start with this question, we can start with C, which is absolutely possible, then no answer does not exist in this question, because as we come here, we know that there is a value of zero, as we come back from here, and return from here, in that case, there is no solution, and if we come back from any path to any ending cell, then we come back from any path, and we get zero, we get zero, that is, we cannot go back from here, so here, as we are trying to reach this cell, we come back from this cell and go back from here, because we cannot take action here, so basically, one possible, here, we are writing this case once again, first possible base, we will take this for example, that whenever matrix of rho, comma, column value is required, in that case, what we do, in that case, we simply return, so this is our only possible base case, in this case, we will handle it in this way, or we will track back, because here, we have hit our zero, now, once again, we consider the left one, let us suppose, we went from this cell to the left direction, in the left direction, zero, comma, zero, if we went from here, so basically, we are trying to go to zero, comma, minus one, so where we have the value of column, less than zero, that is, there is a invalid column, and where we have similarly, rho value, if we went from upwards direction, where rho value, minus one, comma, zero, which is less than zero, so we have the inner valid, inside, so whenever, second case, with base case, whenever we have the value of rho, less than zero, here, we have to go back, in that case, we have to go back, because this is the case, in which, we have left out the boundary of our matrix, in fact, there is a similar case, that exists, if we were on this cell, and here, we had the right choice, in that case, our column, was left out from our boundary, or if we were on this cell, and we had taken down the bottom, then, our rho was left out from our boundary, so, in the boundary condition, there is another condition, that, rho less than zero, or c less than zero, or if rho is greater than or equal to n, or c value, the value of the column is greater than or equal to n, these four cases, are the cases of our boundary condition, and from here, we have to go back, so, in the recursion, we will go back, and from here, we will go back, and from here, so, this is the only valid path, which exists within the recursion tree, now, in this path, we will go down, in the directions, we will go down, eventually, there will come a point, through this path, where, when we reach here, then, if we reach n minus 1, n minus 1, and reach the cell, then, we got our answer here, we got the answer, then, we will find a path, basically, we will track the path, that we are going in the downward direction, or, we are going in the right direction, which direction we are going in, then, we will find the path, we can add the answer, now, what is the answer? we will basically store the path, in the form of a string, or, I already know, then, we will make a symbol, which, is going to be our vector of string, which will be the answer, that will be the answer, then, we have to make the recursive function, let us, bring this here, we will type the function, because, we do not need to return, and here, we will answer the answer, which will be the answer, which will be the answer, and, we are going to pass, a string path, the string path means, we will track the path in which, we will track the path, so, basically, whenever, we move in the downward direction, we will have to add the answer, so, when we are applying these calls, we have to only answer our answer, we have to send the 4-E function calls in, plus, in 7, in the path, in the path, we will add down, similarly, in the path, we will add up, in the path, we will add up, in the path, we will add left, and in this path, we will add up, in the path, in this way, we will track the path in the path, جس کریں گے اور اس پาث کو TRACK کرتے رہیں گے. اب جیسے ہم اس کندیشن پر پوج گے جب ہم اپنے last cell پر ہیں. last cell پر اگر ضروے اگس نہیں کرتا. تو اس کے اس میں ہم simply ہماری پاس اگ بیس کے سٹ کرے گا کہ ہم یہاں پر پوج گے. اگر ہمیں ہمیں our answer مل گیا. اب answer کے اندر ابھی تک کا current path ھا دھا کر دے گے. تو یہاں پر third base کے سمارے لیے ہوگا. that if my r is equal to n minus 1 and my c is equal to n minus 1 تو اس کے اس میں ہم answer ke ender push back کر سکنے اپنے current path ھا and we are going to return from here. تو یہ ہمارہ وہ case ہے جس میں ہمیں finally our answer جو ہے وہ calcally tooker مل جاتا ہے. تو basically this is the majority logic جس کے اپر ہمارہ سوال بیسٹ ہے. اب یہاں پر بھی ایک اور important base case ہے جو missing ہے. پر سب سے پہلے ہم اپنے اتنے part کو code ke ender convert keredleethe and then we are going to talk about an important base case. So in our code in the main function we have already created the matrix. اس کے ساتھ میں we have already written the logic to print all of the answers that we are going to get. اب ہماری پس یہ function given ہے which is called fine path. fine path سے ہمیں return کرنا ہے ایک vector of string جو basically ہمارہ answer ہوگا اور اس function ke ender ہمیں صرف meetrix کو pass on kee ہے. اب جبی سوال میں ہمیں اس تریکی کا function dya oute but we need to write a recursive function which has a lot of different parameters. تو اس case میں اپنے recursive function کو ہمیں helper function kee dar elikreo de. تو ہم اپنے لیے ایک helper functionil بناصکنے جس کے اندر ہم اپنے sare parameders ko pass on kee اور ہمارہ یہ جو fine path he یہ ہماری helper function ko call kare ga. تو سب سے پہلے fine path kee اندر let us create answer. ہماری پس یہ answer آگیا. helper kee anadir we are going to pass our matrix. Row and column zero zero se start karene. Let's create a string called path and initialize it as an empty string. مپنا path pass karene and up na answer pass karene. یہی سارے parameders nginkom ni pseudo code mi liqhei. Let's write the same parameters in our helper function. ماری پس ہماری matrix آجائیگی we get row column. اس کے ساتھ میں we will get a string called path and our vector of string called answer. اسے ہم بائے reference pass karene. بیکوز the strings that we are going to store here we need them in the calling function. اب یہاں پر اس функشن کو ہم call karene. جسی ہماری پس یہ ساری کی ساری values آجائیں گی ہمیں ایاں سے return garna apni answer value ko. اب سب سے پہلے اپنے helper kee anadir جو ہمیں کام کرنایاں یعنی سب سے پہلے ہمیں ایاں پر down kee call لگانی پڑیگی down call similarly ہم up right left ساری کی ساری دیاریکشنز میں call لگایں گے تو helper kee sabse phele ham call karene for matrix down kee le hamay aalready پتا ہے row kee value plus one ھو جائے گی column same rahe ghaa and string kee anadir path kee anadir ham add karne deing kee downwards direction ko and we are going to pass our answer. یہ ماری first call oge similarly ہمیں چار دیاریکشنز میں جانایاں down kee baad am up kee call لگاں سکتے ہیں تو it'll be r minus one comma c and here per u aah ja aa am left kee call لگاں سکتے ہیں which will be r comma c minus one تو ہمیں ری پسے لگاں سکتے ہیں تو ہمیں رہ پسے ہمیں call c plus one aah ja aa and this will be r ve itch are different directions ان کے اندرم جانے گایاں بیس کے اس کی اگر بات کریں بیس کے اس میں Subse bheala بیس کے اس جس کم نے discuss kee aah وہ یہ discuss kee aah کی matrix keaanadir کبھی بھی اگر value 0 । تو ہم وہاں سے آگے نہیں بڑھ سکتے ہمیں simply return کرنا ہے. پر یہ کندیشن check کرنے سے پہلے ہمیں یہ بھی check کرنا پڑے گا کہ جیز رو and column پر ہم کھڑے ہیں. وہ valid row and column تو ہیں وہ boundaries ke under to exist । کرتا ہے نا. تو اسی لیے base case ke under سپ سے پہلے ہم اپنی boundary condition کو check । کریں گے. کیاگر boundaries ke under ہماری row and column ke values valid । نہیں ہوں گی. تو ہم کسی بھی matrix ke value کو valid لی check نہیں کر سکتے. تو base case ke under سپ سے پہلے we are going to define our condition if r is less than 0 یا پھر ہمارا column is less than 0 یا پھر یہاں پر let us take n n is basically our matrix' size. Matrix ke under جتنے بھی row ja جتنے بھی column and that is equal to n. تو اگر ہماری r ki value is greater than equal to n or if c is greater than equal to n یا پھر اگر ہماری matrix ke under r comma c ki value is zero جاتی ہے. انsari cases ke under ہمیں vapas return ke ghanay ہمیں آگے کوئی choices نہیں لے گی. اب یہاں پر یہ کندیشن checkenne سے بھی لے ہمیں ہمیں already ensure کر لیا کہ ہمارا جو row and column ہیں. دونوں کی دونوں valid values. Valid kessayen کیاگر انsari condition ne true déria to kabhi بھی اس کندیشن ke liye hamj karengayi aniyeh hapar valid । انsar owe tuz case میں ہم next jo conditions جہاں پر اگر ار ki value n minus 1 ke equal hai and column is equal to n minus 1. Tuz case میں ہم answer ke under push back karengayi mai path and we are going to return from here. To ye vow vala base case hai, jisme humme hapna answer bhaj. اب یہاں پر ae condition missing hai. And that condition is kile tse pose humme yeh hapse start karengayi we start from here. ihani hapse zero comma zero cel se hapne start kia. اب ہمیں bata hai chayen right direction mme jai. aapjai aa left jai. tapta our recursion tree. iis aari recursion shale ii. nme. Lekin agar hum bottom direction mme. This cell is 1 comma zero. hum 1 comma zero pag agar aakar khaade uge yani down direction abhi humme humme humme humme humme humme humme humme humme humme humme humme humme humme humme humme humme humme humme humme humme lekin what if from this cell we make a choice to go upwards agar hum apki direction ki choice le le te hi aase jubilko li jaasikdi agar humme nai aapar apki choice le le to dubara sam kaha jai kaye aar minus 1 comma see per which will basically be zero comma zero to yaha paar down ke baad agar dubara haamne up ki matlab dono konflicting dono opposite choices le le to dubara sam kaha jai kaye esee sell pa ra jai kaye jaha sa amme start kia tha to wapas agar hum aagai to yaha sa abhi kia hum dubara vahi chaaru ki chaaru choices le ngay billko le na saati yuki agar is tereke sa jai sell sa haam aagai aase sell pa ra agar hum wapas chalege to haamari jo recursion hae wo infine itli chaltee raayi haam dubara se downward choice le ngay dubara up vatchai dubara down vatchai dubara up vatchai to is kais mein we are not going to get any answer to basically hame trak kar nai ki kise bhi path ke andar jab amtravel kar re to haam usi sell pa raapas na jai jaha sa amtravel kar kia hai kui ye kame tereka sa usna paagai ka unsels ko yad karne ka jaha paar haam alredy jaa chukay haam jaha sa zero comma zero ek aisa sell ha jaha sa zero kom alredy yuk visit kkar kia hai hain haa paar one comma zero paar abhiyah sa amtdubara zero comma zero comma zero pa na jaha sa to is tereke sa alredy visit it sales ko trak karne kilei there is a technique vi use kia hai sa basically kia jo bhi haamari sales engine ke li haam trak karna jaha saati haam haam kia karta i si sais ka ek visit it matrix ba na le te matlab haam i si matrix ka ek kaind of a copy ba na le te let us bring this here matlab haam n cross n size kahi ek visited matrix ba na sa te na jis ke haarek sales se amtrak karene kia haamari ye wala sell visited hai ya not visited hai haam jaha sa buliand type ka ba na sa te haam jaha sa integer type ka ba na sa te haam kise bhi type ka ba na sa te haam for simplicity generally ye jo matrix saati hai buliand type ki hoi jis mein shurwaat mein vi initialize the entire metrics with false values ka matlab hai ki abhi haam ne kise bhi sell ko visit nahi kia n jis ai haam ney aa sa start kia zero comma zero se amne aagli ki call lagai to zero comma zero per jis ai hai hai ye amara sell visited hai visited hai haam kia matlab hai ki yeha par haam ney true value likti matlab hai this sell is already visited hai jab haam ney aa sai down words kia call lagai to haam is sell par hai hai jis sell par hai haam jis ai haa sai haa jati haam usi bhi haam visit it yaa sai dhubar aagabhaam abhi ki call laagaiin kia n jis ai haam ney paaghai ka yeh to already visited sell kaa aag sai haam alrii call slug chuki hai haam aag sai haam aur calls laagani ki zharurat ney haam jis ai haam ney haam naa sai haam jis ai haam wapas return back her saagtai kia vee do not need to make any further calls from here aag yeha aagtai haamara important base case kia sai haagab to kia kia kia kia kia kia aag sai visited ko vee are going to pass to this helper function let us add one more angular bracket to yeh our visited aagia aag and aag sai same visited ko haam yeha paar likle dey aag sai pass karengi haam bi reference aag sai visited ko haam use karengi haam e pataik ki kisee vee visited sell ko haam e dhubar aag jaakar wapar call vey lai lai aag sai kaa kaandishan aag kar saagtai ki kabi bhi agar visited of our comma c ki value true hui to us case mehaam return kare saagtai haam aag sai kaa saagtai haam visited hei aagia sabse peli to haameh haar sell paar jaa bhi ampanchaneo se visit karna paagayag to kisee bhi sell ko visit karni ke lei aagapne jo calls laga aag sai kaa usse peli haam visited of our comma c ko maag karingi aag sai to ki jab haam yeh saari call lai, to in saari call ko pataik ki haam aag sai kaa our comma c haam this is a visited sell yeha paar let us pass our visited in all of the calls abhan important step which is the back tracking step in the same problemis ki ek baar haam ne visited ko true maag kar diya aur haam nehaapne calls lai to in call se jab haam wapas hain ge to haam ek dobara visited ko false maag kar na paagayag aur yeh step haam ek yu laina paagayag ek baar usko samajni ki gooshish kartan let us suppose this is my original matrix and this is my visited matrix haam shiruaat karingi haam ii ssel ke saar shiruaat karne kaa madalo ve dadviya going to start with zero coma zero jasi haam zero coma zero paar aay yeha paar ii ssel ko haam ne true maag kar diya to zero coma zero se haam let us suppose here haam download direction maali call ka example leit hai haam ney jasi hi down ki call kaay to haam pohaa jaay naam one comma zero paar one comma zero paar jasi aay haam ishe bhi true maag kar diya yeha paar jei haam haam do call kaas lagasak te ek rait hi call lagasak te haam download call lagasak te haam sabse paali example leit hai download call ka haam let us suppose here haam ney download call lagay to purani download call to all ready thi one more download aay to haam ssel paar aay which is two comma zero یہاں پر جیسے آئے ہم نے اس سل کو بھی ماک کر دیا بھی دو ٹو value یہاں سے ہم نے اپنے رائٹھی کال لگا ہی ہوگی رائٹھی کال لگانے کا مطلب ہے اب ہم DDR پہ پہاہج گئے ہیں اور رائٹھی کال مطلب ٹو کاما 1 پہاہ گئے جیسے ہم نے رائٹھی کال لگا ہی یہاں پر آ کر بھی ہم نے ٹو value کو ماک کر دیا اب دبارہ سے ہم نے ایسے downward کی کال لگا ہی ہوگی اور اس طریقے سے ہماری نیچے کی کال سبی لکتی رہیں اور فینلی ایسا پونٹائے گا جب ہم اس پاتھ کو چیل کرتے ہوئے اپنے اینڈینگ value پہاہج گیا ہوں گے اب یہاں سے ہمیں باکٹرک کر کے باکٹرک کر کے باکٹرک کر کے واپس آنا پڑے گا اور فینلی باکٹرک کر کے مسل پر واپس آیں گے اس سے ایک تو ہم نے down کی کال لگا ہی ایک امیں رائٹھی کال لگانی پڑے گی رائٹھی کال لگانی کا مطلب ہے یہاں سے ہماری پس آلریڈی down کی کال تھی اس بار ہم DR کی طرف جائیں گے یعنی ہم 1,1 کی طرف جائیں گے ایسا پہاں سے رائٹھ جا کر ہم اس سل کے اندر جانی کی کوشش کریں گے اب ایک سناریوں اماجن کرتے ہیں جہاں پر اس سل سے دوبارہ سے ہمیں down کی کال لگانی پڑے گی یہاں سے جب ہم دوبارہ سے DRD یعنی down کی کال لگا ہیں گے تو ہم بیسکلی پہنچ جائیں گے 2,1 پر اب 2,1 ۔ امتلاب یہ والاسل یعنی down کی کال لگا ہی تو 2,1 ایک ایسا سل ہے جو اولڈی ویزٹٹٹ بیٹھا ہاں پر یہ سل اگر اولڈی ویزٹٹٹٹ ہے تو یہاں سے ہم اول اگے نہیں بڑھ سکتے بیسکلی جو انسر DRD کے بعد ہمیں اول اگے بڑنا تھا یہ انسر کی طرف ہم بڑی نہیں پائیں گے کیونکی بیچ میں ایک ایسا سل تھا اس کے بعد سے فالس کرنا پڑے گا لیکن ایک ایسا سل تھا جانا پر جیتا جہاں پر جیتا ہمیں اسے دوڑارا ری ویزٹ کر پائیں تو یہ ایک ایسا ہمیں ایک ایسا جہاں پر بھی ویزٹٹٹ کامنی ٹھو مک کر دیا واپتا جاتے جاتے اسے ہمیں فالس مک کرنا پڑے گا افتر میکنگ اولڈی ایسا کیونکی ایسا ہمیں اسے دیکھا سل تھا کیونکی ایسا ہمیں baapas se infine it recursion ke under fas jaiing je japsari calls hogi us ke baadese false mark kareing e backtrack karete ve so this is the backtracking step recursion ke under backtracking tab hoti e je ba maari recursive calls khata mo jati e to yeh hamaara pura ka pura recursive function he this helper function is the recursive function jas me aati am condition ko check karein h us ke baad yeh hamaare answer ki condition he hama ik visited ko use karein and this is the find path function aand is se ek baar hama run karete he ka maaripas yeh do path hai jupraindh do kar aayin and in fact if we want to match the values yeh hamaaripas same values he jomare screen per print okara aayin abhyeh hamaar baad kareing eh hamaa ek important optimisation ki basi karee optimisation hamaa kareing e in terms of memory hamaa ek aasar taryka nikalne kalein hamaa jas se hamaa ek extra visited ko use karein aayin i badi ka hamaa hamaa karene walea visited kajo kamaa tha hamaa koshesh kareing eh wo same kamaaare liye hamaaari original matrix karete hamaa kyeh se kareing eh hamaa basic liye hamaa apne sales ka jom meaning he wo same riyasain karene walea to let us remove this to yeh hamaaari original matrix kaje exist karete yeh hamaaari matrix ke anndar hamaa all ready pataay ki kabhi bhi agar am zero par hai to yeh basi kalei hamaaare ek blocked sale hai kabhi bhi agar one par hai to basi kalei hamaaare ek free aafir ek taryke se open sale hai to yeh dono maatla bzi abhyeh iske alawa hamaa visited ko islea use karena padraay tha ki hamaa yeh track karsakin ki kosa sale asa hai jo all ready visit ho chuka hai and kosa sale asa hai jo abhi bhi un visited hai hamaa kainke ki yeh kaam jo yapar true fall se ura tha hama ese same kaam ko is matrix ke anndar karengi with the help of integers aur issi kese karene walea basic liye hamaaaral ready pataay ki apnei matrix ke anndar kahi par bhi zero value hai to wo to all ready blocked hai koi bhi blocked sale ke hamaa kye sakti hai is equivalent to an already visited sale kahi bhi agar zero aagia to uska madlam yeh aag ki ek taryke se mo all ready visit ho chuka hai yaafir wo invalid hai matlam uska aagia travel nahi yeh aagia jasakta to matlam meh zero ka yeh true ho nye ka semi matlam hai aand koi bhi sale agar free hai matlam wo un visited hai uska aagia visit kia jasakta hai to wo to all ready sare ke sare wo sales ho chuka jin par already value one hai to kaam kye sakti hai daad da sell being equal to one kese bhi matrix ke anndar agar aur comma se ki value one hooty hai it is equivalent to visited of our comma se being false jai isko haap false le le chai isko haap one le le dono hi cases meh haap mi calls to saree karniye oneh to haap azium karenge ki jaha par kese bhi matrix ke andar aur comma se ki value one hai wo to free sale hi hai wo to un visited hi hai usko haap mi visit kar nahi par kese ek sell ko jaha par already one tha ishe agar haap mi visited mark kar nahi to haap mi besi kali jati jati re-carshan se bhi le iski value ko change kar ke kuchohar kana paadke to haap kya karsakta hai usvalu ko haap zero bhi karsakta hai usvalu ko haap minus one minus two koi bhi random value raksakta hai haap further sake of simplicity kya bholige ki jis bhi sell ko haap visit karana jati hai us sell ko haap minus one value asangta hai pa jaha par bhi haap visit it ko true mark kar rahi hai bahapar isbaram kya karenge matrix of our comma se ko haap minus one karenge ki next time agar kahi bhi minus one haap to haap to haap to haap maatla bhi matrix ko haap is sell ko visit nahi karniye haap aap jati jati haap mi char calls lagayenge haap back track wale sell me dubara se meh tricks of our comma zero ko haap one se initialize karenge kuki eee sari keseari calls am kiske le lagarenge sell ke under all ready one tha abhi sell ke under one ko hita kya amne minus one kardia madla bhi se visit kardia aur vapar se unvisit karniye ka madla baikid dubara iskenderam one value asangta karenge kuki zero ke under block sell ke under to hum koi changes kartiai nahi to iskare kese haap amne dubara se koi separate visited to doye re nahi ba naanapada hai ka via going to use the same matrix to mark our unvisit it sales nahi aapar ajata hai isk visited ko hum kompletli hataane wale hai ek optimisation hai june terms of space complexity am kar re hai yaha se haad gaya visited and visited ko hum sari calls se iskare kese remove kardiai and even from the parameters abhi aapar kya kareenge is visited ki jagay haapam apne matrix of our comma zero mark kardiai as minus one iskenderam atla bhi ki hum ne ussell ko visit kardia ba riaapar dubara se jub matrix of our comma se ko hum mark kareenge with one iskam atla bhai haapamne dubara se jub unvisit kardiai one he islea initialize kardiai kuki zero wale kile to ye sari keseare operations am kar bi perform kartiai nahi anyaapar ye jo visited kile haapne check kiai iskha matrix of our comma se kile check kareenge ki kya uski value minus one ke equal hai usk ke iskme we are going to return let us save the code and run it once again to our past same values and jo print ho karaatia abhi uskpure ke puri sa wale ki aga time complexity analysis ki baat kare the time complexity ki terms me hume pataik ki hume rapas total kittne selze hume rapas total n square selze yuki hume rapas n cross n size ki matrix hai agaer hume pataik hai har selze hum char different calls lesakne char different choices lesakne to hume pataik ki hum four to the power n square total choices lesakne and that is the time complexity of the solution so this is the time complexity of the solution space kye agaer baat kareeg agaer hum visited koo use karte our space complexity ke under n square jo space hevo extra adduti puri ki hume visitred ko htaadia to hume oury jo space hen square space extra hume oury space complexity ke under add nahi yuki which is a big optimisation in terms of space puri sa reekes hai hume rapa na meh sawal ko sol karte nye jis ka logic bhoha zada importanter meh ne aapko visited and bina visited do no hi koored zisle hdekhain yuki logic samajna zada importanter as compared to memorizing the code hume sawal ko yad kire kye chale jainge uskha placements aur intonchip me hume zero fahida nye wale hai leki nagarame logic samajna me aaye ki kub hume visited ko use karna aga kub hume matrix ke under optimisation karsakne bina visited ko use kye hoe to ye jo logic hege ye samajna meh aana baat ja ruye yuki it's not necessary yuki placements ke under hume rapa same question aarao ka aur jab question change hoe thaay to umapar logic samajna meh aana baat importanter yuki hume apne solution ko os question ke according change karna padega to aay hope that we have understood the entire logic the entire recursion backtracking approach behind solving this problem if you have successfully completed lecture you can mark your ten is down in the comments iskelaa you can also share your progress with me on twitter jaskaling kaupkun hiya deskripting box ke and dar mil jayagga aaj ke leit nain wiltenneks video me tell then keep learning and keep exploring",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.620000000000001,
+            "text": " Hi everyone, welcome to the completely DSS series and today we are going to solve one more"
+        },
+        {
+            "start": 8.620000000000001,
+            "end": 12.200000000000001,
+            "text": " important recursion and backtracking problem called RAT in a maze."
+        },
+        {
+            "start": 12.200000000000001,
+            "end": 16.080000000000002,
+            "text": " Now if we have to do any other concept of DSS, then we will get the same challenge"
+        },
+        {
+            "start": 16.080000000000002,
+            "end": 17.080000000000002,
+            "text": " in the playlist."
+        },
+        {
+            "start": 17.080000000000002,
+            "end": 20.84,
+            "text": " Also, there is a link for a company-wise DSS sheet in the description box."
+        },
+        {
+            "start": 20.84,
+            "end": 23.32,
+            "text": " So, let us try to understand the question."
+        },
+        {
+            "start": 23.32,
+            "end": 27.240000000000002,
+            "text": " This problem is called RAT in a maze and this is a very classical problem."
+        },
+        {
+            "start": 27.319999999999997,
+            "end": 31.479999999999997,
+            "text": " This problem can be understood by the concept of graph, because we do not have a graph now,"
+        },
+        {
+            "start": 31.479999999999997,
+            "end": 35.64,
+            "text": " then we will try to solve this problem purely with recursion point of view."
+        },
+        {
+            "start": 35.64,
+            "end": 38.44,
+            "text": " Now, in the question of the maze, we have a maze given."
+        },
+        {
+            "start": 38.44,
+            "end": 43.44,
+            "text": " We can also call it a maze, we can call it matrix, this is basically a vector of vector"
+        },
+        {
+            "start": 43.44,
+            "end": 50.28,
+            "text": " or a 2D area, which we have some numbers in it and the size of this matrix is n cross n."
+        },
+        {
+            "start": 50.28,
+            "end": 53.28,
+            "text": " So, equal number of rows and equal number of columns."
+        },
+        {
+            "start": 53.36,
+            "end": 55.96,
+            "text": " So, we have drawn the same maze here."
+        },
+        {
+            "start": 55.96,
+            "end": 61.120000000000005,
+            "text": " Each cell is a cell, it exists in one or one or one."
+        },
+        {
+            "start": 61.120000000000005,
+            "end": 65.2,
+            "text": " The question is that if we have a starting cell, it is zero comma zero."
+        },
+        {
+            "start": 65.2,
+            "end": 71.36,
+            "text": " That is, if we start from the top left cell, and finish our journey,"
+        },
+        {
+            "start": 71.36,
+            "end": 74.56,
+            "text": " we finish the bottom right cell."
+        },
+        {
+            "start": 74.56,
+            "end": 80.44,
+            "text": " So, from this starting cell to this ending cell, how many possible paths exist?"
+        },
+        {
+            "start": 80.52,
+            "end": 82.52,
+            "text": " And we can take the move, which one is the one?"
+        },
+        {
+            "start": 82.52,
+            "end": 87.44,
+            "text": " If we stand on any cell, then we can go into the four directions from each cell."
+        },
+        {
+            "start": 87.44,
+            "end": 92.52,
+            "text": " Let us suppose if this is my cell, then we can go up or down,"
+        },
+        {
+            "start": 92.52,
+            "end": 95.16,
+            "text": " we can go from the cell to the right, we can go down, we can go down,"
+        },
+        {
+            "start": 95.16,
+            "end": 97.08,
+            "text": " we cannot allow diagonal movements."
+        },
+        {
+            "start": 97.08,
+            "end": 102.24,
+            "text": " So, in these four directions, we can go and see how many paths exist from our starting cell."
+        },
+        {
+            "start": 102.24,
+            "end": 105.03999999999999,
+            "text": " Now, in the question, there are two additional conditions."
+        },
+        {
+            "start": 105.03999999999999,
+            "end": 109.4,
+            "text": " First of all, we cannot go to the zero cell."
+        },
+        {
+            "start": 109.44000000000001,
+            "end": 113.08000000000001,
+            "text": " Let us suppose if this is our zero cell, if we stand here,"
+        },
+        {
+            "start": 113.08000000000001,
+            "end": 116.4,
+            "text": " then we cannot go to the right movement and go to the zero cell."
+        },
+        {
+            "start": 116.4,
+            "end": 121.0,
+            "text": " And in fact, if we go to the right, then there is no movement allowed further ahead of the cell."
+        },
+        {
+            "start": 121.0,
+            "end": 125.80000000000001,
+            "text": " That is, we cannot go through the zero cell and there is no path."
+        },
+        {
+            "start": 125.80000000000001,
+            "end": 129.72,
+            "text": " Second condition allowed is that in one particular path,"
+        },
+        {
+            "start": 129.72,
+            "end": 133.84,
+            "text": " we will visit one cell once."
+        },
+        {
+            "start": 133.84,
+            "end": 139.20000000000002,
+            "text": " Which means that we are going to the loop and travelling in the same cell twice."
+        },
+        {
+            "start": 139.2,
+            "end": 144.79999999999998,
+            "text": " In this way, we have to find the exact paths that exist to move from the starting to this ending cell."
+        },
+        {
+            "start": 144.79999999999998,
+            "end": 146.6,
+            "text": " Now, let's look at our paths."
+        },
+        {
+            "start": 146.6,
+            "end": 151.39999999999998,
+            "text": " First of all, the paths that exist, we will start from this starting cell."
+        },
+        {
+            "start": 151.39999999999998,
+            "end": 155.39999999999998,
+            "text": " Here, we can go in the down direction, let us keep writing our path."
+        },
+        {
+            "start": 155.39999999999998,
+            "end": 158.6,
+            "text": " We can go down, then we can go down once more."
+        },
+        {
+            "start": 158.6,
+            "end": 162.6,
+            "text": " Then we will go right, we can go down once more, we can go right,"
+        },
+        {
+            "start": 162.6,
+            "end": 164.6,
+            "text": " we can go down once more and one more right."
+        },
+        {
+            "start": 164.6,
+            "end": 168.0,
+            "text": " So, in this way, our first path that exists."
+        },
+        {
+            "start": 168.0,
+            "end": 171.6,
+            "text": " The second path that exists, we can go down once more."
+        },
+        {
+            "start": 171.6,
+            "end": 173.6,
+            "text": " This time, we can go right."
+        },
+        {
+            "start": 173.6,
+            "end": 177.6,
+            "text": " Then we can go down once more, we can go down once more."
+        },
+        {
+            "start": 177.6,
+            "end": 181.0,
+            "text": " Then again, one more right and the last right."
+        },
+        {
+            "start": 181.0,
+            "end": 183.2,
+            "text": " This is the second path that exists."
+        },
+        {
+            "start": 183.2,
+            "end": 187.0,
+            "text": " So, basically, we have two answers to this question."
+        },
+        {
+            "start": 187.0,
+            "end": 192.6,
+            "text": " Both of these answers have to be stored in a string form and returned to their function."
+        },
+        {
+            "start": 192.6,
+            "end": 197.0,
+            "text": " So, basically, all the directions that are left and right,"
+        },
+        {
+            "start": 197.0,
+            "end": 200.8,
+            "text": " they have to be stored in their final answer like the characters."
+        },
+        {
+            "start": 200.8,
+            "end": 204.6,
+            "text": " So, we have to follow this question exactly to our approach."
+        },
+        {
+            "start": 204.6,
+            "end": 207.6,
+            "text": " Basically, we will use the recursion within the approach,"
+        },
+        {
+            "start": 207.6,
+            "end": 211.8,
+            "text": " we will use the recursion because we want to explore all the paths"
+        },
+        {
+            "start": 211.8,
+            "end": 215.0,
+            "text": " that exist in the ending cell by starting from the end."
+        },
+        {
+            "start": 215.0,
+            "end": 217.0,
+            "text": " Whenever we have questions like this,"
+        },
+        {
+            "start": 217.0,
+            "end": 220.0,
+            "text": " where we have to remove all the possible combinations,"
+        },
+        {
+            "start": 220.0,
+            "end": 222.8,
+            "text": " remove all the possible answers, remove all the possible paths,"
+        },
+        {
+            "start": 222.8,
+            "end": 225.0,
+            "text": " we will prefer the recursion there."
+        },
+        {
+            "start": 225.0,
+            "end": 227.4,
+            "text": " This is the same thing that we saw in the end queens' question."
+        },
+        {
+            "start": 227.4,
+            "end": 229.8,
+            "text": " We saw in the last lecture, we saw in the end of the solver."
+        },
+        {
+            "start": 229.8,
+            "end": 233.2,
+            "text": " Basically, when we want to explore all the possible answers,"
+        },
+        {
+            "start": 233.2,
+            "end": 236.4,
+            "text": " then recursion is a very popular solution."
+        },
+        {
+            "start": 236.4,
+            "end": 240.0,
+            "text": " Now, we will use recursion to solve our questions."
+        },
+        {
+            "start": 240.0,
+            "end": 243.0,
+            "text": " Basically, this method is given to us by matrix,"
+        },
+        {
+            "start": 243.0,
+            "end": 246.6,
+            "text": " which is that we have the starting cell and the ending cell."
+        },
+        {
+            "start": 246.6,
+            "end": 249.6,
+            "text": " Now, once we see that we have to go exactly the way we want to go."
+        },
+        {
+            "start": 249.6,
+            "end": 252.0,
+            "text": " We know that we have to go exactly the way we want to go."
+        },
+        {
+            "start": 252.0,
+            "end": 254.4,
+            "text": " From there, we have to remove all the possible paths."
+        },
+        {
+            "start": 254.4,
+            "end": 256.8,
+            "text": " All the possible paths are meant to be that"
+        },
+        {
+            "start": 256.8,
+            "end": 260.2,
+            "text": " the four directions left, right, up and down."
+        },
+        {
+            "start": 260.2,
+            "end": 263.8,
+            "text": " In these four directions, we will try to travel our cells."
+        },
+        {
+            "start": 263.8,
+            "end": 266.8,
+            "text": " So, if we are standing on an arbitrary position,"
+        },
+        {
+            "start": 266.8,
+            "end": 272.8,
+            "text": " let's suppose we are standing on this cell and standing on the R and C column in this cell."
+        },
+        {
+            "start": 272.8,
+            "end": 275.3,
+            "text": " So, if we want to go now,"
+        },
+        {
+            "start": 275.3,
+            "end": 277.6,
+            "text": " what does it mean to go now?"
+        },
+        {
+            "start": 277.6,
+            "end": 280.2,
+            "text": " We are trying to go on our previous row."
+        },
+        {
+            "start": 280.3,
+            "end": 284.4,
+            "text": " So, basically, if we are standing on an arbitrary position,"
+        },
+        {
+            "start": 284.4,
+            "end": 287.4,
+            "text": " we are standing on an arbitrary position,"
+        },
+        {
+            "start": 287.4,
+            "end": 289.59999999999997,
+            "text": " because we track the cell from row and column."
+        },
+        {
+            "start": 289.59999999999997,
+            "end": 294.4,
+            "text": " That means, we are trying to move to cell number R minus 1 comma C."
+        },
+        {
+            "start": 294.4,
+            "end": 296.8,
+            "text": " Downward is the direction of the direction,"
+        },
+        {
+            "start": 296.8,
+            "end": 299.2,
+            "text": " which is always called as row plus 1."
+        },
+        {
+            "start": 299.2,
+            "end": 303.4,
+            "text": " So, downward is the direction of the direction of the direction,"
+        },
+        {
+            "start": 303.4,
+            "end": 308.2,
+            "text": " which means, we are trying to shift the next column."
+        },
+        {
+            "start": 308.3,
+            "end": 310.9,
+            "text": " Like, if we want to go on this cell and go on our right,"
+        },
+        {
+            "start": 310.9,
+            "end": 311.9,
+            "text": " then what we are trying to do,"
+        },
+        {
+            "start": 311.9,
+            "end": 315.4,
+            "text": " we are trying to increase the column number within the same row."
+        },
+        {
+            "start": 315.4,
+            "end": 318.4,
+            "text": " So, the right is the same row,"
+        },
+        {
+            "start": 318.4,
+            "end": 320.9,
+            "text": " we are going on C plus 1 and similarly,"
+        },
+        {
+            "start": 320.9,
+            "end": 322.4,
+            "text": " left is the same row,"
+        },
+        {
+            "start": 322.4,
+            "end": 326.2,
+            "text": " which means, we are going on R comma C minus 1."
+        },
+        {
+            "start": 326.2,
+            "end": 330.0,
+            "text": " So, we have to take these four choices,"
+        },
+        {
+            "start": 330.0,
+            "end": 332.3,
+            "text": " that is, we have to move in four different directions."
+        },
+        {
+            "start": 332.3,
+            "end": 336.7,
+            "text": " Now, let's forget that the boundary of matrix exists."
+        },
+        {
+            "start": 336.8,
+            "end": 340.0,
+            "text": " Because, definitely, we cannot move out of this boundary"
+        },
+        {
+            "start": 340.0,
+            "end": 341.3,
+            "text": " to reach the ending cell."
+        },
+        {
+            "start": 341.3,
+            "end": 344.09999999999997,
+            "text": " We have to move in the direction of the boundary,"
+        },
+        {
+            "start": 344.09999999999997,
+            "end": 345.7,
+            "text": " but now, we forget."
+        },
+        {
+            "start": 345.7,
+            "end": 348.59999999999997,
+            "text": " Now, we forget that we exist some rules"
+        },
+        {
+            "start": 348.59999999999997,
+            "end": 350.59999999999997,
+            "text": " that we cannot go on the right,"
+        },
+        {
+            "start": 350.59999999999997,
+            "end": 352.0,
+            "text": " or we can go on the right,"
+        },
+        {
+            "start": 352.0,
+            "end": 354.2,
+            "text": " and forget the condition of this way."
+        },
+        {
+            "start": 354.2,
+            "end": 356.5,
+            "text": " So, basically, if all these conditions are set,"
+        },
+        {
+            "start": 356.5,
+            "end": 360.09999999999997,
+            "text": " then we have to have four different directions of each cell,"
+        },
+        {
+            "start": 360.09999999999997,
+            "end": 363.3,
+            "text": " that we can move in these four different directions."
+        },
+        {
+            "start": 363.3,
+            "end": 365.4,
+            "text": " So, if we imagine a recursive function,"
+        },
+        {
+            "start": 365.5,
+            "end": 367.7,
+            "text": " where we have to take all the possible paths,"
+        },
+        {
+            "start": 367.7,
+            "end": 369.7,
+            "text": " which are taken from this cell to this cell,"
+        },
+        {
+            "start": 369.7,
+            "end": 371.7,
+            "text": " when we have not got the boundary condition,"
+        },
+        {
+            "start": 371.7,
+            "end": 373.79999999999995,
+            "text": " when we have no condition of E0,"
+        },
+        {
+            "start": 373.79999999999995,
+            "end": 376.5,
+            "text": " then, in that case, how will we write that recursive function?"
+        },
+        {
+            "start": 376.5,
+            "end": 379.29999999999995,
+            "text": " Basically, we should first know the recursive function"
+        },
+        {
+            "start": 379.29999999999995,
+            "end": 381.59999999999997,
+            "text": " to write the recursive function."
+        },
+        {
+            "start": 381.59999999999997,
+            "end": 383.59999999999997,
+            "text": " How will we know the recursive function?"
+        },
+        {
+            "start": 383.59999999999997,
+            "end": 386.5,
+            "text": " We should know the row and column of that cell."
+        },
+        {
+            "start": 386.5,
+            "end": 388.7,
+            "text": " So, the recursive function that we will write,"
+        },
+        {
+            "start": 388.7,
+            "end": 390.9,
+            "text": " let's call it get answer,"
+        },
+        {
+            "start": 390.9,
+            "end": 392.09999999999997,
+            "text": " is get answer function,"
+        },
+        {
+            "start": 392.20000000000005,
+            "end": 394.20000000000005,
+            "text": " and then we have to have matrix,"
+        },
+        {
+            "start": 394.20000000000005,
+            "end": 395.70000000000005,
+            "text": " which is a 2D vector."
+        },
+        {
+            "start": 395.70000000000005,
+            "end": 398.70000000000005,
+            "text": " Along with that, we have to have a current row,"
+        },
+        {
+            "start": 398.70000000000005,
+            "end": 400.70000000000005,
+            "text": " and a current column should be there,"
+        },
+        {
+            "start": 400.70000000000005,
+            "end": 403.20000000000005,
+            "text": " so, there are two things that we always need."
+        },
+        {
+            "start": 403.20000000000005,
+            "end": 404.70000000000005,
+            "text": " Because, we will tell you that"
+        },
+        {
+            "start": 404.70000000000005,
+            "end": 406.70000000000005,
+            "text": " we are now standing on the cell."
+        },
+        {
+            "start": 406.70000000000005,
+            "end": 408.90000000000003,
+            "text": " Now, we know that we can take all the cell"
+        },
+        {
+            "start": 408.90000000000003,
+            "end": 411.70000000000005,
+            "text": " and take these four different choices."
+        },
+        {
+            "start": 411.70000000000005,
+            "end": 413.70000000000005,
+            "text": " The recursive function that we have to take in the choice,"
+        },
+        {
+            "start": 413.70000000000005,
+            "end": 415.1,
+            "text": " is that we will write a call,"
+        },
+        {
+            "start": 415.1,
+            "end": 416.90000000000003,
+            "text": " which we will go in the upward direction,"
+        },
+        {
+            "start": 416.90000000000003,
+            "end": 418.70000000000005,
+            "text": " and we will write a call,"
+        },
+        {
+            "start": 418.70000000000005,
+            "end": 421.70000000000005,
+            "text": " and similarly, we are going to have four different calls,"
+        },
+        {
+            "start": 421.8,
+            "end": 423.8,
+            "text": " for four different choices."
+        },
+        {
+            "start": 423.8,
+            "end": 426.59999999999997,
+            "text": " We will always start with 0,0."
+        },
+        {
+            "start": 426.59999999999997,
+            "end": 428.59999999999997,
+            "text": " So, in the beginning, our value of R is also important,"
+        },
+        {
+            "start": 428.59999999999997,
+            "end": 430.59999999999997,
+            "text": " and our column value is also important."
+        },
+        {
+            "start": 430.59999999999997,
+            "end": 431.9,
+            "text": " Now, standing here,"
+        },
+        {
+            "start": 431.9,
+            "end": 435.09999999999997,
+            "text": " we can take four different choices on this cell."
+        },
+        {
+            "start": 435.09999999999997,
+            "end": 436.09999999999997,
+            "text": " We can go to the bottom,"
+        },
+        {
+            "start": 436.09999999999997,
+            "end": 436.9,
+            "text": " we can go to the right,"
+        },
+        {
+            "start": 436.9,
+            "end": 437.59999999999997,
+            "text": " we can go to the top,"
+        },
+        {
+            "start": 437.59999999999997,
+            "end": 438.4,
+            "text": " we can go to the left,"
+        },
+        {
+            "start": 438.4,
+            "end": 439.4,
+            "text": " because we are not thinking about the number of the boundary,"
+        },
+        {
+            "start": 439.4,
+            "end": 441.5,
+            "text": " we are not thinking about the number of the boundary."
+        },
+        {
+            "start": 441.5,
+            "end": 442.3,
+            "text": " So, from here,"
+        },
+        {
+            "start": 442.3,
+            "end": 445.09999999999997,
+            "text": " four different choices are the meaning of taking,"
+        },
+        {
+            "start": 445.09999999999997,
+            "end": 446.4,
+            "text": " that basically, first choice,"
+        },
+        {
+            "start": 446.4,
+            "end": 447.7,
+            "text": " which we are going down,"
+        },
+        {
+            "start": 447.7,
+            "end": 450.4,
+            "text": " we are going to R plus 1 comma C,"
+        },
+        {
+            "start": 450.4,
+            "end": 452.0,
+            "text": " second choice, which we are going to,"
+        },
+        {
+            "start": 452.0,
+            "end": 455.09999999999997,
+            "text": " we are trying to go to R comma C plus 1,"
+        },
+        {
+            "start": 455.09999999999997,
+            "end": 456.59999999999997,
+            "text": " third choice, which we are going to,"
+        },
+        {
+            "start": 456.59999999999997,
+            "end": 458.29999999999995,
+            "text": " R comma C minus 1,"
+        },
+        {
+            "start": 458.29999999999995,
+            "end": 460.0,
+            "text": " fourth choice, which we are going up,"
+        },
+        {
+            "start": 460.0,
+            "end": 462.2,
+            "text": " that is equal to R minus 1 comma C."
+        },
+        {
+            "start": 462.2,
+            "end": 464.4,
+            "text": " So, we will put these four different calls"
+        },
+        {
+            "start": 464.4,
+            "end": 466.0,
+            "text": " from our recursive function,"
+        },
+        {
+            "start": 466.0,
+            "end": 468.7,
+            "text": " which we will form in our recursion,"
+        },
+        {
+            "start": 468.7,
+            "end": 472.0,
+            "text": " this is basically a representation of two levels of the recursion."
+        },
+        {
+            "start": 472.0,
+            "end": 472.79999999999995,
+            "text": " So, from here,"
+        },
+        {
+            "start": 472.79999999999995,
+            "end": 474.59999999999997,
+            "text": " we will take four choices,"
+        },
+        {
+            "start": 474.59999999999997,
+            "end": 476.79999999999995,
+            "text": " that we will put our get answer function"
+        },
+        {
+            "start": 476.79999999999995,
+            "end": 478.29999999999995,
+            "text": " in four times call,"
+        },
+        {
+            "start": 478.3,
+            "end": 480.40000000000003,
+            "text": " first of all, we are going to get down call,"
+        },
+        {
+            "start": 480.40000000000003,
+            "end": 481.90000000000003,
+            "text": " this is my down call,"
+        },
+        {
+            "start": 481.90000000000003,
+            "end": 483.2,
+            "text": " this is my up call,"
+        },
+        {
+            "start": 483.2,
+            "end": 484.40000000000003,
+            "text": " this is my left call,"
+        },
+        {
+            "start": 484.40000000000003,
+            "end": 486.2,
+            "text": " and this is my right call."
+        },
+        {
+            "start": 486.2,
+            "end": 488.40000000000003,
+            "text": " So, we will pass the get answer in matrix,"
+        },
+        {
+            "start": 488.40000000000003,
+            "end": 491.3,
+            "text": " down to R plus 1 and call them."
+        },
+        {
+            "start": 491.3,
+            "end": 494.7,
+            "text": " Similarly, we will pass the get answer in matrix,"
+        },
+        {
+            "start": 494.7,
+            "end": 497.40000000000003,
+            "text": " for now, R minus 1 and call them,"
+        },
+        {
+            "start": 497.40000000000003,
+            "end": 500.7,
+            "text": " we will call the get answer in left to R matrix,"
+        },
+        {
+            "start": 500.7,
+            "end": 501.5,
+            "text": " left to R,"
+        },
+        {
+            "start": 501.5,
+            "end": 503.8,
+            "text": " same R, but C minus 1,"
+        },
+        {
+            "start": 503.8,
+            "end": 505.5,
+            "text": " and right to go,"
+        },
+        {
+            "start": 505.5,
+            "end": 507.2,
+            "text": " matrix call will go to R,"
+        },
+        {
+            "start": 507.2,
+            "end": 508.3,
+            "text": " right, same R,"
+        },
+        {
+            "start": 508.3,
+            "end": 509.7,
+            "text": " but call them plus 1."
+        },
+        {
+            "start": 509.7,
+            "end": 510.9,
+            "text": " So, these four calls,"
+        },
+        {
+            "start": 510.9,
+            "end": 512.3,
+            "text": " which we will put in recursively,"
+        },
+        {
+            "start": 512.3,
+            "end": 514.2,
+            "text": " take four different choices."
+        },
+        {
+            "start": 514.2,
+            "end": 518.1,
+            "text": " So, we defined that we will do exactly what we will do."
+        },
+        {
+            "start": 518.1,
+            "end": 520.1,
+            "text": " Now, we focus on our conditions,"
+        },
+        {
+            "start": 520.1,
+            "end": 523.0,
+            "text": " because what will be the recursion of the recursion calls?"
+        },
+        {
+            "start": 523.0,
+            "end": 524.7,
+            "text": " In charge of the recursion calls,"
+        },
+        {
+            "start": 524.7,
+            "end": 527.9,
+            "text": " we are going to start with Rho 0 and call them 0."
+        },
+        {
+            "start": 527.9,
+            "end": 528.7,
+            "text": " So, in this way,"
+        },
+        {
+            "start": 528.7,
+            "end": 530.3,
+            "text": " our recursion tree,"
+        },
+        {
+            "start": 530.3,
+            "end": 532.5,
+            "text": " which will form start."
+        },
+        {
+            "start": 532.5,
+            "end": 533.7,
+            "text": " Now, here,"
+        },
+        {
+            "start": 533.7,
+            "end": 534.5,
+            "text": " definitely,"
+        },
+        {
+            "start": 534.5,
+            "end": 536.8,
+            "text": " we will start with R,"
+        },
+        {
+            "start": 536.9,
+            "end": 538.9,
+            "text": " and we will start with C,"
+        },
+        {
+            "start": 538.9,
+            "end": 540.9,
+            "text": " which we will initialize,"
+        },
+        {
+            "start": 540.9,
+            "end": 542.9,
+            "text": " we will start with C,"
+        },
+        {
+            "start": 542.9,
+            "end": 544.9,
+            "text": " which we will initialize with R,"
+        },
+        {
+            "start": 544.9,
+            "end": 546.9,
+            "text": " so, here we have called this call,"
+        },
+        {
+            "start": 546.9,
+            "end": 548.6999999999999,
+            "text": " we will start with C,"
+        },
+        {
+            "start": 548.6999999999999,
+            "end": 550.6999999999999,
+            "text": " if we start with C,"
+        },
+        {
+            "start": 550.6999999999999,
+            "end": 551.6999999999999,
+            "text": " let's suppose,"
+        },
+        {
+            "start": 551.6999999999999,
+            "end": 553.6999999999999,
+            "text": " first, we go down in the direction,"
+        },
+        {
+            "start": 553.6999999999999,
+            "end": 555.6999999999999,
+            "text": " then we have to make another one,"
+        },
+        {
+            "start": 555.6999999999999,
+            "end": 557.6999999999999,
+            "text": " another one is made,"
+        },
+        {
+            "start": 557.6999999999999,
+            "end": 559.6999999999999,
+            "text": " then we can take the same choices,"
+        },
+        {
+            "start": 559.6999999999999,
+            "end": 560.6999999999999,
+            "text": " we will go down,"
+        },
+        {
+            "start": 560.6999999999999,
+            "end": 561.6999999999999,
+            "text": " left, right,"
+        },
+        {
+            "start": 561.6999999999999,
+            "end": 563.6999999999999,
+            "text": " we can take all the choices,"
+        },
+        {
+            "start": 563.6999999999999,
+            "end": 566.6999999999999,
+            "text": " then we can work in the same manner,"
+        },
+        {
+            "start": 566.7,
+            "end": 568.7,
+            "text": " we see in which we are going in the right direction."
+        },
+        {
+            "start": 568.7,
+            "end": 569.7,
+            "text": " From here,"
+        },
+        {
+            "start": 569.7,
+            "end": 571.7,
+            "text": " if we go to the right direction,"
+        },
+        {
+            "start": 571.7,
+            "end": 573.7,
+            "text": " then what we are trying to do,"
+        },
+        {
+            "start": 573.7,
+            "end": 574.7,
+            "text": " what we have here,"
+        },
+        {
+            "start": 574.7,
+            "end": 575.7,
+            "text": " we have to do here,"
+        },
+        {
+            "start": 575.7,
+            "end": 577.7,
+            "text": " as we have hit the zero,"
+        },
+        {
+            "start": 577.7,
+            "end": 579.7,
+            "text": " according to the question conditions,"
+        },
+        {
+            "start": 579.7,
+            "end": 581.7,
+            "text": " we cannot go further in this cell,"
+        },
+        {
+            "start": 581.7,
+            "end": 582.7,
+            "text": " that is,"
+        },
+        {
+            "start": 582.7,
+            "end": 584.7,
+            "text": " as we come to the right direction in this cell,"
+        },
+        {
+            "start": 584.7,
+            "end": 586.7,
+            "text": " we cannot go further in this cell,"
+        },
+        {
+            "start": 586.7,
+            "end": 587.7,
+            "text": " that is,"
+        },
+        {
+            "start": 587.7,
+            "end": 589.7,
+            "text": " we have to return from here,"
+        },
+        {
+            "start": 589.7,
+            "end": 590.7,
+            "text": " and interestingly,"
+        },
+        {
+            "start": 590.7,
+            "end": 592.7,
+            "text": " if we start with this question,"
+        },
+        {
+            "start": 592.7,
+            "end": 593.7,
+            "text": " we can start with C,"
+        },
+        {
+            "start": 593.7,
+            "end": 595.7,
+            "text": " which is absolutely possible,"
+        },
+        {
+            "start": 595.7,
+            "end": 597.7,
+            "text": " then no answer does not exist in this question,"
+        },
+        {
+            "start": 597.7,
+            "end": 599.7,
+            "text": " because as we come here,"
+        },
+        {
+            "start": 599.7,
+            "end": 601.7,
+            "text": " we know that there is a value of zero,"
+        },
+        {
+            "start": 601.7,
+            "end": 603.7,
+            "text": " as we come back from here,"
+        },
+        {
+            "start": 603.7,
+            "end": 605.7,
+            "text": " and return from here,"
+        },
+        {
+            "start": 605.7,
+            "end": 606.7,
+            "text": " in that case, there is no solution,"
+        },
+        {
+            "start": 606.7,
+            "end": 608.7,
+            "text": " and if we come back from any path"
+        },
+        {
+            "start": 608.7,
+            "end": 610.7,
+            "text": " to any ending cell,"
+        },
+        {
+            "start": 610.7,
+            "end": 612.7,
+            "text": " then we come back from any path,"
+        },
+        {
+            "start": 612.7,
+            "end": 614.7,
+            "text": " and we get zero,"
+        },
+        {
+            "start": 614.7,
+            "end": 615.7,
+            "text": " we get zero,"
+        },
+        {
+            "start": 615.7,
+            "end": 616.7,
+            "text": " that is,"
+        },
+        {
+            "start": 616.7,
+            "end": 618.7,
+            "text": " we cannot go back from here,"
+        },
+        {
+            "start": 618.7,
+            "end": 619.7,
+            "text": " so here,"
+        },
+        {
+            "start": 619.7,
+            "end": 621.7,
+            "text": " as we are trying to reach this cell,"
+        },
+        {
+            "start": 621.7,
+            "end": 623.7,
+            "text": " we come back from this cell"
+        },
+        {
+            "start": 623.7,
+            "end": 624.7,
+            "text": " and go back from here,"
+        },
+        {
+            "start": 624.7,
+            "end": 625.7,
+            "text": " because we cannot take action here,"
+        },
+        {
+            "start": 625.7,
+            "end": 626.7,
+            "text": " so basically,"
+        },
+        {
+            "start": 626.7,
+            "end": 627.7,
+            "text": " one possible,"
+        },
+        {
+            "start": 627.7,
+            "end": 629.7,
+            "text": " here, we are writing this case once again,"
+        },
+        {
+            "start": 629.7,
+            "end": 631.7,
+            "text": " first possible base,"
+        },
+        {
+            "start": 631.7,
+            "end": 632.7,
+            "text": " we will take this for example,"
+        },
+        {
+            "start": 632.7,
+            "end": 634.7,
+            "text": " that whenever matrix of rho,"
+        },
+        {
+            "start": 634.7,
+            "end": 636.7,
+            "text": " comma, column value is required,"
+        },
+        {
+            "start": 636.7,
+            "end": 637.7,
+            "text": " in that case, what we do,"
+        },
+        {
+            "start": 637.7,
+            "end": 638.7,
+            "text": " in that case,"
+        },
+        {
+            "start": 638.7,
+            "end": 639.7,
+            "text": " we simply return,"
+        },
+        {
+            "start": 639.7,
+            "end": 641.7,
+            "text": " so this is our only possible base case,"
+        },
+        {
+            "start": 641.7,
+            "end": 642.7,
+            "text": " in this case,"
+        },
+        {
+            "start": 642.7,
+            "end": 644.7,
+            "text": " we will handle it in this way,"
+        },
+        {
+            "start": 644.7,
+            "end": 645.7,
+            "text": " or we will track back,"
+        },
+        {
+            "start": 645.7,
+            "end": 646.7,
+            "text": " because here,"
+        },
+        {
+            "start": 646.7,
+            "end": 648.7,
+            "text": " we have hit our zero,"
+        },
+        {
+            "start": 648.7,
+            "end": 649.7,
+            "text": " now, once again,"
+        },
+        {
+            "start": 649.7,
+            "end": 650.7,
+            "text": " we consider the left one,"
+        },
+        {
+            "start": 650.7,
+            "end": 651.7,
+            "text": " let us suppose,"
+        },
+        {
+            "start": 651.7,
+            "end": 653.7,
+            "text": " we went from this cell to the left direction,"
+        },
+        {
+            "start": 653.7,
+            "end": 654.7,
+            "text": " in the left direction,"
+        },
+        {
+            "start": 654.7,
+            "end": 655.7,
+            "text": " zero, comma, zero,"
+        },
+        {
+            "start": 655.7,
+            "end": 656.7,
+            "text": " if we went from here,"
+        },
+        {
+            "start": 656.7,
+            "end": 658.7,
+            "text": " so basically, we are trying to go to zero,"
+        },
+        {
+            "start": 658.7,
+            "end": 659.7,
+            "text": " comma, minus one,"
+        },
+        {
+            "start": 659.7,
+            "end": 661.7,
+            "text": " so where we have the value of column,"
+        },
+        {
+            "start": 661.7,
+            "end": 662.7,
+            "text": " less than zero,"
+        },
+        {
+            "start": 662.7,
+            "end": 663.7,
+            "text": " that is, there is a invalid column,"
+        },
+        {
+            "start": 663.7,
+            "end": 665.7,
+            "text": " and where we have similarly,"
+        },
+        {
+            "start": 665.7,
+            "end": 666.7,
+            "text": " rho value,"
+        },
+        {
+            "start": 666.7,
+            "end": 668.7,
+            "text": " if we went from upwards direction,"
+        },
+        {
+            "start": 668.7,
+            "end": 670.7,
+            "text": " where rho value, minus one,"
+        },
+        {
+            "start": 670.7,
+            "end": 671.7,
+            "text": " comma, zero,"
+        },
+        {
+            "start": 671.7,
+            "end": 672.7,
+            "text": " which is less than zero,"
+        },
+        {
+            "start": 672.7,
+            "end": 673.7,
+            "text": " so we have the inner valid,"
+        },
+        {
+            "start": 673.7,
+            "end": 674.7,
+            "text": " inside,"
+        },
+        {
+            "start": 674.7,
+            "end": 675.7,
+            "text": " so whenever,"
+        },
+        {
+            "start": 675.7,
+            "end": 676.7,
+            "text": " second case,"
+        },
+        {
+            "start": 676.7,
+            "end": 677.7,
+            "text": " with base case,"
+        },
+        {
+            "start": 677.7,
+            "end": 678.7,
+            "text": " whenever we have the value of rho,"
+        },
+        {
+            "start": 678.7,
+            "end": 679.7,
+            "text": " less than zero,"
+        },
+        {
+            "start": 679.7,
+            "end": 680.7,
+            "text": " here,"
+        },
+        {
+            "start": 680.7,
+            "end": 681.7,
+            "text": " we have to go back,"
+        },
+        {
+            "start": 681.7,
+            "end": 682.7,
+            "text": " in that case,"
+        },
+        {
+            "start": 682.7,
+            "end": 683.7,
+            "text": " we have to go back,"
+        },
+        {
+            "start": 683.7,
+            "end": 684.7,
+            "text": " because this is the case,"
+        },
+        {
+            "start": 684.7,
+            "end": 685.7,
+            "text": " in which, we have left out"
+        },
+        {
+            "start": 685.7,
+            "end": 686.7,
+            "text": " the boundary of our matrix,"
+        },
+        {
+            "start": 686.7,
+            "end": 688.7,
+            "text": " in fact, there is a similar case,"
+        },
+        {
+            "start": 688.7,
+            "end": 689.7,
+            "text": " that exists,"
+        },
+        {
+            "start": 689.7,
+            "end": 690.7,
+            "text": " if we were on this cell,"
+        },
+        {
+            "start": 690.7,
+            "end": 691.7,
+            "text": " and here,"
+        },
+        {
+            "start": 691.7,
+            "end": 692.7,
+            "text": " we had the right choice,"
+        },
+        {
+            "start": 692.7,
+            "end": 693.7,
+            "text": " in that case,"
+        },
+        {
+            "start": 693.7,
+            "end": 694.7,
+            "text": " our column,"
+        },
+        {
+            "start": 694.7,
+            "end": 695.7,
+            "text": " was left out from our boundary,"
+        },
+        {
+            "start": 695.7,
+            "end": 697.7,
+            "text": " or if we were on this cell,"
+        },
+        {
+            "start": 697.7,
+            "end": 698.7,
+            "text": " and we had taken down the bottom,"
+        },
+        {
+            "start": 698.7,
+            "end": 699.7,
+            "text": " then,"
+        },
+        {
+            "start": 699.7,
+            "end": 702.7,
+            "text": " our rho was left out from our boundary,"
+        },
+        {
+            "start": 702.7,
+            "end": 703.7,
+            "text": " so,"
+        },
+        {
+            "start": 703.7,
+            "end": 704.7,
+            "text": " in the boundary condition,"
+        },
+        {
+            "start": 704.7,
+            "end": 705.7,
+            "text": " there is another condition,"
+        },
+        {
+            "start": 705.7,
+            "end": 706.7,
+            "text": " that,"
+        },
+        {
+            "start": 706.7,
+            "end": 707.7,
+            "text": " rho less than zero,"
+        },
+        {
+            "start": 707.7,
+            "end": 708.7,
+            "text": " or c less than zero,"
+        },
+        {
+            "start": 708.7,
+            "end": 711.7,
+            "text": " or if rho is greater than or equal to n,"
+        },
+        {
+            "start": 711.7,
+            "end": 712.7,
+            "text": " or c value,"
+        },
+        {
+            "start": 712.7,
+            "end": 714.7,
+            "text": " the value of the column is greater than or equal to n,"
+        },
+        {
+            "start": 714.7,
+            "end": 715.7,
+            "text": " these four cases,"
+        },
+        {
+            "start": 715.7,
+            "end": 717.7,
+            "text": " are the cases of our boundary condition,"
+        },
+        {
+            "start": 717.7,
+            "end": 718.7,
+            "text": " and from here,"
+        },
+        {
+            "start": 718.7,
+            "end": 719.7,
+            "text": " we have to go back,"
+        },
+        {
+            "start": 719.7,
+            "end": 720.7,
+            "text": " so,"
+        },
+        {
+            "start": 720.7,
+            "end": 721.7,
+            "text": " in the recursion,"
+        },
+        {
+            "start": 721.7,
+            "end": 722.7,
+            "text": " we will go back,"
+        },
+        {
+            "start": 722.7,
+            "end": 723.7,
+            "text": " and from here,"
+        },
+        {
+            "start": 723.7,
+            "end": 724.7,
+            "text": " we will go back,"
+        },
+        {
+            "start": 724.7,
+            "end": 725.7,
+            "text": " and from here,"
+        },
+        {
+            "start": 725.7,
+            "end": 727.7,
+            "text": " so, this is the only valid path,"
+        },
+        {
+            "start": 727.7,
+            "end": 729.7,
+            "text": " which exists within the recursion tree,"
+        },
+        {
+            "start": 729.7,
+            "end": 730.7,
+            "text": " now,"
+        },
+        {
+            "start": 730.7,
+            "end": 731.7,
+            "text": " in this path,"
+        },
+        {
+            "start": 731.7,
+            "end": 732.7,
+            "text": " we will go down,"
+        },
+        {
+            "start": 732.7,
+            "end": 733.7,
+            "text": " in the directions,"
+        },
+        {
+            "start": 733.7,
+            "end": 734.7,
+            "text": " we will go down,"
+        },
+        {
+            "start": 734.7,
+            "end": 735.7,
+            "text": " eventually,"
+        },
+        {
+            "start": 735.7,
+            "end": 736.7,
+            "text": " there will come a point,"
+        },
+        {
+            "start": 736.7,
+            "end": 737.7,
+            "text": " through this path,"
+        },
+        {
+            "start": 737.7,
+            "end": 738.7,
+            "text": " where,"
+        },
+        {
+            "start": 738.7,
+            "end": 739.7,
+            "text": " when we reach here,"
+        },
+        {
+            "start": 739.7,
+            "end": 740.7,
+            "text": " then,"
+        },
+        {
+            "start": 740.7,
+            "end": 742.7,
+            "text": " if we reach n minus 1,"
+        },
+        {
+            "start": 742.7,
+            "end": 743.7,
+            "text": " n minus 1,"
+        },
+        {
+            "start": 743.7,
+            "end": 744.7,
+            "text": " and reach the cell,"
+        },
+        {
+            "start": 744.7,
+            "end": 745.7,
+            "text": " then,"
+        },
+        {
+            "start": 745.7,
+            "end": 746.7,
+            "text": " we got our answer here,"
+        },
+        {
+            "start": 746.7,
+            "end": 747.7,
+            "text": " we got the answer,"
+        },
+        {
+            "start": 747.7,
+            "end": 748.7,
+            "text": " then, we will find a path,"
+        },
+        {
+            "start": 748.7,
+            "end": 749.7,
+            "text": " basically,"
+        },
+        {
+            "start": 749.7,
+            "end": 750.7,
+            "text": " we will track the path,"
+        },
+        {
+            "start": 750.7,
+            "end": 752.7,
+            "text": " that we are going in the downward direction,"
+        },
+        {
+            "start": 752.7,
+            "end": 753.7,
+            "text": " or,"
+        },
+        {
+            "start": 753.7,
+            "end": 754.7,
+            "text": " we are going in the right direction,"
+        },
+        {
+            "start": 754.7,
+            "end": 755.7,
+            "text": " which direction we are going in,"
+        },
+        {
+            "start": 755.7,
+            "end": 756.7,
+            "text": " then,"
+        },
+        {
+            "start": 756.7,
+            "end": 757.7,
+            "text": " we will find the path,"
+        },
+        {
+            "start": 757.7,
+            "end": 758.7,
+            "text": " we can add the answer,"
+        },
+        {
+            "start": 758.7,
+            "end": 759.7,
+            "text": " now,"
+        },
+        {
+            "start": 759.7,
+            "end": 760.7,
+            "text": " what is the answer?"
+        },
+        {
+            "start": 760.7,
+            "end": 761.7,
+            "text": " we will basically"
+        },
+        {
+            "start": 761.7,
+            "end": 762.7,
+            "text": " store the path,"
+        },
+        {
+            "start": 762.7,
+            "end": 763.7,
+            "text": " in the form of a string,"
+        },
+        {
+            "start": 763.7,
+            "end": 764.7,
+            "text": " or,"
+        },
+        {
+            "start": 764.7,
+            "end": 765.7,
+            "text": " I already know,"
+        },
+        {
+            "start": 765.7,
+            "end": 766.7,
+            "text": " then,"
+        },
+        {
+            "start": 766.7,
+            "end": 767.7,
+            "text": " we will make a symbol,"
+        },
+        {
+            "start": 767.7,
+            "end": 768.7,
+            "text": " which,"
+        },
+        {
+            "start": 768.7,
+            "end": 769.7,
+            "text": " is going to be our vector of string,"
+        },
+        {
+            "start": 769.7,
+            "end": 770.7,
+            "text": " which will be the answer,"
+        },
+        {
+            "start": 770.7,
+            "end": 771.7,
+            "text": " that will be the answer,"
+        },
+        {
+            "start": 771.7,
+            "end": 772.7,
+            "text": " then,"
+        },
+        {
+            "start": 772.7,
+            "end": 773.7,
+            "text": " we have to make the recursive function,"
+        },
+        {
+            "start": 773.7,
+            "end": 774.7,
+            "text": " let us,"
+        },
+        {
+            "start": 774.7,
+            "end": 775.7,
+            "text": " bring this here,"
+        },
+        {
+            "start": 775.7,
+            "end": 776.7,
+            "text": " we will type the function,"
+        },
+        {
+            "start": 776.7,
+            "end": 777.7,
+            "text": " because,"
+        },
+        {
+            "start": 777.7,
+            "end": 778.7,
+            "text": " we do not need to return,"
+        },
+        {
+            "start": 778.7,
+            "end": 779.7,
+            "text": " and here,"
+        },
+        {
+            "start": 779.7,
+            "end": 780.7,
+            "text": " we will answer the answer,"
+        },
+        {
+            "start": 780.7,
+            "end": 781.7,
+            "text": " which will be the answer,"
+        },
+        {
+            "start": 781.7,
+            "end": 782.7,
+            "text": " which will be the answer,"
+        },
+        {
+            "start": 782.7,
+            "end": 783.7,
+            "text": " and,"
+        },
+        {
+            "start": 783.7,
+            "end": 784.7,
+            "text": " we are going to pass,"
+        },
+        {
+            "start": 784.7,
+            "end": 785.7,
+            "text": " a string path,"
+        },
+        {
+            "start": 785.7,
+            "end": 787.7,
+            "text": " the string path"
+        },
+        {
+            "start": 787.7,
+            "end": 788.7,
+            "text": " means,"
+        },
+        {
+            "start": 788.7,
+            "end": 789.7,
+            "text": " we will track the path in which,"
+        },
+        {
+            "start": 789.7,
+            "end": 790.7,
+            "text": " we will track the path,"
+        },
+        {
+            "start": 790.7,
+            "end": 791.7,
+            "text": " so,"
+        },
+        {
+            "start": 791.7,
+            "end": 792.7,
+            "text": " basically,"
+        },
+        {
+            "start": 792.7,
+            "end": 793.7,
+            "text": " whenever,"
+        },
+        {
+            "start": 793.7,
+            "end": 794.7,
+            "text": " we move in the downward direction,"
+        },
+        {
+            "start": 794.7,
+            "end": 795.7,
+            "text": " we will have to add the answer,"
+        },
+        {
+            "start": 795.7,
+            "end": 796.7,
+            "text": " so,"
+        },
+        {
+            "start": 796.7,
+            "end": 797.7,
+            "text": " when we are applying these calls,"
+        },
+        {
+            "start": 797.7,
+            "end": 798.7,
+            "text": " we have to"
+        },
+        {
+            "start": 798.7,
+            "end": 799.7,
+            "text": " only answer our answer,"
+        },
+        {
+            "start": 799.7,
+            "end": 802.7,
+            "text": " we have to send the 4-E function calls in,"
+        },
+        {
+            "start": 802.7,
+            "end": 803.7,
+            "text": " plus,"
+        },
+        {
+            "start": 803.7,
+            "end": 804.7,
+            "text": " in 7,"
+        },
+        {
+            "start": 804.7,
+            "end": 805.7,
+            "text": " in the path,"
+        },
+        {
+            "start": 805.7,
+            "end": 806.7,
+            "text": " in the path,"
+        },
+        {
+            "start": 806.7,
+            "end": 807.7,
+            "text": " we will add down,"
+        },
+        {
+            "start": 807.7,
+            "end": 809.7,
+            "text": " similarly,"
+        },
+        {
+            "start": 809.7,
+            "end": 811.7,
+            "text": " in the path,"
+        },
+        {
+            "start": 811.7,
+            "end": 812.7,
+            "text": " we will add up,"
+        },
+        {
+            "start": 812.7,
+            "end": 813.7,
+            "text": " in the path,"
+        },
+        {
+            "start": 813.7,
+            "end": 814.7,
+            "text": " we will add up,"
+        },
+        {
+            "start": 814.7,
+            "end": 815.7,
+            "text": " in the path,"
+        },
+        {
+            "start": 815.7,
+            "end": 816.7,
+            "text": " we will add left,"
+        },
+        {
+            "start": 816.7,
+            "end": 818.7,
+            "text": " and in this path,"
+        },
+        {
+            "start": 818.7,
+            "end": 819.7,
+            "text": " we will add up,"
+        },
+        {
+            "start": 819.7,
+            "end": 820.7,
+            "text": " in the path,"
+        },
+        {
+            "start": 820.7,
+            "end": 821.7,
+            "text": " in this way,"
+        },
+        {
+            "start": 821.7,
+            "end": 823.7,
+            "text": " we will track the path in the path,"
+        },
+        {
+            "start": 823.7,
+            "end": 825.7,
+            "text": " جس کریں گے اور اس پาث کو TRACK کرتے رہیں گے."
+        },
+        {
+            "start": 825.7,
+            "end": 829.4000000000001,
+            "text": " اب جیسے ہم اس کندیشن پر پوج گے جب ہم اپنے last cell"
+        },
+        {
+            "start": 829.4000000000001,
+            "end": 831.9000000000001,
+            "text": " پر ہیں. last cell پر اگر ضروے اگس نہیں کرتا."
+        },
+        {
+            "start": 831.9000000000001,
+            "end": 834.5,
+            "text": " تو اس کے اس میں ہم simply ہماری پاس اگ بیس کے سٹ کرے گا"
+        },
+        {
+            "start": 834.5,
+            "end": 835.82,
+            "text": " کہ ہم یہاں پر پوج گے."
+        },
+        {
+            "start": 835.82,
+            "end": 837.3000000000001,
+            "text": " اگر ہمیں ہمیں our answer مل گیا."
+        },
+        {
+            "start": 837.3000000000001,
+            "end": 839.8000000000001,
+            "text": " اب answer کے اندر ابھی تک کا current path ھا دھا کر دے گے."
+        },
+        {
+            "start": 839.8000000000001,
+            "end": 842.0,
+            "text": " تو یہاں پر third base کے سمارے لیے ہوگا."
+        },
+        {
+            "start": 842.0,
+            "end": 844.8000000000001,
+            "text": " that if my r is equal to n minus 1"
+        },
+        {
+            "start": 844.8000000000001,
+            "end": 847.8000000000001,
+            "text": " and my c is equal to n minus 1"
+        },
+        {
+            "start": 847.9,
+            "end": 850.9,
+            "text": " تو اس کے اس میں ہم answer ke ender push back"
+        },
+        {
+            "start": 850.9,
+            "end": 854.9,
+            "text": " کر سکنے اپنے current path ھا and we are going to return from here."
+        },
+        {
+            "start": 854.9,
+            "end": 857.5999999999999,
+            "text": " تو یہ ہمارہ وہ case ہے جس میں ہمیں"
+        },
+        {
+            "start": 857.5999999999999,
+            "end": 860.3,
+            "text": " finally our answer جو ہے وہ calcally tooker"
+        },
+        {
+            "start": 860.3,
+            "end": 860.9,
+            "text": " مل جاتا ہے."
+        },
+        {
+            "start": 860.9,
+            "end": 863.0999999999999,
+            "text": " تو basically this is the majority logic"
+        },
+        {
+            "start": 863.0999999999999,
+            "end": 864.4,
+            "text": " جس کے اپر ہمارہ سوال بیسٹ ہے."
+        },
+        {
+            "start": 864.4,
+            "end": 866.66,
+            "text": " اب یہاں پر بھی ایک اور important base"
+        },
+        {
+            "start": 866.66,
+            "end": 867.5,
+            "text": " case ہے جو missing ہے."
+        },
+        {
+            "start": 867.5,
+            "end": 869.5999999999999,
+            "text": " پر سب سے پہلے ہم اپنے اتنے part"
+        },
+        {
+            "start": 869.5999999999999,
+            "end": 870.9,
+            "text": " کو code ke ender convert keredleethe"
+        },
+        {
+            "start": 870.9,
+            "end": 873.3,
+            "text": " and then we are going to talk about an important base case."
+        },
+        {
+            "start": 873.3,
+            "end": 874.9,
+            "text": " So in our code in the main function"
+        },
+        {
+            "start": 874.9,
+            "end": 876.4,
+            "text": " we have already created the matrix."
+        },
+        {
+            "start": 876.5,
+            "end": 878.5,
+            "text": " اس کے ساتھ میں we have already written the logic"
+        },
+        {
+            "start": 878.5,
+            "end": 880.5,
+            "text": " to print all of the answers that we are going to get."
+        },
+        {
+            "start": 880.5,
+            "end": 882.1,
+            "text": " اب ہماری پس یہ function given"
+        },
+        {
+            "start": 882.1,
+            "end": 883.1,
+            "text": " ہے which is called fine path."
+        },
+        {
+            "start": 883.1,
+            "end": 884.9,
+            "text": " fine path سے ہمیں return"
+        },
+        {
+            "start": 884.9,
+            "end": 886.1,
+            "text": " کرنا ہے ایک vector of string"
+        },
+        {
+            "start": 886.1,
+            "end": 887.4,
+            "text": " جو basically ہمارہ answer"
+        },
+        {
+            "start": 887.4,
+            "end": 888.6999999999999,
+            "text": " ہوگا اور اس function"
+        },
+        {
+            "start": 888.6999999999999,
+            "end": 890.5,
+            "text": " ke ender ہمیں صرف meetrix کو pass on kee"
+        },
+        {
+            "start": 890.5,
+            "end": 890.6,
+            "text": " ہے."
+        },
+        {
+            "start": 890.6,
+            "end": 891.68,
+            "text": " اب جبی سوال میں ہمیں"
+        },
+        {
+            "start": 891.68,
+            "end": 892.9,
+            "text": " اس تریکی کا function dya oute"
+        },
+        {
+            "start": 892.9,
+            "end": 894.6999999999999,
+            "text": " but we need to write a recursive function"
+        },
+        {
+            "start": 894.6999999999999,
+            "end": 896.5,
+            "text": " which has a lot of different parameters."
+        },
+        {
+            "start": 896.5,
+            "end": 898.0,
+            "text": " تو اس case میں اپنے recursive"
+        },
+        {
+            "start": 898.0,
+            "end": 898.8,
+            "text": " function کو ہمیں"
+        },
+        {
+            "start": 898.8,
+            "end": 900.4,
+            "text": " helper function kee dar elikreo de."
+        },
+        {
+            "start": 900.4,
+            "end": 901.72,
+            "text": " تو ہم اپنے لیے"
+        },
+        {
+            "start": 901.72,
+            "end": 903.4,
+            "text": " ایک helper functionil بناصکنے"
+        },
+        {
+            "start": 903.5,
+            "end": 904.5,
+            "text": " جس کے اندر ہم اپنے"
+        },
+        {
+            "start": 904.5,
+            "end": 906.5,
+            "text": " sare parameders ko pass on kee"
+        },
+        {
+            "start": 906.5,
+            "end": 907.5799999999999,
+            "text": " اور ہمارہ یہ جو"
+        },
+        {
+            "start": 907.5799999999999,
+            "end": 908.4399999999999,
+            "text": " fine path he"
+        },
+        {
+            "start": 908.4399999999999,
+            "end": 910.4,
+            "text": " یہ ہماری helper function ko call kare ga."
+        },
+        {
+            "start": 910.4,
+            "end": 911.98,
+            "text": " تو سب سے پہلے fine path kee"
+        },
+        {
+            "start": 911.98,
+            "end": 913.9,
+            "text": " اندر let us create answer."
+        },
+        {
+            "start": 913.9,
+            "end": 915.9,
+            "text": " ہماری پس یہ answer آگیا."
+        },
+        {
+            "start": 915.9,
+            "end": 918.4,
+            "text": " helper kee anadir we are going to pass our matrix."
+        },
+        {
+            "start": 918.4,
+            "end": 920.9,
+            "text": " Row and column zero zero se start karene."
+        },
+        {
+            "start": 920.9,
+            "end": 923.4,
+            "text": " Let's create a string called path"
+        },
+        {
+            "start": 923.4,
+            "end": 925.6999999999999,
+            "text": " and initialize it as an empty string."
+        },
+        {
+            "start": 925.6999999999999,
+            "end": 927.6999999999999,
+            "text": " مپنا path pass karene"
+        },
+        {
+            "start": 927.6999999999999,
+            "end": 929.5,
+            "text": " and up na answer pass karene."
+        },
+        {
+            "start": 929.5,
+            "end": 931.9,
+            "text": " یہی سارے parameders nginkom ni pseudo code mi liqhei."
+        },
+        {
+            "start": 932.0,
+            "end": 934.9,
+            "text": " Let's write the same parameters in our helper function."
+        },
+        {
+            "start": 934.9,
+            "end": 936.6999999999999,
+            "text": " ماری پس ہماری matrix آجائیگی"
+        },
+        {
+            "start": 936.6999999999999,
+            "end": 938.6,
+            "text": " we get row column."
+        },
+        {
+            "start": 938.6,
+            "end": 941.6,
+            "text": " اس کے ساتھ میں we will get a string called path"
+        },
+        {
+            "start": 941.6,
+            "end": 945.9,
+            "text": " and our vector of string called answer."
+        },
+        {
+            "start": 945.9,
+            "end": 947.3,
+            "text": " اسے ہم بائے reference pass karene."
+        },
+        {
+            "start": 947.3,
+            "end": 949.3,
+            "text": " بیکوز the strings that we are going to store here"
+        },
+        {
+            "start": 949.3,
+            "end": 951.1,
+            "text": " we need them in the calling function."
+        },
+        {
+            "start": 951.1,
+            "end": 953.3,
+            "text": " اب یہاں پر اس функشن کو ہم call karene."
+        },
+        {
+            "start": 953.3,
+            "end": 956.0,
+            "text": " جسی ہماری پس یہ ساری کی ساری values آجائیں گی"
+        },
+        {
+            "start": 956.0,
+            "end": 958.6999999999999,
+            "text": " ہمیں ایاں سے return garna apni answer value ko."
+        },
+        {
+            "start": 958.6999999999999,
+            "end": 960.4,
+            "text": " اب سب سے پہلے اپنے helper kee anadir"
+        },
+        {
+            "start": 960.4,
+            "end": 962.4,
+            "text": " جو ہمیں کام کرنایاں یعنی سب سے پہلے ہمیں"
+        },
+        {
+            "start": 962.4,
+            "end": 963.9,
+            "text": " ایاں پر down kee call لگانی پڑیگی"
+        },
+        {
+            "start": 963.9,
+            "end": 966.0,
+            "text": " down call similarly"
+        },
+        {
+            "start": 966.0,
+            "end": 967.6,
+            "text": " ہم up right left"
+        },
+        {
+            "start": 967.6,
+            "end": 969.5,
+            "text": " ساری کی ساری دیاریکشنز میں call لگایں گے"
+        },
+        {
+            "start": 969.5,
+            "end": 972.04,
+            "text": " تو helper kee sabse phele ham call karene"
+        },
+        {
+            "start": 972.04,
+            "end": 974.6999999999999,
+            "text": " for matrix down kee le hamay aalready پتا ہے"
+        },
+        {
+            "start": 974.6999999999999,
+            "end": 977.0,
+            "text": " row kee value plus one ھو جائے گی"
+        },
+        {
+            "start": 977.0,
+            "end": 978.1999999999999,
+            "text": " column same rahe ghaa"
+        },
+        {
+            "start": 978.1999999999999,
+            "end": 980.3,
+            "text": " and string kee anadir path kee anadir"
+        },
+        {
+            "start": 980.3,
+            "end": 981.4,
+            "text": " ham add karne deing kee"
+        },
+        {
+            "start": 981.4,
+            "end": 983.5,
+            "text": " downwards direction ko and we are going to"
+        },
+        {
+            "start": 983.5,
+            "end": 985.1999999999999,
+            "text": " pass our answer."
+        },
+        {
+            "start": 985.1999999999999,
+            "end": 987.0,
+            "text": " یہ ماری first call oge similarly"
+        },
+        {
+            "start": 987.0,
+            "end": 988.6999999999999,
+            "text": " ہمیں چار دیاریکشنز میں جانایاں"
+        },
+        {
+            "start": 989.1,
+            "end": 990.9000000000001,
+            "text": " down kee baad am up kee call لگاں سکتے ہیں"
+        },
+        {
+            "start": 990.9000000000001,
+            "end": 992.9000000000001,
+            "text": " تو it'll be r minus one comma c"
+        },
+        {
+            "start": 992.9000000000001,
+            "end": 994.5,
+            "text": " and here per u aah ja aa"
+        },
+        {
+            "start": 994.5,
+            "end": 995.9000000000001,
+            "text": " am left kee call لگاں سکتے ہیں"
+        },
+        {
+            "start": 995.9000000000001,
+            "end": 998.2,
+            "text": " which will be r comma c minus one"
+        },
+        {
+            "start": 998.2,
+            "end": 1001.6,
+            "text": " تو ہمیں ری پسے لگاں سکتے ہیں"
+        },
+        {
+            "start": 1001.6,
+            "end": 1004.6,
+            "text": " تو ہمیں رہ پسے ہمیں call c plus one aah ja aa"
+        },
+        {
+            "start": 1004.6,
+            "end": 1006.1,
+            "text": " and this will be r"
+        },
+        {
+            "start": 1006.1,
+            "end": 1007.6,
+            "text": " ve itch are different directions"
+        },
+        {
+            "start": 1007.6,
+            "end": 1008.8000000000001,
+            "text": " ان کے اندرم جانے گایاں"
+        },
+        {
+            "start": 1008.8000000000001,
+            "end": 1010.4000000000001,
+            "text": " بیس کے اس کی اگر بات کریں"
+        },
+        {
+            "start": 1010.4000000000001,
+            "end": 1011.6,
+            "text": " بیس کے اس میں Subse bheala"
+        },
+        {
+            "start": 1011.6,
+            "end": 1012.6,
+            "text": " بیس کے اس جس کم نے discuss kee aah"
+        },
+        {
+            "start": 1012.6,
+            "end": 1013.6,
+            "text": " وہ یہ discuss kee aah"
+        },
+        {
+            "start": 1013.6,
+            "end": 1014.58,
+            "text": " کی matrix keaanadir"
+        },
+        {
+            "start": 1014.58,
+            "end": 1015.88,
+            "text": " کبھی بھی اگر value 0 ।"
+        },
+        {
+            "start": 1015.88,
+            "end": 1018.2800000000001,
+            "text": " تو ہم وہاں سے آگے نہیں بڑھ سکتے ہمیں simply return"
+        },
+        {
+            "start": 1018.2800000000001,
+            "end": 1018.7800000000001,
+            "text": " کرنا ہے."
+        },
+        {
+            "start": 1018.7800000000001,
+            "end": 1020.98,
+            "text": " پر یہ کندیشن check کرنے سے پہلے ہمیں یہ بھی check"
+        },
+        {
+            "start": 1020.98,
+            "end": 1022.48,
+            "text": " کرنا پڑے گا کہ جیز رو and column"
+        },
+        {
+            "start": 1022.48,
+            "end": 1023.2800000000001,
+            "text": " پر ہم کھڑے ہیں."
+        },
+        {
+            "start": 1023.2800000000001,
+            "end": 1024.68,
+            "text": " وہ valid row and column تو ہیں"
+        },
+        {
+            "start": 1024.68,
+            "end": 1026.38,
+            "text": " وہ boundaries ke under to exist ।"
+        },
+        {
+            "start": 1026.38,
+            "end": 1026.88,
+            "text": " کرتا ہے نا."
+        },
+        {
+            "start": 1026.88,
+            "end": 1028.38,
+            "text": " تو اسی لیے base case ke under"
+        },
+        {
+            "start": 1028.38,
+            "end": 1029.68,
+            "text": " سپ سے پہلے ہم اپنی boundary"
+        },
+        {
+            "start": 1029.68,
+            "end": 1030.38,
+            "text": " condition کو check ।"
+        },
+        {
+            "start": 1030.38,
+            "end": 1030.88,
+            "text": " کریں گے."
+        },
+        {
+            "start": 1030.88,
+            "end": 1032.48,
+            "text": " کیاگر boundaries ke under"
+        },
+        {
+            "start": 1032.48,
+            "end": 1033.78,
+            "text": " ہماری row and column ke"
+        },
+        {
+            "start": 1033.78,
+            "end": 1034.38,
+            "text": " values valid ।"
+        },
+        {
+            "start": 1034.38,
+            "end": 1035.08,
+            "text": " نہیں ہوں گی."
+        },
+        {
+            "start": 1035.08,
+            "end": 1037.28,
+            "text": " تو ہم کسی بھی matrix ke value کو valid"
+        },
+        {
+            "start": 1037.28,
+            "end": 1038.3799999999999,
+            "text": " لی check نہیں کر سکتے."
+        },
+        {
+            "start": 1038.3799999999999,
+            "end": 1039.58,
+            "text": " تو base case ke under"
+        },
+        {
+            "start": 1039.58,
+            "end": 1041.78,
+            "text": " سپ سے پہلے we are going to define our"
+        },
+        {
+            "start": 1041.78,
+            "end": 1044.28,
+            "text": " condition if r is less than 0"
+        },
+        {
+            "start": 1044.28,
+            "end": 1046.78,
+            "text": " یا پھر ہمارا column is less than 0"
+        },
+        {
+            "start": 1046.78,
+            "end": 1047.8799999999999,
+            "text": " یا پھر"
+        },
+        {
+            "start": 1047.8799999999999,
+            "end": 1050.1799999999998,
+            "text": " یہاں پر let us take n"
+        },
+        {
+            "start": 1050.1799999999998,
+            "end": 1052.58,
+            "text": " n is basically our matrix' size."
+        },
+        {
+            "start": 1052.58,
+            "end": 1054.04,
+            "text": " Matrix ke under جتنے بھی row"
+        },
+        {
+            "start": 1054.04,
+            "end": 1055.78,
+            "text": " ja جتنے بھی column and that is equal to n."
+        },
+        {
+            "start": 1055.78,
+            "end": 1058.8799999999999,
+            "text": " تو اگر ہماری r ki value is greater than equal to n"
+        },
+        {
+            "start": 1058.8799999999999,
+            "end": 1061.28,
+            "text": " or if c is greater than equal to n"
+        },
+        {
+            "start": 1061.28,
+            "end": 1063.58,
+            "text": " یا پھر اگر ہماری matrix ke under"
+        },
+        {
+            "start": 1063.58,
+            "end": 1065.3799999999999,
+            "text": " r comma c ki value is zero"
+        },
+        {
+            "start": 1065.3799999999999,
+            "end": 1065.8799999999999,
+            "text": " جاتی ہے."
+        },
+        {
+            "start": 1065.8799999999999,
+            "end": 1067.1799999999998,
+            "text": " انsari cases ke under"
+        },
+        {
+            "start": 1067.1799999999998,
+            "end": 1068.6799999999998,
+            "text": " ہمیں vapas return ke ghanay"
+        },
+        {
+            "start": 1068.6799999999998,
+            "end": 1069.84,
+            "text": " ہمیں آگے کوئی choices"
+        },
+        {
+            "start": 1069.84,
+            "end": 1070.6799999999998,
+            "text": " نہیں لے گی."
+        },
+        {
+            "start": 1070.6799999999998,
+            "end": 1071.3799999999999,
+            "text": " اب یہاں پر"
+        },
+        {
+            "start": 1071.3799999999999,
+            "end": 1072.08,
+            "text": " یہ کندیشن checkenne"
+        },
+        {
+            "start": 1072.08,
+            "end": 1072.58,
+            "text": " سے بھی لے ہمیں"
+        },
+        {
+            "start": 1072.58,
+            "end": 1073.3799999999999,
+            "text": " ہمیں already ensure"
+        },
+        {
+            "start": 1073.3799999999999,
+            "end": 1074.24,
+            "text": " کر لیا کہ ہمارا"
+        },
+        {
+            "start": 1074.24,
+            "end": 1074.98,
+            "text": " جو row and column"
+        },
+        {
+            "start": 1074.98,
+            "end": 1075.1799999999998,
+            "text": " ہیں."
+        },
+        {
+            "start": 1075.1799999999998,
+            "end": 1075.6799999999998,
+            "text": " دونوں کی"
+        },
+        {
+            "start": 1075.6799999999998,
+            "end": 1076.1799999999998,
+            "text": " دونوں valid"
+        },
+        {
+            "start": 1076.1799999999998,
+            "end": 1076.6799999999998,
+            "text": " values."
+        },
+        {
+            "start": 1076.6799999999998,
+            "end": 1077.6799999999998,
+            "text": " Valid kessayen"
+        },
+        {
+            "start": 1077.6799999999998,
+            "end": 1079.08,
+            "text": " کیاگر انsari condition"
+        },
+        {
+            "start": 1079.08,
+            "end": 1079.58,
+            "text": " ne true"
+        },
+        {
+            "start": 1079.58,
+            "end": 1080.1799999999998,
+            "text": " déria to kabhi"
+        },
+        {
+            "start": 1080.1799999999998,
+            "end": 1080.78,
+            "text": " بھی اس کندیشن"
+        },
+        {
+            "start": 1080.78,
+            "end": 1081.3,
+            "text": " ke liye hamj"
+        },
+        {
+            "start": 1081.3,
+            "end": 1081.8799999999999,
+            "text": " karengayi"
+        },
+        {
+            "start": 1081.8799999999999,
+            "end": 1082.58,
+            "text": " aniyeh"
+        },
+        {
+            "start": 1082.58,
+            "end": 1083.1799999999998,
+            "text": " hapar valid"
+        },
+        {
+            "start": 1083.1799999999998,
+            "end": 1083.3799999999999,
+            "text": " ।"
+        },
+        {
+            "start": 1083.3799999999999,
+            "end": 1084.08,
+            "text": " انsar owe"
+        },
+        {
+            "start": 1084.08,
+            "end": 1084.78,
+            "text": " tuz case"
+        },
+        {
+            "start": 1084.78,
+            "end": 1085.48,
+            "text": " میں ہم next"
+        },
+        {
+            "start": 1085.48,
+            "end": 1086.1799999999998,
+            "text": " jo conditions"
+        },
+        {
+            "start": 1093.58,
+            "end": 1095.1799999999998,
+            "text": " جہاں پر اگر ار ki value n"
+        },
+        {
+            "start": 1095.1799999999998,
+            "end": 1096.08,
+            "text": " minus 1 ke equal"
+        },
+        {
+            "start": 1096.08,
+            "end": 1097.6799999999998,
+            "text": " hai and column is equal to"
+        },
+        {
+            "start": 1097.6799999999998,
+            "end": 1098.48,
+            "text": " n minus 1."
+        },
+        {
+            "start": 1098.48,
+            "end": 1099.28,
+            "text": " Tuz case"
+        },
+        {
+            "start": 1099.28,
+            "end": 1100.6799999999998,
+            "text": " میں ہم answer ke"
+        },
+        {
+            "start": 1100.6799999999998,
+            "end": 1101.6799999999998,
+            "text": " under push back"
+        },
+        {
+            "start": 1101.6799999999998,
+            "end": 1102.1799999999998,
+            "text": " karengayi"
+        },
+        {
+            "start": 1102.1799999999998,
+            "end": 1102.98,
+            "text": " mai path"
+        },
+        {
+            "start": 1102.98,
+            "end": 1104.98,
+            "text": " and we are going to"
+        },
+        {
+            "start": 1104.98,
+            "end": 1105.8799999999999,
+            "text": " return from here."
+        },
+        {
+            "start": 1105.8799999999999,
+            "end": 1106.58,
+            "text": " To ye vow"
+        },
+        {
+            "start": 1106.58,
+            "end": 1107.1799999999998,
+            "text": " vala base case"
+        },
+        {
+            "start": 1107.1799999999998,
+            "end": 1107.78,
+            "text": " hai, jisme"
+        },
+        {
+            "start": 1107.78,
+            "end": 1108.02,
+            "text": " humme"
+        },
+        {
+            "start": 1108.02,
+            "end": 1108.78,
+            "text": " hapna answer"
+        },
+        {
+            "start": 1108.78,
+            "end": 1109.28,
+            "text": " bhaj."
+        },
+        {
+            "start": 1109.28,
+            "end": 1109.98,
+            "text": " اب یہاں پر"
+        },
+        {
+            "start": 1109.98,
+            "end": 1111.08,
+            "text": " ae condition missing"
+        },
+        {
+            "start": 1111.08,
+            "end": 1111.3799999999999,
+            "text": " hai."
+        },
+        {
+            "start": 1111.3799999999999,
+            "end": 1112.3799999999999,
+            "text": " And that condition"
+        },
+        {
+            "start": 1112.3799999999999,
+            "end": 1113.1,
+            "text": " is kile"
+        },
+        {
+            "start": 1113.1,
+            "end": 1113.4199999999998,
+            "text": " tse pose"
+        },
+        {
+            "start": 1113.4199999999998,
+            "end": 1113.58,
+            "text": " humme"
+        },
+        {
+            "start": 1113.58,
+            "end": 1113.78,
+            "text": " yeh"
+        },
+        {
+            "start": 1113.78,
+            "end": 1114.1799999999998,
+            "text": " hapse start"
+        },
+        {
+            "start": 1114.1799999999998,
+            "end": 1114.58,
+            "text": " karengayi"
+        },
+        {
+            "start": 1114.58,
+            "end": 1115.58,
+            "text": " we start from here."
+        },
+        {
+            "start": 1115.58,
+            "end": 1116.3799999999999,
+            "text": " ihani"
+        },
+        {
+            "start": 1116.3799999999999,
+            "end": 1116.78,
+            "text": " hapse zero"
+        },
+        {
+            "start": 1116.78,
+            "end": 1117.28,
+            "text": " comma zero"
+        },
+        {
+            "start": 1117.28,
+            "end": 1117.98,
+            "text": " cel se hapne start"
+        },
+        {
+            "start": 1117.98,
+            "end": 1118.3799999999999,
+            "text": " kia."
+        },
+        {
+            "start": 1118.3799999999999,
+            "end": 1118.8799999999999,
+            "text": " اب ہمیں"
+        },
+        {
+            "start": 1118.8799999999999,
+            "end": 1119.3799999999999,
+            "text": " bata hai chayen"
+        },
+        {
+            "start": 1119.3799999999999,
+            "end": 1119.98,
+            "text": " right direction"
+        },
+        {
+            "start": 1119.98,
+            "end": 1120.48,
+            "text": " mme jai."
+        },
+        {
+            "start": 1120.48,
+            "end": 1120.98,
+            "text": " aapjai aa"
+        },
+        {
+            "start": 1120.98,
+            "end": 1121.48,
+            "text": " left jai."
+        },
+        {
+            "start": 1121.48,
+            "end": 1121.98,
+            "text": " tapta our"
+        },
+        {
+            "start": 1121.98,
+            "end": 1122.78,
+            "text": " recursion tree."
+        },
+        {
+            "start": 1122.78,
+            "end": 1122.98,
+            "text": " iis aari"
+        },
+        {
+            "start": 1122.98,
+            "end": 1123.58,
+            "text": " recursion shale"
+        },
+        {
+            "start": 1123.58,
+            "end": 1124.08,
+            "text": " ii."
+        },
+        {
+            "start": 1124.08,
+            "end": 1124.88,
+            "text": " nme."
+        },
+        {
+            "start": 1124.88,
+            "end": 1125.38,
+            "text": " Lekin"
+        },
+        {
+            "start": 1125.38,
+            "end": 1126.38,
+            "text": " agar"
+        },
+        {
+            "start": 1126.38,
+            "end": 1127.38,
+            "text": " hum bottom direction"
+        },
+        {
+            "start": 1127.38,
+            "end": 1128.38,
+            "text": " mme."
+        },
+        {
+            "start": 1128.38,
+            "end": 1129.38,
+            "text": " This cell is 1 comma zero."
+        },
+        {
+            "start": 1129.38,
+            "end": 1130.38,
+            "text": " hum 1 comma zero"
+        },
+        {
+            "start": 1130.38,
+            "end": 1130.98,
+            "text": " pag agar aakar khaade"
+        },
+        {
+            "start": 1130.98,
+            "end": 1131.98,
+            "text": " uge"
+        },
+        {
+            "start": 1131.98,
+            "end": 1132.98,
+            "text": " yani down direction"
+        },
+        {
+            "start": 1132.98,
+            "end": 1133.98,
+            "text": " abhi"
+        },
+        {
+            "start": 1133.98,
+            "end": 1135.18,
+            "text": " humme"
+        },
+        {
+            "start": 1135.18,
+            "end": 1135.68,
+            "text": " humme"
+        },
+        {
+            "start": 1135.68,
+            "end": 1135.98,
+            "text": " humme"
+        },
+        {
+            "start": 1135.98,
+            "end": 1136.68,
+            "text": " humme"
+        },
+        {
+            "start": 1136.68,
+            "end": 1137.68,
+            "text": " humme"
+        },
+        {
+            "start": 1137.68,
+            "end": 1138.68,
+            "text": " humme"
+        },
+        {
+            "start": 1138.68,
+            "end": 1139.18,
+            "text": " humme"
+        },
+        {
+            "start": 1139.18,
+            "end": 1139.68,
+            "text": " humme"
+        },
+        {
+            "start": 1139.68,
+            "end": 1140.18,
+            "text": " humme"
+        },
+        {
+            "start": 1140.18,
+            "end": 1140.68,
+            "text": " humme"
+        },
+        {
+            "start": 1140.68,
+            "end": 1141.18,
+            "text": " humme"
+        },
+        {
+            "start": 1141.18,
+            "end": 1141.68,
+            "text": " humme"
+        },
+        {
+            "start": 1141.68,
+            "end": 1142.18,
+            "text": " humme"
+        },
+        {
+            "start": 1142.18,
+            "end": 1142.68,
+            "text": " humme"
+        },
+        {
+            "start": 1142.68,
+            "end": 1143.18,
+            "text": " humme"
+        },
+        {
+            "start": 1143.18,
+            "end": 1143.68,
+            "text": " humme"
+        },
+        {
+            "start": 1143.68,
+            "end": 1144.68,
+            "text": " humme"
+        },
+        {
+            "start": 1144.68,
+            "end": 1145.68,
+            "text": " humme"
+        },
+        {
+            "start": 1145.68,
+            "end": 1145.78,
+            "text": " humme"
+        },
+        {
+            "start": 1145.78,
+            "end": 1146.18,
+            "text": " humme"
+        },
+        {
+            "start": 1146.18,
+            "end": 1146.68,
+            "text": " humme"
+        },
+        {
+            "start": 1150.08,
+            "end": 1150.58,
+            "text": " lekin"
+        },
+        {
+            "start": 1150.58,
+            "end": 1151.88,
+            "text": " what if"
+        },
+        {
+            "start": 1151.88,
+            "end": 1153.08,
+            "text": " from this cell"
+        },
+        {
+            "start": 1153.08,
+            "end": 1155.28,
+            "text": " we make a choice to go upwards"
+        },
+        {
+            "start": 1155.28,
+            "end": 1155.78,
+            "text": " agar hum"
+        },
+        {
+            "start": 1155.78,
+            "end": 1156.58,
+            "text": " apki direction"
+        },
+        {
+            "start": 1156.58,
+            "end": 1157.98,
+            "text": " ki choice le le te hi aase"
+        },
+        {
+            "start": 1157.98,
+            "end": 1159.58,
+            "text": " jubilko li jaasikdi agar humme"
+        },
+        {
+            "start": 1159.58,
+            "end": 1160.78,
+            "text": " nai aapar apki choice le le"
+        },
+        {
+            "start": 1160.78,
+            "end": 1162.38,
+            "text": " to dubara sam kaha jai kaye aar"
+        },
+        {
+            "start": 1162.38,
+            "end": 1163.08,
+            "text": " minus 1 comma"
+        },
+        {
+            "start": 1163.08,
+            "end": 1163.68,
+            "text": " see per"
+        },
+        {
+            "start": 1163.68,
+            "end": 1165.58,
+            "text": " which will basically be zero comma zero"
+        },
+        {
+            "start": 1165.58,
+            "end": 1167.28,
+            "text": " to yaha paar down ke baad agar"
+        },
+        {
+            "start": 1167.28,
+            "end": 1168.68,
+            "text": " dubara haamne up ki"
+        },
+        {
+            "start": 1168.68,
+            "end": 1169.58,
+            "text": " matlab dono"
+        },
+        {
+            "start": 1169.58,
+            "end": 1171.48,
+            "text": " konflicting dono opposite choices le le"
+        },
+        {
+            "start": 1171.48,
+            "end": 1172.68,
+            "text": " to dubara sam kaha jai kaye"
+        },
+        {
+            "start": 1172.68,
+            "end": 1173.74,
+            "text": " esee sell pa ra jai kaye jaha sa"
+        },
+        {
+            "start": 1173.74,
+            "end": 1174.98,
+            "text": " amme start kia tha"
+        },
+        {
+            "start": 1174.98,
+            "end": 1176.98,
+            "text": " to wapas agar hum aagai"
+        },
+        {
+            "start": 1176.98,
+            "end": 1179.08,
+            "text": " to yaha sa abhi kia hum dubara vahi"
+        },
+        {
+            "start": 1179.1799999999998,
+            "end": 1180.58,
+            "text": " chaaru ki chaaru choices le ngay"
+        },
+        {
+            "start": 1180.58,
+            "end": 1181.6799999999998,
+            "text": " billko le na saati"
+        },
+        {
+            "start": 1181.6799999999998,
+            "end": 1182.6799999999998,
+            "text": " yuki agar is tereke sa"
+        },
+        {
+            "start": 1182.6799999999998,
+            "end": 1183.8799999999999,
+            "text": " jai sell sa haam aagai"
+        },
+        {
+            "start": 1183.8799999999999,
+            "end": 1184.78,
+            "text": " aase sell pa ra agar hum"
+        },
+        {
+            "start": 1184.78,
+            "end": 1185.6799999999998,
+            "text": " wapas chalege"
+        },
+        {
+            "start": 1185.6799999999998,
+            "end": 1186.8799999999999,
+            "text": " to haamari jo recursion hae"
+        },
+        {
+            "start": 1186.8799999999999,
+            "end": 1188.6799999999998,
+            "text": " wo infine itli chaltee raayi"
+        },
+        {
+            "start": 1188.6799999999998,
+            "end": 1190.1799999999998,
+            "text": " haam dubara se downward choice le ngay"
+        },
+        {
+            "start": 1190.1799999999998,
+            "end": 1190.6,
+            "text": " dubara up"
+        },
+        {
+            "start": 1190.6,
+            "end": 1190.8799999999999,
+            "text": " vatchai"
+        },
+        {
+            "start": 1190.8799999999999,
+            "end": 1191.52,
+            "text": " dubara down"
+        },
+        {
+            "start": 1191.52,
+            "end": 1191.8799999999999,
+            "text": " vatchai"
+        },
+        {
+            "start": 1191.8799999999999,
+            "end": 1192.28,
+            "text": " dubara up"
+        },
+        {
+            "start": 1192.28,
+            "end": 1192.8799999999999,
+            "text": " vatchai"
+        },
+        {
+            "start": 1192.8799999999999,
+            "end": 1193.6799999999998,
+            "text": " to is kais mein"
+        },
+        {
+            "start": 1193.6799999999998,
+            "end": 1195.48,
+            "text": " we are not going to get any answer"
+        },
+        {
+            "start": 1195.48,
+            "end": 1197.28,
+            "text": " to basically hame trak kar nai ki"
+        },
+        {
+            "start": 1197.28,
+            "end": 1198.48,
+            "text": " kise bhi path ke andar"
+        },
+        {
+            "start": 1198.48,
+            "end": 1199.8799999999999,
+            "text": " jab amtravel kar re"
+        },
+        {
+            "start": 1199.8799999999999,
+            "end": 1201.6799999999998,
+            "text": " to haam usi sell pa raapas na jai"
+        },
+        {
+            "start": 1201.6799999999998,
+            "end": 1202.98,
+            "text": " jaha sa amtravel kar kia hai"
+        },
+        {
+            "start": 1202.98,
+            "end": 1203.96,
+            "text": " kui ye kame tereka"
+        },
+        {
+            "start": 1203.96,
+            "end": 1204.96,
+            "text": " sa usna paagai ka"
+        },
+        {
+            "start": 1204.96,
+            "end": 1205.96,
+            "text": " unsels ko yad karne ka"
+        },
+        {
+            "start": 1205.96,
+            "end": 1206.76,
+            "text": " jaha paar haam"
+        },
+        {
+            "start": 1206.76,
+            "end": 1207.76,
+            "text": " alredy jaa chukay haam"
+        },
+        {
+            "start": 1207.76,
+            "end": 1208.76,
+            "text": " jaha sa zero comma zero"
+        },
+        {
+            "start": 1208.76,
+            "end": 1210.0,
+            "text": " ek aisa sell ha"
+        },
+        {
+            "start": 1210.0,
+            "end": 1210.52,
+            "text": " jaha sa zero kom"
+        },
+        {
+            "start": 1210.52,
+            "end": 1210.76,
+            "text": " alredy"
+        },
+        {
+            "start": 1210.76,
+            "end": 1211.76,
+            "text": " yuk visit kkar kia hai hain"
+        },
+        {
+            "start": 1211.76,
+            "end": 1212.76,
+            "text": " haa paar one comma zero paar"
+        },
+        {
+            "start": 1212.76,
+            "end": 1214.76,
+            "text": " abhiyah sa amtdubara zero comma zero"
+        },
+        {
+            "start": 1214.76,
+            "end": 1215.76,
+            "text": " comma zero pa na jaha sa"
+        },
+        {
+            "start": 1215.76,
+            "end": 1216.76,
+            "text": " to is tereke sa"
+        },
+        {
+            "start": 1216.76,
+            "end": 1217.76,
+            "text": " alredy visit it sales"
+        },
+        {
+            "start": 1217.76,
+            "end": 1218.76,
+            "text": " ko trak karne kilei"
+        },
+        {
+            "start": 1218.76,
+            "end": 1219.76,
+            "text": " there is a technique"
+        },
+        {
+            "start": 1219.76,
+            "end": 1220.76,
+            "text": " vi use"
+        },
+        {
+            "start": 1220.76,
+            "end": 1221.76,
+            "text": " kia hai sa basically"
+        },
+        {
+            "start": 1221.76,
+            "end": 1222.76,
+            "text": " kia jo bhi haamari"
+        },
+        {
+            "start": 1222.76,
+            "end": 1223.76,
+            "text": " sales engine ke li haam trak karna"
+        },
+        {
+            "start": 1223.76,
+            "end": 1224.76,
+            "text": " jaha saati haam"
+        },
+        {
+            "start": 1224.76,
+            "end": 1225.76,
+            "text": " haam kia karta"
+        },
+        {
+            "start": 1225.76,
+            "end": 1226.76,
+            "text": " i si sais ka"
+        },
+        {
+            "start": 1226.76,
+            "end": 1227.76,
+            "text": " ek visit it matrix"
+        },
+        {
+            "start": 1227.76,
+            "end": 1228.76,
+            "text": " ba na le te"
+        },
+        {
+            "start": 1228.76,
+            "end": 1229.76,
+            "text": " matlab haam"
+        },
+        {
+            "start": 1229.76,
+            "end": 1230.76,
+            "text": " i si matrix ka"
+        },
+        {
+            "start": 1230.76,
+            "end": 1231.76,
+            "text": " ek kaind of a copy"
+        },
+        {
+            "start": 1231.76,
+            "end": 1232.56,
+            "text": " ba na le te"
+        },
+        {
+            "start": 1232.56,
+            "end": 1233.56,
+            "text": " let us bring this here"
+        },
+        {
+            "start": 1233.56,
+            "end": 1234.56,
+            "text": " matlab haam"
+        },
+        {
+            "start": 1234.56,
+            "end": 1235.56,
+            "text": " n cross n"
+        },
+        {
+            "start": 1235.56,
+            "end": 1236.56,
+            "text": " size kahi"
+        },
+        {
+            "start": 1236.56,
+            "end": 1237.56,
+            "text": " ek visited matrix"
+        },
+        {
+            "start": 1237.56,
+            "end": 1238.06,
+            "text": " ba na sa te"
+        },
+        {
+            "start": 1238.06,
+            "end": 1238.56,
+            "text": " na jis ke"
+        },
+        {
+            "start": 1238.56,
+            "end": 1239.06,
+            "text": " haarek sales"
+        },
+        {
+            "start": 1239.06,
+            "end": 1240.06,
+            "text": " se amtrak karene"
+        },
+        {
+            "start": 1240.06,
+            "end": 1241.06,
+            "text": " kia haamari"
+        },
+        {
+            "start": 1241.06,
+            "end": 1241.56,
+            "text": " ye wala sell"
+        },
+        {
+            "start": 1241.56,
+            "end": 1242.36,
+            "text": " visited hai"
+        },
+        {
+            "start": 1242.36,
+            "end": 1243.36,
+            "text": " ya not visited hai"
+        },
+        {
+            "start": 1243.36,
+            "end": 1244.36,
+            "text": " haam jaha sa"
+        },
+        {
+            "start": 1244.36,
+            "end": 1245.36,
+            "text": " buliand type ka ba na sa te"
+        },
+        {
+            "start": 1245.36,
+            "end": 1246.36,
+            "text": " haam jaha sa"
+        },
+        {
+            "start": 1246.36,
+            "end": 1247.36,
+            "text": " integer type ka ba na sa te"
+        },
+        {
+            "start": 1247.36,
+            "end": 1247.56,
+            "text": " haam kise bhi"
+        },
+        {
+            "start": 1247.56,
+            "end": 1248.36,
+            "text": " type ka ba na sa te"
+        },
+        {
+            "start": 1248.36,
+            "end": 1249.36,
+            "text": " haam"
+        },
+        {
+            "start": 1249.36,
+            "end": 1250.36,
+            "text": " for simplicity"
+        },
+        {
+            "start": 1250.36,
+            "end": 1251.36,
+            "text": " generally"
+        },
+        {
+            "start": 1251.36,
+            "end": 1252.36,
+            "text": " ye jo matrix"
+        },
+        {
+            "start": 1252.36,
+            "end": 1253.36,
+            "text": " saati hai buliand"
+        },
+        {
+            "start": 1253.36,
+            "end": 1254.36,
+            "text": " type ki hoi"
+        },
+        {
+            "start": 1254.36,
+            "end": 1255.36,
+            "text": " jis mein"
+        },
+        {
+            "start": 1255.36,
+            "end": 1256.36,
+            "text": " shurwaat mein"
+        },
+        {
+            "start": 1256.36,
+            "end": 1258.36,
+            "text": " vi initialize the entire metrics"
+        },
+        {
+            "start": 1258.36,
+            "end": 1259.36,
+            "text": " with false values"
+        },
+        {
+            "start": 1259.36,
+            "end": 1259.9599999999998,
+            "text": " ka matlab hai ki"
+        },
+        {
+            "start": 1259.9599999999998,
+            "end": 1260.9599999999998,
+            "text": " abhi haam ne kise bhi sell"
+        },
+        {
+            "start": 1260.9599999999998,
+            "end": 1261.9599999999998,
+            "text": " ko visit"
+        },
+        {
+            "start": 1261.9599999999998,
+            "end": 1262.9599999999998,
+            "text": " nahi kia"
+        },
+        {
+            "start": 1262.9599999999998,
+            "end": 1263.76,
+            "text": " n jis ai haam ney aa sa start"
+        },
+        {
+            "start": 1263.76,
+            "end": 1264.76,
+            "text": " kia zero comma zero"
+        },
+        {
+            "start": 1264.76,
+            "end": 1265.76,
+            "text": " se amne aagli ki call"
+        },
+        {
+            "start": 1265.76,
+            "end": 1266.76,
+            "text": " lagai"
+        },
+        {
+            "start": 1266.76,
+            "end": 1267.76,
+            "text": " to zero comma zero"
+        },
+        {
+            "start": 1267.76,
+            "end": 1268.76,
+            "text": " per jis ai hai hai"
+        },
+        {
+            "start": 1268.76,
+            "end": 1269.26,
+            "text": " ye amara sell"
+        },
+        {
+            "start": 1269.26,
+            "end": 1269.76,
+            "text": " visited hai"
+        },
+        {
+            "start": 1269.76,
+            "end": 1271.1599999999999,
+            "text": " visited hai haam"
+        },
+        {
+            "start": 1271.1599999999999,
+            "end": 1272.1599999999999,
+            "text": " kia matlab hai ki"
+        },
+        {
+            "start": 1272.1599999999999,
+            "end": 1272.9599999999998,
+            "text": " yeha par haam ney true value"
+        },
+        {
+            "start": 1272.9599999999998,
+            "end": 1273.9599999999998,
+            "text": " likti"
+        },
+        {
+            "start": 1273.9599999999998,
+            "end": 1274.9599999999998,
+            "text": " matlab hai"
+        },
+        {
+            "start": 1274.9599999999998,
+            "end": 1275.9599999999998,
+            "text": " this sell is already"
+        },
+        {
+            "start": 1275.9599999999998,
+            "end": 1276.9599999999998,
+            "text": " visited hai"
+        },
+        {
+            "start": 1276.9599999999998,
+            "end": 1277.56,
+            "text": " jab haam ney aa sai down"
+        },
+        {
+            "start": 1277.56,
+            "end": 1278.76,
+            "text": " words kia call"
+        },
+        {
+            "start": 1278.76,
+            "end": 1279.9599999999998,
+            "text": " lagai to haam"
+        },
+        {
+            "start": 1279.9599999999998,
+            "end": 1280.9599999999998,
+            "text": " is sell par hai hai"
+        },
+        {
+            "start": 1280.9599999999998,
+            "end": 1281.9599999999998,
+            "text": " jis sell par hai haam"
+        },
+        {
+            "start": 1281.9599999999998,
+            "end": 1282.9599999999998,
+            "text": " jis ai haa sai haa"
+        },
+        {
+            "start": 1282.9599999999998,
+            "end": 1283.9599999999998,
+            "text": " jati haam"
+        },
+        {
+            "start": 1283.9599999999998,
+            "end": 1284.9599999999998,
+            "text": " usi bhi haam"
+        },
+        {
+            "start": 1284.9599999999998,
+            "end": 1285.9599999999998,
+            "text": " visit it"
+        },
+        {
+            "start": 1285.96,
+            "end": 1286.96,
+            "text": " yaa sai dhubar aagabhaam"
+        },
+        {
+            "start": 1286.96,
+            "end": 1287.76,
+            "text": " abhi ki call laagaiin kia"
+        },
+        {
+            "start": 1287.76,
+            "end": 1288.56,
+            "text": " n jis ai haam ney"
+        },
+        {
+            "start": 1288.56,
+            "end": 1289.3600000000001,
+            "text": " paaghai ka"
+        },
+        {
+            "start": 1289.3600000000001,
+            "end": 1290.56,
+            "text": " yeh to already visited sell"
+        },
+        {
+            "start": 1290.56,
+            "end": 1291.06,
+            "text": " kaa aag sai haam"
+        },
+        {
+            "start": 1291.06,
+            "end": 1291.56,
+            "text": " alrii call slug"
+        },
+        {
+            "start": 1291.56,
+            "end": 1292.56,
+            "text": " chuki hai haam"
+        },
+        {
+            "start": 1292.56,
+            "end": 1293.56,
+            "text": " aag sai haam"
+        },
+        {
+            "start": 1293.56,
+            "end": 1294.56,
+            "text": " aur calls laagani ki"
+        },
+        {
+            "start": 1294.56,
+            "end": 1295.56,
+            "text": " zharurat ney haam"
+        },
+        {
+            "start": 1295.56,
+            "end": 1296.56,
+            "text": " jis ai haam ney"
+        },
+        {
+            "start": 1296.56,
+            "end": 1297.76,
+            "text": " haam naa sai haam"
+        },
+        {
+            "start": 1297.76,
+            "end": 1298.76,
+            "text": " jis ai haam"
+        },
+        {
+            "start": 1298.76,
+            "end": 1299.76,
+            "text": " wapas return"
+        },
+        {
+            "start": 1299.76,
+            "end": 1300.76,
+            "text": " back her saagtai"
+        },
+        {
+            "start": 1300.76,
+            "end": 1301.76,
+            "text": " kia vee do not need to"
+        },
+        {
+            "start": 1301.76,
+            "end": 1302.76,
+            "text": " make any further calls"
+        },
+        {
+            "start": 1302.76,
+            "end": 1303.76,
+            "text": " from here"
+        },
+        {
+            "start": 1303.76,
+            "end": 1304.76,
+            "text": " aag yeha aagtai haamara"
+        },
+        {
+            "start": 1304.76,
+            "end": 1305.76,
+            "text": " important"
+        },
+        {
+            "start": 1305.76,
+            "end": 1306.76,
+            "text": " base case"
+        },
+        {
+            "start": 1306.76,
+            "end": 1307.76,
+            "text": " kia sai haagab"
+        },
+        {
+            "start": 1307.76,
+            "end": 1308.76,
+            "text": " to kia kia kia kia kia kia"
+        },
+        {
+            "start": 1338.76,
+            "end": 1339.76,
+            "text": " aag sai visited ko"
+        },
+        {
+            "start": 1339.76,
+            "end": 1341.36,
+            "text": " vee are going to pass to this"
+        },
+        {
+            "start": 1341.36,
+            "end": 1342.36,
+            "text": " helper function"
+        },
+        {
+            "start": 1342.36,
+            "end": 1344.36,
+            "text": " let us add one more angular bracket"
+        },
+        {
+            "start": 1344.36,
+            "end": 1345.36,
+            "text": " to yeh our visited aagia"
+        },
+        {
+            "start": 1345.36,
+            "end": 1346.36,
+            "text": " aag and aag sai same"
+        },
+        {
+            "start": 1346.36,
+            "end": 1347.36,
+            "text": " visited ko"
+        },
+        {
+            "start": 1347.36,
+            "end": 1349.36,
+            "text": " haam yeha paar likle dey"
+        },
+        {
+            "start": 1349.36,
+            "end": 1352.36,
+            "text": " aag sai pass karengi haam"
+        },
+        {
+            "start": 1352.36,
+            "end": 1353.36,
+            "text": " bi reference"
+        },
+        {
+            "start": 1353.36,
+            "end": 1354.36,
+            "text": " aag sai visited ko haam use karengi"
+        },
+        {
+            "start": 1354.36,
+            "end": 1355.36,
+            "text": " haam e pataik ki kisee"
+        },
+        {
+            "start": 1355.36,
+            "end": 1356.56,
+            "text": " vee visited sell ko haam"
+        },
+        {
+            "start": 1356.56,
+            "end": 1358.36,
+            "text": " e dhubar aag jaakar wapar call"
+        },
+        {
+            "start": 1358.36,
+            "end": 1359.36,
+            "text": " vey lai lai"
+        },
+        {
+            "start": 1359.36,
+            "end": 1360.36,
+            "text": " aag sai kaa kaandishan aag kar saagtai"
+        },
+        {
+            "start": 1360.36,
+            "end": 1361.56,
+            "text": " ki kabi bhi"
+        },
+        {
+            "start": 1361.56,
+            "end": 1362.36,
+            "text": " agar visited"
+        },
+        {
+            "start": 1362.36,
+            "end": 1364.36,
+            "text": " of our comma c ki value"
+        },
+        {
+            "start": 1364.36,
+            "end": 1365.36,
+            "text": " true hui"
+        },
+        {
+            "start": 1365.36,
+            "end": 1366.16,
+            "text": " to us case mehaam return"
+        },
+        {
+            "start": 1366.16,
+            "end": 1367.16,
+            "text": " kare saagtai haam"
+        },
+        {
+            "start": 1367.16,
+            "end": 1368.16,
+            "text": " aag sai kaa saagtai haam"
+        },
+        {
+            "start": 1368.16,
+            "end": 1369.16,
+            "text": " visited hei aagia"
+        },
+        {
+            "start": 1369.16,
+            "end": 1370.76,
+            "text": " sabse peli to haameh haar sell paar jaa"
+        },
+        {
+            "start": 1370.76,
+            "end": 1372.76,
+            "text": " bhi ampanchaneo se visit karna paagayag"
+        },
+        {
+            "start": 1372.76,
+            "end": 1374.76,
+            "text": " to kisee bhi sell ko visit karni ke lei"
+        },
+        {
+            "start": 1374.76,
+            "end": 1375.76,
+            "text": " aagapne jo calls"
+        },
+        {
+            "start": 1375.76,
+            "end": 1376.76,
+            "text": " laga aag sai kaa"
+        },
+        {
+            "start": 1376.76,
+            "end": 1377.76,
+            "text": " usse peli haam visited"
+        },
+        {
+            "start": 1377.76,
+            "end": 1378.76,
+            "text": " of our comma c"
+        },
+        {
+            "start": 1378.76,
+            "end": 1380.76,
+            "text": " ko maag karingi aag sai"
+        },
+        {
+            "start": 1380.76,
+            "end": 1382.76,
+            "text": " to ki jab haam yeh saari call"
+        },
+        {
+            "start": 1382.76,
+            "end": 1383.76,
+            "text": " lai, to in saari call"
+        },
+        {
+            "start": 1383.76,
+            "end": 1384.76,
+            "text": " ko pataik ki haam aag sai kaa"
+        },
+        {
+            "start": 1384.76,
+            "end": 1385.96,
+            "text": " our comma c haam"
+        },
+        {
+            "start": 1385.96,
+            "end": 1387.76,
+            "text": " this is a visited sell"
+        },
+        {
+            "start": 1387.76,
+            "end": 1390.3600000000001,
+            "text": " yeha paar let us pass our"
+        },
+        {
+            "start": 1390.3600000000001,
+            "end": 1392.96,
+            "text": " visited in all of the calls"
+        },
+        {
+            "start": 1392.96,
+            "end": 1394.96,
+            "text": " abhan important step"
+        },
+        {
+            "start": 1394.96,
+            "end": 1396.5600000000002,
+            "text": " which is the back tracking step"
+        },
+        {
+            "start": 1396.56,
+            "end": 1397.96,
+            "text": " in the same problemis ki"
+        },
+        {
+            "start": 1397.96,
+            "end": 1398.96,
+            "text": " ek baar haam ne visited"
+        },
+        {
+            "start": 1398.96,
+            "end": 1399.96,
+            "text": " ko true maag kar diya"
+        },
+        {
+            "start": 1399.96,
+            "end": 1401.36,
+            "text": " aur haam nehaapne calls lai"
+        },
+        {
+            "start": 1401.36,
+            "end": 1402.56,
+            "text": " to in call se jab haam"
+        },
+        {
+            "start": 1402.56,
+            "end": 1403.48,
+            "text": " wapas hain ge to haam"
+        },
+        {
+            "start": 1403.48,
+            "end": 1406.36,
+            "text": " ek dobara visited ko false maag kar na paagayag"
+        },
+        {
+            "start": 1406.36,
+            "end": 1408.36,
+            "text": " aur yeh step haam ek yu laina paagayag"
+        },
+        {
+            "start": 1408.36,
+            "end": 1409.56,
+            "text": " ek baar usko samajni ki gooshish kartan"
+        },
+        {
+            "start": 1409.56,
+            "end": 1411.36,
+            "text": " let us suppose this is my original matrix"
+        },
+        {
+            "start": 1411.36,
+            "end": 1413.36,
+            "text": " and this is my visited matrix"
+        },
+        {
+            "start": 1413.36,
+            "end": 1414.36,
+            "text": " haam shiruaat karingi haam"
+        },
+        {
+            "start": 1414.36,
+            "end": 1416.36,
+            "text": " ii ssel ke saar shiruaat karne kaa"
+        },
+        {
+            "start": 1416.36,
+            "end": 1418.36,
+            "text": " madalo ve dadviya going to start with zero coma zero"
+        },
+        {
+            "start": 1418.36,
+            "end": 1420.36,
+            "text": " jasi haam zero coma zero paar aay"
+        },
+        {
+            "start": 1420.36,
+            "end": 1421.36,
+            "text": " yeha paar"
+        },
+        {
+            "start": 1421.36,
+            "end": 1422.56,
+            "text": " ii ssel ko haam ne"
+        },
+        {
+            "start": 1422.56,
+            "end": 1423.96,
+            "text": " true maag kar diya"
+        },
+        {
+            "start": 1423.96,
+            "end": 1424.96,
+            "text": " to zero coma zero se haam"
+        },
+        {
+            "start": 1427.56,
+            "end": 1429.56,
+            "text": " let us suppose here haam"
+        },
+        {
+            "start": 1429.56,
+            "end": 1431.56,
+            "text": " download direction maali call ka example leit hai"
+        },
+        {
+            "start": 1431.56,
+            "end": 1432.56,
+            "text": " haam ney jasi hi down ki call kaay"
+        },
+        {
+            "start": 1432.56,
+            "end": 1434.04,
+            "text": " to haam pohaa jaay naam"
+        },
+        {
+            "start": 1434.04,
+            "end": 1435.56,
+            "text": " one comma zero paar"
+        },
+        {
+            "start": 1435.56,
+            "end": 1436.56,
+            "text": " one comma zero paar jasi aay haam"
+        },
+        {
+            "start": 1436.56,
+            "end": 1437.96,
+            "text": " ishe bhi true maag kar diya"
+        },
+        {
+            "start": 1437.96,
+            "end": 1438.96,
+            "text": " yeha paar jei haam"
+        },
+        {
+            "start": 1438.96,
+            "end": 1440.56,
+            "text": " haam do call kaas lagasak te"
+        },
+        {
+            "start": 1440.56,
+            "end": 1441.56,
+            "text": " ek rait hi call lagasak te"
+        },
+        {
+            "start": 1441.56,
+            "end": 1442.56,
+            "text": " haam download call lagasak te"
+        },
+        {
+            "start": 1442.56,
+            "end": 1443.56,
+            "text": " haam sabse paali example leit hai"
+        },
+        {
+            "start": 1443.56,
+            "end": 1444.56,
+            "text": " download call ka"
+        },
+        {
+            "start": 1444.56,
+            "end": 1447.1599999999999,
+            "text": " haam let us suppose here haam ney"
+        },
+        {
+            "start": 1447.1599999999999,
+            "end": 1448.1599999999999,
+            "text": " download call lagay"
+        },
+        {
+            "start": 1448.1599999999999,
+            "end": 1449.6799999999998,
+            "text": " to purani download call to"
+        },
+        {
+            "start": 1449.6799999999998,
+            "end": 1450.56,
+            "text": " all ready thi"
+        },
+        {
+            "start": 1450.56,
+            "end": 1451.6799999999998,
+            "text": " one more download aay"
+        },
+        {
+            "start": 1451.6799999999998,
+            "end": 1452.6799999999998,
+            "text": " to haam ssel paar aay"
+        },
+        {
+            "start": 1452.6799999999998,
+            "end": 1454.6799999999998,
+            "text": " which is two comma zero"
+        },
+        {
+            "start": 1454.68,
+            "end": 1458.3200000000002,
+            "text": " یہاں پر جیسے آئے ہم نے اس سل کو بھی ماک کر دیا بھی دو ٹو value"
+        },
+        {
+            "start": 1458.8200000000002,
+            "end": 1460.8600000000001,
+            "text": " یہاں سے ہم نے اپنے رائٹھی کال لگا ہی ہوگی"
+        },
+        {
+            "start": 1460.8600000000001,
+            "end": 1462.3,
+            "text": " رائٹھی کال لگانے کا مطلب ہے"
+        },
+        {
+            "start": 1462.94,
+            "end": 1465.0600000000002,
+            "text": " اب ہم DDR پہ پہاہج گئے ہیں"
+        },
+        {
+            "start": 1465.3,
+            "end": 1467.1000000000001,
+            "text": " اور رائٹھی کال مطلب ٹو کاما"
+        },
+        {
+            "start": 1467.1000000000001,
+            "end": 1468.0600000000002,
+            "text": " 1 پہاہ گئے"
+        },
+        {
+            "start": 1468.3,
+            "end": 1469.98,
+            "text": " جیسے ہم نے رائٹھی کال لگا ہی"
+        },
+        {
+            "start": 1469.98,
+            "end": 1472.3,
+            "text": " یہاں پر آ کر بھی ہم نے ٹو value کو ماک کر دیا"
+        },
+        {
+            "start": 1472.46,
+            "end": 1474.78,
+            "text": " اب دبارہ سے ہم نے ایسے downward کی کال لگا ہی ہوگی"
+        },
+        {
+            "start": 1474.78,
+            "end": 1477.44,
+            "text": " اور اس طریقے سے ہماری نیچے کی کال سبی لکتی رہیں اور"
+        },
+        {
+            "start": 1477.44,
+            "end": 1478.62,
+            "text": " فینلی ایسا پونٹائے گا"
+        },
+        {
+            "start": 1478.62,
+            "end": 1482.3799999999999,
+            "text": " جب ہم اس پاتھ کو چیل کرتے ہوئے اپنے اینڈینگ value پہاہج گیا ہوں گے"
+        },
+        {
+            "start": 1482.3799999999999,
+            "end": 1485.16,
+            "text": " اب یہاں سے ہمیں باکٹرک کر کے باکٹرک کر کے باکٹرک کر کے"
+        },
+        {
+            "start": 1485.16,
+            "end": 1486.18,
+            "text": " واپس آنا پڑے گا"
+        },
+        {
+            "start": 1486.18,
+            "end": 1488.56,
+            "text": " اور فینلی باکٹرک کر کے مسل پر واپس آیں گے"
+        },
+        {
+            "start": 1488.56,
+            "end": 1490.22,
+            "text": " اس سے ایک تو ہم نے down کی کال لگا ہی"
+        },
+        {
+            "start": 1490.22,
+            "end": 1492.08,
+            "text": " ایک امیں رائٹھی کال لگانی پڑے گی"
+        },
+        {
+            "start": 1492.08,
+            "end": 1494.08,
+            "text": " رائٹھی کال لگانی کا مطلب ہے"
+        },
+        {
+            "start": 1494.08,
+            "end": 1497.12,
+            "text": " یہاں سے ہماری پس آلریڈی down کی کال تھی"
+        },
+        {
+            "start": 1497.12,
+            "end": 1499.04,
+            "text": " اس بار ہم DR کی طرف جائیں گے"
+        },
+        {
+            "start": 1499.04,
+            "end": 1501.62,
+            "text": " یعنی ہم 1,1 کی طرف جائیں گے"
+        },
+        {
+            "start": 1501.62,
+            "end": 1505.26,
+            "text": " ایسا پہاں سے رائٹھ جا کر ہم اس سل کے اندر جانی کی کوشش کریں گے"
+        },
+        {
+            "start": 1505.26,
+            "end": 1508.84,
+            "text": " اب ایک سناریوں اماجن کرتے ہیں جہاں پر اس سل سے دوبارہ سے ہمیں down کی"
+        },
+        {
+            "start": 1508.84,
+            "end": 1509.6999999999998,
+            "text": " کال لگانی پڑے گی"
+        },
+        {
+            "start": 1509.6999999999998,
+            "end": 1512.1799999999998,
+            "text": " یہاں سے جب ہم دوبارہ سے DRD"
+        },
+        {
+            "start": 1512.1799999999998,
+            "end": 1513.4199999999998,
+            "text": " یعنی down کی کال لگا ہیں گے"
+        },
+        {
+            "start": 1513.42,
+            "end": 1515.8200000000002,
+            "text": " تو ہم بیسکلی پہنچ جائیں گے 2,1 پر"
+        },
+        {
+            "start": 1515.8200000000002,
+            "end": 1517.3200000000002,
+            "text": " اب 2,1 ۔"
+        },
+        {
+            "start": 1517.3200000000002,
+            "end": 1518.38,
+            "text": " امتلاب یہ والاسل"
+        },
+        {
+            "start": 1518.38,
+            "end": 1520.04,
+            "text": " یعنی down کی کال لگا ہی"
+        },
+        {
+            "start": 1520.04,
+            "end": 1522.3200000000002,
+            "text": " تو 2,1 ایک ایسا سل ہے جو"
+        },
+        {
+            "start": 1522.3200000000002,
+            "end": 1524.04,
+            "text": " اولڈی ویزٹٹٹ بیٹھا ہاں پر"
+        },
+        {
+            "start": 1524.04,
+            "end": 1526.28,
+            "text": " یہ سل اگر اولڈی ویزٹٹٹٹ ہے"
+        },
+        {
+            "start": 1526.28,
+            "end": 1528.3600000000001,
+            "text": " تو یہاں سے ہم اول اگے نہیں بڑھ سکتے"
+        },
+        {
+            "start": 1528.3600000000001,
+            "end": 1531.28,
+            "text": " بیسکلی جو انسر DRD کے بعد ہمیں"
+        },
+        {
+            "start": 1531.28,
+            "end": 1532.48,
+            "text": " اول اگے بڑنا تھا"
+        },
+        {
+            "start": 1532.48,
+            "end": 1534.48,
+            "text": " یہ انسر کی طرف ہم بڑی نہیں پائیں گے"
+        },
+        {
+            "start": 1534.48,
+            "end": 1536.28,
+            "text": " کیونکی بیچ میں ایک ایسا سل تھا"
+        },
+        {
+            "start": 1566.28,
+            "end": 1567.18,
+            "text": " اس کے بعد سے فالس کرنا پڑے گا"
+        },
+        {
+            "start": 1567.18,
+            "end": 1568.34,
+            "text": " لیکن ایک ایسا سل تھا"
+        },
+        {
+            "start": 1568.34,
+            "end": 1569.92,
+            "text": " جانا پر جیتا جہاں پر جیتا ہمیں"
+        },
+        {
+            "start": 1569.92,
+            "end": 1572.12,
+            "text": " اسے دوڑارا ری ویزٹ کر پائیں"
+        },
+        {
+            "start": 1572.12,
+            "end": 1573.1399999999999,
+            "text": " تو یہ ایک ایسا ہمیں"
+        },
+        {
+            "start": 1573.1399999999999,
+            "end": 1573.98,
+            "text": " ایک ایسا جہاں پر بھی"
+        },
+        {
+            "start": 1573.98,
+            "end": 1575.42,
+            "text": " ویزٹٹٹ کامنی ٹھو مک کر دیا"
+        },
+        {
+            "start": 1575.42,
+            "end": 1576.26,
+            "text": " واپتا جاتے جاتے"
+        },
+        {
+            "start": 1576.26,
+            "end": 1577.12,
+            "text": " اسے ہمیں"
+        },
+        {
+            "start": 1577.12,
+            "end": 1578.66,
+            "text": " فالس مک کرنا پڑے گا"
+        },
+        {
+            "start": 1578.66,
+            "end": 1579.86,
+            "text": " افتر میکنگ اولڈی ایسا"
+        },
+        {
+            "start": 1579.86,
+            "end": 1580.92,
+            "text": " کیونکی ایسا ہمیں"
+        },
+        {
+            "start": 1580.92,
+            "end": 1582.5,
+            "text": " اسے دیکھا سل تھا"
+        },
+        {
+            "start": 1582.5,
+            "end": 1583.52,
+            "text": " کیونکی ایسا ہمیں"
+        },
+        {
+            "start": 1583.52,
+            "end": 1586.08,
+            "text": " baapas se infine it recursion ke under fas jaiing je"
+        },
+        {
+            "start": 1586.08,
+            "end": 1589.92,
+            "text": " japsari calls hogi us ke baadese false mark kareing e backtrack karete ve"
+        },
+        {
+            "start": 1589.92,
+            "end": 1593.32,
+            "text": " so this is the backtracking step recursion ke under backtracking tab hoti e"
+        },
+        {
+            "start": 1593.32,
+            "end": 1595.6,
+            "text": " je ba maari recursive calls khata mo jati e"
+        },
+        {
+            "start": 1595.6,
+            "end": 1598.04,
+            "text": " to yeh hamaara pura ka pura recursive function he"
+        },
+        {
+            "start": 1598.04,
+            "end": 1600.28,
+            "text": " this helper function is the recursive function"
+        },
+        {
+            "start": 1600.28,
+            "end": 1602.28,
+            "text": " jas me aati am condition ko check karein h"
+        },
+        {
+            "start": 1602.28,
+            "end": 1604.4,
+            "text": " us ke baad yeh hamaare answer ki condition he"
+        },
+        {
+            "start": 1604.4,
+            "end": 1606.04,
+            "text": " hama ik visited ko use karein"
+        },
+        {
+            "start": 1606.04,
+            "end": 1607.96,
+            "text": " and this is the find path function"
+        },
+        {
+            "start": 1607.96,
+            "end": 1610.08,
+            "text": " aand is se ek baar hama run karete he"
+        },
+        {
+            "start": 1610.08,
+            "end": 1612.6399999999999,
+            "text": " ka maaripas yeh do path hai jupraindh do kar aayin"
+        },
+        {
+            "start": 1612.64,
+            "end": 1614.88,
+            "text": " and in fact if we want to match the values"
+        },
+        {
+            "start": 1614.88,
+            "end": 1616.48,
+            "text": " yeh hamaaripas same values he"
+        },
+        {
+            "start": 1616.48,
+            "end": 1618.0800000000002,
+            "text": " jomare screen per print okara aayin"
+        },
+        {
+            "start": 1618.0800000000002,
+            "end": 1620.72,
+            "text": " abhyeh hamaar baad kareing eh hamaa ek important"
+        },
+        {
+            "start": 1620.72,
+            "end": 1621.8400000000001,
+            "text": " optimisation ki"
+        },
+        {
+            "start": 1621.8400000000001,
+            "end": 1624.68,
+            "text": " basi karee optimisation hamaa kareing e in terms of memory"
+        },
+        {
+            "start": 1624.68,
+            "end": 1626.92,
+            "text": " hamaa ek aasar taryka nikalne kalein hamaa"
+        },
+        {
+            "start": 1626.92,
+            "end": 1629.4,
+            "text": " jas se hamaa ek extra visited ko use karein"
+        },
+        {
+            "start": 1629.4,
+            "end": 1630.3200000000002,
+            "text": " aayin i badi ka hamaa"
+        },
+        {
+            "start": 1630.3200000000002,
+            "end": 1632.48,
+            "text": " hamaa karene walea visited kajo kamaa"
+        },
+        {
+            "start": 1632.48,
+            "end": 1634.3200000000002,
+            "text": " tha hamaa koshesh kareing eh"
+        },
+        {
+            "start": 1634.3200000000002,
+            "end": 1637.5200000000002,
+            "text": " wo same kamaaare liye hamaaari original matrix karete"
+        },
+        {
+            "start": 1637.5200000000002,
+            "end": 1639.1200000000001,
+            "text": " hamaa kyeh se kareing eh"
+        },
+        {
+            "start": 1639.36,
+            "end": 1640.56,
+            "text": " hamaa basic liye hamaa"
+        },
+        {
+            "start": 1640.56,
+            "end": 1641.6799999999998,
+            "text": " apne sales ka jom meaning he"
+        },
+        {
+            "start": 1641.6799999999998,
+            "end": 1643.4399999999998,
+            "text": " wo same riyasain karene walea"
+        },
+        {
+            "start": 1643.4399999999998,
+            "end": 1644.9599999999998,
+            "text": " to let us remove this"
+        },
+        {
+            "start": 1644.9599999999998,
+            "end": 1647.6,
+            "text": " to yeh hamaaari original matrix kaje exist karete yeh"
+        },
+        {
+            "start": 1647.6,
+            "end": 1649.1999999999998,
+            "text": " hamaaari matrix ke anndar hamaa"
+        },
+        {
+            "start": 1649.1999999999998,
+            "end": 1651.6,
+            "text": " all ready pataay ki kabhi bhi agar am zero par hai"
+        },
+        {
+            "start": 1651.6,
+            "end": 1653.6799999999998,
+            "text": " to yeh basi kalei hamaaare ek blocked sale hai"
+        },
+        {
+            "start": 1653.6799999999998,
+            "end": 1655.0,
+            "text": " kabhi bhi agar one par hai"
+        },
+        {
+            "start": 1655.0,
+            "end": 1658.6399999999999,
+            "text": " to basi kalei hamaaare ek free aafir ek taryke se open sale hai"
+        },
+        {
+            "start": 1658.6399999999999,
+            "end": 1660.08,
+            "text": " to yeh dono maatla bzi"
+        },
+        {
+            "start": 1660.08,
+            "end": 1663.4399999999998,
+            "text": " abhyeh iske alawa hamaa visited ko islea use karena padraay"
+        },
+        {
+            "start": 1663.4399999999998,
+            "end": 1666.0,
+            "text": " tha ki hamaa yeh track karsakin ki kosa sale"
+        },
+        {
+            "start": 1666.0,
+            "end": 1668.7199999999998,
+            "text": " asa hai jo all ready visit ho chuka hai"
+        },
+        {
+            "start": 1668.72,
+            "end": 1672.24,
+            "text": " and kosa sale asa hai jo abhi bhi un visited hai"
+        },
+        {
+            "start": 1672.24,
+            "end": 1675.6000000000001,
+            "text": " hamaa kainke ki yeh kaam jo yapar true fall se ura tha hama"
+        },
+        {
+            "start": 1675.6000000000001,
+            "end": 1677.52,
+            "text": " ese same kaam ko is matrix ke anndar karengi"
+        },
+        {
+            "start": 1677.52,
+            "end": 1679.04,
+            "text": " with the help of integers"
+        },
+        {
+            "start": 1679.04,
+            "end": 1680.4,
+            "text": " aur issi kese karene walea"
+        },
+        {
+            "start": 1680.4,
+            "end": 1683.1200000000001,
+            "text": " basic liye hamaaaral ready pataay ki apnei matrix ke anndar"
+        },
+        {
+            "start": 1683.1200000000001,
+            "end": 1684.56,
+            "text": " kahi par bhi zero value hai"
+        },
+        {
+            "start": 1684.56,
+            "end": 1686.16,
+            "text": " to wo to all ready blocked hai"
+        },
+        {
+            "start": 1686.16,
+            "end": 1688.32,
+            "text": " koi bhi blocked sale ke hamaa kye sakti hai"
+        },
+        {
+            "start": 1688.32,
+            "end": 1690.96,
+            "text": " is equivalent to an already visited sale"
+        },
+        {
+            "start": 1690.96,
+            "end": 1692.4,
+            "text": " kahi bhi agar zero aagia"
+        },
+        {
+            "start": 1692.4,
+            "end": 1695.44,
+            "text": " to uska madlam yeh aag ki ek taryke se mo all ready visit ho chuka hai"
+        },
+        {
+            "start": 1695.44,
+            "end": 1696.72,
+            "text": " yaafir wo invalid hai"
+        },
+        {
+            "start": 1696.72,
+            "end": 1698.96,
+            "text": " matlam uska aagia travel nahi yeh aagia jasakta"
+        },
+        {
+            "start": 1698.96,
+            "end": 1700.4,
+            "text": " to matlam meh zero ka"
+        },
+        {
+            "start": 1700.4,
+            "end": 1702.48,
+            "text": " yeh true ho nye ka semi matlam hai"
+        },
+        {
+            "start": 1702.48,
+            "end": 1704.56,
+            "text": " aand koi bhi sale agar free hai"
+        },
+        {
+            "start": 1704.56,
+            "end": 1707.3600000000001,
+            "text": " matlam wo un visited hai uska aagia visit kia jasakta hai"
+        },
+        {
+            "start": 1707.3600000000001,
+            "end": 1709.28,
+            "text": " to wo to all ready sare ke sare wo sales"
+        },
+        {
+            "start": 1709.28,
+            "end": 1711.2,
+            "text": " ho chuka jin par already value one hai"
+        },
+        {
+            "start": 1711.2,
+            "end": 1712.16,
+            "text": " to kaam kye sakti hai"
+        },
+        {
+            "start": 1712.16,
+            "end": 1715.04,
+            "text": " daad da sell being equal to one"
+        },
+        {
+            "start": 1715.04,
+            "end": 1716.56,
+            "text": " kese bhi matrix ke anndar agar"
+        },
+        {
+            "start": 1716.56,
+            "end": 1718.48,
+            "text": " aur comma se ki value"
+        },
+        {
+            "start": 1718.48,
+            "end": 1719.52,
+            "text": " one hooty hai"
+        },
+        {
+            "start": 1719.52,
+            "end": 1721.6000000000001,
+            "text": " it is equivalent to"
+        },
+        {
+            "start": 1721.6000000000001,
+            "end": 1725.2,
+            "text": " visited of our comma se being false"
+        },
+        {
+            "start": 1725.8400000000001,
+            "end": 1728.24,
+            "text": " jai isko haap false le le chai isko haap one le le"
+        },
+        {
+            "start": 1728.24,
+            "end": 1729.04,
+            "text": " dono hi cases meh"
+        },
+        {
+            "start": 1729.04,
+            "end": 1731.04,
+            "text": " haap mi calls to saree karniye oneh"
+        },
+        {
+            "start": 1731.04,
+            "end": 1732.48,
+            "text": " to haap azium karenge ki"
+        },
+        {
+            "start": 1732.48,
+            "end": 1733.76,
+            "text": " jaha par kese bhi matrix ke"
+        },
+        {
+            "start": 1733.76,
+            "end": 1735.68,
+            "text": " andar aur comma se ki value one hai"
+        },
+        {
+            "start": 1735.68,
+            "end": 1736.88,
+            "text": " wo to free sale hi hai"
+        },
+        {
+            "start": 1736.88,
+            "end": 1738.0,
+            "text": " wo to un visited hi hai"
+        },
+        {
+            "start": 1738.0,
+            "end": 1739.44,
+            "text": " usko haap mi visit kar nahi"
+        },
+        {
+            "start": 1739.44,
+            "end": 1741.92,
+            "text": " par kese ek sell ko jaha par already one tha"
+        },
+        {
+            "start": 1741.92,
+            "end": 1744.0,
+            "text": " ishe agar haap mi visited mark kar nahi"
+        },
+        {
+            "start": 1744.0,
+            "end": 1746.32,
+            "text": " to haap mi besi kali jati jati re-carshan se"
+        },
+        {
+            "start": 1746.32,
+            "end": 1748.96,
+            "text": " bhi le iski value ko change kar ke kuchohar kana paadke"
+        },
+        {
+            "start": 1748.96,
+            "end": 1749.92,
+            "text": " to haap kya karsakta hai"
+        },
+        {
+            "start": 1749.92,
+            "end": 1751.6000000000001,
+            "text": " usvalu ko haap zero bhi karsakta hai"
+        },
+        {
+            "start": 1751.6000000000001,
+            "end": 1753.28,
+            "text": " usvalu ko haap minus one minus two"
+        },
+        {
+            "start": 1753.28,
+            "end": 1754.8799999999999,
+            "text": " koi bhi random value raksakta hai"
+        },
+        {
+            "start": 1754.8799999999999,
+            "end": 1757.12,
+            "text": " haap further sake of simplicity kya bholige"
+        },
+        {
+            "start": 1757.12,
+            "end": 1759.12,
+            "text": " ki jis bhi sell ko haap visit karana jati hai"
+        },
+        {
+            "start": 1759.12,
+            "end": 1761.2,
+            "text": " us sell ko haap minus one value asangta hai"
+        },
+        {
+            "start": 1761.2,
+            "end": 1762.24,
+            "text": " pa jaha par bhi haap"
+        },
+        {
+            "start": 1762.24,
+            "end": 1763.84,
+            "text": " visit it ko true mark kar rahi hai"
+        },
+        {
+            "start": 1763.84,
+            "end": 1765.6,
+            "text": " bahapar isbaram kya karenge"
+        },
+        {
+            "start": 1765.6,
+            "end": 1768.72,
+            "text": " matrix of our comma se ko haap minus one"
+        },
+        {
+            "start": 1768.72,
+            "end": 1770.56,
+            "text": " karenge ki next time"
+        },
+        {
+            "start": 1770.56,
+            "end": 1771.76,
+            "text": " agar kahi bhi minus one haap"
+        },
+        {
+            "start": 1771.76,
+            "end": 1772.16,
+            "text": " to haap to haap to haap"
+        },
+        {
+            "start": 1772.16,
+            "end": 1773.28,
+            "text": " maatla bhi matrix ko haap"
+        },
+        {
+            "start": 1773.28,
+            "end": 1774.8,
+            "text": " is sell ko visit nahi karniye"
+        },
+        {
+            "start": 1774.8,
+            "end": 1776.32,
+            "text": " haap aap jati jati haap mi"
+        },
+        {
+            "start": 1776.32,
+            "end": 1777.6,
+            "text": " char calls lagayenge"
+        },
+        {
+            "start": 1777.6,
+            "end": 1779.04,
+            "text": " haap back track wale sell me"
+        },
+        {
+            "start": 1779.04,
+            "end": 1779.92,
+            "text": " dubara se meh"
+        },
+        {
+            "start": 1779.92,
+            "end": 1781.84,
+            "text": " tricks of our comma zero ko"
+        },
+        {
+            "start": 1781.84,
+            "end": 1783.04,
+            "text": " haap one se initialize karenge"
+        },
+        {
+            "start": 1783.6,
+            "end": 1786.08,
+            "text": " kuki eee sari keseari calls am kiske le lagarenge"
+        },
+        {
+            "start": 1786.08,
+            "end": 1787.84,
+            "text": " sell ke under all ready one tha"
+        },
+        {
+            "start": 1787.84,
+            "end": 1790.32,
+            "text": " abhi sell ke under one ko hita kya amne minus one kardia"
+        },
+        {
+            "start": 1790.32,
+            "end": 1791.68,
+            "text": " madla bhi se visit kardia"
+        },
+        {
+            "start": 1791.68,
+            "end": 1794.24,
+            "text": " aur vapar se unvisit karniye ka madla baikid dubara"
+        },
+        {
+            "start": 1794.24,
+            "end": 1796.0,
+            "text": " iskenderam one value asangta karenge"
+        },
+        {
+            "start": 1796.0,
+            "end": 1797.76,
+            "text": " kuki zero ke under block sell ke under to"
+        },
+        {
+            "start": 1797.76,
+            "end": 1799.28,
+            "text": " hum koi changes kartiai nahi"
+        },
+        {
+            "start": 1799.28,
+            "end": 1800.8799999999999,
+            "text": " to iskare kese haap amne dubara se koi"
+        },
+        {
+            "start": 1800.8799999999999,
+            "end": 1802.56,
+            "text": " separate visited to doye re nahi"
+        },
+        {
+            "start": 1802.56,
+            "end": 1803.44,
+            "text": " ba naanapada hai ka"
+        },
+        {
+            "start": 1803.44,
+            "end": 1805.44,
+            "text": " via going to use the same matrix to mark"
+        },
+        {
+            "start": 1805.44,
+            "end": 1807.04,
+            "text": " our unvisit it sales"
+        },
+        {
+            "start": 1807.04,
+            "end": 1808.24,
+            "text": " nahi aapar ajata hai"
+        },
+        {
+            "start": 1808.24,
+            "end": 1809.76,
+            "text": " isk visited ko"
+        },
+        {
+            "start": 1809.76,
+            "end": 1811.36,
+            "text": " hum kompletli hataane wale hai"
+        },
+        {
+            "start": 1811.36,
+            "end": 1812.6399999999999,
+            "text": " ek optimisation hai"
+        },
+        {
+            "start": 1812.6399999999999,
+            "end": 1814.3999999999999,
+            "text": " june terms of space complexity am kar re"
+        },
+        {
+            "start": 1814.3999999999999,
+            "end": 1815.1999999999998,
+            "text": " hai"
+        },
+        {
+            "start": 1815.1999999999998,
+            "end": 1817.04,
+            "text": " yaha se haad gaya visited"
+        },
+        {
+            "start": 1817.04,
+            "end": 1820.24,
+            "text": " and visited ko hum sari calls se"
+        },
+        {
+            "start": 1820.24,
+            "end": 1823.9199999999998,
+            "text": " iskare kese remove kardiai"
+        },
+        {
+            "start": 1823.9199999999998,
+            "end": 1827.9199999999998,
+            "text": " and even from the parameters"
+        },
+        {
+            "start": 1827.9199999999998,
+            "end": 1829.04,
+            "text": " abhi aapar kya kareenge"
+        },
+        {
+            "start": 1829.04,
+            "end": 1831.52,
+            "text": " is visited ki jagay haapam apne matrix of"
+        },
+        {
+            "start": 1831.52,
+            "end": 1833.4399999999998,
+            "text": " our comma zero mark kardiai"
+        },
+        {
+            "start": 1833.4399999999998,
+            "end": 1834.6399999999999,
+            "text": " as minus one"
+        },
+        {
+            "start": 1834.6399999999999,
+            "end": 1836.6399999999999,
+            "text": " iskenderam atla bhi ki hum ne ussell ko"
+        },
+        {
+            "start": 1836.6399999999999,
+            "end": 1837.6799999999998,
+            "text": " visit kardia"
+        },
+        {
+            "start": 1837.6799999999998,
+            "end": 1840.0,
+            "text": " ba riaapar dubara se jub matrix of our"
+        },
+        {
+            "start": 1840.0,
+            "end": 1842.48,
+            "text": " comma se ko hum mark kareenge with one"
+        },
+        {
+            "start": 1842.48,
+            "end": 1844.24,
+            "text": " iskam atla bhai haapamne dubara se jub"
+        },
+        {
+            "start": 1844.24,
+            "end": 1845.44,
+            "text": " unvisit kardiai"
+        },
+        {
+            "start": 1845.44,
+            "end": 1847.44,
+            "text": " one he islea initialize kardiai"
+        },
+        {
+            "start": 1847.44,
+            "end": 1848.4,
+            "text": " kuki zero wale kile to"
+        },
+        {
+            "start": 1848.4,
+            "end": 1849.6,
+            "text": " ye sari keseare operations"
+        },
+        {
+            "start": 1849.6,
+            "end": 1851.28,
+            "text": " am kar bi perform kartiai nahi"
+        },
+        {
+            "start": 1851.28,
+            "end": 1853.44,
+            "text": " anyaapar ye jo visited kile haapne check kiai"
+        },
+        {
+            "start": 1853.44,
+            "end": 1855.44,
+            "text": " iskha matrix of our comma se kile check kareenge"
+        },
+        {
+            "start": 1855.44,
+            "end": 1858.0,
+            "text": " ki kya uski value minus one ke equal hai"
+        },
+        {
+            "start": 1858.0,
+            "end": 1859.76,
+            "text": " usk ke iskme we are going to return"
+        },
+        {
+            "start": 1859.76,
+            "end": 1861.36,
+            "text": " let us save the code"
+        },
+        {
+            "start": 1861.36,
+            "end": 1862.88,
+            "text": " and run it once again"
+        },
+        {
+            "start": 1862.88,
+            "end": 1864.32,
+            "text": " to our past same values and"
+        },
+        {
+            "start": 1864.32,
+            "end": 1865.6,
+            "text": " jo print ho karaatia"
+        },
+        {
+            "start": 1865.6,
+            "end": 1867.04,
+            "text": " abhi uskpure ke puri sa wale ki"
+        },
+        {
+            "start": 1867.04,
+            "end": 1869.68,
+            "text": " aga time complexity analysis ki baat kare"
+        },
+        {
+            "start": 1869.76,
+            "end": 1872.0800000000002,
+            "text": " the time complexity ki terms me"
+        },
+        {
+            "start": 1872.0800000000002,
+            "end": 1874.8,
+            "text": " hume pataik ki hume rapas total kittne selze"
+        },
+        {
+            "start": 1874.8,
+            "end": 1877.2,
+            "text": " hume rapas total n square selze"
+        },
+        {
+            "start": 1877.2,
+            "end": 1880.16,
+            "text": " yuki hume rapas n cross n size ki matrix hai"
+        },
+        {
+            "start": 1880.16,
+            "end": 1881.8400000000001,
+            "text": " agaer hume pataik hai har selze"
+        },
+        {
+            "start": 1881.8400000000001,
+            "end": 1883.44,
+            "text": " hum char different calls lesakne"
+        },
+        {
+            "start": 1883.44,
+            "end": 1885.44,
+            "text": " char different choices lesakne"
+        },
+        {
+            "start": 1885.44,
+            "end": 1887.76,
+            "text": " to hume pataik ki hum four to the power"
+        },
+        {
+            "start": 1887.76,
+            "end": 1889.52,
+            "text": " n square total choices lesakne"
+        },
+        {
+            "start": 1889.52,
+            "end": 1892.0,
+            "text": " and that is the time complexity of the solution"
+        },
+        {
+            "start": 1892.0,
+            "end": 1894.64,
+            "text": " so this is the time complexity of the solution"
+        },
+        {
+            "start": 1894.64,
+            "end": 1896.0,
+            "text": " space kye agaer baat kareeg"
+        },
+        {
+            "start": 1896.0,
+            "end": 1897.8400000000001,
+            "text": " agaer hum visited koo use karte"
+        },
+        {
+            "start": 1897.9199999999998,
+            "end": 1900.1599999999999,
+            "text": " our space complexity ke under n square"
+        },
+        {
+            "start": 1900.1599999999999,
+            "end": 1901.6799999999998,
+            "text": " jo space hevo extra adduti"
+        },
+        {
+            "start": 1901.6799999999998,
+            "end": 1903.6,
+            "text": " puri ki hume visitred ko htaadia"
+        },
+        {
+            "start": 1903.6,
+            "end": 1906.3999999999999,
+            "text": " to hume oury jo space hen square space extra"
+        },
+        {
+            "start": 1906.3999999999999,
+            "end": 1908.0,
+            "text": " hume oury space complexity ke under add"
+        },
+        {
+            "start": 1908.0,
+            "end": 1909.84,
+            "text": " nahi yuki which is a big optimisation"
+        },
+        {
+            "start": 1909.84,
+            "end": 1910.72,
+            "text": " in terms of space"
+        },
+        {
+            "start": 1910.72,
+            "end": 1913.12,
+            "text": " puri sa reekes hai hume rapa na meh sawal ko sol karte"
+        },
+        {
+            "start": 1913.12,
+            "end": 1914.72,
+            "text": " nye jis ka logic bhoha zada importanter"
+        },
+        {
+            "start": 1914.72,
+            "end": 1916.8799999999999,
+            "text": " meh ne aapko visited and bina visited"
+        },
+        {
+            "start": 1916.8799999999999,
+            "end": 1918.32,
+            "text": " do no hi koored zisle hdekhain"
+        },
+        {
+            "start": 1918.32,
+            "end": 1920.3999999999999,
+            "text": " yuki logic samajna zada importanter"
+        },
+        {
+            "start": 1920.3999999999999,
+            "end": 1922.1599999999999,
+            "text": " as compared to memorizing the code"
+        },
+        {
+            "start": 1922.1599999999999,
+            "end": 1923.84,
+            "text": " hume sawal ko yad kire kye chale jainge"
+        },
+        {
+            "start": 1923.84,
+            "end": 1926.1599999999999,
+            "text": " uskha placements aur intonchip me hume zero fahida"
+        },
+        {
+            "start": 1926.24,
+            "end": 1926.8000000000002,
+            "text": " nye wale hai"
+        },
+        {
+            "start": 1926.8000000000002,
+            "end": 1928.64,
+            "text": " leki nagarame logic samajna me aaye ki"
+        },
+        {
+            "start": 1928.64,
+            "end": 1930.48,
+            "text": " kub hume visited ko use karna aga"
+        },
+        {
+            "start": 1930.48,
+            "end": 1932.16,
+            "text": " kub hume matrix ke under optimisation karsakne"
+        },
+        {
+            "start": 1932.16,
+            "end": 1933.68,
+            "text": " bina visited ko use kye hoe"
+        },
+        {
+            "start": 1933.68,
+            "end": 1935.68,
+            "text": " to ye jo logic hege ye samajna meh aana baat"
+        },
+        {
+            "start": 1935.68,
+            "end": 1936.24,
+            "text": " ja ruye"
+        },
+        {
+            "start": 1936.24,
+            "end": 1937.44,
+            "text": " yuki it's not necessary"
+        },
+        {
+            "start": 1937.44,
+            "end": 1939.52,
+            "text": " yuki placements ke under hume rapa same question"
+        },
+        {
+            "start": 1939.52,
+            "end": 1940.24,
+            "text": " aarao ka"
+        },
+        {
+            "start": 1940.24,
+            "end": 1941.52,
+            "text": " aur jab question change hoe thaay"
+        },
+        {
+            "start": 1941.52,
+            "end": 1942.8000000000002,
+            "text": " to umapar logic samajna meh aana"
+        },
+        {
+            "start": 1942.8000000000002,
+            "end": 1943.52,
+            "text": " baat importanter"
+        },
+        {
+            "start": 1943.52,
+            "end": 1944.96,
+            "text": " yuki hume apne solution ko"
+        },
+        {
+            "start": 1944.96,
+            "end": 1946.88,
+            "text": " os question ke according change karna padega"
+        },
+        {
+            "start": 1946.88,
+            "end": 1949.3600000000001,
+            "text": " to aay hope that we have understood the entire logic"
+        },
+        {
+            "start": 1949.3600000000001,
+            "end": 1950.5600000000002,
+            "text": " the entire recursion"
+        },
+        {
+            "start": 1950.5600000000002,
+            "end": 1953.2,
+            "text": " backtracking approach behind solving this problem"
+        },
+        {
+            "start": 1953.2,
+            "end": 1954.8000000000002,
+            "text": " if you have successfully completed lecture"
+        },
+        {
+            "start": 1954.8799999999999,
+            "end": 1956.56,
+            "text": " you can mark your ten is down in the comments"
+        },
+        {
+            "start": 1956.56,
+            "end": 1958.8,
+            "text": " iskelaa you can also share your progress with me on twitter"
+        },
+        {
+            "start": 1958.8,
+            "end": 1960.32,
+            "text": " jaskaling kaupkun hiya deskripting box ke"
+        },
+        {
+            "start": 1960.32,
+            "end": 1961.28,
+            "text": " and dar mil jayagga"
+        },
+        {
+            "start": 1961.28,
+            "end": 1961.9199999999998,
+            "text": " aaj ke leit nain"
+        },
+        {
+            "start": 1961.9199999999998,
+            "end": 1963.9199999999998,
+            "text": " wiltenneks video me tell then keep learning and keep exploring"
+        }
+    ]
+}

@@ -1,0 +1,3038 @@
+{
+    "video_id": "KwItlcfF9vE",
+    "title": "DP 6. Min Cost Climbing Stairs | 1D Dynamic Programming",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSS series and today we are going to solve a classical DP problem which is called minimum cost climbing stairs. Now if we want to question about DP or DSS then it will be available in the playlist. Also there is a link for a company-wise DSS sheet in the description box. So let's start with the problem. The problem is called min cost climbing stairs. And this is also a problem number 746 on 8 code. Now before we have already done the climbing stairs that are the questions we have already made in the series. We used the one-day DP to do climbing stairs. So the same logic is also the question of minimum cost climbing stairs. In fact this is a variation of the same problem. The question is called the cost in the area which is a different step of a staircase. For example, if we have three elements in the area which we have three steps in the area which is given as a staircase in the area this is step 1 and this is step 2. So here we have given each item a step. If this is for I equal 0, then I equal 0. I mean it is the cost of the step. First step is the cost of 15, second step is the cost of 20. So if we want to cross the steps in the staircase then we have to cross the steps to give this cost to cross the steps. Now our eventual goal is that we want to reach the top of the floor. And the top of the floor is the final step of the staircase. The top of the floor is that we have to cross the steps from the last step. So we have to find out the minimum cost of the floor. And the top of the floor is that we now have to find out the minimum cost. بہت سارے ملٹپل تری کے ہیں بیاند the last step جانے کے سوالی کے اندر there is also one more important condition جس سے میں پتہ چلتے ہیں کہ یہ ایک نائیمیک پر برامی کا سوالے تو in this particular problem ہم کسی بھی آئیت step کو جب بھی کلائیں کریں گے تو وہاں سے ہم یا تو ایک step لے سکتے ہیں یا ایک بار میں ہم دو کا بھی جمп لے سکتے ہیں مطلب ا if i start from here so either i can go directly to the first step or i can go directly to the second step plus ہم ارے لیس starting position کیا اندر بھی فلکسبی لٹی ہے ہم چاہیں تو index 0 سے بھی start کر سکتے ہیں Index 1 سے بھی start کر سکتے ہیں so this is also important لیکن یہ تو ہم کلائیں کرنائے یہاں سے start کر سکتے ہیں تو او سارے پوصبل cases کو ایک بار دیکھتے ہیں اس ایم کلے ریکسے ہیں لیکن suppose ہم index 0 سے start کر دے اب اگر ہم یہاں سے start کریں گے تو سب سے پہلے ہوسکتے ہیں کہ ہم one کا جمп لے اگر ہم نے یہاں سے one کا جمп لیا تو اس кیس میں ہمیں Because we are crossing this step then in that case the total cost will come out to be 25. So this is an example case. This is the second example case that we start from the first step. If I start from here, then we can play one jump or two jump. If we start from here, we have to pay 15 costs and jump one jump. If we go to 20, then we have to go beyond level to another level. To jump one jump, we have to pay 20 costs. So why don't we start from here? We start from the first step, then we have to pay 15 costs in that case. But what we do is we will jump directly plus two. In this case, we will reach beyond directly, then we will get the answer to 15. There are also multiple cases we want. We can take 1, 1, 1, 1, 3 steps. So multiple cases are made, but the minimum cost that we have will be 15. When we start from the first step and jump from the first two, in which we have to pay 15 costs. In fact, I have also highlighted the answer here. We will step up to 15 and then jump to plus two. The answer for this particular example is going to be equal to 15. Similarly, if we look at this example, here we have n is equal to 5 steps. How will we see the staircase? The staircase is going to look something like this. Where we will look something like this on every level. The answer is that we will start from our ground level. We will jump to two, then we have to pay 2 costs. After that, we will jump to two, then we will jump to one. We have to pay 2 costs, so total answer is going to be equal to 3. Because we will give 3 steps on the cost of the next step. To reach beyond the last step. Now, to solve the dynamic programming, we are going to focus on the tabulation solution. If we look carefully, we will see that in every level, we are going to have 2 choices. Like, let's focus on this example, for which our answer should be equal to 3. Every level, we have 2 choices on each step. We can jump to one or two. Every step, we have this choice, either we can go to plus one or we can go to plus two. And if we look at this in reverse fashion, then what can we say that if we stand on the right step, for example, let's suppose we stand on the right step. If we are standing here, then for any right step, we have 2 choices. Either we have jumped to one or two before, or we have jumped to two. Or we can reach to one or two before. So, the question in this is that we can go to the right step and jump to one or two before, so technically, we are thinking that if we reach to one or two, then there are two possible scenarios to reach. Either we have already standing on the right step, or we have jumped to one or two before, or we have jumped to one or two before, so we have reached to one or two before, or we have jumped to one or two before, or we can jump to one or two before, or we can jump to one or two before, and in the question of what do we have to do, we have to figure out that we have reached to one or two before, or we have to cross to one or two before, how will we get the minimum cost? Now, if we have to cross to one, then why not cross to one intermediate, and we have to cross to one, so if we have to cross to one random, then we can cross to one random, we will apply to our inner stair and we will apply to our final answer. So let's try to think of a general intuition of a general logic, which can solve any IIT-Stair problem for us. If we want to cross this IIT-Stair case, then in DB, we already know that dynamic programming is the optimal substructure. The optimal substructure means if we have a small problem solution, if we have a small problem solution, then we can take a big problem of our optimal solution. So here, the biggest value of this is the length of the entire stair case and the length of the entire stair case and the size of the entire stair case means if there is one step then there is a small problem. So the biggest IIT value would have been the biggest problem, and the size of the entire IIT value would have been the smaller problem. So, to solve this for the IIT, this is the IIT-Stair problem and the IIT-Stair problem. So if this is a dynamic programming question, we know that this is a optimal substructure. جس کا مطلب یہ ہے کہ اگر i-1 اور i-2 کے لے ہمیں سολュیشن آولریڈی پتا ہو تو ہم کسی بھی آئے کے لے سολュیشن نکال سکتے ہیں i-1 and i-2 ہمیں ری چھوٹی پروبلمزے ان کے اپٹیمل سολュشنز اگر ہمیں ریپا سολュیڈی ہے تو ہم کسی بھی آئے کے لے سوال کو سολ کر سکتے ہیں تو لچ ازیوم کی i-1 and i-2 کا ہمیں ریپا سολュشن ہے مطلب یہ جو ہمیں رہا i-1 بھی منمم کسٹ ہمیں آولریڈی پتا ہے تو ان کیا ہم کہتے ہیں کہ اگر ہم i-1 پر کریں تو ہمیں سے پلس 1 کا jump لے نایا تو ہم i پر پوچ جائیں گے تو اتنی منمم کسٹ کے اندر ہم کیا کریں گے i-1 کی جو کسٹ آتی ہے اس کو کروس کرنے کے لے اس کسٹ کو آڈ کرنے گے تو ہم کسی بھی آئیت سٹیر تک پوچھنے کا یا آئیت سٹپ تک پوچھنے کی کس نکال سکتے ہیں مطلب فر any i پر ایک کسٹ ہم کسٹ ہے تو اس کے اندر صرف ہمیں کسٹ of i-1 کو آڈ کرنایا کہ یہاں تک پوچھنے کی تو کسٹ نکال لی پر اس کے بعد ہمیں ایک کا jump پلینہ پڑے گا تو jump plnے کے لے ہمیں یہاں لی کسٹ بھی لی نہیں پڑے گی تو اس کو ہم نے آڈ کر گیا یہ تو ہوگئے first case آئیت سکتے ہیں سکن کے اسکئے سکن کے اسے کہ ہمیں i-2 کی آولریڈی minimum کسٹ پتا ہے ہم یہاں پر کھڑے تو we already know the minimum cost for i-2 and here we simply کیا کریں گے plus 2 کا jump plnے اور i-2 پر پانچ جائیں گے پلس 2 کا jump plnے کے لے ہمیں اس step ki cost دے نہیں بڑے گی اس step ki cost دے نہیں کا مطلب ہے کہ ہمیں already دے نہ پڑے گا cost of i-2 تو i-2 ایک تک پوچھنے کا ایک تو یہ کسٹ بنتا ہے ایک یہ کسٹ بنتا ہے اور DP کے اندر ہمیں ہرے کائی کے لے minimum cost چیے تو دو نوں میں سے یہ value 1 and value 2 میں سے جو بھی ہماری minimum value ہوگی جو بھی ہماری minimum value ہوگی that is going to be our final solution to reach i تو اسے ری کے سے ہمارہ انتیوشن بنتا ہے اپنے اس سوال کو logicaly solve کرنے کے لے ki kisee ayet step پر اگر ہم reach کرنا چاہتے میری words پہ بخاہ زادہ dhanda میں کہریوں تو یہ کی a cost kisee ayet cost kisee dos no ms j b minimum h g u s e h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h h i minus 2 and last empir which will be neap u n n d secondo k n k st brx r minus g s lambda vo n d a l k s سب سے پہلے we will start solving for i is equal to 2 i is equal to 2 کے لے solve کریں گے تو اس level پر ہماری پس یہ دو value zen gom mi calculate کرنا پڑے گا i is equal to 2 کے لے ہماری پس first value کیا کالکلیٹ ہوگی that will be dp of i minus 1 which is 0 plus cost of i minus 1 تو first index he cost کیا ہے that is equal to 100 similally second choice میں کیا ہوگa dp of i minus 2 which is 0 plus cost of i minus 2 ملالب ضرے تھیں index he cost which is equal to 1 تو definitley this is minimum تو ہمارے i is equal to 2 کے لے value بھی ہمارے جائے گئے 1k cool اب اس calculation کیا ہے اگر ہم visually ریکھی تو it basically means کی اگر ہم اس second index پر آنا چاہتے یا اس second step پر آنا چاہتے ہیں تو ہمارے پس 2 choice یا تو ہم یہاں سے ekka jump لے کر آسکتے یا پھر ہم یہاں سے 2 کا jump لے کر آسکتے ہیں اگر ہم نے یہاں سے 2 کا jump لیا تو اس 케이스 میں ہمیں 1 ویڈی کس دی نہیں بڑھی و اگر ہم نے یہاں پر 1 ایک کا jump لیا تو اس 케이스 میں ہمیں 100 ویڈی کس دی نہیں بڑھی نونوں میں سے کون سی کس minimum ہے definitley 1 ویڈی کس minimum ہے تو ہم 1 سے ایں گے 2 کا jump لے کر on this particular index تو اسی لے the minimum cost is going to be equal to 1 اسی طریقے سے if we also calculate for 3 now let's compute for 3 we cost 1 plus cost of 2 is equal to also 1 second case dp of i-2 dp of i-2 we get 0 plus cost of this index 1 is equal to 100 so definitely we have a lower cost is equal to 2 so this value will be 2k equal for 4 we see i is equal to 4 we have 2 values first value is this dp of i-1 dp of i-2k equal plus cost of i-1 dp of i-2k the cost is going to be equal to 1 and the second choice is for i-2 if we come from here so 1 we have already plus the cost for index 2 will be equal to 1 so here the minimum case scenario is 3 so we have answer 3 now this calculation means if we want to reach i is equal to 4 then we have 2 choices or we can jump from here to here or we can jump from here to here if we jump from here to here so here i is equal to 3 we have already 2k equal to 2k if we jump from 1 then we have to give this cost which is going to be equal to 3 the second case is to reach here i-2k equal to 2 we have already 1k equal to 2 and here we will jump from here to here so our 1 more cost will be plus 1 which is going to equal to 2 value so definitely 2 our minimum value is that will be the answer this should actually be equal to 2 and then final value will be calculated so we will calculate i is equal to 5 i is equal to 5 we have 2 choices first choice for this value is we add 2 with the cost of index 4 which is 1 and we add 3 with the cost of 3 which is also equal to 1 so in both cases we will have the answer 3k equal so the final answer is going to be equal to 3 which is how we solve the problem now we have written the code and we can do 1 more level of space optimization if we look at our DP values then for each i we are using DP of i minus 1 and DP of i minus 2 that is, we are using the previous 2 values and the previous values we are using the new so why not we take a complete DP to create we take the variables to store our previous 2 values that is we take one variable previous one which will work which is doing the DP of 0 we will initialize it and another variable previous 2 which will work which is doing the DP of 1 so we will initialize it so now we don't need these values nor do we need this vector and another variable is the result which will store the answer so now we will store the previous 2 values so every time we are going to calculate the result result will be minimum of DP of i minus 1 that is the previous level so the previous level is this previous 2 and the previous level is this previous one so this way we have replaced the variables and the last month we have to update that is, previous 1 and now we are equal to previous 2 previous 2 and now we are equal to the result value and finally we will return the result value that we compute let's run the code and submit it so this way we solve our minimum cost climbing steps problem so I hope that we have successfully completed today's lecture we have solved the time complexity in solving this question that is big of n we already know the tabulation and we have just run the loop and the space complexity is like that is constant big of 1 because we have optimized our space we are not using any area we are using only 3 variables so if we have successfully completed today's lecture then you can mark your attendance down the comments and also share your progress with me on Twitter which will be in the description box for today's lecture keep learning and keep practicing",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 2.0,
+            "text": " Hi everyone and welcome to the complete DSS series"
+        },
+        {
+            "start": 2.0,
+            "end": 4.0,
+            "text": " and today we are going to solve a classical DP problem"
+        },
+        {
+            "start": 4.0,
+            "end": 6.0,
+            "text": " which is called minimum cost climbing stairs."
+        },
+        {
+            "start": 6.0,
+            "end": 8.0,
+            "text": " Now if we want to question about DP or DSS"
+        },
+        {
+            "start": 8.0,
+            "end": 10.0,
+            "text": " then it will be available in the playlist."
+        },
+        {
+            "start": 10.0,
+            "end": 12.0,
+            "text": " Also there is a link for a company-wise"
+        },
+        {
+            "start": 12.0,
+            "end": 14.0,
+            "text": " DSS sheet in the description box."
+        },
+        {
+            "start": 14.0,
+            "end": 16.0,
+            "text": " So let's start with the problem."
+        },
+        {
+            "start": 16.0,
+            "end": 18.0,
+            "text": " The problem is called min cost climbing stairs."
+        },
+        {
+            "start": 18.0,
+            "end": 22.0,
+            "text": " And this is also a problem number 746 on 8 code."
+        },
+        {
+            "start": 22.0,
+            "end": 24.0,
+            "text": " Now before we have already done the climbing stairs"
+        },
+        {
+            "start": 24.0,
+            "end": 26.0,
+            "text": " that are the questions we have already made in the series."
+        },
+        {
+            "start": 26.0,
+            "end": 30.0,
+            "text": " We used the one-day DP to do climbing stairs."
+        },
+        {
+            "start": 30.0,
+            "end": 34.0,
+            "text": " So the same logic is also the question of minimum cost climbing stairs."
+        },
+        {
+            "start": 34.0,
+            "end": 38.0,
+            "text": " In fact this is a variation of the same problem."
+        },
+        {
+            "start": 38.0,
+            "end": 42.0,
+            "text": " The question is called the cost in the area"
+        },
+        {
+            "start": 42.0,
+            "end": 44.0,
+            "text": " which is a different step of a staircase."
+        },
+        {
+            "start": 44.0,
+            "end": 48.0,
+            "text": " For example, if we have three elements in the area"
+        },
+        {
+            "start": 48.0,
+            "end": 50.0,
+            "text": " which we have three steps in the area"
+        },
+        {
+            "start": 50.0,
+            "end": 54.0,
+            "text": " which is given as a staircase in the area"
+        },
+        {
+            "start": 54.0,
+            "end": 58.0,
+            "text": " this is step 1 and this is step 2."
+        },
+        {
+            "start": 58.0,
+            "end": 62.0,
+            "text": " So here we have given each item a step."
+        },
+        {
+            "start": 62.0,
+            "end": 66.0,
+            "text": " If this is for I equal 0, then I equal 0."
+        },
+        {
+            "start": 66.0,
+            "end": 68.0,
+            "text": " I mean it is the cost of the step."
+        },
+        {
+            "start": 68.0,
+            "end": 72.0,
+            "text": " First step is the cost of 15, second step is the cost of 20."
+        },
+        {
+            "start": 72.0,
+            "end": 76.0,
+            "text": " So if we want to cross the steps in the staircase"
+        },
+        {
+            "start": 76.0,
+            "end": 80.0,
+            "text": " then we have to cross the steps to give this cost to cross the steps."
+        },
+        {
+            "start": 80.0,
+            "end": 82.0,
+            "text": " Now our eventual goal is"
+        },
+        {
+            "start": 82.0,
+            "end": 84.0,
+            "text": " that we want to reach the top of the floor."
+        },
+        {
+            "start": 84.0,
+            "end": 88.0,
+            "text": " And the top of the floor is the final step of the staircase."
+        },
+        {
+            "start": 88.0,
+            "end": 96.0,
+            "text": " The top of the floor is that we have to cross the steps from the last step."
+        },
+        {
+            "start": 96.0,
+            "end": 100.0,
+            "text": " So we have to find out the minimum cost of the floor."
+        },
+        {
+            "start": 100.0,
+            "end": 110.0,
+            "text": " And the top of the floor is that we now have to find out the minimum cost."
+        },
+        {
+            "start": 110.0,
+            "end": 112.0,
+            "text": " بہت سارے ملٹپل تری کے ہیں"
+        },
+        {
+            "start": 112.0,
+            "end": 114.0,
+            "text": " بیاند the last step جانے کے"
+        },
+        {
+            "start": 114.0,
+            "end": 117.0,
+            "text": " سوالی کے اندر there is also one more important condition"
+        },
+        {
+            "start": 117.0,
+            "end": 119.0,
+            "text": " جس سے میں پتہ چلتے ہیں کہ یہ ایک نائیمیک پر برامی کا سوالے"
+        },
+        {
+            "start": 119.0,
+            "end": 121.0,
+            "text": " تو in this particular problem"
+        },
+        {
+            "start": 121.0,
+            "end": 124.0,
+            "text": " ہم کسی بھی آئیت step کو جب بھی کلائیں کریں گے"
+        },
+        {
+            "start": 124.0,
+            "end": 126.0,
+            "text": " تو وہاں سے ہم یا تو ایک step لے سکتے ہیں"
+        },
+        {
+            "start": 126.0,
+            "end": 128.0,
+            "text": " یا ایک بار میں ہم دو کا بھی جمп لے سکتے ہیں"
+        },
+        {
+            "start": 128.0,
+            "end": 130.0,
+            "text": " مطلب ا if i start from here"
+        },
+        {
+            "start": 130.0,
+            "end": 132.0,
+            "text": " so either i can go directly to the first step"
+        },
+        {
+            "start": 132.0,
+            "end": 134.0,
+            "text": " or i can go directly to the second step"
+        },
+        {
+            "start": 134.0,
+            "end": 137.0,
+            "text": " plus ہم ارے لیس starting position"
+        },
+        {
+            "start": 137.0,
+            "end": 139.0,
+            "text": " کیا اندر بھی فلکسبی لٹی ہے"
+        },
+        {
+            "start": 139.0,
+            "end": 141.0,
+            "text": " ہم چاہیں تو index 0 سے بھی start کر سکتے ہیں"
+        },
+        {
+            "start": 141.0,
+            "end": 143.0,
+            "text": " Index 1 سے بھی start کر سکتے ہیں"
+        },
+        {
+            "start": 143.0,
+            "end": 145.0,
+            "text": " so this is also important"
+        },
+        {
+            "start": 145.0,
+            "end": 147.0,
+            "text": " لیکن یہ تو ہم کلائیں کرنائے"
+        },
+        {
+            "start": 147.0,
+            "end": 149.0,
+            "text": " یہاں سے start کر سکتے ہیں"
+        },
+        {
+            "start": 149.0,
+            "end": 151.0,
+            "text": " تو او سارے پوصبل cases کو ایک بار دیکھتے ہیں"
+        },
+        {
+            "start": 151.0,
+            "end": 153.0,
+            "text": " اس ایم کلے ریکسے ہیں"
+        },
+        {
+            "start": 153.0,
+            "end": 155.0,
+            "text": " لیکن suppose ہم index 0 سے start کر دے"
+        },
+        {
+            "start": 155.0,
+            "end": 157.0,
+            "text": " اب اگر ہم یہاں سے start کریں گے"
+        },
+        {
+            "start": 157.0,
+            "end": 159.2,
+            "text": " تو سب سے پہلے ہوسکتے ہیں کہ ہم one"
+        },
+        {
+            "start": 159.2,
+            "end": 160.0,
+            "text": " کا جمп لے"
+        },
+        {
+            "start": 160.0,
+            "end": 161.6,
+            "text": " اگر ہم نے یہاں سے one"
+        },
+        {
+            "start": 161.6,
+            "end": 163.0,
+            "text": " کا جمп لیا تو اس кیس میں ہمیں"
+        },
+        {
+            "start": 193.0,
+            "end": 198.16,
+            "text": " Because we are crossing this step then in that case the total cost will come out to be 25."
+        },
+        {
+            "start": 198.16,
+            "end": 200.16,
+            "text": " So this is an example case."
+        },
+        {
+            "start": 200.16,
+            "end": 205.08,
+            "text": " This is the second example case that we start from the first step."
+        },
+        {
+            "start": 205.08,
+            "end": 209.96,
+            "text": " If I start from here, then we can play one jump or two jump."
+        },
+        {
+            "start": 209.96,
+            "end": 214.74,
+            "text": " If we start from here, we have to pay 15 costs and jump one jump."
+        },
+        {
+            "start": 214.74,
+            "end": 218.9,
+            "text": " If we go to 20, then we have to go beyond level to another level."
+        },
+        {
+            "start": 218.9,
+            "end": 221.4,
+            "text": " To jump one jump, we have to pay 20 costs."
+        },
+        {
+            "start": 221.8,
+            "end": 223.8,
+            "text": " So why don't we start from here?"
+        },
+        {
+            "start": 223.8,
+            "end": 227.70000000000002,
+            "text": " We start from the first step, then we have to pay 15 costs in that case."
+        },
+        {
+            "start": 227.70000000000002,
+            "end": 230.5,
+            "text": " But what we do is we will jump directly plus two."
+        },
+        {
+            "start": 230.5,
+            "end": 234.70000000000002,
+            "text": " In this case, we will reach beyond directly, then we will get the answer to 15."
+        },
+        {
+            "start": 234.70000000000002,
+            "end": 236.70000000000002,
+            "text": " There are also multiple cases we want."
+        },
+        {
+            "start": 236.70000000000002,
+            "end": 240.20000000000002,
+            "text": " We can take 1, 1, 1, 1, 3 steps."
+        },
+        {
+            "start": 240.20000000000002,
+            "end": 244.9,
+            "text": " So multiple cases are made, but the minimum cost that we have will be 15."
+        },
+        {
+            "start": 244.9,
+            "end": 248.70000000000002,
+            "text": " When we start from the first step and jump from the first two,"
+        },
+        {
+            "start": 248.79999999999998,
+            "end": 251.29999999999998,
+            "text": " in which we have to pay 15 costs."
+        },
+        {
+            "start": 251.29999999999998,
+            "end": 254.1,
+            "text": " In fact, I have also highlighted the answer here."
+        },
+        {
+            "start": 254.1,
+            "end": 258.8,
+            "text": " We will step up to 15 and then jump to plus two."
+        },
+        {
+            "start": 258.8,
+            "end": 263.0,
+            "text": " The answer for this particular example is going to be equal to 15."
+        },
+        {
+            "start": 263.0,
+            "end": 265.0,
+            "text": " Similarly, if we look at this example,"
+        },
+        {
+            "start": 265.0,
+            "end": 267.8,
+            "text": " here we have n is equal to 5 steps."
+        },
+        {
+            "start": 267.8,
+            "end": 269.5,
+            "text": " How will we see the staircase?"
+        },
+        {
+            "start": 269.5,
+            "end": 272.0,
+            "text": " The staircase is going to look something like this."
+        },
+        {
+            "start": 272.0,
+            "end": 276.7,
+            "text": " Where we will look something like this on every level."
+        },
+        {
+            "start": 276.8,
+            "end": 280.0,
+            "text": " The answer is that we will start from our ground level."
+        },
+        {
+            "start": 280.0,
+            "end": 283.2,
+            "text": " We will jump to two, then we have to pay 2 costs."
+        },
+        {
+            "start": 283.2,
+            "end": 288.2,
+            "text": " After that, we will jump to two, then we will jump to one."
+        },
+        {
+            "start": 288.2,
+            "end": 292.0,
+            "text": " We have to pay 2 costs, so total answer is going to be equal to 3."
+        },
+        {
+            "start": 292.0,
+            "end": 295.0,
+            "text": " Because we will give 3 steps on the cost of the next step."
+        },
+        {
+            "start": 295.0,
+            "end": 297.3,
+            "text": " To reach beyond the last step."
+        },
+        {
+            "start": 297.3,
+            "end": 302.0,
+            "text": " Now, to solve the dynamic programming, we are going to focus on the tabulation solution."
+        },
+        {
+            "start": 302.1,
+            "end": 304.9,
+            "text": " If we look carefully, we will see that in every level,"
+        },
+        {
+            "start": 304.9,
+            "end": 307.4,
+            "text": " we are going to have 2 choices."
+        },
+        {
+            "start": 307.4,
+            "end": 309.4,
+            "text": " Like, let's focus on this example,"
+        },
+        {
+            "start": 309.4,
+            "end": 312.5,
+            "text": " for which our answer should be equal to 3."
+        },
+        {
+            "start": 312.5,
+            "end": 315.9,
+            "text": " Every level, we have 2 choices on each step."
+        },
+        {
+            "start": 315.9,
+            "end": 319.2,
+            "text": " We can jump to one or two."
+        },
+        {
+            "start": 319.2,
+            "end": 321.1,
+            "text": " Every step, we have this choice,"
+        },
+        {
+            "start": 321.1,
+            "end": 324.9,
+            "text": " either we can go to plus one or we can go to plus two."
+        },
+        {
+            "start": 324.9,
+            "end": 327.9,
+            "text": " And if we look at this in reverse fashion,"
+        },
+        {
+            "start": 328.0,
+            "end": 331.79999999999995,
+            "text": " then what can we say that if we stand on the right step,"
+        },
+        {
+            "start": 332.59999999999997,
+            "end": 336.29999999999995,
+            "text": " for example, let's suppose we stand on the right step."
+        },
+        {
+            "start": 336.29999999999995,
+            "end": 337.79999999999995,
+            "text": " If we are standing here,"
+        },
+        {
+            "start": 337.79999999999995,
+            "end": 341.5,
+            "text": " then for any right step, we have 2 choices."
+        },
+        {
+            "start": 341.5,
+            "end": 346.79999999999995,
+            "text": " Either we have jumped to one or two before,"
+        },
+        {
+            "start": 346.79999999999995,
+            "end": 348.79999999999995,
+            "text": " or we have jumped to two."
+        },
+        {
+            "start": 348.79999999999995,
+            "end": 351.59999999999997,
+            "text": " Or we can reach to one or two before."
+        },
+        {
+            "start": 351.59999999999997,
+            "end": 356.79999999999995,
+            "text": " So, the question in this is that we can go to the right step"
+        },
+        {
+            "start": 356.8,
+            "end": 360.2,
+            "text": " and jump to one or two before,"
+        },
+        {
+            "start": 360.2,
+            "end": 364.7,
+            "text": " so technically, we are thinking that if we reach to one or two,"
+        },
+        {
+            "start": 364.7,
+            "end": 367.7,
+            "text": " then there are two possible scenarios to reach."
+        },
+        {
+            "start": 367.7,
+            "end": 370.7,
+            "text": " Either we have already standing on the right step,"
+        },
+        {
+            "start": 370.7,
+            "end": 373.2,
+            "text": " or we have jumped to one or two before,"
+        },
+        {
+            "start": 373.2,
+            "end": 376.90000000000003,
+            "text": " or we have jumped to one or two before,"
+        },
+        {
+            "start": 376.90000000000003,
+            "end": 379.1,
+            "text": " so we have reached to one or two before,"
+        },
+        {
+            "start": 379.1,
+            "end": 382.1,
+            "text": " or we have jumped to one or two before,"
+        },
+        {
+            "start": 382.1,
+            "end": 385.1,
+            "text": " or we can jump to one or two before,"
+        },
+        {
+            "start": 385.20000000000005,
+            "end": 387.5,
+            "text": " or we can jump to one or two before,"
+        },
+        {
+            "start": 387.5,
+            "end": 389.70000000000005,
+            "text": " and in the question of what do we have to do,"
+        },
+        {
+            "start": 389.70000000000005,
+            "end": 393.70000000000005,
+            "text": " we have to figure out that we have reached to one or two before,"
+        },
+        {
+            "start": 393.70000000000005,
+            "end": 396.20000000000005,
+            "text": " or we have to cross to one or two before,"
+        },
+        {
+            "start": 396.20000000000005,
+            "end": 398.20000000000005,
+            "text": " how will we get the minimum cost?"
+        },
+        {
+            "start": 398.20000000000005,
+            "end": 400.70000000000005,
+            "text": " Now, if we have to cross to one,"
+        },
+        {
+            "start": 400.70000000000005,
+            "end": 404.20000000000005,
+            "text": " then why not cross to one intermediate,"
+        },
+        {
+            "start": 404.20000000000005,
+            "end": 406.70000000000005,
+            "text": " and we have to cross to one,"
+        },
+        {
+            "start": 406.70000000000005,
+            "end": 409.20000000000005,
+            "text": " so if we have to cross to one random,"
+        },
+        {
+            "start": 409.20000000000005,
+            "end": 411.70000000000005,
+            "text": " then we can cross to one random,"
+        },
+        {
+            "start": 411.70000000000005,
+            "end": 413.70000000000005,
+            "text": " we will apply to our inner stair"
+        },
+        {
+            "start": 413.8,
+            "end": 415.8,
+            "text": " and we will apply to our final answer."
+        },
+        {
+            "start": 415.8,
+            "end": 418.59999999999997,
+            "text": " So let's try to think of a general intuition"
+        },
+        {
+            "start": 418.59999999999997,
+            "end": 420.3,
+            "text": " of a general logic,"
+        },
+        {
+            "start": 420.3,
+            "end": 424.09999999999997,
+            "text": " which can solve any IIT-Stair problem for us."
+        },
+        {
+            "start": 424.09999999999997,
+            "end": 427.59999999999997,
+            "text": " If we want to cross this IIT-Stair case,"
+        },
+        {
+            "start": 427.59999999999997,
+            "end": 429.3,
+            "text": " then in DB, we already know that"
+        },
+        {
+            "start": 429.3,
+            "end": 432.59999999999997,
+            "text": " dynamic programming is the optimal substructure."
+        },
+        {
+            "start": 432.59999999999997,
+            "end": 434.59999999999997,
+            "text": " The optimal substructure means"
+        },
+        {
+            "start": 434.59999999999997,
+            "end": 437.8,
+            "text": " if we have a small problem solution,"
+        },
+        {
+            "start": 437.8,
+            "end": 439.59999999999997,
+            "text": " if we have a small problem solution,"
+        },
+        {
+            "start": 439.59999999999997,
+            "end": 443.59999999999997,
+            "text": " then we can take a big problem of our optimal solution."
+        },
+        {
+            "start": 443.6,
+            "end": 446.3,
+            "text": " So here, the biggest value of this is"
+        },
+        {
+            "start": 446.3,
+            "end": 448.70000000000005,
+            "text": " the length of the entire stair case"
+        },
+        {
+            "start": 448.70000000000005,
+            "end": 451.5,
+            "text": " and the length of the entire stair case"
+        },
+        {
+            "start": 451.5,
+            "end": 453.5,
+            "text": " and the size of the entire stair case"
+        },
+        {
+            "start": 453.5,
+            "end": 457.5,
+            "text": " means if there is one step then there is a small problem."
+        },
+        {
+            "start": 457.5,
+            "end": 459.5,
+            "text": " So the biggest IIT value"
+        },
+        {
+            "start": 459.5,
+            "end": 460.90000000000003,
+            "text": " would have been the biggest problem,"
+        },
+        {
+            "start": 460.90000000000003,
+            "end": 462.3,
+            "text": " and the size of the entire IIT value"
+        },
+        {
+            "start": 462.3,
+            "end": 463.3,
+            "text": " would have been the smaller problem."
+        },
+        {
+            "start": 463.3,
+            "end": 465.90000000000003,
+            "text": " So, to solve this for the IIT,"
+        },
+        {
+            "start": 465.90000000000003,
+            "end": 468.90000000000003,
+            "text": " this is the IIT-Stair problem and the IIT-Stair problem."
+        },
+        {
+            "start": 468.90000000000003,
+            "end": 470.8,
+            "text": " So if this is a dynamic programming question,"
+        },
+        {
+            "start": 470.8,
+            "end": 473.20000000000005,
+            "text": " we know that this is a optimal substructure."
+        },
+        {
+            "start": 473.2,
+            "end": 475.94,
+            "text": " جس کا مطلب یہ ہے کہ اگر i-1"
+        },
+        {
+            "start": 475.94,
+            "end": 476.76,
+            "text": " اور i-2"
+        },
+        {
+            "start": 476.76,
+            "end": 478.4,
+            "text": " کے لے ہمیں سολュیشن آولریڈی پتا ہو"
+        },
+        {
+            "start": 478.4,
+            "end": 481.08,
+            "text": " تو ہم کسی بھی آئے کے لے سολュیشن نکال سکتے ہیں"
+        },
+        {
+            "start": 481.08,
+            "end": 482.36,
+            "text": " i-1"
+        },
+        {
+            "start": 482.36,
+            "end": 483.36,
+            "text": " and i-2"
+        },
+        {
+            "start": 483.36,
+            "end": 484.68,
+            "text": " ہمیں ری چھوٹی پروبلمزے"
+        },
+        {
+            "start": 484.68,
+            "end": 485.8,
+            "text": " ان کے اپٹیمل سολュشنز"
+        },
+        {
+            "start": 485.8,
+            "end": 486.88,
+            "text": " اگر ہمیں ریپا سολュیڈی ہے"
+        },
+        {
+            "start": 486.88,
+            "end": 489.32,
+            "text": " تو ہم کسی بھی آئے کے لے سوال کو سολ کر سکتے ہیں"
+        },
+        {
+            "start": 489.32,
+            "end": 491.84,
+            "text": " تو لچ ازیوم کی i-1"
+        },
+        {
+            "start": 491.84,
+            "end": 492.71999999999997,
+            "text": " and i-2"
+        },
+        {
+            "start": 492.71999999999997,
+            "end": 494.15999999999997,
+            "text": " کا ہمیں ریپا سολュشن ہے"
+        },
+        {
+            "start": 494.15999999999997,
+            "end": 495.3,
+            "text": " مطلب یہ جو ہمیں رہا"
+        },
+        {
+            "start": 495.3,
+            "end": 496.06,
+            "text": " i-1"
+        },
+        {
+            "start": 503.2,
+            "end": 504.84,
+            "text": " بھی منمم کسٹ ہمیں آولریڈی پتا ہے"
+        },
+        {
+            "start": 504.84,
+            "end": 507.38,
+            "text": " تو ان کیا ہم کہتے ہیں کہ اگر ہم i-1"
+        },
+        {
+            "start": 507.38,
+            "end": 509.03999999999996,
+            "text": " پر کریں تو ہمیں سے پلس 1 کا jump"
+        },
+        {
+            "start": 509.03999999999996,
+            "end": 511.0,
+            "text": " لے نایا تو ہم i پر پوچ جائیں گے"
+        },
+        {
+            "start": 511.0,
+            "end": 513.84,
+            "text": " تو اتنی منمم کسٹ کے اندر ہم کیا کریں گے"
+        },
+        {
+            "start": 513.84,
+            "end": 515.0,
+            "text": " i-1"
+        },
+        {
+            "start": 515.0,
+            "end": 516.08,
+            "text": " کی جو کسٹ آتی ہے"
+        },
+        {
+            "start": 516.08,
+            "end": 517.4,
+            "text": " اس کو کروس کرنے کے لے"
+        },
+        {
+            "start": 517.4,
+            "end": 518.98,
+            "text": " اس کسٹ کو آڈ کرنے گے"
+        },
+        {
+            "start": 518.98,
+            "end": 520.2,
+            "text": " تو ہم کسی بھی آئیت"
+        },
+        {
+            "start": 520.2,
+            "end": 522.0,
+            "text": " سٹیر تک پوچھنے کا"
+        },
+        {
+            "start": 522.0,
+            "end": 525.16,
+            "text": " یا آئیت سٹپ تک پوچھنے کی کس نکال سکتے ہیں"
+        },
+        {
+            "start": 525.16,
+            "end": 526.16,
+            "text": " مطلب"
+        },
+        {
+            "start": 526.16,
+            "end": 527.84,
+            "text": " فر any i"
+        },
+        {
+            "start": 533.2,
+            "end": 535.2,
+            "text": " پر ایک کسٹ ہم کسٹ ہے"
+        },
+        {
+            "start": 535.2,
+            "end": 536.84,
+            "text": " تو اس کے اندر صرف ہمیں"
+        },
+        {
+            "start": 536.84,
+            "end": 540.38,
+            "text": " کسٹ of i-1 کو آڈ کرنایا"
+        },
+        {
+            "start": 540.38,
+            "end": 541.5600000000001,
+            "text": " کہ یہاں تک پوچھنے کی تو"
+        },
+        {
+            "start": 541.5600000000001,
+            "end": 543.0,
+            "text": " کسٹ نکال لی پر اس کے بعد"
+        },
+        {
+            "start": 543.0,
+            "end": 544.48,
+            "text": " ہمیں ایک کا jump پلینہ پڑے گا"
+        },
+        {
+            "start": 544.48,
+            "end": 545.6600000000001,
+            "text": " تو jump plnے کے لے ہمیں"
+        },
+        {
+            "start": 545.6600000000001,
+            "end": 546.98,
+            "text": " یہاں لی کسٹ بھی لی نہیں پڑے گی"
+        },
+        {
+            "start": 546.98,
+            "end": 548.48,
+            "text": " تو اس کو ہم نے آڈ کر گیا"
+        },
+        {
+            "start": 548.48,
+            "end": 549.5200000000001,
+            "text": " یہ تو ہوگئے first case"
+        },
+        {
+            "start": 549.5200000000001,
+            "end": 550.82,
+            "text": " آئیت سکتے ہیں"
+        },
+        {
+            "start": 550.82,
+            "end": 551.98,
+            "text": " سکن کے اسکئے"
+        },
+        {
+            "start": 551.98,
+            "end": 553.48,
+            "text": " سکن کے اسے کہ ہمیں i-2"
+        },
+        {
+            "start": 553.48,
+            "end": 554.4200000000001,
+            "text": " کی آولریڈی minimum"
+        },
+        {
+            "start": 554.4200000000001,
+            "end": 555.12,
+            "text": " کسٹ پتا ہے"
+        },
+        {
+            "start": 555.12,
+            "end": 556.12,
+            "text": " ہم یہاں پر کھڑے"
+        },
+        {
+            "start": 556.12,
+            "end": 559.12,
+            "text": " تو we already know the minimum cost"
+        },
+        {
+            "start": 559.12,
+            "end": 562.12,
+            "text": " for i-2"
+        },
+        {
+            "start": 562.12,
+            "end": 565.12,
+            "text": " and here we simply"
+        },
+        {
+            "start": 565.12,
+            "end": 566.76,
+            "text": " کیا کریں گے plus 2 کا jump plnے"
+        },
+        {
+            "start": 566.76,
+            "end": 568.26,
+            "text": " اور i-2 پر پانچ جائیں گے"
+        },
+        {
+            "start": 568.26,
+            "end": 570.12,
+            "text": " پلس 2 کا jump plnے کے لے ہمیں"
+        },
+        {
+            "start": 570.12,
+            "end": 571.58,
+            "text": " اس step ki cost"
+        },
+        {
+            "start": 571.58,
+            "end": 572.5,
+            "text": " دے نہیں بڑے گی"
+        },
+        {
+            "start": 572.5,
+            "end": 573.48,
+            "text": " اس step ki cost"
+        },
+        {
+            "start": 573.48,
+            "end": 574.24,
+            "text": " دے نہیں کا مطلب ہے"
+        },
+        {
+            "start": 574.24,
+            "end": 575.0,
+            "text": " کہ ہمیں"
+        },
+        {
+            "start": 575.0,
+            "end": 575.62,
+            "text": " already"
+        },
+        {
+            "start": 575.62,
+            "end": 576.12,
+            "text": " دے نہ پڑے گا"
+        },
+        {
+            "start": 576.12,
+            "end": 577.74,
+            "text": " cost of i-2"
+        },
+        {
+            "start": 577.74,
+            "end": 578.78,
+            "text": " تو i-2"
+        },
+        {
+            "start": 578.78,
+            "end": 579.74,
+            "text": " ایک تک پوچھنے کا"
+        },
+        {
+            "start": 579.74,
+            "end": 580.74,
+            "text": " ایک تو یہ کسٹ بنتا ہے"
+        },
+        {
+            "start": 580.74,
+            "end": 581.74,
+            "text": " ایک یہ کسٹ بنتا ہے"
+        },
+        {
+            "start": 582.24,
+            "end": 583.4,
+            "text": " اور DP کے اندر ہمیں"
+        },
+        {
+            "start": 583.4,
+            "end": 584.2,
+            "text": " ہرے کائی کے لے"
+        },
+        {
+            "start": 584.2,
+            "end": 585.28,
+            "text": " minimum cost چیے"
+        },
+        {
+            "start": 585.28,
+            "end": 586.78,
+            "text": " تو دو نوں میں سے"
+        },
+        {
+            "start": 586.78,
+            "end": 587.6800000000001,
+            "text": " یہ value 1"
+        },
+        {
+            "start": 587.6800000000001,
+            "end": 588.52,
+            "text": " and value 2"
+        },
+        {
+            "start": 588.52,
+            "end": 589.24,
+            "text": " میں سے جو بھی"
+        },
+        {
+            "start": 589.24,
+            "end": 589.62,
+            "text": " ہماری"
+        },
+        {
+            "start": 589.62,
+            "end": 590.38,
+            "text": " minimum value"
+        },
+        {
+            "start": 590.38,
+            "end": 590.74,
+            "text": " ہوگی"
+        },
+        {
+            "start": 590.74,
+            "end": 592.12,
+            "text": " جو بھی ہماری"
+        },
+        {
+            "start": 592.12,
+            "end": 592.82,
+            "text": " minimum value"
+        },
+        {
+            "start": 592.82,
+            "end": 593.12,
+            "text": " ہوگی"
+        },
+        {
+            "start": 593.12,
+            "end": 595.62,
+            "text": " that is going to be our final solution"
+        },
+        {
+            "start": 595.62,
+            "end": 597.12,
+            "text": " to reach i"
+        },
+        {
+            "start": 597.12,
+            "end": 598.12,
+            "text": " تو اسے ری کے سے"
+        },
+        {
+            "start": 598.12,
+            "end": 599.36,
+            "text": " ہمارہ انتیوشن بنتا ہے"
+        },
+        {
+            "start": 599.36,
+            "end": 600.02,
+            "text": " اپنے"
+        },
+        {
+            "start": 600.02,
+            "end": 600.6,
+            "text": " اس سوال کو"
+        },
+        {
+            "start": 600.6,
+            "end": 601.26,
+            "text": " logicaly solve"
+        },
+        {
+            "start": 601.26,
+            "end": 601.84,
+            "text": " کرنے کے لے"
+        },
+        {
+            "start": 601.84,
+            "end": 602.6,
+            "text": " ki kisee"
+        },
+        {
+            "start": 602.6,
+            "end": 603.5,
+            "text": " ayet step"
+        },
+        {
+            "start": 603.5,
+            "end": 604.1,
+            "text": " پر اگر ہم"
+        },
+        {
+            "start": 604.1,
+            "end": 604.46,
+            "text": " reach"
+        },
+        {
+            "start": 604.46,
+            "end": 605.12,
+            "text": " کرنا چاہتے"
+        },
+        {
+            "start": 605.12,
+            "end": 605.2,
+            "text": " میری"
+        },
+        {
+            "start": 605.2,
+            "end": 605.6,
+            "text": " words"
+        },
+        {
+            "start": 605.6,
+            "end": 606.2,
+            "text": " پہ بخاہ زادہ"
+        },
+        {
+            "start": 606.2,
+            "end": 606.6,
+            "text": " dhanda"
+        },
+        {
+            "start": 606.6,
+            "end": 607.0,
+            "text": " میں"
+        },
+        {
+            "start": 607.0,
+            "end": 607.4,
+            "text": " کہریوں"
+        },
+        {
+            "start": 612.46,
+            "end": 612.74,
+            "text": " تو"
+        },
+        {
+            "start": 612.74,
+            "end": 613.2,
+            "text": " یہ کی"
+        },
+        {
+            "start": 613.2,
+            "end": 613.48,
+            "text": " a"
+        },
+        {
+            "start": 613.48,
+            "end": 613.8,
+            "text": " cost"
+        },
+        {
+            "start": 613.8,
+            "end": 614.28,
+            "text": " kisee"
+        },
+        {
+            "start": 614.28,
+            "end": 614.6800000000001,
+            "text": " ayet"
+        },
+        {
+            "start": 614.6800000000001,
+            "end": 614.92,
+            "text": " cost"
+        },
+        {
+            "start": 614.92,
+            "end": 615.44,
+            "text": " kisee"
+        },
+        {
+            "start": 615.44,
+            "end": 615.64,
+            "text": " dos"
+        },
+        {
+            "start": 615.64,
+            "end": 615.76,
+            "text": " no"
+        },
+        {
+            "start": 615.76,
+            "end": 615.88,
+            "text": " ms"
+        },
+        {
+            "start": 615.88,
+            "end": 616.24,
+            "text": " j"
+        },
+        {
+            "start": 616.24,
+            "end": 616.28,
+            "text": " b"
+        },
+        {
+            "start": 616.28,
+            "end": 616.62,
+            "text": " minimum"
+        },
+        {
+            "start": 616.62,
+            "end": 616.88,
+            "text": " h"
+        },
+        {
+            "start": 616.88,
+            "end": 616.94,
+            "text": " g"
+        },
+        {
+            "start": 616.94,
+            "end": 617.08,
+            "text": " u"
+        },
+        {
+            "start": 617.08,
+            "end": 617.12,
+            "text": " s"
+        },
+        {
+            "start": 617.12,
+            "end": 617.28,
+            "text": " e"
+        },
+        {
+            "start": 617.28,
+            "end": 617.38,
+            "text": " h"
+        },
+        {
+            "start": 617.38,
+            "end": 617.44,
+            "text": " h"
+        },
+        {
+            "start": 617.44,
+            "end": 617.54,
+            "text": " h"
+        },
+        {
+            "start": 617.54,
+            "end": 617.6800000000001,
+            "text": " h"
+        },
+        {
+            "start": 617.6800000000001,
+            "end": 617.72,
+            "text": " h"
+        },
+        {
+            "start": 617.72,
+            "end": 617.74,
+            "text": " h"
+        },
+        {
+            "start": 617.74,
+            "end": 617.84,
+            "text": " h"
+        },
+        {
+            "start": 617.84,
+            "end": 617.88,
+            "text": " h"
+        },
+        {
+            "start": 617.88,
+            "end": 617.92,
+            "text": " h"
+        },
+        {
+            "start": 617.92,
+            "end": 617.94,
+            "text": " h"
+        },
+        {
+            "start": 617.94,
+            "end": 618.1800000000001,
+            "text": " h"
+        },
+        {
+            "start": 618.1800000000001,
+            "end": 618.2,
+            "text": " h"
+        },
+        {
+            "start": 618.2,
+            "end": 618.24,
+            "text": " h"
+        },
+        {
+            "start": 618.24,
+            "end": 618.32,
+            "text": " h"
+        },
+        {
+            "start": 618.32,
+            "end": 618.92,
+            "text": " h"
+        },
+        {
+            "start": 618.92,
+            "end": 619.04,
+            "text": " h"
+        },
+        {
+            "start": 619.24,
+            "end": 619.34,
+            "text": " h"
+        },
+        {
+            "start": 619.34,
+            "end": 619.6800000000001,
+            "text": " h"
+        },
+        {
+            "start": 619.6800000000001,
+            "end": 620.32,
+            "text": " h"
+        },
+        {
+            "start": 620.32,
+            "end": 620.48,
+            "text": " h"
+        },
+        {
+            "start": 620.48,
+            "end": 620.6800000000001,
+            "text": " h"
+        },
+        {
+            "start": 620.6800000000001,
+            "end": 620.72,
+            "text": " h"
+        },
+        {
+            "start": 620.72,
+            "end": 620.74,
+            "text": " h"
+        },
+        {
+            "start": 620.74,
+            "end": 620.92,
+            "text": " h"
+        },
+        {
+            "start": 620.92,
+            "end": 620.98,
+            "text": " h"
+        },
+        {
+            "start": 620.98,
+            "end": 621.12,
+            "text": " h"
+        },
+        {
+            "start": 621.12,
+            "end": 621.1800000000001,
+            "text": " h"
+        },
+        {
+            "start": 621.1800000000001,
+            "end": 621.32,
+            "text": " h"
+        },
+        {
+            "start": 621.32,
+            "end": 621.48,
+            "text": " h"
+        },
+        {
+            "start": 621.48,
+            "end": 621.52,
+            "text": " h"
+        },
+        {
+            "start": 621.52,
+            "end": 622.08,
+            "text": " h"
+        },
+        {
+            "start": 622.08,
+            "end": 622.42,
+            "text": " h"
+        },
+        {
+            "start": 622.42,
+            "end": 622.92,
+            "text": " h"
+        },
+        {
+            "start": 622.92,
+            "end": 623.1800000000001,
+            "text": " h"
+        },
+        {
+            "start": 623.1800000000001,
+            "end": 623.48,
+            "text": " h"
+        },
+        {
+            "start": 623.48,
+            "end": 623.6800000000001,
+            "text": " h"
+        },
+        {
+            "start": 623.6800000000001,
+            "end": 623.92,
+            "text": " h"
+        },
+        {
+            "start": 623.92,
+            "end": 624.08,
+            "text": " h"
+        },
+        {
+            "start": 624.08,
+            "end": 624.32,
+            "text": " h"
+        },
+        {
+            "start": 624.32,
+            "end": 624.92,
+            "text": " h"
+        },
+        {
+            "start": 624.92,
+            "end": 625.08,
+            "text": " h"
+        },
+        {
+            "start": 625.08,
+            "end": 625.28,
+            "text": " h"
+        },
+        {
+            "start": 625.28,
+            "end": 625.92,
+            "text": " h"
+        },
+        {
+            "start": 625.92,
+            "end": 626.12,
+            "text": " h"
+        },
+        {
+            "start": 626.12,
+            "end": 626.92,
+            "text": " h"
+        },
+        {
+            "start": 626.92,
+            "end": 627.08,
+            "text": " h"
+        },
+        {
+            "start": 627.08,
+            "end": 627.1800000000001,
+            "text": " h"
+        },
+        {
+            "start": 627.1800000000001,
+            "end": 627.32,
+            "text": " h"
+        },
+        {
+            "start": 627.32,
+            "end": 628.08,
+            "text": " h"
+        },
+        {
+            "start": 628.08,
+            "end": 628.16,
+            "text": " h"
+        },
+        {
+            "start": 628.16,
+            "end": 628.32,
+            "text": " h"
+        },
+        {
+            "start": 628.32,
+            "end": 628.42,
+            "text": " h"
+        },
+        {
+            "start": 1229.26,
+            "end": 1229.6200000000001,
+            "text": " i"
+        },
+        {
+            "start": 1229.6200000000001,
+            "end": 1230.66,
+            "text": " minus 2"
+        },
+        {
+            "start": 1231.22,
+            "end": 1232.28,
+            "text": " and last"
+        },
+        {
+            "start": 1232.28,
+            "end": 1233.4,
+            "text": " empir"
+        },
+        {
+            "start": 1233.4,
+            "end": 1234.02,
+            "text": " which will be"
+        },
+        {
+            "start": 1234.02,
+            "end": 1234.3200000000002,
+            "text": " neap"
+        },
+        {
+            "start": 1234.3200000000002,
+            "end": 1235.42,
+            "text": " u"
+        },
+        {
+            "start": 1235.42,
+            "end": 1235.78,
+            "text": " n"
+        },
+        {
+            "start": 1235.78,
+            "end": 1235.92,
+            "text": " n"
+        },
+        {
+            "start": 1235.92,
+            "end": 1236.76,
+            "text": " d"
+        },
+        {
+            "start": 1236.76,
+            "end": 1237.54,
+            "text": " secondo"
+        },
+        {
+            "start": 1237.54,
+            "end": 1238.44,
+            "text": " k"
+        },
+        {
+            "start": 1238.44,
+            "end": 1238.6000000000001,
+            "text": " n"
+        },
+        {
+            "start": 1238.6000000000001,
+            "end": 1239.1200000000001,
+            "text": " k"
+        },
+        {
+            "start": 1239.1200000000001,
+            "end": 1239.64,
+            "text": " st"
+        },
+        {
+            "start": 1239.64,
+            "end": 1240.48,
+            "text": " br"
+        },
+        {
+            "start": 1240.48,
+            "end": 1241.0,
+            "text": "x"
+        },
+        {
+            "start": 1241.0,
+            "end": 1241.3400000000001,
+            "text": " r"
+        },
+        {
+            "start": 1241.3400000000001,
+            "end": 1241.64,
+            "text": " minus g"
+        },
+        {
+            "start": 1241.64,
+            "end": 1242.3400000000001,
+            "text": " s"
+        },
+        {
+            "start": 1242.3400000000001,
+            "end": 1243.0800000000002,
+            "text": " lambda"
+        },
+        {
+            "start": 1243.0800000000002,
+            "end": 1243.9,
+            "text": " vo"
+        },
+        {
+            "start": 1243.9,
+            "end": 1245.26,
+            "text": " n"
+        },
+        {
+            "start": 1248.78,
+            "end": 1249.8600000000001,
+            "text": " d"
+        },
+        {
+            "start": 1249.8600000000001,
+            "end": 1251.1200000000001,
+            "text": " a"
+        },
+        {
+            "start": 1251.1200000000001,
+            "end": 1253.96,
+            "text": " l"
+        },
+        {
+            "start": 1253.96,
+            "end": 1257.0,
+            "text": " k"
+        },
+        {
+            "start": 1257.0,
+            "end": 1257.92,
+            "text": " s"
+        },
+        {
+            "start": 1257.92,
+            "end": 1260.92,
+            "text": " سب سے پہلے we will start solving for i is equal to 2"
+        },
+        {
+            "start": 1260.92,
+            "end": 1262.96,
+            "text": " i is equal to 2 کے لے solve کریں گے تو اس level"
+        },
+        {
+            "start": 1262.96,
+            "end": 1265.1200000000001,
+            "text": " پر ہماری پس یہ دو value zen gom mi calculate"
+        },
+        {
+            "start": 1265.1200000000001,
+            "end": 1265.7,
+            "text": " کرنا پڑے گا"
+        },
+        {
+            "start": 1265.7,
+            "end": 1268.1200000000001,
+            "text": " i is equal to 2 کے لے ہماری پس first value"
+        },
+        {
+            "start": 1268.1200000000001,
+            "end": 1268.98,
+            "text": " کیا کالکلیٹ ہوگی"
+        },
+        {
+            "start": 1268.98,
+            "end": 1270.6000000000001,
+            "text": " that will be dp of i minus 1"
+        },
+        {
+            "start": 1270.6000000000001,
+            "end": 1271.44,
+            "text": " which is 0"
+        },
+        {
+            "start": 1271.44,
+            "end": 1273.96,
+            "text": " plus cost of i minus 1"
+        },
+        {
+            "start": 1273.96,
+            "end": 1275.6000000000001,
+            "text": " تو first index he cost"
+        },
+        {
+            "start": 1275.6000000000001,
+            "end": 1277.0,
+            "text": " کیا ہے that is equal to 100"
+        },
+        {
+            "start": 1277.0,
+            "end": 1278.44,
+            "text": " similally second choice"
+        },
+        {
+            "start": 1278.44,
+            "end": 1280.0,
+            "text": " میں کیا ہوگa dp of i minus 2"
+        },
+        {
+            "start": 1280.0,
+            "end": 1280.8000000000002,
+            "text": " which is 0"
+        },
+        {
+            "start": 1280.8000000000002,
+            "end": 1283.6000000000001,
+            "text": " plus cost of i minus 2"
+        },
+        {
+            "start": 1283.6000000000001,
+            "end": 1284.96,
+            "text": " ملالب ضرے تھیں index he cost"
+        },
+        {
+            "start": 1284.96,
+            "end": 1286.24,
+            "text": " which is equal to 1"
+        },
+        {
+            "start": 1286.24,
+            "end": 1287.84,
+            "text": " تو definitley this is minimum"
+        },
+        {
+            "start": 1287.84,
+            "end": 1289.88,
+            "text": " تو ہمارے i is equal to 2"
+        },
+        {
+            "start": 1289.88,
+            "end": 1291.38,
+            "text": " کے لے value بھی ہمارے جائے گئے"
+        },
+        {
+            "start": 1291.38,
+            "end": 1291.94,
+            "text": " 1k cool"
+        },
+        {
+            "start": 1291.94,
+            "end": 1292.96,
+            "text": " اب اس calculation"
+        },
+        {
+            "start": 1292.96,
+            "end": 1293.66,
+            "text": " کیا ہے"
+        },
+        {
+            "start": 1293.66,
+            "end": 1294.4,
+            "text": " اگر ہم visually"
+        },
+        {
+            "start": 1294.4,
+            "end": 1294.88,
+            "text": " ریکھی"
+        },
+        {
+            "start": 1294.88,
+            "end": 1296.04,
+            "text": " تو it basically means"
+        },
+        {
+            "start": 1296.04,
+            "end": 1296.34,
+            "text": " کی"
+        },
+        {
+            "start": 1296.34,
+            "end": 1296.96,
+            "text": " اگر ہم"
+        },
+        {
+            "start": 1296.96,
+            "end": 1298.16,
+            "text": " اس second index"
+        },
+        {
+            "start": 1298.16,
+            "end": 1298.78,
+            "text": " پر آنا چاہتے"
+        },
+        {
+            "start": 1298.78,
+            "end": 1299.68,
+            "text": " یا اس second step"
+        },
+        {
+            "start": 1299.68,
+            "end": 1300.42,
+            "text": " پر آنا چاہتے ہیں"
+        },
+        {
+            "start": 1300.42,
+            "end": 1301.08,
+            "text": " تو ہمارے پس 2"
+        },
+        {
+            "start": 1301.08,
+            "end": 1301.52,
+            "text": " choice"
+        },
+        {
+            "start": 1301.52,
+            "end": 1302.6200000000001,
+            "text": " یا تو ہم"
+        },
+        {
+            "start": 1302.6200000000001,
+            "end": 1302.96,
+            "text": " یہاں سے"
+        },
+        {
+            "start": 1302.96,
+            "end": 1303.46,
+            "text": " ekka jump"
+        },
+        {
+            "start": 1303.46,
+            "end": 1304.16,
+            "text": " لے کر آسکتے"
+        },
+        {
+            "start": 1304.16,
+            "end": 1304.7,
+            "text": " یا پھر ہم"
+        },
+        {
+            "start": 1304.7,
+            "end": 1305.26,
+            "text": " یہاں سے 2"
+        },
+        {
+            "start": 1305.26,
+            "end": 1305.56,
+            "text": " کا jump"
+        },
+        {
+            "start": 1305.56,
+            "end": 1306.28,
+            "text": " لے کر آسکتے ہیں"
+        },
+        {
+            "start": 1306.28,
+            "end": 1307.28,
+            "text": " اگر ہم نے"
+        },
+        {
+            "start": 1307.28,
+            "end": 1308.0,
+            "text": " یہاں سے 2"
+        },
+        {
+            "start": 1308.0,
+            "end": 1308.42,
+            "text": " کا jump"
+        },
+        {
+            "start": 1308.42,
+            "end": 1309.2,
+            "text": " لیا تو اس 케이스 میں"
+        },
+        {
+            "start": 1309.2,
+            "end": 1309.9,
+            "text": " ہمیں 1"
+        },
+        {
+            "start": 1309.9,
+            "end": 1311.24,
+            "text": " ویڈی کس دی نہیں بڑھی"
+        },
+        {
+            "start": 1311.24,
+            "end": 1312.0600000000002,
+            "text": " و اگر ہم نے"
+        },
+        {
+            "start": 1312.0600000000002,
+            "end": 1312.8600000000001,
+            "text": " یہاں پر 1"
+        },
+        {
+            "start": 1312.8600000000001,
+            "end": 1313.5400000000002,
+            "text": " ایک کا jump لیا تو"
+        },
+        {
+            "start": 1313.5400000000002,
+            "end": 1314.1000000000001,
+            "text": " اس 케이스 میں"
+        },
+        {
+            "start": 1314.1000000000001,
+            "end": 1314.68,
+            "text": " ہمیں 100"
+        },
+        {
+            "start": 1314.68,
+            "end": 1315.8400000000001,
+            "text": " ویڈی کس دی نہیں بڑھی"
+        },
+        {
+            "start": 1315.8400000000001,
+            "end": 1316.4,
+            "text": " نونوں میں"
+        },
+        {
+            "start": 1316.4,
+            "end": 1316.52,
+            "text": " سے"
+        },
+        {
+            "start": 1316.52,
+            "end": 1316.8600000000001,
+            "text": " کون سی"
+        },
+        {
+            "start": 1316.8600000000001,
+            "end": 1317.1000000000001,
+            "text": " کس"
+        },
+        {
+            "start": 1317.1000000000001,
+            "end": 1317.4,
+            "text": " minimum"
+        },
+        {
+            "start": 1317.4,
+            "end": 1317.7,
+            "text": " ہے"
+        },
+        {
+            "start": 1317.7,
+            "end": 1318.1200000000001,
+            "text": " definitley"
+        },
+        {
+            "start": 1318.1200000000001,
+            "end": 1318.3600000000001,
+            "text": " 1"
+        },
+        {
+            "start": 1318.3600000000001,
+            "end": 1318.5400000000002,
+            "text": " ویڈی"
+        },
+        {
+            "start": 1318.5400000000002,
+            "end": 1319.02,
+            "text": " کس"
+        },
+        {
+            "start": 1319.02,
+            "end": 1319.52,
+            "text": " minimum ہے"
+        },
+        {
+            "start": 1319.52,
+            "end": 1320.22,
+            "text": " تو ہم"
+        },
+        {
+            "start": 1320.22,
+            "end": 1320.7800000000002,
+            "text": " 1"
+        },
+        {
+            "start": 1320.7800000000002,
+            "end": 1321.0800000000002,
+            "text": " سے"
+        },
+        {
+            "start": 1321.0800000000002,
+            "end": 1321.52,
+            "text": " ایں گے"
+        },
+        {
+            "start": 1321.52,
+            "end": 1321.76,
+            "text": " 2"
+        },
+        {
+            "start": 1321.76,
+            "end": 1322.16,
+            "text": " کا jump"
+        },
+        {
+            "start": 1322.16,
+            "end": 1322.76,
+            "text": " لے کر"
+        },
+        {
+            "start": 1322.76,
+            "end": 1323.5600000000002,
+            "text": " on this"
+        },
+        {
+            "start": 1323.5600000000002,
+            "end": 1324.72,
+            "text": " particular index"
+        },
+        {
+            "start": 1324.72,
+            "end": 1324.92,
+            "text": " تو"
+        },
+        {
+            "start": 1324.92,
+            "end": 1325.2,
+            "text": " اسی"
+        },
+        {
+            "start": 1325.2,
+            "end": 1325.5600000000002,
+            "text": " لے"
+        },
+        {
+            "start": 1325.5600000000002,
+            "end": 1325.98,
+            "text": " the minimum"
+        },
+        {
+            "start": 1325.98,
+            "end": 1326.46,
+            "text": " cost"
+        },
+        {
+            "start": 1326.46,
+            "end": 1327.0,
+            "text": " is going to be"
+        },
+        {
+            "start": 1327.0,
+            "end": 1327.76,
+            "text": " equal to 1"
+        },
+        {
+            "start": 1327.76,
+            "end": 1328.26,
+            "text": " اسی"
+        },
+        {
+            "start": 1328.26,
+            "end": 1328.92,
+            "text": " طریقے سے"
+        },
+        {
+            "start": 1328.92,
+            "end": 1329.76,
+            "text": " if we also"
+        },
+        {
+            "start": 1329.76,
+            "end": 1330.3600000000001,
+            "text": " calculate"
+        },
+        {
+            "start": 1330.3600000000001,
+            "end": 1330.76,
+            "text": " for 3"
+        },
+        {
+            "start": 1330.76,
+            "end": 1331.26,
+            "text": " now"
+        },
+        {
+            "start": 1331.26,
+            "end": 1332.26,
+            "text": " let's"
+        },
+        {
+            "start": 1332.26,
+            "end": 1333.7,
+            "text": " compute"
+        },
+        {
+            "start": 1333.7,
+            "end": 1334.46,
+            "text": " for 3"
+        },
+        {
+            "start": 1339.9,
+            "end": 1340.74,
+            "text": " we cost 1"
+        },
+        {
+            "start": 1340.74,
+            "end": 1342.24,
+            "text": " plus cost of 2"
+        },
+        {
+            "start": 1342.24,
+            "end": 1343.74,
+            "text": " is equal to"
+        },
+        {
+            "start": 1343.74,
+            "end": 1344.98,
+            "text": " also 1"
+        },
+        {
+            "start": 1344.98,
+            "end": 1346.48,
+            "text": " second case"
+        },
+        {
+            "start": 1346.48,
+            "end": 1347.72,
+            "text": " dp of i-2"
+        },
+        {
+            "start": 1347.72,
+            "end": 1348.8600000000001,
+            "text": " dp of i-2"
+        },
+        {
+            "start": 1348.8600000000001,
+            "end": 1349.7800000000002,
+            "text": " we get 0"
+        },
+        {
+            "start": 1349.7800000000002,
+            "end": 1351.9,
+            "text": " plus cost of this index 1"
+        },
+        {
+            "start": 1351.9,
+            "end": 1353.5600000000002,
+            "text": " is equal to 100"
+        },
+        {
+            "start": 1353.5600000000002,
+            "end": 1354.3600000000001,
+            "text": " so definitely"
+        },
+        {
+            "start": 1354.3600000000001,
+            "end": 1355.5600000000002,
+            "text": " we have a lower cost"
+        },
+        {
+            "start": 1355.5600000000002,
+            "end": 1356.5600000000002,
+            "text": " is equal to 2"
+        },
+        {
+            "start": 1356.5600000000002,
+            "end": 1358.0600000000002,
+            "text": " so this value will be 2k"
+        },
+        {
+            "start": 1358.0600000000002,
+            "end": 1358.5600000000002,
+            "text": " equal"
+        },
+        {
+            "start": 1358.5600000000002,
+            "end": 1359.16,
+            "text": " for 4"
+        },
+        {
+            "start": 1359.16,
+            "end": 1360.16,
+            "text": " we see"
+        },
+        {
+            "start": 1360.16,
+            "end": 1361.96,
+            "text": " i is equal to 4"
+        },
+        {
+            "start": 1361.96,
+            "end": 1363.8000000000002,
+            "text": " we have 2 values"
+        },
+        {
+            "start": 1363.8000000000002,
+            "end": 1364.76,
+            "text": " first value is this"
+        },
+        {
+            "start": 1364.76,
+            "end": 1365.8000000000002,
+            "text": " dp of i-1"
+        },
+        {
+            "start": 1365.8000000000002,
+            "end": 1367.8000000000002,
+            "text": " dp of i-2k equal"
+        },
+        {
+            "start": 1367.8000000000002,
+            "end": 1368.7,
+            "text": " plus"
+        },
+        {
+            "start": 1368.7,
+            "end": 1369.8400000000001,
+            "text": " cost of i-1"
+        },
+        {
+            "start": 1369.84,
+            "end": 1371.36,
+            "text": " dp of i-2k"
+        },
+        {
+            "start": 1371.36,
+            "end": 1372.36,
+            "text": " the cost"
+        },
+        {
+            "start": 1372.36,
+            "end": 1374.1999999999998,
+            "text": " is going to be equal to 1"
+        },
+        {
+            "start": 1374.1999999999998,
+            "end": 1375.6999999999998,
+            "text": " and the second choice is"
+        },
+        {
+            "start": 1375.6999999999998,
+            "end": 1376.6999999999998,
+            "text": " for i-2"
+        },
+        {
+            "start": 1376.6999999999998,
+            "end": 1378.1999999999998,
+            "text": " if we come from here"
+        },
+        {
+            "start": 1378.1999999999998,
+            "end": 1378.8999999999999,
+            "text": " so 1"
+        },
+        {
+            "start": 1378.8999999999999,
+            "end": 1380.1,
+            "text": " we have already"
+        },
+        {
+            "start": 1380.1,
+            "end": 1381.84,
+            "text": " plus the cost for"
+        },
+        {
+            "start": 1381.84,
+            "end": 1382.74,
+            "text": " index 2"
+        },
+        {
+            "start": 1382.74,
+            "end": 1383.9399999999998,
+            "text": " will be equal to 1"
+        },
+        {
+            "start": 1383.9399999999998,
+            "end": 1384.6399999999999,
+            "text": " so here"
+        },
+        {
+            "start": 1384.6399999999999,
+            "end": 1385.9399999999998,
+            "text": " the minimum case scenario"
+        },
+        {
+            "start": 1385.9399999999998,
+            "end": 1386.6399999999999,
+            "text": " is 3"
+        },
+        {
+            "start": 1386.6399999999999,
+            "end": 1387.28,
+            "text": " so we have"
+        },
+        {
+            "start": 1387.28,
+            "end": 1387.84,
+            "text": " answer"
+        },
+        {
+            "start": 1387.84,
+            "end": 1388.34,
+            "text": " 3"
+        },
+        {
+            "start": 1388.34,
+            "end": 1389.6399999999999,
+            "text": " now this calculation means"
+        },
+        {
+            "start": 1389.6399999999999,
+            "end": 1391.54,
+            "text": " if we want to reach i is equal to 4"
+        },
+        {
+            "start": 1391.54,
+            "end": 1392.6799999999998,
+            "text": " then we have 2 choices"
+        },
+        {
+            "start": 1392.6799999999998,
+            "end": 1394.8,
+            "text": " or we can jump from here to here"
+        },
+        {
+            "start": 1394.8,
+            "end": 1396.0,
+            "text": " or we can jump from here to here"
+        },
+        {
+            "start": 1396.0,
+            "end": 1397.8999999999999,
+            "text": " if we jump from here to here"
+        },
+        {
+            "start": 1398.0,
+            "end": 1398.5,
+            "text": " so here"
+        },
+        {
+            "start": 1398.5,
+            "end": 1399.6000000000001,
+            "text": " i is equal to 3"
+        },
+        {
+            "start": 1399.6000000000001,
+            "end": 1400.68,
+            "text": " we have already"
+        },
+        {
+            "start": 1400.68,
+            "end": 1402.0,
+            "text": " 2k equal to 2k"
+        },
+        {
+            "start": 1402.0,
+            "end": 1403.0,
+            "text": " if we jump from 1"
+        },
+        {
+            "start": 1403.0,
+            "end": 1404.0,
+            "text": " then we have to give this cost"
+        },
+        {
+            "start": 1404.0,
+            "end": 1406.0,
+            "text": " which is going to be equal to 3"
+        },
+        {
+            "start": 1406.0,
+            "end": 1407.0,
+            "text": " the second case is"
+        },
+        {
+            "start": 1407.0,
+            "end": 1408.0,
+            "text": " to reach here"
+        },
+        {
+            "start": 1408.0,
+            "end": 1409.0,
+            "text": " i-2k equal to 2"
+        },
+        {
+            "start": 1409.0,
+            "end": 1410.2,
+            "text": " we have already"
+        },
+        {
+            "start": 1410.2,
+            "end": 1411.5,
+            "text": " 1k equal to 2"
+        },
+        {
+            "start": 1411.5,
+            "end": 1412.5,
+            "text": " and here"
+        },
+        {
+            "start": 1412.5,
+            "end": 1414.0,
+            "text": " we will jump from here to here"
+        },
+        {
+            "start": 1414.0,
+            "end": 1416.0,
+            "text": " so our 1 more cost will be"
+        },
+        {
+            "start": 1416.0,
+            "end": 1416.5,
+            "text": " plus 1"
+        },
+        {
+            "start": 1416.5,
+            "end": 1417.8000000000002,
+            "text": " which is going to equal to"
+        },
+        {
+            "start": 1417.8000000000002,
+            "end": 1418.5,
+            "text": " 2 value"
+        },
+        {
+            "start": 1418.5,
+            "end": 1419.3000000000002,
+            "text": " so definitely 2"
+        },
+        {
+            "start": 1419.3000000000002,
+            "end": 1420.3000000000002,
+            "text": " our minimum value is"
+        },
+        {
+            "start": 1420.3000000000002,
+            "end": 1421.5,
+            "text": " that will be the answer"
+        },
+        {
+            "start": 1421.5,
+            "end": 1423.5,
+            "text": " this should actually be equal to 2"
+        },
+        {
+            "start": 1423.5,
+            "end": 1424.0,
+            "text": " and then"
+        },
+        {
+            "start": 1424.0,
+            "end": 1426.0,
+            "text": " final value will be calculated"
+        },
+        {
+            "start": 1426.0,
+            "end": 1427.0,
+            "text": " so we will calculate"
+        },
+        {
+            "start": 1427.1,
+            "end": 1427.9,
+            "text": " i is equal to 5"
+        },
+        {
+            "start": 1427.9,
+            "end": 1429.2,
+            "text": " i is equal to 5"
+        },
+        {
+            "start": 1429.2,
+            "end": 1431.2,
+            "text": " we have 2 choices"
+        },
+        {
+            "start": 1431.2,
+            "end": 1432.4,
+            "text": " first choice"
+        },
+        {
+            "start": 1432.4,
+            "end": 1433.7,
+            "text": " for this value is"
+        },
+        {
+            "start": 1433.7,
+            "end": 1435.5,
+            "text": " we add 2"
+        },
+        {
+            "start": 1435.5,
+            "end": 1437.5,
+            "text": " with the cost of index 4"
+        },
+        {
+            "start": 1437.5,
+            "end": 1438.5,
+            "text": " which is 1"
+        },
+        {
+            "start": 1438.5,
+            "end": 1439.5,
+            "text": " and"
+        },
+        {
+            "start": 1439.5,
+            "end": 1441.7,
+            "text": " we add 3"
+        },
+        {
+            "start": 1442.7,
+            "end": 1444.7,
+            "text": " with the cost of 3"
+        },
+        {
+            "start": 1444.7,
+            "end": 1446.5,
+            "text": " which is also equal to 1"
+        },
+        {
+            "start": 1446.5,
+            "end": 1447.5,
+            "text": " so in both cases"
+        },
+        {
+            "start": 1447.5,
+            "end": 1448.5,
+            "text": " we will have the answer"
+        },
+        {
+            "start": 1448.5,
+            "end": 1449.2,
+            "text": " 3k equal"
+        },
+        {
+            "start": 1449.2,
+            "end": 1450.3,
+            "text": " so the final answer"
+        },
+        {
+            "start": 1450.3,
+            "end": 1451.7,
+            "text": " is going to be equal to 3"
+        },
+        {
+            "start": 1451.7,
+            "end": 1452.5,
+            "text": " which is"
+        },
+        {
+            "start": 1452.5,
+            "end": 1453.7,
+            "text": " how we solve the problem"
+        },
+        {
+            "start": 1453.7,
+            "end": 1454.9,
+            "text": " now we have written the code"
+        },
+        {
+            "start": 1454.9,
+            "end": 1456.1,
+            "text": " and we can do"
+        },
+        {
+            "start": 1456.1999999999998,
+            "end": 1458.0,
+            "text": " 1 more level of space optimization"
+        },
+        {
+            "start": 1458.0,
+            "end": 1460.0,
+            "text": " if we look at our DP values"
+        },
+        {
+            "start": 1460.0,
+            "end": 1461.5,
+            "text": " then for each i"
+        },
+        {
+            "start": 1461.5,
+            "end": 1462.0,
+            "text": " we are using"
+        },
+        {
+            "start": 1462.0,
+            "end": 1463.1999999999998,
+            "text": " DP of i minus 1"
+        },
+        {
+            "start": 1463.1999999999998,
+            "end": 1465.1999999999998,
+            "text": " and DP of i minus 2"
+        },
+        {
+            "start": 1465.1999999999998,
+            "end": 1466.6999999999998,
+            "text": " that is, we are using the previous"
+        },
+        {
+            "start": 1466.6999999999998,
+            "end": 1467.6999999999998,
+            "text": " 2 values"
+        },
+        {
+            "start": 1467.6999999999998,
+            "end": 1468.6999999999998,
+            "text": " and the previous values"
+        },
+        {
+            "start": 1468.6999999999998,
+            "end": 1469.6999999999998,
+            "text": " we are using the new"
+        },
+        {
+            "start": 1469.6999999999998,
+            "end": 1470.3999999999999,
+            "text": " so why not"
+        },
+        {
+            "start": 1470.3999999999999,
+            "end": 1471.5,
+            "text": " we take a complete DP"
+        },
+        {
+            "start": 1471.5,
+            "end": 1472.6999999999998,
+            "text": " to create"
+        },
+        {
+            "start": 1472.6999999999998,
+            "end": 1473.8999999999999,
+            "text": " we take the variables"
+        },
+        {
+            "start": 1473.8999999999999,
+            "end": 1476.6999999999998,
+            "text": " to store our previous 2 values"
+        },
+        {
+            "start": 1476.6999999999998,
+            "end": 1477.6999999999998,
+            "text": " that is"
+        },
+        {
+            "start": 1477.6999999999998,
+            "end": 1479.1,
+            "text": " we take one variable"
+        },
+        {
+            "start": 1479.1,
+            "end": 1479.8999999999999,
+            "text": " previous one"
+        },
+        {
+            "start": 1479.8999999999999,
+            "end": 1481.1,
+            "text": " which will work"
+        },
+        {
+            "start": 1481.1,
+            "end": 1482.1999999999998,
+            "text": " which is doing the DP of 0"
+        },
+        {
+            "start": 1482.1999999999998,
+            "end": 1483.6,
+            "text": " we will initialize it"
+        },
+        {
+            "start": 1483.6,
+            "end": 1484.5,
+            "text": " and another variable"
+        },
+        {
+            "start": 1484.5,
+            "end": 1485.3999999999999,
+            "text": " previous 2"
+        },
+        {
+            "start": 1485.5,
+            "end": 1486.4,
+            "text": " which will work"
+        },
+        {
+            "start": 1486.4,
+            "end": 1487.5,
+            "text": " which is doing the DP of 1"
+        },
+        {
+            "start": 1487.5,
+            "end": 1489.0,
+            "text": " so we will initialize it"
+        },
+        {
+            "start": 1489.0,
+            "end": 1491.3000000000002,
+            "text": " so now we don't need these values"
+        },
+        {
+            "start": 1491.3000000000002,
+            "end": 1493.8000000000002,
+            "text": " nor do we need this vector"
+        },
+        {
+            "start": 1494.2,
+            "end": 1495.6000000000001,
+            "text": " and another variable"
+        },
+        {
+            "start": 1495.6000000000001,
+            "end": 1496.6000000000001,
+            "text": " is the result"
+        },
+        {
+            "start": 1496.6000000000001,
+            "end": 1497.9,
+            "text": " which will store the answer"
+        },
+        {
+            "start": 1497.9,
+            "end": 1500.9,
+            "text": " so now we will store the previous 2 values"
+        },
+        {
+            "start": 1500.9,
+            "end": 1503.2,
+            "text": " so every time we are going to calculate the result"
+        },
+        {
+            "start": 1503.2,
+            "end": 1504.0,
+            "text": " result will be"
+        },
+        {
+            "start": 1504.0,
+            "end": 1506.2,
+            "text": " minimum of DP of i minus 1"
+        },
+        {
+            "start": 1506.2,
+            "end": 1506.7,
+            "text": " that is"
+        },
+        {
+            "start": 1506.7,
+            "end": 1508.4,
+            "text": " the previous level"
+        },
+        {
+            "start": 1508.4,
+            "end": 1509.9,
+            "text": " so the previous level"
+        },
+        {
+            "start": 1509.9,
+            "end": 1511.4,
+            "text": " is this previous 2"
+        },
+        {
+            "start": 1512.6000000000001,
+            "end": 1514.3000000000002,
+            "text": " and the previous level"
+        },
+        {
+            "start": 1514.3,
+            "end": 1515.8999999999999,
+            "text": " is this previous one"
+        },
+        {
+            "start": 1515.8999999999999,
+            "end": 1516.7,
+            "text": " so this way"
+        },
+        {
+            "start": 1516.7,
+            "end": 1517.7,
+            "text": " we have replaced the variables"
+        },
+        {
+            "start": 1517.7,
+            "end": 1518.3,
+            "text": " and the last month"
+        },
+        {
+            "start": 1518.3,
+            "end": 1519.1,
+            "text": " we have to update"
+        },
+        {
+            "start": 1519.1,
+            "end": 1520.7,
+            "text": " that is, previous 1"
+        },
+        {
+            "start": 1520.7,
+            "end": 1522.0,
+            "text": " and now we are equal to previous 2"
+        },
+        {
+            "start": 1522.0,
+            "end": 1522.6,
+            "text": " previous 2"
+        },
+        {
+            "start": 1522.6,
+            "end": 1523.8999999999999,
+            "text": " and now we are equal to the"
+        },
+        {
+            "start": 1523.8999999999999,
+            "end": 1524.7,
+            "text": " result value"
+        },
+        {
+            "start": 1524.7,
+            "end": 1526.7,
+            "text": " and finally we will return the"
+        },
+        {
+            "start": 1526.7,
+            "end": 1528.7,
+            "text": " result value that we compute"
+        },
+        {
+            "start": 1528.7,
+            "end": 1530.3,
+            "text": " let's run the code"
+        },
+        {
+            "start": 1530.3,
+            "end": 1531.8,
+            "text": " and submit it"
+        },
+        {
+            "start": 1531.8,
+            "end": 1532.5,
+            "text": " so this way"
+        },
+        {
+            "start": 1532.5,
+            "end": 1533.6,
+            "text": " we solve our minimum cost"
+        },
+        {
+            "start": 1533.6,
+            "end": 1534.5,
+            "text": " climbing steps"
+        },
+        {
+            "start": 1534.5,
+            "end": 1535.8999999999999,
+            "text": " problem"
+        },
+        {
+            "start": 1535.8999999999999,
+            "end": 1537.0,
+            "text": " so I hope that we have"
+        },
+        {
+            "start": 1537.0,
+            "end": 1539.1,
+            "text": " successfully completed today's lecture"
+        },
+        {
+            "start": 1539.1,
+            "end": 1540.6,
+            "text": " we have solved the time complexity"
+        },
+        {
+            "start": 1540.6,
+            "end": 1541.6,
+            "text": " in solving this question"
+        },
+        {
+            "start": 1541.6,
+            "end": 1542.6,
+            "text": " that is big of n"
+        },
+        {
+            "start": 1542.6,
+            "end": 1543.8999999999999,
+            "text": " we already know the tabulation"
+        },
+        {
+            "start": 1544.0,
+            "end": 1545.5,
+            "text": " and we have just run the loop"
+        },
+        {
+            "start": 1545.5,
+            "end": 1547.0,
+            "text": " and the space complexity"
+        },
+        {
+            "start": 1547.0,
+            "end": 1547.6000000000001,
+            "text": " is like that is"
+        },
+        {
+            "start": 1547.6000000000001,
+            "end": 1548.8000000000002,
+            "text": " constant big of 1"
+        },
+        {
+            "start": 1548.8000000000002,
+            "end": 1549.7,
+            "text": " because we have"
+        },
+        {
+            "start": 1549.7,
+            "end": 1551.2,
+            "text": " optimized our space"
+        },
+        {
+            "start": 1551.2,
+            "end": 1552.7,
+            "text": " we are not using any area"
+        },
+        {
+            "start": 1552.7,
+            "end": 1555.0,
+            "text": " we are using only 3 variables"
+        },
+        {
+            "start": 1555.0,
+            "end": 1557.2,
+            "text": " so if we have successfully completed today's lecture"
+        },
+        {
+            "start": 1557.2,
+            "end": 1559.2,
+            "text": " then you can mark your attendance down the comments"
+        },
+        {
+            "start": 1559.2,
+            "end": 1561.7,
+            "text": " and also share your progress with me on Twitter"
+        },
+        {
+            "start": 1561.7,
+            "end": 1564.0,
+            "text": " which will be in the description box"
+        },
+        {
+            "start": 1564.0,
+            "end": 1565.5,
+            "text": " for today's lecture"
+        },
+        {
+            "start": 1565.5,
+            "end": 1567.5,
+            "text": " keep learning and keep practicing"
+        }
+    ]
+}

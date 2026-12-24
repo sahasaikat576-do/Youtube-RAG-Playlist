@@ -1,0 +1,1713 @@
+{
+    "video_id": "aPyDPImR5UM",
+    "title": "L.86 Diameter of Binary Tree",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve the problem for diameter of a binary sheet. Now if we want to ask about DSC, then we will find the value of this playlist in the web. Also there is a link on the company wise DSC sheet in the description box. To start with our question, we are given this binary sheet which we have to find our diameter for which we find our diameter. And this is also problem number 543 on lead code. Now what exactly do we mean by a diameter? This is basically the length of the longest path between any two nodes of the binary sheet. And these two nodes are always the leaves of the tree. For example, in this binary sheet, the longest path is seen, so that is this path. And this path's length is calculated in terms of edges. That is the branches which connect the two nodes. So in terms of edges, this path's length is 1, 2, 3. So the answer or the diameter is going to be equal to 3 for this particular tree. Now generally in the middle of two leaves, if we explore all the paths in the binary sheet, then one path exists with us, which is the length of 3 k. Second path with us is the length of which is 1 and 2 k. And another path exists with us, which is the length of 3 k. So here also our diameter is the same length which is equal to 3. So in this way we calculate the diameter of the binary sheet by calculating the length of the longest path between two leaves and between any two nodes. Now whenever we talk about the diameter of the tree, there are two cases which can exist. Either our tree's diameter is going through the root of our tree. For example, in this case, which we saw in the diameter, it was going through this root. That is, the root of the tree is included in this longest path. And then there is another case which exists in which the diameter of the root does not go through. For example, if we consider this tree's length, which we have these nodes, and right side may be very close to us, and here we will calculate our diameter. So one of us has this path that is going through our root, which is the length of 1, 2, 3, 4, 5 and 6. So one path is the length of the root of our tree, and the second path exists, which is the length of the root, which is the length of 1, 2, 3, 4 and 5. And the third path exists which is not going through the root, which is the length of 1, 2, 3, 4, 5, 6 and 7. So obviously, the diameter of the tree is going to be equal to 7. But the longest path here is not necessarily the length of our tree. So if we look at the perspective of the root, the longest path can be used in the right sub-tree. And similarly, if we take the same tree's mirror image, then the longest path can be used in the left sub-tree. So if we also analyze the tree for any node, for any node of the tree, if we analyze it, then we can exist three cases. First of all, the case is in which our diameter is going through this node. For example, if we consider this case, then that is the case in which our diameter is going through our root node, then our diameter is going through our root node. If the diameter is going through the root node, then what is the exact length of the diameter? Can we calculate it from some way? For example, if we consider this path here, then if we stand on this node, then can we say that all the edges of the left of the diameter will be the longest? And the longest path of the right will be the longest. And this is the thing that we have already calculated the height of the binary tree. Whenever we calculate the binary tree's height, we get the left height, which was the longest path on the left side. And when we calculate the right height of the tree, which was on the right side, that is, the right sub-tree inside the root. So can we say that whenever we want to calculate the diameter of the node, then the diameter is basically left height plus right height. How? Our left height will be 1k equal. This is the value for left height and right height. In terms of edges, the right height will be 2k equal to 1k equal to 3k. Can we say that 1 plus 2 is equal to 3, which is the diameter of the tree. So if the diameter of the node is going through the root node, then in that case, the length and the answer is always equal to left height plus right height. Or can we consider this way that if we want to analyze the length of the node, which is the longest path? For example, the length of this node is going to be the longest path. So that will be the left height plus right height. The left height will be 1k equal, the right height will be 1, 2, 3, 4 and 5k. Which means that if we want to see the longest path of the node, that will be 1 plus 5, that is equal to 6. So in the first case, the diameter of the node is going through. In the second case, we can say that the diameter of the node is not going through, but the right sub-tree. Which means that we can calculate the diameter of the right sub-tree. So we can calculate the right diameter of the right sub-tree. This right diameter is basically the longest path of the right sub-tree, which is going through a node. We can say that it is the right diameter. So remember, the answer that will be the right diameter. And similarly, our answer can also be left diameter. So what we will do is, we will calculate each single node of the right sub-tree. We will calculate these three values and compare them. If we stand on any node, then this means that the left height plus right height is the longest. Or this can be the biggest value, this can be the biggest value. All three of the three values are the final diameter of the binary reach. For example, if we take this root example, So here, first of all, we calculate the value that is going through our root. The value going through the root is left height plus right height, which is equal to 3. The second value is our left diameter. So because there is no path in the left, so left diameter is going to be equal to 0. And the third value is the right diameter. The right diameter is the diameter, which is equal to 2. Now, 3, 0 and 2 are the biggest values of the two. Which means this is the diameter of the binary tree and this is the answer. Same thing, if we do this particular node here, So here we can check the first value that is going through. The first value is 1 plus 5, which means 6. The second value is the left diameter, which is equal to 0. Because there is no longer path existing. The right diameter will come from this side, which means the length of this path, which is equal to 7. So 7 is coming from the right diameter. The largest value is equal to 7, which means this binary tree has the right diameter value of the right diameter. Which means our diameter or longest path exists in the right sub-tree. So we have to go recursively and calculate these three values for each node. And we will try to find out the largest value in the diameter function. So, how can our logic be like this? As we have written this logic for binary tree, we recursively take all the functions. For each node, we have to calculate the value, We do the same work from our left sub-tree to our right sub-tree. Which means if we have a function called diameter, which returns us in our code for any root node. So, before calculating our diameter, what can we do? We can calculate our right sub-tree and our left sub-tree diameter. Because we have a flaw on our recursion, that we have to calculate our function as diameter, so our sub-function calls also calculate our diameter. So, first of all, we are going to calculate the left diameter, which can be called the same function by passing root of the left node. And we can also calculate the right diameter, which can be called the same function. By passing root of the right node, we have the left diameter, and we have the right diameter. Now we are also calculating our current diameter, which is going through our root node. To calculate that, we will need to calculate our left height and right height. Now, we have a height function on any level, which is already in the last lecture. We already know that for any node or any tree, how does the height calculate? So, I am assuming that we have already calculated the last lecture, and we already calculate the height of the tree. So, we will assume that the height function, which already exists with us, which we will pass root node, so we will calculate the height of the tree. So, from here, we will call the height, and we will calculate the left height, which is the root of the left height. Plus, we will calculate the right height, which is the root of the right height, and from here, we will have the current diameter. The current diameter is basically the value of this value, which we are passing through. The final diameter of the tree, that is going to be the maximum of these three values. So, whatever our maximum of these three values will be, that is, the maximum of left diameter, right diameter and current diameter, we will return it as the final diameter from this function. And here, what will be the base case? We can consider a empty tree for this case, whenever we have a tree root, that is equal to null. In that case, the diameter will not exist, because there will be no path. So, here, if the value of the root becomes equal to null, then we can directly return it as the final answer for the diameter. So, this is the overall logic, which we calculate on our diameter of the tree. So, let us convert this pseudo code into actual code, and then we will analyze the time complexity. In the code, this function, which we already exist, we can write our case first in this function, that we have to value the root of the root, so, in that case, we are going to return it. Or, first of all, we will calculate our left diameter by calling this function, diameter of binary tree, which we will pass the root left. Similarly, we will calculate our right diameter by calling the same function, which we will pass the root right pass, and then we are going to calculate the current diameter, which we will add in our left height and right height. So, let us assume that the height function already exists, which we will pass the root left pass, plus the root of the height function, will pass the root right pass. And we are going to return the maximum of current diameter, left diameter and right diameter. So, the three maximum values will be, that will be our final answer, which we will return to this function. Now, let us also write this height function. So, we can't make a public function, let's call it integer height, which we will have to remove the root in the tree node. Now, the height of the tree, we already calculate, if the root value of the tree is not enough, then it will be a height in that case, or first of all, we calculate our left height, which is going to be the height of the root, right? Then we are going to calculate the right height, which is going to be the height of the root, left and right, and here we will return the maximum of left height and right height, plus 1. So, this is how we write our height function, which is overall time complexity, a big of n, depending upon the number of nodes in the binary tree, and this is the diameter function for the binary tree. So, once again, let us run our code and submit it. So, code is successfully submit, but this is not the most optimized version of the code. So, if we talk about time complexity, so, our diameter of the binary tree, we are going on a single node, and we are going there to calculate these three values for each single node, and we are comparing them. Which means, the diameter function of the overall time complexity, that will be big of n, but because for every single node, left diameter, right diameter, is going to be calculated recursively, but for calculating the current diameter, we are going to call the height function. So, which means, the height function of the time complexity, the height of the single node is going to be affected. Now, the height of the time complexity of the time function is at the top of n. Which means, here, for every single node of the time function, we are going to use the big of n time complexity. So, the overall time complexity of the diameter function is big of n square. So, here, even though we use two recursive functions, our overall time complexity is big of n square, because we are trying to use two separate functions. But, we can optimize this time complexity a lot, and we can also calculate it linearly. So, to calculate the diameter linearly, we are going to use a parallel approach. Basically, what we were doing is, we were calculating the values of our tree on every single node, we were calculating the values of the tree, what is left diameter, right diameter, and what is the current diameter of the current diameter. What we are going to do is, we already know that our diameter is going to be through the boundary tree, that is, if the node is this, then it will be through, if that node is this, then it will be through. So, if we cross the boundary tree, through the entire way, we will cross the entire node, then we will cross the entire node, which is through, and we are going to the diameter. So, we can simply create a global answer variable. And what we will do is, we will only examine the current diameter on this node. We will not calculate the right diameter, because we do not need it, because when we cross the left sub-tree, then that current diameter will be, when we go to the right sub-tree, then for the right sub-tree, what is the right diameter, current diameter, because it is going through the root of this sub-tree. So, sometimes, we traverse our tree, we will have such a node, which is going through our diameter. So, basically, what we are going to do, we will create an answer variable, which is a global answer variable, which will initialize the value in which we will do it. After that, we will start traversing our tree's only node, Now, on this node, for this node, we will calculate the current diameter, which passes through this node, for this node, current diameter will be, left height plus right height, which is going to be equal to 3. So, here, if we compare the answer to that value, then our next answer is, we have 3k-cool. Similarly, we will go to our left sub-tree, for this node, through pass, we will calculate our diameter. Now, because there is no path, for this node, the value will be equal to 0. If we compare the value of 0 to 3, then our answer will be 3. Similarly, we can go through this node, through pass, which diameter will pass through this node. So, here, we have a diameter of 1 plus 1, which is left height plus right height. So, for this node, we will calculate 2k-cool, which is the length of this path. If we compare this node from 2 to 3, then we will definitely get 3, this is our answer. Similarly, we can calculate the answer for 4, which will be our answer for this node. 0 to 0 is equal to 0 and 3. Similarly, we will calculate our answer for 5, which will also be value 0 and 3, by which we will go to a single node, and we will go there and take the value of our current diameter. And we compared this answer to this current diameter value, and we got the final value of the diameter of the binary tree. Now, we have done all these traversals. We can do this within our height function. We know that for any node, we have to calculate it for our left height plus right height. And in the height function, anyways, we are calculating the height on our single node. So, why not we calculate the height in the height function with the height of our single node, and calculate our diameter as well? Which basically means, that we have a height function right now, which we have in which we pass our route, or we return the integer height. First of all, we calculate the height function for our left height. By calling height function for the left of the route. And similarly, we calculate our right height. By calling this height function for the right of the route. And then, we return the maximum of left height and right height plus 1. As the final height, this function already exists in our right height. In this case, we have a base case, that if our route is equal to 0, then in this case, we are going to return a value equal to 0. In this function, we have to write a single line. We are calculating our height on each node. Along with that, we will calculate the current diameter as well. What will be the current diameter? We know that our current diameter is equal to left height plus right height. And in this function, we know the value of the right height and right height in every node. So, we simply, we can calculate our current diameter by calculating the right height plus right height. And the maximum value of the right height will become our new answer. So, this is a single change that we have to do in our function, which is the same height as the other. We have to calculate our own diameter and we need to set the call for our diameter. That is, the code is the height function, which was also going on, which is the time complexity of the end. After the same height function, we can declare a variable, which is called the answer, which we will initialize with 0. And here, we can calculate the maximum value for the answer by comparing the answer with left height plus right height. This is basically the current diameter of node or route node. We are calculating the route node for each single node in the binary tree when we are calculating the height. So, from here, the node has the maximum value of current diameter, which is basically the final diameter of the binary tree, which will be the answer variable in the store. And this answer variable will return the diameter function as the final answer. Now, we don't need to set the call for the other recursive calls in the function of the diameter. We don't need to set the base case in this case. We can simply call our height function, pass the route in it and calculate the height. As the height function will be complete, we will get the answer diameter in this answer variable and return the answer. So, overall, the time complexity is looking like this, now the constant function is going to be done. Overall, the time complexity is looking like the height function, which is same, which is big of end. So, now we can calculate the time complexity with the binary tree diameter. Let us now run this code and submit it. So, this is how we have successfully solved the problem of calculating the diameter for a binary tree, which we have solved with the big of end time complexity. So, we have a major optimization, which we have done to reduce the time complexity from big of end square to big of end. So, if you have successfully completed today's lecture, then you can mark it and is down in the comments. This way, you can also share your progress with me on Twitter, just calling up the next description box, and then we will get it. Today, we will get the time of the meeting of the lecture and the till then keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.28,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve the problem"
+        },
+        {
+            "start": 8.28,
+            "end": 10.08,
+            "text": " for diameter of a binary sheet."
+        },
+        {
+            "start": 10.08,
+            "end": 14.280000000000001,
+            "text": " Now if we want to ask about DSC, then we will find the value of this playlist in the"
+        },
+        {
+            "start": 14.280000000000001,
+            "end": 15.280000000000001,
+            "text": " web."
+        },
+        {
+            "start": 15.280000000000001,
+            "end": 17.2,
+            "text": " Also there is a link on the company wise DSC sheet in the description box."
+        },
+        {
+            "start": 17.2,
+            "end": 21.0,
+            "text": " To start with our question, we are given this binary sheet which we have to find our"
+        },
+        {
+            "start": 21.0,
+            "end": 22.76,
+            "text": " diameter for which we find our diameter."
+        },
+        {
+            "start": 22.76,
+            "end": 25.6,
+            "text": " And this is also problem number 543 on lead code."
+        },
+        {
+            "start": 25.6,
+            "end": 28.44,
+            "text": " Now what exactly do we mean by a diameter?"
+        },
+        {
+            "start": 28.44,
+            "end": 33.54,
+            "text": " This is basically the length of the longest path between any two nodes of the binary"
+        },
+        {
+            "start": 33.54,
+            "end": 34.54,
+            "text": " sheet."
+        },
+        {
+            "start": 34.54,
+            "end": 39.480000000000004,
+            "text": " And these two nodes are always the leaves of the tree."
+        },
+        {
+            "start": 39.480000000000004,
+            "end": 45.68000000000001,
+            "text": " For example, in this binary sheet, the longest path is seen, so that is this path."
+        },
+        {
+            "start": 45.68000000000001,
+            "end": 49.08,
+            "text": " And this path's length is calculated in terms of edges."
+        },
+        {
+            "start": 49.08,
+            "end": 52.0,
+            "text": " That is the branches which connect the two nodes."
+        },
+        {
+            "start": 52.0,
+            "end": 57.480000000000004,
+            "text": " So in terms of edges, this path's length is 1, 2, 3."
+        },
+        {
+            "start": 57.48,
+            "end": 63.48,
+            "text": " So the answer or the diameter is going to be equal to 3 for this particular tree."
+        },
+        {
+            "start": 63.48,
+            "end": 66.67999999999999,
+            "text": " Now generally in the middle of two leaves, if we explore all the paths in the binary"
+        },
+        {
+            "start": 66.67999999999999,
+            "end": 70.39999999999999,
+            "text": " sheet, then one path exists with us, which is the length of 3 k."
+        },
+        {
+            "start": 70.39999999999999,
+            "end": 74.4,
+            "text": " Second path with us is the length of which is 1 and 2 k."
+        },
+        {
+            "start": 74.4,
+            "end": 77.4,
+            "text": " And another path exists with us, which is the length of 3 k."
+        },
+        {
+            "start": 77.4,
+            "end": 81.19999999999999,
+            "text": " So here also our diameter is the same length which is equal to 3."
+        },
+        {
+            "start": 81.19999999999999,
+            "end": 86.19999999999999,
+            "text": " So in this way we calculate the diameter of the binary sheet by calculating the length"
+        },
+        {
+            "start": 86.2,
+            "end": 90.36,
+            "text": " of the longest path between two leaves and between any two nodes."
+        },
+        {
+            "start": 90.36,
+            "end": 95.36,
+            "text": " Now whenever we talk about the diameter of the tree, there are two cases which can exist."
+        },
+        {
+            "start": 95.36,
+            "end": 100.4,
+            "text": " Either our tree's diameter is going through the root of our tree."
+        },
+        {
+            "start": 100.4,
+            "end": 105.88,
+            "text": " For example, in this case, which we saw in the diameter, it was going through this root."
+        },
+        {
+            "start": 105.88,
+            "end": 110.88,
+            "text": " That is, the root of the tree is included in this longest path."
+        },
+        {
+            "start": 110.88,
+            "end": 115.48,
+            "text": " And then there is another case which exists in which the diameter of the root does not go through."
+        },
+        {
+            "start": 115.56,
+            "end": 122.60000000000001,
+            "text": " For example, if we consider this tree's length, which we have these nodes,"
+        },
+        {
+            "start": 122.60000000000001,
+            "end": 128.4,
+            "text": " and right side may be very close to us, and here we will calculate our diameter."
+        },
+        {
+            "start": 128.4,
+            "end": 136.16,
+            "text": " So one of us has this path that is going through our root, which is the length of 1, 2, 3, 4, 5 and 6."
+        },
+        {
+            "start": 136.16,
+            "end": 141.16,
+            "text": " So one path is the length of the root of our tree, and the second path exists, which is the length of the root,"
+        },
+        {
+            "start": 141.16,
+            "end": 144.32,
+            "text": " which is the length of 1, 2, 3, 4 and 5."
+        },
+        {
+            "start": 144.32,
+            "end": 151.84,
+            "text": " And the third path exists which is not going through the root, which is the length of 1, 2, 3, 4, 5, 6 and 7."
+        },
+        {
+            "start": 151.84,
+            "end": 155.76,
+            "text": " So obviously, the diameter of the tree is going to be equal to 7."
+        },
+        {
+            "start": 155.76,
+            "end": 160.35999999999999,
+            "text": " But the longest path here is not necessarily the length of our tree."
+        },
+        {
+            "start": 160.35999999999999,
+            "end": 166.88,
+            "text": " So if we look at the perspective of the root, the longest path can be used in the right sub-tree."
+        },
+        {
+            "start": 166.88,
+            "end": 169.6,
+            "text": " And similarly, if we take the same tree's mirror image,"
+        },
+        {
+            "start": 169.6,
+            "end": 172.76,
+            "text": " then the longest path can be used in the left sub-tree."
+        },
+        {
+            "start": 172.76,
+            "end": 181.56,
+            "text": " So if we also analyze the tree for any node, for any node of the tree, if we analyze it, then we can exist three cases."
+        },
+        {
+            "start": 181.56,
+            "end": 187.68,
+            "text": " First of all, the case is in which our diameter is going through this node."
+        },
+        {
+            "start": 187.68,
+            "end": 195.88,
+            "text": " For example, if we consider this case, then that is the case in which our diameter is going through our root node,"
+        },
+        {
+            "start": 195.88,
+            "end": 199.35999999999999,
+            "text": " then our diameter is going through our root node."
+        },
+        {
+            "start": 199.36,
+            "end": 204.52,
+            "text": " If the diameter is going through the root node, then what is the exact length of the diameter?"
+        },
+        {
+            "start": 204.52,
+            "end": 206.68,
+            "text": " Can we calculate it from some way?"
+        },
+        {
+            "start": 206.68,
+            "end": 211.92000000000002,
+            "text": " For example, if we consider this path here, then if we stand on this node,"
+        },
+        {
+            "start": 211.92000000000002,
+            "end": 217.8,
+            "text": " then can we say that all the edges of the left of the diameter will be the longest?"
+        },
+        {
+            "start": 217.8,
+            "end": 220.64000000000001,
+            "text": " And the longest path of the right will be the longest."
+        },
+        {
+            "start": 220.64000000000001,
+            "end": 225.60000000000002,
+            "text": " And this is the thing that we have already calculated the height of the binary tree."
+        },
+        {
+            "start": 225.6,
+            "end": 231.48,
+            "text": " Whenever we calculate the binary tree's height, we get the left height, which was the longest path on the left side."
+        },
+        {
+            "start": 231.48,
+            "end": 236.88,
+            "text": " And when we calculate the right height of the tree, which was on the right side, that is, the right sub-tree inside the root."
+        },
+        {
+            "start": 236.88,
+            "end": 245.92,
+            "text": " So can we say that whenever we want to calculate the diameter of the node, then the diameter is basically left height plus right height."
+        },
+        {
+            "start": 245.92,
+            "end": 246.68,
+            "text": " How?"
+        },
+        {
+            "start": 246.68,
+            "end": 249.44,
+            "text": " Our left height will be 1k equal."
+        },
+        {
+            "start": 249.44,
+            "end": 252.76000000000002,
+            "text": " This is the value for left height and right height."
+        },
+        {
+            "start": 252.76000000000002,
+            "end": 255.68,
+            "text": " In terms of edges, the right height will be 2k equal to 1k equal to 3k."
+        },
+        {
+            "start": 255.68,
+            "end": 259.36,
+            "text": " Can we say that 1 plus 2 is equal to 3, which is the diameter of the tree."
+        },
+        {
+            "start": 259.36,
+            "end": 263.08,
+            "text": " So if the diameter of the node is going through the root node, then in that case,"
+        },
+        {
+            "start": 263.08,
+            "end": 267.76,
+            "text": " the length and the answer is always equal to left height plus right height."
+        },
+        {
+            "start": 267.76,
+            "end": 275.0,
+            "text": " Or can we consider this way that if we want to analyze the length of the node, which is the longest path?"
+        },
+        {
+            "start": 275.04,
+            "end": 279.6,
+            "text": " For example, the length of this node is going to be the longest path."
+        },
+        {
+            "start": 279.6,
+            "end": 283.04,
+            "text": " So that will be the left height plus right height."
+        },
+        {
+            "start": 283.04,
+            "end": 287.6,
+            "text": " The left height will be 1k equal, the right height will be 1, 2, 3, 4 and 5k."
+        },
+        {
+            "start": 287.6,
+            "end": 293.84,
+            "text": " Which means that if we want to see the longest path of the node, that will be 1 plus 5, that is equal to 6."
+        },
+        {
+            "start": 293.84,
+            "end": 296.68,
+            "text": " So in the first case, the diameter of the node is going through."
+        },
+        {
+            "start": 296.68,
+            "end": 304.32,
+            "text": " In the second case, we can say that the diameter of the node is not going through, but the right sub-tree."
+        },
+        {
+            "start": 304.36,
+            "end": 309.4,
+            "text": " Which means that we can calculate the diameter of the right sub-tree."
+        },
+        {
+            "start": 309.4,
+            "end": 312.4,
+            "text": " So we can calculate the right diameter of the right sub-tree."
+        },
+        {
+            "start": 312.4,
+            "end": 318.15999999999997,
+            "text": " This right diameter is basically the longest path of the right sub-tree, which is going through a node."
+        },
+        {
+            "start": 318.15999999999997,
+            "end": 320.08,
+            "text": " We can say that it is the right diameter."
+        },
+        {
+            "start": 320.08,
+            "end": 323.96,
+            "text": " So remember, the answer that will be the right diameter."
+        },
+        {
+            "start": 323.96,
+            "end": 327.8,
+            "text": " And similarly, our answer can also be left diameter."
+        },
+        {
+            "start": 327.8,
+            "end": 332.36,
+            "text": " So what we will do is, we will calculate each single node of the right sub-tree."
+        },
+        {
+            "start": 332.40000000000003,
+            "end": 335.84000000000003,
+            "text": " We will calculate these three values and compare them."
+        },
+        {
+            "start": 335.84000000000003,
+            "end": 341.84000000000003,
+            "text": " If we stand on any node, then this means that the left height plus right height is the longest."
+        },
+        {
+            "start": 341.84000000000003,
+            "end": 345.24,
+            "text": " Or this can be the biggest value, this can be the biggest value."
+        },
+        {
+            "start": 345.24,
+            "end": 351.36,
+            "text": " All three of the three values are the final diameter of the binary reach."
+        },
+        {
+            "start": 351.36,
+            "end": 355.08000000000004,
+            "text": " For example, if we take this root example,"
+        },
+        {
+            "start": 355.15999999999997,
+            "end": 359.76,
+            "text": " So here, first of all, we calculate the value that is going through our root."
+        },
+        {
+            "start": 359.76,
+            "end": 363.76,
+            "text": " The value going through the root is left height plus right height, which is equal to 3."
+        },
+        {
+            "start": 363.76,
+            "end": 365.64,
+            "text": " The second value is our left diameter."
+        },
+        {
+            "start": 365.64,
+            "end": 370.03999999999996,
+            "text": " So because there is no path in the left, so left diameter is going to be equal to 0."
+        },
+        {
+            "start": 370.03999999999996,
+            "end": 371.91999999999996,
+            "text": " And the third value is the right diameter."
+        },
+        {
+            "start": 371.91999999999996,
+            "end": 375.68,
+            "text": " The right diameter is the diameter, which is equal to 2."
+        },
+        {
+            "start": 375.68,
+            "end": 378.84,
+            "text": " Now, 3, 0 and 2 are the biggest values of the two."
+        },
+        {
+            "start": 378.84,
+            "end": 383.47999999999996,
+            "text": " Which means this is the diameter of the binary tree and this is the answer."
+        },
+        {
+            "start": 383.52000000000004,
+            "end": 386.24,
+            "text": " Same thing, if we do this particular node here,"
+        },
+        {
+            "start": 386.24,
+            "end": 389.96000000000004,
+            "text": " So here we can check the first value that is going through."
+        },
+        {
+            "start": 389.96000000000004,
+            "end": 394.56,
+            "text": " The first value is 1 plus 5, which means 6."
+        },
+        {
+            "start": 394.56,
+            "end": 398.76,
+            "text": " The second value is the left diameter, which is equal to 0."
+        },
+        {
+            "start": 398.76,
+            "end": 401.04,
+            "text": " Because there is no longer path existing."
+        },
+        {
+            "start": 401.04,
+            "end": 406.52000000000004,
+            "text": " The right diameter will come from this side, which means the length of this path, which is equal to 7."
+        },
+        {
+            "start": 406.52000000000004,
+            "end": 408.88,
+            "text": " So 7 is coming from the right diameter."
+        },
+        {
+            "start": 408.96,
+            "end": 415.24,
+            "text": " The largest value is equal to 7, which means this binary tree has the right diameter value of the right diameter."
+        },
+        {
+            "start": 415.24,
+            "end": 422.04,
+            "text": " Which means our diameter or longest path exists in the right sub-tree."
+        },
+        {
+            "start": 422.04,
+            "end": 426.76,
+            "text": " So we have to go recursively and calculate these three values for each node."
+        },
+        {
+            "start": 426.76,
+            "end": 430.32,
+            "text": " And we will try to find out the largest value in the diameter function."
+        },
+        {
+            "start": 430.32,
+            "end": 432.44,
+            "text": " So, how can our logic be like this?"
+        },
+        {
+            "start": 432.44,
+            "end": 437.04,
+            "text": " As we have written this logic for binary tree, we recursively take all the functions."
+        },
+        {
+            "start": 437.08000000000004,
+            "end": 440.40000000000003,
+            "text": " For each node, we have to calculate the value,"
+        },
+        {
+            "start": 440.40000000000003,
+            "end": 444.6,
+            "text": " We do the same work from our left sub-tree to our right sub-tree."
+        },
+        {
+            "start": 444.6,
+            "end": 448.68,
+            "text": " Which means if we have a function called diameter,"
+        },
+        {
+            "start": 448.68,
+            "end": 452.88,
+            "text": " which returns us in our code for any root node."
+        },
+        {
+            "start": 452.88,
+            "end": 455.88,
+            "text": " So, before calculating our diameter, what can we do?"
+        },
+        {
+            "start": 455.88,
+            "end": 459.48,
+            "text": " We can calculate our right sub-tree and our left sub-tree diameter."
+        },
+        {
+            "start": 459.48,
+            "end": 463.92,
+            "text": " Because we have a flaw on our recursion, that we have to calculate our function as diameter,"
+        },
+        {
+            "start": 463.92,
+            "end": 467.84000000000003,
+            "text": " so our sub-function calls also calculate our diameter."
+        },
+        {
+            "start": 467.84000000000003,
+            "end": 470.84000000000003,
+            "text": " So, first of all, we are going to calculate the left diameter,"
+        },
+        {
+            "start": 470.84000000000003,
+            "end": 475.68,
+            "text": " which can be called the same function by passing root of the left node."
+        },
+        {
+            "start": 475.68,
+            "end": 480.68,
+            "text": " And we can also calculate the right diameter, which can be called the same function."
+        },
+        {
+            "start": 480.68,
+            "end": 487.0,
+            "text": " By passing root of the right node, we have the left diameter, and we have the right diameter."
+        },
+        {
+            "start": 487.0,
+            "end": 491.24,
+            "text": " Now we are also calculating our current diameter, which is going through our root node."
+        },
+        {
+            "start": 491.28000000000003,
+            "end": 495.56,
+            "text": " To calculate that, we will need to calculate our left height and right height."
+        },
+        {
+            "start": 495.56,
+            "end": 502.16,
+            "text": " Now, we have a height function on any level, which is already in the last lecture."
+        },
+        {
+            "start": 502.16,
+            "end": 507.6,
+            "text": " We already know that for any node or any tree, how does the height calculate?"
+        },
+        {
+            "start": 507.6,
+            "end": 509.6,
+            "text": " So, I am assuming that we have already calculated the last lecture,"
+        },
+        {
+            "start": 509.6,
+            "end": 512.28,
+            "text": " and we already calculate the height of the tree."
+        },
+        {
+            "start": 512.28,
+            "end": 515.92,
+            "text": " So, we will assume that the height function, which already exists with us,"
+        },
+        {
+            "start": 515.92,
+            "end": 518.16,
+            "text": " which we will pass root node,"
+        },
+        {
+            "start": 518.16,
+            "end": 521.16,
+            "text": " so we will calculate the height of the tree."
+        },
+        {
+            "start": 521.16,
+            "end": 524.4,
+            "text": " So, from here, we will call the height,"
+        },
+        {
+            "start": 524.4,
+            "end": 529.4,
+            "text": " and we will calculate the left height, which is the root of the left height."
+        },
+        {
+            "start": 529.4,
+            "end": 533.16,
+            "text": " Plus, we will calculate the right height,"
+        },
+        {
+            "start": 533.16,
+            "end": 536.4,
+            "text": " which is the root of the right height,"
+        },
+        {
+            "start": 536.4,
+            "end": 540.12,
+            "text": " and from here, we will have the current diameter."
+        },
+        {
+            "start": 540.12,
+            "end": 544.12,
+            "text": " The current diameter is basically the value of this value, which we are passing through."
+        },
+        {
+            "start": 544.12,
+            "end": 549.64,
+            "text": " The final diameter of the tree, that is going to be the maximum of these three values."
+        },
+        {
+            "start": 549.64,
+            "end": 552.6,
+            "text": " So, whatever our maximum of these three values will be,"
+        },
+        {
+            "start": 552.6,
+            "end": 557.24,
+            "text": " that is, the maximum of left diameter, right diameter and current diameter,"
+        },
+        {
+            "start": 557.24,
+            "end": 560.84,
+            "text": " we will return it as the final diameter from this function."
+        },
+        {
+            "start": 560.84,
+            "end": 562.12,
+            "text": " And here, what will be the base case?"
+        },
+        {
+            "start": 562.12,
+            "end": 564.56,
+            "text": " We can consider a empty tree for this case,"
+        },
+        {
+            "start": 564.56,
+            "end": 567.72,
+            "text": " whenever we have a tree root, that is equal to null."
+        },
+        {
+            "start": 567.72,
+            "end": 569.96,
+            "text": " In that case, the diameter will not exist,"
+        },
+        {
+            "start": 569.96,
+            "end": 571.84,
+            "text": " because there will be no path."
+        },
+        {
+            "start": 571.84,
+            "end": 576.8,
+            "text": " So, here, if the value of the root becomes equal to null,"
+        },
+        {
+            "start": 576.8,
+            "end": 581.3599999999999,
+            "text": " then we can directly return it as the final answer for the diameter."
+        },
+        {
+            "start": 581.3599999999999,
+            "end": 586.28,
+            "text": " So, this is the overall logic, which we calculate on our diameter of the tree."
+        },
+        {
+            "start": 586.28,
+            "end": 588.4,
+            "text": " So, let us convert this pseudo code into actual code,"
+        },
+        {
+            "start": 588.4,
+            "end": 590.4399999999999,
+            "text": " and then we will analyze the time complexity."
+        },
+        {
+            "start": 590.4399999999999,
+            "end": 593.88,
+            "text": " In the code, this function, which we already exist,"
+        },
+        {
+            "start": 593.88,
+            "end": 596.8399999999999,
+            "text": " we can write our case first in this function,"
+        },
+        {
+            "start": 596.8399999999999,
+            "end": 598.4799999999999,
+            "text": " that we have to value the root of the root,"
+        },
+        {
+            "start": 598.4799999999999,
+            "end": 600.5999999999999,
+            "text": " so, in that case, we are going to return it."
+        },
+        {
+            "start": 600.5999999999999,
+            "end": 606.76,
+            "text": " Or, first of all, we will calculate our left diameter by calling this function,"
+        },
+        {
+            "start": 606.8,
+            "end": 610.92,
+            "text": " diameter of binary tree, which we will pass the root left."
+        },
+        {
+            "start": 610.92,
+            "end": 616.12,
+            "text": " Similarly, we will calculate our right diameter by calling the same function,"
+        },
+        {
+            "start": 616.12,
+            "end": 618.6,
+            "text": " which we will pass the root right pass,"
+        },
+        {
+            "start": 618.6,
+            "end": 622.4,
+            "text": " and then we are going to calculate the current diameter,"
+        },
+        {
+            "start": 622.4,
+            "end": 625.48,
+            "text": " which we will add in our left height and right height."
+        },
+        {
+            "start": 625.48,
+            "end": 627.92,
+            "text": " So, let us assume that the height function already exists,"
+        },
+        {
+            "start": 627.92,
+            "end": 630.8,
+            "text": " which we will pass the root left pass,"
+        },
+        {
+            "start": 630.8,
+            "end": 635.68,
+            "text": " plus the root of the height function, will pass the root right pass."
+        },
+        {
+            "start": 635.7199999999999,
+            "end": 640.3199999999999,
+            "text": " And we are going to return the maximum of current diameter,"
+        },
+        {
+            "start": 640.3199999999999,
+            "end": 644.76,
+            "text": " left diameter and right diameter."
+        },
+        {
+            "start": 644.76,
+            "end": 646.52,
+            "text": " So, the three maximum values will be,"
+        },
+        {
+            "start": 646.52,
+            "end": 649.64,
+            "text": " that will be our final answer, which we will return to this function."
+        },
+        {
+            "start": 649.64,
+            "end": 652.0799999999999,
+            "text": " Now, let us also write this height function."
+        },
+        {
+            "start": 652.0799999999999,
+            "end": 653.88,
+            "text": " So, we can't make a public function,"
+        },
+        {
+            "start": 653.88,
+            "end": 659.12,
+            "text": " let's call it integer height, which we will have to remove the root in the tree node."
+        },
+        {
+            "start": 659.12,
+            "end": 661.4399999999999,
+            "text": " Now, the height of the tree, we already calculate,"
+        },
+        {
+            "start": 661.4399999999999,
+            "end": 663.56,
+            "text": " if the root value of the tree is not enough,"
+        },
+        {
+            "start": 663.5999999999999,
+            "end": 665.92,
+            "text": " then it will be a height in that case,"
+        },
+        {
+            "start": 665.92,
+            "end": 668.3199999999999,
+            "text": " or first of all, we calculate our left height,"
+        },
+        {
+            "start": 668.3199999999999,
+            "end": 673.04,
+            "text": " which is going to be the height of the root, right?"
+        },
+        {
+            "start": 673.04,
+            "end": 675.3199999999999,
+            "text": " Then we are going to calculate the right height,"
+        },
+        {
+            "start": 675.3199999999999,
+            "end": 680.56,
+            "text": " which is going to be the height of the root,"
+        },
+        {
+            "start": 680.56,
+            "end": 683.28,
+            "text": " left and right,"
+        },
+        {
+            "start": 683.28,
+            "end": 689.76,
+            "text": " and here we will return the maximum of left height and right height,"
+        },
+        {
+            "start": 689.76,
+            "end": 690.9599999999999,
+            "text": " plus 1."
+        },
+        {
+            "start": 690.9599999999999,
+            "end": 692.9599999999999,
+            "text": " So, this is how we write our height function,"
+        },
+        {
+            "start": 692.96,
+            "end": 694.5600000000001,
+            "text": " which is overall time complexity,"
+        },
+        {
+            "start": 694.5600000000001,
+            "end": 697.9200000000001,
+            "text": " a big of n, depending upon the number of nodes in the binary tree,"
+        },
+        {
+            "start": 697.9200000000001,
+            "end": 701.52,
+            "text": " and this is the diameter function for the binary tree."
+        },
+        {
+            "start": 701.52,
+            "end": 705.1600000000001,
+            "text": " So, once again, let us run our code and submit it."
+        },
+        {
+            "start": 705.1600000000001,
+            "end": 707.1600000000001,
+            "text": " So, code is successfully submit,"
+        },
+        {
+            "start": 707.1600000000001,
+            "end": 710.36,
+            "text": " but this is not the most optimized version of the code."
+        },
+        {
+            "start": 710.36,
+            "end": 713.48,
+            "text": " So, if we talk about time complexity,"
+        },
+        {
+            "start": 713.48,
+            "end": 715.8000000000001,
+            "text": " so, our diameter of the binary tree,"
+        },
+        {
+            "start": 715.8000000000001,
+            "end": 717.84,
+            "text": " we are going on a single node,"
+        },
+        {
+            "start": 717.84,
+            "end": 721.5600000000001,
+            "text": " and we are going there to calculate these three values for each single node,"
+        },
+        {
+            "start": 721.5600000000001,
+            "end": 722.84,
+            "text": " and we are comparing them."
+        },
+        {
+            "start": 722.84,
+            "end": 727.48,
+            "text": " Which means, the diameter function of the overall time complexity,"
+        },
+        {
+            "start": 727.48,
+            "end": 729.08,
+            "text": " that will be big of n,"
+        },
+        {
+            "start": 729.08,
+            "end": 731.5600000000001,
+            "text": " but because for every single node,"
+        },
+        {
+            "start": 731.5600000000001,
+            "end": 733.12,
+            "text": " left diameter, right diameter,"
+        },
+        {
+            "start": 733.12,
+            "end": 734.4,
+            "text": " is going to be calculated recursively,"
+        },
+        {
+            "start": 734.4,
+            "end": 736.8000000000001,
+            "text": " but for calculating the current diameter,"
+        },
+        {
+            "start": 736.8000000000001,
+            "end": 738.96,
+            "text": " we are going to call the height function."
+        },
+        {
+            "start": 738.96,
+            "end": 740.72,
+            "text": " So, which means, the height function of the time complexity,"
+        },
+        {
+            "start": 740.72,
+            "end": 742.52,
+            "text": " the height of the single node is going to be affected."
+        },
+        {
+            "start": 742.52,
+            "end": 747.6800000000001,
+            "text": " Now, the height of the time complexity of the time function is at the top of n."
+        },
+        {
+            "start": 747.6800000000001,
+            "end": 749.2800000000001,
+            "text": " Which means,"
+        },
+        {
+            "start": 749.2800000000001,
+            "end": 752.2,
+            "text": " here, for every single node of the time function,"
+        },
+        {
+            "start": 752.2,
+            "end": 755.08,
+            "text": " we are going to use the big of n time complexity."
+        },
+        {
+            "start": 755.08,
+            "end": 760.76,
+            "text": " So, the overall time complexity of the diameter function is big of n square."
+        },
+        {
+            "start": 760.76,
+            "end": 763.8000000000001,
+            "text": " So, here, even though we use two recursive functions,"
+        },
+        {
+            "start": 763.8000000000001,
+            "end": 766.88,
+            "text": " our overall time complexity is big of n square,"
+        },
+        {
+            "start": 766.88,
+            "end": 770.88,
+            "text": " because we are trying to use two separate functions."
+        },
+        {
+            "start": 770.88,
+            "end": 774.36,
+            "text": " But, we can optimize this time complexity a lot,"
+        },
+        {
+            "start": 774.36,
+            "end": 777.84,
+            "text": " and we can also calculate it linearly."
+        },
+        {
+            "start": 777.84,
+            "end": 780.12,
+            "text": " So, to calculate the diameter linearly,"
+        },
+        {
+            "start": 780.12,
+            "end": 782.4,
+            "text": " we are going to use a parallel approach."
+        },
+        {
+            "start": 782.4,
+            "end": 784.4,
+            "text": " Basically, what we were doing is,"
+        },
+        {
+            "start": 784.4,
+            "end": 787.6,
+            "text": " we were calculating the values of our tree on every single node,"
+        },
+        {
+            "start": 787.6,
+            "end": 789.6,
+            "text": " we were calculating the values of the tree,"
+        },
+        {
+            "start": 789.6,
+            "end": 791.68,
+            "text": " what is left diameter, right diameter,"
+        },
+        {
+            "start": 791.68,
+            "end": 794.32,
+            "text": " and what is the current diameter of the current diameter."
+        },
+        {
+            "start": 794.32,
+            "end": 795.5600000000001,
+            "text": " What we are going to do is,"
+        },
+        {
+            "start": 795.5600000000001,
+            "end": 799.08,
+            "text": " we already know that our diameter is going to be"
+        },
+        {
+            "start": 799.08,
+            "end": 801.5600000000001,
+            "text": " through the boundary tree,"
+        },
+        {
+            "start": 801.5600000000001,
+            "end": 803.08,
+            "text": " that is, if the node is this,"
+        },
+        {
+            "start": 803.08,
+            "end": 804.24,
+            "text": " then it will be through,"
+        },
+        {
+            "start": 804.24,
+            "end": 806.64,
+            "text": " if that node is this, then it will be through."
+        },
+        {
+            "start": 806.68,
+            "end": 809.4,
+            "text": " So, if we cross the boundary tree,"
+        },
+        {
+            "start": 809.4,
+            "end": 810.8,
+            "text": " through the entire way,"
+        },
+        {
+            "start": 810.8,
+            "end": 812.4,
+            "text": " we will cross the entire node,"
+        },
+        {
+            "start": 812.4,
+            "end": 814.4,
+            "text": " then we will cross the entire node,"
+        },
+        {
+            "start": 814.4,
+            "end": 816.6,
+            "text": " which is through,"
+        },
+        {
+            "start": 816.6,
+            "end": 818.6,
+            "text": " and we are going to the diameter."
+        },
+        {
+            "start": 818.6,
+            "end": 823.4,
+            "text": " So, we can simply create a global answer variable."
+        },
+        {
+            "start": 823.4,
+            "end": 824.8,
+            "text": " And what we will do is,"
+        },
+        {
+            "start": 824.8,
+            "end": 828.4,
+            "text": " we will only examine the current diameter on this node."
+        },
+        {
+            "start": 828.4,
+            "end": 830.88,
+            "text": " We will not calculate the right diameter,"
+        },
+        {
+            "start": 830.88,
+            "end": 832.36,
+            "text": " because we do not need it,"
+        },
+        {
+            "start": 832.36,
+            "end": 834.8,
+            "text": " because when we cross the left sub-tree,"
+        },
+        {
+            "start": 834.8,
+            "end": 836.8,
+            "text": " then that current diameter will be,"
+        },
+        {
+            "start": 836.8,
+            "end": 838.3199999999999,
+            "text": " when we go to the right sub-tree,"
+        },
+        {
+            "start": 838.3199999999999,
+            "end": 839.64,
+            "text": " then for the right sub-tree,"
+        },
+        {
+            "start": 839.64,
+            "end": 841.0,
+            "text": " what is the right diameter,"
+        },
+        {
+            "start": 841.0,
+            "end": 842.0,
+            "text": " current diameter,"
+        },
+        {
+            "start": 842.0,
+            "end": 845.4,
+            "text": " because it is going through the root of this sub-tree."
+        },
+        {
+            "start": 845.4,
+            "end": 847.8,
+            "text": " So, sometimes, we traverse our tree,"
+        },
+        {
+            "start": 847.8,
+            "end": 849.8,
+            "text": " we will have such a node,"
+        },
+        {
+            "start": 849.8,
+            "end": 852.1999999999999,
+            "text": " which is going through our diameter."
+        },
+        {
+            "start": 852.1999999999999,
+            "end": 853.8399999999999,
+            "text": " So, basically, what we are going to do,"
+        },
+        {
+            "start": 853.8399999999999,
+            "end": 855.68,
+            "text": " we will create an answer variable,"
+        },
+        {
+            "start": 855.68,
+            "end": 857.04,
+            "text": " which is a global answer variable,"
+        },
+        {
+            "start": 857.04,
+            "end": 859.5999999999999,
+            "text": " which will initialize the value in which we will do it."
+        },
+        {
+            "start": 859.5999999999999,
+            "end": 860.92,
+            "text": " After that, we will start traversing our tree's"
+        },
+        {
+            "start": 860.92,
+            "end": 862.92,
+            "text": " only node,"
+        },
+        {
+            "start": 863.4399999999999,
+            "end": 865.04,
+            "text": " Now, on this node,"
+        },
+        {
+            "start": 865.04,
+            "end": 867.52,
+            "text": " for this node, we will calculate the current diameter,"
+        },
+        {
+            "start": 867.52,
+            "end": 870.52,
+            "text": " which passes through this node,"
+        },
+        {
+            "start": 870.52,
+            "end": 872.52,
+            "text": " for this node, current diameter will be,"
+        },
+        {
+            "start": 872.52,
+            "end": 874.24,
+            "text": " left height plus right height,"
+        },
+        {
+            "start": 874.24,
+            "end": 876.36,
+            "text": " which is going to be equal to 3."
+        },
+        {
+            "start": 876.36,
+            "end": 878.76,
+            "text": " So, here, if we compare the answer to that value,"
+        },
+        {
+            "start": 878.76,
+            "end": 880.36,
+            "text": " then our next answer is,"
+        },
+        {
+            "start": 880.36,
+            "end": 881.8399999999999,
+            "text": " we have 3k-cool."
+        },
+        {
+            "start": 881.8399999999999,
+            "end": 884.4,
+            "text": " Similarly, we will go to our left sub-tree,"
+        },
+        {
+            "start": 884.4,
+            "end": 885.88,
+            "text": " for this node,"
+        },
+        {
+            "start": 885.88,
+            "end": 887.36,
+            "text": " through pass,"
+        },
+        {
+            "start": 887.36,
+            "end": 889.24,
+            "text": " we will calculate our diameter."
+        },
+        {
+            "start": 889.24,
+            "end": 891.56,
+            "text": " Now, because there is no path,"
+        },
+        {
+            "start": 891.56,
+            "end": 893.8,
+            "text": " for this node, the value will be equal to 0."
+        },
+        {
+            "start": 893.8,
+            "end": 895.8,
+            "text": " If we compare the value of 0 to 3,"
+        },
+        {
+            "start": 895.8,
+            "end": 897.76,
+            "text": " then our answer will be 3."
+        },
+        {
+            "start": 897.76,
+            "end": 900.3199999999999,
+            "text": " Similarly, we can go through this node,"
+        },
+        {
+            "start": 900.3199999999999,
+            "end": 902.56,
+            "text": " through pass, which diameter will pass through this node."
+        },
+        {
+            "start": 902.56,
+            "end": 905.1199999999999,
+            "text": " So, here, we have a diameter of 1 plus 1,"
+        },
+        {
+            "start": 905.1199999999999,
+            "end": 906.7199999999999,
+            "text": " which is left height plus right height."
+        },
+        {
+            "start": 906.7199999999999,
+            "end": 908.56,
+            "text": " So, for this node, we will calculate 2k-cool,"
+        },
+        {
+            "start": 908.56,
+            "end": 909.8399999999999,
+            "text": " which is the length of this path."
+        },
+        {
+            "start": 909.8399999999999,
+            "end": 911.5999999999999,
+            "text": " If we compare this node from 2 to 3,"
+        },
+        {
+            "start": 911.5999999999999,
+            "end": 912.4,
+            "text": " then we will definitely get 3,"
+        },
+        {
+            "start": 912.4,
+            "end": 913.16,
+            "text": " this is our answer."
+        },
+        {
+            "start": 913.16,
+            "end": 915.56,
+            "text": " Similarly, we can calculate the answer for 4,"
+        },
+        {
+            "start": 915.56,
+            "end": 916.9599999999999,
+            "text": " which will be our answer for this node."
+        },
+        {
+            "start": 916.9599999999999,
+            "end": 919.88,
+            "text": " 0 to 0 is equal to 0 and 3."
+        },
+        {
+            "start": 919.88,
+            "end": 921.88,
+            "text": " Similarly, we will calculate our answer for 5,"
+        },
+        {
+            "start": 921.88,
+            "end": 923.88,
+            "text": " which will also be value 0 and 3,"
+        },
+        {
+            "start": 923.88,
+            "end": 926.88,
+            "text": " by which we will go to a single node,"
+        },
+        {
+            "start": 926.88,
+            "end": 930.88,
+            "text": " and we will go there and take the value of our current diameter."
+        },
+        {
+            "start": 930.88,
+            "end": 934.88,
+            "text": " And we compared this answer to this current diameter value,"
+        },
+        {
+            "start": 934.88,
+            "end": 938.88,
+            "text": " and we got the final value of the diameter of the binary tree."
+        },
+        {
+            "start": 938.88,
+            "end": 941.88,
+            "text": " Now, we have done all these traversals."
+        },
+        {
+            "start": 941.88,
+            "end": 944.88,
+            "text": " We can do this within our height function."
+        },
+        {
+            "start": 944.88,
+            "end": 947.88,
+            "text": " We know that for any node,"
+        },
+        {
+            "start": 947.88,
+            "end": 951.88,
+            "text": " we have to calculate it for our left height plus right height."
+        },
+        {
+            "start": 951.88,
+            "end": 953.88,
+            "text": " And in the height function,"
+        },
+        {
+            "start": 953.88,
+            "end": 956.88,
+            "text": " anyways, we are calculating the height on our single node."
+        },
+        {
+            "start": 956.88,
+            "end": 959.88,
+            "text": " So, why not we calculate the height in the height function"
+        },
+        {
+            "start": 959.88,
+            "end": 962.88,
+            "text": " with the height of our single node,"
+        },
+        {
+            "start": 962.88,
+            "end": 964.88,
+            "text": " and calculate our diameter as well?"
+        },
+        {
+            "start": 964.88,
+            "end": 965.88,
+            "text": " Which basically means,"
+        },
+        {
+            "start": 965.88,
+            "end": 968.88,
+            "text": " that we have a height function right now,"
+        },
+        {
+            "start": 968.88,
+            "end": 970.88,
+            "text": " which we have in which we pass our route,"
+        },
+        {
+            "start": 970.88,
+            "end": 972.88,
+            "text": " or we return the integer height."
+        },
+        {
+            "start": 972.88,
+            "end": 976.88,
+            "text": " First of all, we calculate the height function for our left height."
+        },
+        {
+            "start": 976.88,
+            "end": 980.88,
+            "text": " By calling height function for the left of the route."
+        },
+        {
+            "start": 980.88,
+            "end": 983.88,
+            "text": " And similarly, we calculate our right height."
+        },
+        {
+            "start": 983.88,
+            "end": 987.88,
+            "text": " By calling this height function for the right of the route."
+        },
+        {
+            "start": 987.88,
+            "end": 994.88,
+            "text": " And then, we return the maximum of left height and right height plus 1."
+        },
+        {
+            "start": 994.88,
+            "end": 996.88,
+            "text": " As the final height,"
+        },
+        {
+            "start": 996.88,
+            "end": 998.88,
+            "text": " this function already exists in our right height."
+        },
+        {
+            "start": 998.88,
+            "end": 1000.88,
+            "text": " In this case, we have a base case,"
+        },
+        {
+            "start": 1000.88,
+            "end": 1003.88,
+            "text": " that if our route is equal to 0,"
+        },
+        {
+            "start": 1003.88,
+            "end": 1007.88,
+            "text": " then in this case, we are going to return a value equal to 0."
+        },
+        {
+            "start": 1007.88,
+            "end": 1010.88,
+            "text": " In this function, we have to write a single line."
+        },
+        {
+            "start": 1010.88,
+            "end": 1013.88,
+            "text": " We are calculating our height on each node."
+        },
+        {
+            "start": 1013.88,
+            "end": 1016.88,
+            "text": " Along with that, we will calculate the current diameter as well."
+        },
+        {
+            "start": 1016.88,
+            "end": 1018.88,
+            "text": " What will be the current diameter?"
+        },
+        {
+            "start": 1018.88,
+            "end": 1022.88,
+            "text": " We know that our current diameter is equal to left height plus right height."
+        },
+        {
+            "start": 1022.88,
+            "end": 1023.88,
+            "text": " And in this function,"
+        },
+        {
+            "start": 1023.88,
+            "end": 1026.88,
+            "text": " we know the value of the right height and right height in every node."
+        },
+        {
+            "start": 1026.88,
+            "end": 1028.88,
+            "text": " So, we simply,"
+        },
+        {
+            "start": 1028.88,
+            "end": 1035.88,
+            "text": " we can calculate our current diameter by calculating the right height plus right height."
+        },
+        {
+            "start": 1035.88,
+            "end": 1040.88,
+            "text": " And the maximum value of the right height will become our new answer."
+        },
+        {
+            "start": 1040.88,
+            "end": 1044.88,
+            "text": " So, this is a single change that we have to do in our function,"
+        },
+        {
+            "start": 1044.88,
+            "end": 1047.88,
+            "text": " which is the same height as the other."
+        },
+        {
+            "start": 1047.88,
+            "end": 1054.88,
+            "text": " We have to calculate our own diameter and we need to set the call for our diameter."
+        },
+        {
+            "start": 1054.88,
+            "end": 1057.88,
+            "text": " That is, the code is the height function,"
+        },
+        {
+            "start": 1057.88,
+            "end": 1060.88,
+            "text": " which was also going on, which is the time complexity of the end."
+        },
+        {
+            "start": 1060.88,
+            "end": 1064.88,
+            "text": " After the same height function, we can declare a variable,"
+        },
+        {
+            "start": 1064.88,
+            "end": 1066.88,
+            "text": " which is called the answer, which we will initialize with 0."
+        },
+        {
+            "start": 1066.88,
+            "end": 1075.88,
+            "text": " And here, we can calculate the maximum value for the answer by comparing the answer with left height plus right height."
+        },
+        {
+            "start": 1075.88,
+            "end": 1083.88,
+            "text": " This is basically the current diameter of node or route node."
+        },
+        {
+            "start": 1083.88,
+            "end": 1089.88,
+            "text": " We are calculating the route node for each single node in the binary tree when we are calculating the height."
+        },
+        {
+            "start": 1089.88,
+            "end": 1092.88,
+            "text": " So, from here, the node has the maximum value of current diameter,"
+        },
+        {
+            "start": 1092.88,
+            "end": 1095.88,
+            "text": " which is basically the final diameter of the binary tree,"
+        },
+        {
+            "start": 1095.88,
+            "end": 1097.88,
+            "text": " which will be the answer variable in the store."
+        },
+        {
+            "start": 1097.88,
+            "end": 1103.88,
+            "text": " And this answer variable will return the diameter function as the final answer."
+        },
+        {
+            "start": 1103.88,
+            "end": 1107.88,
+            "text": " Now, we don't need to set the call for the other recursive calls in the function of the diameter."
+        },
+        {
+            "start": 1107.88,
+            "end": 1110.88,
+            "text": " We don't need to set the base case in this case."
+        },
+        {
+            "start": 1110.88,
+            "end": 1113.88,
+            "text": " We can simply call our height function,"
+        },
+        {
+            "start": 1113.88,
+            "end": 1117.88,
+            "text": " pass the route in it and calculate the height."
+        },
+        {
+            "start": 1117.88,
+            "end": 1124.88,
+            "text": " As the height function will be complete, we will get the answer diameter in this answer variable and return the answer."
+        },
+        {
+            "start": 1124.88,
+            "end": 1127.88,
+            "text": " So, overall, the time complexity is looking like this,"
+        },
+        {
+            "start": 1127.88,
+            "end": 1128.88,
+            "text": " now the constant function is going to be done."
+        },
+        {
+            "start": 1128.88,
+            "end": 1133.88,
+            "text": " Overall, the time complexity is looking like the height function, which is same, which is big of end."
+        },
+        {
+            "start": 1133.88,
+            "end": 1137.88,
+            "text": " So, now we can calculate the time complexity with the binary tree diameter."
+        },
+        {
+            "start": 1138.88,
+            "end": 1141.88,
+            "text": " Let us now run this code and submit it."
+        },
+        {
+            "start": 1141.88,
+            "end": 1146.88,
+            "text": " So, this is how we have successfully solved the problem of calculating the diameter for a binary tree,"
+        },
+        {
+            "start": 1146.88,
+            "end": 1149.88,
+            "text": " which we have solved with the big of end time complexity."
+        },
+        {
+            "start": 1149.88,
+            "end": 1155.88,
+            "text": " So, we have a major optimization, which we have done to reduce the time complexity from big of end square to big of end."
+        },
+        {
+            "start": 1155.88,
+            "end": 1159.88,
+            "text": " So, if you have successfully completed today's lecture, then you can mark it and is down in the comments."
+        },
+        {
+            "start": 1159.88,
+            "end": 1161.88,
+            "text": " This way, you can also share your progress with me on Twitter,"
+        },
+        {
+            "start": 1161.88,
+            "end": 1164.88,
+            "text": " just calling up the next description box, and then we will get it."
+        },
+        {
+            "start": 1164.88,
+            "end": 1167.88,
+            "text": " Today, we will get the time of the meeting of the lecture and the till then keep learning and keep exploring."
+        }
+    ]
+}

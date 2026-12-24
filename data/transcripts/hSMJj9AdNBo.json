@@ -1,0 +1,4123 @@
+{
+    "video_id": "hSMJj9AdNBo",
+    "title": "DP 4. House Robber II | 1D Dynamic Programming",
+    "language": "hi",
+    "text": " hdwand in red group to the complete dsc series and today we are going to solve a classical dp problem which is called house robber 2 now if we have to question dsc or dpc then we will get the help of these deals also there is a link for a company wise dsc sheet in the description box so let's start solving the problem the problem is called house robber 2 and this is also question 213 on lead hold now in the question we have to act like a professional robber to rob some houses so we have n number of houses' information given here let's suppose here our n value is 5k equal and in this house we have to rob some amount of money which we have to collect so every house has some amount of money like house zero we can assume we have 2 lakh rupees house 1 and then we have 2 lakh rupees house 2 and then we have 9 lakh and so on and answer may return what is the maximum amount of money that we can collect from the houses given 2 conditions 2 important conditions first is that we do not rob any adjacent house that means if we have already robbed 2 we have to ignore 7 so we have to ignore 7 or if we choose 7 then we have to ignore 2 and 9 we have to leave 1 house and take 1 house or there is going to be an alarm that is going to ring and we will get caught second condition is the important twist of this question that is that our houses are actually in circular fashion like house robber 1 which we discussed in last lecture there is no adjacent condition and we have to return the maximum amount of money so house robber 1 we have already solved the last lecture in fact the same logic we will use this question to solve so it is highly advice you have to see the last lecture because on the same logic we solve our house robber 2 what is the condition of circular houses the condition of circular houses is that this is not actually a line of houses our houses are arranged in some way here house 2 is here house 7 is 9 is 3 is and 1 is which means that house 2 and house 1 we cannot rob both of them if we have selected house 2 then we have to reject 7 that means we have to reject it but now we have to reject this one because there is a circular condition so we have to keep in mind 2 conditions we have to figure out the maximum amount now house robber 1 we already know that if we have given the house in a straight line house robber 1 we have already figured out that if we have a start from the end without any circular condition if there are any number of houses then how do we remove the maximum amount using dynamic programming we already know this solution so we will discuss this solution briefly but the circular twist in question how we solve this for example if we have to figure out the answer for one reason we think that the circular condition is not just the adjacent condition in that case in that case for these particular houses we will select 2 we will reject 7 we will reject 9 we will reject 3 and 1 we will select so our answer is going to be 2 plus 9 plus 1 so in the first case our answer will be 12 but we selected the values from them 2 and 1 circularly is adjacent to each other so we cannot select 2 and 1 so as the circular condition in that case we will reject 1 and now our answer will be that is going to be 2 plus 9 that is for the house robber 1 condition we will get the same example answer but the house robber 2 is the same example answer in the problem that is going to be 11 that is why the circular condition is important now how we will solve our question basically we know that our houses are connected in the circular manner so how can we say in this case this is the most important hint or the most important part of the problem in which case we selected 2 how can we say in that case we cannot select 1 why because the two are adjacent so in which case now we have 2 choices in which case we take 2 choices we have our area this is our numbs area in which case we select the numbs of 0 in that case what will be our problem in that case we will know that 1 will be rejected now what problem we need to solve now we need to solve this problem this is the problem our area which is the maximum amount can be removed let me remove this so the intuition is that 2 and 1 can be selected in fact if we take the opposite way then we can say in which case we rejected 1 so what will be the small problem we have a simpler problem that we have to take the maximum amount which is the maximum amount which is basically let me remove this which is basically that now we take index 0 and solve index n-2 the problem we need to solve now we have the last value if we have removed it then we have only a problem and we have to take the solution because now the circular value is not available the circular area was still there until 2 and 1 but if we have to reject the 1 then in this case this is my left over problem and this solution we have already removed which we solved in our house one-money problem we will discuss the logic so we have 0 index and n-2 index we have to reject the opposite case we will reject the numbers if we reject the numbers and if we reject the numbers then our problem will be that we have to remove the maximum number of houses which is basically index 1 to index n-1 so the question is if the condition of the circular is there then we have two choices or our answer will be n-2 or our answer will be index 1 from n-1 both of them will be the maximum value that is going to be our final answer so what we need to remove these two we have to compute the maximum value which is going to be our final answer for example for our given array for this particular array let's copy the array for example if we talk about our particular array then what is the n-2 to say n-2 means this is our window in this window what is the maximum amount that we can collect in this window we will select two we will reject three then the maximum amount will be 11 in the second if we look at the n-1 window we will see what is the maximum amount we will select seven and reject one which will be 10 we can do opposite we will reject seven except 9 and the answer will be 10 so what is the maximum amount this is the maximum amount which will be our final answer so we will solve our problem now starting index ending index means simple array how we can collect the maximum amount that is something that we have already discussed and what we discussed and what we discussed for the logic let's take the first window example let's also discuss the logic with that I am going to copy this and paste it here so there is a small problem with starting index and ending index value how we can calculate the adjacent condition in the case of the last lecture we discussed the logic in the last lecture and we discussed that we need to calculate the adjacent values and select the adjacent values which means if we only take the array and remove the last element if we only have the array if we have the values of 279 and 3 and if this is let's suppose my i8 value is 2 choices for every value or we can rob that house or we won't rob that house either we are going to select it or we are going to reject it where we also select this value and we can say that we have to always have to reject it because we want to follow the adjacent rule so if we select the 3, then what will our problem be? our problem will be removed automatically 9 will be rejected if we select 3, then we will rob the problem so our problem will be 2 and 7 plus the problem solution will be in that solution we will add 3 because we selected it so 3 let's call 3 nums and i8 similarly if we reject 3, then what will our problem be? 279 and we will remove the maximum value and answer because we have rejected 3, then our problem will be so 3, in which we reject the problem, in that this is the problem and the solution will be the overall solution in which we will rob the 3, then we will take the choice where we will reject 9 and the problem is the nums of i8 and that is going to be our final answer now, say that if we have i1 in this area after the selection choice we will always have 2 elements because we already selected 1 and the second adjacent rule automatically is less than 2 elements similarly, if we have i elements in this area we will always have i1 elements because we already reject the choice so from there we had a solution of the tabulation and the dp of i is going to be the element of i8 and the answer is going to be the maximum of the choice that we are going to make. So, dp of i is going to be the maximum of or we will reject it and take the dp of i1 or we will select the element of i1 and the element of i1 is going to calculate the maximum amount of elements. So, let's create an entire tabulation solution. How we had a tabulation solution in the server. We used to create a vector of integer values and we will store the n number of elements in the question and 1. We need to calculate that in the moment. We need to order Estoy Piece and we need to picked up the table of three elements. How do we design BI and Copy come here. پہتے پوто ہے ایک دیتا стucturic stouric decide ڈھنا جو ہمہری انتمیڈیٹ رزلس کو stour کرے گا. ڈھنا اگر ہمیں میکسمم amount n elements کے لیکنی کلکلیٹ کرنیا تو n minus 1 کی max n minus 2 کی amount n minus 3 کی amount کا stour کریں گے. Is dp array ke understood کریں گے. So dp array ka harik jo index hai. dp of i ka harik jo index hai. Ustka kea matlaboga Ustka matlaboga kiit stouric the maximum amount that we get after robbing i number of houses. And second. So this is the first step in tabulation. Second step tabulation ka keta hai ki jo sapsi choti value hai. Ustke le initialize kar de na hai. Mutla jo answer amai alaidi patao tha hai. Jase kisee bhi array ke andar ki answer amai alaidi patao ga agar hamaare paas e ki size ka array hai. To us main amai pata hai ki sif e ki si array ko hom rob karsak te hai. To us can sir alaidi patao tha hai. To we know that dp of zero is always equal to num zav zero. Similarly dp of one ka bhi answer amai alaidi patao tha hai. Aki agar do size ka hamaare paas array hai. Aki hai ka paraagraam tekne ka lhi jai. To this will be equal to dp of i minus one. To ki hama n size ka array laire hai. To dp of zero ke andar hama one house ko rob karni kansar store kar hai. dp of one ke andar hama to house ko rob karni kansar store kar hai. 3 ke andar hama four houses ko rob karni kansar store kar hai. To dp of one ke andar hama to house ka kaislingi. Aki hai hamaare paas kabi bhi saf to hi houses hai. To me pata hai ki yaat to hama is house se amount leisak tein is kurajek kar deingi. Yaar faer am is house se amount leingi aur is kurajek kar deingi. Agar do hi houses hai. To is karni sar biya me alaidi patao tha hai. Which is the maximum of numbs of zero and numbs of one. To ye initialization step uta tabulation ke andar. 3rd step hamaare hamaar hama to go from small to big. Maaapne problem ko chote aaye se hamae baade aaye ki tarafa n ki tarafa saal kar nao tha hai. To zero aur one ka solution to me hamaar am nea alaidi discuss kar liye. Am am aapne laup chalaiye ki toose lekar ntak. And haar baad dp aaye se hamaan saar kya sa calculate karene. dp aaye se hamaar ajaan saar hai. Bu is formule ko use kar ke computer ka. Let's take this here. To ye jo formula hai. This is actually the core logic of the house roba problem jis ko hamae last lecture ke andar discuss ki yaat tha. So this is the entire logic jis se hama binaa circular ki kanditian ke ek normal area ke le maximum amount ko nikaltein. To ye to banne walaay hamaar aa hel per function. ye ka banyaay ka ye hamaar aa hel per function ka logic hoosaktain. ki ye logic hamae aalidi ek alagi function ke andar liye. Jis function ke andar hamaa apne aere ka. Ek starting pointer pas karsaktain aur ek ending pointer pas karsaktain. To ye hamaare aere ka n saizu aegaa aand iske liye hamae maximum amount maag maal aayi. aur main function ke andar hamaa kyaar karene main function ke andar will take this choice. Ye chais ha. ki pei le to hamae iitne aere kia lau srauber ke logic hooplai karene aand uske baad hamaa apne itne aere ke lei maatlai is part ke lei hamaa hau srauber logic hooplai karene dono se jo bhi maximum amount hamaare pas nikal ka raayi that is going to be our final answer. To ye srauber to problem ko sol kartein. aane aapar final answer kiao tae hamaar aa jo final answer o tae that is basically dp aere ka last index which is n minus 1. ye hamaara final answer o tae hamaare koor logic ke andar. So let's convert this entire intuition this entire logic into function. To code ke andar we are given this function jisko mi complete ka nae. Abhis function ko complete ka nae se pei le apne house robber 1 ka jo pura logic tha. Is ko yato hama kye sakne hau srauber 1 ya let's call it a helper function. Helper function ke andar house robber 1 ka hamaa pura logic lik deke. ye hapaar house robber 1 problem ka. Puraam logic lik deke aand uske basis par sawal ko sol karene. Abha house robber ke andar ek to hamaare pas nums aad hai uske saad máyis baar Because this is not a fixed value hama gaarenge aa karene apne number ka hamaa kuch part send kaar nae matlaab apne pura eri ka hamaa chota part send kaarenge aapne helper function ko to us ko kye se send kaarenge hamaa basic liye ek starting index aand ikay ending index value ko pas karengge to we will get one starting index aand one ending index value aand hamaa baat aaye dhoonui kiesas mein aaya maa ye kall le gaayin aaye maa ye kall le gaayin hamaaaree Area, j's, kele, hme helper function ko call karnayah, us area ka size ki hao ka, us area ka size ho ka n-1. So 0, n-2, n-1 ho tae, 1,1, n-1 ho tae, hme n-1 ho tae. To hme oura, ju dp, area, ba nega, bua, actually n-1, size ka ba nega, keki hame, pure area ko pasne ka na, hme chote area kele, n-1, size ke area kele problem ko solve ka nae. To yapar, if we take the n value, which is going to be numbs dot size, to hme jo vector of integer, matla dp area kreate karnayah, v-a actually n-1, size ka kreate karnayah. Abhis ko initialize ka te te te, dp of 0 ke le initialization ka rengi, dp of 1 ke le initialization ka rengi. Yapala part bhi billkkul, almost same hai, jo amne last lecture ke yandar discuss ki aata, in fact yeh hapa discuss ki aayi, is baar, kki ki pure area ne le re, to dp of n ki jege, hame ne ga ke aakar dea, kukhchanges ka kare dea, dp of n ki jege, dp of n-1 ka, hame ne size leia. And 0 ke aayi ga, vese to numbs of 0 aata hai, par is baar hame ne pata ki hame ra area kansi start o ra hai, to numbs of start hame ra i pa saa jai ga. To dp of 0 bhi numbs of starting index. Similalai, yapar numbs of 0 n 1 aata hai, par hame ne pata area bhi saa jai ka, to yapar starting index aa jai ka, yapar starting index plus 1 aaja hai ga. So this value will be maximum of numbs of starting index and numbs of starting index plus 1. Now let's write the dp logic. dp logic ki anter hame aai is equal to starting index plus 1 takto hame already calculated kachukin. To sko hme starting index plus 2 se start karein ge. And aai less than equal to ending index tak jai ga hai hare baar aai hu jai ga plus plus plus plus let's also create another variable, j equals 2, jo hame rae dp ke aere sko track kare ga. Aai se hame hame hame nums aere ko track karein and j se hame hame hame hame dp aere ko track karein. To hame rae baar j ko bhi hame karene karene plus plus. To dp of j will always be equal to maximum of yapar kya kare liye, abha me nai j le liye. To abha me rae paas dp of j minus 1 value ajaigein, this will also be dp of j minus 2. Par ye nums of aai se aim rae ga. To ki aai aete rata nums kele hai j aete rata dp kele hai. So let's write this logic dp of j minus 1 and dp of j minus 2 plus nums of aai. So this is the core logic and last me hame hame answer return karene hame, which is basically dp of n minus 2. N minus 2 kale solution return karene ke kyi n minus 1 aai sa aise kha aere hai. To hiska last index is n minus 2. To it to our core logic hoge haji sa kown nahaos rober 1 ke anna discuss kiaata yehapar kui circular kri vallu return hookarayi ki, that is going to be our final answer. Plus, some base cases we will write, in which we need to check values as such. If our array size is 1, then we already know that it is equal to, right, numbs.size, it is equal to numbs of 0. Similarly, if we know numbs.size is equal to 2. So in this case, what we have to return, in that case, it will be the maximum of numbs of 0 and numbs of 1. So these two cases, which we already know, we will return to our answer directly. And here, we will use ncom numbs.size, similarly here, n will be numbs.size. Let's run this entire logic. So code is run, let's also submit it. And this is how we solve the problem of house robot. Now, the question is, how did we solve this tabulation DPS? We have solved this tabulation, which we will find in time complexity. That will be big of n, which means we have solved the problem in linear time complexity. But we can optimize it in space terms. Basically, in the last lecture of space optimization, we discussed this. We don't need to use DPS here. If we look carefully, then we are using 1 step first and 2 step first. Which means, for any jth index, for j-1 and j-2, we are accessing it. We need to access the old information. So instead of using this vector, what we can do? We can create two variables. Our previous one will be variable. Previous one. And our previous two variables will be variable. The previous one will do the same thing, which is DPS of 0, which is storing. This value will do the same thing, which is storing this value. And we can remove them. And we can also remove this entire vector. So previous one, previous two, and to store our answer, we can take a result variable. Which we will initialize from previous two. And here, we have to calculate the result here. What is DPS of j-1? This is basically previous two. So we will replace DPS of j-1 from previous two. What is DPS of j-2? This is previous one. Previous one value. Namza 5 will be the same. And we will update our variables every time. So previous one, we will store the previous two values and we will store the result. And last, we have to return the final result value. So in this way, now we don't need any additional vector. We have done the same thing with two variables, which we were vectoring. This is called space optimization in DPS. Our space was going to be big of n. But now our space is going to be big of 1. So let's run this and try and submit it. So in this way, we have our final solution available with us. And we solve our house robber 2 problem. So I hope that today's lecture will be a competent code. And if you have successfully completed this lecture, then you can mark your attendance down in the comments. And also share your dynamic programming or your DSA progress with me on Twitter, which will be in the description box in the description box. And today we will get accession in the next one. Keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 2.0,
+            "text": " hdwand in red group to the complete dsc series"
+        },
+        {
+            "start": 2.0,
+            "end": 4.2,
+            "text": " and today we are going to solve a classical dp problem"
+        },
+        {
+            "start": 4.2,
+            "end": 5.5,
+            "text": " which is called house robber 2"
+        },
+        {
+            "start": 5.5,
+            "end": 8.0,
+            "text": " now if we have to question dsc or dpc"
+        },
+        {
+            "start": 8.0,
+            "end": 10.5,
+            "text": " then we will get the help of these deals"
+        },
+        {
+            "start": 10.5,
+            "end": 12.700000000000001,
+            "text": " also there is a link for a company wise dsc sheet"
+        },
+        {
+            "start": 12.700000000000001,
+            "end": 13.700000000000001,
+            "text": " in the description box"
+        },
+        {
+            "start": 13.700000000000001,
+            "end": 15.4,
+            "text": " so let's start solving the problem"
+        },
+        {
+            "start": 15.4,
+            "end": 17.7,
+            "text": " the problem is called house robber 2"
+        },
+        {
+            "start": 17.7,
+            "end": 20.900000000000002,
+            "text": " and this is also question 213 on lead hold"
+        },
+        {
+            "start": 20.900000000000002,
+            "end": 23.7,
+            "text": " now in the question we have to act like a professional robber"
+        },
+        {
+            "start": 23.7,
+            "end": 25.0,
+            "text": " to rob some houses"
+        },
+        {
+            "start": 25.0,
+            "end": 28.400000000000002,
+            "text": " so we have n number of houses' information given here"
+        },
+        {
+            "start": 28.4,
+            "end": 31.099999999999998,
+            "text": " let's suppose here our n value is 5k equal"
+        },
+        {
+            "start": 31.099999999999998,
+            "end": 35.4,
+            "text": " and in this house we have to rob some amount of money"
+        },
+        {
+            "start": 35.4,
+            "end": 36.599999999999994,
+            "text": " which we have to collect"
+        },
+        {
+            "start": 36.599999999999994,
+            "end": 39.6,
+            "text": " so every house has some amount of money"
+        },
+        {
+            "start": 39.6,
+            "end": 40.6,
+            "text": " like house zero"
+        },
+        {
+            "start": 40.6,
+            "end": 42.9,
+            "text": " we can assume we have 2 lakh rupees house 1"
+        },
+        {
+            "start": 42.9,
+            "end": 44.2,
+            "text": " and then we have 2 lakh rupees house 2"
+        },
+        {
+            "start": 44.2,
+            "end": 45.9,
+            "text": " and then we have 9 lakh and so on"
+        },
+        {
+            "start": 45.9,
+            "end": 50.9,
+            "text": " and answer may return what is the maximum amount of money"
+        },
+        {
+            "start": 50.9,
+            "end": 53.5,
+            "text": " that we can collect from the houses"
+        },
+        {
+            "start": 53.5,
+            "end": 55.2,
+            "text": " given 2 conditions"
+        },
+        {
+            "start": 55.2,
+            "end": 56.599999999999994,
+            "text": " 2 important conditions"
+        },
+        {
+            "start": 56.6,
+            "end": 61.9,
+            "text": " first is that we do not rob any adjacent house"
+        },
+        {
+            "start": 61.9,
+            "end": 65.14,
+            "text": " that means if we have already robbed 2"
+        },
+        {
+            "start": 65.14,
+            "end": 68.64,
+            "text": " we have to ignore 7 so we have to ignore 7"
+        },
+        {
+            "start": 68.64,
+            "end": 72.5,
+            "text": " or if we choose 7 then we have to ignore 2 and 9"
+        },
+        {
+            "start": 72.5,
+            "end": 75.5,
+            "text": " we have to leave 1 house and take 1 house"
+        },
+        {
+            "start": 75.5,
+            "end": 78.5,
+            "text": " or there is going to be an alarm that is going to ring and we will get caught"
+        },
+        {
+            "start": 78.5,
+            "end": 82.5,
+            "text": " second condition is the important twist of this question"
+        },
+        {
+            "start": 82.6,
+            "end": 85.6,
+            "text": " that is that our houses are actually"
+        },
+        {
+            "start": 85.6,
+            "end": 87.6,
+            "text": " in circular fashion"
+        },
+        {
+            "start": 87.6,
+            "end": 89.5,
+            "text": " like house robber 1"
+        },
+        {
+            "start": 89.5,
+            "end": 91.6,
+            "text": " which we discussed in last lecture"
+        },
+        {
+            "start": 91.6,
+            "end": 93.6,
+            "text": " there is no adjacent condition"
+        },
+        {
+            "start": 93.6,
+            "end": 97.1,
+            "text": " and we have to return the maximum amount of money"
+        },
+        {
+            "start": 97.1,
+            "end": 98.4,
+            "text": " so house robber 1"
+        },
+        {
+            "start": 98.4,
+            "end": 101.1,
+            "text": " we have already solved the last lecture"
+        },
+        {
+            "start": 101.1,
+            "end": 103.1,
+            "text": " in fact the same logic"
+        },
+        {
+            "start": 103.1,
+            "end": 105.6,
+            "text": " we will use this question to solve"
+        },
+        {
+            "start": 105.6,
+            "end": 107.4,
+            "text": " so it is highly advice"
+        },
+        {
+            "start": 107.4,
+            "end": 109.9,
+            "text": " you have to see the last lecture"
+        },
+        {
+            "start": 110.0,
+            "end": 112.0,
+            "text": " because on the same logic"
+        },
+        {
+            "start": 112.0,
+            "end": 114.0,
+            "text": " we solve our house robber 2"
+        },
+        {
+            "start": 114.0,
+            "end": 116.5,
+            "text": " what is the condition of circular houses"
+        },
+        {
+            "start": 116.5,
+            "end": 118.5,
+            "text": " the condition of circular houses"
+        },
+        {
+            "start": 118.5,
+            "end": 121.0,
+            "text": " is that this is not actually a line of houses"
+        },
+        {
+            "start": 121.0,
+            "end": 123.7,
+            "text": " our houses are arranged in some way"
+        },
+        {
+            "start": 123.7,
+            "end": 124.9,
+            "text": " here house 2 is here"
+        },
+        {
+            "start": 124.9,
+            "end": 127.80000000000001,
+            "text": " house 7 is 9 is 3 is and 1 is"
+        },
+        {
+            "start": 127.80000000000001,
+            "end": 131.3,
+            "text": " which means that house 2 and house 1"
+        },
+        {
+            "start": 131.3,
+            "end": 133.8,
+            "text": " we cannot rob both of them"
+        },
+        {
+            "start": 133.8,
+            "end": 136.0,
+            "text": " if we have selected house 2"
+        },
+        {
+            "start": 136.0,
+            "end": 137.3,
+            "text": " then we have to reject 7"
+        },
+        {
+            "start": 137.3,
+            "end": 138.8,
+            "text": " that means we have to reject it"
+        },
+        {
+            "start": 138.9,
+            "end": 141.70000000000002,
+            "text": " but now we have to reject this one"
+        },
+        {
+            "start": 141.70000000000002,
+            "end": 143.70000000000002,
+            "text": " because there is a circular condition"
+        },
+        {
+            "start": 143.70000000000002,
+            "end": 145.9,
+            "text": " so we have to keep in mind"
+        },
+        {
+            "start": 145.9,
+            "end": 146.70000000000002,
+            "text": " 2 conditions"
+        },
+        {
+            "start": 146.70000000000002,
+            "end": 149.20000000000002,
+            "text": " we have to figure out the maximum amount"
+        },
+        {
+            "start": 149.20000000000002,
+            "end": 150.70000000000002,
+            "text": " now house robber 1"
+        },
+        {
+            "start": 150.70000000000002,
+            "end": 152.3,
+            "text": " we already know that"
+        },
+        {
+            "start": 152.3,
+            "end": 155.4,
+            "text": " if we have given the house in a straight line"
+        },
+        {
+            "start": 155.4,
+            "end": 156.8,
+            "text": " house robber 1"
+        },
+        {
+            "start": 156.8,
+            "end": 158.9,
+            "text": " we have already figured out"
+        },
+        {
+            "start": 158.9,
+            "end": 160.9,
+            "text": " that if we have a start"
+        },
+        {
+            "start": 160.9,
+            "end": 162.3,
+            "text": " from the end"
+        },
+        {
+            "start": 162.3,
+            "end": 164.3,
+            "text": " without any circular condition"
+        },
+        {
+            "start": 164.3,
+            "end": 166.3,
+            "text": " if there are any number of houses"
+        },
+        {
+            "start": 166.4,
+            "end": 169.20000000000002,
+            "text": " then how do we remove the maximum amount"
+        },
+        {
+            "start": 169.20000000000002,
+            "end": 171.20000000000002,
+            "text": " using dynamic programming"
+        },
+        {
+            "start": 171.20000000000002,
+            "end": 173.20000000000002,
+            "text": " we already know this solution"
+        },
+        {
+            "start": 173.20000000000002,
+            "end": 175.20000000000002,
+            "text": " so we will discuss this solution briefly"
+        },
+        {
+            "start": 175.20000000000002,
+            "end": 177.20000000000002,
+            "text": " but the circular twist"
+        },
+        {
+            "start": 177.20000000000002,
+            "end": 178.20000000000002,
+            "text": " in question"
+        },
+        {
+            "start": 178.20000000000002,
+            "end": 179.60000000000002,
+            "text": " how we solve this"
+        },
+        {
+            "start": 179.60000000000002,
+            "end": 181.10000000000002,
+            "text": " for example"
+        },
+        {
+            "start": 181.10000000000002,
+            "end": 182.60000000000002,
+            "text": " if we have to figure out the answer"
+        },
+        {
+            "start": 182.60000000000002,
+            "end": 183.60000000000002,
+            "text": " for one reason"
+        },
+        {
+            "start": 183.60000000000002,
+            "end": 185.20000000000002,
+            "text": " we think that the circular condition"
+        },
+        {
+            "start": 185.20000000000002,
+            "end": 186.70000000000002,
+            "text": " is not just the adjacent condition"
+        },
+        {
+            "start": 186.70000000000002,
+            "end": 188.20000000000002,
+            "text": " in that case"
+        },
+        {
+            "start": 188.20000000000002,
+            "end": 189.20000000000002,
+            "text": " in that case"
+        },
+        {
+            "start": 189.20000000000002,
+            "end": 190.60000000000002,
+            "text": " for these particular houses"
+        },
+        {
+            "start": 190.60000000000002,
+            "end": 191.70000000000002,
+            "text": " we will select 2"
+        },
+        {
+            "start": 191.70000000000002,
+            "end": 192.5,
+            "text": " we will reject 7"
+        },
+        {
+            "start": 192.5,
+            "end": 193.3,
+            "text": " we will reject 9"
+        },
+        {
+            "start": 193.3,
+            "end": 194.10000000000002,
+            "text": " we will reject 3"
+        },
+        {
+            "start": 194.10000000000002,
+            "end": 195.3,
+            "text": " and 1 we will select"
+        },
+        {
+            "start": 195.4,
+            "end": 196.70000000000002,
+            "text": " so our answer is going to be 2"
+        },
+        {
+            "start": 196.70000000000002,
+            "end": 197.70000000000002,
+            "text": " plus 9 plus 1"
+        },
+        {
+            "start": 197.70000000000002,
+            "end": 199.3,
+            "text": " so in the first case"
+        },
+        {
+            "start": 199.3,
+            "end": 201.3,
+            "text": " our answer will be 12"
+        },
+        {
+            "start": 201.3,
+            "end": 203.10000000000002,
+            "text": " but we selected the values"
+        },
+        {
+            "start": 203.10000000000002,
+            "end": 203.60000000000002,
+            "text": " from them"
+        },
+        {
+            "start": 203.60000000000002,
+            "end": 204.4,
+            "text": " 2 and 1"
+        },
+        {
+            "start": 204.4,
+            "end": 205.4,
+            "text": " circularly"
+        },
+        {
+            "start": 205.4,
+            "end": 207.10000000000002,
+            "text": " is adjacent to each other"
+        },
+        {
+            "start": 207.10000000000002,
+            "end": 209.9,
+            "text": " so we cannot select 2 and 1"
+        },
+        {
+            "start": 209.9,
+            "end": 212.5,
+            "text": " so as the circular condition"
+        },
+        {
+            "start": 212.5,
+            "end": 213.5,
+            "text": " in that case"
+        },
+        {
+            "start": 213.5,
+            "end": 215.10000000000002,
+            "text": " we will reject 1"
+        },
+        {
+            "start": 215.10000000000002,
+            "end": 216.9,
+            "text": " and now our answer will be"
+        },
+        {
+            "start": 216.9,
+            "end": 218.5,
+            "text": " that is going to be 2 plus 9"
+        },
+        {
+            "start": 218.5,
+            "end": 219.10000000000002,
+            "text": " that is"
+        },
+        {
+            "start": 219.10000000000002,
+            "end": 221.9,
+            "text": " for the house robber 1 condition"
+        },
+        {
+            "start": 221.9,
+            "end": 224.10000000000002,
+            "text": " we will get the same example answer"
+        },
+        {
+            "start": 224.1,
+            "end": 225.1,
+            "text": " but the house robber 2"
+        },
+        {
+            "start": 225.1,
+            "end": 225.9,
+            "text": " is the same example answer"
+        },
+        {
+            "start": 225.9,
+            "end": 226.9,
+            "text": " in the problem"
+        },
+        {
+            "start": 226.9,
+            "end": 229.1,
+            "text": " that is going to be 11"
+        },
+        {
+            "start": 229.1,
+            "end": 230.1,
+            "text": " that is why"
+        },
+        {
+            "start": 230.1,
+            "end": 232.1,
+            "text": " the circular condition is important"
+        },
+        {
+            "start": 232.1,
+            "end": 234.1,
+            "text": " now how we will solve our question"
+        },
+        {
+            "start": 234.1,
+            "end": 236.1,
+            "text": " basically"
+        },
+        {
+            "start": 236.1,
+            "end": 237.1,
+            "text": " we know that our houses"
+        },
+        {
+            "start": 237.1,
+            "end": 240.1,
+            "text": " are connected in the circular manner"
+        },
+        {
+            "start": 240.1,
+            "end": 242.1,
+            "text": " so how can we say"
+        },
+        {
+            "start": 242.1,
+            "end": 243.1,
+            "text": " in this case"
+        },
+        {
+            "start": 243.1,
+            "end": 245.1,
+            "text": " this is the most important hint"
+        },
+        {
+            "start": 245.1,
+            "end": 248.1,
+            "text": " or the most important part of the problem"
+        },
+        {
+            "start": 248.1,
+            "end": 249.1,
+            "text": " in which case"
+        },
+        {
+            "start": 249.1,
+            "end": 251.1,
+            "text": " we selected 2"
+        },
+        {
+            "start": 251.1,
+            "end": 252.1,
+            "text": " how can we say"
+        },
+        {
+            "start": 252.1,
+            "end": 253.1,
+            "text": " in that case"
+        },
+        {
+            "start": 253.1,
+            "end": 255.1,
+            "text": " we cannot select 1"
+        },
+        {
+            "start": 255.1,
+            "end": 256.1,
+            "text": " why"
+        },
+        {
+            "start": 256.1,
+            "end": 258.1,
+            "text": " because the two are adjacent"
+        },
+        {
+            "start": 258.1,
+            "end": 260.1,
+            "text": " so in which case"
+        },
+        {
+            "start": 260.1,
+            "end": 262.1,
+            "text": " now we have 2 choices"
+        },
+        {
+            "start": 262.1,
+            "end": 264.1,
+            "text": " in which case"
+        },
+        {
+            "start": 264.1,
+            "end": 267.1,
+            "text": " we take 2 choices"
+        },
+        {
+            "start": 267.1,
+            "end": 270.1,
+            "text": " we have our area"
+        },
+        {
+            "start": 270.1,
+            "end": 272.1,
+            "text": " this is our numbs area"
+        },
+        {
+            "start": 272.1,
+            "end": 273.1,
+            "text": " in which case"
+        },
+        {
+            "start": 273.1,
+            "end": 275.1,
+            "text": " we select the numbs of 0"
+        },
+        {
+            "start": 275.1,
+            "end": 276.1,
+            "text": " in that case"
+        },
+        {
+            "start": 276.1,
+            "end": 277.1,
+            "text": " what will be our problem"
+        },
+        {
+            "start": 277.1,
+            "end": 278.1,
+            "text": " in that case"
+        },
+        {
+            "start": 278.1,
+            "end": 280.1,
+            "text": " we will know that 1 will be rejected"
+        },
+        {
+            "start": 280.1,
+            "end": 282.1,
+            "text": " now what problem we need to solve"
+        },
+        {
+            "start": 282.1,
+            "end": 283.1,
+            "text": " now we need to solve this problem"
+        },
+        {
+            "start": 283.1,
+            "end": 285.1,
+            "text": " this is the problem"
+        },
+        {
+            "start": 285.1,
+            "end": 287.1,
+            "text": " our area"
+        },
+        {
+            "start": 287.1,
+            "end": 289.1,
+            "text": " which is the maximum amount"
+        },
+        {
+            "start": 289.1,
+            "end": 290.1,
+            "text": " can be removed"
+        },
+        {
+            "start": 290.1,
+            "end": 292.1,
+            "text": " let me remove this"
+        },
+        {
+            "start": 292.1,
+            "end": 294.1,
+            "text": " so the intuition is"
+        },
+        {
+            "start": 294.1,
+            "end": 296.1,
+            "text": " that 2 and 1 can be selected"
+        },
+        {
+            "start": 296.1,
+            "end": 297.1,
+            "text": " in fact"
+        },
+        {
+            "start": 297.1,
+            "end": 298.1,
+            "text": " if we take the opposite way"
+        },
+        {
+            "start": 298.1,
+            "end": 299.1,
+            "text": " then we can say"
+        },
+        {
+            "start": 299.1,
+            "end": 300.1,
+            "text": " in which case"
+        },
+        {
+            "start": 300.1,
+            "end": 302.1,
+            "text": " we rejected 1"
+        },
+        {
+            "start": 302.1,
+            "end": 303.1,
+            "text": " so what will be the small problem"
+        },
+        {
+            "start": 303.1,
+            "end": 304.1,
+            "text": " we have"
+        },
+        {
+            "start": 304.1,
+            "end": 306.1,
+            "text": " a simpler problem"
+        },
+        {
+            "start": 306.1,
+            "end": 307.1,
+            "text": " that we have to take"
+        },
+        {
+            "start": 307.1,
+            "end": 308.1,
+            "text": " the maximum amount"
+        },
+        {
+            "start": 308.1,
+            "end": 309.1,
+            "text": " which is the maximum amount"
+        },
+        {
+            "start": 309.1,
+            "end": 311.1,
+            "text": " which is basically"
+        },
+        {
+            "start": 311.1,
+            "end": 313.1,
+            "text": " let me remove this"
+        },
+        {
+            "start": 313.1,
+            "end": 314.1,
+            "text": " which is basically"
+        },
+        {
+            "start": 314.1,
+            "end": 315.1,
+            "text": " that now we take"
+        },
+        {
+            "start": 315.1,
+            "end": 316.1,
+            "text": " index 0"
+        },
+        {
+            "start": 316.1,
+            "end": 317.1,
+            "text": " and solve"
+        },
+        {
+            "start": 317.1,
+            "end": 319.1,
+            "text": " index n-2"
+        },
+        {
+            "start": 319.1,
+            "end": 321.1,
+            "text": " the problem we need to solve"
+        },
+        {
+            "start": 321.1,
+            "end": 322.1,
+            "text": " now we have"
+        },
+        {
+            "start": 322.1,
+            "end": 324.1,
+            "text": " the last value"
+        },
+        {
+            "start": 324.1,
+            "end": 325.1,
+            "text": " if we have removed it"
+        },
+        {
+            "start": 325.1,
+            "end": 326.1,
+            "text": " then we have only"
+        },
+        {
+            "start": 326.1,
+            "end": 327.1,
+            "text": " a problem"
+        },
+        {
+            "start": 327.1,
+            "end": 328.1,
+            "text": " and we have to"
+        },
+        {
+            "start": 328.1,
+            "end": 329.1,
+            "text": " take the solution"
+        },
+        {
+            "start": 329.1,
+            "end": 330.1,
+            "text": " because now"
+        },
+        {
+            "start": 330.1,
+            "end": 332.1,
+            "text": " the circular value is not available"
+        },
+        {
+            "start": 332.1,
+            "end": 334.1,
+            "text": " the circular area was still there"
+        },
+        {
+            "start": 334.1,
+            "end": 335.1,
+            "text": " until 2 and 1"
+        },
+        {
+            "start": 335.1,
+            "end": 336.1,
+            "text": " but if we have"
+        },
+        {
+            "start": 336.1,
+            "end": 337.1,
+            "text": " to reject"
+        },
+        {
+            "start": 337.1,
+            "end": 338.1,
+            "text": " the 1"
+        },
+        {
+            "start": 338.1,
+            "end": 339.1,
+            "text": " then in this case"
+        },
+        {
+            "start": 339.1,
+            "end": 340.1,
+            "text": " this is my"
+        },
+        {
+            "start": 340.1,
+            "end": 341.1,
+            "text": " left over problem"
+        },
+        {
+            "start": 341.1,
+            "end": 342.1,
+            "text": " and this"
+        },
+        {
+            "start": 342.1,
+            "end": 343.1,
+            "text": " solution"
+        },
+        {
+            "start": 343.1,
+            "end": 344.1,
+            "text": " we have already"
+        },
+        {
+            "start": 344.1,
+            "end": 345.1,
+            "text": " removed"
+        },
+        {
+            "start": 345.1,
+            "end": 346.1,
+            "text": " which we solved"
+        },
+        {
+            "start": 346.1,
+            "end": 347.1,
+            "text": " in our house"
+        },
+        {
+            "start": 347.1,
+            "end": 348.1,
+            "text": " one-money problem"
+        },
+        {
+            "start": 348.1,
+            "end": 349.1,
+            "text": " we will discuss"
+        },
+        {
+            "start": 349.1,
+            "end": 350.1,
+            "text": " the logic"
+        },
+        {
+            "start": 350.1,
+            "end": 351.1,
+            "text": " so we have"
+        },
+        {
+            "start": 351.1,
+            "end": 352.1,
+            "text": " 0"
+        },
+        {
+            "start": 352.1,
+            "end": 353.1,
+            "text": " index"
+        },
+        {
+            "start": 353.1,
+            "end": 354.1,
+            "text": " and n-2 index"
+        },
+        {
+            "start": 354.1,
+            "end": 355.1,
+            "text": " we have to reject"
+        },
+        {
+            "start": 355.1,
+            "end": 356.1,
+            "text": " the opposite"
+        },
+        {
+            "start": 356.1,
+            "end": 357.1,
+            "text": " case"
+        },
+        {
+            "start": 357.1,
+            "end": 358.1,
+            "text": " we will reject"
+        },
+        {
+            "start": 358.1,
+            "end": 359.1,
+            "text": " the numbers"
+        },
+        {
+            "start": 359.1,
+            "end": 360.1,
+            "text": " if we reject the numbers"
+        },
+        {
+            "start": 360.1,
+            "end": 362.1,
+            "text": " and if we reject the numbers"
+        },
+        {
+            "start": 362.1,
+            "end": 363.1,
+            "text": " then our"
+        },
+        {
+            "start": 363.1,
+            "end": 364.1,
+            "text": " problem"
+        },
+        {
+            "start": 364.1,
+            "end": 365.1,
+            "text": " will be"
+        },
+        {
+            "start": 365.1,
+            "end": 366.1,
+            "text": " that"
+        },
+        {
+            "start": 366.1,
+            "end": 367.1,
+            "text": " we have to"
+        },
+        {
+            "start": 367.1,
+            "end": 368.1,
+            "text": " remove the maximum"
+        },
+        {
+            "start": 368.1,
+            "end": 369.1,
+            "text": " number of houses"
+        },
+        {
+            "start": 369.1,
+            "end": 370.1,
+            "text": " which is basically"
+        },
+        {
+            "start": 370.1,
+            "end": 371.1,
+            "text": " index 1 to"
+        },
+        {
+            "start": 371.1,
+            "end": 372.1,
+            "text": " index n-1"
+        },
+        {
+            "start": 372.1,
+            "end": 373.1,
+            "text": " so the question"
+        },
+        {
+            "start": 373.1,
+            "end": 374.1,
+            "text": " is"
+        },
+        {
+            "start": 374.1,
+            "end": 375.1,
+            "text": " if the condition of the circular"
+        },
+        {
+            "start": 375.1,
+            "end": 376.1,
+            "text": " is there"
+        },
+        {
+            "start": 376.1,
+            "end": 377.1,
+            "text": " then we have"
+        },
+        {
+            "start": 377.1,
+            "end": 378.1,
+            "text": " two choices"
+        },
+        {
+            "start": 378.1,
+            "end": 379.1,
+            "text": " or our answer"
+        },
+        {
+            "start": 379.1,
+            "end": 380.1,
+            "text": " will be"
+        },
+        {
+            "start": 380.1,
+            "end": 381.1,
+            "text": " n-2"
+        },
+        {
+            "start": 381.1,
+            "end": 382.1,
+            "text": " or our answer"
+        },
+        {
+            "start": 382.1,
+            "end": 383.1,
+            "text": " will be"
+        },
+        {
+            "start": 383.1,
+            "end": 384.1,
+            "text": " index 1"
+        },
+        {
+            "start": 384.1,
+            "end": 385.1,
+            "text": " from n-1"
+        },
+        {
+            "start": 385.1,
+            "end": 386.1,
+            "text": " both of them"
+        },
+        {
+            "start": 386.1,
+            "end": 387.1,
+            "text": " will be"
+        },
+        {
+            "start": 387.1,
+            "end": 388.1,
+            "text": " the maximum value"
+        },
+        {
+            "start": 388.1,
+            "end": 389.1,
+            "text": " that is going to be"
+        },
+        {
+            "start": 389.1,
+            "end": 390.1,
+            "text": " our final answer"
+        },
+        {
+            "start": 390.1,
+            "end": 391.1,
+            "text": " so what we need to"
+        },
+        {
+            "start": 391.1,
+            "end": 392.1,
+            "text": " remove"
+        },
+        {
+            "start": 392.1,
+            "end": 393.1,
+            "text": " these two"
+        },
+        {
+            "start": 393.1,
+            "end": 394.1,
+            "text": " we have to"
+        },
+        {
+            "start": 394.1,
+            "end": 395.1,
+            "text": " compute the maximum value"
+        },
+        {
+            "start": 395.1,
+            "end": 396.1,
+            "text": " which is going to be"
+        },
+        {
+            "start": 396.1,
+            "end": 397.1,
+            "text": " our final answer"
+        },
+        {
+            "start": 397.1,
+            "end": 398.1,
+            "text": " for example"
+        },
+        {
+            "start": 398.1,
+            "end": 399.1,
+            "text": " for our"
+        },
+        {
+            "start": 399.1,
+            "end": 400.1,
+            "text": " given array"
+        },
+        {
+            "start": 400.1,
+            "end": 402.1,
+            "text": " for this particular array"
+        },
+        {
+            "start": 402.1,
+            "end": 403.1,
+            "text": " let's"
+        },
+        {
+            "start": 403.1,
+            "end": 404.1,
+            "text": " copy the array"
+        },
+        {
+            "start": 404.1,
+            "end": 405.1,
+            "text": " for example"
+        },
+        {
+            "start": 405.1,
+            "end": 406.1,
+            "text": " if we talk about"
+        },
+        {
+            "start": 406.1,
+            "end": 407.1,
+            "text": " our particular array"
+        },
+        {
+            "start": 407.1,
+            "end": 408.1,
+            "text": " then"
+        },
+        {
+            "start": 408.1,
+            "end": 409.1,
+            "text": " what is the"
+        },
+        {
+            "start": 409.1,
+            "end": 410.1,
+            "text": " n-2 to say"
+        },
+        {
+            "start": 410.1,
+            "end": 411.1,
+            "text": " n-2"
+        },
+        {
+            "start": 411.1,
+            "end": 412.1,
+            "text": " means"
+        },
+        {
+            "start": 412.1,
+            "end": 413.1,
+            "text": " this is our"
+        },
+        {
+            "start": 413.1,
+            "end": 414.1,
+            "text": " window"
+        },
+        {
+            "start": 414.1,
+            "end": 415.1,
+            "text": " in this window"
+        },
+        {
+            "start": 415.1,
+            "end": 416.1,
+            "text": " what is the maximum amount"
+        },
+        {
+            "start": 416.1,
+            "end": 417.1,
+            "text": " that we can collect"
+        },
+        {
+            "start": 417.1,
+            "end": 418.1,
+            "text": " in this window"
+        },
+        {
+            "start": 418.1,
+            "end": 419.1,
+            "text": " we will"
+        },
+        {
+            "start": 419.1,
+            "end": 420.1,
+            "text": " select two"
+        },
+        {
+            "start": 420.1,
+            "end": 421.1,
+            "text": " we will reject"
+        },
+        {
+            "start": 421.1,
+            "end": 422.1,
+            "text": " three"
+        },
+        {
+            "start": 422.1,
+            "end": 423.1,
+            "text": " then"
+        },
+        {
+            "start": 423.1,
+            "end": 424.1,
+            "text": " the maximum amount"
+        },
+        {
+            "start": 424.1,
+            "end": 425.1,
+            "text": " will be"
+        },
+        {
+            "start": 425.1,
+            "end": 426.1,
+            "text": " 11"
+        },
+        {
+            "start": 426.1,
+            "end": 427.1,
+            "text": " in the second"
+        },
+        {
+            "start": 427.1,
+            "end": 428.1,
+            "text": " if we"
+        },
+        {
+            "start": 428.1,
+            "end": 429.1,
+            "text": " look at the n-1"
+        },
+        {
+            "start": 429.1,
+            "end": 430.1,
+            "text": " window"
+        },
+        {
+            "start": 430.1,
+            "end": 431.1,
+            "text": " we will see"
+        },
+        {
+            "start": 431.1,
+            "end": 433.1,
+            "text": " what is the maximum amount"
+        },
+        {
+            "start": 433.1,
+            "end": 434.1,
+            "text": " we will select"
+        },
+        {
+            "start": 434.1,
+            "end": 435.1,
+            "text": " seven"
+        },
+        {
+            "start": 435.1,
+            "end": 436.1,
+            "text": " and reject"
+        },
+        {
+            "start": 436.1,
+            "end": 437.1,
+            "text": " one"
+        },
+        {
+            "start": 437.1,
+            "end": 438.1,
+            "text": " which will be 10"
+        },
+        {
+            "start": 438.1,
+            "end": 439.1,
+            "text": " we can"
+        },
+        {
+            "start": 439.1,
+            "end": 440.1,
+            "text": " do opposite"
+        },
+        {
+            "start": 440.1,
+            "end": 441.1,
+            "text": " we will reject"
+        },
+        {
+            "start": 441.1,
+            "end": 442.1,
+            "text": " seven"
+        },
+        {
+            "start": 442.1,
+            "end": 443.1,
+            "text": " except 9"
+        },
+        {
+            "start": 443.1,
+            "end": 444.1,
+            "text": " and the answer"
+        },
+        {
+            "start": 444.1,
+            "end": 445.1,
+            "text": " will be 10"
+        },
+        {
+            "start": 445.1,
+            "end": 446.1,
+            "text": " so what is the maximum amount"
+        },
+        {
+            "start": 446.1,
+            "end": 447.1,
+            "text": " this is the maximum amount"
+        },
+        {
+            "start": 447.1,
+            "end": 448.1,
+            "text": " which will be"
+        },
+        {
+            "start": 448.1,
+            "end": 449.1,
+            "text": " our final answer"
+        },
+        {
+            "start": 449.1,
+            "end": 450.1,
+            "text": " so we will solve"
+        },
+        {
+            "start": 450.1,
+            "end": 451.1,
+            "text": " our problem"
+        },
+        {
+            "start": 451.1,
+            "end": 452.1,
+            "text": " now"
+        },
+        {
+            "start": 452.1,
+            "end": 453.1,
+            "text": " starting index"
+        },
+        {
+            "start": 453.1,
+            "end": 454.1,
+            "text": " ending index"
+        },
+        {
+            "start": 454.1,
+            "end": 455.1,
+            "text": " means"
+        },
+        {
+            "start": 455.1,
+            "end": 456.1,
+            "text": " simple array"
+        },
+        {
+            "start": 456.1,
+            "end": 457.1,
+            "text": " how we can"
+        },
+        {
+            "start": 457.1,
+            "end": 458.1,
+            "text": " collect the maximum amount"
+        },
+        {
+            "start": 458.1,
+            "end": 459.1,
+            "text": " that is something"
+        },
+        {
+            "start": 459.1,
+            "end": 460.1,
+            "text": " that we have already discussed"
+        },
+        {
+            "start": 460.1,
+            "end": 461.1,
+            "text": " and what we discussed"
+        },
+        {
+            "start": 461.1,
+            "end": 462.1,
+            "text": " and what we discussed"
+        },
+        {
+            "start": 462.1,
+            "end": 463.1,
+            "text": " for the logic"
+        },
+        {
+            "start": 463.1,
+            "end": 464.1,
+            "text": " let's take"
+        },
+        {
+            "start": 464.1,
+            "end": 465.1,
+            "text": " the first window example"
+        },
+        {
+            "start": 465.1,
+            "end": 466.1,
+            "text": " let's also discuss"
+        },
+        {
+            "start": 466.1,
+            "end": 467.1,
+            "text": " the logic with that"
+        },
+        {
+            "start": 467.1,
+            "end": 468.1,
+            "text": " I am going to copy this"
+        },
+        {
+            "start": 468.1,
+            "end": 469.1,
+            "text": " and"
+        },
+        {
+            "start": 469.1,
+            "end": 470.1,
+            "text": " paste it here"
+        },
+        {
+            "start": 470.1,
+            "end": 471.1,
+            "text": " so"
+        },
+        {
+            "start": 471.1,
+            "end": 472.1,
+            "text": " there is a small"
+        },
+        {
+            "start": 472.1,
+            "end": 473.1,
+            "text": " problem"
+        },
+        {
+            "start": 473.1,
+            "end": 474.1,
+            "text": " with starting index"
+        },
+        {
+            "start": 474.1,
+            "end": 475.1,
+            "text": " and"
+        },
+        {
+            "start": 475.1,
+            "end": 476.1,
+            "text": " ending index"
+        },
+        {
+            "start": 476.1,
+            "end": 477.1,
+            "text": " value"
+        },
+        {
+            "start": 477.1,
+            "end": 478.1,
+            "text": " how we can"
+        },
+        {
+            "start": 478.1,
+            "end": 479.1,
+            "text": " calculate the"
+        },
+        {
+            "start": 479.1,
+            "end": 480.1,
+            "text": " adjacent condition"
+        },
+        {
+            "start": 480.1,
+            "end": 481.1,
+            "text": " in the case of"
+        },
+        {
+            "start": 481.1,
+            "end": 482.1,
+            "text": " the last lecture"
+        },
+        {
+            "start": 482.1,
+            "end": 483.1,
+            "text": " we discussed"
+        },
+        {
+            "start": 483.1,
+            "end": 484.1,
+            "text": " the logic in the last lecture"
+        },
+        {
+            "start": 484.1,
+            "end": 485.1,
+            "text": " and"
+        },
+        {
+            "start": 485.1,
+            "end": 486.1,
+            "text": " we discussed"
+        },
+        {
+            "start": 486.1,
+            "end": 487.1,
+            "text": " that"
+        },
+        {
+            "start": 487.1,
+            "end": 488.1,
+            "text": " we need to calculate"
+        },
+        {
+            "start": 488.1,
+            "end": 489.1,
+            "text": " the adjacent values"
+        },
+        {
+            "start": 489.1,
+            "end": 491.1,
+            "text": " and"
+        },
+        {
+            "start": 491.1,
+            "end": 492.1,
+            "text": " select the adjacent values"
+        },
+        {
+            "start": 492.1,
+            "end": 493.1,
+            "text": " which means"
+        },
+        {
+            "start": 493.1,
+            "end": 495.1,
+            "text": " if we only"
+        },
+        {
+            "start": 495.1,
+            "end": 496.1,
+            "text": " take the array"
+        },
+        {
+            "start": 496.1,
+            "end": 497.1,
+            "text": " and remove"
+        },
+        {
+            "start": 497.1,
+            "end": 498.1,
+            "text": " the last element"
+        },
+        {
+            "start": 498.1,
+            "end": 499.1,
+            "text": " if we only have"
+        },
+        {
+            "start": 499.1,
+            "end": 500.1,
+            "text": " the array"
+        },
+        {
+            "start": 500.1,
+            "end": 501.1,
+            "text": " if we have"
+        },
+        {
+            "start": 501.1,
+            "end": 502.1,
+            "text": " the values"
+        },
+        {
+            "start": 502.1,
+            "end": 503.1,
+            "text": " of 279 and 3"
+        },
+        {
+            "start": 503.1,
+            "end": 504.1,
+            "text": " and if this is"
+        },
+        {
+            "start": 504.1,
+            "end": 505.1,
+            "text": " let's suppose"
+        },
+        {
+            "start": 505.1,
+            "end": 506.1,
+            "text": " my i8 value"
+        },
+        {
+            "start": 506.1,
+            "end": 507.1,
+            "text": " is"
+        },
+        {
+            "start": 507.1,
+            "end": 508.1,
+            "text": " 2 choices for every"
+        },
+        {
+            "start": 508.1,
+            "end": 509.1,
+            "text": " value"
+        },
+        {
+            "start": 509.1,
+            "end": 510.1,
+            "text": " or"
+        },
+        {
+            "start": 510.1,
+            "end": 511.1,
+            "text": " we can"
+        },
+        {
+            "start": 511.1,
+            "end": 512.1,
+            "text": " rob that house"
+        },
+        {
+            "start": 512.1,
+            "end": 513.1,
+            "text": " or"
+        },
+        {
+            "start": 513.1,
+            "end": 514.1,
+            "text": " we won't rob that house"
+        },
+        {
+            "start": 514.1,
+            "end": 515.1,
+            "text": " either we are"
+        },
+        {
+            "start": 515.1,
+            "end": 516.1,
+            "text": " going to select it"
+        },
+        {
+            "start": 516.1,
+            "end": 517.1,
+            "text": " or we are going to"
+        },
+        {
+            "start": 517.1,
+            "end": 518.1,
+            "text": " reject it"
+        },
+        {
+            "start": 518.1,
+            "end": 519.1,
+            "text": " where we also"
+        },
+        {
+            "start": 519.1,
+            "end": 520.1,
+            "text": " select this value"
+        },
+        {
+            "start": 520.1,
+            "end": 521.1,
+            "text": " and"
+        },
+        {
+            "start": 521.1,
+            "end": 522.1,
+            "text": " we can say that"
+        },
+        {
+            "start": 522.1,
+            "end": 523.1,
+            "text": " we have to"
+        },
+        {
+            "start": 523.1,
+            "end": 524.1,
+            "text": " always have to"
+        },
+        {
+            "start": 524.1,
+            "end": 525.1,
+            "text": " reject it"
+        },
+        {
+            "start": 525.1,
+            "end": 526.1,
+            "text": " because we want to"
+        },
+        {
+            "start": 526.1,
+            "end": 527.1,
+            "text": " follow the adjacent"
+        },
+        {
+            "start": 527.1,
+            "end": 528.1,
+            "text": " rule"
+        },
+        {
+            "start": 528.1,
+            "end": 529.1,
+            "text": " so if we"
+        },
+        {
+            "start": 529.1,
+            "end": 530.1,
+            "text": " select the 3,"
+        },
+        {
+            "start": 530.1,
+            "end": 531.1,
+            "text": " then what will our"
+        },
+        {
+            "start": 531.1,
+            "end": 532.1,
+            "text": " problem be?"
+        },
+        {
+            "start": 532.1,
+            "end": 533.1,
+            "text": " our"
+        },
+        {
+            "start": 533.1,
+            "end": 534.1,
+            "text": " problem will be"
+        },
+        {
+            "start": 534.1,
+            "end": 535.1,
+            "text": " removed"
+        },
+        {
+            "start": 535.1,
+            "end": 536.1,
+            "text": " automatically"
+        },
+        {
+            "start": 536.1,
+            "end": 537.1,
+            "text": " 9 will be"
+        },
+        {
+            "start": 537.1,
+            "end": 538.1,
+            "text": " rejected"
+        },
+        {
+            "start": 538.1,
+            "end": 539.1,
+            "text": " if we select"
+        },
+        {
+            "start": 539.1,
+            "end": 540.1,
+            "text": " 3, then we will rob the problem"
+        },
+        {
+            "start": 540.1,
+            "end": 541.1,
+            "text": " so our"
+        },
+        {
+            "start": 541.1,
+            "end": 542.1,
+            "text": " problem will be"
+        },
+        {
+            "start": 542.1,
+            "end": 543.1,
+            "text": " 2 and 7"
+        },
+        {
+            "start": 543.1,
+            "end": 544.1,
+            "text": " plus"
+        },
+        {
+            "start": 544.1,
+            "end": 545.1,
+            "text": " the problem"
+        },
+        {
+            "start": 545.1,
+            "end": 546.1,
+            "text": " solution will be"
+        },
+        {
+            "start": 546.1,
+            "end": 547.1,
+            "text": " in that solution"
+        },
+        {
+            "start": 547.1,
+            "end": 548.1,
+            "text": " we will add"
+        },
+        {
+            "start": 548.1,
+            "end": 549.1,
+            "text": " 3"
+        },
+        {
+            "start": 549.1,
+            "end": 550.1,
+            "text": " because we"
+        },
+        {
+            "start": 550.1,
+            "end": 551.1,
+            "text": " selected it"
+        },
+        {
+            "start": 551.1,
+            "end": 552.1,
+            "text": " so 3"
+        },
+        {
+            "start": 552.1,
+            "end": 553.1,
+            "text": " let's call 3"
+        },
+        {
+            "start": 553.1,
+            "end": 554.1,
+            "text": " nums"
+        },
+        {
+            "start": 554.1,
+            "end": 555.1,
+            "text": " and i8"
+        },
+        {
+            "start": 555.1,
+            "end": 556.1,
+            "text": " similarly"
+        },
+        {
+            "start": 556.1,
+            "end": 557.1,
+            "text": " if we reject"
+        },
+        {
+            "start": 557.1,
+            "end": 558.1,
+            "text": " 3, then"
+        },
+        {
+            "start": 558.1,
+            "end": 559.1,
+            "text": " what will our problem be?"
+        },
+        {
+            "start": 559.1,
+            "end": 560.1,
+            "text": " 279"
+        },
+        {
+            "start": 560.1,
+            "end": 561.1,
+            "text": " and we will"
+        },
+        {
+            "start": 561.1,
+            "end": 562.1,
+            "text": " remove the maximum"
+        },
+        {
+            "start": 562.1,
+            "end": 563.1,
+            "text": " value"
+        },
+        {
+            "start": 563.1,
+            "end": 564.1,
+            "text": " and answer"
+        },
+        {
+            "start": 564.1,
+            "end": 565.1,
+            "text": " because we have rejected"
+        },
+        {
+            "start": 565.1,
+            "end": 566.1,
+            "text": " 3, then"
+        },
+        {
+            "start": 566.1,
+            "end": 567.1,
+            "text": " our problem"
+        },
+        {
+            "start": 567.1,
+            "end": 568.1,
+            "text": " will be"
+        },
+        {
+            "start": 568.1,
+            "end": 569.1,
+            "text": " so 3, in which"
+        },
+        {
+            "start": 569.1,
+            "end": 570.1,
+            "text": " we reject the"
+        },
+        {
+            "start": 570.1,
+            "end": 571.1,
+            "text": " problem, in that"
+        },
+        {
+            "start": 571.1,
+            "end": 572.1,
+            "text": " this is the"
+        },
+        {
+            "start": 572.1,
+            "end": 573.1,
+            "text": " problem"
+        },
+        {
+            "start": 573.1,
+            "end": 574.1,
+            "text": " and the"
+        },
+        {
+            "start": 574.1,
+            "end": 575.1,
+            "text": " solution will be"
+        },
+        {
+            "start": 575.1,
+            "end": 576.1,
+            "text": " the overall"
+        },
+        {
+            "start": 576.1,
+            "end": 577.1,
+            "text": " solution"
+        },
+        {
+            "start": 577.1,
+            "end": 578.1,
+            "text": " in which"
+        },
+        {
+            "start": 578.1,
+            "end": 579.1,
+            "text": " we will"
+        },
+        {
+            "start": 579.1,
+            "end": 580.1,
+            "text": " rob the 3, then we will"
+        },
+        {
+            "start": 580.1,
+            "end": 581.1,
+            "text": " take the choice"
+        },
+        {
+            "start": 581.1,
+            "end": 582.1,
+            "text": " where we will"
+        },
+        {
+            "start": 582.1,
+            "end": 583.1,
+            "text": " reject 9"
+        },
+        {
+            "start": 583.1,
+            "end": 584.1,
+            "text": " and the problem"
+        },
+        {
+            "start": 584.1,
+            "end": 585.1,
+            "text": " is"
+        },
+        {
+            "start": 585.1,
+            "end": 586.1,
+            "text": " the nums"
+        },
+        {
+            "start": 586.1,
+            "end": 587.1,
+            "text": " of i8"
+        },
+        {
+            "start": 587.1,
+            "end": 588.1,
+            "text": " and that is"
+        },
+        {
+            "start": 588.1,
+            "end": 589.1,
+            "text": " going to be our"
+        },
+        {
+            "start": 589.1,
+            "end": 590.1,
+            "text": " final answer"
+        },
+        {
+            "start": 590.1,
+            "end": 591.1,
+            "text": " now, say that"
+        },
+        {
+            "start": 591.1,
+            "end": 592.1,
+            "text": " if we have"
+        },
+        {
+            "start": 592.1,
+            "end": 593.1,
+            "text": " i1"
+        },
+        {
+            "start": 593.1,
+            "end": 594.1,
+            "text": " in this area"
+        },
+        {
+            "start": 594.1,
+            "end": 595.1,
+            "text": " after the"
+        },
+        {
+            "start": 595.1,
+            "end": 596.1,
+            "text": " selection choice"
+        },
+        {
+            "start": 596.1,
+            "end": 597.1,
+            "text": " we will always"
+        },
+        {
+            "start": 597.1,
+            "end": 598.1,
+            "text": " have 2"
+        },
+        {
+            "start": 598.1,
+            "end": 599.1,
+            "text": " elements"
+        },
+        {
+            "start": 599.1,
+            "end": 600.1,
+            "text": " because we already"
+        },
+        {
+            "start": 600.1,
+            "end": 601.1,
+            "text": " selected 1"
+        },
+        {
+            "start": 601.1,
+            "end": 602.1,
+            "text": " and the second"
+        },
+        {
+            "start": 602.1,
+            "end": 603.1,
+            "text": " adjacent rule"
+        },
+        {
+            "start": 603.1,
+            "end": 604.1,
+            "text": " automatically"
+        },
+        {
+            "start": 604.1,
+            "end": 605.1,
+            "text": " is"
+        },
+        {
+            "start": 605.1,
+            "end": 606.1,
+            "text": " less than 2 elements"
+        },
+        {
+            "start": 606.1,
+            "end": 607.1,
+            "text": " similarly, if we"
+        },
+        {
+            "start": 607.1,
+            "end": 608.1,
+            "text": " have i"
+        },
+        {
+            "start": 608.1,
+            "end": 609.1,
+            "text": " elements in this area"
+        },
+        {
+            "start": 609.1,
+            "end": 610.1,
+            "text": " we will"
+        },
+        {
+            "start": 610.1,
+            "end": 611.1,
+            "text": " always have"
+        },
+        {
+            "start": 611.1,
+            "end": 612.1,
+            "text": " i1"
+        },
+        {
+            "start": 612.1,
+            "end": 613.1,
+            "text": " elements"
+        },
+        {
+            "start": 613.1,
+            "end": 614.1,
+            "text": " because we already"
+        },
+        {
+            "start": 614.1,
+            "end": 615.1,
+            "text": " reject the choice"
+        },
+        {
+            "start": 615.1,
+            "end": 616.1,
+            "text": " so from there"
+        },
+        {
+            "start": 616.1,
+            "end": 617.1,
+            "text": " we had"
+        },
+        {
+            "start": 617.1,
+            "end": 618.1,
+            "text": " a solution"
+        },
+        {
+            "start": 618.1,
+            "end": 619.1,
+            "text": " of the"
+        },
+        {
+            "start": 619.1,
+            "end": 620.1,
+            "text": " tabulation"
+        },
+        {
+            "start": 620.1,
+            "end": 621.1,
+            "text": " and the"
+        },
+        {
+            "start": 621.1,
+            "end": 622.1,
+            "text": " dp of i"
+        },
+        {
+            "start": 622.1,
+            "end": 623.1,
+            "text": " is"
+        },
+        {
+            "start": 623.1,
+            "end": 624.1,
+            "text": " going to be"
+        },
+        {
+            "start": 624.1,
+            "end": 625.1,
+            "text": " the"
+        },
+        {
+            "start": 625.1,
+            "end": 626.1,
+            "text": " element of i8"
+        },
+        {
+            "start": 626.1,
+            "end": 627.1,
+            "text": " and the"
+        },
+        {
+            "start": 627.1,
+            "end": 628.1,
+            "text": " answer is"
+        },
+        {
+            "start": 628.1,
+            "end": 629.1,
+            "text": " going to be"
+        },
+        {
+            "start": 629.1,
+            "end": 630.1,
+            "text": " the"
+        },
+        {
+            "start": 630.1,
+            "end": 631.1,
+            "text": " maximum"
+        },
+        {
+            "start": 631.1,
+            "end": 632.1,
+            "text": " of the"
+        },
+        {
+            "start": 632.1,
+            "end": 633.1,
+            "text": " choice"
+        },
+        {
+            "start": 633.1,
+            "end": 634.1,
+            "text": " that we are"
+        },
+        {
+            "start": 634.1,
+            "end": 635.1,
+            "text": " going to make."
+        },
+        {
+            "start": 635.1,
+            "end": 636.1,
+            "text": " So, dp of i"
+        },
+        {
+            "start": 636.1,
+            "end": 637.1,
+            "text": " is going to be"
+        },
+        {
+            "start": 637.1,
+            "end": 638.1,
+            "text": " the maximum of"
+        },
+        {
+            "start": 638.1,
+            "end": 639.1,
+            "text": " or we will"
+        },
+        {
+            "start": 639.1,
+            "end": 640.1,
+            "text": " reject it"
+        },
+        {
+            "start": 640.1,
+            "end": 641.1,
+            "text": " and"
+        },
+        {
+            "start": 641.1,
+            "end": 642.1,
+            "text": " take"
+        },
+        {
+            "start": 642.1,
+            "end": 643.1,
+            "text": " the dp of i1"
+        },
+        {
+            "start": 643.1,
+            "end": 644.1,
+            "text": " or"
+        },
+        {
+            "start": 644.1,
+            "end": 645.1,
+            "text": " we will"
+        },
+        {
+            "start": 645.1,
+            "end": 646.1,
+            "text": " select the"
+        },
+        {
+            "start": 646.1,
+            "end": 647.1,
+            "text": " element of i1"
+        },
+        {
+            "start": 647.1,
+            "end": 648.1,
+            "text": " and"
+        },
+        {
+            "start": 648.1,
+            "end": 649.1,
+            "text": " the"
+        },
+        {
+            "start": 649.1,
+            "end": 650.1,
+            "text": " element of i1"
+        },
+        {
+            "start": 650.1,
+            "end": 651.1,
+            "text": " is going to"
+        },
+        {
+            "start": 651.1,
+            "end": 652.1,
+            "text": " calculate the maximum"
+        },
+        {
+            "start": 652.1,
+            "end": 653.1,
+            "text": " amount of"
+        },
+        {
+            "start": 653.1,
+            "end": 654.1,
+            "text": " elements."
+        },
+        {
+            "start": 654.1,
+            "end": 655.1,
+            "text": " So, let's create"
+        },
+        {
+            "start": 655.1,
+            "end": 656.1,
+            "text": " an entire"
+        },
+        {
+            "start": 656.1,
+            "end": 657.1,
+            "text": " tabulation"
+        },
+        {
+            "start": 657.1,
+            "end": 658.1,
+            "text": " solution."
+        },
+        {
+            "start": 658.1,
+            "end": 659.1,
+            "text": " How"
+        },
+        {
+            "start": 659.1,
+            "end": 660.1,
+            "text": " we had"
+        },
+        {
+            "start": 660.1,
+            "end": 661.1,
+            "text": " a tabulation"
+        },
+        {
+            "start": 661.1,
+            "end": 662.1,
+            "text": " solution in"
+        },
+        {
+            "start": 662.1,
+            "end": 663.1,
+            "text": " the"
+        },
+        {
+            "start": 663.1,
+            "end": 664.1,
+            "text": " server."
+        },
+        {
+            "start": 664.1,
+            "end": 665.1,
+            "text": " We"
+        },
+        {
+            "start": 665.1,
+            "end": 666.1,
+            "text": " used to"
+        },
+        {
+            "start": 666.1,
+            "end": 667.1,
+            "text": " create a"
+        },
+        {
+            "start": 667.1,
+            "end": 668.1,
+            "text": " vector of integer"
+        },
+        {
+            "start": 668.1,
+            "end": 669.1,
+            "text": " values and"
+        },
+        {
+            "start": 669.1,
+            "end": 670.1,
+            "text": " we will"
+        },
+        {
+            "start": 670.1,
+            "end": 671.1,
+            "text": " store"
+        },
+        {
+            "start": 671.1,
+            "end": 672.1,
+            "text": " the"
+        },
+        {
+            "start": 672.1,
+            "end": 673.1,
+            "text": " n number of elements"
+        },
+        {
+            "start": 673.1,
+            "end": 674.1,
+            "text": " in the"
+        },
+        {
+            "start": 674.1,
+            "end": 675.1,
+            "text": " question"
+        },
+        {
+            "start": 675.1,
+            "end": 676.1,
+            "text": " and"
+        },
+        {
+            "start": 676.1,
+            "end": 677.1,
+            "text": " 1."
+        },
+        {
+            "start": 677.1,
+            "end": 678.1,
+            "text": " We"
+        },
+        {
+            "start": 678.1,
+            "end": 679.1,
+            "text": " need to calculate"
+        },
+        {
+            "start": 679.1,
+            "end": 686.1,
+            "text": " that"
+        },
+        {
+            "start": 686.1,
+            "end": 689.1,
+            "text": " in"
+        },
+        {
+            "start": 689.1,
+            "end": 691.32,
+            "text": " the"
+        },
+        {
+            "start": 691.32,
+            "end": 693.1,
+            "text": " moment."
+        },
+        {
+            "start": 693.1,
+            "end": 694.1,
+            "text": " We need to"
+        },
+        {
+            "start": 694.1,
+            "end": 696.1,
+            "text": " order Estoy"
+        },
+        {
+            "start": 696.1,
+            "end": 697.1,
+            "text": " Piece and"
+        },
+        {
+            "start": 697.1,
+            "end": 699.1,
+            "text": " we need to"
+        },
+        {
+            "start": 699.1,
+            "end": 701.1,
+            "text": " picked up the"
+        },
+        {
+            "start": 701.1,
+            "end": 702.1,
+            "text": " table of"
+        },
+        {
+            "start": 702.1,
+            "end": 704.1,
+            "text": " three elements."
+        },
+        {
+            "start": 704.1,
+            "end": 705.1,
+            "text": " How"
+        },
+        {
+            "start": 705.1,
+            "end": 706.1,
+            "text": " do we"
+        },
+        {
+            "start": 706.1,
+            "end": 707.1,
+            "text": " design BI"
+        },
+        {
+            "start": 707.1,
+            "end": 708.1,
+            "text": " and"
+        },
+        {
+            "start": 708.1,
+            "end": 708.6,
+            "text": " Copy come here."
+        },
+        {
+            "start": 708.6,
+            "end": 710.6,
+            "text": " پہتے پوто ہے ایک دیتا стucturic stouric"
+        },
+        {
+            "start": 710.6,
+            "end": 713.08,
+            "text": " decide ڈھنا جو ہمہری انتمیڈیٹ رزلس کو stour"
+        },
+        {
+            "start": 713.08,
+            "end": 713.58,
+            "text": " کرے گا."
+        },
+        {
+            "start": 713.58,
+            "end": 715.38,
+            "text": " ڈھنا اگر ہمیں میکسمم"
+        },
+        {
+            "start": 715.38,
+            "end": 716.38,
+            "text": " amount n elements"
+        },
+        {
+            "start": 716.38,
+            "end": 717.58,
+            "text": " کے لیکنی کلکلیٹ کرنیا تو n"
+        },
+        {
+            "start": 717.58,
+            "end": 718.24,
+            "text": " minus 1 کی"
+        },
+        {
+            "start": 718.24,
+            "end": 719.4,
+            "text": " max n minus 2 کی"
+        },
+        {
+            "start": 719.4,
+            "end": 720.4,
+            "text": " amount n minus 3 کی"
+        },
+        {
+            "start": 720.4,
+            "end": 720.72,
+            "text": " amount"
+        },
+        {
+            "start": 720.72,
+            "end": 721.46,
+            "text": " کا stour کریں گے."
+        },
+        {
+            "start": 721.46,
+            "end": 722.24,
+            "text": " Is dp"
+        },
+        {
+            "start": 722.24,
+            "end": 722.6,
+            "text": " array ke"
+        },
+        {
+            "start": 722.6,
+            "end": 723.0,
+            "text": " understood"
+        },
+        {
+            "start": 723.0,
+            "end": 723.6,
+            "text": " کریں گے."
+        },
+        {
+            "start": 723.6,
+            "end": 724.8000000000001,
+            "text": " So dp array ka"
+        },
+        {
+            "start": 724.8000000000001,
+            "end": 725.7,
+            "text": " harik jo index"
+        },
+        {
+            "start": 725.7,
+            "end": 726.2,
+            "text": " hai."
+        },
+        {
+            "start": 726.2,
+            "end": 727.9,
+            "text": " dp of i ka"
+        },
+        {
+            "start": 727.9,
+            "end": 728.78,
+            "text": " harik jo index hai."
+        },
+        {
+            "start": 728.78,
+            "end": 729.24,
+            "text": " Ustka kea"
+        },
+        {
+            "start": 729.24,
+            "end": 729.6,
+            "text": " matlaboga"
+        },
+        {
+            "start": 729.6,
+            "end": 730.6,
+            "text": " Ustka matlaboga"
+        },
+        {
+            "start": 730.6,
+            "end": 731.36,
+            "text": " kiit stouric"
+        },
+        {
+            "start": 731.36,
+            "end": 732.86,
+            "text": " the maximum amount"
+        },
+        {
+            "start": 732.86,
+            "end": 737.1,
+            "text": " that we get after robbing i"
+        },
+        {
+            "start": 737.1,
+            "end": 740.1,
+            "text": " number of houses."
+        },
+        {
+            "start": 740.1,
+            "end": 740.9,
+            "text": " And second."
+        },
+        {
+            "start": 740.9,
+            "end": 742.1,
+            "text": " So this is the first step in"
+        },
+        {
+            "start": 742.1,
+            "end": 742.6,
+            "text": " tabulation."
+        },
+        {
+            "start": 742.6,
+            "end": 743.64,
+            "text": " Second step tabulation"
+        },
+        {
+            "start": 743.64,
+            "end": 744.7,
+            "text": " ka keta hai ki jo"
+        },
+        {
+            "start": 744.7,
+            "end": 746.0,
+            "text": " sapsi choti value hai."
+        },
+        {
+            "start": 746.0,
+            "end": 746.94,
+            "text": " Ustke le initialize"
+        },
+        {
+            "start": 746.94,
+            "end": 747.28,
+            "text": " kar de na hai."
+        },
+        {
+            "start": 747.28,
+            "end": 748.3000000000001,
+            "text": " Mutla jo answer"
+        },
+        {
+            "start": 748.3000000000001,
+            "end": 749.7,
+            "text": " amai alaidi patao tha hai."
+        },
+        {
+            "start": 749.7,
+            "end": 750.4200000000001,
+            "text": " Jase kisee"
+        },
+        {
+            "start": 750.4200000000001,
+            "end": 750.96,
+            "text": " bhi array ke"
+        },
+        {
+            "start": 750.96,
+            "end": 752.9,
+            "text": " andar ki answer amai alaidi patao ga"
+        },
+        {
+            "start": 752.9,
+            "end": 754.4,
+            "text": " agar hamaare paas e ki size"
+        },
+        {
+            "start": 754.4,
+            "end": 755.3000000000001,
+            "text": " ka array hai."
+        },
+        {
+            "start": 755.3000000000001,
+            "end": 756.3000000000001,
+            "text": " To us main amai pata hai ki"
+        },
+        {
+            "start": 756.3000000000001,
+            "end": 757.2,
+            "text": " sif e ki si array ko"
+        },
+        {
+            "start": 757.2,
+            "end": 758.1,
+            "text": " hom rob karsak te hai."
+        },
+        {
+            "start": 758.1,
+            "end": 759.6,
+            "text": " To us can sir alaidi patao tha hai."
+        },
+        {
+            "start": 759.6,
+            "end": 761.0,
+            "text": " To we know that dp of zero"
+        },
+        {
+            "start": 761.0,
+            "end": 763.4,
+            "text": " is always equal to num zav zero."
+        },
+        {
+            "start": 763.4,
+            "end": 764.7,
+            "text": " Similarly dp of one"
+        },
+        {
+            "start": 764.7,
+            "end": 766.0,
+            "text": " ka bhi answer amai alaidi patao tha hai."
+        },
+        {
+            "start": 766.0,
+            "end": 767.8,
+            "text": " Aki agar do size ka hamaare paas"
+        },
+        {
+            "start": 767.8,
+            "end": 768.8,
+            "text": " array hai."
+        },
+        {
+            "start": 768.8,
+            "end": 769.8,
+            "text": " Aki hai ka paraagraam tekne ka lhi"
+        },
+        {
+            "start": 769.8,
+            "end": 770.8,
+            "text": " jai."
+        },
+        {
+            "start": 770.8,
+            "end": 773.8,
+            "text": " To this will be equal to dp of i minus"
+        },
+        {
+            "start": 773.8,
+            "end": 774.8,
+            "text": " one."
+        },
+        {
+            "start": 774.8,
+            "end": 775.8,
+            "text": " To ki hama n size ka array"
+        },
+        {
+            "start": 775.8,
+            "end": 776.8,
+            "text": " laire hai."
+        },
+        {
+            "start": 776.8,
+            "end": 778.8,
+            "text": " To dp of zero ke andar hama"
+        },
+        {
+            "start": 778.8,
+            "end": 779.8,
+            "text": " one house ko rob karni kansar"
+        },
+        {
+            "start": 779.8,
+            "end": 780.8,
+            "text": " store kar hai."
+        },
+        {
+            "start": 780.8,
+            "end": 782.3,
+            "text": " dp of one ke andar hama"
+        },
+        {
+            "start": 782.3,
+            "end": 783.8,
+            "text": " to house ko rob karni kansar"
+        },
+        {
+            "start": 783.8,
+            "end": 784.8,
+            "text": " store kar hai."
+        },
+        {
+            "start": 784.8,
+            "end": 785.8,
+            "text": " 3 ke andar hama four houses ko rob karni"
+        },
+        {
+            "start": 785.8,
+            "end": 786.8,
+            "text": " kansar store kar hai."
+        },
+        {
+            "start": 786.8,
+            "end": 788.3,
+            "text": " To dp of one ke andar hama"
+        },
+        {
+            "start": 788.3,
+            "end": 790.2,
+            "text": " to house ka kaislingi."
+        },
+        {
+            "start": 790.2,
+            "end": 791.6,
+            "text": " Aki hai hamaare paas kabi bhi saf"
+        },
+        {
+            "start": 791.6,
+            "end": 792.6,
+            "text": " to hi houses hai."
+        },
+        {
+            "start": 792.6,
+            "end": 794.0,
+            "text": " To me pata hai ki yaat to hama"
+        },
+        {
+            "start": 794.0,
+            "end": 795.4,
+            "text": " is house se amount leisak tein"
+        },
+        {
+            "start": 795.4,
+            "end": 796.4,
+            "text": " is kurajek kar deingi."
+        },
+        {
+            "start": 796.4,
+            "end": 797.7,
+            "text": " Yaar faer am is house se amount"
+        },
+        {
+            "start": 797.7,
+            "end": 798.9,
+            "text": " leingi aur is kurajek kar deingi."
+        },
+        {
+            "start": 798.9,
+            "end": 800.0,
+            "text": " Agar do hi houses hai."
+        },
+        {
+            "start": 800.0,
+            "end": 801.04,
+            "text": " To is karni sar biya me"
+        },
+        {
+            "start": 801.04,
+            "end": 801.8,
+            "text": " alaidi patao tha hai."
+        },
+        {
+            "start": 801.8,
+            "end": 803.3,
+            "text": " Which is the maximum of"
+        },
+        {
+            "start": 805.4,
+            "end": 807.3,
+            "text": " numbs of zero and"
+        },
+        {
+            "start": 808.1,
+            "end": 809.6,
+            "text": " numbs of one."
+        },
+        {
+            "start": 809.6,
+            "end": 811.1,
+            "text": " To ye initialization step"
+        },
+        {
+            "start": 811.1,
+            "end": 812.4,
+            "text": " uta tabulation ke andar."
+        },
+        {
+            "start": 812.4,
+            "end": 813.8,
+            "text": " 3rd step hamaare hamaar hama"
+        },
+        {
+            "start": 813.8,
+            "end": 815.8,
+            "text": " to go from small to big."
+        },
+        {
+            "start": 815.8,
+            "end": 817.2,
+            "text": " Maaapne problem ko"
+        },
+        {
+            "start": 817.2,
+            "end": 818.6,
+            "text": " chote aaye se hamae"
+        },
+        {
+            "start": 818.6,
+            "end": 820.3,
+            "text": " baade aaye ki tarafa n ki tarafa"
+        },
+        {
+            "start": 820.3,
+            "end": 821.3,
+            "text": " saal kar nao tha hai."
+        },
+        {
+            "start": 821.3,
+            "end": 822.6,
+            "text": " To zero aur one ka solution to"
+        },
+        {
+            "start": 822.7,
+            "end": 823.5,
+            "text": " me hamaar am nea alaidi"
+        },
+        {
+            "start": 823.5,
+            "end": 824.5,
+            "text": " discuss kar liye."
+        },
+        {
+            "start": 824.5,
+            "end": 826.2,
+            "text": " Am am aapne laup chalaiye ki"
+        },
+        {
+            "start": 826.2,
+            "end": 827.4,
+            "text": " toose lekar ntak."
+        },
+        {
+            "start": 827.4,
+            "end": 828.5,
+            "text": " And haar baad dp"
+        },
+        {
+            "start": 828.5,
+            "end": 829.6,
+            "text": " aaye se hamaan saar kya sa"
+        },
+        {
+            "start": 829.6,
+            "end": 830.3000000000001,
+            "text": " calculate karene."
+        },
+        {
+            "start": 830.3000000000001,
+            "end": 832.2,
+            "text": " dp aaye se hamaar ajaan saar hai."
+        },
+        {
+            "start": 832.2,
+            "end": 833.7,
+            "text": " Bu is formule ko"
+        },
+        {
+            "start": 833.7,
+            "end": 835.0,
+            "text": " use kar ke computer ka."
+        },
+        {
+            "start": 835.0,
+            "end": 836.5,
+            "text": " Let's take this here."
+        },
+        {
+            "start": 836.5,
+            "end": 838.0,
+            "text": " To ye jo formula hai."
+        },
+        {
+            "start": 838.0,
+            "end": 840.0,
+            "text": " This is actually the core logic"
+        },
+        {
+            "start": 840.0,
+            "end": 841.3000000000001,
+            "text": " of the house roba problem"
+        },
+        {
+            "start": 841.3000000000001,
+            "end": 842.6,
+            "text": " jis ko hamae last lecture ke andar"
+        },
+        {
+            "start": 842.6,
+            "end": 843.5,
+            "text": " discuss ki yaat tha."
+        },
+        {
+            "start": 843.5,
+            "end": 845.5,
+            "text": " So this is the entire logic"
+        },
+        {
+            "start": 845.5,
+            "end": 847.5,
+            "text": " jis se hama binaa circular"
+        },
+        {
+            "start": 847.5,
+            "end": 849.8000000000001,
+            "text": " ki kanditian ke ek normal area"
+        },
+        {
+            "start": 849.8000000000001,
+            "end": 852.3000000000001,
+            "text": " ke le maximum amount ko nikaltein."
+        },
+        {
+            "start": 852.4,
+            "end": 853.5,
+            "text": " To ye to banne walaay"
+        },
+        {
+            "start": 853.5,
+            "end": 855.0999999999999,
+            "text": " hamaar aa hel per function."
+        },
+        {
+            "start": 855.0999999999999,
+            "end": 856.1999999999999,
+            "text": " ye ka banyaay ka"
+        },
+        {
+            "start": 856.1999999999999,
+            "end": 857.5999999999999,
+            "text": " ye hamaar aa hel per function"
+        },
+        {
+            "start": 857.5999999999999,
+            "end": 858.6999999999999,
+            "text": " ka logic hoosaktain."
+        },
+        {
+            "start": 858.6999999999999,
+            "end": 859.9,
+            "text": " ki ye logic hamae"
+        },
+        {
+            "start": 859.9,
+            "end": 861.0,
+            "text": " aalidi ek alagi"
+        },
+        {
+            "start": 861.0,
+            "end": 862.3,
+            "text": " function ke andar liye."
+        },
+        {
+            "start": 862.3,
+            "end": 863.5,
+            "text": " Jis function ke andar hamaa"
+        },
+        {
+            "start": 863.5,
+            "end": 864.6999999999999,
+            "text": " apne aere ka."
+        },
+        {
+            "start": 864.6999999999999,
+            "end": 865.9,
+            "text": " Ek starting pointer"
+        },
+        {
+            "start": 865.9,
+            "end": 867.3,
+            "text": " pas karsaktain aur ek ending"
+        },
+        {
+            "start": 867.3,
+            "end": 868.6999999999999,
+            "text": " pointer pas karsaktain."
+        },
+        {
+            "start": 868.6999999999999,
+            "end": 870.5999999999999,
+            "text": " To ye hamaare aere ka n saizu"
+        },
+        {
+            "start": 870.5999999999999,
+            "end": 871.9,
+            "text": " aegaa aand iske liye"
+        },
+        {
+            "start": 871.9,
+            "end": 872.9,
+            "text": " hamae maximum amount"
+        },
+        {
+            "start": 872.9,
+            "end": 873.6999999999999,
+            "text": " maag maal aayi."
+        },
+        {
+            "start": 873.6999999999999,
+            "end": 874.8,
+            "text": " aur main function ke andar hamaa"
+        },
+        {
+            "start": 874.8,
+            "end": 876.0,
+            "text": " kyaar karene main function"
+        },
+        {
+            "start": 876.0,
+            "end": 877.6999999999999,
+            "text": " ke andar will take this choice."
+        },
+        {
+            "start": 877.6999999999999,
+            "end": 878.8,
+            "text": " Ye chais ha."
+        },
+        {
+            "start": 878.8,
+            "end": 879.6999999999999,
+            "text": " ki pei le to hamae"
+        },
+        {
+            "start": 879.6999999999999,
+            "end": 880.6999999999999,
+            "text": " iitne aere kia lau"
+        },
+        {
+            "start": 880.7,
+            "end": 882.5,
+            "text": " srauber ke logic hooplai karene"
+        },
+        {
+            "start": 882.5,
+            "end": 883.3000000000001,
+            "text": " aand uske baad hamaa"
+        },
+        {
+            "start": 883.3000000000001,
+            "end": 884.5,
+            "text": " apne itne aere ke lei"
+        },
+        {
+            "start": 884.5,
+            "end": 886.1,
+            "text": " maatlai is part ke lei hamaa"
+        },
+        {
+            "start": 886.1,
+            "end": 888.1,
+            "text": " hau srauber logic hooplai karene"
+        },
+        {
+            "start": 888.1,
+            "end": 889.3000000000001,
+            "text": " dono se jo bhi"
+        },
+        {
+            "start": 889.3000000000001,
+            "end": 890.8000000000001,
+            "text": " maximum amount hamaare pas"
+        },
+        {
+            "start": 890.8000000000001,
+            "end": 891.7,
+            "text": " nikal ka raayi"
+        },
+        {
+            "start": 891.7,
+            "end": 893.8000000000001,
+            "text": " that is going to be our final answer."
+        },
+        {
+            "start": 893.8000000000001,
+            "end": 896.0,
+            "text": " To ye srauber to problem"
+        },
+        {
+            "start": 896.0,
+            "end": 896.8000000000001,
+            "text": " ko sol kartein."
+        },
+        {
+            "start": 896.8000000000001,
+            "end": 898.3000000000001,
+            "text": " aane aapar final answer kiao tae"
+        },
+        {
+            "start": 898.3000000000001,
+            "end": 899.3000000000001,
+            "text": " hamaar aa jo final answer"
+        },
+        {
+            "start": 899.3000000000001,
+            "end": 899.9000000000001,
+            "text": " o tae"
+        },
+        {
+            "start": 899.9000000000001,
+            "end": 900.9000000000001,
+            "text": " that is basically"
+        },
+        {
+            "start": 900.9000000000001,
+            "end": 902.2,
+            "text": " dp aere ka last index"
+        },
+        {
+            "start": 902.2,
+            "end": 903.5,
+            "text": " which is n minus 1."
+        },
+        {
+            "start": 903.5,
+            "end": 904.5,
+            "text": " ye hamaara"
+        },
+        {
+            "start": 904.5,
+            "end": 906.3000000000001,
+            "text": " final answer o tae hamaare"
+        },
+        {
+            "start": 906.3000000000001,
+            "end": 907.5,
+            "text": " koor logic ke andar."
+        },
+        {
+            "start": 907.5,
+            "end": 908.8000000000001,
+            "text": " So let's convert"
+        },
+        {
+            "start": 908.8,
+            "end": 910.3,
+            "text": " this entire intuition"
+        },
+        {
+            "start": 910.3,
+            "end": 912.0,
+            "text": " this entire logic into function."
+        },
+        {
+            "start": 912.0,
+            "end": 913.0,
+            "text": " To code ke andar"
+        },
+        {
+            "start": 913.0,
+            "end": 913.9,
+            "text": " we are given this function"
+        },
+        {
+            "start": 913.9,
+            "end": 915.0,
+            "text": " jisko mi complete ka nae."
+        },
+        {
+            "start": 915.0,
+            "end": 916.5999999999999,
+            "text": " Abhis function ko complete ka nae se"
+        },
+        {
+            "start": 916.5999999999999,
+            "end": 918.5,
+            "text": " pei le apne house robber 1 ka"
+        },
+        {
+            "start": 918.5,
+            "end": 920.0,
+            "text": " jo pura logic tha."
+        },
+        {
+            "start": 920.0,
+            "end": 922.5,
+            "text": " Is ko yato hama kye sakne hau srauber 1"
+        },
+        {
+            "start": 922.5,
+            "end": 924.3,
+            "text": " ya let's call it a helper function."
+        },
+        {
+            "start": 924.3,
+            "end": 926.4,
+            "text": " Helper function ke andar house"
+        },
+        {
+            "start": 926.4,
+            "end": 927.5999999999999,
+            "text": " robber 1 ka hamaa"
+        },
+        {
+            "start": 927.5999999999999,
+            "end": 929.9,
+            "text": " pura logic lik deke."
+        },
+        {
+            "start": 929.9,
+            "end": 933.5999999999999,
+            "text": " ye hapaar house robber 1 problem ka."
+        },
+        {
+            "start": 933.5999999999999,
+            "end": 934.8,
+            "text": " Puraam logic lik deke"
+        },
+        {
+            "start": 934.8,
+            "end": 936.9,
+            "text": " aand uske basis par sawal ko sol karene."
+        },
+        {
+            "start": 936.9,
+            "end": 938.0,
+            "text": " Abha house robber ke andar"
+        },
+        {
+            "start": 938.0,
+            "end": 939.9,
+            "text": " ek to hamaare pas nums aad hai"
+        },
+        {
+            "start": 939.9,
+            "end": 941.8,
+            "text": " uske saad máyis baar"
+        },
+        {
+            "start": 941.8,
+            "end": 944.3,
+            "text": " Because this is not a fixed value"
+        },
+        {
+            "start": 944.3,
+            "end": 945.8,
+            "text": " hama gaarenge aa karene apne number ka"
+        },
+        {
+            "start": 945.8,
+            "end": 947.34,
+            "text": " hamaa kuch part send kaar nae"
+        },
+        {
+            "start": 947.34,
+            "end": 948.8,
+            "text": " matlaab apne pura eri ka"
+        },
+        {
+            "start": 948.8,
+            "end": 950.8,
+            "text": " hamaa chota part send kaarenge aapne"
+        },
+        {
+            "start": 950.8,
+            "end": 951.9,
+            "text": " helper function ko"
+        },
+        {
+            "start": 951.9,
+            "end": 953.44,
+            "text": " to us ko kye se send kaarenge hamaa"
+        },
+        {
+            "start": 953.44,
+            "end": 955.0,
+            "text": " basic liye ek starting index"
+        },
+        {
+            "start": 955.0,
+            "end": 957.52,
+            "text": " aand ikay ending index value ko pas karengge"
+        },
+        {
+            "start": 957.52,
+            "end": 959.9,
+            "text": " to we will get one starting index"
+        },
+        {
+            "start": 959.9,
+            "end": 962.0,
+            "text": " aand one ending index value aand hamaa"
+        },
+        {
+            "start": 962.0,
+            "end": 963.3,
+            "text": " baat aaye dhoonui kiesas mein"
+        },
+        {
+            "start": 963.3,
+            "end": 964.6,
+            "text": " aaya maa ye kall le gaayin"
+        },
+        {
+            "start": 964.6,
+            "end": 966.5,
+            "text": " aaye maa ye kall le gaayin hamaaaree"
+        },
+        {
+            "start": 966.5,
+            "end": 972.2,
+            "text": " Area, j's, kele, hme helper function ko call karnayah, us area ka size ki hao ka, us area ka size ho ka n-1."
+        },
+        {
+            "start": 972.5,
+            "end": 978.76,
+            "text": " So 0, n-2, n-1 ho tae, 1,1, n-1 ho tae, hme n-1 ho tae."
+        },
+        {
+            "start": 979.26,
+            "end": 983.4,
+            "text": " To hme oura, ju dp, area, ba nega, bua, actually n-1, size ka ba nega,"
+        },
+        {
+            "start": 983.4,
+            "end": 988.96,
+            "text": " keki hame, pure area ko pasne ka na, hme chote area kele, n-1, size ke area kele problem ko solve ka nae."
+        },
+        {
+            "start": 989.54,
+            "end": 995.16,
+            "text": " To yapar, if we take the n value, which is going to be numbs dot size,"
+        },
+        {
+            "start": 995.76,
+            "end": 997.92,
+            "text": " to hme jo vector of integer,"
+        },
+        {
+            "start": 997.92,
+            "end": 1002.12,
+            "text": " matla dp area kreate karnayah, v-a actually n-1, size ka kreate karnayah."
+        },
+        {
+            "start": 1002.52,
+            "end": 1007.1999999999999,
+            "text": " Abhis ko initialize ka te te te, dp of 0 ke le initialization ka rengi, dp of 1 ke le initialization ka rengi."
+        },
+        {
+            "start": 1007.4599999999999,
+            "end": 1010.9399999999999,
+            "text": " Yapala part bhi billkkul, almost same hai, jo amne last lecture ke yandar discuss ki aata,"
+        },
+        {
+            "start": 1011.28,
+            "end": 1012.62,
+            "text": " in fact yeh hapa discuss ki aayi,"
+        },
+        {
+            "start": 1013.04,
+            "end": 1015.0799999999999,
+            "text": " is baar, kki ki pure area ne le re,"
+        },
+        {
+            "start": 1015.08,
+            "end": 1017.38,
+            "text": " to dp of n ki jege, hame ne ga ke aakar dea,"
+        },
+        {
+            "start": 1017.86,
+            "end": 1022.0,
+            "text": " kukhchanges ka kare dea, dp of n ki jege, dp of n-1 ka, hame ne size leia."
+        },
+        {
+            "start": 1022.0,
+            "end": 1024.66,
+            "text": " And 0 ke aayi ga, vese to numbs of 0 aata hai,"
+        },
+        {
+            "start": 1024.9,
+            "end": 1027.98,
+            "text": " par is baar hame ne pata ki hame ra area kansi start o ra hai,"
+        },
+        {
+            "start": 1027.98,
+            "end": 1030.1000000000001,
+            "text": " to numbs of start hame ra i pa saa jai ga."
+        },
+        {
+            "start": 1030.4,
+            "end": 1033.72,
+            "text": " To dp of 0 bhi numbs of starting index."
+        },
+        {
+            "start": 1033.98,
+            "end": 1034.72,
+            "text": " Similalai,"
+        },
+        {
+            "start": 1034.92,
+            "end": 1036.76,
+            "text": " yapar numbs of 0 n 1 aata hai,"
+        },
+        {
+            "start": 1036.76,
+            "end": 1038.98,
+            "text": " par hame ne pata area bhi saa jai ka,"
+        },
+        {
+            "start": 1039.16,
+            "end": 1042.64,
+            "text": " to yapar starting index aa jai ka, yapar starting index plus 1 aaja hai ga."
+        },
+        {
+            "start": 1042.88,
+            "end": 1047.0200000000002,
+            "text": " So this value will be maximum of numbs of starting index"
+        },
+        {
+            "start": 1047.5,
+            "end": 1051.72,
+            "text": " and numbs of starting index plus 1."
+        },
+        {
+            "start": 1052.6200000000001,
+            "end": 1054.22,
+            "text": " Now let's write the dp logic."
+        },
+        {
+            "start": 1054.42,
+            "end": 1058.68,
+            "text": " dp logic ki anter hame aai is equal to starting index plus 1 takto hame"
+        },
+        {
+            "start": 1058.68,
+            "end": 1060.0200000000002,
+            "text": " already calculated kachukin."
+        },
+        {
+            "start": 1060.26,
+            "end": 1062.8200000000002,
+            "text": " To sko hme starting index plus 2 se start karein ge."
+        },
+        {
+            "start": 1064.0200000000002,
+            "end": 1068.44,
+            "text": " And aai less than equal to ending index tak jai ga hai hare baar aai hu jai ga"
+        },
+        {
+            "start": 1068.44,
+            "end": 1072.16,
+            "text": " plus plus plus plus let's also create another variable,"
+        },
+        {
+            "start": 1072.3600000000001,
+            "end": 1073.94,
+            "text": " j equals 2,"
+        },
+        {
+            "start": 1073.94,
+            "end": 1076.5400000000002,
+            "text": " jo hame rae dp ke aere sko track kare ga."
+        },
+        {
+            "start": 1076.5400000000002,
+            "end": 1081.6200000000001,
+            "text": " Aai se hame hame hame nums aere ko track karein and j se hame hame hame hame dp aere ko track karein."
+        },
+        {
+            "start": 1081.88,
+            "end": 1084.3600000000001,
+            "text": " To hame rae baar j ko bhi hame karene karene plus plus."
+        },
+        {
+            "start": 1085.02,
+            "end": 1089.22,
+            "text": " To dp of j will always be equal to maximum of"
+        },
+        {
+            "start": 1089.52,
+            "end": 1091.6200000000001,
+            "text": " yapar kya kare liye, abha me nai j le liye."
+        },
+        {
+            "start": 1092.1000000000001,
+            "end": 1094.98,
+            "text": " To abha me rae paas dp of j minus 1 value ajaigein,"
+        },
+        {
+            "start": 1094.98,
+            "end": 1097.1000000000001,
+            "text": " this will also be dp of j minus 2."
+        },
+        {
+            "start": 1097.26,
+            "end": 1099.1000000000001,
+            "text": " Par ye nums of aai se aim rae ga."
+        },
+        {
+            "start": 1099.12,
+            "end": 1102.8,
+            "text": " To ki aai aete rata nums kele hai j aete rata dp kele hai."
+        },
+        {
+            "start": 1103.06,
+            "end": 1112.36,
+            "text": " So let's write this logic dp of j minus 1 and dp of j minus 2 plus nums of aai."
+        },
+        {
+            "start": 1112.7199999999998,
+            "end": 1115.8799999999999,
+            "text": " So this is the core logic and last me hame hame answer return karene hame,"
+        },
+        {
+            "start": 1116.12,
+            "end": 1118.26,
+            "text": " which is basically dp of n minus 2."
+        },
+        {
+            "start": 1118.6799999999998,
+            "end": 1122.36,
+            "text": " N minus 2 kale solution return karene ke kyi n minus 1 aai sa aise kha aere hai."
+        },
+        {
+            "start": 1122.36,
+            "end": 1124.06,
+            "text": " To hiska last index is n minus 2."
+        },
+        {
+            "start": 1124.06,
+            "end": 1128.6399999999999,
+            "text": " To it to our core logic hoge haji sa kown nahaos rober 1 ke anna discuss kiaata yehapar kui circular kri"
+        },
+        {
+            "start": 1158.64,
+            "end": 1162.64,
+            "text": " vallu return hookarayi ki, that is going to be our final answer."
+        },
+        {
+            "start": 1162.64,
+            "end": 1166.64,
+            "text": " Plus, some base cases we will write, in which we need to check values as such."
+        },
+        {
+            "start": 1166.64,
+            "end": 1171.64,
+            "text": " If our array size is 1, then we already know that it is equal to,"
+        },
+        {
+            "start": 1171.64,
+            "end": 1177.64,
+            "text": " right, numbs.size, it is equal to numbs of 0."
+        },
+        {
+            "start": 1177.64,
+            "end": 1181.64,
+            "text": " Similarly, if we know numbs.size is equal to 2."
+        },
+        {
+            "start": 1181.64,
+            "end": 1186.64,
+            "text": " So in this case, what we have to return, in that case, it will be the maximum of numbs of 0"
+        },
+        {
+            "start": 1186.64,
+            "end": 1188.64,
+            "text": " and numbs of 1."
+        },
+        {
+            "start": 1188.64,
+            "end": 1192.64,
+            "text": " So these two cases, which we already know, we will return to our answer directly."
+        },
+        {
+            "start": 1192.64,
+            "end": 1199.64,
+            "text": " And here, we will use ncom numbs.size, similarly here, n will be numbs.size."
+        },
+        {
+            "start": 1199.64,
+            "end": 1202.64,
+            "text": " Let's run this entire logic."
+        },
+        {
+            "start": 1202.64,
+            "end": 1205.64,
+            "text": " So code is run, let's also submit it."
+        },
+        {
+            "start": 1205.64,
+            "end": 1209.64,
+            "text": " And this is how we solve the problem of house robot."
+        },
+        {
+            "start": 1209.64,
+            "end": 1212.64,
+            "text": " Now, the question is, how did we solve this tabulation DPS?"
+        },
+        {
+            "start": 1212.64,
+            "end": 1215.64,
+            "text": " We have solved this tabulation, which we will find in time complexity."
+        },
+        {
+            "start": 1215.64,
+            "end": 1218.64,
+            "text": " That will be big of n, which means we have solved the problem in linear time complexity."
+        },
+        {
+            "start": 1218.64,
+            "end": 1221.64,
+            "text": " But we can optimize it in space terms."
+        },
+        {
+            "start": 1221.64,
+            "end": 1225.64,
+            "text": " Basically, in the last lecture of space optimization, we discussed this."
+        },
+        {
+            "start": 1225.64,
+            "end": 1229.64,
+            "text": " We don't need to use DPS here."
+        },
+        {
+            "start": 1229.64,
+            "end": 1235.64,
+            "text": " If we look carefully, then we are using 1 step first and 2 step first."
+        },
+        {
+            "start": 1235.64,
+            "end": 1240.64,
+            "text": " Which means, for any jth index, for j-1 and j-2, we are accessing it."
+        },
+        {
+            "start": 1240.64,
+            "end": 1243.64,
+            "text": " We need to access the old information."
+        },
+        {
+            "start": 1243.64,
+            "end": 1246.64,
+            "text": " So instead of using this vector, what we can do?"
+        },
+        {
+            "start": 1246.64,
+            "end": 1249.64,
+            "text": " We can create two variables."
+        },
+        {
+            "start": 1249.64,
+            "end": 1252.64,
+            "text": " Our previous one will be variable."
+        },
+        {
+            "start": 1252.64,
+            "end": 1254.64,
+            "text": " Previous one."
+        },
+        {
+            "start": 1254.64,
+            "end": 1257.64,
+            "text": " And our previous two variables will be variable."
+        },
+        {
+            "start": 1257.64,
+            "end": 1261.64,
+            "text": " The previous one will do the same thing, which is DPS of 0, which is storing."
+        },
+        {
+            "start": 1261.64,
+            "end": 1266.64,
+            "text": " This value will do the same thing, which is storing this value."
+        },
+        {
+            "start": 1266.64,
+            "end": 1268.64,
+            "text": " And we can remove them."
+        },
+        {
+            "start": 1268.64,
+            "end": 1271.64,
+            "text": " And we can also remove this entire vector."
+        },
+        {
+            "start": 1271.64,
+            "end": 1276.64,
+            "text": " So previous one, previous two, and to store our answer, we can take a result variable."
+        },
+        {
+            "start": 1276.64,
+            "end": 1278.64,
+            "text": " Which we will initialize from previous two."
+        },
+        {
+            "start": 1278.64,
+            "end": 1282.64,
+            "text": " And here, we have to calculate the result here."
+        },
+        {
+            "start": 1282.64,
+            "end": 1285.64,
+            "text": " What is DPS of j-1? This is basically previous two."
+        },
+        {
+            "start": 1285.64,
+            "end": 1289.64,
+            "text": " So we will replace DPS of j-1 from previous two."
+        },
+        {
+            "start": 1289.64,
+            "end": 1292.64,
+            "text": " What is DPS of j-2? This is previous one."
+        },
+        {
+            "start": 1292.64,
+            "end": 1293.64,
+            "text": " Previous one value."
+        },
+        {
+            "start": 1293.64,
+            "end": 1295.64,
+            "text": " Namza 5 will be the same."
+        },
+        {
+            "start": 1295.64,
+            "end": 1297.64,
+            "text": " And we will update our variables every time."
+        },
+        {
+            "start": 1297.64,
+            "end": 1304.64,
+            "text": " So previous one, we will store the previous two values and we will store the result."
+        },
+        {
+            "start": 1304.64,
+            "end": 1308.64,
+            "text": " And last, we have to return the final result value."
+        },
+        {
+            "start": 1308.64,
+            "end": 1311.64,
+            "text": " So in this way, now we don't need any additional vector."
+        },
+        {
+            "start": 1311.64,
+            "end": 1314.64,
+            "text": " We have done the same thing with two variables, which we were vectoring."
+        },
+        {
+            "start": 1314.64,
+            "end": 1317.64,
+            "text": " This is called space optimization in DPS."
+        },
+        {
+            "start": 1317.64,
+            "end": 1319.64,
+            "text": " Our space was going to be big of n."
+        },
+        {
+            "start": 1319.64,
+            "end": 1321.64,
+            "text": " But now our space is going to be big of 1."
+        },
+        {
+            "start": 1321.64,
+            "end": 1324.64,
+            "text": " So let's run this and try and submit it."
+        },
+        {
+            "start": 1324.64,
+            "end": 1328.64,
+            "text": " So in this way, we have our final solution available with us."
+        },
+        {
+            "start": 1328.64,
+            "end": 1331.64,
+            "text": " And we solve our house robber 2 problem."
+        },
+        {
+            "start": 1331.64,
+            "end": 1334.64,
+            "text": " So I hope that today's lecture will be a competent code."
+        },
+        {
+            "start": 1334.64,
+            "end": 1338.64,
+            "text": " And if you have successfully completed this lecture, then you can mark your attendance down in the comments."
+        },
+        {
+            "start": 1338.64,
+            "end": 1342.64,
+            "text": " And also share your dynamic programming or your DSA progress with me on Twitter,"
+        },
+        {
+            "start": 1342.64,
+            "end": 1345.64,
+            "text": " which will be in the description box in the description box."
+        },
+        {
+            "start": 1345.64,
+            "end": 1347.64,
+            "text": " And today we will get accession in the next one."
+        },
+        {
+            "start": 1347.64,
+            "end": 1349.64,
+            "text": " Keep learning and keep exploring."
+        }
+    ]
+}

@@ -1,0 +1,1128 @@
+{
+    "video_id": "WZmjRXF_Zi4",
+    "title": "Min Distance between BST Nodes | DSA Series : L.99",
+    "language": "hi",
+    "text": " I'd want to welcome to the complete DSC series and today we are going to solve an important BST problem which is called minimum distance between any two nodes of the BST. Now if we want to ask any DASA or DASA then the VOMA playlist will be available in the link for a company-wise DASA sheet in the description box. To start with, the problem with this question is called minimum distance between BST nodes and this is also a problem 783 on lead code which is that we have a binary search tree given. Now in this binary search tree we have to take that minimum distance which is basically the minimum difference between any two binary search tree nodes. For example if we talk about this tree then in this tree there are two such nodes which have the minimum of the difference between them in the whole tree. That means if we take the difference between 82 and 83 then that is going to be equal to 1 and 1 is the answer which we have to output or return. So this is the function that we have to complete so from here we will return one value. If we analyze two more nodes then the distance between them or the difference will be always more than 1 in this tree. Now in this way we can solve the problem for a BST. Now whenever we talk about a binary search tree there are specific properties of BST which always help us in any of the BST questions. The biggest property of BST is that the binary search tree nodes have a particular sequence. That means if they are arranged in a sorted sequence then we can never find a sorted sequence. For example if we arrange all these nodes in a sorted sequence then first we will have 42 then 52, 62, 82, 83 and 88 so in this way all our values will come. Now if we have a sorted number collection then from those values the minimum difference is very easy in fact that is a linear time complexity problem. Why? Because if we have to take the minimum difference in these numbers then we can compare with previous ones because we know that if we have to take the minimum difference in 62 then 52 or 82 will be in between. It will never be in 42 because any way 52 is more than 62 compared to 42. So the minimum difference is when we try to take the difference in two numbers and here our sorted sequence can help us a lot. So basically what we can do is logically we will take the difference in 52 and 42 then we will take the difference in 62 and 82 and 83 and 83 and 83 and 83. So all these differences will come to us which means the minimum difference is going to be equal to 1. And this is the exact approach we will calculate in the minimum distance in the BST. Now for the next problem we will find out in the BST nodes that we can arrange in a sorted order and we can get the minimum difference in linear time complexity. But how exactly do we get the sorted order in a BST? Its answer is also very simple. We already studied all these order traversals in BST. In this lecture series we have studied that in order traversal BST we do whatever we do. So we always traverse the notes in the sorted order. In order traversal means that first we traverse our left subtree. Then we traverse our root node and then we traverse the entire right subtree. If we see industry then here we will go left to the left. So first we will traverse our 42. Then we will go right to the 52 and then we will go back to the 62 and 83 and 83 and 88. And in order traversal we return this sorted sequence. So to solve our problem we can simply do our BST in order to traverse in fashion. So we know that when we reach the start of BST we will have sorted sequence. Now we have to solve the important thing to solve this problem. That is how we always track our previous value. For example if we reach the 52 then we should know that the previous value in order was 42. If we reach the 62 then we should know that the previous value in order was 52. If we reach the 83 then we should know that the previous value was 82. So in order to do this we have to travel the three. But also we have to track the previous value to track the previous node which was visited in the in order sequence. So what can we do? Let us try and do the dry run of the approach that we are talking about. What can we do? We can create a global point in which we will point the initial null value. So we will start with the previous node with the null value and start traversing the previous node with the null value in order sequence. We will start with 83 but before 83 we have to travel the left sub tree which means we are going to go to 62 to travel the 62. Before we travel the 42 left sub tree we will do 42 to traverse. When we are traversing 42 we have to eat the null value which means we don't have any previous 42 to small value. We can calculate the difference. If we go to root level we will update our previous node to root value. Next time when we move to 42 to 52 then we have to track 42. So here we will store the 42 value in the previous node. So we will store the value as 42 and then we are going to move on to 52. When we come to 52 we will travel to 52 left so we will travel to root. If we have to take the current difference for 52 then we will compare it with the previous value. So 52 and 42 will be the current difference. That will be equal to 10. So 52 is the current difference on our node. This is not the final answer but this is the current difference of this particular node. This value is going to be equal to 10. After that we will update our previous node with the root value. So 42 will be the current difference. That will be 52 and we will track the current difference. Now we will go to 62. Now we have traversed the left sub tree. So we will not have any answer from the left sub tree. We don't have to worry about the answer of all the answers. If we have 42 then we will get the answer in the case of 42. So here when we are coming to 62 then we will also have to do the final answer of the two. We will also return the left sub tree. The one in this case is going to be the same as the 10. So 62 has a difference from the left sub tree which is 10. Now 62 will be the current difference. The 62 and 52 will be the difference which is also equal to 10. And for the next iteration we will update it to 62. And then we will travel to our right sub tree. So here the current difference will be taken out. 82 and 62 is equal to 20. So we have stored it. We will track the back and come here. So 62 has a difference from the left sub tree. The right sub tree is 20 and the difference is the same. What will 62 do? The minimum of these three will be the minimum. Because we have to return the minimum distance. It will return the upper level which is equal to 10. We will come back and come back. When we come on the route, the route has traversed the left sub tree. We have to do 83. So what will we do? We will calculate the current difference of 83. And that is going to be 1. Then we will update the previous value to 83. And we will move on to 88. If we calculate the current difference, which is going to be equal to 5. We will update the previous one to 88. And we will come back and come here. So all the notes are mentioned. The minimum difference is equal to 1. We will finally return. And we have to calculate the distance of our route using previous. We will get the left sub with recursion and the right sub with recursion. Now how do we write the pseudo code for this entire logic? To write the pseudo code, first we will create a global pointer. Three node star. We will do previous and we will initialize the value with null value. And we have a function. Let's call it minimum distance function, which is available in our route node. Now we have to reverse the entire function in this order. Which means if our route node exists left, left is not equal to null. In fact, I am just going to write if the root node exists left. In that case, we will call the minimum distance function with root left. And from here, we have a value return of the left. The entire left sub will reverse. We will return the answer. For example, we will get the answer from left to the right. And we will get the answer from the right. So we can create an answer variable, which we can initialize with infinity. Because we want the minimum value. The initialization will be the maximum value. So we will initialize the infinity. We will initialize the int max. And here we will compare the answer to minimum of answer. And the answer from left to the right is the return of the difference. So this is the first step in an audit reversal, which is to reverse the left sub tree. After that, we have to work all the root levels. We have to calculate the distance for our root. So we will get the previous value from the root. So we can check the next step. If the previous value is not equal to null, then the answer will be minimum of answer. And the value of our root will be minus the previous value. So we will minus the previous rate of root from the previous rate. And this overall value will always be a positive value. Because it is a BST. The previous sub tree will always be the same. So the value of root will always be the same. Hence we are always going to get a positive value. Let us minimize this once. Let us resize this. So this is the first step in an audit. After that, we will go to the right side. So we have to reverse the left sub tree and remove the root. And then we will go to the right side. Before we go to the right, we have to update the previous one. So we will update the previous one and then we will do the root. And then we will repeat the same thing for the right sub tree. So if we have a right sub tree for root, then in this case, we will calculate the value of our right sub tree. By calling minimum distance and passing root, right there. And then we will compare the answer to the right sub tree. Minimum is equal to answer. And the value of our right sub tree is the value. This one is the root part. And this is the part where we perform the third step in order. Which is traversing the right sub tree. So in this way, whatever our final answer value will be, we can finally return it. From here, we simply have to add a return answer statement. And a base case is to add. The base case is always required in the tree's recursion. The base case will be here. If we get a base, which is equal to 0, in this case, what will be the minimum distance? There is no minimum distance that can exist. So what we will do? Infinity. That is integer max value. We will return it. So we have to return the int max value in that case. So this is how we solve the problem of finding out the minimum distance between two nodes in the BST. And if you notice, we have not done anything extra. We have just performed an audit reversal. So our time complexity will be there. That will be the time complexity of an audit reversal. That means, we are doing a part of the entire tree's node every time we get a node. So if we have n nodes, then our time complexity will be there. Now let us convert the pseudo code into C plus a score. So for C plus a score, this is the function that we have to complete. So before that, we will make a node pointer, which will store the previous value. And we will initialize it with 0. So first of all, we will write a base case. If the root is equal to 0, then in that case, we know that we want to return the integer max value. And we can create an answer variable, which we will also initialize with int max. So first of all, if the root exists, then we are going to traverse the left sub tree. We can also write the condition as not equal to 0. So here, the left minimum will come to us and this left minimum will be an integer value. So when we call the minimum difference in BST function for root, and then we will compare the answer to the answer, to our left minimum. Similarly, we will calculate the minimum of our current. So if previous is not equal to 0, then in this case, we will calculate the minimum of our current minimum as a minimum answer. We will calculate the current minimum as a root value minus previous value. And we will go and update our previous to root. After that, we have to write the same work for our root. So here, the root will come to us and we will have the same thing here. This will be now right minimum and right minimum. Finally, we will return the answer to our answer. So this is the overall logic, which is based on our question. Let us now run the code and submit it. So this is how we successfully solve the problem of finding the minimum distance between any two nodes of the BST. So if you have successfully completed the lecture, then you can market in us down in the comments. This case, I also share your DSC progress with me on Twitter, just calling up your description box and then we will get it. Today, we will have a lecture on the till then keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.6,
+            "text": " I'd want to welcome to the complete DSC series and today we are going to solve an important"
+        },
+        {
+            "start": 8.6,
+            "end": 12.8,
+            "text": " BST problem which is called minimum distance between any two nodes of the BST."
+        },
+        {
+            "start": 12.8,
+            "end": 17.240000000000002,
+            "text": " Now if we want to ask any DASA or DASA then the VOMA playlist will be available in"
+        },
+        {
+            "start": 17.240000000000002,
+            "end": 20.04,
+            "text": " the link for a company-wise DASA sheet in the description box."
+        },
+        {
+            "start": 20.04,
+            "end": 24.72,
+            "text": " To start with, the problem with this question is called minimum distance between BST nodes"
+        },
+        {
+            "start": 24.72,
+            "end": 29.400000000000002,
+            "text": " and this is also a problem 783 on lead code which is that we have a binary search tree"
+        },
+        {
+            "start": 29.4,
+            "end": 30.4,
+            "text": " given."
+        },
+        {
+            "start": 30.4,
+            "end": 35.4,
+            "text": " Now in this binary search tree we have to take that minimum distance which is basically"
+        },
+        {
+            "start": 35.4,
+            "end": 40.4,
+            "text": " the minimum difference between any two binary search tree nodes."
+        },
+        {
+            "start": 40.4,
+            "end": 46.4,
+            "text": " For example if we talk about this tree then in this tree there are two such nodes which"
+        },
+        {
+            "start": 46.4,
+            "end": 49.4,
+            "text": " have the minimum of the difference between them in the whole tree."
+        },
+        {
+            "start": 49.4,
+            "end": 54.4,
+            "text": " That means if we take the difference between 82 and 83 then that is going to be equal to"
+        },
+        {
+            "start": 54.4,
+            "end": 58.4,
+            "text": " 1 and 1 is the answer which we have to output or return."
+        },
+        {
+            "start": 58.4,
+            "end": 62.4,
+            "text": " So this is the function that we have to complete so from here we will return one value."
+        },
+        {
+            "start": 62.4,
+            "end": 68.4,
+            "text": " If we analyze two more nodes then the distance between them or the difference will be"
+        },
+        {
+            "start": 68.4,
+            "end": 70.4,
+            "text": " always more than 1 in this tree."
+        },
+        {
+            "start": 70.4,
+            "end": 73.4,
+            "text": " Now in this way we can solve the problem for a BST."
+        },
+        {
+            "start": 73.4,
+            "end": 78.4,
+            "text": " Now whenever we talk about a binary search tree there are specific properties of BST which"
+        },
+        {
+            "start": 78.4,
+            "end": 80.4,
+            "text": " always help us in any of the BST questions."
+        },
+        {
+            "start": 81.4,
+            "end": 87.4,
+            "text": " The biggest property of BST is that the binary search tree nodes have a particular sequence."
+        },
+        {
+            "start": 87.4,
+            "end": 95.4,
+            "text": " That means if they are arranged in a sorted sequence then we can never find a sorted sequence."
+        },
+        {
+            "start": 95.4,
+            "end": 101.4,
+            "text": " For example if we arrange all these nodes in a sorted sequence then first we will have"
+        },
+        {
+            "start": 101.4,
+            "end": 110.4,
+            "text": " 42 then 52, 62, 82, 83 and 88 so in this way all our values will come."
+        },
+        {
+            "start": 110.4,
+            "end": 117.4,
+            "text": " Now if we have a sorted number collection then from those values the minimum difference"
+        },
+        {
+            "start": 117.4,
+            "end": 121.4,
+            "text": " is very easy in fact that is a linear time complexity problem."
+        },
+        {
+            "start": 121.4,
+            "end": 127.4,
+            "text": " Why? Because if we have to take the minimum difference in these numbers then we can compare"
+        },
+        {
+            "start": 127.4,
+            "end": 133.4,
+            "text": " with previous ones because we know that if we have to take the minimum difference in 62 then"
+        },
+        {
+            "start": 133.4,
+            "end": 136.4,
+            "text": " 52 or 82 will be in between."
+        },
+        {
+            "start": 136.4,
+            "end": 142.4,
+            "text": " It will never be in 42 because any way 52 is more than 62 compared to 42."
+        },
+        {
+            "start": 142.4,
+            "end": 148.4,
+            "text": " So the minimum difference is when we try to take the difference in two numbers and here"
+        },
+        {
+            "start": 148.4,
+            "end": 151.4,
+            "text": " our sorted sequence can help us a lot."
+        },
+        {
+            "start": 151.4,
+            "end": 155.4,
+            "text": " So basically what we can do is logically we will take the difference in 52 and 42 then"
+        },
+        {
+            "start": 155.4,
+            "end": 164.4,
+            "text": " we will take the difference in 62 and 82 and 83 and 83 and 83 and 83."
+        },
+        {
+            "start": 164.4,
+            "end": 169.4,
+            "text": " So all these differences will come to us which means the minimum difference is going to be equal to 1."
+        },
+        {
+            "start": 169.4,
+            "end": 175.4,
+            "text": " And this is the exact approach we will calculate in the minimum distance in the BST."
+        },
+        {
+            "start": 175.4,
+            "end": 181.4,
+            "text": " Now for the next problem we will find out in the BST nodes that we can arrange in a sorted order"
+        },
+        {
+            "start": 181.4,
+            "end": 184.4,
+            "text": " and we can get the minimum difference in linear time complexity."
+        },
+        {
+            "start": 184.4,
+            "end": 187.4,
+            "text": " But how exactly do we get the sorted order in a BST?"
+        },
+        {
+            "start": 187.4,
+            "end": 189.4,
+            "text": " Its answer is also very simple."
+        },
+        {
+            "start": 189.4,
+            "end": 193.4,
+            "text": " We already studied all these order traversals in BST."
+        },
+        {
+            "start": 193.4,
+            "end": 198.4,
+            "text": " In this lecture series we have studied that in order traversal BST we do whatever we do."
+        },
+        {
+            "start": 198.4,
+            "end": 203.4,
+            "text": " So we always traverse the notes in the sorted order."
+        },
+        {
+            "start": 203.4,
+            "end": 207.4,
+            "text": " In order traversal means that first we traverse our left subtree."
+        },
+        {
+            "start": 207.4,
+            "end": 213.4,
+            "text": " Then we traverse our root node and then we traverse the entire right subtree."
+        },
+        {
+            "start": 213.4,
+            "end": 217.4,
+            "text": " If we see industry then here we will go left to the left."
+        },
+        {
+            "start": 217.4,
+            "end": 220.4,
+            "text": " So first we will traverse our 42."
+        },
+        {
+            "start": 220.4,
+            "end": 226.4,
+            "text": " Then we will go right to the 52 and then we will go back to the 62 and 83 and 83 and 88."
+        },
+        {
+            "start": 226.4,
+            "end": 230.4,
+            "text": " And in order traversal we return this sorted sequence."
+        },
+        {
+            "start": 230.4,
+            "end": 236.4,
+            "text": " So to solve our problem we can simply do our BST in order to traverse in fashion."
+        },
+        {
+            "start": 236.4,
+            "end": 242.4,
+            "text": " So we know that when we reach the start of BST we will have sorted sequence."
+        },
+        {
+            "start": 242.4,
+            "end": 245.4,
+            "text": " Now we have to solve the important thing to solve this problem."
+        },
+        {
+            "start": 245.4,
+            "end": 249.4,
+            "text": " That is how we always track our previous value."
+        },
+        {
+            "start": 249.4,
+            "end": 257.4,
+            "text": " For example if we reach the 52 then we should know that the previous value in order was 42."
+        },
+        {
+            "start": 257.4,
+            "end": 264.4,
+            "text": " If we reach the 62 then we should know that the previous value in order was 52."
+        },
+        {
+            "start": 264.4,
+            "end": 270.4,
+            "text": " If we reach the 83 then we should know that the previous value was 82."
+        },
+        {
+            "start": 270.4,
+            "end": 273.4,
+            "text": " So in order to do this we have to travel the three."
+        },
+        {
+            "start": 273.4,
+            "end": 280.4,
+            "text": " But also we have to track the previous value to track the previous node which was visited in the in order sequence."
+        },
+        {
+            "start": 280.4,
+            "end": 281.4,
+            "text": " So what can we do?"
+        },
+        {
+            "start": 281.4,
+            "end": 285.4,
+            "text": " Let us try and do the dry run of the approach that we are talking about."
+        },
+        {
+            "start": 285.4,
+            "end": 290.4,
+            "text": " What can we do? We can create a global point in which we will point the initial null value."
+        },
+        {
+            "start": 290.4,
+            "end": 297.4,
+            "text": " So we will start with the previous node with the null value and start traversing the previous node with the null value in order sequence."
+        },
+        {
+            "start": 297.4,
+            "end": 306.4,
+            "text": " We will start with 83 but before 83 we have to travel the left sub tree which means we are going to go to 62 to travel the 62."
+        },
+        {
+            "start": 306.4,
+            "end": 311.4,
+            "text": " Before we travel the 42 left sub tree we will do 42 to traverse."
+        },
+        {
+            "start": 311.4,
+            "end": 319.4,
+            "text": " When we are traversing 42 we have to eat the null value which means we don't have any previous 42 to small value."
+        },
+        {
+            "start": 319.4,
+            "end": 320.4,
+            "text": " We can calculate the difference."
+        },
+        {
+            "start": 320.4,
+            "end": 326.4,
+            "text": " If we go to root level we will update our previous node to root value."
+        },
+        {
+            "start": 326.4,
+            "end": 331.4,
+            "text": " Next time when we move to 42 to 52 then we have to track 42."
+        },
+        {
+            "start": 331.4,
+            "end": 334.4,
+            "text": " So here we will store the 42 value in the previous node."
+        },
+        {
+            "start": 334.4,
+            "end": 340.4,
+            "text": " So we will store the value as 42 and then we are going to move on to 52."
+        },
+        {
+            "start": 340.4,
+            "end": 344.4,
+            "text": " When we come to 52 we will travel to 52 left so we will travel to root."
+        },
+        {
+            "start": 345.4,
+            "end": 350.4,
+            "text": " If we have to take the current difference for 52 then we will compare it with the previous value."
+        },
+        {
+            "start": 350.4,
+            "end": 354.4,
+            "text": " So 52 and 42 will be the current difference."
+        },
+        {
+            "start": 354.4,
+            "end": 355.4,
+            "text": " That will be equal to 10."
+        },
+        {
+            "start": 355.4,
+            "end": 358.4,
+            "text": " So 52 is the current difference on our node."
+        },
+        {
+            "start": 358.4,
+            "end": 363.4,
+            "text": " This is not the final answer but this is the current difference of this particular node."
+        },
+        {
+            "start": 363.4,
+            "end": 366.4,
+            "text": " This value is going to be equal to 10."
+        },
+        {
+            "start": 366.4,
+            "end": 369.4,
+            "text": " After that we will update our previous node with the root value."
+        },
+        {
+            "start": 369.4,
+            "end": 372.4,
+            "text": " So 42 will be the current difference."
+        },
+        {
+            "start": 372.4,
+            "end": 376.4,
+            "text": " That will be 52 and we will track the current difference."
+        },
+        {
+            "start": 376.4,
+            "end": 378.4,
+            "text": " Now we will go to 62."
+        },
+        {
+            "start": 378.4,
+            "end": 381.4,
+            "text": " Now we have traversed the left sub tree."
+        },
+        {
+            "start": 381.4,
+            "end": 384.4,
+            "text": " So we will not have any answer from the left sub tree."
+        },
+        {
+            "start": 384.4,
+            "end": 387.4,
+            "text": " We don't have to worry about the answer of all the answers."
+        },
+        {
+            "start": 387.4,
+            "end": 395.4,
+            "text": " If we have 42 then we will get the answer in the case of 42."
+        },
+        {
+            "start": 395.4,
+            "end": 401.4,
+            "text": " So here when we are coming to 62 then we will also have to do the final answer of the two."
+        },
+        {
+            "start": 401.4,
+            "end": 404.4,
+            "text": " We will also return the left sub tree."
+        },
+        {
+            "start": 404.4,
+            "end": 406.4,
+            "text": " The one in this case is going to be the same as the 10."
+        },
+        {
+            "start": 406.4,
+            "end": 410.4,
+            "text": " So 62 has a difference from the left sub tree which is 10."
+        },
+        {
+            "start": 410.4,
+            "end": 412.4,
+            "text": " Now 62 will be the current difference."
+        },
+        {
+            "start": 412.4,
+            "end": 417.4,
+            "text": " The 62 and 52 will be the difference which is also equal to 10."
+        },
+        {
+            "start": 417.4,
+            "end": 421.4,
+            "text": " And for the next iteration we will update it to 62."
+        },
+        {
+            "start": 421.4,
+            "end": 423.4,
+            "text": " And then we will travel to our right sub tree."
+        },
+        {
+            "start": 423.4,
+            "end": 426.4,
+            "text": " So here the current difference will be taken out."
+        },
+        {
+            "start": 426.4,
+            "end": 429.4,
+            "text": " 82 and 62 is equal to 20."
+        },
+        {
+            "start": 429.4,
+            "end": 431.4,
+            "text": " So we have stored it."
+        },
+        {
+            "start": 431.4,
+            "end": 435.4,
+            "text": " We will track the back and come here."
+        },
+        {
+            "start": 435.4,
+            "end": 438.4,
+            "text": " So 62 has a difference from the left sub tree."
+        },
+        {
+            "start": 438.4,
+            "end": 441.4,
+            "text": " The right sub tree is 20 and the difference is the same."
+        },
+        {
+            "start": 441.4,
+            "end": 443.4,
+            "text": " What will 62 do?"
+        },
+        {
+            "start": 443.4,
+            "end": 444.4,
+            "text": " The minimum of these three will be the minimum."
+        },
+        {
+            "start": 444.4,
+            "end": 446.4,
+            "text": " Because we have to return the minimum distance."
+        },
+        {
+            "start": 446.4,
+            "end": 449.4,
+            "text": " It will return the upper level which is equal to 10."
+        },
+        {
+            "start": 449.4,
+            "end": 451.4,
+            "text": " We will come back and come back."
+        },
+        {
+            "start": 451.4,
+            "end": 454.4,
+            "text": " When we come on the route, the route has traversed the left sub tree."
+        },
+        {
+            "start": 454.4,
+            "end": 456.4,
+            "text": " We have to do 83."
+        },
+        {
+            "start": 456.4,
+            "end": 457.4,
+            "text": " So what will we do?"
+        },
+        {
+            "start": 457.4,
+            "end": 459.4,
+            "text": " We will calculate the current difference of 83."
+        },
+        {
+            "start": 459.4,
+            "end": 461.4,
+            "text": " And that is going to be 1."
+        },
+        {
+            "start": 461.4,
+            "end": 464.4,
+            "text": " Then we will update the previous value to 83."
+        },
+        {
+            "start": 464.4,
+            "end": 466.4,
+            "text": " And we will move on to 88."
+        },
+        {
+            "start": 466.4,
+            "end": 470.4,
+            "text": " If we calculate the current difference, which is going to be equal to 5."
+        },
+        {
+            "start": 470.4,
+            "end": 472.4,
+            "text": " We will update the previous one to 88."
+        },
+        {
+            "start": 472.4,
+            "end": 474.4,
+            "text": " And we will come back and come here."
+        },
+        {
+            "start": 474.4,
+            "end": 476.4,
+            "text": " So all the notes are mentioned."
+        },
+        {
+            "start": 476.4,
+            "end": 478.4,
+            "text": " The minimum difference is equal to 1."
+        },
+        {
+            "start": 478.4,
+            "end": 480.4,
+            "text": " We will finally return."
+        },
+        {
+            "start": 480.4,
+            "end": 483.4,
+            "text": " And we have to calculate the distance of our route using previous."
+        },
+        {
+            "start": 483.4,
+            "end": 488.4,
+            "text": " We will get the left sub with recursion and the right sub with recursion."
+        },
+        {
+            "start": 488.4,
+            "end": 491.4,
+            "text": " Now how do we write the pseudo code for this entire logic?"
+        },
+        {
+            "start": 491.4,
+            "end": 495.4,
+            "text": " To write the pseudo code, first we will create a global pointer."
+        },
+        {
+            "start": 495.4,
+            "end": 496.4,
+            "text": " Three node star."
+        },
+        {
+            "start": 496.4,
+            "end": 500.4,
+            "text": " We will do previous and we will initialize the value with null value."
+        },
+        {
+            "start": 500.4,
+            "end": 503.4,
+            "text": " And we have a function."
+        },
+        {
+            "start": 503.4,
+            "end": 508.4,
+            "text": " Let's call it minimum distance function, which is available in our route node."
+        },
+        {
+            "start": 508.4,
+            "end": 512.4,
+            "text": " Now we have to reverse the entire function in this order."
+        },
+        {
+            "start": 512.4,
+            "end": 518.4,
+            "text": " Which means if our route node exists left, left is not equal to null."
+        },
+        {
+            "start": 518.4,
+            "end": 522.4,
+            "text": " In fact, I am just going to write if the root node exists left."
+        },
+        {
+            "start": 522.4,
+            "end": 528.4,
+            "text": " In that case, we will call the minimum distance function with root left."
+        },
+        {
+            "start": 528.4,
+            "end": 531.4,
+            "text": " And from here, we have a value return of the left."
+        },
+        {
+            "start": 531.4,
+            "end": 534.4,
+            "text": " The entire left sub will reverse."
+        },
+        {
+            "start": 534.4,
+            "end": 536.4,
+            "text": " We will return the answer."
+        },
+        {
+            "start": 536.4,
+            "end": 540.4,
+            "text": " For example, we will get the answer from left to the right."
+        },
+        {
+            "start": 540.4,
+            "end": 542.4,
+            "text": " And we will get the answer from the right."
+        },
+        {
+            "start": 542.4,
+            "end": 546.4,
+            "text": " So we can create an answer variable, which we can initialize with infinity."
+        },
+        {
+            "start": 546.4,
+            "end": 548.4,
+            "text": " Because we want the minimum value."
+        },
+        {
+            "start": 548.4,
+            "end": 550.4,
+            "text": " The initialization will be the maximum value."
+        },
+        {
+            "start": 550.4,
+            "end": 553.4,
+            "text": " So we will initialize the infinity."
+        },
+        {
+            "start": 553.4,
+            "end": 555.4,
+            "text": " We will initialize the int max."
+        },
+        {
+            "start": 555.4,
+            "end": 560.4,
+            "text": " And here we will compare the answer to minimum of answer."
+        },
+        {
+            "start": 560.4,
+            "end": 565.4,
+            "text": " And the answer from left to the right is the return of the difference."
+        },
+        {
+            "start": 565.4,
+            "end": 570.4,
+            "text": " So this is the first step in an audit reversal, which is to reverse the left sub tree."
+        },
+        {
+            "start": 570.4,
+            "end": 573.4,
+            "text": " After that, we have to work all the root levels."
+        },
+        {
+            "start": 573.4,
+            "end": 577.4,
+            "text": " We have to calculate the distance for our root."
+        },
+        {
+            "start": 577.4,
+            "end": 580.4,
+            "text": " So we will get the previous value from the root."
+        },
+        {
+            "start": 580.4,
+            "end": 582.4,
+            "text": " So we can check the next step."
+        },
+        {
+            "start": 582.4,
+            "end": 585.4,
+            "text": " If the previous value is not equal to null,"
+        },
+        {
+            "start": 585.4,
+            "end": 590.4,
+            "text": " then the answer will be minimum of answer."
+        },
+        {
+            "start": 590.4,
+            "end": 595.4,
+            "text": " And the value of our root will be minus the previous value."
+        },
+        {
+            "start": 595.4,
+            "end": 598.4,
+            "text": " So we will minus the previous rate of root from the previous rate."
+        },
+        {
+            "start": 598.4,
+            "end": 601.4,
+            "text": " And this overall value will always be a positive value."
+        },
+        {
+            "start": 601.4,
+            "end": 603.4,
+            "text": " Because it is a BST."
+        },
+        {
+            "start": 603.4,
+            "end": 606.4,
+            "text": " The previous sub tree will always be the same."
+        },
+        {
+            "start": 606.4,
+            "end": 610.4,
+            "text": " So the value of root will always be the same."
+        },
+        {
+            "start": 610.4,
+            "end": 612.4,
+            "text": " Hence we are always going to get a positive value."
+        },
+        {
+            "start": 612.4,
+            "end": 614.4,
+            "text": " Let us minimize this once."
+        },
+        {
+            "start": 614.4,
+            "end": 616.4,
+            "text": " Let us resize this."
+        },
+        {
+            "start": 616.4,
+            "end": 621.4,
+            "text": " So this is the first step in an audit."
+        },
+        {
+            "start": 621.4,
+            "end": 624.4,
+            "text": " After that, we will go to the right side."
+        },
+        {
+            "start": 624.4,
+            "end": 627.4,
+            "text": " So we have to reverse the left sub tree and remove the root."
+        },
+        {
+            "start": 627.4,
+            "end": 630.4,
+            "text": " And then we will go to the right side."
+        },
+        {
+            "start": 630.4,
+            "end": 633.4,
+            "text": " Before we go to the right, we have to update the previous one."
+        },
+        {
+            "start": 633.4,
+            "end": 637.4,
+            "text": " So we will update the previous one and then we will do the root."
+        },
+        {
+            "start": 637.4,
+            "end": 640.4,
+            "text": " And then we will repeat the same thing for the right sub tree."
+        },
+        {
+            "start": 640.4,
+            "end": 644.4,
+            "text": " So if we have a right sub tree for root,"
+        },
+        {
+            "start": 644.4,
+            "end": 649.4,
+            "text": " then in this case, we will calculate the value of our right sub tree."
+        },
+        {
+            "start": 649.4,
+            "end": 654.4,
+            "text": " By calling minimum distance and passing root,"
+        },
+        {
+            "start": 654.4,
+            "end": 656.4,
+            "text": " right there."
+        },
+        {
+            "start": 656.4,
+            "end": 659.4,
+            "text": " And then we will compare the answer to the right sub tree."
+        },
+        {
+            "start": 659.4,
+            "end": 662.4,
+            "text": " Minimum is equal to answer."
+        },
+        {
+            "start": 662.4,
+            "end": 666.4,
+            "text": " And the value of our right sub tree is the value."
+        },
+        {
+            "start": 666.4,
+            "end": 668.4,
+            "text": " This one is the root part."
+        },
+        {
+            "start": 668.4,
+            "end": 672.4,
+            "text": " And this is the part where we perform the third step in order."
+        },
+        {
+            "start": 672.4,
+            "end": 674.4,
+            "text": " Which is traversing the right sub tree."
+        },
+        {
+            "start": 674.4,
+            "end": 677.4,
+            "text": " So in this way, whatever our final answer value will be,"
+        },
+        {
+            "start": 677.4,
+            "end": 679.4,
+            "text": " we can finally return it."
+        },
+        {
+            "start": 679.4,
+            "end": 684.4,
+            "text": " From here, we simply have to add a return answer statement."
+        },
+        {
+            "start": 684.4,
+            "end": 686.4,
+            "text": " And a base case is to add."
+        },
+        {
+            "start": 686.4,
+            "end": 689.4,
+            "text": " The base case is always required in the tree's recursion."
+        },
+        {
+            "start": 689.4,
+            "end": 691.4,
+            "text": " The base case will be here."
+        },
+        {
+            "start": 691.4,
+            "end": 694.4,
+            "text": " If we get a base, which is equal to 0,"
+        },
+        {
+            "start": 694.4,
+            "end": 697.4,
+            "text": " in this case, what will be the minimum distance?"
+        },
+        {
+            "start": 697.4,
+            "end": 699.4,
+            "text": " There is no minimum distance that can exist."
+        },
+        {
+            "start": 699.4,
+            "end": 700.4,
+            "text": " So what we will do?"
+        },
+        {
+            "start": 700.4,
+            "end": 701.4,
+            "text": " Infinity."
+        },
+        {
+            "start": 701.4,
+            "end": 702.4,
+            "text": " That is integer max value."
+        },
+        {
+            "start": 702.4,
+            "end": 704.4,
+            "text": " We will return it."
+        },
+        {
+            "start": 704.4,
+            "end": 708.4,
+            "text": " So we have to return the int max value in that case."
+        },
+        {
+            "start": 708.4,
+            "end": 714.4,
+            "text": " So this is how we solve the problem of finding out the minimum distance between two nodes in the BST."
+        },
+        {
+            "start": 714.4,
+            "end": 717.4,
+            "text": " And if you notice, we have not done anything extra."
+        },
+        {
+            "start": 717.4,
+            "end": 719.4,
+            "text": " We have just performed an audit reversal."
+        },
+        {
+            "start": 719.4,
+            "end": 721.4,
+            "text": " So our time complexity will be there."
+        },
+        {
+            "start": 721.4,
+            "end": 723.4,
+            "text": " That will be the time complexity of an audit reversal."
+        },
+        {
+            "start": 723.4,
+            "end": 726.4,
+            "text": " That means, we are doing a part of the entire tree's node every time we get a node."
+        },
+        {
+            "start": 726.4,
+            "end": 729.4,
+            "text": " So if we have n nodes, then our time complexity will be there."
+        },
+        {
+            "start": 729.4,
+            "end": 733.4,
+            "text": " Now let us convert the pseudo code into C plus a score."
+        },
+        {
+            "start": 733.4,
+            "end": 736.4,
+            "text": " So for C plus a score, this is the function that we have to complete."
+        },
+        {
+            "start": 736.4,
+            "end": 742.4,
+            "text": " So before that, we will make a node pointer,"
+        },
+        {
+            "start": 742.4,
+            "end": 744.4,
+            "text": " which will store the previous value."
+        },
+        {
+            "start": 744.4,
+            "end": 747.4,
+            "text": " And we will initialize it with 0."
+        },
+        {
+            "start": 747.4,
+            "end": 749.4,
+            "text": " So first of all, we will write a base case."
+        },
+        {
+            "start": 750.4,
+            "end": 756.4,
+            "text": " If the root is equal to 0, then in that case, we know that we want to return the integer max value."
+        },
+        {
+            "start": 756.4,
+            "end": 761.4,
+            "text": " And we can create an answer variable, which we will also initialize with int max."
+        },
+        {
+            "start": 761.4,
+            "end": 767.4,
+            "text": " So first of all, if the root exists, then we are going to traverse the left sub tree."
+        },
+        {
+            "start": 767.4,
+            "end": 770.4,
+            "text": " We can also write the condition as not equal to 0."
+        },
+        {
+            "start": 770.4,
+            "end": 776.4,
+            "text": " So here, the left minimum will come to us and this left minimum will be an integer value."
+        },
+        {
+            "start": 776.4,
+            "end": 781.4,
+            "text": " So when we call the minimum difference in BST function for root,"
+        },
+        {
+            "start": 781.4,
+            "end": 786.4,
+            "text": " and then we will compare the answer to the answer,"
+        },
+        {
+            "start": 786.4,
+            "end": 789.4,
+            "text": " to our left minimum."
+        },
+        {
+            "start": 790.4,
+            "end": 793.4,
+            "text": " Similarly, we will calculate the minimum of our current."
+        },
+        {
+            "start": 793.4,
+            "end": 796.4,
+            "text": " So if previous is not equal to 0,"
+        },
+        {
+            "start": 796.4,
+            "end": 804.4,
+            "text": " then in this case, we will calculate the minimum of our current minimum as a minimum answer."
+        },
+        {
+            "start": 804.4,
+            "end": 810.4,
+            "text": " We will calculate the current minimum as a root value minus previous value."
+        },
+        {
+            "start": 810.4,
+            "end": 814.4,
+            "text": " And we will go and update our previous to root."
+        },
+        {
+            "start": 814.4,
+            "end": 818.4,
+            "text": " After that, we have to write the same work for our root."
+        },
+        {
+            "start": 818.4,
+            "end": 822.4,
+            "text": " So here, the root will come to us and we will have the same thing here."
+        },
+        {
+            "start": 822.4,
+            "end": 826.4,
+            "text": " This will be now right minimum and right minimum."
+        },
+        {
+            "start": 826.4,
+            "end": 829.4,
+            "text": " Finally, we will return the answer to our answer."
+        },
+        {
+            "start": 829.4,
+            "end": 833.4,
+            "text": " So this is the overall logic, which is based on our question."
+        },
+        {
+            "start": 833.4,
+            "end": 837.4,
+            "text": " Let us now run the code and submit it."
+        },
+        {
+            "start": 837.4,
+            "end": 843.4,
+            "text": " So this is how we successfully solve the problem of finding the minimum distance between any two nodes of the BST."
+        },
+        {
+            "start": 843.4,
+            "end": 846.4,
+            "text": " So if you have successfully completed the lecture, then you can market in us down in the comments."
+        },
+        {
+            "start": 846.4,
+            "end": 849.4,
+            "text": " This case, I also share your DSC progress with me on Twitter,"
+        },
+        {
+            "start": 849.4,
+            "end": 851.4,
+            "text": " just calling up your description box and then we will get it."
+        },
+        {
+            "start": 851.4,
+            "end": 855.4,
+            "text": " Today, we will have a lecture on the till then keep learning and keep exploring."
+        }
+    ]
+}

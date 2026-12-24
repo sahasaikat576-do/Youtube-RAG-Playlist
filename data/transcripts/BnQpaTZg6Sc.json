@@ -1,0 +1,1683 @@
+{
+    "video_id": "BnQpaTZg6Sc",
+    "title": "Topological Sorting using Kahn's Algorithm | Graph  - DSA Lecture 121",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to learn about one more interesting DSC concept which is topological sorting using KANZ algorithm. Now if we want to question DSC who is a salesman then it will be available in the playlist also there is a list for a company wise DSC sheet in the description box. So with the start we are going to cover topological sorting using KANZ algorithm which we will use for DFS. Already topological sorting we have covered topological sorting how we do DFS, we have covered the DSC series as well. Plus we have covered topological sorting with two questions, core schedule one core schedule two as well as our series. Today we are going to learn how to perform KANZ algorithm for some sort of sorting. Now what exactly is topological sorting? Topological sorting is when we try to produce a linear sequence for a cycle of A, where we are trying to satisfy all the dependency conditions. Basically we have a directed A cycle graph which we can imagine in every edge in this way. This is a directed edge which is used and used in this way. For this V node this is the node which is going to be a dependency. Which means that we have to travel U code first and then we will be able to reach V value node. So in this way all the edges of dependency conditions satisfy us. In this way we can travel the entire graph in this way. That is the sequence of travel. We call it topological sorted sequence. And we try to find out the same sequence. Today we try to find out the KANZ algorithm. Now we are going to discuss for this particular graph. First of all let's see what is a directed A cycle graph because only for DACs we can take the topological sequence. So yes this graph has all the edge directed and plus this graph has no cycle exists. Which means this is a directed A cycle graph which means that for this graph topological sorting exists. The KANZ algorithm has a basic logic for topological sorting. That is the indegree logic. For each node we calculate their indegree values and we sort the topological sorting. What does indegree mean? What does indegree mean? That every node will be indegree. The number of incoming edges to the node. That is if we calculate incoming edges for a node. If this node is A and this is A by B by C by C. So how many incoming edges are there on this node? So this node will be indegree of 2k. So we have indegree and we have out degree. Out degree means outgoing edges. In degree means incoming edges to a node. So here we are going to focus on indegree. So in the KANZ algorithm we will perform the first step which is to calculate indegree of all nodes. We will calculate all nodes for this degree. If we take this node for example then there is no incoming edge. So this node will be indegree. So this node will be indegree. So there is no incoming edge. So this node will be indegree. So these are two incoming edges. So this node will be indegree and 1k is also indegree and 2k is too. So this node will be indegree of 2k. So in the first step we calculate all the nodes. Now in this node we will push the index for the zero indegree nodes in our Q. Now zero in degree is not a single node. Let's suppose this is node 1 which has only outgoing edges and not incoming. It means that this node can be in the starting of the topological sorting. We have to take out the sequence in topological sorting, where we have already traveled the dependencies and then we travel the next nodes. If we travel the first node because 1 is the indigree, which means that in topological sorted sequence, those nodes will be the indigree. Because they can be traversed by the dependency. So, these nodes will basically become our starting point for our BFS. Or we can also say that for our topological sorting, our starting point will become our starting point. So, if we take out the sorted order of this graph, then we can start from the fourth or the fifth. So, we can start from another node from the topological sorting. So, these nodes are starting in the starting, we will push them into the queue as the source node. So, here in topological sorting, we can come to the fourth or the fifth. And this is the second step. The third step is that we run our BFS loop. What is the BFS loop? The BFS loop is running until our queue size is empty. While our queue dot size is greater than zero or until our queue is empty. So, we will do this by popping our values. If we have a queue, then we have to insert the nodes in the starting point, and we have to insert the nodes in the fifth and the node in the starting point. This is our queue. Because these are all the nodes that are indigree. So, the queue value is the current node that we are going to pop up. So, we will pop the node in the fourth and we will add the answer. If this is the answer value, then we can add the fourth. After that, we have popped the queue from the fourth. We will do 4 of the neighbors. We will decrease the indigree by 1. That means, the 4 of the neighbors, the 4 of the neighbors, the 2 neighbors. We will decrease the indigree by 1. So, if the indigree is 2, then we will convert it to 1. What is the logic of this? Basically, we will do all the neighbors for all the neighbors of the current node. We will do all the neighbors' indigree by minus minus. The logic of this is that if we have already traversed the 4, we have already visited the 4 in the result. If the 4 is already visited, then all the neighbors who are able to visit them, that is, for those neighbors, the indigree condition is the same. The condition of the dependency is already satisfied. So, if there are 2 dependencies of 0, then we have already visited 1 dependency. That means, we only have 1 dependency, which we have to satisfy, which we have to fulfill the condition. That means, the 4 condition is already fulfilled, there is another node condition left, and that node is this 5 node. For 1, we have already fulfilled the 1 condition, that is why we have 1 indigree. So, we have traversed the 4, and we have to traverse the 1. If the 4 is also seen, then for 1, if we will do the indigree, then we only have to visit the 3, so that we can also visit the 1 after that. So, that is why we have to do all the neighbors' indigree, minus, minus, and then we have to do the indigree, which is the neighbor's indigree. So, if the neighbor's indigree is the one who is the neighbor, then we will also push the Q inside the neighbor's. So, basically, here, what we will do, we will convert 2 to 1, we will convert 2 to 1, now, we have no neighbor's indigree. So, in that case, what we have to do, we will pop the value of the 2nd, and we will pop the 5th. And we will add the 5th in our result. Now, what we have to do, we have added the 5th in the result, which is why we have visited the 5th. Now, we will minus all the neighbors' indigree for the 5th. That is, 5th is also a dependency complete. The 2 neighbors' indigree is 2 and 0. The 0th indigree will minus, minus, minus, this will convert 2 to 0. And the 2th indigree will minus, minus, minus, minus, minus, minus, this will also convert 2 to 0. So, now, we can add these 2 neighbors to the 2-RQ. Because now, their indigree is 0. That means, all the dependencies have already visited. So, next time, we will add our Q in the 2-RQ, and 2-RQ will pop the 2-RQ, and the next time, 0. We have popped the 0. Our topological sorting has come in. So, what we have done is, we have visited it in one way. Now, the number of 0s has not existed. So, these 3 nodes have already been added in the topological sorting. After that, we will process the 2-RQ, we will pop the 2-RQ, we will add the 2-RQ in our answer. And for all the neighbors, we will do the 2-RQ in the 2-RQ. The 2-RQ is 1-RQ, and for that, we will do the 3-RQ in the 2-RQ. And then, because the 3-RQ is 0, we will add it in our Q. Next time, we will pop the 3-RQ, and we will add the 3-RQ in our topological sorting order. And we will process the 3-RQ in the 3-RQ. The 3-RQ is 1-RQ, and for that, we will do the 3-RQ in the 2-RQ. So, the 1-RQ will be the 1-RQ in the 2-RQ. So, we will pop the 3-RQ in the 2-RQ. So, we will do the 3-RQ in the 2-RQ. So, this is the final topological sorted order that we are going to get. And this is a valid topological order. So, this is the basic logic, which we write on our topological sorting. So, let us convert this entire overall logic into pseudo-code. And after the pseudo-code, we will convert it into actual c-plus code. So, our first step is to actually calculate the indigree of all the nodes. Now, we will assume that for each node U, the neighbors of all the neighbors, we have a list of all the neighbors. Basically, this is basically our adjacency list. The adjacency list is in the graph, so we are using this graph. In which we have the form of the graph, the adjacency list is in the form of each U. So, for each of the neighbors, we have the list of all the neighbors in the form of list of U. If you have implemented a graph in some other way, then we can write down the loops of the implementation. Otherwise, this is the basic implementation, which is the most popular implementation of graph. So, first of all, the step is to actually calculate the indigree. To calculate the indigree, we will create a vector of integer values, which we will say indigree. And we will initialize all the vertices like this. That is, we will store all the vertices of the indigree value, we will initialize it with zero. So, we will store the indigree of all the vertices, one, two, three, four and five. In the beginning, all the values of the entire indigree will be zero. We will create a loop for integer or in fact for U is equal to zero to V. And for each U, we will traverse its adjacency list. So, for integer V, that is, every neighbor in this list of U, adjacency list, what we are going to do is, where there is V. V means, we are using U to the edge of a V, so we will plus the V's indigree. I hope I am not getting to understand, indigree is the incoming node. So, for U, all the neighbors will be a incoming node, so they will plus and plus the indigree. Which means, we will do this in degree of V plus and plus. So, in every node, the indigree will be calculated, for zero, the indigree will be 2, for one, for indigree, for two, for one, for three, for one, for four, for zero, for five, for zero. Now, comes the second step. Second step is, the node of the node is the indigree, so we can do this in degree of V plus and plus the indigree. So, we can do this in a loop for I equals zero to V. If the indigree of I is equal to zero, in this case, we will push the indigree in the queue, and we will push the indigree in the queue. So, if we have Q, then Q is the indigree in the queue, so we will push the indigree in the queue, for four and five, for the starting nodes. Then comes the third and the most important step. These two steps, we will minimize this a little bit. Let us resize this a bit. Now, comes the third step, which is actually, we are going to run our loop. We will run our VFS loop until Q size is greater than zero, and we will pop up our current node. Then, for the current node, we will minus the indigree and we will push the indigree in the queue, and we will push the indigree in the queue, and we will run a loop here until Q dot size is greater than zero, then our current node will be Q, because the value on the front will pop up, and then all the neighbors of current will run for the loop. How will the neighbors run for the loop? We will run in this form. So, all the neighbors V of the current node, that is, the adjacency list of current, we will do this indigree of V minus minus minus, and if this value, means, indigree of V value, if zero equals, in this case, we will push the indigree in the queue, because we will push the V value node in the queue. So, this is going to be the while loop, which we will follow. In this while loop, after popping the current node, we will add the result, so, we can make a result, we can create a result, which we can push back, as part of the answer. So, in this way, at the end of this while loop, we have all the topological sorted order, where we can print the result, and we can run it, and print it. So, this is the overall logic, overall pseudo code of computing topological sorted order, using Khan's algorithm, using the indigree logic. Now, we will notice a thing here, generally, whenever we use BFS or DFS, we use a visited matrix, to actually track the node, and we have not visited it, because we have a directed A cycle graph, which does not exist in any cycle. So, in this case, we do not need to use a visited, and if we have a directed A cycle graph, in this case, we have a valid result, which will be calculated in the end. But, if we have to perform the same Khan's algorithm, we have to perform a normal graph, where we do not know, whether we have a cycle in the graph, which is a normal playing graph, which can be sorted in any way, but we do not know it. In that case, we do not need to use visited, because we are only pushing a node in the queue, when the indigree becomes zero. And, any node is indigree only once, which means, we are going to visit each node once, and there are going to be no cycles, which will be in the code. If we do not know, that our directed A cycle graph is, then we can check in the last, if the result is size, that is, in topological sorting, the nodes are added in the node. If that size is equal to V, in that case, the graph that was directed A cycle graph, or if we do not exist in the graph, there is no cycle in the graph, which is not calculated in the topological sorting. So, if we already know, then we have a valid result in the result. If we do not know, then we can check in the last, if the result is valid, that is, the graph had cycles already did not have cycles. So, let's convert this entire logic into C pluses code. So, C pluses code, in this graph, which we already created, this is this add edge function, and in this, the directed edges we used, and this topological sorting function, which we have to complete. We have already calculated the graph, and we have called this topological sorted function for this graph. So, in this function, we are going to write the whole logic. In this function, first of all, we create a result vector, which we will store the values of the whole. Plus, let's complete the first step. The first step is basically to calculate indegree. So, for that, we create a vector of integer value. Indegree, which we initialize our total number of vertices, with zero. We will go to the loop for integer u equals zero, u less than v, u plus plus. For each u, we will go to the list of its adjacency, we will go to the loop for all the neighbors. And in degree of v, we will go to the plus plus. So, this is the first step. In the second step, we will add zero indegree values nodes to our q. So, first of all, we will create a queue of integer. This will be the queue. And loop will be on the indegree vector, i less than v, i plus plus. If indegree of i is equal to zero, in that case, we will simply push the value of i into the queue. Then comes the third part, which is actually to perform the BFS. In which we are going to do something, we will go to a loop until the queue size is greater than zero. First of all, we will start our current node, because we will pop the node from front to start. Plus, we will push the result in this node, and then we will reduce all the neighbors' indegree. So, for all the v, in adjacency, list of current node, we will do this degree of v minus minus. And if the indegree value of v becomes equal to zero, in that case, we will push the neighbor into the queue. So, this will be our while loop complete. And at the end, we will print our result. So, this is the result part. We will print the result, and insert the result inside the result. We will set all the values with some space. And at the end, we will set the C out. End of line. Here, because we have taken an example of this graph, which is already a valid A cyclic graph, i.e. a directed A cyclic graph, a DAG. So, in that case, we will know the result will exist. If we do not know the result, in that case, we will set the condition of the result. If the result dot size is equal to v, in that case, the valid result will exist. And in the case of the else, the valid result will not exist. So, that is something which we have discussed about logic. But because our valid graph, we will run our loop from this way. So, this is the overall logic, which we call Carnz algorithm, to actually calculate the topological sorted order. Let's save it and run our code. So, we have this order here, and if we compare it to the dry range, which we have done, we have 450231. We have the same order here, as our answer. If we talk about the time complexity of this code, if we have done all the nodes of our normal, and we have done the same, which we have done in the simple BFIs. So, our time complexity is the big of v plus eqq, where we are visiting all of the nodes in our graph once. So, this is the time complexity for our Carnz algorithm. So, in this way, we perform our graph on topological sorting, using Carnz algorithm. Now, in this case, I would also recommend you to watch the DFS code for Carnz algorithm, because it is also very helpful, when we are solving our questions. And finally, if you have successfully completed today's lecture, you can mark it in the down in the comments. Also share your progress with me on Twitter, which will be in the description box below. Today, we will talk about the next lecture, in which we will learn and keep practicing.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.08,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to learn about"
+        },
+        {
+            "start": 8.08,
+            "end": 12.32,
+            "text": " one more interesting DSC concept which is topological sorting using KANZ algorithm."
+        },
+        {
+            "start": 12.32,
+            "end": 16.72,
+            "text": " Now if we want to question DSC who is a salesman then it will be available in the playlist"
+        },
+        {
+            "start": 16.72,
+            "end": 19.96,
+            "text": " also there is a list for a company wise DSC sheet in the description box."
+        },
+        {
+            "start": 19.96,
+            "end": 26.16,
+            "text": " So with the start we are going to cover topological sorting using KANZ algorithm which we will use"
+        },
+        {
+            "start": 26.16,
+            "end": 32.16,
+            "text": " for DFS. Already topological sorting we have covered topological sorting how we do DFS,"
+        },
+        {
+            "start": 32.16,
+            "end": 36.16,
+            "text": " we have covered the DSC series as well. Plus we have covered topological sorting with two questions,"
+        },
+        {
+            "start": 36.16,
+            "end": 42.16,
+            "text": " core schedule one core schedule two as well as our series. Today we are going to learn how to"
+        },
+        {
+            "start": 42.16,
+            "end": 48.16,
+            "text": " perform KANZ algorithm for some sort of sorting. Now what exactly is topological sorting?"
+        },
+        {
+            "start": 48.16,
+            "end": 55.16,
+            "text": " Topological sorting is when we try to produce a linear sequence for a cycle of A,"
+        },
+        {
+            "start": 55.16,
+            "end": 60.559999999999995,
+            "text": " where we are trying to satisfy all the dependency conditions. Basically we have a"
+        },
+        {
+            "start": 60.559999999999995,
+            "end": 66.16,
+            "text": " directed A cycle graph which we can imagine in every edge in this way. This is a directed edge"
+        },
+        {
+            "start": 66.16,
+            "end": 72.16,
+            "text": " which is used and used in this way. For this V node this is the node which is going to be a dependency."
+        },
+        {
+            "start": 72.16,
+            "end": 77.16,
+            "text": " Which means that we have to travel U code first and then we will be able to reach V value node."
+        },
+        {
+            "start": 77.16,
+            "end": 81.16,
+            "text": " So in this way all the edges of dependency conditions satisfy us."
+        },
+        {
+            "start": 81.16,
+            "end": 86.16,
+            "text": " In this way we can travel the entire graph in this way. That is the sequence of travel."
+        },
+        {
+            "start": 86.16,
+            "end": 92.16,
+            "text": " We call it topological sorted sequence. And we try to find out the same sequence."
+        },
+        {
+            "start": 92.16,
+            "end": 98.16,
+            "text": " Today we try to find out the KANZ algorithm. Now we are going to discuss for this particular graph."
+        },
+        {
+            "start": 98.16,
+            "end": 103.16,
+            "text": " First of all let's see what is a directed A cycle graph because only for DACs we can take the topological"
+        },
+        {
+            "start": 103.16,
+            "end": 109.16,
+            "text": " sequence. So yes this graph has all the edge directed and plus this graph has no cycle"
+        },
+        {
+            "start": 109.16,
+            "end": 113.16,
+            "text": " exists. Which means this is a directed A cycle graph which means that for this graph"
+        },
+        {
+            "start": 113.16,
+            "end": 119.16,
+            "text": " topological sorting exists. The KANZ algorithm has a basic logic for topological sorting."
+        },
+        {
+            "start": 119.16,
+            "end": 126.16,
+            "text": " That is the indegree logic. For each node we calculate their indegree values and"
+        },
+        {
+            "start": 126.16,
+            "end": 129.16,
+            "text": " we sort the topological sorting. What does indegree mean?"
+        },
+        {
+            "start": 129.16,
+            "end": 139.16,
+            "text": " What does indegree mean? That every node will be indegree. The number of incoming edges to the node."
+        },
+        {
+            "start": 139.16,
+            "end": 149.16,
+            "text": " That is if we calculate incoming edges for a node. If this node is A and this is A by B by C by C."
+        },
+        {
+            "start": 149.16,
+            "end": 155.16,
+            "text": " So how many incoming edges are there on this node? So this node will be indegree of 2k."
+        },
+        {
+            "start": 155.16,
+            "end": 163.16,
+            "text": " So we have indegree and we have out degree. Out degree means outgoing edges. In degree means incoming edges to a node."
+        },
+        {
+            "start": 163.16,
+            "end": 172.16,
+            "text": " So here we are going to focus on indegree. So in the KANZ algorithm we will perform the first step which is to calculate indegree of all nodes."
+        },
+        {
+            "start": 172.16,
+            "end": 178.16,
+            "text": " We will calculate all nodes for this degree. If we take this node for example then there is no incoming edge."
+        },
+        {
+            "start": 178.16,
+            "end": 183.16,
+            "text": " So this node will be indegree. So this node will be indegree. So there is no incoming edge."
+        },
+        {
+            "start": 183.16,
+            "end": 194.16,
+            "text": " So this node will be indegree. So these are two incoming edges. So this node will be indegree and 1k is also indegree and 2k is too."
+        },
+        {
+            "start": 194.16,
+            "end": 202.16,
+            "text": " So this node will be indegree of 2k. So in the first step we calculate all the nodes."
+        },
+        {
+            "start": 202.16,
+            "end": 209.16,
+            "text": " Now in this node we will push the index for the zero indegree nodes in our Q."
+        },
+        {
+            "start": 209.16,
+            "end": 216.16,
+            "text": " Now zero in degree is not a single node."
+        },
+        {
+            "start": 216.16,
+            "end": 223.16,
+            "text": " Let's suppose this is node 1 which has only outgoing edges and not incoming."
+        },
+        {
+            "start": 223.16,
+            "end": 229.16,
+            "text": " It means that this node can be in the starting of the topological sorting."
+        },
+        {
+            "start": 229.16,
+            "end": 236.16,
+            "text": " We have to take out the sequence in topological sorting, where we have already traveled the dependencies and then we travel the next nodes."
+        },
+        {
+            "start": 236.16,
+            "end": 252.16,
+            "text": " If we travel the first node because 1 is the indigree, which means that in topological sorted sequence, those nodes will be the indigree."
+        },
+        {
+            "start": 252.16,
+            "end": 255.16,
+            "text": " Because they can be traversed by the dependency."
+        },
+        {
+            "start": 255.16,
+            "end": 262.15999999999997,
+            "text": " So, these nodes will basically become our starting point for our BFS."
+        },
+        {
+            "start": 262.15999999999997,
+            "end": 266.15999999999997,
+            "text": " Or we can also say that for our topological sorting, our starting point will become our starting point."
+        },
+        {
+            "start": 266.15999999999997,
+            "end": 273.15999999999997,
+            "text": " So, if we take out the sorted order of this graph, then we can start from the fourth or the fifth."
+        },
+        {
+            "start": 273.15999999999997,
+            "end": 276.15999999999997,
+            "text": " So, we can start from another node from the topological sorting."
+        },
+        {
+            "start": 276.16,
+            "end": 281.16,
+            "text": " So, these nodes are starting in the starting, we will push them into the queue as the source node."
+        },
+        {
+            "start": 281.16,
+            "end": 285.16,
+            "text": " So, here in topological sorting, we can come to the fourth or the fifth."
+        },
+        {
+            "start": 285.16,
+            "end": 289.16,
+            "text": " And this is the second step."
+        },
+        {
+            "start": 289.16,
+            "end": 293.16,
+            "text": " The third step is that we run our BFS loop."
+        },
+        {
+            "start": 293.16,
+            "end": 294.16,
+            "text": " What is the BFS loop?"
+        },
+        {
+            "start": 294.16,
+            "end": 297.16,
+            "text": " The BFS loop is running until our queue size is empty."
+        },
+        {
+            "start": 297.16,
+            "end": 302.16,
+            "text": " While our queue dot size is greater than zero or until our queue is empty."
+        },
+        {
+            "start": 302.16,
+            "end": 305.16,
+            "text": " So, we will do this by popping our values."
+        },
+        {
+            "start": 305.16,
+            "end": 311.16,
+            "text": " If we have a queue, then we have to insert the nodes in the starting point,"
+        },
+        {
+            "start": 311.16,
+            "end": 314.16,
+            "text": " and we have to insert the nodes in the fifth and the node in the starting point."
+        },
+        {
+            "start": 314.16,
+            "end": 315.16,
+            "text": " This is our queue."
+        },
+        {
+            "start": 315.16,
+            "end": 318.16,
+            "text": " Because these are all the nodes that are indigree."
+        },
+        {
+            "start": 318.16,
+            "end": 323.16,
+            "text": " So, the queue value is the current node that we are going to pop up."
+        },
+        {
+            "start": 323.16,
+            "end": 327.16,
+            "text": " So, we will pop the node in the fourth and we will add the answer."
+        },
+        {
+            "start": 327.16,
+            "end": 330.16,
+            "text": " If this is the answer value, then we can add the fourth."
+        },
+        {
+            "start": 330.16,
+            "end": 333.16,
+            "text": " After that, we have popped the queue from the fourth."
+        },
+        {
+            "start": 333.16,
+            "end": 335.16,
+            "text": " We will do 4 of the neighbors."
+        },
+        {
+            "start": 335.16,
+            "end": 338.16,
+            "text": " We will decrease the indigree by 1."
+        },
+        {
+            "start": 338.16,
+            "end": 342.16,
+            "text": " That means, the 4 of the neighbors, the 4 of the neighbors, the 2 neighbors."
+        },
+        {
+            "start": 342.16,
+            "end": 344.16,
+            "text": " We will decrease the indigree by 1."
+        },
+        {
+            "start": 344.16,
+            "end": 347.16,
+            "text": " So, if the indigree is 2, then we will convert it to 1."
+        },
+        {
+            "start": 347.16,
+            "end": 348.16,
+            "text": " What is the logic of this?"
+        },
+        {
+            "start": 348.16,
+            "end": 355.16,
+            "text": " Basically, we will do all the neighbors for all the neighbors of the current node."
+        },
+        {
+            "start": 355.16,
+            "end": 359.16,
+            "text": " We will do all the neighbors' indigree by minus minus."
+        },
+        {
+            "start": 359.16,
+            "end": 362.16,
+            "text": " The logic of this is that if we have already traversed the 4,"
+        },
+        {
+            "start": 362.16,
+            "end": 365.16,
+            "text": " we have already visited the 4 in the result."
+        },
+        {
+            "start": 365.16,
+            "end": 370.16,
+            "text": " If the 4 is already visited, then all the neighbors who are able to visit them,"
+        },
+        {
+            "start": 370.16,
+            "end": 375.16,
+            "text": " that is, for those neighbors, the indigree condition is the same."
+        },
+        {
+            "start": 375.16,
+            "end": 378.16,
+            "text": " The condition of the dependency is already satisfied."
+        },
+        {
+            "start": 378.16,
+            "end": 383.16,
+            "text": " So, if there are 2 dependencies of 0, then we have already visited 1 dependency."
+        },
+        {
+            "start": 383.16,
+            "end": 387.16,
+            "text": " That means, we only have 1 dependency, which we have to satisfy,"
+        },
+        {
+            "start": 387.16,
+            "end": 389.16,
+            "text": " which we have to fulfill the condition."
+        },
+        {
+            "start": 389.16,
+            "end": 391.16,
+            "text": " That means, the 4 condition is already fulfilled,"
+        },
+        {
+            "start": 391.16,
+            "end": 396.16,
+            "text": " there is another node condition left, and that node is this 5 node."
+        },
+        {
+            "start": 396.16,
+            "end": 399.16,
+            "text": " For 1, we have already fulfilled the 1 condition,"
+        },
+        {
+            "start": 399.16,
+            "end": 401.16,
+            "text": " that is why we have 1 indigree."
+        },
+        {
+            "start": 401.16,
+            "end": 404.16,
+            "text": " So, we have traversed the 4, and we have to traverse the 1."
+        },
+        {
+            "start": 404.16,
+            "end": 407.16,
+            "text": " If the 4 is also seen, then for 1, if we will do the indigree,"
+        },
+        {
+            "start": 407.16,
+            "end": 412.16,
+            "text": " then we only have to visit the 3, so that we can also visit the 1 after that."
+        },
+        {
+            "start": 413.16,
+            "end": 416.16,
+            "text": " So, that is why we have to do all the neighbors' indigree,"
+        },
+        {
+            "start": 416.16,
+            "end": 420.16,
+            "text": " minus, minus, and then we have to do the indigree,"
+        },
+        {
+            "start": 420.16,
+            "end": 422.16,
+            "text": " which is the neighbor's indigree."
+        },
+        {
+            "start": 422.16,
+            "end": 425.16,
+            "text": " So, if the neighbor's indigree is the one who is the neighbor,"
+        },
+        {
+            "start": 425.16,
+            "end": 428.16,
+            "text": " then we will also push the Q inside the neighbor's."
+        },
+        {
+            "start": 428.16,
+            "end": 431.16,
+            "text": " So, basically, here, what we will do,"
+        },
+        {
+            "start": 431.16,
+            "end": 435.16,
+            "text": " we will convert 2 to 1, we will convert 2 to 1,"
+        },
+        {
+            "start": 435.16,
+            "end": 437.16,
+            "text": " now, we have no neighbor's indigree."
+        },
+        {
+            "start": 437.16,
+            "end": 440.16,
+            "text": " So, in that case, what we have to do, we will pop the value of the 2nd,"
+        },
+        {
+            "start": 440.16,
+            "end": 442.16,
+            "text": " and we will pop the 5th."
+        },
+        {
+            "start": 442.16,
+            "end": 444.16,
+            "text": " And we will add the 5th in our result."
+        },
+        {
+            "start": 444.16,
+            "end": 447.16,
+            "text": " Now, what we have to do, we have added the 5th in the result,"
+        },
+        {
+            "start": 447.16,
+            "end": 449.16,
+            "text": " which is why we have visited the 5th."
+        },
+        {
+            "start": 449.16,
+            "end": 452.16,
+            "text": " Now, we will minus all the neighbors' indigree for the 5th."
+        },
+        {
+            "start": 452.16,
+            "end": 455.16,
+            "text": " That is, 5th is also a dependency complete."
+        },
+        {
+            "start": 455.16,
+            "end": 457.16,
+            "text": " The 2 neighbors' indigree is 2 and 0."
+        },
+        {
+            "start": 457.16,
+            "end": 461.16,
+            "text": " The 0th indigree will minus, minus, minus, this will convert 2 to 0."
+        },
+        {
+            "start": 461.16,
+            "end": 464.16,
+            "text": " And the 2th indigree will minus, minus, minus, minus, minus, minus, this will also convert 2 to 0."
+        },
+        {
+            "start": 464.16,
+            "end": 468.16,
+            "text": " So, now, we can add these 2 neighbors to the 2-RQ."
+        },
+        {
+            "start": 468.16,
+            "end": 470.16,
+            "text": " Because now, their indigree is 0."
+        },
+        {
+            "start": 470.16,
+            "end": 473.16,
+            "text": " That means, all the dependencies have already visited."
+        },
+        {
+            "start": 473.16,
+            "end": 475.16,
+            "text": " So, next time, we will add our Q in the 2-RQ,"
+        },
+        {
+            "start": 475.16,
+            "end": 479.16,
+            "text": " and 2-RQ will pop the 2-RQ, and the next time, 0."
+        },
+        {
+            "start": 479.16,
+            "end": 480.16,
+            "text": " We have popped the 0."
+        },
+        {
+            "start": 480.16,
+            "end": 482.16,
+            "text": " Our topological sorting has come in."
+        },
+        {
+            "start": 482.16,
+            "end": 485.16,
+            "text": " So, what we have done is, we have visited it in one way."
+        },
+        {
+            "start": 485.16,
+            "end": 487.16,
+            "text": " Now, the number of 0s has not existed."
+        },
+        {
+            "start": 487.16,
+            "end": 490.16,
+            "text": " So, these 3 nodes have already been added in the topological sorting."
+        },
+        {
+            "start": 490.16,
+            "end": 492.16,
+            "text": " After that, we will process the 2-RQ,"
+        },
+        {
+            "start": 492.16,
+            "end": 495.16,
+            "text": " we will pop the 2-RQ, we will add the 2-RQ in our answer."
+        },
+        {
+            "start": 495.16,
+            "end": 498.16,
+            "text": " And for all the neighbors, we will do the 2-RQ in the 2-RQ."
+        },
+        {
+            "start": 498.16,
+            "end": 502.16,
+            "text": " The 2-RQ is 1-RQ, and for that, we will do the 3-RQ in the 2-RQ."
+        },
+        {
+            "start": 502.16,
+            "end": 506.16,
+            "text": " And then, because the 3-RQ is 0, we will add it in our Q."
+        },
+        {
+            "start": 506.16,
+            "end": 508.16,
+            "text": " Next time, we will pop the 3-RQ,"
+        },
+        {
+            "start": 508.16,
+            "end": 511.16,
+            "text": " and we will add the 3-RQ in our topological sorting order."
+        },
+        {
+            "start": 511.16,
+            "end": 513.1600000000001,
+            "text": " And we will process the 3-RQ in the 3-RQ."
+        },
+        {
+            "start": 513.1600000000001,
+            "end": 517.1600000000001,
+            "text": " The 3-RQ is 1-RQ, and for that, we will do the 3-RQ in the 2-RQ."
+        },
+        {
+            "start": 517.1600000000001,
+            "end": 521.1600000000001,
+            "text": " So, the 1-RQ will be the 1-RQ in the 2-RQ."
+        },
+        {
+            "start": 521.16,
+            "end": 524.16,
+            "text": " So, we will pop the 3-RQ in the 2-RQ."
+        },
+        {
+            "start": 524.16,
+            "end": 527.16,
+            "text": " So, we will do the 3-RQ in the 2-RQ."
+        },
+        {
+            "start": 527.16,
+            "end": 530.16,
+            "text": " So, this is the final topological sorted order that we are going to get."
+        },
+        {
+            "start": 530.16,
+            "end": 532.16,
+            "text": " And this is a valid topological order."
+        },
+        {
+            "start": 532.16,
+            "end": 536.16,
+            "text": " So, this is the basic logic, which we write on our topological sorting."
+        },
+        {
+            "start": 536.16,
+            "end": 540.16,
+            "text": " So, let us convert this entire overall logic into pseudo-code."
+        },
+        {
+            "start": 540.16,
+            "end": 543.16,
+            "text": " And after the pseudo-code, we will convert it into actual c-plus code."
+        },
+        {
+            "start": 543.16,
+            "end": 547.16,
+            "text": " So, our first step is to actually calculate the indigree of all the nodes."
+        },
+        {
+            "start": 547.16,
+            "end": 550.16,
+            "text": " Now, we will assume that for each node U,"
+        },
+        {
+            "start": 550.16,
+            "end": 552.16,
+            "text": " the neighbors of all the neighbors,"
+        },
+        {
+            "start": 552.16,
+            "end": 555.16,
+            "text": " we have a list of all the neighbors."
+        },
+        {
+            "start": 555.16,
+            "end": 558.16,
+            "text": " Basically, this is basically our adjacency list."
+        },
+        {
+            "start": 558.16,
+            "end": 562.16,
+            "text": " The adjacency list is in the graph, so we are using this graph."
+        },
+        {
+            "start": 562.16,
+            "end": 566.16,
+            "text": " In which we have the form of the graph, the adjacency list is in the form of each U."
+        },
+        {
+            "start": 566.16,
+            "end": 570.16,
+            "text": " So, for each of the neighbors, we have the list of all the neighbors in the form of list of U."
+        },
+        {
+            "start": 570.16,
+            "end": 572.16,
+            "text": " If you have implemented a graph in some other way,"
+        },
+        {
+            "start": 572.16,
+            "end": 575.16,
+            "text": " then we can write down the loops of the implementation."
+        },
+        {
+            "start": 575.16,
+            "end": 580.16,
+            "text": " Otherwise, this is the basic implementation, which is the most popular implementation of graph."
+        },
+        {
+            "start": 580.16,
+            "end": 583.16,
+            "text": " So, first of all, the step is to actually calculate the indigree."
+        },
+        {
+            "start": 583.16,
+            "end": 587.16,
+            "text": " To calculate the indigree, we will create a vector of integer values,"
+        },
+        {
+            "start": 587.16,
+            "end": 589.16,
+            "text": " which we will say indigree."
+        },
+        {
+            "start": 589.16,
+            "end": 592.16,
+            "text": " And we will initialize all the vertices like this."
+        },
+        {
+            "start": 592.16,
+            "end": 595.16,
+            "text": " That is, we will store all the vertices of the indigree value,"
+        },
+        {
+            "start": 595.16,
+            "end": 597.16,
+            "text": " we will initialize it with zero."
+        },
+        {
+            "start": 597.16,
+            "end": 602.16,
+            "text": " So, we will store the indigree of all the vertices, one, two, three, four and five."
+        },
+        {
+            "start": 602.16,
+            "end": 605.16,
+            "text": " In the beginning, all the values of the entire indigree will be zero."
+        },
+        {
+            "start": 605.16,
+            "end": 612.16,
+            "text": " We will create a loop for integer or in fact for U is equal to zero to V."
+        },
+        {
+            "start": 612.16,
+            "end": 616.16,
+            "text": " And for each U, we will traverse its adjacency list."
+        },
+        {
+            "start": 616.16,
+            "end": 621.16,
+            "text": " So, for integer V, that is, every neighbor in this list of U, adjacency list,"
+        },
+        {
+            "start": 621.16,
+            "end": 624.16,
+            "text": " what we are going to do is, where there is V."
+        },
+        {
+            "start": 624.16,
+            "end": 628.16,
+            "text": " V means, we are using U to the edge of a V,"
+        },
+        {
+            "start": 628.16,
+            "end": 631.16,
+            "text": " so we will plus the V's indigree."
+        },
+        {
+            "start": 631.16,
+            "end": 635.16,
+            "text": " I hope I am not getting to understand, indigree is the incoming node."
+        },
+        {
+            "start": 635.16,
+            "end": 638.16,
+            "text": " So, for U, all the neighbors will be a incoming node,"
+        },
+        {
+            "start": 638.16,
+            "end": 640.16,
+            "text": " so they will plus and plus the indigree."
+        },
+        {
+            "start": 640.16,
+            "end": 644.16,
+            "text": " Which means, we will do this in degree of V plus and plus."
+        },
+        {
+            "start": 644.16,
+            "end": 647.16,
+            "text": " So, in every node, the indigree will be calculated,"
+        },
+        {
+            "start": 647.16,
+            "end": 652.16,
+            "text": " for zero, the indigree will be 2, for one, for indigree, for two, for one, for three, for one,"
+        },
+        {
+            "start": 652.16,
+            "end": 655.16,
+            "text": " for four, for zero, for five, for zero."
+        },
+        {
+            "start": 655.16,
+            "end": 656.16,
+            "text": " Now, comes the second step."
+        },
+        {
+            "start": 656.16,
+            "end": 658.16,
+            "text": " Second step is, the node of the node is the indigree,"
+        },
+        {
+            "start": 658.16,
+            "end": 661.16,
+            "text": " so we can do this in degree of V plus and plus the indigree."
+        },
+        {
+            "start": 661.16,
+            "end": 664.16,
+            "text": " So, we can do this in a loop for I equals zero to V."
+        },
+        {
+            "start": 664.16,
+            "end": 669.16,
+            "text": " If the indigree of I is equal to zero,"
+        },
+        {
+            "start": 669.16,
+            "end": 673.16,
+            "text": " in this case, we will push the indigree in the queue,"
+        },
+        {
+            "start": 673.16,
+            "end": 675.16,
+            "text": " and we will push the indigree in the queue."
+        },
+        {
+            "start": 675.16,
+            "end": 679.16,
+            "text": " So, if we have Q, then Q is the indigree in the queue,"
+        },
+        {
+            "start": 679.16,
+            "end": 683.16,
+            "text": " so we will push the indigree in the queue, for four and five, for the starting nodes."
+        },
+        {
+            "start": 683.16,
+            "end": 685.16,
+            "text": " Then comes the third and the most important step."
+        },
+        {
+            "start": 686.16,
+            "end": 689.16,
+            "text": " These two steps, we will minimize this a little bit."
+        },
+        {
+            "start": 689.16,
+            "end": 691.16,
+            "text": " Let us resize this a bit."
+        },
+        {
+            "start": 691.16,
+            "end": 695.16,
+            "text": " Now, comes the third step, which is actually, we are going to run our loop."
+        },
+        {
+            "start": 695.16,
+            "end": 699.16,
+            "text": " We will run our VFS loop until Q size is greater than zero,"
+        },
+        {
+            "start": 699.16,
+            "end": 702.16,
+            "text": " and we will pop up our current node."
+        },
+        {
+            "start": 702.16,
+            "end": 706.16,
+            "text": " Then, for the current node, we will minus the indigree and we will push the indigree in the queue,"
+        },
+        {
+            "start": 706.16,
+            "end": 708.16,
+            "text": " and we will push the indigree in the queue,"
+        },
+        {
+            "start": 708.16,
+            "end": 715.16,
+            "text": " and we will run a loop here until Q dot size is greater than zero,"
+        },
+        {
+            "start": 715.16,
+            "end": 718.16,
+            "text": " then our current node will be Q,"
+        },
+        {
+            "start": 718.16,
+            "end": 721.16,
+            "text": " because the value on the front will pop up,"
+        },
+        {
+            "start": 721.16,
+            "end": 725.16,
+            "text": " and then all the neighbors of current will run for the loop."
+        },
+        {
+            "start": 725.16,
+            "end": 727.16,
+            "text": " How will the neighbors run for the loop?"
+        },
+        {
+            "start": 727.16,
+            "end": 728.16,
+            "text": " We will run in this form."
+        },
+        {
+            "start": 728.16,
+            "end": 732.16,
+            "text": " So, all the neighbors V of the current node,"
+        },
+        {
+            "start": 732.16,
+            "end": 734.16,
+            "text": " that is, the adjacency list of current,"
+        },
+        {
+            "start": 735.16,
+            "end": 738.16,
+            "text": " we will do this indigree of V minus minus minus,"
+        },
+        {
+            "start": 738.16,
+            "end": 742.16,
+            "text": " and if this value, means, indigree of V value,"
+        },
+        {
+            "start": 742.16,
+            "end": 744.16,
+            "text": " if zero equals,"
+        },
+        {
+            "start": 744.16,
+            "end": 747.16,
+            "text": " in this case, we will push the indigree in the queue,"
+        },
+        {
+            "start": 747.16,
+            "end": 749.16,
+            "text": " because we will push the V value node in the queue."
+        },
+        {
+            "start": 749.16,
+            "end": 753.16,
+            "text": " So, this is going to be the while loop, which we will follow."
+        },
+        {
+            "start": 753.16,
+            "end": 756.16,
+            "text": " In this while loop, after popping the current node,"
+        },
+        {
+            "start": 756.16,
+            "end": 758.16,
+            "text": " we will add the result,"
+        },
+        {
+            "start": 758.16,
+            "end": 761.16,
+            "text": " so, we can make a result, we can create a result,"
+        },
+        {
+            "start": 761.16,
+            "end": 764.16,
+            "text": " which we can push back,"
+        },
+        {
+            "start": 764.16,
+            "end": 767.16,
+            "text": " as part of the answer."
+        },
+        {
+            "start": 767.16,
+            "end": 769.16,
+            "text": " So, in this way, at the end of this while loop,"
+        },
+        {
+            "start": 769.16,
+            "end": 772.16,
+            "text": " we have all the topological sorted order,"
+        },
+        {
+            "start": 772.16,
+            "end": 774.16,
+            "text": " where we can print the result,"
+        },
+        {
+            "start": 774.16,
+            "end": 776.16,
+            "text": " and we can run it,"
+        },
+        {
+            "start": 776.16,
+            "end": 777.16,
+            "text": " and print it."
+        },
+        {
+            "start": 777.16,
+            "end": 778.16,
+            "text": " So, this is the overall logic,"
+        },
+        {
+            "start": 778.16,
+            "end": 781.16,
+            "text": " overall pseudo code of computing topological sorted order,"
+        },
+        {
+            "start": 781.16,
+            "end": 783.16,
+            "text": " using Khan's algorithm, using the indigree logic."
+        },
+        {
+            "start": 783.16,
+            "end": 785.16,
+            "text": " Now, we will notice a thing here,"
+        },
+        {
+            "start": 785.16,
+            "end": 787.16,
+            "text": " generally, whenever we use BFS or DFS,"
+        },
+        {
+            "start": 788.16,
+            "end": 790.16,
+            "text": " we use a visited matrix,"
+        },
+        {
+            "start": 790.16,
+            "end": 792.16,
+            "text": " to actually track the node,"
+        },
+        {
+            "start": 792.16,
+            "end": 794.16,
+            "text": " and we have not visited it,"
+        },
+        {
+            "start": 794.16,
+            "end": 797.16,
+            "text": " because we have a directed A cycle graph,"
+        },
+        {
+            "start": 797.16,
+            "end": 799.16,
+            "text": " which does not exist in any cycle."
+        },
+        {
+            "start": 799.16,
+            "end": 801.16,
+            "text": " So, in this case, we do not need to use a visited,"
+        },
+        {
+            "start": 801.16,
+            "end": 803.16,
+            "text": " and if we have a directed A cycle graph,"
+        },
+        {
+            "start": 803.16,
+            "end": 805.16,
+            "text": " in this case, we have a valid result,"
+        },
+        {
+            "start": 805.16,
+            "end": 807.16,
+            "text": " which will be calculated in the end."
+        },
+        {
+            "start": 807.16,
+            "end": 809.16,
+            "text": " But, if we have to perform the same Khan's algorithm,"
+        },
+        {
+            "start": 809.16,
+            "end": 811.16,
+            "text": " we have to perform a normal graph,"
+        },
+        {
+            "start": 811.16,
+            "end": 813.16,
+            "text": " where we do not know,"
+        },
+        {
+            "start": 813.16,
+            "end": 815.16,
+            "text": " whether we have a cycle in the graph,"
+        },
+        {
+            "start": 815.16,
+            "end": 816.16,
+            "text": " which is a normal playing graph,"
+        },
+        {
+            "start": 816.16,
+            "end": 818.16,
+            "text": " which can be sorted in any way,"
+        },
+        {
+            "start": 818.16,
+            "end": 820.16,
+            "text": " but we do not know it."
+        },
+        {
+            "start": 820.16,
+            "end": 822.16,
+            "text": " In that case, we do not need to use visited,"
+        },
+        {
+            "start": 822.16,
+            "end": 826.16,
+            "text": " because we are only pushing a node in the queue,"
+        },
+        {
+            "start": 826.16,
+            "end": 828.16,
+            "text": " when the indigree becomes zero."
+        },
+        {
+            "start": 828.16,
+            "end": 830.16,
+            "text": " And, any node is indigree only once,"
+        },
+        {
+            "start": 830.16,
+            "end": 834.16,
+            "text": " which means, we are going to visit each node once,"
+        },
+        {
+            "start": 834.16,
+            "end": 836.16,
+            "text": " and there are going to be no cycles,"
+        },
+        {
+            "start": 836.16,
+            "end": 838.16,
+            "text": " which will be in the code."
+        },
+        {
+            "start": 838.16,
+            "end": 839.16,
+            "text": " If we do not know,"
+        },
+        {
+            "start": 839.16,
+            "end": 841.16,
+            "text": " that our directed A cycle graph is,"
+        },
+        {
+            "start": 841.16,
+            "end": 843.16,
+            "text": " then we can check in the last,"
+        },
+        {
+            "start": 843.16,
+            "end": 845.16,
+            "text": " if the result is size,"
+        },
+        {
+            "start": 845.16,
+            "end": 847.16,
+            "text": " that is, in topological sorting,"
+        },
+        {
+            "start": 847.16,
+            "end": 849.16,
+            "text": " the nodes are added in the node."
+        },
+        {
+            "start": 849.16,
+            "end": 851.16,
+            "text": " If that size is equal to V,"
+        },
+        {
+            "start": 851.16,
+            "end": 854.16,
+            "text": " in that case, the graph that was directed A cycle graph,"
+        },
+        {
+            "start": 854.16,
+            "end": 856.16,
+            "text": " or if we do not exist in the graph,"
+        },
+        {
+            "start": 856.16,
+            "end": 858.16,
+            "text": " there is no cycle in the graph,"
+        },
+        {
+            "start": 858.16,
+            "end": 860.16,
+            "text": " which is not calculated in the topological sorting."
+        },
+        {
+            "start": 860.16,
+            "end": 862.16,
+            "text": " So, if we already know,"
+        },
+        {
+            "start": 862.16,
+            "end": 865.16,
+            "text": " then we have a valid result in the result."
+        },
+        {
+            "start": 865.16,
+            "end": 866.16,
+            "text": " If we do not know,"
+        },
+        {
+            "start": 866.16,
+            "end": 867.16,
+            "text": " then we can check in the last,"
+        },
+        {
+            "start": 867.16,
+            "end": 869.16,
+            "text": " if the result is valid,"
+        },
+        {
+            "start": 869.16,
+            "end": 872.16,
+            "text": " that is, the graph had cycles already did not have cycles."
+        },
+        {
+            "start": 872.16,
+            "end": 875.16,
+            "text": " So, let's convert this entire logic into C pluses code."
+        },
+        {
+            "start": 875.16,
+            "end": 877.16,
+            "text": " So, C pluses code, in this graph,"
+        },
+        {
+            "start": 877.16,
+            "end": 878.16,
+            "text": " which we already created,"
+        },
+        {
+            "start": 878.16,
+            "end": 880.16,
+            "text": " this is this add edge function,"
+        },
+        {
+            "start": 880.16,
+            "end": 882.16,
+            "text": " and in this, the directed edges we used,"
+        },
+        {
+            "start": 882.16,
+            "end": 884.16,
+            "text": " and this topological sorting function,"
+        },
+        {
+            "start": 884.16,
+            "end": 886.16,
+            "text": " which we have to complete."
+        },
+        {
+            "start": 886.16,
+            "end": 889.16,
+            "text": " We have already calculated the graph,"
+        },
+        {
+            "start": 889.16,
+            "end": 892.16,
+            "text": " and we have called this topological sorted function for this graph."
+        },
+        {
+            "start": 892.16,
+            "end": 895.16,
+            "text": " So, in this function, we are going to write the whole logic."
+        },
+        {
+            "start": 895.16,
+            "end": 896.16,
+            "text": " In this function,"
+        },
+        {
+            "start": 896.16,
+            "end": 900.16,
+            "text": " first of all, we create a result vector,"
+        },
+        {
+            "start": 900.16,
+            "end": 903.16,
+            "text": " which we will store the values of the whole."
+        },
+        {
+            "start": 903.16,
+            "end": 905.16,
+            "text": " Plus, let's complete the first step."
+        },
+        {
+            "start": 905.16,
+            "end": 912.16,
+            "text": " The first step is basically to calculate indegree."
+        },
+        {
+            "start": 912.16,
+            "end": 916.16,
+            "text": " So, for that, we create a vector of integer value."
+        },
+        {
+            "start": 916.16,
+            "end": 921.16,
+            "text": " Indegree, which we initialize our total number of vertices,"
+        },
+        {
+            "start": 921.16,
+            "end": 923.16,
+            "text": " with zero."
+        },
+        {
+            "start": 923.16,
+            "end": 927.16,
+            "text": " We will go to the loop for integer u equals zero,"
+        },
+        {
+            "start": 927.16,
+            "end": 930.16,
+            "text": " u less than v, u plus plus."
+        },
+        {
+            "start": 930.16,
+            "end": 933.16,
+            "text": " For each u, we will go to the list of its adjacency,"
+        },
+        {
+            "start": 933.16,
+            "end": 936.16,
+            "text": " we will go to the loop for all the neighbors."
+        },
+        {
+            "start": 936.16,
+            "end": 940.16,
+            "text": " And in degree of v, we will go to the plus plus."
+        },
+        {
+            "start": 940.16,
+            "end": 942.16,
+            "text": " So, this is the first step."
+        },
+        {
+            "start": 942.16,
+            "end": 948.16,
+            "text": " In the second step, we will add zero indegree values nodes to our q."
+        },
+        {
+            "start": 948.16,
+            "end": 951.16,
+            "text": " So, first of all, we will create a queue of integer."
+        },
+        {
+            "start": 951.16,
+            "end": 953.16,
+            "text": " This will be the queue."
+        },
+        {
+            "start": 954.16,
+            "end": 958.16,
+            "text": " And loop will be on the indegree vector,"
+        },
+        {
+            "start": 958.16,
+            "end": 961.16,
+            "text": " i less than v, i plus plus."
+        },
+        {
+            "start": 961.16,
+            "end": 966.16,
+            "text": " If indegree of i is equal to zero,"
+        },
+        {
+            "start": 966.16,
+            "end": 970.16,
+            "text": " in that case, we will simply push the value of i into the queue."
+        },
+        {
+            "start": 970.16,
+            "end": 974.16,
+            "text": " Then comes the third part, which is actually to perform the BFS."
+        },
+        {
+            "start": 974.16,
+            "end": 976.16,
+            "text": " In which we are going to do something,"
+        },
+        {
+            "start": 976.16,
+            "end": 980.16,
+            "text": " we will go to a loop until the queue size is greater than zero."
+        },
+        {
+            "start": 980.16,
+            "end": 983.16,
+            "text": " First of all, we will start our current node,"
+        },
+        {
+            "start": 983.16,
+            "end": 986.16,
+            "text": " because we will pop the node from front to start."
+        },
+        {
+            "start": 986.16,
+            "end": 989.16,
+            "text": " Plus, we will push the result in this node,"
+        },
+        {
+            "start": 989.16,
+            "end": 995.16,
+            "text": " and then we will reduce all the neighbors' indegree."
+        },
+        {
+            "start": 995.16,
+            "end": 1001.16,
+            "text": " So, for all the v, in adjacency, list of current node,"
+        },
+        {
+            "start": 1001.16,
+            "end": 1005.16,
+            "text": " we will do this degree of v minus minus."
+        },
+        {
+            "start": 1006.16,
+            "end": 1010.16,
+            "text": " And if the indegree value of v becomes equal to zero,"
+        },
+        {
+            "start": 1010.16,
+            "end": 1014.16,
+            "text": " in that case, we will push the neighbor into the queue."
+        },
+        {
+            "start": 1014.16,
+            "end": 1016.16,
+            "text": " So, this will be our while loop complete."
+        },
+        {
+            "start": 1016.16,
+            "end": 1019.16,
+            "text": " And at the end, we will print our result."
+        },
+        {
+            "start": 1019.16,
+            "end": 1021.16,
+            "text": " So, this is the result part."
+        },
+        {
+            "start": 1021.16,
+            "end": 1023.16,
+            "text": " We will print the result,"
+        },
+        {
+            "start": 1023.16,
+            "end": 1027.1599999999999,
+            "text": " and insert the result inside the result."
+        },
+        {
+            "start": 1027.1599999999999,
+            "end": 1031.1599999999999,
+            "text": " We will set all the values with some space."
+        },
+        {
+            "start": 1032.16,
+            "end": 1035.16,
+            "text": " And at the end, we will set the C out."
+        },
+        {
+            "start": 1037.16,
+            "end": 1038.16,
+            "text": " End of line."
+        },
+        {
+            "start": 1038.16,
+            "end": 1040.16,
+            "text": " Here, because we have taken an example of this graph,"
+        },
+        {
+            "start": 1040.16,
+            "end": 1042.16,
+            "text": " which is already a valid A cyclic graph,"
+        },
+        {
+            "start": 1042.16,
+            "end": 1044.16,
+            "text": " i.e. a directed A cyclic graph, a DAG."
+        },
+        {
+            "start": 1044.16,
+            "end": 1046.16,
+            "text": " So, in that case, we will know the result will exist."
+        },
+        {
+            "start": 1046.16,
+            "end": 1048.16,
+            "text": " If we do not know the result,"
+        },
+        {
+            "start": 1048.16,
+            "end": 1051.16,
+            "text": " in that case, we will set the condition of the result."
+        },
+        {
+            "start": 1051.16,
+            "end": 1054.16,
+            "text": " If the result dot size is equal to v,"
+        },
+        {
+            "start": 1054.16,
+            "end": 1056.16,
+            "text": " in that case, the valid result will exist."
+        },
+        {
+            "start": 1056.16,
+            "end": 1059.16,
+            "text": " And in the case of the else, the valid result will not exist."
+        },
+        {
+            "start": 1060.16,
+            "end": 1062.16,
+            "text": " So, that is something which we have discussed about logic."
+        },
+        {
+            "start": 1062.16,
+            "end": 1066.16,
+            "text": " But because our valid graph, we will run our loop from this way."
+        },
+        {
+            "start": 1066.16,
+            "end": 1069.16,
+            "text": " So, this is the overall logic, which we call Carnz algorithm,"
+        },
+        {
+            "start": 1069.16,
+            "end": 1072.16,
+            "text": " to actually calculate the topological sorted order."
+        },
+        {
+            "start": 1072.16,
+            "end": 1074.16,
+            "text": " Let's save it and run our code."
+        },
+        {
+            "start": 1076.16,
+            "end": 1078.16,
+            "text": " So, we have this order here,"
+        },
+        {
+            "start": 1078.16,
+            "end": 1080.16,
+            "text": " and if we compare it to the dry range,"
+        },
+        {
+            "start": 1080.16,
+            "end": 1081.16,
+            "text": " which we have done,"
+        },
+        {
+            "start": 1081.16,
+            "end": 1083.16,
+            "text": " we have 450231."
+        },
+        {
+            "start": 1083.16,
+            "end": 1085.16,
+            "text": " We have the same order here,"
+        },
+        {
+            "start": 1085.16,
+            "end": 1086.16,
+            "text": " as our answer."
+        },
+        {
+            "start": 1086.16,
+            "end": 1088.16,
+            "text": " If we talk about the time complexity of this code,"
+        },
+        {
+            "start": 1088.16,
+            "end": 1090.16,
+            "text": " if we have done all the nodes of our normal,"
+        },
+        {
+            "start": 1090.16,
+            "end": 1091.16,
+            "text": " and we have done the same,"
+        },
+        {
+            "start": 1091.16,
+            "end": 1093.16,
+            "text": " which we have done in the simple BFIs."
+        },
+        {
+            "start": 1093.16,
+            "end": 1096.16,
+            "text": " So, our time complexity is the big of v plus eqq,"
+        },
+        {
+            "start": 1096.16,
+            "end": 1099.16,
+            "text": " where we are visiting all of the nodes in our graph once."
+        },
+        {
+            "start": 1099.16,
+            "end": 1102.16,
+            "text": " So, this is the time complexity for our Carnz algorithm."
+        },
+        {
+            "start": 1102.16,
+            "end": 1103.16,
+            "text": " So, in this way, we perform our graph"
+        },
+        {
+            "start": 1103.16,
+            "end": 1106.16,
+            "text": " on topological sorting, using Carnz algorithm."
+        },
+        {
+            "start": 1106.16,
+            "end": 1108.16,
+            "text": " Now, in this case, I would also recommend you"
+        },
+        {
+            "start": 1108.16,
+            "end": 1110.16,
+            "text": " to watch the DFS code for Carnz algorithm,"
+        },
+        {
+            "start": 1110.16,
+            "end": 1112.16,
+            "text": " because it is also very helpful,"
+        },
+        {
+            "start": 1112.16,
+            "end": 1114.16,
+            "text": " when we are solving our questions."
+        },
+        {
+            "start": 1114.16,
+            "end": 1117.16,
+            "text": " And finally, if you have successfully completed today's lecture,"
+        },
+        {
+            "start": 1117.16,
+            "end": 1119.16,
+            "text": " you can mark it in the down in the comments."
+        },
+        {
+            "start": 1119.16,
+            "end": 1121.16,
+            "text": " Also share your progress with me on Twitter,"
+        },
+        {
+            "start": 1121.16,
+            "end": 1123.16,
+            "text": " which will be in the description box below."
+        },
+        {
+            "start": 1123.16,
+            "end": 1125.16,
+            "text": " Today, we will talk about the next lecture,"
+        },
+        {
+            "start": 1125.16,
+            "end": 1127.16,
+            "text": " in which we will learn and keep practicing."
+        }
+    ]
+}

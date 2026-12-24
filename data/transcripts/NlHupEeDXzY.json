@@ -1,0 +1,1193 @@
+{
+    "video_id": "NlHupEeDXzY",
+    "title": "Valid Parentheses | Stack | Lecture 67",
+    "language": "hi",
+    "text": " Hi everyone, welcome to the complete DSC series and today we are going to solve one more classical DSC problem which is called valid parenthesis. Now if we want to question some other DSC problem, then we will get the playlist in the available. Also there is a list for a company wise DSC sheet in the description box. To start with the question, this problem is called valid parenthesis which is given to us in our string. Now this is also problem number 20 on lead code which is given to us in this function. Basically the question is given to us in such a string which can exist only six characters in it. So we can use the opening bracket in our string. So we have three types of opening brackets. One is parent, the other is curly braces and the other is square bracket. And the other is the closing bracket. So we can open and close the pairs of the opening pairs which will be given in our string. There is no other character string in it. We have to tell you that in our string whatever we have parenthesis given or whatever brackets are given, is that the pair of valid parenthesis or not. Basically according to the question, the three given conditions are given conditions are that opening bracket must be closed by the same type of bracket. So if our opening bracket is curly braces, then the closing bracket should also be curly braces. So we have to close the pair of the two brackets with the opening bracket and the pair of the two brackets with the square bracket. So this is a valid parenthesis. This is not a valid parenthesis. Second condition is that opening brackets must be closed in the correct order. For example if we have two brackets, for example we have a parenthesis, a square bracket. So this is not the first pair of the parenthesis to be closed in the square bracket. This is an invalid string. In this order, we have to close the same order in our same bracket. Third condition is that every closed bracket has a corresponding opening bracket of the same type. This means that in our string, we have equal number of opening and equal number of closing brackets. For example if we have to exist in our string in this way, we have to exist in three opening brackets. So we have to exist in three closing brackets. This is not a valid string. We have no opening bracket but we have to exist in that bracket. If this situation is in this way, then our string will be in valid string. So basically for a given string, keep in mind in these three conditions. We have to tell that there is no valid parenthesis. So we have to complete a Boolean function. Let us analyze these examples. For example, in our first string, we have parenthesis. Then curly braces. Last, if we have a curly brace, this is the opening, then the first one will be closed. Then our parenthesis will be closed. So this is a valid string. In valid string, the example of this example will be come to us. Because if we have a string from this way, then this curly brace will match with it. But this parenthesis will not match with this square bracket. So this is an invalid string. Similarly, if we look at this string, then our curly braces will match but there is no closing bracket for this opening. So this string will also be our invalid string. So in this way, we have to analyze any string and we have to know if that string is a valid string or an invalid string. For knowing these valid strings, let us try to look at the general logic of things. Let us take a big example of this string, which is where we have a lot of characters. Now this is an example of a valid string. What is the value of the valid string? In it, we will try to identify all the general patterns. Basically, we will always notice in the valid string that in this order, our opening brackets exist. In that reverse order, our closing brackets exist. How? Let us analyze this. If we talk about opening brackets, then first of all, we have parenthesis. Then we have curly braces. Then we have square brackets. Now in this reverse order, in the closing brackets, we will do an unlessenuncle between them, there is another opening bracket. For example, if we talk about closing brackets, then first of all, our square bracket is closing. Then our curly braces are closing. So if we look carefully, then in this order, first we have curly braces and square brackets. So that's the just reverse order from us. Basically, if we have a opening bracket of the square bracket in the last order, then first of all, if we have to come to a closing bracket, then we will have to come to a square bracket. This is the rule that is followed in every valid parenthesis. What is the rule? The last opening bracket, which is also the type parenthesis, first of all, we have to come to a closing bracket. If this rule is followed in the string, then we also form a valid parenthesis. We can see this rule again. For example, here, as we have a square bracket, first of all, we have to come to a closing bracket. Then we have to come to a closing bracket. So immediately, the last opening bracket is the first closing bracket. So that means, we have to come to a valid string. Now, whenever we have a situation in this way, we have to come to a first place where we have to come to a stack data structure. Why stack data structure? Because stack data structure is the first out type of data structure, which is stored in the reverse order of our data. If we store the opening brackets in the order of the reverse order, then we can say that whatever is on our stack top, it will come in the last string and it will come in the same matching closing bracket. We will see the first one. Let's take a look at the example of the first one. Let's suppose we have this given string, which is in each bracket is an individual character. And what we have done? For tracking its characters, we have created the stack. Now, this is our stack. This is a stack of characters, which can create them. First of all, we have come to our first bracket. If we have any opening bracket, then we will push the stack inside. Because we want to check the order of opening brackets. So, first of all, we have parenthesis. So, we pushed the parenthesis into the stack. Then, we have come to our next curly braces and pushed the stack inside. Next, we have a square bracket. We pushed the stack inside. Next, we have a character. This is a closing square bracket. As soon as we have a closing character, we will have a closing bracket. We have to check whether this condition is satisfied. This condition is satisfied. That is, whatever closing character we have, our same opening character should be on the top of our stack. Why should the stack be on the top? Because it is in the same last. The last opening bracket is the first closing bracket. So, if this is closing, then the opening bracket should be on the square. So, what we will simply do? We will match the character and the character. So, definitely this and this character, the pair form of the square brackets. As the pair form is, we will pop it from our stack. Because for this bracket, we have already made a pair that is established. Next, we will go for closing of curly braces. Now, closing of curly braces, we know that we are matching with this curly braces. So, we will pop it from here. And in the next iteration, we will move on to the next character. So, we will know that we have made a pair of these two. After that, as we have another opening character, we will simply push the opening character into our stack. We will update it from the time. Now, we have a closing character. If the closing character is matching with the opening, that is, the stack is matching with the top. So, definitely our match has formed. And from this, we will pop it from here. And update our iterator. So, we have found a pair of these two brackets. Now, we will match this closing with the top. So, we will get another pair from the top. And finally, our iteration will end. In this way, we iterate some valid string. In valid string, this condition will always follow. That is, opening brackets will push the stack inside and with the closing, we will always have a valid match available in those cases. If a situation like this happens when the stack is empty or the valid match is not available, then that situation will exist when our string is in valid parenthesis. Basically, if we want to create a function, let us suppose we created a Boolean function called this valid, which is inside our string. So, first of all, we will create a stack of characters. Let's call this stack ST. Then we will run a loop. For I is equal to 0 to n, that is, we will put our string total length on it. If we have, if our whatever character, that is, the string has any character in it. If we have an opening character, then what we want to do is simply stack it inside and push it into its own character. In the Else case, we want to do the Else case. This is the case for opening characters, which we will write in the code directly. And this Else case is the case for closing characters. In the case of closing characters, we simply match the characters with the stack top. So, we will string of I, which is our closing character, we will try to match them with the stack top, that is, ST dot top, whatever returns, we will try to match these two. If this match is going to happen, then in that case, we will continue to move forward. If the match is not there, then in that case, we have to return false. If we have a match here, then in that case, we will simply pop the element from the stack and the Else case will be our non-match, which we will return in that case, false value. So, in this way, we will track the first string is valid or not. Now, here are some corner cases, which we will have to track with them. Basically, what is the meaning of the corner cases? The meaning of the corner cases is that we have the first case, that we have an invalid string. In valid string means that if we get a string like this, then in this way, we will track it in this way. First, we will go to the opening, then we will push the stack inside, then we will go to the opening bracket, then we will push the stack inside. Next character will come to us with the closing. Now, because this closing and opening match are doing, then we have popped it from the stack, iterator has updated. This closing square bracket is not doing the same with the opening parenthesis. This is the meaning of the which we have to return false from here. In this situation, we have already handled the code. If our opening and closing character match is not there, in that case, we will return false value directly. In this case, we can see another false corner case, that in our string, there are less number of opening brackets and more number of closing brackets. For example, in our string, there is one opening bracket and two closing brackets are coming. So, we push the opening bracket in the string, then next time, when we close, then the time of closing will be matched. Then next, we have another closing bracket. Now, for this closing bracket, we do not exist in any of the other characters in the stack. That is, our stack is empty. The meaning of the string is in the value of the string, and it has a sufficient number of opening brackets. This situation will be when it will be tracked. We will always always check the closing bracket. The match will be matched before it is checked. What is our stack empty? So basically, if this is the code, so when we have the same case in this code, that is, when we are coming towards this closing character condition, then we will check here that if our stack is empty, that is the stack size. If it becomes equal to zero, then in this case, we will return this right here, false value. What will this case be? This will be the case, which will be closed brackets from our opening brackets more in quantity. And this can be the reverse case, that we have more opening brackets, but closing brackets are less. For example, in this way, there are many opening brackets, but we only have a single closing bracket. So, in this case, in our stack, we have pushed all the opening brackets in some way, like this, as we will come to the closing, we have matched this closing with this opening, then we have popped from the stack, that is, the entire loop will be finished and will never be false return. But at the end of the loop, we have to check that our stack should be completely empty. If there are any opening residual characters in the stack, in some way, that means that our string is invalid. That is, in the last, after this entire loop completes, we have to check here, or directly, we can return the stack size. If this will become equal to zero, then we will return the true, false return. So, basically, our, that case, where our opening brackets become greater or more in quantity as compared to the closing brackets. So, this is the entire logic, which we will solve on the basis of our valid parenthesis. So, let us convert the pseudo code into actual C pluses code. The code that this is the function that we want to complete, this function has the first step, create a stack of characters. Let us call it st and a pre-string, we will give it str. We will come to a loop, we will come to our entire string, i less than str. size i plus plus. Every time, first of all, we will check that our character is it an opening character or a closing character. So, here we can check, if string of i's value, if this becomes equal to this parenthesis, or basically, we have three conditions, and here we have a curly brace, here we have a square bracket, this is our opening case. If this is opening, then in that case, we have to push the stack inside, which is str of i. The else case, we have a closing bracket case. The closing bracket case, first of all, we will check if the stack size becomes equal to zero, in that case, we will return this value directly to the false value. In this case, or in fact, we will check whether we are getting a exact match or not. For the exact match, we have to simply check, first of all, if our closing bracket is, if this is equal to this parenthesis, so for this closing, for our stack top, i.e. str. top value, should be equal to this opening, i.e. this condition is satisfied, which is the opening and the closing bracket, let us copy this, or or, or we have a curly braces, or we have a square bracket. If any case exists in these three, then we have a match, we will get a match, which is simply pop up from the stack, and then we will get our else case, in which case, no match is found, in which case, we don't get any match, i.e. our string is invalid, so we will return this false value from here. As we checked all the conditions in the for loop, we can simply return the stack dot size, this value is equal to zero, the stack size is equal to zero, i.e. we have no residual characters, i.e. our string is the valid parenthesis, but if the stack size is not equal to zero, i.e. we have an invalid string. So this is the entire logic, which we solve on our basis, we solve the whole question. Now, in this logic, we have created a single for loop, we are doing a single time visit, which i.e. in this code, we are looking for a time complexity, because we have created a single loop, so the time complexity is going to be big of n, and the space complexity, because we have used an additional stack data structure, so in the worst case, all the characters are opening characters, and they have pushed the stack inside them, so in the worst case, the space complexity is also going to be big of n, so let's run it and let us submit it. So this is how we solve the problem of valid parenthesis. I hope that from today's lecture, we will be able to understand that in this way, the stack data structure, based on the basic questions, solve the two-tacular interview problems. If you have successfully completed today's lecture, then you can market and is down in the comments. Also share your progress with me on today's scaling, up to each description box and then we will get them. Today's lecture will be in the till and keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 9.0,
+            "text": " Hi everyone, welcome to the complete DSC series and today we are going to solve one more classical"
+        },
+        {
+            "start": 9.0,
+            "end": 11.0,
+            "text": " DSC problem which is called valid parenthesis."
+        },
+        {
+            "start": 11.0,
+            "end": 15.0,
+            "text": " Now if we want to question some other DSC problem, then we will get the playlist in the"
+        },
+        {
+            "start": 15.0,
+            "end": 19.0,
+            "text": " available. Also there is a list for a company wise DSC sheet in the description box."
+        },
+        {
+            "start": 19.0,
+            "end": 24.0,
+            "text": " To start with the question, this problem is called valid parenthesis which is given to us"
+        },
+        {
+            "start": 24.0,
+            "end": 28.0,
+            "text": " in our string. Now this is also problem number 20 on lead code which is given to us in this"
+        },
+        {
+            "start": 28.0,
+            "end": 34.0,
+            "text": " function. Basically the question is given to us in such a string which can exist only"
+        },
+        {
+            "start": 34.0,
+            "end": 41.0,
+            "text": " six characters in it. So we can use the opening bracket in our string. So we have"
+        },
+        {
+            "start": 41.0,
+            "end": 45.0,
+            "text": " three types of opening brackets. One is parent, the other is curly braces and the other is"
+        },
+        {
+            "start": 45.0,
+            "end": 51.0,
+            "text": " square bracket. And the other is the closing bracket. So we can open and close the"
+        },
+        {
+            "start": 51.0,
+            "end": 55.0,
+            "text": " pairs of the opening pairs which will be given in our string. There is no other"
+        },
+        {
+            "start": 55.0,
+            "end": 60.0,
+            "text": " character string in it. We have to tell you that in our string whatever we have"
+        },
+        {
+            "start": 60.0,
+            "end": 65.0,
+            "text": " parenthesis given or whatever brackets are given, is that the pair of valid parenthesis or"
+        },
+        {
+            "start": 65.0,
+            "end": 70.0,
+            "text": " not. Basically according to the question, the three given conditions are given"
+        },
+        {
+            "start": 70.0,
+            "end": 75.0,
+            "text": " conditions are that opening bracket must be closed by the same type of bracket."
+        },
+        {
+            "start": 75.0,
+            "end": 80.0,
+            "text": " So if our opening bracket is curly braces, then the closing bracket should also be curly braces."
+        },
+        {
+            "start": 81.0,
+            "end": 85.0,
+            "text": " So we have to close the pair of the two brackets with the opening bracket and the"
+        },
+        {
+            "start": 85.0,
+            "end": 89.0,
+            "text": " pair of the two brackets with the square bracket. So this is a valid parenthesis."
+        },
+        {
+            "start": 89.0,
+            "end": 93.0,
+            "text": " This is not a valid parenthesis. Second condition is that opening brackets must be"
+        },
+        {
+            "start": 93.0,
+            "end": 97.0,
+            "text": " closed in the correct order. For example if we have two brackets, for example"
+        },
+        {
+            "start": 97.0,
+            "end": 101.0,
+            "text": " we have a parenthesis, a square bracket. So this is not the first pair of the"
+        },
+        {
+            "start": 101.0,
+            "end": 105.0,
+            "text": " parenthesis to be closed in the square bracket. This is an invalid string."
+        },
+        {
+            "start": 106.0,
+            "end": 114.0,
+            "text": " In this order, we have to close the same order in our same bracket."
+        },
+        {
+            "start": 114.0,
+            "end": 119.0,
+            "text": " Third condition is that every closed bracket has a corresponding opening bracket of the same"
+        },
+        {
+            "start": 119.0,
+            "end": 124.0,
+            "text": " type. This means that in our string, we have equal number of opening and equal number of"
+        },
+        {
+            "start": 124.0,
+            "end": 129.0,
+            "text": " closing brackets. For example if we have to exist in our string in this way,"
+        },
+        {
+            "start": 129.0,
+            "end": 133.0,
+            "text": " we have to exist in three opening brackets. So we have to exist in three closing brackets."
+        },
+        {
+            "start": 133.0,
+            "end": 137.0,
+            "text": " This is not a valid string. We have no opening bracket but we have to exist in that"
+        },
+        {
+            "start": 137.0,
+            "end": 142.0,
+            "text": " bracket. If this situation is in this way, then our string will be in valid string."
+        },
+        {
+            "start": 142.0,
+            "end": 146.0,
+            "text": " So basically for a given string, keep in mind in these three conditions."
+        },
+        {
+            "start": 146.0,
+            "end": 151.0,
+            "text": " We have to tell that there is no valid parenthesis. So we have to complete a Boolean function."
+        },
+        {
+            "start": 151.0,
+            "end": 155.0,
+            "text": " Let us analyze these examples. For example, in our first string,"
+        },
+        {
+            "start": 155.0,
+            "end": 159.0,
+            "text": " we have parenthesis. Then curly braces. Last, if we have a curly brace,"
+        },
+        {
+            "start": 159.0,
+            "end": 162.0,
+            "text": " this is the opening, then the first one will be closed. Then our parenthesis will be closed."
+        },
+        {
+            "start": 162.0,
+            "end": 166.0,
+            "text": " So this is a valid string. In valid string, the example of this example will be"
+        },
+        {
+            "start": 166.0,
+            "end": 171.0,
+            "text": " come to us. Because if we have a string from this way, then this curly brace will match"
+        },
+        {
+            "start": 171.0,
+            "end": 176.0,
+            "text": " with it. But this parenthesis will not match with this square bracket. So this is an"
+        },
+        {
+            "start": 176.0,
+            "end": 181.0,
+            "text": " invalid string. Similarly, if we look at this string, then our curly braces will match"
+        },
+        {
+            "start": 181.0,
+            "end": 185.0,
+            "text": " but there is no closing bracket for this opening. So this string will also be"
+        },
+        {
+            "start": 185.0,
+            "end": 191.0,
+            "text": " our invalid string. So in this way, we have to analyze any string and"
+        },
+        {
+            "start": 191.0,
+            "end": 194.0,
+            "text": " we have to know if that string is a valid string or an invalid string."
+        },
+        {
+            "start": 194.0,
+            "end": 199.0,
+            "text": " For knowing these valid strings, let us try to look at the general logic of things."
+        },
+        {
+            "start": 199.0,
+            "end": 204.0,
+            "text": " Let us take a big example of this string, which is where we have a lot of characters."
+        },
+        {
+            "start": 204.0,
+            "end": 208.0,
+            "text": " Now this is an example of a valid string. What is the value of the valid string?"
+        },
+        {
+            "start": 208.0,
+            "end": 212.0,
+            "text": " In it, we will try to identify all the general patterns."
+        },
+        {
+            "start": 212.0,
+            "end": 219.0,
+            "text": " Basically, we will always notice in the valid string that in this order, our opening"
+        },
+        {
+            "start": 219.0,
+            "end": 225.0,
+            "text": " brackets exist. In that reverse order, our closing brackets exist."
+        },
+        {
+            "start": 225.0,
+            "end": 231.0,
+            "text": " How? Let us analyze this. If we talk about opening brackets, then first of all, we have"
+        },
+        {
+            "start": 231.0,
+            "end": 235.0,
+            "text": " parenthesis. Then we have curly braces. Then we have square brackets."
+        },
+        {
+            "start": 235.0,
+            "end": 240.0,
+            "text": " Now in this reverse order, in the closing brackets, we will do an"
+        },
+        {
+            "start": 240.0,
+            "end": 245.0,
+            "text": " unlessenuncle between them, there is another opening bracket. For example, if we talk about"
+        },
+        {
+            "start": 245.0,
+            "end": 248.0,
+            "text": " closing brackets, then first of all, our square bracket is closing."
+        },
+        {
+            "start": 248.0,
+            "end": 253.0,
+            "text": " Then our curly braces are closing. So if we look carefully, then in this order,"
+        },
+        {
+            "start": 253.0,
+            "end": 257.0,
+            "text": " first we have curly braces and square brackets. So that's the just reverse order"
+        },
+        {
+            "start": 257.0,
+            "end": 260.0,
+            "text": " from us. Basically, if we have a opening bracket of the square bracket in the last"
+        },
+        {
+            "start": 260.0,
+            "end": 265.0,
+            "text": " order, then first of all, if we have to come to a closing bracket, then"
+        },
+        {
+            "start": 265.0,
+            "end": 270.0,
+            "text": " we will have to come to a square bracket. This is the rule that is followed in every"
+        },
+        {
+            "start": 270.0,
+            "end": 277.0,
+            "text": " valid parenthesis. What is the rule? The last opening bracket, which is also the"
+        },
+        {
+            "start": 277.0,
+            "end": 285.0,
+            "text": " type parenthesis, first of all, we have to come to a closing bracket. If this rule"
+        },
+        {
+            "start": 285.0,
+            "end": 290.0,
+            "text": " is followed in the string, then we also form a valid parenthesis."
+        },
+        {
+            "start": 290.0,
+            "end": 295.0,
+            "text": " We can see this rule again. For example, here, as we have a square bracket,"
+        },
+        {
+            "start": 295.0,
+            "end": 300.0,
+            "text": " first of all, we have to come to a closing bracket. Then we have to come to a"
+        },
+        {
+            "start": 300.0,
+            "end": 305.0,
+            "text": " closing bracket. So immediately, the last opening bracket is"
+        },
+        {
+            "start": 305.0,
+            "end": 310.0,
+            "text": " the first closing bracket. So that means, we have to come to a"
+        },
+        {
+            "start": 310.0,
+            "end": 314.0,
+            "text": " valid string. Now, whenever we have a situation in this way,"
+        },
+        {
+            "start": 314.0,
+            "end": 321.0,
+            "text": " we have to come to a first place where we have to come to a stack data structure."
+        },
+        {
+            "start": 321.0,
+            "end": 326.0,
+            "text": " Why stack data structure? Because stack data structure is the first"
+        },
+        {
+            "start": 326.0,
+            "end": 332.0,
+            "text": " out type of data structure, which is stored in the reverse order of our data."
+        },
+        {
+            "start": 332.0,
+            "end": 337.0,
+            "text": " If we store the opening brackets in the order of the reverse order, then"
+        },
+        {
+            "start": 337.0,
+            "end": 342.0,
+            "text": " we can say that whatever is on our stack top, it will come in the last string and"
+        },
+        {
+            "start": 342.0,
+            "end": 345.0,
+            "text": " it will come in the same matching closing bracket. We will see the first one."
+        },
+        {
+            "start": 345.0,
+            "end": 349.0,
+            "text": " Let's take a look at the example of the first one. Let's suppose we have this"
+        },
+        {
+            "start": 349.0,
+            "end": 353.0,
+            "text": " given string, which is in each bracket is an individual character. And what we have"
+        },
+        {
+            "start": 353.0,
+            "end": 357.0,
+            "text": " done? For tracking its characters, we have created the stack."
+        },
+        {
+            "start": 357.0,
+            "end": 361.0,
+            "text": " Now, this is our stack. This is a stack of characters, which can create"
+        },
+        {
+            "start": 361.0,
+            "end": 366.0,
+            "text": " them. First of all, we have come to our first bracket. If we have"
+        },
+        {
+            "start": 366.0,
+            "end": 370.0,
+            "text": " any opening bracket, then we will push the stack inside. Because we"
+        },
+        {
+            "start": 370.0,
+            "end": 374.0,
+            "text": " want to check the order of opening brackets. So, first of all, we have"
+        },
+        {
+            "start": 374.0,
+            "end": 378.0,
+            "text": " parenthesis. So, we pushed the parenthesis into the stack. Then, we have"
+        },
+        {
+            "start": 378.0,
+            "end": 383.0,
+            "text": " come to our next curly braces and pushed the stack inside. Next, we have"
+        },
+        {
+            "start": 383.0,
+            "end": 387.0,
+            "text": " a square bracket. We pushed the stack inside. Next, we have a"
+        },
+        {
+            "start": 387.0,
+            "end": 391.0,
+            "text": " character. This is a closing square bracket. As soon as we have a"
+        },
+        {
+            "start": 391.0,
+            "end": 395.0,
+            "text": " closing character, we will have a closing bracket. We have to check"
+        },
+        {
+            "start": 395.0,
+            "end": 400.0,
+            "text": " whether this condition is satisfied. This condition is satisfied."
+        },
+        {
+            "start": 400.0,
+            "end": 404.0,
+            "text": " That is, whatever closing character we have, our same opening character"
+        },
+        {
+            "start": 404.0,
+            "end": 408.0,
+            "text": " should be on the top of our stack. Why should the stack be on the top? Because"
+        },
+        {
+            "start": 408.0,
+            "end": 411.0,
+            "text": " it is in the same last. The last opening bracket is the first"
+        },
+        {
+            "start": 411.0,
+            "end": 415.0,
+            "text": " closing bracket. So, if this is closing, then the opening"
+        },
+        {
+            "start": 415.0,
+            "end": 419.0,
+            "text": " bracket should be on the square. So, what we will simply do? We will"
+        },
+        {
+            "start": 419.0,
+            "end": 424.0,
+            "text": " match the character and the character. So, definitely this and"
+        },
+        {
+            "start": 424.0,
+            "end": 428.0,
+            "text": " this character, the pair form of the square brackets. As the pair"
+        },
+        {
+            "start": 428.0,
+            "end": 431.0,
+            "text": " form is, we will pop it from our stack. Because for this"
+        },
+        {
+            "start": 431.0,
+            "end": 436.0,
+            "text": " bracket, we have already made a pair that is established. Next, we"
+        },
+        {
+            "start": 436.0,
+            "end": 440.0,
+            "text": " will go for closing of curly braces. Now, closing of curly braces, we"
+        },
+        {
+            "start": 440.0,
+            "end": 443.0,
+            "text": " know that we are matching with this curly braces. So, we will pop it from"
+        },
+        {
+            "start": 443.0,
+            "end": 447.0,
+            "text": " here. And in the next iteration, we will move on to the next"
+        },
+        {
+            "start": 447.0,
+            "end": 451.0,
+            "text": " character. So, we will know that we have made a pair of these two."
+        },
+        {
+            "start": 451.0,
+            "end": 455.0,
+            "text": " After that, as we have another opening character, we will simply push the"
+        },
+        {
+            "start": 455.0,
+            "end": 458.0,
+            "text": " opening character into our stack. We will update it from the"
+        },
+        {
+            "start": 458.0,
+            "end": 462.0,
+            "text": " time. Now, we have a closing character. If the closing character"
+        },
+        {
+            "start": 462.0,
+            "end": 465.0,
+            "text": " is matching with the opening, that is, the stack is matching with the top."
+        },
+        {
+            "start": 465.0,
+            "end": 469.0,
+            "text": " So, definitely our match has formed. And from this, we will pop it from"
+        },
+        {
+            "start": 469.0,
+            "end": 473.0,
+            "text": " here. And update our iterator. So, we have found a"
+        },
+        {
+            "start": 473.0,
+            "end": 478.0,
+            "text": " pair of these two brackets. Now, we will match this closing with"
+        },
+        {
+            "start": 478.0,
+            "end": 482.0,
+            "text": " the top. So, we will get another pair from the top. And finally, our"
+        },
+        {
+            "start": 482.0,
+            "end": 487.0,
+            "text": " iteration will end. In this way, we iterate some valid string."
+        },
+        {
+            "start": 487.0,
+            "end": 490.0,
+            "text": " In valid string, this condition will always follow. That is,"
+        },
+        {
+            "start": 490.0,
+            "end": 494.0,
+            "text": " opening brackets will push the stack inside and"
+        },
+        {
+            "start": 494.0,
+            "end": 498.0,
+            "text": " with the closing, we will always have a valid match available in those"
+        },
+        {
+            "start": 498.0,
+            "end": 501.0,
+            "text": " cases. If a situation like this happens when the stack is"
+        },
+        {
+            "start": 501.0,
+            "end": 505.0,
+            "text": " empty or the valid match is not available, then that situation will exist"
+        },
+        {
+            "start": 505.0,
+            "end": 509.0,
+            "text": " when our string is in valid parenthesis. Basically, if we want to create a"
+        },
+        {
+            "start": 509.0,
+            "end": 512.0,
+            "text": " function, let us suppose we created a Boolean function called"
+        },
+        {
+            "start": 512.0,
+            "end": 517.0,
+            "text": " this valid, which is inside our string. So, first of all, we will create a"
+        },
+        {
+            "start": 517.0,
+            "end": 522.0,
+            "text": " stack of characters. Let's call this stack ST."
+        },
+        {
+            "start": 522.0,
+            "end": 527.0,
+            "text": " Then we will run a loop. For I is equal to 0 to n, that is,"
+        },
+        {
+            "start": 527.0,
+            "end": 530.0,
+            "text": " we will put our string total length on it. If we have, if"
+        },
+        {
+            "start": 531.0,
+            "end": 534.0,
+            "text": " our whatever character, that is, the string has any character"
+        },
+        {
+            "start": 534.0,
+            "end": 539.0,
+            "text": " in it. If we have an opening character, then what we want to do is"
+        },
+        {
+            "start": 539.0,
+            "end": 543.0,
+            "text": " simply stack it inside and push it into its own character."
+        },
+        {
+            "start": 543.0,
+            "end": 547.0,
+            "text": " In the Else case, we want to do the Else case. This is the"
+        },
+        {
+            "start": 547.0,
+            "end": 550.0,
+            "text": " case for opening characters, which we will write in the"
+        },
+        {
+            "start": 550.0,
+            "end": 553.0,
+            "text": " code directly. And this Else case is the case for"
+        },
+        {
+            "start": 553.0,
+            "end": 556.0,
+            "text": " closing characters. In the case of closing characters, we"
+        },
+        {
+            "start": 557.0,
+            "end": 560.0,
+            "text": " simply match the characters with the stack top. So, we will"
+        },
+        {
+            "start": 560.0,
+            "end": 563.0,
+            "text": " string of I, which is our closing character, we will"
+        },
+        {
+            "start": 563.0,
+            "end": 569.0,
+            "text": " try to match them with the stack top, that is, ST dot top,"
+        },
+        {
+            "start": 569.0,
+            "end": 573.0,
+            "text": " whatever returns, we will try to match these two. If"
+        },
+        {
+            "start": 573.0,
+            "end": 575.0,
+            "text": " this match is going to happen, then in that case, we will"
+        },
+        {
+            "start": 575.0,
+            "end": 578.0,
+            "text": " continue to move forward. If the match is not there, then in that case,"
+        },
+        {
+            "start": 578.0,
+            "end": 582.0,
+            "text": " we have to return false. If we have a match here, then in that case,"
+        },
+        {
+            "start": 582.0,
+            "end": 585.0,
+            "text": " we will simply pop the element from the stack and the Else"
+        },
+        {
+            "start": 585.0,
+            "end": 589.0,
+            "text": " case will be our non-match, which we will return in that case,"
+        },
+        {
+            "start": 589.0,
+            "end": 592.0,
+            "text": " false value. So, in this way, we will track the first string"
+        },
+        {
+            "start": 592.0,
+            "end": 595.0,
+            "text": " is valid or not. Now, here are some corner cases, which"
+        },
+        {
+            "start": 595.0,
+            "end": 598.0,
+            "text": " we will have to track with them. Basically, what is the"
+        },
+        {
+            "start": 598.0,
+            "end": 601.0,
+            "text": " meaning of the corner cases? The meaning of the corner cases is that we"
+        },
+        {
+            "start": 601.0,
+            "end": 604.16,
+            "text": " have the first case, that we have an invalid string. In"
+        },
+        {
+            "start": 604.16,
+            "end": 608.0,
+            "text": " valid string means that if we get a string like this, then"
+        },
+        {
+            "start": 608.0,
+            "end": 610.0,
+            "text": " in this way, we will track it in this way. First, we will go"
+        },
+        {
+            "start": 610.0,
+            "end": 613.0,
+            "text": " to the opening, then we will push the stack inside, then we will"
+        },
+        {
+            "start": 613.0,
+            "end": 616.0,
+            "text": " go to the opening bracket, then we will push the stack inside. Next"
+        },
+        {
+            "start": 616.0,
+            "end": 619.0,
+            "text": " character will come to us with the closing. Now, because this"
+        },
+        {
+            "start": 619.0,
+            "end": 622.0,
+            "text": " closing and opening match are doing, then we have popped it from the stack,"
+        },
+        {
+            "start": 622.0,
+            "end": 626.0,
+            "text": " iterator has updated. This closing square bracket is not"
+        },
+        {
+            "start": 626.0,
+            "end": 630.0,
+            "text": " doing the same with the opening parenthesis. This is the meaning of the"
+        },
+        {
+            "start": 630.0,
+            "end": 633.0,
+            "text": " which we have to return false from here. In this situation, we have"
+        },
+        {
+            "start": 633.0,
+            "end": 637.0,
+            "text": " already handled the code. If our opening and closing"
+        },
+        {
+            "start": 637.0,
+            "end": 640.0,
+            "text": " character match is not there, in that case, we will return false value directly."
+        },
+        {
+            "start": 641.0,
+            "end": 645.0,
+            "text": " In this case, we can see another false corner case, that in our string,"
+        },
+        {
+            "start": 645.0,
+            "end": 649.0,
+            "text": " there are less number of opening brackets and more number of"
+        },
+        {
+            "start": 649.0,
+            "end": 652.0,
+            "text": " closing brackets. For example, in our string, there is one opening"
+        },
+        {
+            "start": 652.0,
+            "end": 656.0,
+            "text": " bracket and two closing brackets are coming. So, we push the opening"
+        },
+        {
+            "start": 656.0,
+            "end": 660.0,
+            "text": " bracket in the string, then next time, when we close, then"
+        },
+        {
+            "start": 660.0,
+            "end": 664.0,
+            "text": " the time of closing will be matched. Then next, we have"
+        },
+        {
+            "start": 664.0,
+            "end": 667.0,
+            "text": " another closing bracket. Now, for this closing bracket, we"
+        },
+        {
+            "start": 667.0,
+            "end": 670.0,
+            "text": " do not exist in any of the other characters in the stack. That is, our"
+        },
+        {
+            "start": 670.0,
+            "end": 673.0,
+            "text": " stack is empty. The meaning of the string is in the"
+        },
+        {
+            "start": 673.0,
+            "end": 676.0,
+            "text": " value of the string, and it has a sufficient number of opening brackets."
+        },
+        {
+            "start": 676.0,
+            "end": 679.0,
+            "text": " This situation will be when it will be tracked. We will always"
+        },
+        {
+            "start": 679.0,
+            "end": 681.0,
+            "text": " always check the closing bracket. The match will be matched before"
+        },
+        {
+            "start": 681.0,
+            "end": 685.0,
+            "text": " it is checked. What is our stack empty? So basically, if this"
+        },
+        {
+            "start": 685.0,
+            "end": 689.0,
+            "text": " is the code, so when we have the same case in this code, that is, when"
+        },
+        {
+            "start": 689.0,
+            "end": 692.0,
+            "text": " we are coming towards this closing character condition, then"
+        },
+        {
+            "start": 692.0,
+            "end": 696.0,
+            "text": " we will check here that if our stack is empty, that is the"
+        },
+        {
+            "start": 696.0,
+            "end": 700.0,
+            "text": " stack size. If it becomes equal to zero, then in this case, we will return"
+        },
+        {
+            "start": 700.0,
+            "end": 704.0,
+            "text": " this right here, false value. What will this case be? This will be"
+        },
+        {
+            "start": 704.0,
+            "end": 708.0,
+            "text": " the case, which will be closed brackets from our opening brackets"
+        },
+        {
+            "start": 708.0,
+            "end": 712.0,
+            "text": " more in quantity. And this can be the reverse case, that we"
+        },
+        {
+            "start": 712.0,
+            "end": 715.0,
+            "text": " have more opening brackets, but closing brackets are less. For"
+        },
+        {
+            "start": 715.0,
+            "end": 719.0,
+            "text": " example, in this way, there are many opening brackets, but we"
+        },
+        {
+            "start": 719.0,
+            "end": 722.0,
+            "text": " only have a single closing bracket. So, in this case, in our"
+        },
+        {
+            "start": 722.0,
+            "end": 725.0,
+            "text": " stack, we have pushed all the opening brackets in some way,"
+        },
+        {
+            "start": 725.0,
+            "end": 729.0,
+            "text": " like this, as we will come to the closing, we have matched this"
+        },
+        {
+            "start": 729.0,
+            "end": 733.0,
+            "text": " closing with this opening, then we have popped from the stack, that is,"
+        },
+        {
+            "start": 733.0,
+            "end": 737.0,
+            "text": " the entire loop will be finished and will never be false return. But at the end of"
+        },
+        {
+            "start": 737.0,
+            "end": 740.0,
+            "text": " the loop, we have to check that our stack should be completely empty."
+        },
+        {
+            "start": 740.0,
+            "end": 744.0,
+            "text": " If there are any opening residual characters in the stack, in some"
+        },
+        {
+            "start": 744.0,
+            "end": 749.0,
+            "text": " way, that means that our string is invalid. That is, in the"
+        },
+        {
+            "start": 749.0,
+            "end": 752.0,
+            "text": " last, after this entire loop completes, we have to"
+        },
+        {
+            "start": 752.0,
+            "end": 757.0,
+            "text": " check here, or directly, we can return the stack size. If this"
+        },
+        {
+            "start": 757.0,
+            "end": 761.0,
+            "text": " will become equal to zero, then we will return the true, false"
+        },
+        {
+            "start": 761.0,
+            "end": 765.0,
+            "text": " return. So, basically, our, that case, where our opening"
+        },
+        {
+            "start": 765.0,
+            "end": 769.0,
+            "text": " brackets become greater or more in quantity as compared to the"
+        },
+        {
+            "start": 769.0,
+            "end": 772.0,
+            "text": " closing brackets. So, this is the entire logic, which we"
+        },
+        {
+            "start": 772.0,
+            "end": 776.0,
+            "text": " will solve on the basis of our valid parenthesis. So, let us"
+        },
+        {
+            "start": 776.0,
+            "end": 778.0,
+            "text": " convert the pseudo code into actual C pluses code. The code"
+        },
+        {
+            "start": 778.0,
+            "end": 781.0,
+            "text": " that this is the function that we want to complete, this function"
+        },
+        {
+            "start": 781.0,
+            "end": 786.0,
+            "text": " has the first step, create a stack of characters. Let us call it"
+        },
+        {
+            "start": 786.0,
+            "end": 790.0,
+            "text": " st and a pre-string, we will give it str. We will"
+        },
+        {
+            "start": 790.0,
+            "end": 794.0,
+            "text": " come to a loop, we will come to our entire string, i less than str."
+        },
+        {
+            "start": 794.0,
+            "end": 799.0,
+            "text": " size i plus plus. Every time, first of all, we will check that"
+        },
+        {
+            "start": 799.0,
+            "end": 802.0,
+            "text": " our character is it an opening character or a closing character."
+        },
+        {
+            "start": 802.0,
+            "end": 806.0,
+            "text": " So, here we can check, if string of i's value, if this becomes"
+        },
+        {
+            "start": 806.0,
+            "end": 810.0,
+            "text": " equal to this parenthesis, or basically, we have three"
+        },
+        {
+            "start": 810.0,
+            "end": 817.0,
+            "text": " conditions, and here we have a curly brace, here we have a square"
+        },
+        {
+            "start": 817.0,
+            "end": 823.0,
+            "text": " bracket, this is our opening case. If this is opening, then in"
+        },
+        {
+            "start": 823.0,
+            "end": 828.0,
+            "text": " that case, we have to push the stack inside, which is str of i."
+        },
+        {
+            "start": 828.0,
+            "end": 833.0,
+            "text": " The else case, we have a closing bracket case."
+        },
+        {
+            "start": 833.0,
+            "end": 837.0,
+            "text": " The closing bracket case, first of all, we will check if the"
+        },
+        {
+            "start": 837.0,
+            "end": 842.0,
+            "text": " stack size becomes equal to zero, in that case, we will return this"
+        },
+        {
+            "start": 842.0,
+            "end": 846.0,
+            "text": " value directly to the false value. In this case, or in fact,"
+        },
+        {
+            "start": 846.0,
+            "end": 850.0,
+            "text": " we will check whether we are getting a exact match or not."
+        },
+        {
+            "start": 850.0,
+            "end": 854.0,
+            "text": " For the exact match, we have to simply check, first of all, if"
+        },
+        {
+            "start": 854.0,
+            "end": 859.0,
+            "text": " our closing bracket is, if this is equal to this parenthesis, so for this"
+        },
+        {
+            "start": 859.0,
+            "end": 865.0,
+            "text": " closing, for our stack top, i.e. str. top value, should be equal"
+        },
+        {
+            "start": 865.0,
+            "end": 870.0,
+            "text": " to this opening, i.e. this condition is satisfied, which is the opening"
+        },
+        {
+            "start": 870.0,
+            "end": 878.0,
+            "text": " and the closing bracket, let us copy this, or or, or we have a curly"
+        },
+        {
+            "start": 878.0,
+            "end": 886.0,
+            "text": " braces, or we have a square bracket. If any case exists in these"
+        },
+        {
+            "start": 886.0,
+            "end": 891.0,
+            "text": " three, then we have a match, we will get a match, which is"
+        },
+        {
+            "start": 891.0,
+            "end": 896.0,
+            "text": " simply pop up from the stack, and then we will get our"
+        },
+        {
+            "start": 896.0,
+            "end": 901.0,
+            "text": " else case, in which case, no match is found, in which case, we"
+        },
+        {
+            "start": 901.0,
+            "end": 905.0,
+            "text": " don't get any match, i.e. our string is invalid, so we will return"
+        },
+        {
+            "start": 905.0,
+            "end": 908.0,
+            "text": " this false value from here. As we checked all the conditions in the"
+        },
+        {
+            "start": 908.0,
+            "end": 914.0,
+            "text": " for loop, we can simply return the stack dot size, this value is equal"
+        },
+        {
+            "start": 914.0,
+            "end": 919.0,
+            "text": " to zero, the stack size is equal to zero, i.e. we have no residual"
+        },
+        {
+            "start": 919.0,
+            "end": 923.0,
+            "text": " characters, i.e. our string is the valid parenthesis, but if the"
+        },
+        {
+            "start": 923.0,
+            "end": 926.0,
+            "text": " stack size is not equal to zero, i.e. we have an invalid string."
+        },
+        {
+            "start": 926.0,
+            "end": 929.0,
+            "text": " So this is the entire logic, which we solve on our"
+        },
+        {
+            "start": 929.0,
+            "end": 933.0,
+            "text": " basis, we solve the whole question. Now, in this logic, we have"
+        },
+        {
+            "start": 933.0,
+            "end": 936.0,
+            "text": " created a single for loop, we are doing a single time"
+        },
+        {
+            "start": 936.0,
+            "end": 940.0,
+            "text": " visit, which i.e. in this code, we are looking for a time complexity,"
+        },
+        {
+            "start": 940.0,
+            "end": 945.0,
+            "text": " because we have created a single loop, so the time complexity is going"
+        },
+        {
+            "start": 945.0,
+            "end": 948.0,
+            "text": " to be big of n, and the space complexity, because we have used"
+        },
+        {
+            "start": 948.0,
+            "end": 952.0,
+            "text": " an additional stack data structure, so in the worst case, all"
+        },
+        {
+            "start": 952.0,
+            "end": 955.0,
+            "text": " the characters are opening characters, and they have pushed the stack"
+        },
+        {
+            "start": 955.0,
+            "end": 958.0,
+            "text": " inside them, so in the worst case, the space complexity is also going to be"
+        },
+        {
+            "start": 958.0,
+            "end": 964.0,
+            "text": " big of n, so let's run it and let us submit it. So this is how we"
+        },
+        {
+            "start": 964.0,
+            "end": 966.0,
+            "text": " solve the problem of valid parenthesis. I hope that from today's"
+        },
+        {
+            "start": 966.0,
+            "end": 969.0,
+            "text": " lecture, we will be able to understand that in this way, the stack data"
+        },
+        {
+            "start": 969.0,
+            "end": 972.0,
+            "text": " structure, based on the basic questions, solve the two-tacular"
+        },
+        {
+            "start": 972.0,
+            "end": 974.0,
+            "text": " interview problems. If you have successfully completed today's"
+        },
+        {
+            "start": 974.0,
+            "end": 976.0,
+            "text": " lecture, then you can market and is down in the comments."
+        },
+        {
+            "start": 976.0,
+            "end": 979.0,
+            "text": " Also share your progress with me on today's"
+        },
+        {
+            "start": 979.0,
+            "end": 981.0,
+            "text": " scaling, up to each description box and then we will get"
+        },
+        {
+            "start": 981.0,
+            "end": 984.0,
+            "text": " them. Today's lecture will be in the till and keep learning and keep"
+        },
+        {
+            "start": 984.0,
+            "end": 985.0,
+            "text": " exploring."
+        }
+    ]
+}

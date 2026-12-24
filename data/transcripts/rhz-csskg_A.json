@@ -1,0 +1,2233 @@
+{
+    "video_id": "rhz-csskg_A",
+    "title": "Maximum Width of Binary Tree | DSA Series : L.93",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSS series and today we are going to solve an important binary tree problem which is called maximum width of a binary tree. Now if we want to concept any other DSS then we will get a playlist in it. Also there is a link for a company-wise DSS sheet in the description box. So let's start with the question of our binary tree given in our question which we need to return to its maximum width. This is also a problem 6, 6, 2 and lead code. Now what exactly is this maximum width? Maximum width in the question is the longest length between the end nodes of any level. Basically tree K is one level which is the end nodes. If this level is starting node then this is the ending node. So between these two nodes including both of the nodes, how much length will we have? How many nodes will we have? Assuming that if this binary tree is a complete binary tree. We have already read the series about the binary tree. CBT, complete binary tree is basically a tree which has all the levels filled except the last one. And the last level is left from the end node. The meaning of the complete binary tree is that if we imagine this tree as a complete binary tree then two more left child will be added here. Which will calculate the maximum width of our tree. So if we want to calculate the maximum width in this tree. So first we can calculate the first level width. First level is because there is only one node. So this will be the one equal to the one. Second level is calculate the width of the tree. So this is the starting node. This is the ending node. There will be no additional nodes in the middle. So the width is going to be equal to two. Third level is calculate the width of the tree. The starting node is ending node. In the middle we have even a binary tree. But because we are imagining CBT, we have a more node between the two. So the total width is going to be equal to four. So finally the answer will be the maximum width that is going to be four which is going to be three. We can understand one more example better. Let us take an example of this binary tree. If we try to imagine CBT in this binary tree. Then we will have to add additional nodes in this tree. Here we have three child. For example, we have a left child. We have five nodes. We have a right child. These imaginary nodes are absent nodes. They have left and right child. And this node will also have a left and right child. Now if we try to calculate the maximum width. So first level is the maximum width. The second level is the starting node. This will be the ending. We have a right child. Third level is the starting node. This is the ending node. Total four nodes will be coming to us. So width is equal to four. Last means fourth level. This is the starting node. This is the ending node. But in between these nodes we have five more nodes. So the width is going to be equal to seven. So the longest available width for us is seven. So our answer will be seven for maximum width. Similarly, we can imagine a complete binary tree. Where the levels are completely filled. We have to calculate the maximum width. If we look at the logical way of calculating the maximum width. We have exactly done this. We have traveled the binary tree to level. And we are trying to calculate the width of each level. And we are storing the maximum value from the width of each level. So why not use this same approach in our code? What we want to do is we are traveling to level. To travel to level, we have a BFS approach. We use Q for the binary tree's first lecture. We have covered the first lecture of the binary tree. And that is one of the most simple ways to traverse a tree. So we are going to traverse a Q for our tree. And we are going to traverse the tree. And we are going to traverse the tree to level one of the trees. And we are going to calculate the width of each tree. Now how to go to level, how to go to the tree? That is a very simple process. For us, the difficulty we are going to be here is that we calculate the width of each level. And for that we are going to use something called CBT indexing. In the complete binary tree, we can index our notes in this way. Basically, whenever we talk about the complete binary tree, we know that the complete binary tree has completely filled all the remaining levels with notes. Which means, the level that is also needed is on the top of the zero notes. The first level is on the top of the one note. The second level is on the top of the two notes. And similarly, the third level is on the top of the binary tree. And the second level is on the top of the two notes. Given that K is less than N. Which means, we can represent the complete binary tree in a special area. If I try to represent this tree in the form of this special area, then we will always store our tree root on the zero index. This rule is that we can follow the indexing in CBT indexing. Whenever we represent the complete binary tree in any form of this area. So here, our tree root is equal to one, which means, we will store our 0th index on the one hand. And this rule follows that if any parent note is on the top of the zero index, then the left child will be 2 into i plus 1th index. And the right child of that node will always store our 2 into i plus 2th index. Which means, if this is the parent note, where i value is 0, then 2 into 0 plus 1, our 3th index will store our 2nd index. And in this way, we can store our tree's different notes. So here, we have 3, here we have 2, here we have 2. Similarly, if I mention the index, this is index 0, this is index 1, this is index 2. So if we have 3, then we have index value 1. So 5th is going to get stored at 2 into 1 plus 1, this is going to be 3, this is going to be 4, this is going to be 5, this is going to be 6. So our past, the 5th index will store on the index 4th, the 9th index on the index 6th. Now here, we will notice that given binary tree is not a complete binary tree. So in our area, we will have some index values, where we will not store anything. Because the node that we have there does not exist. But even though this node is not a binary tree, we can keep track of it in our area. Because we are using CBT based index. That means, basically, if we try to calculate the width of this level, so the width is basically the total number of notes that we should be in CBT, according to the CBT logic in this level. So what we can do is simply, if we have starting index and ending index, which is 3 and 6. So 6 means, we will do 3, how many minuses, plus 1. So this value is going to be 4, which is the total width for this particular level. Which means, for any level, if we want to calculate the width of this, so the width is going to be the ending index, minus the starting index, plus 1. So basically, to calculate our width, we have to do 3-mail level order traversal, and we have to do level order traversal time for every node. We will also store the index values of this node. We will create this area from different places, and we need to store the area inside our nodes. We will store the level order traversal, where we also store our node. Along with that, we will store an integer value, which is going to be the index. And because in the level order traversal, we can always see our queue front and end nodes. So we will always be able to access the index and ending nodes of this node. Which will be able to access every single level of this node to the level order traversal. So let's try to summarize this logic in the form of a pseudo-code, and then we will do a dry run. So first of all, we will do what we are going to do. Basically, we have a function, which is the return type integer, and this function is going to give us maximum width. This function has a tree key root, which is already available for us. What we have to do is, first of all, we will create a queue, and we will store two things inside the queue. Let's store a pair of node star, i.e. our tree key node, and we are going to store it in it. For now, we are calling it an integer value, but with the implementation, we are going to convert it into unsigned long-longed. The reason is now explaining the value in a little while. So, in the queue, we will store two pairs of values. One is our node, and the index is with the node. Here, we will also be the node index, node index, node index. In this way, we are going to create a queue. In the queue, we will push the root in it, with the fixed index value, 0. So, we always store the root in the CBD, with the 0. So, in the CBD, there are actually two implementations. One is, we store our root in index 0, and the other is, we store our root in index 1. We are doing our 0 index based implementation here, although we can also pick it up in both of them. Depending upon which implementation we pick, our left and right child formula is for the index. It is a little change for both of us. But it doesn't really matter, because the time complexity and all the things are going to be the same for us. Then, we are going to implement a loop. We will do the loop until our queue size is greater than 0. This is a very standard implementation of level audit reversal entries. What we will do first, we will calculate our starting index. Then we will calculate the ending index. Starting index will be the value of the queue front, which will be the second value, which is basically the integer index value. That will be the starting index, similarly, in the queue back. The value we have, is the second value of the queue, which will be the ending index. Along with that, we can create a variable called maximum width, which we can initialize with 0. And here, we will compare the maximum width with maximum width, and the current width is going to be ending index minus starting index plus 1. So, from this way, at each level, we are going to get the index of that current level. Now, because in our implementation, we need to apply the formula to some level of starting index and ending index. That means, we have to process the first level together. If we have the first level, then we have to process the nodes together. If the second level is the second node, then we have to process the node together. If the third level is the third, then we have to process all the nodes together. Which means, we are going to use a loop inside a loop to process all of the nodes of one single level. For that, we will do something about the queue size. We will first store the queue size. Let's call this value, current level size. It is a current level size, we can say that this is going to be the queue size. And then we can run a loop from i is equal to 0 to current level size. And in current level, all the nodes in the queue are in the nodes. We will check the queue size. For example, in current level, we have 3 and 2. First of all, we will pop up the queue. And the index of the queue is already known. So, we will pop up the queue size along with their index values. We will do the same thing with the queue size. And we will pop up the queue size along with the index. So, here the process is going to be very simple. For example, whatever is our current node, which we are popping up from the queue, we are going to assume the index of this current node as idx index value. So, if the current node exists left, then in that case, we will store the node's left value along with 2 into index plus 1. Similarly, if the current node exists right child, then in that case, we will store the node's right child along with 2 into index plus 2. So, this is the pseudo code for our level audit reversal. We can see it as a dry run once we see it on the given example. So, let us resize this a little bit. And basically, our while loop is over here. Our main function is complete. So, for the dry run, we are going to take this binary queue example. Let us create a queue. This is the front end. This is the rear end. We will start with our tree root. For root, we will know that we will store one along with its index. We will store one for index, which is 0. So, we have stored this. Now, for the first level, we will know that our starting index will be 0. Our ending index will be 0. Because the queue value is 1 in the queue, so the front end is also 0. Which means, here we will have maximum width of 0 minus 0 plus 1. So, the answer is going to be 1. Our answer is, which is the maximum width. We will store here. In the beginning, our maximum width will be 1 k. And then, we will process 1 of the root of the root of the left child and right child. We are going to process this loop. Where we will first remove 1 from our queue, then we will process the left child with index 1. So, we have 3 stores with index 1. And we will process 2 right child with index 2. So, we will have 2 stores with index 2. Now, we have the notes of the second level, which are all the notes that are available in the queue. So, from the second loop, we will calculate the starting index, here we have the ending index, 2 k equal, we have the starting index, 1 k equal. The maximum width will be 2 minus 1 plus 1. So, this is going to be equal to 2. So, we will update the maximum width to 2. Similarly, for the next level, we will process 3 and 2 k children notes. So, first of all, we are going to evict and pop 3 from here. So, we will pop 3 from here and add 3 k children notes to the queue. So, we will add 3 k children notes to the queue. So, this means that for 5, index will be 3. Similarly, for 3, index will be 4. And, for the next level, we will pop 2 and we will add the children or the child of 2. So, 2 k is the right child that exists, for which the index value will be ideal. Here, there is a missing note, which exists in the CBT, which does not exist here. So, we don't need to add the same as in the queue. So, here we will add another value, which is 9 with an index value of 6. So, in this way, we will have the third level of all the notes, 1 with our queue. Now, here, we will have the ending index, 6 k equal, the starting index will be 3 k equal, plus 1, this is going to be equal to 4. So, finally, we will update the maximum width to 4. And, after that, we are going to, if we don't have a child of 5 or 5, then we will not add anything. So, we will pop 3, then we will pop 9, and in this way, our queue will be completely empty. So, this is how we are able to calculate the maximum width after comparing the current width at each possible level using the level order reversal. In which, we have used the most important concept, that is of CBT indexing. That is, in a complete binary tree, in which the indexing is in the area, we actually did not do the indexing. But, we have used the concept of indexing to calculate this current width. So, let us convert this pseudo code into actual C plus code, and then we are going to analyze its time complexity. Now, this is the function that we have to complete. This can be the first, we are going to create a queue. This can be stored in the pair, we will store the tree node, and in this case, for now, we are writing it as integer value, which is going to store the index of each node in a CBT area, which is the CBT index. So, here we have Q, because first of all, we are going to push the pair of root and the value 0. And, with that, we will create an integer called maximum width, which is going to store the answer, so, until our queue size is greater than 0, then, we have to calculate the size of the current level, which is equal to Q size. And, with that, our starting index will be, that will be equal to Q, because the value of the front is its second parameter, and the ending index will be equal to Q, because the value of the back is its second parameter. Maximum width is going to be maximum of max width, and the ending index minus starting index plus 1. Now, we are going to run a loop, to process all the levels of nodes, from i equal to 0, i less than, which is the size of our current level, i.e. the nodes that are inside the queue, we will process all together, so, in this way, the level order traversal is in one go, in one single iteration, we are going to traverse all the levels of the node. So, first of all, let us store the current node, let us call it current, which is at queue, and queue, we will do this node, and then, we will check first, the current value, which is the node itself, does this left pointer exist? Similarly, we will check, or, first of all, if it exists, then, we will push the pair, the pair is the first left of this current, and, with that, the current value, second, into to plus 1. So, this is the index value, multiplied by 2 plus 1. Look, the pair has pushed the node, similarly, we are going to check for, the current value, right, if the current value exists, then, the current index, into to plus 2, let us push it inside the queue. So, in this way, this loop will be completed, our y loop will be completed, and at the end, we want to return the maximum width. Similarly, this is the overall logic, which is based on our question. Now, before we run, we are going to change the type here, to auto, and let us now run our code. Now, the code, is successfully run for us. But, here, we have to change one thing, which is the data type of these indexes. To understand the logic, let us look at this tree. Whenever we talk about the complete binary tree, because we are following the CBT indexing. So, we are following the complete binary tree, which is the total number of n levels, which means, we will get 2-dp of 1, 2-dp of 1, 2-dp of 2, 2-dp of 3. So, this is a point, where, we will get 1 level, where we will get 31 nodes, or, this is the approximate value of nodes, that we are going to get, at that particular level. So, the index value, will cross the index of the index, and, because, there is a very big limit, which is given, and, if you look at your constraints, then, in constraints, we can get 3000 nodes in our nodes. The worst scenario here, is that, our binary tree is completely skewed binary tree, which exists only on every level, which means, our binary tree will get 3,000 levels in our binary tree. Which means, there will be a level, where, 2-dp of 31 nodes, or, 2-dp of 31 index, which means, in the index of the CBT logic, the CBT index, in the index of 32, in the index of 32, in the index of 34, which means, if, in the index value, this index, here, starting index, ending index, calculating, or, these values, these values, cannot be integer values, because, in any worst scenario, they are going to exceed the integer limit. Which means, we have to make them change, and, we have to make them, unsigned, long, long, Int. So this is the data type that we are going to change. Similarly, here, this unsigned long long int will be the type cast to integer. So this is the entire value that we want to type cast. And with that, we want to change the size here. So here, now, the pair we will store, the node and index, the type of index, we will have to change it because we are following CBT indexing. So we will run this once and let's submit it. So this is how we are going to solve the problem of finding the maximum width in a binary sheet. Now, whatever we have logic used here, if we talk about its time complexity. So because we are basically performing our binary tree per level order traversal. Which means we are traversing the whole binary tree every single node, but we are traversing that node once. That is, once we push it inside the cube and then pop it and process the nodes of its children. Which means, our entire time complexity will be equal to the time complexity of level order traversal in binary trees. So the time complexity of our approach is going to be linear, that is, big of n gate code. So this is how we solve the problem of finding the maximum width. If you have successfully completed today's lecture, then you can market and is down in the comments. This is how to share your progress with me on Twitter, just calling up your niche description box and then we will get it. Today, we will have so many more mechanics lectures and keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.52,
+            "text": " Hi everyone and welcome to the complete DSS series and today we are going to solve an important"
+        },
+        {
+            "start": 8.52,
+            "end": 11.8,
+            "text": " binary tree problem which is called maximum width of a binary tree."
+        },
+        {
+            "start": 11.8,
+            "end": 16.6,
+            "text": " Now if we want to concept any other DSS then we will get a playlist in it."
+        },
+        {
+            "start": 16.6,
+            "end": 20.0,
+            "text": " Also there is a link for a company-wise DSS sheet in the description box."
+        },
+        {
+            "start": 20.0,
+            "end": 24.6,
+            "text": " So let's start with the question of our binary tree given in our question which we need to return"
+        },
+        {
+            "start": 24.6,
+            "end": 26.6,
+            "text": " to its maximum width."
+        },
+        {
+            "start": 26.6,
+            "end": 29.400000000000002,
+            "text": " This is also a problem 6, 6, 2 and lead code."
+        },
+        {
+            "start": 29.4,
+            "end": 31.959999999999997,
+            "text": " Now what exactly is this maximum width?"
+        },
+        {
+            "start": 31.959999999999997,
+            "end": 37.96,
+            "text": " Maximum width in the question is the longest length between the end nodes of any level."
+        },
+        {
+            "start": 37.96,
+            "end": 41.4,
+            "text": " Basically tree K is one level which is the end nodes."
+        },
+        {
+            "start": 41.4,
+            "end": 45.4,
+            "text": " If this level is starting node then this is the ending node."
+        },
+        {
+            "start": 45.4,
+            "end": 50.4,
+            "text": " So between these two nodes including both of the nodes, how much length will we have?"
+        },
+        {
+            "start": 50.4,
+            "end": 52.4,
+            "text": " How many nodes will we have?"
+        },
+        {
+            "start": 52.4,
+            "end": 57.4,
+            "text": " Assuming that if this binary tree is a complete binary tree."
+        },
+        {
+            "start": 57.4,
+            "end": 60.4,
+            "text": " We have already read the series about the binary tree."
+        },
+        {
+            "start": 60.4,
+            "end": 67.4,
+            "text": " CBT, complete binary tree is basically a tree which has all the levels filled except the last one."
+        },
+        {
+            "start": 67.4,
+            "end": 70.4,
+            "text": " And the last level is left from the end node."
+        },
+        {
+            "start": 70.4,
+            "end": 76.4,
+            "text": " The meaning of the complete binary tree is that if we imagine this tree as a complete binary tree"
+        },
+        {
+            "start": 76.4,
+            "end": 80.4,
+            "text": " then two more left child will be added here."
+        },
+        {
+            "start": 80.4,
+            "end": 84.4,
+            "text": " Which will calculate the maximum width of our tree."
+        },
+        {
+            "start": 85.4,
+            "end": 88.4,
+            "text": " So if we want to calculate the maximum width in this tree."
+        },
+        {
+            "start": 88.4,
+            "end": 91.4,
+            "text": " So first we can calculate the first level width."
+        },
+        {
+            "start": 91.4,
+            "end": 93.4,
+            "text": " First level is because there is only one node."
+        },
+        {
+            "start": 93.4,
+            "end": 95.4,
+            "text": " So this will be the one equal to the one."
+        },
+        {
+            "start": 95.4,
+            "end": 97.4,
+            "text": " Second level is calculate the width of the tree."
+        },
+        {
+            "start": 97.4,
+            "end": 98.4,
+            "text": " So this is the starting node."
+        },
+        {
+            "start": 98.4,
+            "end": 99.4,
+            "text": " This is the ending node."
+        },
+        {
+            "start": 99.4,
+            "end": 101.4,
+            "text": " There will be no additional nodes in the middle."
+        },
+        {
+            "start": 101.4,
+            "end": 103.4,
+            "text": " So the width is going to be equal to two."
+        },
+        {
+            "start": 103.4,
+            "end": 106.4,
+            "text": " Third level is calculate the width of the tree."
+        },
+        {
+            "start": 106.4,
+            "end": 108.4,
+            "text": " The starting node is ending node."
+        },
+        {
+            "start": 108.4,
+            "end": 111.4,
+            "text": " In the middle we have even a binary tree."
+        },
+        {
+            "start": 111.4,
+            "end": 116.4,
+            "text": " But because we are imagining CBT, we have a more node between the two."
+        },
+        {
+            "start": 116.4,
+            "end": 119.4,
+            "text": " So the total width is going to be equal to four."
+        },
+        {
+            "start": 119.4,
+            "end": 125.4,
+            "text": " So finally the answer will be the maximum width that is going to be four which is going to be three."
+        },
+        {
+            "start": 125.4,
+            "end": 127.4,
+            "text": " We can understand one more example better."
+        },
+        {
+            "start": 127.4,
+            "end": 129.4,
+            "text": " Let us take an example of this binary tree."
+        },
+        {
+            "start": 129.4,
+            "end": 133.4,
+            "text": " If we try to imagine CBT in this binary tree."
+        },
+        {
+            "start": 133.4,
+            "end": 136.4,
+            "text": " Then we will have to add additional nodes in this tree."
+        },
+        {
+            "start": 136.4,
+            "end": 139.4,
+            "text": " Here we have three child."
+        },
+        {
+            "start": 139.4,
+            "end": 142.4,
+            "text": " For example, we have a left child."
+        },
+        {
+            "start": 142.4,
+            "end": 144.4,
+            "text": " We have five nodes."
+        },
+        {
+            "start": 144.4,
+            "end": 146.4,
+            "text": " We have a right child."
+        },
+        {
+            "start": 146.4,
+            "end": 148.4,
+            "text": " These imaginary nodes are absent nodes."
+        },
+        {
+            "start": 148.4,
+            "end": 150.4,
+            "text": " They have left and right child."
+        },
+        {
+            "start": 150.4,
+            "end": 154.4,
+            "text": " And this node will also have a left and right child."
+        },
+        {
+            "start": 154.4,
+            "end": 157.4,
+            "text": " Now if we try to calculate the maximum width."
+        },
+        {
+            "start": 157.4,
+            "end": 160.4,
+            "text": " So first level is the maximum width."
+        },
+        {
+            "start": 160.4,
+            "end": 163.4,
+            "text": " The second level is the starting node."
+        },
+        {
+            "start": 163.4,
+            "end": 165.4,
+            "text": " This will be the ending."
+        },
+        {
+            "start": 165.4,
+            "end": 166.4,
+            "text": " We have a right child."
+        },
+        {
+            "start": 166.4,
+            "end": 168.4,
+            "text": " Third level is the starting node."
+        },
+        {
+            "start": 168.4,
+            "end": 169.4,
+            "text": " This is the ending node."
+        },
+        {
+            "start": 169.4,
+            "end": 171.4,
+            "text": " Total four nodes will be coming to us."
+        },
+        {
+            "start": 171.4,
+            "end": 172.4,
+            "text": " So width is equal to four."
+        },
+        {
+            "start": 172.4,
+            "end": 174.4,
+            "text": " Last means fourth level."
+        },
+        {
+            "start": 174.4,
+            "end": 175.4,
+            "text": " This is the starting node."
+        },
+        {
+            "start": 175.4,
+            "end": 176.4,
+            "text": " This is the ending node."
+        },
+        {
+            "start": 176.4,
+            "end": 179.4,
+            "text": " But in between these nodes we have five more nodes."
+        },
+        {
+            "start": 179.4,
+            "end": 181.4,
+            "text": " So the width is going to be equal to seven."
+        },
+        {
+            "start": 181.4,
+            "end": 183.4,
+            "text": " So the longest available width for us is seven."
+        },
+        {
+            "start": 183.4,
+            "end": 186.4,
+            "text": " So our answer will be seven for maximum width."
+        },
+        {
+            "start": 186.4,
+            "end": 190.4,
+            "text": " Similarly, we can imagine a complete binary tree."
+        },
+        {
+            "start": 190.4,
+            "end": 194.4,
+            "text": " Where the levels are completely filled."
+        },
+        {
+            "start": 194.4,
+            "end": 196.4,
+            "text": " We have to calculate the maximum width."
+        },
+        {
+            "start": 196.4,
+            "end": 199.4,
+            "text": " If we look at the logical way of calculating the maximum width."
+        },
+        {
+            "start": 199.4,
+            "end": 201.4,
+            "text": " We have exactly done this."
+        },
+        {
+            "start": 201.4,
+            "end": 205.4,
+            "text": " We have traveled the binary tree to level."
+        },
+        {
+            "start": 205.4,
+            "end": 209.4,
+            "text": " And we are trying to calculate the width of each level."
+        },
+        {
+            "start": 209.4,
+            "end": 214.4,
+            "text": " And we are storing the maximum value from the width of each level."
+        },
+        {
+            "start": 214.4,
+            "end": 217.4,
+            "text": " So why not use this same approach in our code?"
+        },
+        {
+            "start": 217.4,
+            "end": 221.4,
+            "text": " What we want to do is we are traveling to level."
+        },
+        {
+            "start": 221.4,
+            "end": 224.4,
+            "text": " To travel to level, we have a BFS approach."
+        },
+        {
+            "start": 224.4,
+            "end": 227.4,
+            "text": " We use Q for the binary tree's first lecture."
+        },
+        {
+            "start": 227.4,
+            "end": 230.4,
+            "text": " We have covered the first lecture of the binary tree."
+        },
+        {
+            "start": 230.4,
+            "end": 233.4,
+            "text": " And that is one of the most simple ways to traverse a tree."
+        },
+        {
+            "start": 233.4,
+            "end": 237.4,
+            "text": " So we are going to traverse a Q for our tree."
+        },
+        {
+            "start": 237.4,
+            "end": 239.4,
+            "text": " And we are going to traverse the tree."
+        },
+        {
+            "start": 239.4,
+            "end": 245.4,
+            "text": " And we are going to traverse the tree to level one of the trees."
+        },
+        {
+            "start": 245.4,
+            "end": 248.4,
+            "text": " And we are going to calculate the width of each tree."
+        },
+        {
+            "start": 248.4,
+            "end": 250.4,
+            "text": " Now how to go to level, how to go to the tree?"
+        },
+        {
+            "start": 250.4,
+            "end": 252.4,
+            "text": " That is a very simple process."
+        },
+        {
+            "start": 252.4,
+            "end": 258.4,
+            "text": " For us, the difficulty we are going to be here is that we calculate the width of each level."
+        },
+        {
+            "start": 258.4,
+            "end": 261.4,
+            "text": " And for that we are going to use something called CBT indexing."
+        },
+        {
+            "start": 261.4,
+            "end": 267.4,
+            "text": " In the complete binary tree, we can index our notes in this way."
+        },
+        {
+            "start": 267.4,
+            "end": 270.4,
+            "text": " Basically, whenever we talk about the complete binary tree,"
+        },
+        {
+            "start": 270.4,
+            "end": 276.4,
+            "text": " we know that the complete binary tree has completely filled all the remaining levels with notes."
+        },
+        {
+            "start": 276.4,
+            "end": 279.4,
+            "text": " Which means, the level that is also needed is on the top of the zero notes."
+        },
+        {
+            "start": 279.4,
+            "end": 281.4,
+            "text": " The first level is on the top of the one note."
+        },
+        {
+            "start": 281.4,
+            "end": 283.4,
+            "text": " The second level is on the top of the two notes."
+        },
+        {
+            "start": 283.4,
+            "end": 286.4,
+            "text": " And similarly, the third level is on the top of the binary tree."
+        },
+        {
+            "start": 286.4,
+            "end": 288.4,
+            "text": " And the second level is on the top of the two notes."
+        },
+        {
+            "start": 288.4,
+            "end": 291.4,
+            "text": " Given that K is less than N."
+        },
+        {
+            "start": 291.4,
+            "end": 296.4,
+            "text": " Which means, we can represent the complete binary tree in a special area."
+        },
+        {
+            "start": 296.4,
+            "end": 301.4,
+            "text": " If I try to represent this tree in the form of this special area,"
+        },
+        {
+            "start": 301.4,
+            "end": 305.4,
+            "text": " then we will always store our tree root on the zero index."
+        },
+        {
+            "start": 305.4,
+            "end": 308.4,
+            "text": " This rule is that we can follow the indexing in CBT indexing."
+        },
+        {
+            "start": 308.4,
+            "end": 312.4,
+            "text": " Whenever we represent the complete binary tree in any form of this area."
+        },
+        {
+            "start": 312.4,
+            "end": 315.4,
+            "text": " So here, our tree root is equal to one, which means,"
+        },
+        {
+            "start": 315.4,
+            "end": 318.4,
+            "text": " we will store our 0th index on the one hand."
+        },
+        {
+            "start": 318.4,
+            "end": 325.4,
+            "text": " And this rule follows that if any parent note is on the top of the zero index,"
+        },
+        {
+            "start": 325.4,
+            "end": 330.4,
+            "text": " then the left child will be 2 into i plus 1th index."
+        },
+        {
+            "start": 330.4,
+            "end": 335.4,
+            "text": " And the right child of that node will always store our 2 into i plus 2th index."
+        },
+        {
+            "start": 336.4,
+            "end": 340.4,
+            "text": " Which means, if this is the parent note, where i value is 0,"
+        },
+        {
+            "start": 340.4,
+            "end": 346.4,
+            "text": " then 2 into 0 plus 1, our 3th index will store our 2nd index."
+        },
+        {
+            "start": 346.4,
+            "end": 352.4,
+            "text": " And in this way, we can store our tree's different notes."
+        },
+        {
+            "start": 352.4,
+            "end": 355.4,
+            "text": " So here, we have 3, here we have 2, here we have 2."
+        },
+        {
+            "start": 355.4,
+            "end": 360.4,
+            "text": " Similarly, if I mention the index, this is index 0, this is index 1, this is index 2."
+        },
+        {
+            "start": 360.4,
+            "end": 362.4,
+            "text": " So if we have 3, then we have index value 1."
+        },
+        {
+            "start": 363.4,
+            "end": 367.4,
+            "text": " So 5th is going to get stored at 2 into 1 plus 1, this is going to be 3,"
+        },
+        {
+            "start": 367.4,
+            "end": 370.4,
+            "text": " this is going to be 4, this is going to be 5, this is going to be 6."
+        },
+        {
+            "start": 370.4,
+            "end": 375.4,
+            "text": " So our past, the 5th index will store on the index 4th,"
+        },
+        {
+            "start": 375.4,
+            "end": 377.4,
+            "text": " the 9th index on the index 6th."
+        },
+        {
+            "start": 377.4,
+            "end": 381.4,
+            "text": " Now here, we will notice that given binary tree is not a complete binary tree."
+        },
+        {
+            "start": 381.4,
+            "end": 386.4,
+            "text": " So in our area, we will have some index values, where we will not store anything."
+        },
+        {
+            "start": 386.4,
+            "end": 388.4,
+            "text": " Because the node that we have there does not exist."
+        },
+        {
+            "start": 389.4,
+            "end": 396.4,
+            "text": " But even though this node is not a binary tree, we can keep track of it in our area."
+        },
+        {
+            "start": 396.4,
+            "end": 398.4,
+            "text": " Because we are using CBT based index."
+        },
+        {
+            "start": 398.4,
+            "end": 403.4,
+            "text": " That means, basically, if we try to calculate the width of this level,"
+        },
+        {
+            "start": 403.4,
+            "end": 407.4,
+            "text": " so the width is basically the total number of notes that we should be in CBT,"
+        },
+        {
+            "start": 407.4,
+            "end": 410.4,
+            "text": " according to the CBT logic in this level."
+        },
+        {
+            "start": 410.4,
+            "end": 415.4,
+            "text": " So what we can do is simply, if we have starting index and ending index,"
+        },
+        {
+            "start": 415.4,
+            "end": 417.4,
+            "text": " which is 3 and 6."
+        },
+        {
+            "start": 417.4,
+            "end": 420.4,
+            "text": " So 6 means, we will do 3, how many minuses, plus 1."
+        },
+        {
+            "start": 420.4,
+            "end": 424.4,
+            "text": " So this value is going to be 4, which is the total width for this particular level."
+        },
+        {
+            "start": 424.4,
+            "end": 429.4,
+            "text": " Which means, for any level, if we want to calculate the width of this,"
+        },
+        {
+            "start": 429.4,
+            "end": 435.4,
+            "text": " so the width is going to be the ending index, minus the starting index, plus 1."
+        },
+        {
+            "start": 435.4,
+            "end": 439.4,
+            "text": " So basically, to calculate our width, we have to do 3-mail level order traversal,"
+        },
+        {
+            "start": 439.4,
+            "end": 442.4,
+            "text": " and we have to do level order traversal time for every node."
+        },
+        {
+            "start": 442.4,
+            "end": 445.4,
+            "text": " We will also store the index values of this node."
+        },
+        {
+            "start": 445.4,
+            "end": 450.4,
+            "text": " We will create this area from different places, and we need to store the area inside our nodes."
+        },
+        {
+            "start": 450.4,
+            "end": 453.4,
+            "text": " We will store the level order traversal, where we also store our node."
+        },
+        {
+            "start": 453.4,
+            "end": 456.4,
+            "text": " Along with that, we will store an integer value, which is going to be the index."
+        },
+        {
+            "start": 456.4,
+            "end": 461.4,
+            "text": " And because in the level order traversal, we can always see our queue front and end nodes."
+        },
+        {
+            "start": 461.4,
+            "end": 465.4,
+            "text": " So we will always be able to access the index and ending nodes of this node."
+        },
+        {
+            "start": 465.4,
+            "end": 471.4,
+            "text": " Which will be able to access every single level of this node to the level order traversal."
+        },
+        {
+            "start": 471.4,
+            "end": 474.4,
+            "text": " So let's try to summarize this logic in the form of a pseudo-code,"
+        },
+        {
+            "start": 474.4,
+            "end": 477.4,
+            "text": " and then we will do a dry run."
+        },
+        {
+            "start": 477.4,
+            "end": 479.4,
+            "text": " So first of all, we will do what we are going to do."
+        },
+        {
+            "start": 479.4,
+            "end": 481.4,
+            "text": " Basically, we have a function, which is the return type integer,"
+        },
+        {
+            "start": 481.4,
+            "end": 485.4,
+            "text": " and this function is going to give us maximum width."
+        },
+        {
+            "start": 485.4,
+            "end": 489.4,
+            "text": " This function has a tree key root, which is already available for us."
+        },
+        {
+            "start": 489.4,
+            "end": 492.4,
+            "text": " What we have to do is, first of all, we will create a queue,"
+        },
+        {
+            "start": 492.4,
+            "end": 495.4,
+            "text": " and we will store two things inside the queue."
+        },
+        {
+            "start": 495.4,
+            "end": 499.4,
+            "text": " Let's store a pair of node star, i.e. our tree key node,"
+        },
+        {
+            "start": 500.4,
+            "end": 502.4,
+            "text": " and we are going to store it in it."
+        },
+        {
+            "start": 502.4,
+            "end": 505.4,
+            "text": " For now, we are calling it an integer value,"
+        },
+        {
+            "start": 505.4,
+            "end": 508.4,
+            "text": " but with the implementation, we are going to convert it into unsigned long-longed."
+        },
+        {
+            "start": 508.4,
+            "end": 511.4,
+            "text": " The reason is now explaining the value in a little while."
+        },
+        {
+            "start": 511.4,
+            "end": 514.4,
+            "text": " So, in the queue, we will store two pairs of values."
+        },
+        {
+            "start": 514.4,
+            "end": 517.4,
+            "text": " One is our node, and the index is with the node."
+        },
+        {
+            "start": 517.4,
+            "end": 521.4,
+            "text": " Here, we will also be the node index, node index, node index."
+        },
+        {
+            "start": 521.4,
+            "end": 523.4,
+            "text": " In this way, we are going to create a queue."
+        },
+        {
+            "start": 523.4,
+            "end": 528.4,
+            "text": " In the queue, we will push the root in it, with the fixed index value, 0."
+        },
+        {
+            "start": 528.4,
+            "end": 531.4,
+            "text": " So, we always store the root in the CBD, with the 0."
+        },
+        {
+            "start": 531.4,
+            "end": 533.4,
+            "text": " So, in the CBD, there are actually two implementations."
+        },
+        {
+            "start": 533.4,
+            "end": 536.4,
+            "text": " One is, we store our root in index 0,"
+        },
+        {
+            "start": 536.4,
+            "end": 539.4,
+            "text": " and the other is, we store our root in index 1."
+        },
+        {
+            "start": 539.4,
+            "end": 542.4,
+            "text": " We are doing our 0 index based implementation here,"
+        },
+        {
+            "start": 542.4,
+            "end": 544.4,
+            "text": " although we can also pick it up in both of them."
+        },
+        {
+            "start": 544.4,
+            "end": 546.4,
+            "text": " Depending upon which implementation we pick,"
+        },
+        {
+            "start": 546.4,
+            "end": 549.4,
+            "text": " our left and right child formula is for the index."
+        },
+        {
+            "start": 549.4,
+            "end": 551.4,
+            "text": " It is a little change for both of us."
+        },
+        {
+            "start": 551.4,
+            "end": 554.4,
+            "text": " But it doesn't really matter, because the time complexity and all the things"
+        },
+        {
+            "start": 554.4,
+            "end": 555.4,
+            "text": " are going to be the same for us."
+        },
+        {
+            "start": 555.4,
+            "end": 557.4,
+            "text": " Then, we are going to implement a loop."
+        },
+        {
+            "start": 557.4,
+            "end": 561.4,
+            "text": " We will do the loop until our queue size is greater than 0."
+        },
+        {
+            "start": 561.4,
+            "end": 566.4,
+            "text": " This is a very standard implementation of level audit reversal entries."
+        },
+        {
+            "start": 566.4,
+            "end": 569.4,
+            "text": " What we will do first, we will calculate our starting index."
+        },
+        {
+            "start": 569.4,
+            "end": 572.4,
+            "text": " Then we will calculate the ending index."
+        },
+        {
+            "start": 572.4,
+            "end": 576.4,
+            "text": " Starting index will be the value of the queue front,"
+        },
+        {
+            "start": 576.4,
+            "end": 581.4,
+            "text": " which will be the second value, which is basically the integer index value."
+        },
+        {
+            "start": 581.4,
+            "end": 584.4,
+            "text": " That will be the starting index, similarly, in the queue back."
+        },
+        {
+            "start": 584.4,
+            "end": 587.4,
+            "text": " The value we have, is the second value of the queue,"
+        },
+        {
+            "start": 587.4,
+            "end": 589.4,
+            "text": " which will be the ending index."
+        },
+        {
+            "start": 589.4,
+            "end": 592.4,
+            "text": " Along with that, we can create a variable called maximum width,"
+        },
+        {
+            "start": 592.4,
+            "end": 594.4,
+            "text": " which we can initialize with 0."
+        },
+        {
+            "start": 594.4,
+            "end": 601.4,
+            "text": " And here, we will compare the maximum width with maximum width,"
+        },
+        {
+            "start": 601.4,
+            "end": 609.4,
+            "text": " and the current width is going to be ending index minus starting index plus 1."
+        },
+        {
+            "start": 609.4,
+            "end": 614.4,
+            "text": " So, from this way, at each level, we are going to get the index of that current level."
+        },
+        {
+            "start": 614.4,
+            "end": 618.4,
+            "text": " Now, because in our implementation, we need to apply the formula"
+        },
+        {
+            "start": 618.4,
+            "end": 621.4,
+            "text": " to some level of starting index and ending index."
+        },
+        {
+            "start": 621.4,
+            "end": 626.4,
+            "text": " That means, we have to process the first level together."
+        },
+        {
+            "start": 626.4,
+            "end": 629.4,
+            "text": " If we have the first level, then we have to process the nodes together."
+        },
+        {
+            "start": 629.4,
+            "end": 632.4,
+            "text": " If the second level is the second node, then we have to process the node together."
+        },
+        {
+            "start": 632.4,
+            "end": 635.4,
+            "text": " If the third level is the third, then we have to process all the nodes together."
+        },
+        {
+            "start": 635.4,
+            "end": 641.4,
+            "text": " Which means, we are going to use a loop inside a loop to process all of the nodes of one single level."
+        },
+        {
+            "start": 641.4,
+            "end": 644.4,
+            "text": " For that, we will do something about the queue size."
+        },
+        {
+            "start": 644.4,
+            "end": 645.4,
+            "text": " We will first store the queue size."
+        },
+        {
+            "start": 645.4,
+            "end": 648.4,
+            "text": " Let's call this value, current level size."
+        },
+        {
+            "start": 648.4,
+            "end": 653.4,
+            "text": " It is a current level size, we can say that this is going to be the queue size."
+        },
+        {
+            "start": 653.4,
+            "end": 661.4,
+            "text": " And then we can run a loop from i is equal to 0 to current level size."
+        },
+        {
+            "start": 662.4,
+            "end": 666.4,
+            "text": " And in current level, all the nodes in the queue are in the nodes."
+        },
+        {
+            "start": 666.4,
+            "end": 668.4,
+            "text": " We will check the queue size."
+        },
+        {
+            "start": 668.4,
+            "end": 671.4,
+            "text": " For example, in current level, we have 3 and 2."
+        },
+        {
+            "start": 671.4,
+            "end": 673.4,
+            "text": " First of all, we will pop up the queue."
+        },
+        {
+            "start": 673.4,
+            "end": 675.4,
+            "text": " And the index of the queue is already known."
+        },
+        {
+            "start": 675.4,
+            "end": 682.4,
+            "text": " So, we will pop up the queue size along with their index values."
+        },
+        {
+            "start": 682.4,
+            "end": 684.4,
+            "text": " We will do the same thing with the queue size."
+        },
+        {
+            "start": 684.4,
+            "end": 688.4,
+            "text": " And we will pop up the queue size along with the index."
+        },
+        {
+            "start": 688.4,
+            "end": 690.4,
+            "text": " So, here the process is going to be very simple."
+        },
+        {
+            "start": 690.4,
+            "end": 696.4,
+            "text": " For example, whatever is our current node, which we are popping up from the queue,"
+        },
+        {
+            "start": 696.4,
+            "end": 702.4,
+            "text": " we are going to assume the index of this current node as idx index value."
+        },
+        {
+            "start": 702.4,
+            "end": 705.4,
+            "text": " So, if the current node exists left,"
+        },
+        {
+            "start": 705.4,
+            "end": 712.4,
+            "text": " then in that case, we will store the node's left value along with 2 into index plus 1."
+        },
+        {
+            "start": 712.4,
+            "end": 715.4,
+            "text": " Similarly, if the current node exists right child,"
+        },
+        {
+            "start": 715.4,
+            "end": 722.4,
+            "text": " then in that case, we will store the node's right child along with 2 into index plus 2."
+        },
+        {
+            "start": 722.4,
+            "end": 725.4,
+            "text": " So, this is the pseudo code for our level audit reversal."
+        },
+        {
+            "start": 725.4,
+            "end": 729.4,
+            "text": " We can see it as a dry run once we see it on the given example."
+        },
+        {
+            "start": 729.4,
+            "end": 733.4,
+            "text": " So, let us resize this a little bit."
+        },
+        {
+            "start": 733.4,
+            "end": 737.4,
+            "text": " And basically, our while loop is over here."
+        },
+        {
+            "start": 737.4,
+            "end": 739.4,
+            "text": " Our main function is complete."
+        },
+        {
+            "start": 739.4,
+            "end": 742.4,
+            "text": " So, for the dry run, we are going to take this binary queue example."
+        },
+        {
+            "start": 742.4,
+            "end": 744.4,
+            "text": " Let us create a queue."
+        },
+        {
+            "start": 744.4,
+            "end": 747.4,
+            "text": " This is the front end. This is the rear end."
+        },
+        {
+            "start": 747.4,
+            "end": 750.4,
+            "text": " We will start with our tree root."
+        },
+        {
+            "start": 750.4,
+            "end": 753.4,
+            "text": " For root, we will know that we will store one along with its index."
+        },
+        {
+            "start": 753.4,
+            "end": 755.4,
+            "text": " We will store one for index, which is 0."
+        },
+        {
+            "start": 755.4,
+            "end": 757.4,
+            "text": " So, we have stored this."
+        },
+        {
+            "start": 757.4,
+            "end": 761.4,
+            "text": " Now, for the first level, we will know that our starting index will be 0."
+        },
+        {
+            "start": 761.4,
+            "end": 763.4,
+            "text": " Our ending index will be 0."
+        },
+        {
+            "start": 763.4,
+            "end": 766.4,
+            "text": " Because the queue value is 1 in the queue, so the front end is also 0."
+        },
+        {
+            "start": 766.4,
+            "end": 771.4,
+            "text": " Which means, here we will have maximum width of 0 minus 0 plus 1."
+        },
+        {
+            "start": 771.4,
+            "end": 773.4,
+            "text": " So, the answer is going to be 1."
+        },
+        {
+            "start": 773.4,
+            "end": 775.4,
+            "text": " Our answer is, which is the maximum width."
+        },
+        {
+            "start": 775.4,
+            "end": 777.4,
+            "text": " We will store here."
+        },
+        {
+            "start": 777.4,
+            "end": 780.4,
+            "text": " In the beginning, our maximum width will be 1 k."
+        },
+        {
+            "start": 780.4,
+            "end": 785.4,
+            "text": " And then, we will process 1 of the root of the root of the left child and right child."
+        },
+        {
+            "start": 785.4,
+            "end": 788.4,
+            "text": " We are going to process this loop."
+        },
+        {
+            "start": 788.4,
+            "end": 792.4,
+            "text": " Where we will first remove 1 from our queue,"
+        },
+        {
+            "start": 792.4,
+            "end": 795.4,
+            "text": " then we will process the left child with index 1."
+        },
+        {
+            "start": 795.4,
+            "end": 798.4,
+            "text": " So, we have 3 stores with index 1."
+        },
+        {
+            "start": 798.4,
+            "end": 801.4,
+            "text": " And we will process 2 right child with index 2."
+        },
+        {
+            "start": 801.4,
+            "end": 803.4,
+            "text": " So, we will have 2 stores with index 2."
+        },
+        {
+            "start": 803.4,
+            "end": 806.4,
+            "text": " Now, we have the notes of the second level,"
+        },
+        {
+            "start": 806.4,
+            "end": 808.4,
+            "text": " which are all the notes that are available in the queue."
+        },
+        {
+            "start": 808.4,
+            "end": 812.4,
+            "text": " So, from the second loop, we will calculate the starting index,"
+        },
+        {
+            "start": 812.4,
+            "end": 815.4,
+            "text": " here we have the ending index, 2 k equal,"
+        },
+        {
+            "start": 815.4,
+            "end": 817.4,
+            "text": " we have the starting index, 1 k equal."
+        },
+        {
+            "start": 817.4,
+            "end": 820.4,
+            "text": " The maximum width will be 2 minus 1 plus 1."
+        },
+        {
+            "start": 820.4,
+            "end": 822.4,
+            "text": " So, this is going to be equal to 2."
+        },
+        {
+            "start": 822.4,
+            "end": 824.4,
+            "text": " So, we will update the maximum width to 2."
+        },
+        {
+            "start": 824.4,
+            "end": 827.4,
+            "text": " Similarly, for the next level,"
+        },
+        {
+            "start": 827.4,
+            "end": 830.4,
+            "text": " we will process 3 and 2 k children notes."
+        },
+        {
+            "start": 830.4,
+            "end": 833.4,
+            "text": " So, first of all, we are going to evict and pop 3 from here."
+        },
+        {
+            "start": 833.4,
+            "end": 837.4,
+            "text": " So, we will pop 3 from here and add 3 k children notes to the queue."
+        },
+        {
+            "start": 837.4,
+            "end": 839.4,
+            "text": " So, we will add 3 k children notes to the queue."
+        },
+        {
+            "start": 839.4,
+            "end": 842.4,
+            "text": " So, this means that for 5, index will be 3."
+        },
+        {
+            "start": 842.4,
+            "end": 845.4,
+            "text": " Similarly, for 3, index will be 4."
+        },
+        {
+            "start": 846.4,
+            "end": 852.4,
+            "text": " And, for the next level, we will pop 2 and we will add the children or the child of 2."
+        },
+        {
+            "start": 852.4,
+            "end": 854.4,
+            "text": " So, 2 k is the right child that exists,"
+        },
+        {
+            "start": 854.4,
+            "end": 856.4,
+            "text": " for which the index value will be ideal."
+        },
+        {
+            "start": 856.4,
+            "end": 858.4,
+            "text": " Here, there is a missing note,"
+        },
+        {
+            "start": 858.4,
+            "end": 861.4,
+            "text": " which exists in the CBT, which does not exist here."
+        },
+        {
+            "start": 861.4,
+            "end": 863.4,
+            "text": " So, we don't need to add the same as in the queue."
+        },
+        {
+            "start": 863.4,
+            "end": 868.4,
+            "text": " So, here we will add another value, which is 9 with an index value of 6."
+        },
+        {
+            "start": 868.4,
+            "end": 871.4,
+            "text": " So, in this way, we will have the third level of all the notes,"
+        },
+        {
+            "start": 871.4,
+            "end": 872.4,
+            "text": " 1 with our queue."
+        },
+        {
+            "start": 872.4,
+            "end": 875.4,
+            "text": " Now, here, we will have the ending index, 6 k equal,"
+        },
+        {
+            "start": 875.4,
+            "end": 877.4,
+            "text": " the starting index will be 3 k equal,"
+        },
+        {
+            "start": 877.4,
+            "end": 879.4,
+            "text": " plus 1, this is going to be equal to 4."
+        },
+        {
+            "start": 879.4,
+            "end": 882.4,
+            "text": " So, finally, we will update the maximum width to 4."
+        },
+        {
+            "start": 883.4,
+            "end": 885.4,
+            "text": " And, after that, we are going to,"
+        },
+        {
+            "start": 885.4,
+            "end": 888.4,
+            "text": " if we don't have a child of 5 or 5, then we will not add anything."
+        },
+        {
+            "start": 888.4,
+            "end": 891.4,
+            "text": " So, we will pop 3, then we will pop 9,"
+        },
+        {
+            "start": 891.4,
+            "end": 893.4,
+            "text": " and in this way, our queue will be completely empty."
+        },
+        {
+            "start": 893.4,
+            "end": 897.4,
+            "text": " So, this is how we are able to calculate the maximum width after comparing the current width"
+        },
+        {
+            "start": 897.4,
+            "end": 900.4,
+            "text": " at each possible level using the level order reversal."
+        },
+        {
+            "start": 900.4,
+            "end": 903.4,
+            "text": " In which, we have used the most important concept,"
+        },
+        {
+            "start": 903.4,
+            "end": 905.4,
+            "text": " that is of CBT indexing."
+        },
+        {
+            "start": 905.4,
+            "end": 907.4,
+            "text": " That is, in a complete binary tree,"
+        },
+        {
+            "start": 907.4,
+            "end": 909.4,
+            "text": " in which the indexing is in the area,"
+        },
+        {
+            "start": 909.4,
+            "end": 911.4,
+            "text": " we actually did not do the indexing."
+        },
+        {
+            "start": 911.4,
+            "end": 916.4,
+            "text": " But, we have used the concept of indexing to calculate this current width."
+        },
+        {
+            "start": 916.4,
+            "end": 919.4,
+            "text": " So, let us convert this pseudo code into actual C plus code,"
+        },
+        {
+            "start": 919.4,
+            "end": 921.4,
+            "text": " and then we are going to analyze its time complexity."
+        },
+        {
+            "start": 921.4,
+            "end": 923.4,
+            "text": " Now, this is the function that we have to complete."
+        },
+        {
+            "start": 923.4,
+            "end": 925.4,
+            "text": " This can be the first, we are going to create a queue."
+        },
+        {
+            "start": 925.4,
+            "end": 927.4,
+            "text": " This can be stored in the pair,"
+        },
+        {
+            "start": 927.4,
+            "end": 930.4,
+            "text": " we will store the tree node, and in this case,"
+        },
+        {
+            "start": 930.4,
+            "end": 933.4,
+            "text": " for now, we are writing it as integer value,"
+        },
+        {
+            "start": 933.4,
+            "end": 937.4,
+            "text": " which is going to store the index of each node in a CBT area,"
+        },
+        {
+            "start": 937.4,
+            "end": 938.4,
+            "text": " which is the CBT index."
+        },
+        {
+            "start": 939.4,
+            "end": 940.4,
+            "text": " So, here we have Q,"
+        },
+        {
+            "start": 940.4,
+            "end": 945.4,
+            "text": " because first of all, we are going to push the pair of root and the value 0."
+        },
+        {
+            "start": 945.4,
+            "end": 950.4,
+            "text": " And, with that, we will create an integer called maximum width,"
+        },
+        {
+            "start": 950.4,
+            "end": 952.4,
+            "text": " which is going to store the answer,"
+        },
+        {
+            "start": 952.4,
+            "end": 956.4,
+            "text": " so, until our queue size is greater than 0,"
+        },
+        {
+            "start": 956.4,
+            "end": 963.4,
+            "text": " then, we have to calculate the size of the current level,"
+        },
+        {
+            "start": 963.4,
+            "end": 965.4,
+            "text": " which is equal to Q size."
+        },
+        {
+            "start": 965.4,
+            "end": 968.4,
+            "text": " And, with that, our starting index will be,"
+        },
+        {
+            "start": 968.4,
+            "end": 970.4,
+            "text": " that will be equal to Q,"
+        },
+        {
+            "start": 970.4,
+            "end": 974.4,
+            "text": " because the value of the front is its second parameter,"
+        },
+        {
+            "start": 974.4,
+            "end": 976.4,
+            "text": " and the ending index will be equal to Q,"
+        },
+        {
+            "start": 976.4,
+            "end": 980.4,
+            "text": " because the value of the back is its second parameter."
+        },
+        {
+            "start": 980.4,
+            "end": 985.4,
+            "text": " Maximum width is going to be maximum of max width,"
+        },
+        {
+            "start": 985.4,
+            "end": 992.4,
+            "text": " and the ending index minus starting index plus 1."
+        },
+        {
+            "start": 993.4,
+            "end": 995.4,
+            "text": " Now, we are going to run a loop,"
+        },
+        {
+            "start": 995.4,
+            "end": 997.4,
+            "text": " to process all the levels of nodes,"
+        },
+        {
+            "start": 997.4,
+            "end": 999.4,
+            "text": " from i equal to 0,"
+        },
+        {
+            "start": 999.4,
+            "end": 1000.4,
+            "text": " i less than,"
+        },
+        {
+            "start": 1000.4,
+            "end": 1002.4,
+            "text": " which is the size of our current level,"
+        },
+        {
+            "start": 1002.4,
+            "end": 1004.4,
+            "text": " i.e. the nodes that are inside the queue,"
+        },
+        {
+            "start": 1004.4,
+            "end": 1006.4,
+            "text": " we will process all together,"
+        },
+        {
+            "start": 1006.4,
+            "end": 1007.4,
+            "text": " so, in this way,"
+        },
+        {
+            "start": 1007.4,
+            "end": 1009.4,
+            "text": " the level order traversal is in one go,"
+        },
+        {
+            "start": 1009.4,
+            "end": 1010.4,
+            "text": " in one single iteration,"
+        },
+        {
+            "start": 1010.4,
+            "end": 1013.4,
+            "text": " we are going to traverse all the levels of the node."
+        },
+        {
+            "start": 1013.4,
+            "end": 1015.4,
+            "text": " So, first of all,"
+        },
+        {
+            "start": 1015.4,
+            "end": 1018.4,
+            "text": " let us store the current node,"
+        },
+        {
+            "start": 1018.4,
+            "end": 1020.4,
+            "text": " let us call it current,"
+        },
+        {
+            "start": 1020.4,
+            "end": 1022.4,
+            "text": " which is at queue,"
+        },
+        {
+            "start": 1022.4,
+            "end": 1025.4,
+            "text": " and queue, we will do this node,"
+        },
+        {
+            "start": 1025.4,
+            "end": 1028.4,
+            "text": " and then, we will check first,"
+        },
+        {
+            "start": 1028.4,
+            "end": 1031.4,
+            "text": " the current value, which is the node itself,"
+        },
+        {
+            "start": 1031.4,
+            "end": 1035.4,
+            "text": " does this left pointer exist?"
+        },
+        {
+            "start": 1035.4,
+            "end": 1037.4,
+            "text": " Similarly, we will check,"
+        },
+        {
+            "start": 1037.4,
+            "end": 1039.4,
+            "text": " or, first of all,"
+        },
+        {
+            "start": 1039.4,
+            "end": 1040.4,
+            "text": " if it exists,"
+        },
+        {
+            "start": 1040.4,
+            "end": 1042.4,
+            "text": " then, we will push the pair,"
+        },
+        {
+            "start": 1042.4,
+            "end": 1045.4,
+            "text": " the pair is the first left of this current,"
+        },
+        {
+            "start": 1045.4,
+            "end": 1046.4,
+            "text": " and, with that,"
+        },
+        {
+            "start": 1046.4,
+            "end": 1047.4,
+            "text": " the current value,"
+        },
+        {
+            "start": 1047.4,
+            "end": 1048.4,
+            "text": " second,"
+        },
+        {
+            "start": 1048.4,
+            "end": 1050.4,
+            "text": " into to plus 1."
+        },
+        {
+            "start": 1050.4,
+            "end": 1051.4,
+            "text": " So, this is the index value,"
+        },
+        {
+            "start": 1051.4,
+            "end": 1052.4,
+            "text": " multiplied by 2 plus 1."
+        },
+        {
+            "start": 1052.4,
+            "end": 1054.4,
+            "text": " Look, the pair has pushed the node,"
+        },
+        {
+            "start": 1054.4,
+            "end": 1056.4,
+            "text": " similarly, we are going to check for,"
+        },
+        {
+            "start": 1056.4,
+            "end": 1058.4,
+            "text": " the current value,"
+        },
+        {
+            "start": 1058.4,
+            "end": 1059.4,
+            "text": " right,"
+        },
+        {
+            "start": 1059.4,
+            "end": 1061.4,
+            "text": " if the current value exists,"
+        },
+        {
+            "start": 1061.4,
+            "end": 1062.4,
+            "text": " then, the current index,"
+        },
+        {
+            "start": 1062.4,
+            "end": 1063.4,
+            "text": " into to plus 2,"
+        },
+        {
+            "start": 1063.4,
+            "end": 1065.4,
+            "text": " let us push it inside the queue."
+        },
+        {
+            "start": 1065.4,
+            "end": 1066.4,
+            "text": " So, in this way,"
+        },
+        {
+            "start": 1066.4,
+            "end": 1067.4,
+            "text": " this loop will be completed,"
+        },
+        {
+            "start": 1067.4,
+            "end": 1069.4,
+            "text": " our y loop will be completed,"
+        },
+        {
+            "start": 1069.4,
+            "end": 1070.4,
+            "text": " and at the end,"
+        },
+        {
+            "start": 1070.4,
+            "end": 1073.4,
+            "text": " we want to return the maximum width."
+        },
+        {
+            "start": 1073.4,
+            "end": 1074.4,
+            "text": " Similarly,"
+        },
+        {
+            "start": 1074.4,
+            "end": 1076.4,
+            "text": " this is the overall logic,"
+        },
+        {
+            "start": 1076.4,
+            "end": 1078.4,
+            "text": " which is based on our question."
+        },
+        {
+            "start": 1078.4,
+            "end": 1079.4,
+            "text": " Now, before we run,"
+        },
+        {
+            "start": 1079.4,
+            "end": 1081.4,
+            "text": " we are going to change the type here,"
+        },
+        {
+            "start": 1081.4,
+            "end": 1082.4,
+            "text": " to auto,"
+        },
+        {
+            "start": 1082.4,
+            "end": 1084.4,
+            "text": " and let us now run our code."
+        },
+        {
+            "start": 1084.4,
+            "end": 1085.4,
+            "text": " Now, the code,"
+        },
+        {
+            "start": 1085.4,
+            "end": 1087.4,
+            "text": " is successfully run for us."
+        },
+        {
+            "start": 1087.4,
+            "end": 1088.4,
+            "text": " But, here,"
+        },
+        {
+            "start": 1088.4,
+            "end": 1090.4,
+            "text": " we have to change one thing,"
+        },
+        {
+            "start": 1090.4,
+            "end": 1092.4,
+            "text": " which is the data type of these indexes."
+        },
+        {
+            "start": 1092.4,
+            "end": 1094.4,
+            "text": " To understand the logic,"
+        },
+        {
+            "start": 1094.4,
+            "end": 1095.4,
+            "text": " let us look at this tree."
+        },
+        {
+            "start": 1095.4,
+            "end": 1097.4,
+            "text": " Whenever we talk about the complete binary tree,"
+        },
+        {
+            "start": 1097.4,
+            "end": 1100.4,
+            "text": " because we are following the CBT indexing."
+        },
+        {
+            "start": 1100.4,
+            "end": 1101.4,
+            "text": " So,"
+        },
+        {
+            "start": 1101.4,
+            "end": 1103.4,
+            "text": " we are following the complete binary tree,"
+        },
+        {
+            "start": 1103.4,
+            "end": 1105.4,
+            "text": " which is the total number of n levels,"
+        },
+        {
+            "start": 1105.4,
+            "end": 1106.4,
+            "text": " which means,"
+        },
+        {
+            "start": 1106.4,
+            "end": 1108.4,
+            "text": " we will get 2-dp of 1,"
+        },
+        {
+            "start": 1108.4,
+            "end": 1110.4,
+            "text": " 2-dp of 1,"
+        },
+        {
+            "start": 1110.4,
+            "end": 1112.4,
+            "text": " 2-dp of 2,"
+        },
+        {
+            "start": 1112.4,
+            "end": 1113.4,
+            "text": " 2-dp of 3."
+        },
+        {
+            "start": 1113.4,
+            "end": 1115.4,
+            "text": " So, this is a point,"
+        },
+        {
+            "start": 1115.4,
+            "end": 1116.4,
+            "text": " where,"
+        },
+        {
+            "start": 1116.4,
+            "end": 1117.4,
+            "text": " we will get 1 level,"
+        },
+        {
+            "start": 1117.4,
+            "end": 1119.4,
+            "text": " where we will get 31 nodes,"
+        },
+        {
+            "start": 1119.4,
+            "end": 1120.4,
+            "text": " or,"
+        },
+        {
+            "start": 1120.4,
+            "end": 1122.4,
+            "text": " this is the approximate value of nodes,"
+        },
+        {
+            "start": 1122.4,
+            "end": 1124.4,
+            "text": " that we are going to get,"
+        },
+        {
+            "start": 1124.4,
+            "end": 1125.4,
+            "text": " at that particular level."
+        },
+        {
+            "start": 1125.4,
+            "end": 1127.4,
+            "text": " So, the index value,"
+        },
+        {
+            "start": 1127.4,
+            "end": 1129.4,
+            "text": " will cross the index of the index,"
+        },
+        {
+            "start": 1129.4,
+            "end": 1130.4,
+            "text": " and,"
+        },
+        {
+            "start": 1130.4,
+            "end": 1131.4,
+            "text": " because,"
+        },
+        {
+            "start": 1131.4,
+            "end": 1132.4,
+            "text": " there is a very big limit,"
+        },
+        {
+            "start": 1132.4,
+            "end": 1133.4,
+            "text": " which is given,"
+        },
+        {
+            "start": 1133.4,
+            "end": 1134.4,
+            "text": " and,"
+        },
+        {
+            "start": 1134.4,
+            "end": 1136.4,
+            "text": " if you look at your constraints,"
+        },
+        {
+            "start": 1136.4,
+            "end": 1137.4,
+            "text": " then, in constraints,"
+        },
+        {
+            "start": 1137.4,
+            "end": 1139.4,
+            "text": " we can get 3000 nodes in our nodes."
+        },
+        {
+            "start": 1139.4,
+            "end": 1141.4,
+            "text": " The worst scenario here,"
+        },
+        {
+            "start": 1141.4,
+            "end": 1142.4,
+            "text": " is that,"
+        },
+        {
+            "start": 1142.4,
+            "end": 1144.4,
+            "text": " our binary tree is completely skewed binary tree,"
+        },
+        {
+            "start": 1144.4,
+            "end": 1146.4,
+            "text": " which exists only on every level,"
+        },
+        {
+            "start": 1146.4,
+            "end": 1147.4,
+            "text": " which means,"
+        },
+        {
+            "start": 1147.4,
+            "end": 1149.4,
+            "text": " our binary tree will get"
+        },
+        {
+            "start": 1149.4,
+            "end": 1151.4,
+            "text": " 3,000 levels in our binary tree."
+        },
+        {
+            "start": 1151.4,
+            "end": 1152.4,
+            "text": " Which means,"
+        },
+        {
+            "start": 1152.4,
+            "end": 1153.4,
+            "text": " there will be a level,"
+        },
+        {
+            "start": 1153.4,
+            "end": 1154.4,
+            "text": " where,"
+        },
+        {
+            "start": 1154.4,
+            "end": 1155.4,
+            "text": " 2-dp of 31 nodes,"
+        },
+        {
+            "start": 1155.4,
+            "end": 1156.4,
+            "text": " or,"
+        },
+        {
+            "start": 1156.4,
+            "end": 1157.4,
+            "text": " 2-dp of 31 index,"
+        },
+        {
+            "start": 1157.4,
+            "end": 1158.4,
+            "text": " which means,"
+        },
+        {
+            "start": 1158.4,
+            "end": 1160.4,
+            "text": " in the index of the CBT logic,"
+        },
+        {
+            "start": 1160.4,
+            "end": 1161.4,
+            "text": " the CBT index,"
+        },
+        {
+            "start": 1161.4,
+            "end": 1162.4,
+            "text": " in the index of 32,"
+        },
+        {
+            "start": 1162.4,
+            "end": 1163.4,
+            "text": " in the index of 32,"
+        },
+        {
+            "start": 1163.4,
+            "end": 1164.4,
+            "text": " in the index of 34,"
+        },
+        {
+            "start": 1164.4,
+            "end": 1165.4,
+            "text": " which means,"
+        },
+        {
+            "start": 1165.4,
+            "end": 1166.4,
+            "text": " if,"
+        },
+        {
+            "start": 1166.4,
+            "end": 1167.4,
+            "text": " in the index value,"
+        },
+        {
+            "start": 1167.4,
+            "end": 1168.4,
+            "text": " this index,"
+        },
+        {
+            "start": 1168.4,
+            "end": 1169.4,
+            "text": " here,"
+        },
+        {
+            "start": 1169.4,
+            "end": 1170.4,
+            "text": " starting index,"
+        },
+        {
+            "start": 1170.4,
+            "end": 1171.4,
+            "text": " ending index,"
+        },
+        {
+            "start": 1171.4,
+            "end": 1172.4,
+            "text": " calculating,"
+        },
+        {
+            "start": 1172.4,
+            "end": 1173.4,
+            "text": " or,"
+        },
+        {
+            "start": 1173.4,
+            "end": 1174.4,
+            "text": " these values,"
+        },
+        {
+            "start": 1174.4,
+            "end": 1175.4,
+            "text": " these values,"
+        },
+        {
+            "start": 1175.4,
+            "end": 1176.4,
+            "text": " cannot be integer values,"
+        },
+        {
+            "start": 1176.4,
+            "end": 1177.4,
+            "text": " because,"
+        },
+        {
+            "start": 1177.4,
+            "end": 1178.4,
+            "text": " in any worst scenario,"
+        },
+        {
+            "start": 1178.4,
+            "end": 1180.4,
+            "text": " they are going to exceed the integer limit."
+        },
+        {
+            "start": 1180.4,
+            "end": 1181.4,
+            "text": " Which means,"
+        },
+        {
+            "start": 1181.4,
+            "end": 1182.4,
+            "text": " we have to make them change,"
+        },
+        {
+            "start": 1182.4,
+            "end": 1183.4,
+            "text": " and,"
+        },
+        {
+            "start": 1183.4,
+            "end": 1184.4,
+            "text": " we have to make them,"
+        },
+        {
+            "start": 1184.4,
+            "end": 1185.4,
+            "text": " unsigned,"
+        },
+        {
+            "start": 1185.4,
+            "end": 1186.4,
+            "text": " long,"
+        },
+        {
+            "start": 1186.4,
+            "end": 1187.4,
+            "text": " long,"
+        },
+        {
+            "start": 1187.4,
+            "end": 1188.4,
+            "text": " Int."
+        },
+        {
+            "start": 1188.4,
+            "end": 1191.4,
+            "text": " So this is the data type that we are going to change."
+        },
+        {
+            "start": 1191.4,
+            "end": 1198.4,
+            "text": " Similarly, here, this unsigned long long int will be the type cast to integer."
+        },
+        {
+            "start": 1198.4,
+            "end": 1202.4,
+            "text": " So this is the entire value that we want to type cast."
+        },
+        {
+            "start": 1202.4,
+            "end": 1206.4,
+            "text": " And with that, we want to change the size here."
+        },
+        {
+            "start": 1206.4,
+            "end": 1209.4,
+            "text": " So here, now, the pair we will store, the node and index,"
+        },
+        {
+            "start": 1209.4,
+            "end": 1214.4,
+            "text": " the type of index, we will have to change it because we are following CBT indexing."
+        },
+        {
+            "start": 1214.4,
+            "end": 1218.4,
+            "text": " So we will run this once and let's submit it."
+        },
+        {
+            "start": 1218.4,
+            "end": 1223.4,
+            "text": " So this is how we are going to solve the problem of finding the maximum width in a binary sheet."
+        },
+        {
+            "start": 1223.4,
+            "end": 1227.4,
+            "text": " Now, whatever we have logic used here, if we talk about its time complexity."
+        },
+        {
+            "start": 1227.4,
+            "end": 1231.4,
+            "text": " So because we are basically performing our binary tree per level order traversal."
+        },
+        {
+            "start": 1231.4,
+            "end": 1235.4,
+            "text": " Which means we are traversing the whole binary tree every single node,"
+        },
+        {
+            "start": 1235.4,
+            "end": 1237.4,
+            "text": " but we are traversing that node once."
+        },
+        {
+            "start": 1237.4,
+            "end": 1242.4,
+            "text": " That is, once we push it inside the cube and then pop it and process the nodes of its children."
+        },
+        {
+            "start": 1242.4,
+            "end": 1248.4,
+            "text": " Which means, our entire time complexity will be equal to the time complexity of level order traversal in binary trees."
+        },
+        {
+            "start": 1248.4,
+            "end": 1251.4,
+            "text": " So the time complexity of our approach is going to be linear,"
+        },
+        {
+            "start": 1251.4,
+            "end": 1253.4,
+            "text": " that is, big of n gate code."
+        },
+        {
+            "start": 1253.4,
+            "end": 1256.4,
+            "text": " So this is how we solve the problem of finding the maximum width."
+        },
+        {
+            "start": 1256.4,
+            "end": 1259.4,
+            "text": " If you have successfully completed today's lecture, then you can market and is down in the comments."
+        },
+        {
+            "start": 1259.4,
+            "end": 1262.4,
+            "text": " This is how to share your progress with me on Twitter,"
+        },
+        {
+            "start": 1262.4,
+            "end": 1264.4,
+            "text": " just calling up your niche description box and then we will get it."
+        },
+        {
+            "start": 1264.4,
+            "end": 1268.4,
+            "text": " Today, we will have so many more mechanics lectures and keep learning and keep exploring."
+        }
+    ]
+}

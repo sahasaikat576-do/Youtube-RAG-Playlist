@@ -1,0 +1,1268 @@
+{
+    "video_id": "OZPmEA_8FM8",
+    "title": "L75. The Celebrity Problem | Stack & Queue",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve an interesting DSC problem which is called the celebrity problem. Now if we have DSC or someone else, then we will get the value of the game in the web as well. Also there is a link for a company-wise DSC sheet in the description box. So let's start with our question. This is called the celebrity problem. Just that we are given a 2D array. Basically we have a matrix given which is a square matrix n cross n size and every matrix that is in the x or the y. Now these x or 1 values represent the connections between people. For example, we have this matrix given. So let's visualize this once. So this is the matrix that we have. First we have the values in 0, 1, 0, then triple 0 and 0, 0, 1, 0. So in this way we have the matrix given in the x and 1s. Now wherever we have the matrix, the array of i, j value 1 is the value of i, which means the person knows the jth person. And for us this is the question of the same information basis, we have to find the celebrity in n-1. And who is the celebrity? A celebrity is basically a person who is known to all but does not know anyone. Means celebrity is the celebrity. So every person who is a celebrity will know the celebrity. So we know that all the array of i, i, j value of the celebrity is equal to 1. But the celebrity does not know anyone whose value is the celebrity. Sometimes the array of celebrity is the value of i. So the value of i is the celebrity. So the same thing happens in the case of the celebrity in n-1. So for example let us suppose we have this matrix given. If we imagine that this is person 0, this is person 1, this is person 2. So this is the map given in this way. Now we know that 0 is the one who knows the number of the person. Which means 0 is the one who knows the number of the person. 0, here 1 is known. Which means 0 is never a celebrity. Because the celebrity does not know anyone. So we have 3 candidates, 0, 1 and 2. Which we have cancelled 0 because it cannot be the celebrity because 0 is 1. Similarly 2 is known to all 2, which means 2 is not a celebrity. So 2 is also cancelled. If you see 1, then 1 is no other person who knows the number of the person. So 1 is going to be the final answer. And 1 is the celebrity that we were looking for. So in this way we have to identify the person in the problem who is going to be the celebrity in the matrix. So on this information basis we are going to solve our questions. Basically we need 2 piece of information, the most important thing that we have already discussed. First of all, we know that celebrity knows everyone. Which means every area of i, celebrity value. We have to have the matrix in it. For all i, and second condition we say that all the areas of celebrity are equal to the value of i. Because the celebrity does not know anyone. So in that case, for all index i, we need these values. Now we are going to identify the celebrity in these 2 conditions. Now we will use our elimination logic to identify the celebrity. The elimination logic means that if our matrix size is n cross n, then we have basically n candidates, which can be the celebrity. So we have 0 to n minus 1 to all the values, which can be the potential candidate for being a celebrity. So what we will do is, we will analyze all the pairs of candidates. Basically what we will do is, if we have the equal of n to the value of n, then we know that we have 3 potential candidates. 0, 1 and 2. Now we will analyze these 3 together in the form of pairs. First we will analyze the two candidates, which celebrity can be a celebrity and which not. So what we are going to do is, we will recreate our matrix here. So this is the matrix that we have right now. We have the index values of 0, 1, 2 and 0, 1, 2. We will analyze our first pair, which is 0. What we can say is that if we are given an array of i, j value, then depending upon whether it is 0 or 1, we have 2 cases. Let us suppose we have also found out that the array of i, j value is 0. In that case, we know that the person, does not know the jth person, which means that j can never be a celebrity. Because celebrity knows every single one. If i, j, can not be a celebrity, then j can never be a celebrity. So what we can say in that case is that we can eliminate j because j cannot be a final answer. Simply, it is opposite to the same thing. i, j value is 1. In that case, we know that the person, does not know the person, but we will eliminate i because i can never be the celebrity. Because it knows 1 person. So in that case, we will eliminate i. So simply for these two pairs, what we will do? We will analyze that who will eliminate them? For 0 and 1, we will analyze an array of 0,1. Basically, this will be i and this will be j for us. We know that 0,1's value is equal to 1. Which means we will eliminate i, which means we will eliminate 0. This will never be a celebrity. We will eliminate 0. So we will eliminate all the potential candidates. And now we have only two candidates. Now we will start the same process. Now we will pick our next pair. In this case, i is going to be 1 and j is going to be 2. So next time we will analyze an array of 1,2. An array of 1,2's value is equal to 0. Which means we will not know 1,2. Which means we will not be able to get 2. So in that case, we will eliminate j. Which is 2. So we have eliminated j here. And we are left with a single value which is equal to 1. Which means the only potential candidate who can be the celebrity in the problem. Now whenever we find a single candidate, we can also have issues there. What can be the issue? The issue can be that we can only get a single candidate. But that is the actual celebrity. For example, if 1,0's value was not equal to 1, then what would have been the case? 1 would have known 0. Which means that no one of us could have any potential celebrity in these 3 candidates. No one would have any final answer in this case. So whenever we single out a final candidate, we have to check these two conditions twice. To see for such discrepancies. So basically we will look at this candidate for 1. So if we look at all the common celebrity values of 1, then we will know 0,1,2,1,2. And we will have to see that all the celebrity values of 1,0 should be equal to 1. So if we need 1,0,1,1,1, then we will have a celebrity in this case. If we have a single candidate in this case, then we have taken the case from the other candidate. But this could never be our final answer. In this case, we have to turn to minus 1. So this is the overall logic on the basis of which we solve our problem. Now here we have a small approach between single and single. Because we will pick the pairs of i and j. So we will use a stack data structure. Basically what we will do? We will start with a stack data structure. Which we will insert all of our values. So by taking 0,1,1, we will insert all the values. And by taking 1,1, we will pop the pairs of values. So we can start with 2 and 1 pair. We will eliminate 2 and 1. So we can make the same celebrity in the stack. We will analyze the pair in the stack. Which is 1 and 0. And we can make the same celebrity's potential candidate in the stack. And we will repeat this process till we have no single candidate in the stack. So how will we get our pseudo code? In pseudo code, we can start by creating a stack of integer values s. And in the stack, we can run a loop from i equal 0 to n minus 1. Jarm stack will push all the i values. Then we are going to run a loop. Till our stack size is greater than 1. Till the stack is minimum to the element. Till the moment we want to run our loop. Now we will pop the two elements from the stack. Let us suppose we say i, let us say the other element. i is the top of the stack element. And then we will pop the element. Same thing will be done here. Next element will be the top of the stack. We will make j and then we will pop it. Then we have to apply these two conditions. i.e. the array of i, j is the same. So we will eliminate j. So basically if the array of i, j becomes equal to 0. In this case, we will eliminate j, which means we will push i back from the stack. So the stack inside we are going to push our i-at index. And the other element will be the stack inside we will push our j-at index. So this is going to be the while loop. Now as the while loop will end, we will tell you that our stack is at least one value. So in this case, we have to analyze that all the values of the celebrity. Which means the top of the stack is this our final answer or not. So we will verify these two conditions with the help of a single loop. We will check all the i-at index. So we can choose i equal to 0 from n-1 for the loop. And we can check both the conditions. Which means we will run a loop from i equal to i less than n i plus plus. We will check every time. If we have the array of i, j value. We need the array of i, j value. But if this value is zero, or if we have the array of celebrity, i-k value. We will know that the guarantee that we will answer will be equal to minus 1. So we will return our minus 1 value here. Because no one should have such a case for this celebrity potential candidate. Where no i-at index celebrity does not know. Or where celebrity knows another person. So in this case we are going to return minus 1. Now we have to remember that the condition in this loop is basically that our i should not be equal to celebrity. In the case of i equal to celebrity, we do not check these two conditions. So in this if condition, we can put another condition. In this way, where i is not equal to the celebrity value. And then we will check these two conditions. So when the value of i-k value is equal to the i-k value. And when i is equal to j, we do not need to check that case. Now if the minus 1 return is here. That means no celebrity exists. So we can simply return our answer value. And our answer is basically the celebrity, which we have shortlisted. So this is the entire logic we solve on our basis. Let us convert the pseudo code into actual code. Now we are going to write the code on the visual studio code. But this code is going to get submitted to any platform. Now this is the function, which we have to complete. We have a vector of integer given in the form of array. And we have to return our final answer value. So first of all, let us start by creating an integer stack s. We have all the values from i equal to i less than our n. In fact, let us also create n, which is equal to array dot size. i less than n i plus plus. First of all, we will push the stack inside. All the index values. As the stack is inside the index value, we will run a loop. Till the size of the stack is greater than 1. First of all, we will pop up our two values. Integer i is going to be stack dot top and s dot pop. Similarly, we will pop up our jth value from the stack. And then we are going to decide which candidate we want to eliminate. If the array of i comma j value is equal to zero, in that case, we will eliminate j as the stack. That is, the stack is going to push the jth value inside. At the end of this loop, we will tell you that the stack size is equal to 1 or less than 1. In that case, the top of our stack is the same. That is basically our potential celebrity. So we will remove the value from the stack and check all the conditions. So from i equal to zero, i less than n i plus plus. We will check every time if i is not equal to celebrity and an array of i comma celebrity becomes equal to zero or array of celebrity comma i becomes equal to 1. In both the cases, we will return minus 1. Otherwise, we will return our celebrity value. So this is how the entire process is going to look like. So once we save it and then we will analyze the time and space complexity. So the celebrity for this particular example is 1. Now if we replace zero, we will have the answer of minus 1. So we will have the value of minus 1. We have done the time and space complexity in terms of time and complexity. We have done the loop of n. If we look at this y loop, we are eliminating each y loop iteration in one index. And while loop will go up until our stack doesn't remain in the single element. So overall, this y loop will run in n times and will be the linear time complexity. This is the linear time complexity. So overall, the time complexity of our code is that time complexity is equal to big off n. If we talk about space complexity, because we have used the space we have used additionally. So our space complexity is also big off n. So in this way, we solve the linear time complexity in our own question, which is the optimal way to solve the celebrity problem. So if you have successfully completed today's lecture, you can market in this down in the comments. Also share your progress with me on Twitter, which will be in the description box below. Today, we will learn how to make a modern lecture and keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.5,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve an interesting"
+        },
+        {
+            "start": 8.5,
+            "end": 10.82,
+            "text": " DSC problem which is called the celebrity problem."
+        },
+        {
+            "start": 10.82,
+            "end": 15.0,
+            "text": " Now if we have DSC or someone else, then we will get the value of the game in the"
+        },
+        {
+            "start": 15.0,
+            "end": 16.0,
+            "text": " web as well."
+        },
+        {
+            "start": 16.0,
+            "end": 18.0,
+            "text": " Also there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 18.0,
+            "end": 19.0,
+            "text": " So let's start with our question."
+        },
+        {
+            "start": 19.0,
+            "end": 21.0,
+            "text": " This is called the celebrity problem."
+        },
+        {
+            "start": 21.0,
+            "end": 24.0,
+            "text": " Just that we are given a 2D array."
+        },
+        {
+            "start": 24.0,
+            "end": 29.2,
+            "text": " Basically we have a matrix given which is a square matrix n cross n size and every matrix"
+        },
+        {
+            "start": 29.2,
+            "end": 32.2,
+            "text": " that is in the x or the y."
+        },
+        {
+            "start": 32.2,
+            "end": 37.2,
+            "text": " Now these x or 1 values represent the connections between people."
+        },
+        {
+            "start": 37.2,
+            "end": 40.2,
+            "text": " For example, we have this matrix given."
+        },
+        {
+            "start": 40.2,
+            "end": 42.2,
+            "text": " So let's visualize this once."
+        },
+        {
+            "start": 42.2,
+            "end": 44.2,
+            "text": " So this is the matrix that we have."
+        },
+        {
+            "start": 44.2,
+            "end": 50.2,
+            "text": " First we have the values in 0, 1, 0, then triple 0 and 0, 0, 1, 0."
+        },
+        {
+            "start": 50.2,
+            "end": 54.2,
+            "text": " So in this way we have the matrix given in the x and 1s."
+        },
+        {
+            "start": 54.2,
+            "end": 61.2,
+            "text": " Now wherever we have the matrix, the array of i, j value 1 is the value of i, which means"
+        },
+        {
+            "start": 61.2,
+            "end": 64.2,
+            "text": " the person knows the jth person."
+        },
+        {
+            "start": 64.2,
+            "end": 71.2,
+            "text": " And for us this is the question of the same information basis, we have to find the celebrity in n-1."
+        },
+        {
+            "start": 71.2,
+            "end": 72.2,
+            "text": " And who is the celebrity?"
+        },
+        {
+            "start": 72.2,
+            "end": 77.2,
+            "text": " A celebrity is basically a person who is known to all but does not know anyone."
+        },
+        {
+            "start": 77.2,
+            "end": 80.2,
+            "text": " Means celebrity is the celebrity."
+        },
+        {
+            "start": 80.2,
+            "end": 89.2,
+            "text": " So every person who is a celebrity will know the celebrity."
+        },
+        {
+            "start": 89.2,
+            "end": 96.2,
+            "text": " So we know that all the array of i, i, j value of the celebrity is equal to 1."
+        },
+        {
+            "start": 96.2,
+            "end": 99.2,
+            "text": " But the celebrity does not know anyone whose value is the celebrity."
+        },
+        {
+            "start": 99.2,
+            "end": 103.2,
+            "text": " Sometimes the array of celebrity is the value of i."
+        },
+        {
+            "start": 103.2,
+            "end": 106.2,
+            "text": " So the value of i is the celebrity."
+        },
+        {
+            "start": 106.2,
+            "end": 110.2,
+            "text": " So the same thing happens in the case of the celebrity in n-1."
+        },
+        {
+            "start": 110.2,
+            "end": 113.2,
+            "text": " So for example let us suppose we have this matrix given."
+        },
+        {
+            "start": 113.2,
+            "end": 118.2,
+            "text": " If we imagine that this is person 0, this is person 1, this is person 2."
+        },
+        {
+            "start": 118.2,
+            "end": 121.2,
+            "text": " So this is the map given in this way."
+        },
+        {
+            "start": 121.2,
+            "end": 125.2,
+            "text": " Now we know that 0 is the one who knows the number of the person."
+        },
+        {
+            "start": 125.2,
+            "end": 129.2,
+            "text": " Which means 0 is the one who knows the number of the person."
+        },
+        {
+            "start": 129.2,
+            "end": 131.2,
+            "text": " 0, here 1 is known."
+        },
+        {
+            "start": 131.2,
+            "end": 134.2,
+            "text": " Which means 0 is never a celebrity."
+        },
+        {
+            "start": 134.2,
+            "end": 136.2,
+            "text": " Because the celebrity does not know anyone."
+        },
+        {
+            "start": 136.2,
+            "end": 139.2,
+            "text": " So we have 3 candidates, 0, 1 and 2."
+        },
+        {
+            "start": 139.2,
+            "end": 144.2,
+            "text": " Which we have cancelled 0 because it cannot be the celebrity because 0 is 1."
+        },
+        {
+            "start": 144.2,
+            "end": 149.2,
+            "text": " Similarly 2 is known to all 2, which means 2 is not a celebrity."
+        },
+        {
+            "start": 149.2,
+            "end": 152.2,
+            "text": " So 2 is also cancelled."
+        },
+        {
+            "start": 152.2,
+            "end": 156.2,
+            "text": " If you see 1, then 1 is no other person who knows the number of the person."
+        },
+        {
+            "start": 156.2,
+            "end": 158.2,
+            "text": " So 1 is going to be the final answer."
+        },
+        {
+            "start": 158.2,
+            "end": 161.2,
+            "text": " And 1 is the celebrity that we were looking for."
+        },
+        {
+            "start": 161.2,
+            "end": 164.2,
+            "text": " So in this way we have to identify the person in the problem"
+        },
+        {
+            "start": 164.2,
+            "end": 167.2,
+            "text": " who is going to be the celebrity in the matrix."
+        },
+        {
+            "start": 167.2,
+            "end": 170.2,
+            "text": " So on this information basis we are going to solve our questions."
+        },
+        {
+            "start": 170.2,
+            "end": 176.2,
+            "text": " Basically we need 2 piece of information, the most important thing that we have already discussed."
+        },
+        {
+            "start": 176.2,
+            "end": 180.2,
+            "text": " First of all, we know that celebrity knows everyone."
+        },
+        {
+            "start": 180.2,
+            "end": 184.2,
+            "text": " Which means every area of i, celebrity value."
+        },
+        {
+            "start": 184.2,
+            "end": 187.2,
+            "text": " We have to have the matrix in it."
+        },
+        {
+            "start": 187.2,
+            "end": 193.2,
+            "text": " For all i, and second condition we say that all the areas of celebrity"
+        },
+        {
+            "start": 193.2,
+            "end": 196.2,
+            "text": " are equal to the value of i."
+        },
+        {
+            "start": 196.2,
+            "end": 198.2,
+            "text": " Because the celebrity does not know anyone."
+        },
+        {
+            "start": 198.2,
+            "end": 202.2,
+            "text": " So in that case, for all index i, we need these values."
+        },
+        {
+            "start": 202.2,
+            "end": 207.2,
+            "text": " Now we are going to identify the celebrity in these 2 conditions."
+        },
+        {
+            "start": 207.2,
+            "end": 211.2,
+            "text": " Now we will use our elimination logic to identify the celebrity."
+        },
+        {
+            "start": 211.2,
+            "end": 216.2,
+            "text": " The elimination logic means that if our matrix size is n cross n,"
+        },
+        {
+            "start": 216.2,
+            "end": 220.2,
+            "text": " then we have basically n candidates, which can be the celebrity."
+        },
+        {
+            "start": 220.2,
+            "end": 224.2,
+            "text": " So we have 0 to n minus 1 to all the values,"
+        },
+        {
+            "start": 224.2,
+            "end": 227.2,
+            "text": " which can be the potential candidate for being a celebrity."
+        },
+        {
+            "start": 227.2,
+            "end": 232.2,
+            "text": " So what we will do is, we will analyze all the pairs of candidates."
+        },
+        {
+            "start": 232.2,
+            "end": 237.2,
+            "text": " Basically what we will do is, if we have the equal of n to the value of n,"
+        },
+        {
+            "start": 237.2,
+            "end": 240.2,
+            "text": " then we know that we have 3 potential candidates."
+        },
+        {
+            "start": 240.2,
+            "end": 242.2,
+            "text": " 0, 1 and 2."
+        },
+        {
+            "start": 242.2,
+            "end": 246.2,
+            "text": " Now we will analyze these 3 together in the form of pairs."
+        },
+        {
+            "start": 246.2,
+            "end": 250.2,
+            "text": " First we will analyze the two candidates,"
+        },
+        {
+            "start": 250.2,
+            "end": 253.2,
+            "text": " which celebrity can be a celebrity and which not."
+        },
+        {
+            "start": 253.2,
+            "end": 257.2,
+            "text": " So what we are going to do is, we will recreate our matrix here."
+        },
+        {
+            "start": 258.2,
+            "end": 260.2,
+            "text": " So this is the matrix that we have right now."
+        },
+        {
+            "start": 260.2,
+            "end": 265.2,
+            "text": " We have the index values of 0, 1, 2 and 0, 1, 2."
+        },
+        {
+            "start": 265.2,
+            "end": 268.2,
+            "text": " We will analyze our first pair, which is 0."
+        },
+        {
+            "start": 268.2,
+            "end": 274.2,
+            "text": " What we can say is that if we are given an array of i, j value,"
+        },
+        {
+            "start": 274.2,
+            "end": 279.2,
+            "text": " then depending upon whether it is 0 or 1, we have 2 cases."
+        },
+        {
+            "start": 279.2,
+            "end": 284.2,
+            "text": " Let us suppose we have also found out that the array of i, j value is 0."
+        },
+        {
+            "start": 284.2,
+            "end": 289.2,
+            "text": " In that case, we know that the person, does not know the jth person,"
+        },
+        {
+            "start": 289.2,
+            "end": 292.2,
+            "text": " which means that j can never be a celebrity."
+        },
+        {
+            "start": 292.2,
+            "end": 295.2,
+            "text": " Because celebrity knows every single one."
+        },
+        {
+            "start": 295.2,
+            "end": 299.2,
+            "text": " If i, j, can not be a celebrity, then j can never be a celebrity."
+        },
+        {
+            "start": 299.2,
+            "end": 306.2,
+            "text": " So what we can say in that case is that we can eliminate j because j cannot be a final answer."
+        },
+        {
+            "start": 306.2,
+            "end": 309.2,
+            "text": " Simply, it is opposite to the same thing."
+        },
+        {
+            "start": 309.2,
+            "end": 311.2,
+            "text": " i, j value is 1."
+        },
+        {
+            "start": 311.2,
+            "end": 315.2,
+            "text": " In that case, we know that the person, does not know the person,"
+        },
+        {
+            "start": 315.2,
+            "end": 321.2,
+            "text": " but we will eliminate i because i can never be the celebrity."
+        },
+        {
+            "start": 321.2,
+            "end": 323.2,
+            "text": " Because it knows 1 person."
+        },
+        {
+            "start": 323.2,
+            "end": 326.2,
+            "text": " So in that case, we will eliminate i."
+        },
+        {
+            "start": 326.2,
+            "end": 329.2,
+            "text": " So simply for these two pairs, what we will do?"
+        },
+        {
+            "start": 329.2,
+            "end": 332.2,
+            "text": " We will analyze that who will eliminate them?"
+        },
+        {
+            "start": 332.2,
+            "end": 338.2,
+            "text": " For 0 and 1, we will analyze an array of 0,1."
+        },
+        {
+            "start": 338.2,
+            "end": 342.2,
+            "text": " Basically, this will be i and this will be j for us."
+        },
+        {
+            "start": 342.2,
+            "end": 345.2,
+            "text": " We know that 0,1's value is equal to 1."
+        },
+        {
+            "start": 345.2,
+            "end": 349.2,
+            "text": " Which means we will eliminate i, which means we will eliminate 0."
+        },
+        {
+            "start": 349.2,
+            "end": 351.2,
+            "text": " This will never be a celebrity."
+        },
+        {
+            "start": 351.2,
+            "end": 353.2,
+            "text": " We will eliminate 0."
+        },
+        {
+            "start": 353.2,
+            "end": 356.2,
+            "text": " So we will eliminate all the potential candidates."
+        },
+        {
+            "start": 356.2,
+            "end": 359.2,
+            "text": " And now we have only two candidates."
+        },
+        {
+            "start": 359.2,
+            "end": 361.2,
+            "text": " Now we will start the same process."
+        },
+        {
+            "start": 361.2,
+            "end": 364.2,
+            "text": " Now we will pick our next pair."
+        },
+        {
+            "start": 364.2,
+            "end": 369.2,
+            "text": " In this case, i is going to be 1 and j is going to be 2."
+        },
+        {
+            "start": 369.2,
+            "end": 373.2,
+            "text": " So next time we will analyze an array of 1,2."
+        },
+        {
+            "start": 373.2,
+            "end": 376.2,
+            "text": " An array of 1,2's value is equal to 0."
+        },
+        {
+            "start": 376.2,
+            "end": 378.2,
+            "text": " Which means we will not know 1,2."
+        },
+        {
+            "start": 378.2,
+            "end": 380.2,
+            "text": " Which means we will not be able to get 2."
+        },
+        {
+            "start": 380.2,
+            "end": 382.2,
+            "text": " So in that case, we will eliminate j."
+        },
+        {
+            "start": 382.2,
+            "end": 384.2,
+            "text": " Which is 2."
+        },
+        {
+            "start": 384.2,
+            "end": 386.2,
+            "text": " So we have eliminated j here."
+        },
+        {
+            "start": 386.2,
+            "end": 388.2,
+            "text": " And we are left with a single value which is equal to 1."
+        },
+        {
+            "start": 388.2,
+            "end": 393.2,
+            "text": " Which means the only potential candidate who can be the celebrity in the problem."
+        },
+        {
+            "start": 393.2,
+            "end": 396.2,
+            "text": " Now whenever we find a single candidate,"
+        },
+        {
+            "start": 396.2,
+            "end": 398.2,
+            "text": " we can also have issues there."
+        },
+        {
+            "start": 398.2,
+            "end": 399.2,
+            "text": " What can be the issue?"
+        },
+        {
+            "start": 399.2,
+            "end": 403.2,
+            "text": " The issue can be that we can only get a single candidate."
+        },
+        {
+            "start": 403.2,
+            "end": 405.2,
+            "text": " But that is the actual celebrity."
+        },
+        {
+            "start": 405.2,
+            "end": 410.2,
+            "text": " For example, if 1,0's value was not equal to 1,"
+        },
+        {
+            "start": 410.2,
+            "end": 412.2,
+            "text": " then what would have been the case?"
+        },
+        {
+            "start": 412.2,
+            "end": 413.2,
+            "text": " 1 would have known 0."
+        },
+        {
+            "start": 413.2,
+            "end": 417.2,
+            "text": " Which means that no one of us could have any potential celebrity in these 3 candidates."
+        },
+        {
+            "start": 417.2,
+            "end": 419.2,
+            "text": " No one would have any final answer in this case."
+        },
+        {
+            "start": 419.2,
+            "end": 422.2,
+            "text": " So whenever we single out a final candidate,"
+        },
+        {
+            "start": 422.2,
+            "end": 426.2,
+            "text": " we have to check these two conditions twice."
+        },
+        {
+            "start": 426.2,
+            "end": 429.2,
+            "text": " To see for such discrepancies."
+        },
+        {
+            "start": 429.2,
+            "end": 431.2,
+            "text": " So basically we will look at this candidate for 1."
+        },
+        {
+            "start": 431.2,
+            "end": 435.2,
+            "text": " So if we look at all the common celebrity values of 1,"
+        },
+        {
+            "start": 435.2,
+            "end": 438.2,
+            "text": " then we will know 0,1,2,1,2."
+        },
+        {
+            "start": 438.2,
+            "end": 444.2,
+            "text": " And we will have to see that all the celebrity values of 1,0 should be equal to 1."
+        },
+        {
+            "start": 444.2,
+            "end": 446.2,
+            "text": " So if we need 1,0,1,1,1,"
+        },
+        {
+            "start": 446.2,
+            "end": 449.2,
+            "text": " then we will have a celebrity in this case."
+        },
+        {
+            "start": 449.2,
+            "end": 452.2,
+            "text": " If we have a single candidate in this case,"
+        },
+        {
+            "start": 452.2,
+            "end": 454.2,
+            "text": " then we have taken the case from the other candidate."
+        },
+        {
+            "start": 454.2,
+            "end": 456.2,
+            "text": " But this could never be our final answer."
+        },
+        {
+            "start": 456.2,
+            "end": 458.2,
+            "text": " In this case, we have to turn to minus 1."
+        },
+        {
+            "start": 458.2,
+            "end": 460.2,
+            "text": " So this is the overall logic on the basis of which we solve our problem."
+        },
+        {
+            "start": 460.2,
+            "end": 463.2,
+            "text": " Now here we have a small approach between single and single."
+        },
+        {
+            "start": 463.2,
+            "end": 467.2,
+            "text": " Because we will pick the pairs of i and j."
+        },
+        {
+            "start": 467.2,
+            "end": 469.2,
+            "text": " So we will use a stack data structure."
+        },
+        {
+            "start": 469.2,
+            "end": 471.2,
+            "text": " Basically what we will do?"
+        },
+        {
+            "start": 471.2,
+            "end": 474.2,
+            "text": " We will start with a stack data structure."
+        },
+        {
+            "start": 474.2,
+            "end": 477.2,
+            "text": " Which we will insert all of our values."
+        },
+        {
+            "start": 477.2,
+            "end": 480.2,
+            "text": " So by taking 0,1,1, we will insert all the values."
+        },
+        {
+            "start": 480.2,
+            "end": 484.2,
+            "text": " And by taking 1,1, we will pop the pairs of values."
+        },
+        {
+            "start": 484.2,
+            "end": 486.2,
+            "text": " So we can start with 2 and 1 pair."
+        },
+        {
+            "start": 486.2,
+            "end": 488.2,
+            "text": " We will eliminate 2 and 1."
+        },
+        {
+            "start": 488.2,
+            "end": 491.2,
+            "text": " So we can make the same celebrity in the stack."
+        },
+        {
+            "start": 491.2,
+            "end": 494.2,
+            "text": " We will analyze the pair in the stack."
+        },
+        {
+            "start": 494.2,
+            "end": 497.2,
+            "text": " Which is 1 and 0."
+        },
+        {
+            "start": 497.2,
+            "end": 501.2,
+            "text": " And we can make the same celebrity's potential candidate in the stack."
+        },
+        {
+            "start": 501.2,
+            "end": 507.2,
+            "text": " And we will repeat this process till we have no single candidate in the stack."
+        },
+        {
+            "start": 507.2,
+            "end": 509.2,
+            "text": " So how will we get our pseudo code?"
+        },
+        {
+            "start": 509.2,
+            "end": 514.2,
+            "text": " In pseudo code, we can start by creating a stack of integer values s."
+        },
+        {
+            "start": 515.2,
+            "end": 520.2,
+            "text": " And in the stack, we can run a loop from i equal 0 to n minus 1."
+        },
+        {
+            "start": 520.2,
+            "end": 523.2,
+            "text": " Jarm stack will push all the i values."
+        },
+        {
+            "start": 523.2,
+            "end": 526.2,
+            "text": " Then we are going to run a loop."
+        },
+        {
+            "start": 526.2,
+            "end": 530.2,
+            "text": " Till our stack size is greater than 1."
+        },
+        {
+            "start": 530.2,
+            "end": 532.2,
+            "text": " Till the stack is minimum to the element."
+        },
+        {
+            "start": 532.2,
+            "end": 534.2,
+            "text": " Till the moment we want to run our loop."
+        },
+        {
+            "start": 534.2,
+            "end": 537.2,
+            "text": " Now we will pop the two elements from the stack."
+        },
+        {
+            "start": 537.2,
+            "end": 540.2,
+            "text": " Let us suppose we say i, let us say the other element."
+        },
+        {
+            "start": 541.2,
+            "end": 543.2,
+            "text": " i is the top of the stack element."
+        },
+        {
+            "start": 543.2,
+            "end": 545.2,
+            "text": " And then we will pop the element."
+        },
+        {
+            "start": 545.2,
+            "end": 547.2,
+            "text": " Same thing will be done here."
+        },
+        {
+            "start": 547.2,
+            "end": 549.2,
+            "text": " Next element will be the top of the stack."
+        },
+        {
+            "start": 549.2,
+            "end": 552.2,
+            "text": " We will make j and then we will pop it."
+        },
+        {
+            "start": 552.2,
+            "end": 554.2,
+            "text": " Then we have to apply these two conditions."
+        },
+        {
+            "start": 554.2,
+            "end": 556.2,
+            "text": " i.e. the array of i, j is the same."
+        },
+        {
+            "start": 556.2,
+            "end": 558.2,
+            "text": " So we will eliminate j."
+        },
+        {
+            "start": 558.2,
+            "end": 564.2,
+            "text": " So basically if the array of i, j becomes equal to 0."
+        },
+        {
+            "start": 564.2,
+            "end": 569.2,
+            "text": " In this case, we will eliminate j, which means we will push i back from the stack."
+        },
+        {
+            "start": 569.2,
+            "end": 572.2,
+            "text": " So the stack inside we are going to push our i-at index."
+        },
+        {
+            "start": 572.2,
+            "end": 578.2,
+            "text": " And the other element will be the stack inside we will push our j-at index."
+        },
+        {
+            "start": 578.2,
+            "end": 580.2,
+            "text": " So this is going to be the while loop."
+        },
+        {
+            "start": 580.2,
+            "end": 586.2,
+            "text": " Now as the while loop will end, we will tell you that our stack is at least one value."
+        },
+        {
+            "start": 586.2,
+            "end": 590.2,
+            "text": " So in this case, we have to analyze that all the values of the celebrity."
+        },
+        {
+            "start": 590.2,
+            "end": 594.2,
+            "text": " Which means the top of the stack is this our final answer or not."
+        },
+        {
+            "start": 595.2,
+            "end": 599.2,
+            "text": " So we will verify these two conditions with the help of a single loop."
+        },
+        {
+            "start": 599.2,
+            "end": 601.2,
+            "text": " We will check all the i-at index."
+        },
+        {
+            "start": 601.2,
+            "end": 605.2,
+            "text": " So we can choose i equal to 0 from n-1 for the loop."
+        },
+        {
+            "start": 605.2,
+            "end": 607.2,
+            "text": " And we can check both the conditions."
+        },
+        {
+            "start": 607.2,
+            "end": 612.2,
+            "text": " Which means we will run a loop from i equal to i less than n i plus plus."
+        },
+        {
+            "start": 612.2,
+            "end": 614.2,
+            "text": " We will check every time."
+        },
+        {
+            "start": 614.2,
+            "end": 619.2,
+            "text": " If we have the array of i, j value."
+        },
+        {
+            "start": 619.2,
+            "end": 622.2,
+            "text": " We need the array of i, j value."
+        },
+        {
+            "start": 622.2,
+            "end": 625.2,
+            "text": " But if this value is zero,"
+        },
+        {
+            "start": 625.2,
+            "end": 632.2,
+            "text": " or if we have the array of celebrity, i-k value."
+        },
+        {
+            "start": 632.2,
+            "end": 636.2,
+            "text": " We will know that the guarantee that we will answer will be equal to minus 1."
+        },
+        {
+            "start": 636.2,
+            "end": 639.2,
+            "text": " So we will return our minus 1 value here."
+        },
+        {
+            "start": 639.2,
+            "end": 643.2,
+            "text": " Because no one should have such a case for this celebrity potential candidate."
+        },
+        {
+            "start": 643.2,
+            "end": 646.2,
+            "text": " Where no i-at index celebrity does not know."
+        },
+        {
+            "start": 646.2,
+            "end": 649.2,
+            "text": " Or where celebrity knows another person."
+        },
+        {
+            "start": 649.2,
+            "end": 651.2,
+            "text": " So in this case we are going to return minus 1."
+        },
+        {
+            "start": 651.2,
+            "end": 658.2,
+            "text": " Now we have to remember that the condition in this loop is basically that our i should not be equal to celebrity."
+        },
+        {
+            "start": 658.2,
+            "end": 662.2,
+            "text": " In the case of i equal to celebrity, we do not check these two conditions."
+        },
+        {
+            "start": 662.2,
+            "end": 667.2,
+            "text": " So in this if condition, we can put another condition."
+        },
+        {
+            "start": 667.2,
+            "end": 672.2,
+            "text": " In this way, where i is not equal to the celebrity value."
+        },
+        {
+            "start": 672.2,
+            "end": 675.2,
+            "text": " And then we will check these two conditions."
+        },
+        {
+            "start": 675.2,
+            "end": 678.2,
+            "text": " So when the value of i-k value is equal to the i-k value."
+        },
+        {
+            "start": 678.2,
+            "end": 681.2,
+            "text": " And when i is equal to j, we do not need to check that case."
+        },
+        {
+            "start": 681.2,
+            "end": 684.2,
+            "text": " Now if the minus 1 return is here."
+        },
+        {
+            "start": 684.2,
+            "end": 686.2,
+            "text": " That means no celebrity exists."
+        },
+        {
+            "start": 686.2,
+            "end": 690.2,
+            "text": " So we can simply return our answer value."
+        },
+        {
+            "start": 690.2,
+            "end": 695.2,
+            "text": " And our answer is basically the celebrity, which we have shortlisted."
+        },
+        {
+            "start": 695.2,
+            "end": 699.2,
+            "text": " So this is the entire logic we solve on our basis."
+        },
+        {
+            "start": 699.2,
+            "end": 701.2,
+            "text": " Let us convert the pseudo code into actual code."
+        },
+        {
+            "start": 701.2,
+            "end": 703.2,
+            "text": " Now we are going to write the code on the visual studio code."
+        },
+        {
+            "start": 703.2,
+            "end": 707.2,
+            "text": " But this code is going to get submitted to any platform."
+        },
+        {
+            "start": 707.2,
+            "end": 710.2,
+            "text": " Now this is the function, which we have to complete."
+        },
+        {
+            "start": 710.2,
+            "end": 713.2,
+            "text": " We have a vector of integer given in the form of array."
+        },
+        {
+            "start": 713.2,
+            "end": 716.2,
+            "text": " And we have to return our final answer value."
+        },
+        {
+            "start": 716.2,
+            "end": 720.2,
+            "text": " So first of all, let us start by creating an integer stack s."
+        },
+        {
+            "start": 720.2,
+            "end": 725.2,
+            "text": " We have all the values from i equal to i less than our n."
+        },
+        {
+            "start": 725.2,
+            "end": 730.2,
+            "text": " In fact, let us also create n, which is equal to array dot size."
+        },
+        {
+            "start": 730.2,
+            "end": 732.2,
+            "text": " i less than n i plus plus."
+        },
+        {
+            "start": 733.2,
+            "end": 735.2,
+            "text": " First of all, we will push the stack inside."
+        },
+        {
+            "start": 735.2,
+            "end": 737.2,
+            "text": " All the index values."
+        },
+        {
+            "start": 737.2,
+            "end": 741.2,
+            "text": " As the stack is inside the index value, we will run a loop."
+        },
+        {
+            "start": 741.2,
+            "end": 746.2,
+            "text": " Till the size of the stack is greater than 1."
+        },
+        {
+            "start": 746.2,
+            "end": 750.2,
+            "text": " First of all, we will pop up our two values."
+        },
+        {
+            "start": 750.2,
+            "end": 757.2,
+            "text": " Integer i is going to be stack dot top and s dot pop."
+        },
+        {
+            "start": 758.2,
+            "end": 762.2,
+            "text": " Similarly, we will pop up our jth value from the stack."
+        },
+        {
+            "start": 767.2,
+            "end": 771.2,
+            "text": " And then we are going to decide which candidate we want to eliminate."
+        },
+        {
+            "start": 771.2,
+            "end": 775.2,
+            "text": " If the array of i comma j value is equal to zero,"
+        },
+        {
+            "start": 775.2,
+            "end": 778.2,
+            "text": " in that case, we will eliminate j as the stack."
+        },
+        {
+            "start": 778.2,
+            "end": 784.2,
+            "text": " That is, the stack is going to push the jth value inside."
+        },
+        {
+            "start": 785.2,
+            "end": 790.2,
+            "text": " At the end of this loop, we will tell you that the stack size is equal to 1 or less than 1."
+        },
+        {
+            "start": 790.2,
+            "end": 794.2,
+            "text": " In that case, the top of our stack is the same."
+        },
+        {
+            "start": 794.2,
+            "end": 797.2,
+            "text": " That is basically our potential celebrity."
+        },
+        {
+            "start": 797.2,
+            "end": 802.2,
+            "text": " So we will remove the value from the stack and check all the conditions."
+        },
+        {
+            "start": 802.2,
+            "end": 807.2,
+            "text": " So from i equal to zero, i less than n i plus plus."
+        },
+        {
+            "start": 808.2,
+            "end": 825.2,
+            "text": " We will check every time if i is not equal to celebrity and an array of i comma celebrity becomes equal to zero or array of celebrity comma i becomes equal to 1."
+        },
+        {
+            "start": 825.2,
+            "end": 829.2,
+            "text": " In both the cases, we will return minus 1."
+        },
+        {
+            "start": 829.2,
+            "end": 833.2,
+            "text": " Otherwise, we will return our celebrity value."
+        },
+        {
+            "start": 833.2,
+            "end": 836.2,
+            "text": " So this is how the entire process is going to look like."
+        },
+        {
+            "start": 837.2,
+            "end": 840.2,
+            "text": " So once we save it and then we will analyze the time and space complexity."
+        },
+        {
+            "start": 840.2,
+            "end": 844.2,
+            "text": " So the celebrity for this particular example is 1."
+        },
+        {
+            "start": 844.2,
+            "end": 850.2,
+            "text": " Now if we replace zero, we will have the answer of minus 1."
+        },
+        {
+            "start": 850.2,
+            "end": 852.2,
+            "text": " So we will have the value of minus 1."
+        },
+        {
+            "start": 852.2,
+            "end": 856.2,
+            "text": " We have done the time and space complexity in terms of time and complexity."
+        },
+        {
+            "start": 856.2,
+            "end": 858.2,
+            "text": " We have done the loop of n."
+        },
+        {
+            "start": 858.2,
+            "end": 860.2,
+            "text": " If we look at this y loop,"
+        },
+        {
+            "start": 861.2,
+            "end": 866.2,
+            "text": " we are eliminating each y loop iteration in one index."
+        },
+        {
+            "start": 866.2,
+            "end": 870.2,
+            "text": " And while loop will go up until our stack doesn't remain in the single element."
+        },
+        {
+            "start": 870.2,
+            "end": 875.2,
+            "text": " So overall, this y loop will run in n times and will be the linear time complexity."
+        },
+        {
+            "start": 875.2,
+            "end": 878.2,
+            "text": " This is the linear time complexity."
+        },
+        {
+            "start": 878.2,
+            "end": 883.2,
+            "text": " So overall, the time complexity of our code is that time complexity is equal to big off n."
+        },
+        {
+            "start": 883.2,
+            "end": 885.2,
+            "text": " If we talk about space complexity,"
+        },
+        {
+            "start": 886.2,
+            "end": 889.2,
+            "text": " because we have used the space we have used additionally."
+        },
+        {
+            "start": 889.2,
+            "end": 892.2,
+            "text": " So our space complexity is also big off n."
+        },
+        {
+            "start": 892.2,
+            "end": 895.2,
+            "text": " So in this way, we solve the linear time complexity in our own question,"
+        },
+        {
+            "start": 895.2,
+            "end": 898.2,
+            "text": " which is the optimal way to solve the celebrity problem."
+        },
+        {
+            "start": 898.2,
+            "end": 900.2,
+            "text": " So if you have successfully completed today's lecture,"
+        },
+        {
+            "start": 900.2,
+            "end": 902.2,
+            "text": " you can market in this down in the comments."
+        },
+        {
+            "start": 902.2,
+            "end": 904.2,
+            "text": " Also share your progress with me on Twitter,"
+        },
+        {
+            "start": 904.2,
+            "end": 906.2,
+            "text": " which will be in the description box below."
+        },
+        {
+            "start": 906.2,
+            "end": 909.2,
+            "text": " Today, we will learn how to make a modern lecture and keep learning and keep exploring."
+        }
+    ]
+}

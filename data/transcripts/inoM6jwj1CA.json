@@ -1,0 +1,3548 @@
+{
+    "video_id": "inoM6jwj1CA",
+    "title": "Kruskal's Algorithm - Minimum Spanning Tree in Graph",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to learn about an important draft algorithm which is called Cruscles algorithm. Cruscles algorithm is a complete logic, code and implementation along with the optimization of the entire lecture. If we want to question any of the DSC's, then we will get the playlist available. Also there is a link for a company-wise DSC sheet in the description box. So let's start with Cruscles algorithm. This algorithm is used to find out the MST. MST is basically our minimum spanning tree. Now what is the minimum spanning tree? For any graph, spanning tree means that a S R tree, which is connected to all the vertices of the graph, not necessarily all the edges, but all the vertices are included in this way. This way, all the vertices are connected. For this particular graph, one spanning tree can be connected to one, three, two, and all the vertices are connected in this way. The other spanning tree can be connected to the same 0, 1, 2, 3, all the vertices and this graph can be connected in this way. So there are multiple spanning trees that can be connected to any graph. Minimum spanning tree is the spanning tree, which is the total weight of edges, so that comes out to be the minimum possible value. For this particular graph, the minimum spanning tree and the MST is going to be this particular spanning tree. So we have this edge, and this edge, and we will have this edge. So for this particular MST, which will be the final MST cost, that will be equal to 19. 19 is what? 19 is the sum of all of the edges. So many possible spanning trees, so we will get this minimum spanning tree for this graph. Now we have already covered one more algorithm, which is called Prims algorithm. So we use Prims algorithm to find out MST. So we use Prims algorithm, we use Kruskels algorithm, we can use both MST to find out MST. And we use both MST and Grigial. If there is a lot of differences, then we prefer the frames for dense graphs. And we prefer the cross-curls for sparse graphs, but we will work for our normal graphs. We always connect MST to a connected and weighted graph. Connected Q, so that all the vertices connected in the spanning tree can be connected. Plus, our edges are always undirected. And we have weighted this, so that we can find out the minimum spanning tree cost. Now we work on Kruskels algorithm, which funder we have worked on. Kruskels algorithm core logic is that we always pick the smallest edge. Smallest means, join terms of weight. The least weight edge is that we pick the smallest edge of the spanning tree as long as it creates no cycles. That means, we always pick the smallest edge first. If it doesn't form the edge cycle, we will not pick it. But our core is always that the least weight edge can be added to the minimum spanning tree. So that the cycle form can not form our MST. Like in this particular graph, the least weight edge is this edge. So we picked this edge, no cycle is formed. Second edge, least weight is this edge, which we picked. Now if we pick the 6th edge, the cycle form will be formed, so we didn't pick it. Next, we picked the 10th and the 10th, all the vertices connected and our MST created. So we follow the logic of this method, Kruskels algorithm. So our algorithm is that we work in the 2 parts. The first step is to sort all the edges. We sort all the edges on the basis of their weight. Like here, for this given graph, I have already sorted all the edges. So the first edge is 2 and 3 in between, so the second and third edge is the weight of the 4th. So the second edge is the ascending order in the basis of weight. Then in the second step, we pick the edge with smallest weight. Or we can say that we pick the edge with least weight. Such that it forms no cycles. That is to say, we don't want to pick the edge that we don't want to form. And we repeat the same process till the end, until all the vertices are connected. So all the vertices are connected in MST. Basically, if we have V vertices, then we should at least have V minus 1 edges. So we repeat this process till the end, until we have V minus 1 edges, or we don't reverse all the edges. For example, let's sort all the edges. First of all, we pick the least weight. So we pick the edge with 2 and 3, then we have 2 and 3. And we will get this weight. So we will add the 4 in the MST cost. This is what. This is the cost for forming this MST, which we will return in the last. Then we will see the next edge. So we have 0 and 3. This edge is also not forming any cycle. So 0 and 3, we will connect the edge here. We will add 5 in the MST cost. Then we will talk about 0 and 2. 0 and 2 is the edge of the 6th. If we have joined the edge, then we will have a cycle. So we don't have to include this edge. So we will cross out this edge. Next we look at this edge, which is 0 and 1. So we have a more edge with 10 costs. So we will include this. And finally, we can see for the last edge. We want to stop the loop here, because we already have V minus 1 edges. If V value is 4 here, because we have 4 vertices. So we already have 3 edges. So you can stop the loop here, which is an optimization. But if we don't optimize it, and we consider the last edge. So we won't have to worry about it. We will have a correct answer. Why? Because when we consider 1 and 3 values, then this edge will be a cycle. That is why we will not include it. So we won't include this edge. And our MST will do the same. Finally, we will get the cost, which is equal to 19. Now, we have to sort out the MST in the MST. So for this, we take the implementation of the graph, generally, cross-cals for the algorithm. That is going to be an edge list. Which we will directly implement in our code. So when we create our graph, we create our edge list in the form of the edge. That is, we will make all the edges list of the edges. We will make a vector. And when we want to pick the edge with the least weight, then how will we check the cycles? Is the cycle form not going to be? To check that, we are going to use a special data structure. Which we call this disjoint set union. Or we call this data structure union find. And this data structure, we have already covered in depth in the last lecture. Basically, union find data structure is the key logic. We implement two functions in this. One is our union function, and the other is our find function. And we represent our elements in sets form. If we have this set 1, set 2, we have some elements in this. Or 4, 5, 6 here. So what is the find function? We set the leader, or set the parent return. So every set has its own assigned leader or assigned parent. So we call this find for 6. So this is the set of 6. We will return the leader, or 5. If we call this find for 2, then this is the set leader of 2. Which is 2, we will return it. Union means, we have to combine two sets. So if we combine 3 and 6, then these two sets are combined. And we will select a common leader out of the sets. So in this way, our disjoint set union data structure works. We have already implemented it in detail. Its logic is completely in detail. We have discussed the last lecture. So if we have no doubt about disjoint set union or union find. So we can refer to our last lecture. And disjoint set union basically, how the data structure is, which is the implementation code. We should have on our tips. As I remember, the binary search code, as I told you for sorting code, we should also have disjoint set union code. Because we can use the same data structure in multiple graph algorithms. Now this is basically a disjoint set union. But how exactly do we use this data structure to detect our cycles? Let's suppose we have 3 normal vertices. We have a vertex, zero, we have a vertex, one, we have a vertex, two. We imagine every vertex as a set element. So initially, all the vertices in the individual set. Zero is our own set, one is our own set, two is our own set. Now if we start adding edges to it. Like we are doing in cross-curl zilgordan. We are picking edges together. Similarly, we suppose zero and one edge pick. So as we picked this edge, we are saying that we are doing zero and one. Union is taking. So every edge is going to be, or selecting an edge is going to be taking union of two vertices. Both vertices are going to be taking union. We are combining zero and one of the sets. So now these two sets are combining and we are going to be a single set part of the elements. So we picked this first edge. Now if we pick the second edge, which is one and two, then what are we saying? We are combining 1 and 2 sets of sets. What is one set? One set is the two set. What is two set? What is two set? If we combine these two sets, then zero, one, two, and three sets will be in the same sets. Now if we pick this edge, then we have picked this edge as we did, we have zero and two. We have to combine these two sets. But we will see that zero and two are already the same sets. How do we know? We already know the same sets. Because whenever we take union, we check the parents. To take union, in the implementation of the disjoint set union, if we have seen the last lecture, then we will know that whenever we take union, we compare the two elements of the parents, that who are the parents? Because zero and two are the same sets. So this set can be something, it can be one, it can be two, let's suppose, this set's parent is dad is zero. So zero's parent is also zero, and two's parent is also zero. That means both are already the same sets. Which means that if we include this edge, then it is going to lead to a cycle. So we don't want to include this. So in the disjoint set union, basically we take our vertices as our elements. So union means that we need to include any edge. And sometimes union function has a function. Union times, if we are using a and b, then parent of a, if we are using b, then this is the condition for cycle. So this is our cycle condition. Because of which, we don't include this particular edge. So how will we know which edge we don't include? So we will know that the edge of union function is returning equal to parent. The edge of the two vertices, u and v, both are returning the same parent. That means parent of u will be equal to parent of v. But we are not going to include that in our MST. So let's dry run cross-cals, we will go through once. So cross-cals, implementation of the cross-cals, logic is the same. But basically, because we are using disjoint set union, so we create two vectors in disjoint set union. Our first vector will be our parent vector, which we will store for each element. So we have four vertices. We will store four parent information. And the second vector will be the rank vector. So we will store this as our same vertices information. So when we initialize, so every element is the parent of the whole. So zero is the parent of the whole, one is the parent of the whole, two is the parent of the whole, three is the parent of the whole. That means every individual element is part of its own set. So here, parents will be zero, one, two, three. So what is the initial rank? Now the rank concept of the concept, we will not discuss it here again. Because it's going to take 10-15 minutes more. The concept of rank is discussed in the last lecture. So once again, if we are doing any doubts, we are understanding the rank, understanding the parent, understanding the union, so we should see the last lecture once. So for rank, whenever we initialize, so every element of the rank is going to be equal to zero. So first of all, we start with the first edge. Basically, we will do what we will do in the cross-cals. In terms of pseudo code, we take a value, which is called MST Cost. MST Cost.0 initialize it. And before that, all the edges we will sort them. So the edges we have, the vector, we will sort them on the basis of what? On the basis of weight. So this logic, we will directly write the code. So this, we will pass the edges beginning vector. And edges, we will pass the ending vector. And this will be our first step. Then we will have our second step. We will run a loop on all the edges. For i is equal to zero to edges.size. We will run all the edges on the loop. And we have to do what we have to do in this loop. Basically, in the loop, we have to find out the parent of both of these values. So we will find out two of the parent, three of the parent, two of the parent is two, three of the parent is three. So definitely both the parents are different. So what can we do? We can include the edge of the parent. Parent, if it is the same, let me write this condition. If parent of u equals to parent of v, then this is our cycle condition. And if parent of u is not equal to parent of v, this is our no cycle condition. In the cross-cals, we need no cycle condition. This is not the cycle condition. So because two and three are different parents, then we will include this edge and we will add the MST cost to the four. So whatever is our cost, we have added four in it. So we have included this, next we move on to the next edge. Now we have zero and three. So when we combine these two, when we combine both of them. So definitely, the parents of their parents will change. So who will be the parent of three? Who will be the parent of two? So the parent of three. Now I can write two value here. And in rank, our two-key rank will increase by one. So the two-key rank will increase by one. This will change a little. But this change we already know, how we work in the disjoint set union. Zero and three, when we talk about it, so zero and three will also combine. Zero, who is the parent? Zero, parent, zero is three. Who is the parent? Three is the parent. Is now equal to two, but they are not same. Same is not the cycle. Which means that we can include this edge. Edge is the means of including. We will add its cost to the MST cost. And then we can update our parents and ranks. So first we have two and three set. Zero was the set. Zero was the parent. Their parent was two. So now two and zero will combine. So definitely because two is the rank higher. The disjoint set union has the rank higher. The new element is the same set. So zero's parent will also become two. So zero's parent will become two. So here, let's write two. And in rank, no change will come. Because when already in ranks, no change will come. The parent changes. So in this way, our minimum spanning tree has added value. Now let's talk about the third edge. We have included this edge. When we talk about this edge, this is zero and two. Zero and two. When we talk about this edge, zero and two will be the edge. Zero's parent is zero's parent. This is zero's parent is two. Two's parent is two's parent. Be it two. Both are the same. Which means this is the condition for the cycle. Which means that we cannot include this edge. So what we will do with this edge? We will reject. We will move on to the next edge. Now let's talk about zero and one. Zero and one. Zero's parent is two. Zero's parent is two. One's parent is one. One's parent is one. So both of the parents are common. Which means there is no cycle. Which means we can include this edge. Which means that the cost of this edge has included ten. We have added the chemistry cost. And after that, we update the parents. So we already have this element. Two is set's parent. One is set's parent. Because the rank of two is higher. So we will add one in this set. And the final parent will be two. So don't do anything. For one, we will convert the parent to two. The common parent is the number of all the vertices of our chemistry. The same set is set's parent. And the leader of this set is set's parent. Two. We can also check for the next edge. We have included the next edge. One in three will be seen. So one in three is the parent's corner. Two. Three is the parent's corner. Two. One is the parent's corner. Two is the parent's corner. Both the parents are the same. The condition of the cycle is the number. Which means we are going to reject this edge. Finally, we have the chemistry cost. 19. And in this way, we implement or we drive and cross-cars will go to them. In terms of pseudo code, what we have to do is, basically, we have to remove the value of the edges of the eye. If this is the edge, then it will be u, v, v, v. Basically, both the ends of the edges will extract value. Then parent of u and parent of v will find out using the find function of this joint set union. So, the find function in the disjoint set union will find out the parents. If the parents are not common, the parent of u is not equal to parent of v. Then we have no cycle condition. And we have to do all of this in this. No cycle condition means that we will union u and v. And with that, we will add the chemistry cost to the edge. The weight of the edge is the value of the edge. We will add the chemistry cost to the edge. So edge e dot weight, jobi, uga, scum, add, going to. So this is our if condition and this is our for loop. And he basically, pura kupura logic, o that to implement cross-cars will go to them. Amis logic, and there, Hamid disjoint set union, kajo find function, o that or the union function, o that. O that. Me implement, karnapat. So that is also something that we will see in the code. But this is the core pseudo code to represent cross calls will go to them. Now, let's convert the pseudo code into actual C plus code up to implement cross calls. We have to implement the graph and disjoint set union data structure to implement logic. First we have to write it. After that, we can implement the cross call will go to them. So let me write that logic for you. That's it. I've already created this graph in the form of edges. Now this is our graph implementation. One of the same graph, which we just drew. Now we will create this graph. We are in the form of an edge list. Edge list to create. Let's create a class called edge and edge class. We will store the information for individual edge. U, V and the weight. So for edge, we will create a constructor. And in this constructor, we have integer U, integer V and integer weight values. We will assign them to their respective variables. So we have the weight value. And in this way, we have the edge. After that, we have to sort the edges. Now because edges will have all the objects. So we don't know the simplest. We have to sort edges on the property basis. So we need to define a custom comparator. Basically, we have to tell edge class that whenever we compare two edges to sorting, then we should have comparison on the basis of weight. So sorting on the basis of weight. So we have to define a custom comparator. And to define this custom comparator, our less than the symbol is, we will apply operator overloading. How to define a comparator? We can have the Boolean operator. We have to define less than. So we define a constant object. Of type edge, which is called other. And this is going to return. This weight less than other weight. So basically, next time when we use edge, we will use inbuilt sorting. So we will sort the basis of weight automatically. Now let's define our graph class. So graph class, all properties are published. We have our total number of vertices. Also, we will have our edge list. So these are our edges. Plus, because we implement union fine, we will have vectors to store the parent and rank values. We have a parent value. We have a rank value. We will implement it in a little while. We will implement our edges first. In our graph constructor, we are going to get the total number of vertices. And we will store the value of our v. So we have total number of vertices. Plus, we need to have a function in our graph. To add edges, let's create this function, add edge, which will have the value of u, v, weight value. And here, in edges, we are going to push back a new edge with u, v, and these weight values. So this way, we have all the edges. Now let's implement the union and fine function. So before we start with the cross-hills, we will implement union and fine. So for that, we have a parent, we have a rank. Let's first implement the union function or the fine function, integer find of x. Find function, how do we work? If the parent of x becomes equal to x, in this case, we will return x, a implementation has already been in the last lecture. So we are going to find the parent of x. And here, we will implement path compression. So parent of x is going to be find of parent of x. So in this case, our fine function is implemented. If we talk about the union function, so void because union is a keyword in C pluses. So union function is called union by rank. So union by rank, in our value will be a and b. Incom un, VB can be called a and b, which will be values. First of all, we will get the parent of both the values. The parent of a will be find a. And parent of b will be equal to find b. After that, we are going to compare if parent of a is already equal to parent of b, although this condition will not come to us. Because this cycle condition has already been checked. Otherwise, we have three conditions. We compare rank. If the rank of parent of a is greater than. First of all, equal to one case is equal to the rank of parent of b. In this case, we will give that parent of parent b will be equal to parent a. Basically parent a will become the final parent of the supreme parent. And we will increase the rank of parent a. By 1. We have a second case. If rank of parent a becomes greater than rank of parent b, then we will not change the rank in that case. We will just change the parent. Else, the third case will come. In this case, we will make parent b be the final parent of parent a. We will fix the rank here. So we have the union code and union. We click logic in this way. Union has been fine. We have fine. Let's also initialize the parent and rank values. We have to initialize the constructor in this. For i equal to 0, i less than v. We have so many vertices. We have elements in union fine. Parent in union, we are going to push back our i th value and rank in union. We are going to push back our zero value. So this is our entire graph structure. Which is in the constructor. Add h function. We have the fine function. We have the union function. Now let's finally write the code for cross call. So cross call. We will implement this. In last, we will print our mst set final cost. So to implement cross call. We won't really get anything. We can directly implement. In implementation, first step is to sort all the edges. To sort edges, we will call the implicit sort function. In which edges, we will pass the beginning point. And edges, we will pass the ending point. Let's also define mst cost. We will initialize with zero. Now let's create a loop. In the loop, we will run all the sorted edges. So i less than edges dot size i plus plus. Let's get the u and v information. So u will be edges of. In fact, let's get the edge edge. E will be edges of i. So we have u and v values. So parent of u will be find of e dot u. And parent of v will be find dot e dot v. We will compare. If parent of u is not equal to parent of v, then we have to include the edge. Because this is the condition for no cycle. If we don't have to do anything, then we don't include. If we don't have cycle, then we will include. What does it mean to include? It means that we are going to do union by rank for e dot u and e dot v plus mst cost. And then we will add the edge weight. So this way we will have edge weight. Finally, like our for loop will end. We are going to see out the mst cost. mst final cost. And end of line. So in this way, we implement our full cross-calls algorithm. Now in this implementation, what is going to be the time complexity? Basically, here is the sorting step. This will be big of e log e. Because we are sorting all edges here. Our outer for loop will run e times. Find and union by default, we assume time complexity is constant. Because this is a very optimized data structure. Union fine data structures are used. So here, but this time complexity is definitely less than the sorting time complexity. So this is why cross-calls algorithm, which is the final time complexity, that is big of e log e. Let's also implement this. So we have already created our graph. So for graph, we call cross-calls algorithm. And let's look at the mst cost. In our comparator, because this is going to be an object, here we will use dot operator. Let's clear it and read it. So in our final mst cost, that is equal to 90. So in this way, we implement cross-calls algorithm. In this algorithm, we can do a small optimization, which can be made inside the code. In the code, basically, we are running all edges for loop. But we already know that our mst is the minimum spanning tree, at max v minus 1 edges. So we can keep count variable, which will track v minus 1 edges. And as v minus 1 edges are made, then we need to check extra comparisons and conditions here. Because all the edges of the rest will give us a cycle. So we can stop at v minus 1 edges, which can be unneccessary, unneccessary, and unneccessary computations. So what can I do? We can keep count, which we will initialize with zero. And we can put a condition when count is less than v minus 1. And as soon as we include an edge, we will count our plus plus. This is an optimization, which will make our code better. Although we don't have any difference in our correctness. The code is already correct. Our logic is going to work in the same way. And we have the same result. So I hope that today's lecture will bring us a cross-calls algorithm. We will be able to understand it very well. One thing that you will notice is that the union by rank is fine. The disjoint set union is completely data structure. We should already come from the code. So to write the code, we should practice as much as we need to. As we write binary search code, we can write the disjoint set union. So we will solve the problems in this way. Also, in our cross-calls implementation, we have calculated the MST cost. But let's suppose we have included the edges in the MST. We have to add them. So we don't have to create a vector of edges here. Our answer will represent the MST. This way, the vector of edge, which will represent the MST. And the edge we select here, we will add them to the edges in this vector. So this will represent our final minimum spanning tree. So if you have successfully completed today's lecture, then you can mark your attendance down in the comments. Also share your progress with me on Twitter, which will be in the description box below. Today, we will meet in the next lecture, in the telling key learning and key practicing.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 5.5,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to learn about an important draft algorithm which is called Cruscles algorithm."
+        },
+        {
+            "start": 5.5,
+            "end": 13.3,
+            "text": " Cruscles algorithm is a complete logic, code and implementation along with the optimization of the entire lecture."
+        },
+        {
+            "start": 13.3,
+            "end": 17.8,
+            "text": " If we want to question any of the DSC's, then we will get the playlist available."
+        },
+        {
+            "start": 17.8,
+            "end": 21.1,
+            "text": " Also there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 21.1,
+            "end": 23.400000000000002,
+            "text": " So let's start with Cruscles algorithm."
+        },
+        {
+            "start": 23.5,
+            "end": 26.7,
+            "text": " This algorithm is used to find out the MST."
+        },
+        {
+            "start": 26.7,
+            "end": 32.0,
+            "text": " MST is basically our minimum spanning tree."
+        },
+        {
+            "start": 32.0,
+            "end": 35.0,
+            "text": " Now what is the minimum spanning tree?"
+        },
+        {
+            "start": 35.0,
+            "end": 41.599999999999994,
+            "text": " For any graph, spanning tree means that a S R tree, which is connected to all the vertices of the graph,"
+        },
+        {
+            "start": 41.599999999999994,
+            "end": 45.7,
+            "text": " not necessarily all the edges, but all the vertices are included in this way."
+        },
+        {
+            "start": 45.7,
+            "end": 48.4,
+            "text": " This way, all the vertices are connected."
+        },
+        {
+            "start": 48.5,
+            "end": 59.3,
+            "text": " For this particular graph, one spanning tree can be connected to one, three, two, and all the vertices are connected in this way."
+        },
+        {
+            "start": 59.3,
+            "end": 67.3,
+            "text": " The other spanning tree can be connected to the same 0, 1, 2, 3, all the vertices and this graph can be connected in this way."
+        },
+        {
+            "start": 67.3,
+            "end": 71.1,
+            "text": " So there are multiple spanning trees that can be connected to any graph."
+        },
+        {
+            "start": 71.19999999999999,
+            "end": 78.39999999999999,
+            "text": " Minimum spanning tree is the spanning tree, which is the total weight of edges, so that comes out to be the minimum possible value."
+        },
+        {
+            "start": 78.39999999999999,
+            "end": 86.0,
+            "text": " For this particular graph, the minimum spanning tree and the MST is going to be this particular spanning tree."
+        },
+        {
+            "start": 86.0,
+            "end": 92.0,
+            "text": " So we have this edge, and this edge, and we will have this edge."
+        },
+        {
+            "start": 92.1,
+            "end": 97.6,
+            "text": " So for this particular MST, which will be the final MST cost, that will be equal to 19."
+        },
+        {
+            "start": 97.6,
+            "end": 98.6,
+            "text": " 19 is what?"
+        },
+        {
+            "start": 98.6,
+            "end": 101.1,
+            "text": " 19 is the sum of all of the edges."
+        },
+        {
+            "start": 101.1,
+            "end": 106.1,
+            "text": " So many possible spanning trees, so we will get this minimum spanning tree for this graph."
+        },
+        {
+            "start": 106.1,
+            "end": 112.9,
+            "text": " Now we have already covered one more algorithm, which is called Prims algorithm."
+        },
+        {
+            "start": 112.9,
+            "end": 116.9,
+            "text": " So we use Prims algorithm to find out MST."
+        },
+        {
+            "start": 117.0,
+            "end": 123.5,
+            "text": " So we use Prims algorithm, we use Kruskels algorithm, we can use both MST to find out MST."
+        },
+        {
+            "start": 123.5,
+            "end": 126.0,
+            "text": " And we use both MST and Grigial."
+        },
+        {
+            "start": 126.0,
+            "end": 130.5,
+            "text": " If there is a lot of differences, then we prefer the frames for dense graphs."
+        },
+        {
+            "start": 130.5,
+            "end": 136.0,
+            "text": " And we prefer the cross-curls for sparse graphs, but we will work for our normal graphs."
+        },
+        {
+            "start": 136.0,
+            "end": 142.20000000000002,
+            "text": " We always connect MST to a connected and weighted graph."
+        },
+        {
+            "start": 142.29999999999998,
+            "end": 146.29999999999998,
+            "text": " Connected Q, so that all the vertices connected in the spanning tree can be connected."
+        },
+        {
+            "start": 146.29999999999998,
+            "end": 148.6,
+            "text": " Plus, our edges are always undirected."
+        },
+        {
+            "start": 148.6,
+            "end": 153.1,
+            "text": " And we have weighted this, so that we can find out the minimum spanning tree cost."
+        },
+        {
+            "start": 153.1,
+            "end": 156.39999999999998,
+            "text": " Now we work on Kruskels algorithm, which funder we have worked on."
+        },
+        {
+            "start": 156.39999999999998,
+            "end": 165.89999999999998,
+            "text": " Kruskels algorithm core logic is that we always pick the smallest edge."
+        },
+        {
+            "start": 165.89999999999998,
+            "end": 168.39999999999998,
+            "text": " Smallest means, join terms of weight."
+        },
+        {
+            "start": 168.5,
+            "end": 181.0,
+            "text": " The least weight edge is that we pick the smallest edge of the spanning tree as long as it creates no cycles."
+        },
+        {
+            "start": 181.0,
+            "end": 185.8,
+            "text": " That means, we always pick the smallest edge first."
+        },
+        {
+            "start": 185.8,
+            "end": 190.6,
+            "text": " If it doesn't form the edge cycle, we will not pick it."
+        },
+        {
+            "start": 190.6,
+            "end": 196.4,
+            "text": " But our core is always that the least weight edge can be added to the minimum spanning tree."
+        },
+        {
+            "start": 196.4,
+            "end": 200.3,
+            "text": " So that the cycle form can not form our MST."
+        },
+        {
+            "start": 200.3,
+            "end": 205.1,
+            "text": " Like in this particular graph, the least weight edge is this edge."
+        },
+        {
+            "start": 205.1,
+            "end": 208.1,
+            "text": " So we picked this edge, no cycle is formed."
+        },
+        {
+            "start": 208.1,
+            "end": 212.3,
+            "text": " Second edge, least weight is this edge, which we picked."
+        },
+        {
+            "start": 212.3,
+            "end": 217.6,
+            "text": " Now if we pick the 6th edge, the cycle form will be formed, so we didn't pick it."
+        },
+        {
+            "start": 217.6,
+            "end": 225.3,
+            "text": " Next, we picked the 10th and the 10th, all the vertices connected and our MST created."
+        },
+        {
+            "start": 225.4,
+            "end": 229.20000000000002,
+            "text": " So we follow the logic of this method, Kruskels algorithm."
+        },
+        {
+            "start": 229.20000000000002,
+            "end": 232.0,
+            "text": " So our algorithm is that we work in the 2 parts."
+        },
+        {
+            "start": 232.0,
+            "end": 236.70000000000002,
+            "text": " The first step is to sort all the edges."
+        },
+        {
+            "start": 236.70000000000002,
+            "end": 240.20000000000002,
+            "text": " We sort all the edges on the basis of their weight."
+        },
+        {
+            "start": 240.20000000000002,
+            "end": 243.70000000000002,
+            "text": " Like here, for this given graph, I have already sorted all the edges."
+        },
+        {
+            "start": 243.70000000000002,
+            "end": 248.9,
+            "text": " So the first edge is 2 and 3 in between, so the second and third edge is the weight of the 4th."
+        },
+        {
+            "start": 248.9,
+            "end": 253.10000000000002,
+            "text": " So the second edge is the ascending order in the basis of weight."
+        },
+        {
+            "start": 253.2,
+            "end": 258.7,
+            "text": " Then in the second step, we pick the edge with smallest weight."
+        },
+        {
+            "start": 258.7,
+            "end": 264.2,
+            "text": " Or we can say that we pick the edge with least weight."
+        },
+        {
+            "start": 264.2,
+            "end": 266.9,
+            "text": " Such that it forms no cycles."
+        },
+        {
+            "start": 266.9,
+            "end": 270.5,
+            "text": " That is to say, we don't want to pick the edge that we don't want to form."
+        },
+        {
+            "start": 270.5,
+            "end": 276.2,
+            "text": " And we repeat the same process till the end, until all the vertices are connected."
+        },
+        {
+            "start": 276.2,
+            "end": 279.0,
+            "text": " So all the vertices are connected in MST."
+        },
+        {
+            "start": 279.1,
+            "end": 286.4,
+            "text": " Basically, if we have V vertices, then we should at least have V minus 1 edges."
+        },
+        {
+            "start": 286.4,
+            "end": 291.8,
+            "text": " So we repeat this process till the end, until we have V minus 1 edges,"
+        },
+        {
+            "start": 291.8,
+            "end": 294.8,
+            "text": " or we don't reverse all the edges."
+        },
+        {
+            "start": 294.8,
+            "end": 298.2,
+            "text": " For example, let's sort all the edges."
+        },
+        {
+            "start": 298.2,
+            "end": 300.9,
+            "text": " First of all, we pick the least weight."
+        },
+        {
+            "start": 300.9,
+            "end": 305.9,
+            "text": " So we pick the edge with 2 and 3, then we have 2 and 3."
+        },
+        {
+            "start": 306.0,
+            "end": 307.29999999999995,
+            "text": " And we will get this weight."
+        },
+        {
+            "start": 307.29999999999995,
+            "end": 309.59999999999997,
+            "text": " So we will add the 4 in the MST cost."
+        },
+        {
+            "start": 309.59999999999997,
+            "end": 310.4,
+            "text": " This is what."
+        },
+        {
+            "start": 310.4,
+            "end": 315.5,
+            "text": " This is the cost for forming this MST, which we will return in the last."
+        },
+        {
+            "start": 315.5,
+            "end": 316.79999999999995,
+            "text": " Then we will see the next edge."
+        },
+        {
+            "start": 316.79999999999995,
+            "end": 318.79999999999995,
+            "text": " So we have 0 and 3."
+        },
+        {
+            "start": 318.79999999999995,
+            "end": 321.2,
+            "text": " This edge is also not forming any cycle."
+        },
+        {
+            "start": 321.2,
+            "end": 324.0,
+            "text": " So 0 and 3, we will connect the edge here."
+        },
+        {
+            "start": 324.0,
+            "end": 326.0,
+            "text": " We will add 5 in the MST cost."
+        },
+        {
+            "start": 326.0,
+            "end": 327.5,
+            "text": " Then we will talk about 0 and 2."
+        },
+        {
+            "start": 327.5,
+            "end": 330.2,
+            "text": " 0 and 2 is the edge of the 6th."
+        },
+        {
+            "start": 330.2,
+            "end": 334.0,
+            "text": " If we have joined the edge, then we will have a cycle."
+        },
+        {
+            "start": 334.1,
+            "end": 336.6,
+            "text": " So we don't have to include this edge."
+        },
+        {
+            "start": 336.6,
+            "end": 338.4,
+            "text": " So we will cross out this edge."
+        },
+        {
+            "start": 338.4,
+            "end": 341.2,
+            "text": " Next we look at this edge, which is 0 and 1."
+        },
+        {
+            "start": 341.2,
+            "end": 344.6,
+            "text": " So we have a more edge with 10 costs."
+        },
+        {
+            "start": 344.6,
+            "end": 346.4,
+            "text": " So we will include this."
+        },
+        {
+            "start": 346.4,
+            "end": 349.6,
+            "text": " And finally, we can see for the last edge."
+        },
+        {
+            "start": 349.6,
+            "end": 354.2,
+            "text": " We want to stop the loop here, because we already have V minus 1 edges."
+        },
+        {
+            "start": 354.2,
+            "end": 357.1,
+            "text": " If V value is 4 here, because we have 4 vertices."
+        },
+        {
+            "start": 357.1,
+            "end": 359.8,
+            "text": " So we already have 3 edges."
+        },
+        {
+            "start": 359.8,
+            "end": 363.0,
+            "text": " So you can stop the loop here, which is an optimization."
+        },
+        {
+            "start": 363.1,
+            "end": 366.8,
+            "text": " But if we don't optimize it, and we consider the last edge."
+        },
+        {
+            "start": 366.8,
+            "end": 367.8,
+            "text": " So we won't have to worry about it."
+        },
+        {
+            "start": 367.8,
+            "end": 369.4,
+            "text": " We will have a correct answer."
+        },
+        {
+            "start": 369.4,
+            "end": 369.9,
+            "text": " Why?"
+        },
+        {
+            "start": 369.9,
+            "end": 372.6,
+            "text": " Because when we consider 1 and 3 values,"
+        },
+        {
+            "start": 372.6,
+            "end": 374.3,
+            "text": " then this edge will be a cycle."
+        },
+        {
+            "start": 374.3,
+            "end": 376.3,
+            "text": " That is why we will not include it."
+        },
+        {
+            "start": 376.3,
+            "end": 378.0,
+            "text": " So we won't include this edge."
+        },
+        {
+            "start": 378.0,
+            "end": 380.3,
+            "text": " And our MST will do the same."
+        },
+        {
+            "start": 380.3,
+            "end": 383.4,
+            "text": " Finally, we will get the cost, which is equal to 19."
+        },
+        {
+            "start": 383.4,
+            "end": 386.6,
+            "text": " Now, we have to sort out the MST in the MST."
+        },
+        {
+            "start": 386.6,
+            "end": 389.6,
+            "text": " So for this, we take the implementation of the graph, generally,"
+        },
+        {
+            "start": 389.6,
+            "end": 391.0,
+            "text": " cross-cals for the algorithm."
+        },
+        {
+            "start": 391.0,
+            "end": 392.7,
+            "text": " That is going to be an edge list."
+        },
+        {
+            "start": 392.7,
+            "end": 394.8,
+            "text": " Which we will directly implement in our code."
+        },
+        {
+            "start": 394.8,
+            "end": 396.8,
+            "text": " So when we create our graph,"
+        },
+        {
+            "start": 396.8,
+            "end": 400.0,
+            "text": " we create our edge list in the form of the edge."
+        },
+        {
+            "start": 400.0,
+            "end": 402.9,
+            "text": " That is, we will make all the edges list of the edges."
+        },
+        {
+            "start": 402.9,
+            "end": 404.2,
+            "text": " We will make a vector."
+        },
+        {
+            "start": 404.2,
+            "end": 407.8,
+            "text": " And when we want to pick the edge with the least weight,"
+        },
+        {
+            "start": 407.8,
+            "end": 409.7,
+            "text": " then how will we check the cycles?"
+        },
+        {
+            "start": 409.7,
+            "end": 411.8,
+            "text": " Is the cycle form not going to be?"
+        },
+        {
+            "start": 411.8,
+            "end": 415.3,
+            "text": " To check that, we are going to use a special data structure."
+        },
+        {
+            "start": 415.3,
+            "end": 419.7,
+            "text": " Which we call this disjoint set union."
+        },
+        {
+            "start": 419.8,
+            "end": 423.09999999999997,
+            "text": " Or we call this data structure union find."
+        },
+        {
+            "start": 423.09999999999997,
+            "end": 427.0,
+            "text": " And this data structure, we have already covered in depth in the last lecture."
+        },
+        {
+            "start": 427.0,
+            "end": 429.9,
+            "text": " Basically, union find data structure is the key logic."
+        },
+        {
+            "start": 429.9,
+            "end": 431.9,
+            "text": " We implement two functions in this."
+        },
+        {
+            "start": 431.9,
+            "end": 435.0,
+            "text": " One is our union function, and the other is our find function."
+        },
+        {
+            "start": 435.0,
+            "end": 438.59999999999997,
+            "text": " And we represent our elements in sets form."
+        },
+        {
+            "start": 438.59999999999997,
+            "end": 441.2,
+            "text": " If we have this set 1, set 2,"
+        },
+        {
+            "start": 441.2,
+            "end": 443.09999999999997,
+            "text": " we have some elements in this."
+        },
+        {
+            "start": 443.09999999999997,
+            "end": 444.59999999999997,
+            "text": " Or 4, 5, 6 here."
+        },
+        {
+            "start": 444.59999999999997,
+            "end": 446.09999999999997,
+            "text": " So what is the find function?"
+        },
+        {
+            "start": 446.09999999999997,
+            "end": 448.7,
+            "text": " We set the leader, or set the parent return."
+        },
+        {
+            "start": 448.8,
+            "end": 452.59999999999997,
+            "text": " So every set has its own assigned leader or assigned parent."
+        },
+        {
+            "start": 452.59999999999997,
+            "end": 454.5,
+            "text": " So we call this find for 6."
+        },
+        {
+            "start": 454.5,
+            "end": 455.5,
+            "text": " So this is the set of 6."
+        },
+        {
+            "start": 455.5,
+            "end": 457.59999999999997,
+            "text": " We will return the leader, or 5."
+        },
+        {
+            "start": 457.59999999999997,
+            "end": 460.09999999999997,
+            "text": " If we call this find for 2,"
+        },
+        {
+            "start": 460.09999999999997,
+            "end": 461.8,
+            "text": " then this is the set leader of 2."
+        },
+        {
+            "start": 461.8,
+            "end": 464.0,
+            "text": " Which is 2, we will return it."
+        },
+        {
+            "start": 464.0,
+            "end": 466.59999999999997,
+            "text": " Union means, we have to combine two sets."
+        },
+        {
+            "start": 466.59999999999997,
+            "end": 469.59999999999997,
+            "text": " So if we combine 3 and 6,"
+        },
+        {
+            "start": 469.59999999999997,
+            "end": 472.59999999999997,
+            "text": " then these two sets are combined."
+        },
+        {
+            "start": 472.59999999999997,
+            "end": 475.8,
+            "text": " And we will select a common leader out of the sets."
+        },
+        {
+            "start": 475.90000000000003,
+            "end": 479.2,
+            "text": " So in this way, our disjoint set union data structure works."
+        },
+        {
+            "start": 479.2,
+            "end": 481.40000000000003,
+            "text": " We have already implemented it in detail."
+        },
+        {
+            "start": 481.40000000000003,
+            "end": 482.90000000000003,
+            "text": " Its logic is completely in detail."
+        },
+        {
+            "start": 482.90000000000003,
+            "end": 484.7,
+            "text": " We have discussed the last lecture."
+        },
+        {
+            "start": 484.7,
+            "end": 488.7,
+            "text": " So if we have no doubt about disjoint set union or union find."
+        },
+        {
+            "start": 488.7,
+            "end": 491.2,
+            "text": " So we can refer to our last lecture."
+        },
+        {
+            "start": 491.2,
+            "end": 492.7,
+            "text": " And disjoint set union basically,"
+        },
+        {
+            "start": 492.7,
+            "end": 494.7,
+            "text": " how the data structure is, which is the implementation code."
+        },
+        {
+            "start": 494.7,
+            "end": 496.0,
+            "text": " We should have on our tips."
+        },
+        {
+            "start": 496.0,
+            "end": 498.0,
+            "text": " As I remember, the binary search code,"
+        },
+        {
+            "start": 498.0,
+            "end": 499.90000000000003,
+            "text": " as I told you for sorting code,"
+        },
+        {
+            "start": 499.90000000000003,
+            "end": 502.40000000000003,
+            "text": " we should also have disjoint set union code."
+        },
+        {
+            "start": 502.5,
+            "end": 504.0,
+            "text": " Because we can use the same data structure"
+        },
+        {
+            "start": 504.0,
+            "end": 506.29999999999995,
+            "text": " in multiple graph algorithms."
+        },
+        {
+            "start": 506.29999999999995,
+            "end": 508.29999999999995,
+            "text": " Now this is basically a disjoint set union."
+        },
+        {
+            "start": 508.29999999999995,
+            "end": 512.5,
+            "text": " But how exactly do we use this data structure to detect our cycles?"
+        },
+        {
+            "start": 512.5,
+            "end": 517.5,
+            "text": " Let's suppose we have 3 normal vertices."
+        },
+        {
+            "start": 517.5,
+            "end": 518.9,
+            "text": " We have a vertex, zero,"
+        },
+        {
+            "start": 518.9,
+            "end": 520.1999999999999,
+            "text": " we have a vertex, one,"
+        },
+        {
+            "start": 520.1999999999999,
+            "end": 522.0,
+            "text": " we have a vertex, two."
+        },
+        {
+            "start": 522.0,
+            "end": 525.5,
+            "text": " We imagine every vertex as a set element."
+        },
+        {
+            "start": 525.5,
+            "end": 529.6,
+            "text": " So initially, all the vertices in the individual set."
+        },
+        {
+            "start": 529.7,
+            "end": 534.0,
+            "text": " Zero is our own set, one is our own set, two is our own set."
+        },
+        {
+            "start": 534.0,
+            "end": 537.2,
+            "text": " Now if we start adding edges to it."
+        },
+        {
+            "start": 537.2,
+            "end": 539.2,
+            "text": " Like we are doing in cross-curl zilgordan."
+        },
+        {
+            "start": 539.2,
+            "end": 541.2,
+            "text": " We are picking edges together."
+        },
+        {
+            "start": 541.2,
+            "end": 544.8000000000001,
+            "text": " Similarly, we suppose zero and one edge pick."
+        },
+        {
+            "start": 544.8000000000001,
+            "end": 546.7,
+            "text": " So as we picked this edge,"
+        },
+        {
+            "start": 546.7,
+            "end": 549.7,
+            "text": " we are saying that we are doing zero and one."
+        },
+        {
+            "start": 549.7,
+            "end": 550.7,
+            "text": " Union is taking."
+        },
+        {
+            "start": 550.7,
+            "end": 553.8000000000001,
+            "text": " So every edge is going to be,"
+        },
+        {
+            "start": 553.8000000000001,
+            "end": 557.6,
+            "text": " or selecting an edge is going to be taking union of two vertices."
+        },
+        {
+            "start": 557.7,
+            "end": 559.7,
+            "text": " Both vertices are going to be taking union."
+        },
+        {
+            "start": 559.7,
+            "end": 562.7,
+            "text": " We are combining zero and one of the sets."
+        },
+        {
+            "start": 562.7,
+            "end": 565.5,
+            "text": " So now these two sets are combining"
+        },
+        {
+            "start": 565.5,
+            "end": 568.0,
+            "text": " and we are going to be a single set part of the elements."
+        },
+        {
+            "start": 568.0,
+            "end": 570.5,
+            "text": " So we picked this first edge."
+        },
+        {
+            "start": 570.5,
+            "end": 572.8000000000001,
+            "text": " Now if we pick the second edge,"
+        },
+        {
+            "start": 572.8000000000001,
+            "end": 573.8000000000001,
+            "text": " which is one and two,"
+        },
+        {
+            "start": 573.8000000000001,
+            "end": 574.8000000000001,
+            "text": " then what are we saying?"
+        },
+        {
+            "start": 574.8000000000001,
+            "end": 577.4,
+            "text": " We are combining 1 and 2 sets of sets."
+        },
+        {
+            "start": 577.4,
+            "end": 578.2,
+            "text": " What is one set?"
+        },
+        {
+            "start": 578.2,
+            "end": 579.2,
+            "text": " One set is the two set."
+        },
+        {
+            "start": 579.2,
+            "end": 580.2,
+            "text": " What is two set?"
+        },
+        {
+            "start": 580.2,
+            "end": 581.0,
+            "text": " What is two set?"
+        },
+        {
+            "start": 581.0,
+            "end": 583.3000000000001,
+            "text": " If we combine these two sets,"
+        },
+        {
+            "start": 583.3000000000001,
+            "end": 584.4,
+            "text": " then zero, one, two,"
+        },
+        {
+            "start": 584.4,
+            "end": 586.7,
+            "text": " and three sets will be in the same sets."
+        },
+        {
+            "start": 586.8000000000001,
+            "end": 589.3000000000001,
+            "text": " Now if we pick this edge,"
+        },
+        {
+            "start": 589.3000000000001,
+            "end": 591.1,
+            "text": " then we have picked this edge as we did,"
+        },
+        {
+            "start": 591.1,
+            "end": 592.1,
+            "text": " we have zero and two."
+        },
+        {
+            "start": 592.1,
+            "end": 593.9000000000001,
+            "text": " We have to combine these two sets."
+        },
+        {
+            "start": 593.9000000000001,
+            "end": 597.9000000000001,
+            "text": " But we will see that zero and two are already the same sets."
+        },
+        {
+            "start": 597.9000000000001,
+            "end": 598.9000000000001,
+            "text": " How do we know?"
+        },
+        {
+            "start": 598.9000000000001,
+            "end": 600.3000000000001,
+            "text": " We already know the same sets."
+        },
+        {
+            "start": 600.3000000000001,
+            "end": 601.9000000000001,
+            "text": " Because whenever we take union,"
+        },
+        {
+            "start": 601.9000000000001,
+            "end": 603.3000000000001,
+            "text": " we check the parents."
+        },
+        {
+            "start": 603.3000000000001,
+            "end": 604.7,
+            "text": " To take union,"
+        },
+        {
+            "start": 604.7,
+            "end": 606.6,
+            "text": " in the implementation of the disjoint set union,"
+        },
+        {
+            "start": 606.6,
+            "end": 607.7,
+            "text": " if we have seen the last lecture,"
+        },
+        {
+            "start": 607.7,
+            "end": 610.0,
+            "text": " then we will know that whenever we take union,"
+        },
+        {
+            "start": 610.0,
+            "end": 612.2,
+            "text": " we compare the two elements of the parents,"
+        },
+        {
+            "start": 612.2,
+            "end": 613.4000000000001,
+            "text": " that who are the parents?"
+        },
+        {
+            "start": 613.5,
+            "end": 616.8,
+            "text": " Because zero and two are the same sets."
+        },
+        {
+            "start": 616.8,
+            "end": 618.1999999999999,
+            "text": " So this set can be something,"
+        },
+        {
+            "start": 618.1999999999999,
+            "end": 619.0,
+            "text": " it can be one,"
+        },
+        {
+            "start": 619.0,
+            "end": 620.0,
+            "text": " it can be two,"
+        },
+        {
+            "start": 620.0,
+            "end": 620.5,
+            "text": " let's suppose,"
+        },
+        {
+            "start": 620.5,
+            "end": 622.5,
+            "text": " this set's parent is dad is zero."
+        },
+        {
+            "start": 622.5,
+            "end": 624.0,
+            "text": " So zero's parent is also zero,"
+        },
+        {
+            "start": 624.0,
+            "end": 625.3,
+            "text": " and two's parent is also zero."
+        },
+        {
+            "start": 625.3,
+            "end": 628.0,
+            "text": " That means both are already the same sets."
+        },
+        {
+            "start": 628.0,
+            "end": 630.9,
+            "text": " Which means that if we include this edge,"
+        },
+        {
+            "start": 630.9,
+            "end": 633.8,
+            "text": " then it is going to lead to a cycle."
+        },
+        {
+            "start": 633.8,
+            "end": 636.4,
+            "text": " So we don't want to include this."
+        },
+        {
+            "start": 636.4,
+            "end": 637.9,
+            "text": " So in the disjoint set union,"
+        },
+        {
+            "start": 637.9,
+            "end": 640.8,
+            "text": " basically we take our vertices as our elements."
+        },
+        {
+            "start": 640.9,
+            "end": 644.0,
+            "text": " So union means that we need to include any edge."
+        },
+        {
+            "start": 644.0,
+            "end": 646.5999999999999,
+            "text": " And sometimes union function has a function."
+        },
+        {
+            "start": 646.5999999999999,
+            "end": 648.1999999999999,
+            "text": " Union times,"
+        },
+        {
+            "start": 648.1999999999999,
+            "end": 651.8,
+            "text": " if we are using a and b,"
+        },
+        {
+            "start": 651.8,
+            "end": 653.0999999999999,
+            "text": " then parent of a,"
+        },
+        {
+            "start": 653.0999999999999,
+            "end": 655.3,
+            "text": " if we are using b,"
+        },
+        {
+            "start": 655.3,
+            "end": 659.1999999999999,
+            "text": " then this is the condition for cycle."
+        },
+        {
+            "start": 659.1999999999999,
+            "end": 661.5999999999999,
+            "text": " So this is our cycle condition."
+        },
+        {
+            "start": 661.5999999999999,
+            "end": 662.4,
+            "text": " Because of which,"
+        },
+        {
+            "start": 662.4,
+            "end": 665.3,
+            "text": " we don't include this particular edge."
+        },
+        {
+            "start": 665.3,
+            "end": 667.8,
+            "text": " So how will we know which edge we don't include?"
+        },
+        {
+            "start": 667.9,
+            "end": 669.0,
+            "text": " So we will know that"
+        },
+        {
+            "start": 669.0,
+            "end": 671.5,
+            "text": " the edge of union function"
+        },
+        {
+            "start": 671.5,
+            "end": 673.3,
+            "text": " is returning equal to parent."
+        },
+        {
+            "start": 673.3,
+            "end": 675.0,
+            "text": " The edge of the two vertices,"
+        },
+        {
+            "start": 675.0,
+            "end": 676.4,
+            "text": " u and v,"
+        },
+        {
+            "start": 676.4,
+            "end": 678.0999999999999,
+            "text": " both are returning the same parent."
+        },
+        {
+            "start": 678.0999999999999,
+            "end": 680.1999999999999,
+            "text": " That means parent of u will be equal to parent of v."
+        },
+        {
+            "start": 680.1999999999999,
+            "end": 682.6999999999999,
+            "text": " But we are not going to include that in our MST."
+        },
+        {
+            "start": 682.6999999999999,
+            "end": 684.0999999999999,
+            "text": " So let's dry run cross-cals,"
+        },
+        {
+            "start": 684.0999999999999,
+            "end": 685.1999999999999,
+            "text": " we will go through once."
+        },
+        {
+            "start": 685.1999999999999,
+            "end": 686.0999999999999,
+            "text": " So cross-cals,"
+        },
+        {
+            "start": 686.0999999999999,
+            "end": 687.3,
+            "text": " implementation of the cross-cals,"
+        },
+        {
+            "start": 687.3,
+            "end": 688.5999999999999,
+            "text": " logic is the same."
+        },
+        {
+            "start": 688.5999999999999,
+            "end": 689.4,
+            "text": " But basically,"
+        },
+        {
+            "start": 689.4,
+            "end": 691.4,
+            "text": " because we are using disjoint set union,"
+        },
+        {
+            "start": 691.4,
+            "end": 695.0,
+            "text": " so we create two vectors in disjoint set union."
+        },
+        {
+            "start": 695.0,
+            "end": 697.5999999999999,
+            "text": " Our first vector will be our parent vector,"
+        },
+        {
+            "start": 697.6,
+            "end": 701.4,
+            "text": " which we will store for each element."
+        },
+        {
+            "start": 701.4,
+            "end": 703.2,
+            "text": " So we have four vertices."
+        },
+        {
+            "start": 703.2,
+            "end": 705.2,
+            "text": " We will store four parent information."
+        },
+        {
+            "start": 705.2,
+            "end": 707.5,
+            "text": " And the second vector will be the rank vector."
+        },
+        {
+            "start": 707.5,
+            "end": 712.5,
+            "text": " So we will store this as our same vertices information."
+        },
+        {
+            "start": 713.6,
+            "end": 715.4,
+            "text": " So when we initialize,"
+        },
+        {
+            "start": 715.4,
+            "end": 717.2,
+            "text": " so every element is the parent of the whole."
+        },
+        {
+            "start": 717.2,
+            "end": 718.6,
+            "text": " So zero is the parent of the whole,"
+        },
+        {
+            "start": 718.6,
+            "end": 720.1,
+            "text": " one is the parent of the whole,"
+        },
+        {
+            "start": 720.1,
+            "end": 721.2,
+            "text": " two is the parent of the whole,"
+        },
+        {
+            "start": 721.2,
+            "end": 722.1,
+            "text": " three is the parent of the whole."
+        },
+        {
+            "start": 722.1,
+            "end": 723.7,
+            "text": " That means every individual element"
+        },
+        {
+            "start": 723.7,
+            "end": 725.6,
+            "text": " is part of its own set."
+        },
+        {
+            "start": 725.7,
+            "end": 726.2,
+            "text": " So here,"
+        },
+        {
+            "start": 726.2,
+            "end": 728.2,
+            "text": " parents will be zero, one, two, three."
+        },
+        {
+            "start": 729.2,
+            "end": 730.9,
+            "text": " So what is the initial rank?"
+        },
+        {
+            "start": 730.9,
+            "end": 732.1,
+            "text": " Now the rank concept of the concept,"
+        },
+        {
+            "start": 732.1,
+            "end": 733.8000000000001,
+            "text": " we will not discuss it here again."
+        },
+        {
+            "start": 733.8000000000001,
+            "end": 736.0,
+            "text": " Because it's going to take 10-15 minutes more."
+        },
+        {
+            "start": 736.0,
+            "end": 739.2,
+            "text": " The concept of rank is discussed in the last lecture."
+        },
+        {
+            "start": 739.2,
+            "end": 739.8000000000001,
+            "text": " So once again,"
+        },
+        {
+            "start": 739.8000000000001,
+            "end": 741.0,
+            "text": " if we are doing any doubts,"
+        },
+        {
+            "start": 741.0,
+            "end": 741.8000000000001,
+            "text": " we are understanding the rank,"
+        },
+        {
+            "start": 741.8000000000001,
+            "end": 742.9,
+            "text": " understanding the parent,"
+        },
+        {
+            "start": 742.9,
+            "end": 744.2,
+            "text": " understanding the union,"
+        },
+        {
+            "start": 744.2,
+            "end": 746.9,
+            "text": " so we should see the last lecture once."
+        },
+        {
+            "start": 746.9,
+            "end": 747.9,
+            "text": " So for rank,"
+        },
+        {
+            "start": 747.9,
+            "end": 748.9,
+            "text": " whenever we initialize,"
+        },
+        {
+            "start": 748.9,
+            "end": 751.7,
+            "text": " so every element of the rank is going to be equal to zero."
+        },
+        {
+            "start": 751.7,
+            "end": 752.4,
+            "text": " So first of all,"
+        },
+        {
+            "start": 752.4,
+            "end": 753.8000000000001,
+            "text": " we start with the first edge."
+        },
+        {
+            "start": 753.9,
+            "end": 756.1999999999999,
+            "text": " Basically, we will do what we will do in the cross-cals."
+        },
+        {
+            "start": 756.1999999999999,
+            "end": 758.0,
+            "text": " In terms of pseudo code,"
+        },
+        {
+            "start": 758.0,
+            "end": 759.1999999999999,
+            "text": " we take a value,"
+        },
+        {
+            "start": 759.1999999999999,
+            "end": 760.3,
+            "text": " which is called MST Cost."
+        },
+        {
+            "start": 760.3,
+            "end": 762.5999999999999,
+            "text": " MST Cost.0 initialize it."
+        },
+        {
+            "start": 762.5999999999999,
+            "end": 763.5999999999999,
+            "text": " And before that,"
+        },
+        {
+            "start": 763.5999999999999,
+            "end": 766.1999999999999,
+            "text": " all the edges we will sort them."
+        },
+        {
+            "start": 766.1999999999999,
+            "end": 767.1999999999999,
+            "text": " So the edges we have,"
+        },
+        {
+            "start": 767.1999999999999,
+            "end": 767.8,
+            "text": " the vector,"
+        },
+        {
+            "start": 767.8,
+            "end": 770.0999999999999,
+            "text": " we will sort them on the basis of what?"
+        },
+        {
+            "start": 770.0999999999999,
+            "end": 771.5,
+            "text": " On the basis of weight."
+        },
+        {
+            "start": 771.5,
+            "end": 772.1999999999999,
+            "text": " So this logic,"
+        },
+        {
+            "start": 772.1999999999999,
+            "end": 774.0,
+            "text": " we will directly write the code."
+        },
+        {
+            "start": 774.0,
+            "end": 774.5999999999999,
+            "text": " So this,"
+        },
+        {
+            "start": 774.5999999999999,
+            "end": 778.0,
+            "text": " we will pass the edges beginning vector."
+        },
+        {
+            "start": 778.0,
+            "end": 779.4,
+            "text": " And edges,"
+        },
+        {
+            "start": 779.4,
+            "end": 781.3,
+            "text": " we will pass the ending vector."
+        },
+        {
+            "start": 781.4,
+            "end": 783.9,
+            "text": " And this will be our first step."
+        },
+        {
+            "start": 783.9,
+            "end": 785.6999999999999,
+            "text": " Then we will have our second step."
+        },
+        {
+            "start": 785.6999999999999,
+            "end": 788.5,
+            "text": " We will run a loop on all the edges."
+        },
+        {
+            "start": 788.5,
+            "end": 793.5,
+            "text": " For i is equal to zero to edges.size."
+        },
+        {
+            "start": 793.5,
+            "end": 795.4,
+            "text": " We will run all the edges on the loop."
+        },
+        {
+            "start": 795.4,
+            "end": 798.0999999999999,
+            "text": " And we have to do what we have to do in this loop."
+        },
+        {
+            "start": 798.0999999999999,
+            "end": 799.1999999999999,
+            "text": " Basically,"
+        },
+        {
+            "start": 799.1999999999999,
+            "end": 799.9,
+            "text": " in the loop,"
+        },
+        {
+            "start": 799.9,
+            "end": 802.9,
+            "text": " we have to find out the parent of both of these values."
+        },
+        {
+            "start": 802.9,
+            "end": 804.3,
+            "text": " So we will find out two of the parent,"
+        },
+        {
+            "start": 804.3,
+            "end": 805.5,
+            "text": " three of the parent,"
+        },
+        {
+            "start": 805.5,
+            "end": 806.5,
+            "text": " two of the parent is two,"
+        },
+        {
+            "start": 806.5,
+            "end": 807.5,
+            "text": " three of the parent is three."
+        },
+        {
+            "start": 807.5,
+            "end": 809.5,
+            "text": " So definitely both the parents are different."
+        },
+        {
+            "start": 809.5,
+            "end": 810.3,
+            "text": " So what can we do?"
+        },
+        {
+            "start": 810.3,
+            "end": 812.0999999999999,
+            "text": " We can include the edge of the parent."
+        },
+        {
+            "start": 812.0999999999999,
+            "end": 812.5999999999999,
+            "text": " Parent,"
+        },
+        {
+            "start": 812.5999999999999,
+            "end": 813.3,
+            "text": " if it is the same,"
+        },
+        {
+            "start": 813.3,
+            "end": 815.0999999999999,
+            "text": " let me write this condition."
+        },
+        {
+            "start": 815.0999999999999,
+            "end": 819.4,
+            "text": " If parent of u equals to parent of v,"
+        },
+        {
+            "start": 819.4,
+            "end": 821.6999999999999,
+            "text": " then this is our cycle condition."
+        },
+        {
+            "start": 821.6999999999999,
+            "end": 824.8,
+            "text": " And if parent of u is not equal to parent of v,"
+        },
+        {
+            "start": 824.8,
+            "end": 827.5,
+            "text": " this is our no cycle condition."
+        },
+        {
+            "start": 827.5,
+            "end": 828.5,
+            "text": " In the cross-cals,"
+        },
+        {
+            "start": 828.5,
+            "end": 830.4,
+            "text": " we need no cycle condition."
+        },
+        {
+            "start": 830.4,
+            "end": 832.6999999999999,
+            "text": " This is not the cycle condition."
+        },
+        {
+            "start": 832.6999999999999,
+            "end": 834.5999999999999,
+            "text": " So because two and three are different parents,"
+        },
+        {
+            "start": 834.5999999999999,
+            "end": 836.6999999999999,
+            "text": " then we will include this edge and"
+        },
+        {
+            "start": 836.6999999999999,
+            "end": 839.3,
+            "text": " we will add the MST cost to the four."
+        },
+        {
+            "start": 839.3,
+            "end": 840.4,
+            "text": " So whatever is our cost,"
+        },
+        {
+            "start": 840.4,
+            "end": 842.0999999999999,
+            "text": " we have added four in it."
+        },
+        {
+            "start": 842.0999999999999,
+            "end": 843.5999999999999,
+            "text": " So we have included this,"
+        },
+        {
+            "start": 843.5999999999999,
+            "end": 845.3,
+            "text": " next we move on to the next edge."
+        },
+        {
+            "start": 845.3,
+            "end": 846.9,
+            "text": " Now we have zero and three."
+        },
+        {
+            "start": 846.9,
+            "end": 849.4,
+            "text": " So when we combine these two,"
+        },
+        {
+            "start": 849.4,
+            "end": 851.0999999999999,
+            "text": " when we combine both of them."
+        },
+        {
+            "start": 851.0999999999999,
+            "end": 852.0999999999999,
+            "text": " So definitely,"
+        },
+        {
+            "start": 852.0999999999999,
+            "end": 854.0999999999999,
+            "text": " the parents of their parents will change."
+        },
+        {
+            "start": 854.0999999999999,
+            "end": 855.9,
+            "text": " So who will be the parent of three?"
+        },
+        {
+            "start": 855.9,
+            "end": 857.1999999999999,
+            "text": " Who will be the parent of two?"
+        },
+        {
+            "start": 857.1999999999999,
+            "end": 858.5999999999999,
+            "text": " So the parent of three."
+        },
+        {
+            "start": 858.5999999999999,
+            "end": 861.5,
+            "text": " Now I can write two value here."
+        },
+        {
+            "start": 861.5,
+            "end": 863.0,
+            "text": " And in rank,"
+        },
+        {
+            "start": 863.0,
+            "end": 865.5999999999999,
+            "text": " our two-key rank will increase by one."
+        },
+        {
+            "start": 865.5999999999999,
+            "end": 868.3,
+            "text": " So the two-key rank will increase by one."
+        },
+        {
+            "start": 868.4,
+            "end": 869.8,
+            "text": " This will change a little."
+        },
+        {
+            "start": 869.8,
+            "end": 871.3,
+            "text": " But this change we already know,"
+        },
+        {
+            "start": 871.3,
+            "end": 873.5,
+            "text": " how we work in the disjoint set union."
+        },
+        {
+            "start": 873.5,
+            "end": 874.4,
+            "text": " Zero and three,"
+        },
+        {
+            "start": 874.4,
+            "end": 875.4,
+            "text": " when we talk about it,"
+        },
+        {
+            "start": 875.4,
+            "end": 878.0,
+            "text": " so zero and three will also combine."
+        },
+        {
+            "start": 878.0,
+            "end": 878.4,
+            "text": " Zero,"
+        },
+        {
+            "start": 878.4,
+            "end": 879.0,
+            "text": " who is the parent?"
+        },
+        {
+            "start": 879.0,
+            "end": 879.1999999999999,
+            "text": " Zero,"
+        },
+        {
+            "start": 879.1999999999999,
+            "end": 879.5999999999999,
+            "text": " parent,"
+        },
+        {
+            "start": 879.5999999999999,
+            "end": 880.0999999999999,
+            "text": " zero is three."
+        },
+        {
+            "start": 880.0999999999999,
+            "end": 880.8,
+            "text": " Who is the parent?"
+        },
+        {
+            "start": 880.8,
+            "end": 882.0,
+            "text": " Three is the parent."
+        },
+        {
+            "start": 882.0,
+            "end": 883.4,
+            "text": " Is now equal to two,"
+        },
+        {
+            "start": 883.4,
+            "end": 885.0999999999999,
+            "text": " but they are not same."
+        },
+        {
+            "start": 885.0999999999999,
+            "end": 886.9,
+            "text": " Same is not the cycle."
+        },
+        {
+            "start": 886.9,
+            "end": 889.9,
+            "text": " Which means that we can include this edge."
+        },
+        {
+            "start": 889.9,
+            "end": 891.1999999999999,
+            "text": " Edge is the means of including."
+        },
+        {
+            "start": 891.1999999999999,
+            "end": 893.5999999999999,
+            "text": " We will add its cost to the MST cost."
+        },
+        {
+            "start": 893.5999999999999,
+            "end": 896.3,
+            "text": " And then we can update our parents and ranks."
+        },
+        {
+            "start": 896.4,
+            "end": 898.4,
+            "text": " So first we have two and three set."
+        },
+        {
+            "start": 898.4,
+            "end": 899.4,
+            "text": " Zero was the set."
+        },
+        {
+            "start": 899.4,
+            "end": 900.9,
+            "text": " Zero was the parent."
+        },
+        {
+            "start": 900.9,
+            "end": 902.4,
+            "text": " Their parent was two."
+        },
+        {
+            "start": 902.4,
+            "end": 904.6999999999999,
+            "text": " So now two and zero will combine."
+        },
+        {
+            "start": 904.6999999999999,
+            "end": 906.9,
+            "text": " So definitely because two is the rank higher."
+        },
+        {
+            "start": 906.9,
+            "end": 909.4,
+            "text": " The disjoint set union has the rank higher."
+        },
+        {
+            "start": 909.4,
+            "end": 911.9,
+            "text": " The new element is the same set."
+        },
+        {
+            "start": 911.9,
+            "end": 913.8,
+            "text": " So zero's parent will also become two."
+        },
+        {
+            "start": 913.8,
+            "end": 915.1999999999999,
+            "text": " So zero's parent will become two."
+        },
+        {
+            "start": 915.1999999999999,
+            "end": 916.1999999999999,
+            "text": " So here,"
+        },
+        {
+            "start": 916.1999999999999,
+            "end": 917.1999999999999,
+            "text": " let's write two."
+        },
+        {
+            "start": 917.1999999999999,
+            "end": 918.1999999999999,
+            "text": " And in rank,"
+        },
+        {
+            "start": 918.1999999999999,
+            "end": 919.1999999999999,
+            "text": " no change will come."
+        },
+        {
+            "start": 919.1999999999999,
+            "end": 921.1999999999999,
+            "text": " Because when already in ranks,"
+        },
+        {
+            "start": 921.1999999999999,
+            "end": 922.4,
+            "text": " no change will come."
+        },
+        {
+            "start": 922.4,
+            "end": 923.6999999999999,
+            "text": " The parent changes."
+        },
+        {
+            "start": 923.6999999999999,
+            "end": 924.8,
+            "text": " So in this way,"
+        },
+        {
+            "start": 924.9,
+            "end": 925.9,
+            "text": " our minimum spanning tree"
+        },
+        {
+            "start": 925.9,
+            "end": 927.9,
+            "text": " has added value."
+        },
+        {
+            "start": 927.9,
+            "end": 929.6999999999999,
+            "text": " Now let's talk about the third edge."
+        },
+        {
+            "start": 929.6999999999999,
+            "end": 931.0,
+            "text": " We have included this edge."
+        },
+        {
+            "start": 931.0,
+            "end": 931.9,
+            "text": " When we talk about this edge,"
+        },
+        {
+            "start": 931.9,
+            "end": 933.3,
+            "text": " this is zero and two."
+        },
+        {
+            "start": 933.3,
+            "end": 933.9,
+            "text": " Zero and two."
+        },
+        {
+            "start": 933.9,
+            "end": 934.9,
+            "text": " When we talk about this edge,"
+        },
+        {
+            "start": 934.9,
+            "end": 936.5,
+            "text": " zero and two will be the edge."
+        },
+        {
+            "start": 936.5,
+            "end": 939.0999999999999,
+            "text": " Zero's parent is zero's parent."
+        },
+        {
+            "start": 939.0999999999999,
+            "end": 941.0,
+            "text": " This is zero's parent is two."
+        },
+        {
+            "start": 941.0,
+            "end": 942.5,
+            "text": " Two's parent is two's parent."
+        },
+        {
+            "start": 942.5,
+            "end": 943.0,
+            "text": " Be it two."
+        },
+        {
+            "start": 943.0,
+            "end": 944.0999999999999,
+            "text": " Both are the same."
+        },
+        {
+            "start": 944.0999999999999,
+            "end": 946.3,
+            "text": " Which means this is the condition for the cycle."
+        },
+        {
+            "start": 946.3,
+            "end": 949.6999999999999,
+            "text": " Which means that we cannot include this edge."
+        },
+        {
+            "start": 949.6999999999999,
+            "end": 950.8,
+            "text": " So what we will do with this edge?"
+        },
+        {
+            "start": 950.8,
+            "end": 951.5,
+            "text": " We will reject."
+        },
+        {
+            "start": 951.5,
+            "end": 953.0,
+            "text": " We will move on to the next edge."
+        },
+        {
+            "start": 953.0,
+            "end": 954.5,
+            "text": " Now let's talk about zero and one."
+        },
+        {
+            "start": 954.6,
+            "end": 955.5,
+            "text": " Zero and one."
+        },
+        {
+            "start": 955.5,
+            "end": 956.6,
+            "text": " Zero's parent is two."
+        },
+        {
+            "start": 956.6,
+            "end": 957.6,
+            "text": " Zero's parent is two."
+        },
+        {
+            "start": 957.6,
+            "end": 958.6,
+            "text": " One's parent is one."
+        },
+        {
+            "start": 958.6,
+            "end": 959.6,
+            "text": " One's parent is one."
+        },
+        {
+            "start": 959.6,
+            "end": 961.4,
+            "text": " So both of the parents are common."
+        },
+        {
+            "start": 961.4,
+            "end": 962.9,
+            "text": " Which means there is no cycle."
+        },
+        {
+            "start": 962.9,
+            "end": 964.9,
+            "text": " Which means we can include this edge."
+        },
+        {
+            "start": 964.9,
+            "end": 966.6,
+            "text": " Which means that the cost of this edge"
+        },
+        {
+            "start": 966.6,
+            "end": 968.1,
+            "text": " has included ten."
+        },
+        {
+            "start": 968.1,
+            "end": 970.1,
+            "text": " We have added the chemistry cost."
+        },
+        {
+            "start": 970.1,
+            "end": 972.1,
+            "text": " And after that, we update the parents."
+        },
+        {
+            "start": 972.1,
+            "end": 974.3,
+            "text": " So we already have this element."
+        },
+        {
+            "start": 975.2,
+            "end": 977.1,
+            "text": " Two is set's parent."
+        },
+        {
+            "start": 977.1,
+            "end": 978.4,
+            "text": " One is set's parent."
+        },
+        {
+            "start": 978.4,
+            "end": 979.6,
+            "text": " Because the rank of two is higher."
+        },
+        {
+            "start": 979.6,
+            "end": 981.3,
+            "text": " So we will add one in this set."
+        },
+        {
+            "start": 981.3,
+            "end": 982.9,
+            "text": " And the final parent will be two."
+        },
+        {
+            "start": 982.9,
+            "end": 983.9,
+            "text": " So don't do anything."
+        },
+        {
+            "start": 984.6,
+            "end": 988.1,
+            "text": " For one, we will convert the parent to two."
+        },
+        {
+            "start": 988.4,
+            "end": 993.9,
+            "text": " The common parent is the number of all the vertices of our chemistry."
+        },
+        {
+            "start": 993.9,
+            "end": 995.7,
+            "text": " The same set is set's parent."
+        },
+        {
+            "start": 995.7,
+            "end": 998.1,
+            "text": " And the leader of this set is set's parent."
+        },
+        {
+            "start": 998.1,
+            "end": 998.6,
+            "text": " Two."
+        },
+        {
+            "start": 998.6,
+            "end": 1000.9,
+            "text": " We can also check for the next edge."
+        },
+        {
+            "start": 1000.9,
+            "end": 1002.7,
+            "text": " We have included the next edge."
+        },
+        {
+            "start": 1002.7,
+            "end": 1003.9,
+            "text": " One in three will be seen."
+        },
+        {
+            "start": 1003.9,
+            "end": 1005.7,
+            "text": " So one in three is the parent's corner."
+        },
+        {
+            "start": 1005.7,
+            "end": 1005.9,
+            "text": " Two."
+        },
+        {
+            "start": 1005.9,
+            "end": 1007.1,
+            "text": " Three is the parent's corner."
+        },
+        {
+            "start": 1007.1,
+            "end": 1007.6,
+            "text": " Two."
+        },
+        {
+            "start": 1007.6,
+            "end": 1008.7,
+            "text": " One is the parent's corner."
+        },
+        {
+            "start": 1008.7,
+            "end": 1009.9,
+            "text": " Two is the parent's corner."
+        },
+        {
+            "start": 1009.9,
+            "end": 1011.1,
+            "text": " Both the parents are the same."
+        },
+        {
+            "start": 1011.1,
+            "end": 1012.1,
+            "text": " The condition of the cycle is the number."
+        },
+        {
+            "start": 1012.1,
+            "end": 1013.8,
+            "text": " Which means we are going to reject this edge."
+        },
+        {
+            "start": 1013.9,
+            "end": 1015.6999999999999,
+            "text": " Finally, we have the chemistry cost."
+        },
+        {
+            "start": 1015.6999999999999,
+            "end": 1016.5,
+            "text": " 19."
+        },
+        {
+            "start": 1016.5,
+            "end": 1020.5,
+            "text": " And in this way, we implement or we drive and cross-cars will go to them."
+        },
+        {
+            "start": 1020.5,
+            "end": 1022.0999999999999,
+            "text": " In terms of pseudo code,"
+        },
+        {
+            "start": 1022.0999999999999,
+            "end": 1023.5999999999999,
+            "text": " what we have to do is,"
+        },
+        {
+            "start": 1023.5999999999999,
+            "end": 1028.2,
+            "text": " basically, we have to remove the value of the edges of the eye."
+        },
+        {
+            "start": 1028.2,
+            "end": 1032.0,
+            "text": " If this is the edge, then it will be u, v, v, v."
+        },
+        {
+            "start": 1032.0,
+            "end": 1035.6,
+            "text": " Basically, both the ends of the edges will extract value."
+        },
+        {
+            "start": 1035.6,
+            "end": 1043.0,
+            "text": " Then parent of u and parent of v will find out using the find function of this joint set union."
+        },
+        {
+            "start": 1043.4,
+            "end": 1047.4,
+            "text": " So, the find function in the disjoint set union will find out the parents."
+        },
+        {
+            "start": 1047.4,
+            "end": 1049.7,
+            "text": " If the parents are not common,"
+        },
+        {
+            "start": 1049.7,
+            "end": 1053.0,
+            "text": " the parent of u is not equal to parent of v."
+        },
+        {
+            "start": 1053.0,
+            "end": 1055.6,
+            "text": " Then we have no cycle condition."
+        },
+        {
+            "start": 1055.6,
+            "end": 1057.8,
+            "text": " And we have to do all of this in this."
+        },
+        {
+            "start": 1057.8,
+            "end": 1062.8,
+            "text": " No cycle condition means that we will union u and v."
+        },
+        {
+            "start": 1062.8,
+            "end": 1067.6,
+            "text": " And with that, we will add the chemistry cost to the edge."
+        },
+        {
+            "start": 1067.6,
+            "end": 1069.4,
+            "text": " The weight of the edge is the value of the edge."
+        },
+        {
+            "start": 1069.4,
+            "end": 1072.3,
+            "text": " We will add the chemistry cost to the edge."
+        },
+        {
+            "start": 1072.3999999999999,
+            "end": 1074.0,
+            "text": " So edge e dot weight,"
+        },
+        {
+            "start": 1074.0,
+            "end": 1075.2,
+            "text": " jobi, uga, scum, add,"
+        },
+        {
+            "start": 1075.2,
+            "end": 1076.0,
+            "text": " going to."
+        },
+        {
+            "start": 1076.0,
+            "end": 1082.0,
+            "text": " So this is our if condition and this is our for loop."
+        },
+        {
+            "start": 1082.0,
+            "end": 1083.0,
+            "text": " And he basically,"
+        },
+        {
+            "start": 1083.0,
+            "end": 1084.0,
+            "text": " pura kupura logic,"
+        },
+        {
+            "start": 1084.0,
+            "end": 1086.1,
+            "text": " o that to implement cross-cars will go to them."
+        },
+        {
+            "start": 1086.1,
+            "end": 1086.8999999999999,
+            "text": " Amis logic,"
+        },
+        {
+            "start": 1086.8999999999999,
+            "end": 1087.3999999999999,
+            "text": " and there,"
+        },
+        {
+            "start": 1087.3999999999999,
+            "end": 1088.3999999999999,
+            "text": " Hamid disjoint set union,"
+        },
+        {
+            "start": 1088.3999999999999,
+            "end": 1089.2,
+            "text": " kajo find function,"
+        },
+        {
+            "start": 1089.2,
+            "end": 1090.5,
+            "text": " o that or the union function,"
+        },
+        {
+            "start": 1090.5,
+            "end": 1091.0,
+            "text": " o that."
+        },
+        {
+            "start": 1091.0,
+            "end": 1091.2,
+            "text": " O that."
+        },
+        {
+            "start": 1091.2,
+            "end": 1091.8999999999999,
+            "text": " Me implement,"
+        },
+        {
+            "start": 1091.8999999999999,
+            "end": 1092.7,
+            "text": " karnapat."
+        },
+        {
+            "start": 1092.7,
+            "end": 1095.0,
+            "text": " So that is also something that we will see in the code."
+        },
+        {
+            "start": 1095.0,
+            "end": 1098.5,
+            "text": " But this is the core pseudo code to represent cross calls will go to them."
+        },
+        {
+            "start": 1098.5,
+            "end": 1102.2,
+            "text": " Now, let's convert the pseudo code into actual C plus code up to implement cross calls."
+        },
+        {
+            "start": 1102.6000000000001,
+            "end": 1105.6000000000001,
+            "text": " We have to implement the graph and disjoint set union data structure"
+        },
+        {
+            "start": 1105.6000000000001,
+            "end": 1106.9,
+            "text": " to implement logic."
+        },
+        {
+            "start": 1106.9,
+            "end": 1108.4,
+            "text": " First we have to write it."
+        },
+        {
+            "start": 1108.4,
+            "end": 1109.4,
+            "text": " After that,"
+        },
+        {
+            "start": 1109.4,
+            "end": 1111.5,
+            "text": " we can implement the cross call will go to them."
+        },
+        {
+            "start": 1111.5,
+            "end": 1113.3,
+            "text": " So let me write that logic for you."
+        },
+        {
+            "start": 1113.3,
+            "end": 1113.9,
+            "text": " That's it."
+        },
+        {
+            "start": 1113.9,
+            "end": 1117.4,
+            "text": " I've already created this graph in the form of edges."
+        },
+        {
+            "start": 1117.4,
+            "end": 1119.3,
+            "text": " Now this is our graph implementation."
+        },
+        {
+            "start": 1119.3,
+            "end": 1120.5,
+            "text": " One of the same graph,"
+        },
+        {
+            "start": 1120.5,
+            "end": 1122.3,
+            "text": " which we just drew."
+        },
+        {
+            "start": 1122.3,
+            "end": 1123.7,
+            "text": " Now we will create this graph."
+        },
+        {
+            "start": 1123.7,
+            "end": 1125.5,
+            "text": " We are in the form of an edge list."
+        },
+        {
+            "start": 1125.5,
+            "end": 1126.8,
+            "text": " Edge list to create."
+        },
+        {
+            "start": 1126.8,
+            "end": 1130.0,
+            "text": " Let's create a class called edge and edge class."
+        },
+        {
+            "start": 1130.1,
+            "end": 1132.9,
+            "text": " We will store the information for individual edge."
+        },
+        {
+            "start": 1132.9,
+            "end": 1135.1,
+            "text": " U, V and the weight."
+        },
+        {
+            "start": 1136.1,
+            "end": 1138.5,
+            "text": " So for edge, we will create a constructor."
+        },
+        {
+            "start": 1140.7,
+            "end": 1141.9,
+            "text": " And in this constructor,"
+        },
+        {
+            "start": 1141.9,
+            "end": 1145.9,
+            "text": " we have integer U, integer V and integer weight values."
+        },
+        {
+            "start": 1145.9,
+            "end": 1152.0,
+            "text": " We will assign them to their respective variables."
+        },
+        {
+            "start": 1153.6,
+            "end": 1155.1,
+            "text": " So we have the weight value."
+        },
+        {
+            "start": 1155.1,
+            "end": 1156.8,
+            "text": " And in this way, we have the edge."
+        },
+        {
+            "start": 1156.8,
+            "end": 1159.6,
+            "text": " After that, we have to sort the edges."
+        },
+        {
+            "start": 1159.8,
+            "end": 1162.0,
+            "text": " Now because edges will have all the objects."
+        },
+        {
+            "start": 1162.0,
+            "end": 1164.0,
+            "text": " So we don't know the simplest."
+        },
+        {
+            "start": 1164.0,
+            "end": 1166.6,
+            "text": " We have to sort edges on the property basis."
+        },
+        {
+            "start": 1166.6,
+            "end": 1169.1999999999998,
+            "text": " So we need to define a custom comparator."
+        },
+        {
+            "start": 1169.1999999999998,
+            "end": 1171.1999999999998,
+            "text": " Basically, we have to tell edge class that"
+        },
+        {
+            "start": 1171.1999999999998,
+            "end": 1173.8,
+            "text": " whenever we compare two edges to sorting,"
+        },
+        {
+            "start": 1173.8,
+            "end": 1176.8,
+            "text": " then we should have comparison on the basis of weight."
+        },
+        {
+            "start": 1176.8,
+            "end": 1178.6,
+            "text": " So sorting on the basis of weight."
+        },
+        {
+            "start": 1178.6,
+            "end": 1181.6,
+            "text": " So we have to define a custom comparator."
+        },
+        {
+            "start": 1181.6,
+            "end": 1183.6,
+            "text": " And to define this custom comparator,"
+        },
+        {
+            "start": 1183.6,
+            "end": 1185.6,
+            "text": " our less than the symbol is,"
+        },
+        {
+            "start": 1185.6,
+            "end": 1188.1999999999998,
+            "text": " we will apply operator overloading."
+        },
+        {
+            "start": 1188.6000000000001,
+            "end": 1190.6000000000001,
+            "text": " How to define a comparator?"
+        },
+        {
+            "start": 1190.6000000000001,
+            "end": 1193.0,
+            "text": " We can have the Boolean operator."
+        },
+        {
+            "start": 1193.0,
+            "end": 1195.2,
+            "text": " We have to define less than."
+        },
+        {
+            "start": 1195.2,
+            "end": 1198.2,
+            "text": " So we define a constant object."
+        },
+        {
+            "start": 1198.2,
+            "end": 1201.4,
+            "text": " Of type edge, which is called other."
+        },
+        {
+            "start": 1201.4,
+            "end": 1203.6000000000001,
+            "text": " And this is going to return."
+        },
+        {
+            "start": 1205.2,
+            "end": 1210.4,
+            "text": " This weight less than other weight."
+        },
+        {
+            "start": 1210.4,
+            "end": 1212.6000000000001,
+            "text": " So basically, next time when we use edge,"
+        },
+        {
+            "start": 1212.6000000000001,
+            "end": 1214.0,
+            "text": " we will use inbuilt sorting."
+        },
+        {
+            "start": 1214.0,
+            "end": 1217.2,
+            "text": " So we will sort the basis of weight automatically."
+        },
+        {
+            "start": 1217.2,
+            "end": 1219.6000000000001,
+            "text": " Now let's define our graph class."
+        },
+        {
+            "start": 1219.6000000000001,
+            "end": 1221.6000000000001,
+            "text": " So graph class,"
+        },
+        {
+            "start": 1221.6000000000001,
+            "end": 1224.6000000000001,
+            "text": " all properties are published."
+        },
+        {
+            "start": 1224.6000000000001,
+            "end": 1227.0,
+            "text": " We have our total number of vertices."
+        },
+        {
+            "start": 1227.0,
+            "end": 1229.8,
+            "text": " Also, we will have our edge list."
+        },
+        {
+            "start": 1229.8,
+            "end": 1231.6000000000001,
+            "text": " So these are our edges."
+        },
+        {
+            "start": 1231.6000000000001,
+            "end": 1232.8,
+            "text": " Plus,"
+        },
+        {
+            "start": 1232.8,
+            "end": 1234.8,
+            "text": " because we implement union fine,"
+        },
+        {
+            "start": 1234.8,
+            "end": 1238.4,
+            "text": " we will have vectors to store the parent and rank values."
+        },
+        {
+            "start": 1238.4,
+            "end": 1239.8,
+            "text": " We have a parent value."
+        },
+        {
+            "start": 1239.8,
+            "end": 1241.0,
+            "text": " We have a rank value."
+        },
+        {
+            "start": 1241.0,
+            "end": 1242.4,
+            "text": " We will implement it in a little while."
+        },
+        {
+            "start": 1242.4,
+            "end": 1244.2,
+            "text": " We will implement our edges first."
+        },
+        {
+            "start": 1244.2,
+            "end": 1246.0,
+            "text": " In our graph constructor,"
+        },
+        {
+            "start": 1246.0,
+            "end": 1248.6000000000001,
+            "text": " we are going to get the total number of vertices."
+        },
+        {
+            "start": 1248.6000000000001,
+            "end": 1252.0,
+            "text": " And we will store the value of our v."
+        },
+        {
+            "start": 1252.0,
+            "end": 1254.0,
+            "text": " So we have total number of vertices."
+        },
+        {
+            "start": 1254.0,
+            "end": 1256.0,
+            "text": " Plus, we need to have a function in our graph."
+        },
+        {
+            "start": 1256.0,
+            "end": 1257.8,
+            "text": " To add edges,"
+        },
+        {
+            "start": 1257.8,
+            "end": 1259.6000000000001,
+            "text": " let's create this function,"
+        },
+        {
+            "start": 1259.6000000000001,
+            "end": 1260.6000000000001,
+            "text": " add edge,"
+        },
+        {
+            "start": 1260.6000000000001,
+            "end": 1264.0800000000002,
+            "text": " which will have the value of u, v,"
+        },
+        {
+            "start": 1264.0800000000002,
+            "end": 1265.4,
+            "text": " weight value."
+        },
+        {
+            "start": 1265.4,
+            "end": 1267.0,
+            "text": " And here, in edges,"
+        },
+        {
+            "start": 1267.0,
+            "end": 1270.2,
+            "text": " we are going to push back a new edge"
+        },
+        {
+            "start": 1270.2,
+            "end": 1273.6000000000001,
+            "text": " with u, v, and these weight values."
+        },
+        {
+            "start": 1273.6,
+            "end": 1276.0,
+            "text": " So this way, we have all the edges."
+        },
+        {
+            "start": 1276.0,
+            "end": 1278.6,
+            "text": " Now let's implement the union and fine function."
+        },
+        {
+            "start": 1278.6,
+            "end": 1279.8,
+            "text": " So before we start with the cross-hills,"
+        },
+        {
+            "start": 1279.8,
+            "end": 1281.8,
+            "text": " we will implement union and fine."
+        },
+        {
+            "start": 1281.8,
+            "end": 1283.1999999999998,
+            "text": " So for that, we have a parent,"
+        },
+        {
+            "start": 1283.1999999999998,
+            "end": 1284.6999999999998,
+            "text": " we have a rank."
+        },
+        {
+            "start": 1284.6999999999998,
+            "end": 1287.3999999999999,
+            "text": " Let's first implement the union function"
+        },
+        {
+            "start": 1287.3999999999999,
+            "end": 1288.3999999999999,
+            "text": " or the fine function,"
+        },
+        {
+            "start": 1288.3999999999999,
+            "end": 1291.6,
+            "text": " integer find of x."
+        },
+        {
+            "start": 1291.6,
+            "end": 1292.1999999999998,
+            "text": " Find function,"
+        },
+        {
+            "start": 1292.1999999999998,
+            "end": 1293.3999999999999,
+            "text": " how do we work?"
+        },
+        {
+            "start": 1293.3999999999999,
+            "end": 1296.3999999999999,
+            "text": " If the parent of x becomes equal to x,"
+        },
+        {
+            "start": 1296.3999999999999,
+            "end": 1296.8,
+            "text": " in this case,"
+        },
+        {
+            "start": 1296.8,
+            "end": 1297.8,
+            "text": " we will return x,"
+        },
+        {
+            "start": 1297.8,
+            "end": 1300.8,
+            "text": " a implementation has already been in the last lecture."
+        },
+        {
+            "start": 1300.8,
+            "end": 1305.6,
+            "text": " So we are going to find the parent of x."
+        },
+        {
+            "start": 1305.6,
+            "end": 1308.2,
+            "text": " And here, we will implement path compression."
+        },
+        {
+            "start": 1308.2,
+            "end": 1311.8,
+            "text": " So parent of x is going to be find of parent of x."
+        },
+        {
+            "start": 1311.8,
+            "end": 1312.3999999999999,
+            "text": " So in this case,"
+        },
+        {
+            "start": 1312.3999999999999,
+            "end": 1314.0,
+            "text": " our fine function is implemented."
+        },
+        {
+            "start": 1314.0,
+            "end": 1316.2,
+            "text": " If we talk about the union function,"
+        },
+        {
+            "start": 1318.2,
+            "end": 1321.3999999999999,
+            "text": " so void because union is a keyword in C pluses."
+        },
+        {
+            "start": 1321.3999999999999,
+            "end": 1324.8,
+            "text": " So union function is called union by rank."
+        },
+        {
+            "start": 1324.8,
+            "end": 1325.8,
+            "text": " So union by rank,"
+        },
+        {
+            "start": 1325.8,
+            "end": 1328.6,
+            "text": " in our value will be a and b."
+        },
+        {
+            "start": 1328.6,
+            "end": 1330.6,
+            "text": " Incom un, VB can be called a and b,"
+        },
+        {
+            "start": 1330.6,
+            "end": 1331.6,
+            "text": " which will be values."
+        },
+        {
+            "start": 1331.6,
+            "end": 1332.3999999999999,
+            "text": " First of all,"
+        },
+        {
+            "start": 1332.3999999999999,
+            "end": 1334.3999999999999,
+            "text": " we will get the parent of both the values."
+        },
+        {
+            "start": 1334.3999999999999,
+            "end": 1337.3999999999999,
+            "text": " The parent of a will be find a."
+        },
+        {
+            "start": 1340.3999999999999,
+            "end": 1344.8,
+            "text": " And parent of b will be equal to find b."
+        },
+        {
+            "start": 1345.8,
+            "end": 1346.3999999999999,
+            "text": " After that,"
+        },
+        {
+            "start": 1346.3999999999999,
+            "end": 1347.3999999999999,
+            "text": " we are going to compare"
+        },
+        {
+            "start": 1347.3999999999999,
+            "end": 1350.1999999999998,
+            "text": " if parent of a is already equal to parent of b,"
+        },
+        {
+            "start": 1350.1999999999998,
+            "end": 1352.1999999999998,
+            "text": " although this condition will not come to us."
+        },
+        {
+            "start": 1352.1999999999998,
+            "end": 1353.6,
+            "text": " Because this cycle condition"
+        },
+        {
+            "start": 1353.6,
+            "end": 1355.3999999999999,
+            "text": " has already been checked."
+        },
+        {
+            "start": 1355.3999999999999,
+            "end": 1357.0,
+            "text": " Otherwise, we have three conditions."
+        },
+        {
+            "start": 1357.0,
+            "end": 1358.1999999999998,
+            "text": " We compare rank."
+        },
+        {
+            "start": 1358.2,
+            "end": 1361.0,
+            "text": " If the rank of parent of a is greater than."
+        },
+        {
+            "start": 1361.0,
+            "end": 1362.0,
+            "text": " First of all,"
+        },
+        {
+            "start": 1362.0,
+            "end": 1366.4,
+            "text": " equal to one case is equal to the rank of parent of b."
+        },
+        {
+            "start": 1366.4,
+            "end": 1368.2,
+            "text": " In this case,"
+        },
+        {
+            "start": 1368.2,
+            "end": 1372.6000000000001,
+            "text": " we will give that parent of parent b will be equal to parent a."
+        },
+        {
+            "start": 1372.6000000000001,
+            "end": 1376.4,
+            "text": " Basically parent a will become the final parent of the supreme parent."
+        },
+        {
+            "start": 1376.4,
+            "end": 1379.0,
+            "text": " And we will increase the rank of parent a."
+        },
+        {
+            "start": 1379.0,
+            "end": 1380.8,
+            "text": " By 1."
+        },
+        {
+            "start": 1380.8,
+            "end": 1382.6000000000001,
+            "text": " We have a second case."
+        },
+        {
+            "start": 1382.6000000000001,
+            "end": 1388.0,
+            "text": " If rank of parent a becomes greater than rank of parent b,"
+        },
+        {
+            "start": 1388.0,
+            "end": 1389.8,
+            "text": " then we will not change the rank in that case."
+        },
+        {
+            "start": 1389.8,
+            "end": 1391.8,
+            "text": " We will just change the parent."
+        },
+        {
+            "start": 1391.8,
+            "end": 1393.8,
+            "text": " Else, the third case will come."
+        },
+        {
+            "start": 1393.8,
+            "end": 1394.8,
+            "text": " In this case,"
+        },
+        {
+            "start": 1394.8,
+            "end": 1398.8,
+            "text": " we will make parent b be the final parent of parent a."
+        },
+        {
+            "start": 1398.8,
+            "end": 1400.8,
+            "text": " We will fix the rank here."
+        },
+        {
+            "start": 1400.8,
+            "end": 1403.8,
+            "text": " So we have the union code and union."
+        },
+        {
+            "start": 1403.8,
+            "end": 1405.2,
+            "text": " We click logic in this way."
+        },
+        {
+            "start": 1405.2,
+            "end": 1406.2,
+            "text": " Union has been fine."
+        },
+        {
+            "start": 1406.2,
+            "end": 1407.2,
+            "text": " We have fine."
+        },
+        {
+            "start": 1407.2,
+            "end": 1410.2,
+            "text": " Let's also initialize the parent and rank values."
+        },
+        {
+            "start": 1410.2,
+            "end": 1412.2,
+            "text": " We have to initialize the constructor in this."
+        },
+        {
+            "start": 1412.2,
+            "end": 1414.2,
+            "text": " For i equal to 0,"
+        },
+        {
+            "start": 1414.2,
+            "end": 1415.2,
+            "text": " i less than v."
+        },
+        {
+            "start": 1415.2,
+            "end": 1416.4,
+            "text": " We have so many vertices."
+        },
+        {
+            "start": 1416.4,
+            "end": 1418.6000000000001,
+            "text": " We have elements in union fine."
+        },
+        {
+            "start": 1418.6000000000001,
+            "end": 1420.6000000000001,
+            "text": " Parent in union,"
+        },
+        {
+            "start": 1420.6000000000001,
+            "end": 1426.4,
+            "text": " we are going to push back our i th value and rank in union."
+        },
+        {
+            "start": 1426.4,
+            "end": 1430.6000000000001,
+            "text": " We are going to push back our zero value."
+        },
+        {
+            "start": 1430.6000000000001,
+            "end": 1433.6000000000001,
+            "text": " So this is our entire graph structure."
+        },
+        {
+            "start": 1433.6000000000001,
+            "end": 1435.6000000000001,
+            "text": " Which is in the constructor."
+        },
+        {
+            "start": 1435.6000000000001,
+            "end": 1436.6000000000001,
+            "text": " Add h function."
+        },
+        {
+            "start": 1436.6000000000001,
+            "end": 1438.6000000000001,
+            "text": " We have the fine function."
+        },
+        {
+            "start": 1438.6000000000001,
+            "end": 1439.6000000000001,
+            "text": " We have the union function."
+        },
+        {
+            "start": 1439.6000000000001,
+            "end": 1443.0,
+            "text": " Now let's finally write the code for cross call."
+        },
+        {
+            "start": 1443.0,
+            "end": 1444.0,
+            "text": " So cross call."
+        },
+        {
+            "start": 1444.0,
+            "end": 1445.2,
+            "text": " We will implement this."
+        },
+        {
+            "start": 1445.2,
+            "end": 1448.2,
+            "text": " In last, we will print our mst set final cost."
+        },
+        {
+            "start": 1448.2,
+            "end": 1452.2,
+            "text": " So to implement cross call."
+        },
+        {
+            "start": 1452.2,
+            "end": 1455.2,
+            "text": " We won't really get anything."
+        },
+        {
+            "start": 1455.2,
+            "end": 1457.2,
+            "text": " We can directly implement."
+        },
+        {
+            "start": 1457.2,
+            "end": 1460.2,
+            "text": " In implementation, first step is to sort all the edges."
+        },
+        {
+            "start": 1460.2,
+            "end": 1463.2,
+            "text": " To sort edges, we will call the implicit sort function."
+        },
+        {
+            "start": 1463.2,
+            "end": 1464.6,
+            "text": " In which edges,"
+        },
+        {
+            "start": 1464.6,
+            "end": 1466.8,
+            "text": " we will pass the beginning point."
+        },
+        {
+            "start": 1466.8,
+            "end": 1468.2,
+            "text": " And edges,"
+        },
+        {
+            "start": 1468.2,
+            "end": 1470.8,
+            "text": " we will pass the ending point."
+        },
+        {
+            "start": 1470.8,
+            "end": 1474.6,
+            "text": " Let's also define mst cost."
+        },
+        {
+            "start": 1474.6,
+            "end": 1477.3999999999999,
+            "text": " We will initialize with zero."
+        },
+        {
+            "start": 1477.3999999999999,
+            "end": 1478.6,
+            "text": " Now let's create a loop."
+        },
+        {
+            "start": 1478.6,
+            "end": 1479.3999999999999,
+            "text": " In the loop,"
+        },
+        {
+            "start": 1479.3999999999999,
+            "end": 1482.3999999999999,
+            "text": " we will run all the sorted edges."
+        },
+        {
+            "start": 1482.3999999999999,
+            "end": 1486.3999999999999,
+            "text": " So i less than edges dot size i plus plus."
+        },
+        {
+            "start": 1486.3999999999999,
+            "end": 1489.6,
+            "text": " Let's get the u and v information."
+        },
+        {
+            "start": 1489.6,
+            "end": 1492.3999999999999,
+            "text": " So u will be edges of."
+        },
+        {
+            "start": 1492.3999999999999,
+            "end": 1494.3999999999999,
+            "text": " In fact, let's get the edge edge."
+        },
+        {
+            "start": 1494.3999999999999,
+            "end": 1497.8,
+            "text": " E will be edges of i."
+        },
+        {
+            "start": 1497.8,
+            "end": 1501.6,
+            "text": " So we have u and v values."
+        },
+        {
+            "start": 1501.6,
+            "end": 1505.8,
+            "text": " So parent of u will be find of e dot u."
+        },
+        {
+            "start": 1505.8,
+            "end": 1512.0,
+            "text": " And parent of v will be find dot e dot v."
+        },
+        {
+            "start": 1512.0,
+            "end": 1512.8,
+            "text": " We will compare."
+        },
+        {
+            "start": 1512.8,
+            "end": 1515.8,
+            "text": " If parent of u is not equal to parent of v,"
+        },
+        {
+            "start": 1515.8,
+            "end": 1517.6,
+            "text": " then we have to include the edge."
+        },
+        {
+            "start": 1517.6,
+            "end": 1520.0,
+            "text": " Because this is the condition for no cycle."
+        },
+        {
+            "start": 1520.0,
+            "end": 1523.2,
+            "text": " If we don't have to do anything, then we don't include."
+        },
+        {
+            "start": 1523.2,
+            "end": 1525.0,
+            "text": " If we don't have cycle, then we will include."
+        },
+        {
+            "start": 1525.0,
+            "end": 1526.8,
+            "text": " What does it mean to include?"
+        },
+        {
+            "start": 1526.8,
+            "end": 1535.3999999999999,
+            "text": " It means that we are going to do union by rank for e dot u and e dot v plus mst cost."
+        },
+        {
+            "start": 1535.3999999999999,
+            "end": 1540.3999999999999,
+            "text": " And then we will add the edge weight."
+        },
+        {
+            "start": 1540.3999999999999,
+            "end": 1542.2,
+            "text": " So this way we will have edge weight."
+        },
+        {
+            "start": 1542.2,
+            "end": 1544.3999999999999,
+            "text": " Finally, like our for loop will end."
+        },
+        {
+            "start": 1544.3999999999999,
+            "end": 1549.0,
+            "text": " We are going to see out the mst cost."
+        },
+        {
+            "start": 1549.0,
+            "end": 1553.3999999999999,
+            "text": " mst final cost."
+        },
+        {
+            "start": 1553.3999999999999,
+            "end": 1554.8,
+            "text": " And end of line."
+        },
+        {
+            "start": 1554.8,
+            "end": 1558.8,
+            "text": " So in this way, we implement our full cross-calls algorithm."
+        },
+        {
+            "start": 1558.8,
+            "end": 1562.3999999999999,
+            "text": " Now in this implementation, what is going to be the time complexity?"
+        },
+        {
+            "start": 1562.3999999999999,
+            "end": 1564.8,
+            "text": " Basically, here is the sorting step."
+        },
+        {
+            "start": 1564.8,
+            "end": 1569.3999999999999,
+            "text": " This will be big of e log e."
+        },
+        {
+            "start": 1569.3999999999999,
+            "end": 1571.3999999999999,
+            "text": " Because we are sorting all edges here."
+        },
+        {
+            "start": 1571.3999999999999,
+            "end": 1574.3999999999999,
+            "text": " Our outer for loop will run e times."
+        },
+        {
+            "start": 1574.3999999999999,
+            "end": 1579.0,
+            "text": " Find and union by default, we assume time complexity is constant."
+        },
+        {
+            "start": 1579.0,
+            "end": 1581.0,
+            "text": " Because this is a very optimized data structure."
+        },
+        {
+            "start": 1581.0,
+            "end": 1583.0,
+            "text": " Union fine data structures are used."
+        },
+        {
+            "start": 1583.0,
+            "end": 1587.4,
+            "text": " So here, but this time complexity is definitely less than the sorting time complexity."
+        },
+        {
+            "start": 1587.4,
+            "end": 1590.4,
+            "text": " So this is why cross-calls algorithm, which is the final time complexity,"
+        },
+        {
+            "start": 1590.4,
+            "end": 1592.6,
+            "text": " that is big of e log e."
+        },
+        {
+            "start": 1592.6,
+            "end": 1594.4,
+            "text": " Let's also implement this."
+        },
+        {
+            "start": 1594.4,
+            "end": 1597.0,
+            "text": " So we have already created our graph."
+        },
+        {
+            "start": 1597.0,
+            "end": 1601.2,
+            "text": " So for graph, we call cross-calls algorithm."
+        },
+        {
+            "start": 1601.2,
+            "end": 1603.8,
+            "text": " And let's look at the mst cost."
+        },
+        {
+            "start": 1603.8,
+            "end": 1607.8,
+            "text": " In our comparator, because this is going to be an object,"
+        },
+        {
+            "start": 1607.8,
+            "end": 1610.2,
+            "text": " here we will use dot operator."
+        },
+        {
+            "start": 1610.2,
+            "end": 1612.4,
+            "text": " Let's clear it and read it."
+        },
+        {
+            "start": 1612.4,
+            "end": 1616.6000000000001,
+            "text": " So in our final mst cost, that is equal to 90."
+        },
+        {
+            "start": 1616.6000000000001,
+            "end": 1619.0,
+            "text": " So in this way, we implement cross-calls algorithm."
+        },
+        {
+            "start": 1619.0,
+            "end": 1624.0,
+            "text": " In this algorithm, we can do a small optimization, which can be made inside the code."
+        },
+        {
+            "start": 1624.0,
+            "end": 1628.8000000000002,
+            "text": " In the code, basically, we are running all edges for loop."
+        },
+        {
+            "start": 1628.8000000000002,
+            "end": 1632.6000000000001,
+            "text": " But we already know that our mst is the minimum spanning tree,"
+        },
+        {
+            "start": 1632.6000000000001,
+            "end": 1635.6000000000001,
+            "text": " at max v minus 1 edges."
+        },
+        {
+            "start": 1635.6000000000001,
+            "end": 1639.4,
+            "text": " So we can keep count variable, which will track v minus 1 edges."
+        },
+        {
+            "start": 1639.4,
+            "end": 1641.4,
+            "text": " And as v minus 1 edges are made,"
+        },
+        {
+            "start": 1641.4,
+            "end": 1646.2,
+            "text": " then we need to check extra comparisons and conditions here."
+        },
+        {
+            "start": 1646.2,
+            "end": 1650.2,
+            "text": " Because all the edges of the rest will give us a cycle."
+        },
+        {
+            "start": 1650.2,
+            "end": 1654.0,
+            "text": " So we can stop at v minus 1 edges, which can be unneccessary,"
+        },
+        {
+            "start": 1654.0,
+            "end": 1657.0,
+            "text": " unneccessary, and unneccessary computations."
+        },
+        {
+            "start": 1657.0,
+            "end": 1658.2,
+            "text": " So what can I do?"
+        },
+        {
+            "start": 1658.2,
+            "end": 1661.4,
+            "text": " We can keep count, which we will initialize with zero."
+        },
+        {
+            "start": 1661.4,
+            "end": 1665.6000000000001,
+            "text": " And we can put a condition when count is less than v minus 1."
+        },
+        {
+            "start": 1665.6000000000001,
+            "end": 1670.2,
+            "text": " And as soon as we include an edge, we will count our plus plus."
+        },
+        {
+            "start": 1670.2,
+            "end": 1674.4,
+            "text": " This is an optimization, which will make our code better."
+        },
+        {
+            "start": 1674.4,
+            "end": 1677.4,
+            "text": " Although we don't have any difference in our correctness."
+        },
+        {
+            "start": 1677.4,
+            "end": 1678.8,
+            "text": " The code is already correct."
+        },
+        {
+            "start": 1678.8,
+            "end": 1681.4,
+            "text": " Our logic is going to work in the same way."
+        },
+        {
+            "start": 1681.4,
+            "end": 1682.4,
+            "text": " And we have the same result."
+        },
+        {
+            "start": 1682.4,
+            "end": 1684.8,
+            "text": " So I hope that today's lecture will bring us a cross-calls algorithm."
+        },
+        {
+            "start": 1684.8,
+            "end": 1686.4,
+            "text": " We will be able to understand it very well."
+        },
+        {
+            "start": 1686.4,
+            "end": 1689.4,
+            "text": " One thing that you will notice is that the union by rank is fine."
+        },
+        {
+            "start": 1689.4,
+            "end": 1691.6000000000001,
+            "text": " The disjoint set union is completely data structure."
+        },
+        {
+            "start": 1691.6000000000001,
+            "end": 1693.4,
+            "text": " We should already come from the code."
+        },
+        {
+            "start": 1693.4,
+            "end": 1695.6000000000001,
+            "text": " So to write the code, we should practice as much as we need to."
+        },
+        {
+            "start": 1695.6000000000001,
+            "end": 1699.0,
+            "text": " As we write binary search code, we can write the disjoint set union."
+        },
+        {
+            "start": 1699.2,
+            "end": 1702.6,
+            "text": " So we will solve the problems in this way."
+        },
+        {
+            "start": 1702.6,
+            "end": 1707.0,
+            "text": " Also, in our cross-calls implementation, we have calculated the MST cost."
+        },
+        {
+            "start": 1707.0,
+            "end": 1710.6,
+            "text": " But let's suppose we have included the edges in the MST."
+        },
+        {
+            "start": 1710.6,
+            "end": 1711.6,
+            "text": " We have to add them."
+        },
+        {
+            "start": 1711.6,
+            "end": 1714.8,
+            "text": " So we don't have to create a vector of edges here."
+        },
+        {
+            "start": 1714.8,
+            "end": 1717.4,
+            "text": " Our answer will represent the MST."
+        },
+        {
+            "start": 1717.4,
+            "end": 1724.2,
+            "text": " This way, the vector of edge, which will represent the MST."
+        },
+        {
+            "start": 1724.2,
+            "end": 1727.8,
+            "text": " And the edge we select here,"
+        },
+        {
+            "start": 1727.8,
+            "end": 1732.2,
+            "text": " we will add them to the edges in this vector."
+        },
+        {
+            "start": 1732.2,
+            "end": 1735.0,
+            "text": " So this will represent our final minimum spanning tree."
+        },
+        {
+            "start": 1735.0,
+            "end": 1736.8,
+            "text": " So if you have successfully completed today's lecture,"
+        },
+        {
+            "start": 1736.8,
+            "end": 1739.0,
+            "text": " then you can mark your attendance down in the comments."
+        },
+        {
+            "start": 1739.0,
+            "end": 1741.2,
+            "text": " Also share your progress with me on Twitter,"
+        },
+        {
+            "start": 1741.2,
+            "end": 1743.3999999999999,
+            "text": " which will be in the description box below."
+        },
+        {
+            "start": 1743.3999999999999,
+            "end": 1745.0,
+            "text": " Today, we will meet in the next lecture,"
+        },
+        {
+            "start": 1745.0,
+            "end": 1747.0,
+            "text": " in the telling key learning and key practicing."
+        }
+    ]
+}

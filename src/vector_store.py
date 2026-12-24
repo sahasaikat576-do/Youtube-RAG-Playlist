@@ -8,10 +8,7 @@ from qdrant_client import QdrantClient
 from qdrant_client.models import (
     Distance,
     VectorParams,
-    PointStruct,
-    Filter,
-    FieldCondition,
-    MatchAny
+    PointStruct
 )
 
 
@@ -166,25 +163,6 @@ def create_vector_database():
                 f"New: {vector_dimension}. "
                 "Use the same embedding model or rebuild the collection."
             )
-
-    # -----------------------------------
-    # REMOVE OLD VIDEO RECORDS
-    # -----------------------------------
-
-    client.delete(
-        collection_name=COLLECTION_NAME,
-        points_selector=Filter(
-            must_not=[
-                FieldCondition(
-                    key="video_id",
-                    match=MatchAny(any=all_video_ids)
-                )
-            ]
-        ),
-        wait=True
-    )
-
-    print("\nOld video records removed where necessary.")
 
     # -----------------------------------
     # UPSERT CURRENT POINTS

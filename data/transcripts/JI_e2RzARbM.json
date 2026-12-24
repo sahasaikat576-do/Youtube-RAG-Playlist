@@ -1,0 +1,1708 @@
+{
+    "video_id": "JI_e2RzARbM",
+    "title": "Flood Fill Algorithm | Graph Problem",
+    "language": "hi",
+    "text": " I would want to welcome the DSS series and today we are going to solve one more interesting DSS problem which is called flood film. If we want to ask some other question, then we will get the playlist in the description box. So start with your question and this problem is called flood fill or flood fill algorithm. This is also problem 733 on lead code and this is a very simple problem. In fact, we have already solved all the questions in the graph series that we have solved. This question will be very easy for us. In the question, we have a image given in the form of a grid. Basically, when we represent the images in the form of pixels, we represent the form of pixels. So, we have the pixels that are the values given in the form of this grid, which is the name of the image. So, the image is a 2D grid, which is the size of n cross m. And every cell of this image has a value of a present. Now, these values are written in the question, which means there is no color. Like zero is different color, one is different color, two is different color, three is different color, so if there is any integer number, then there is a different color. Now, the question is something like this, that our m cross n matrix is actually an image of m cross n. So, we have m cross n columns, and in this matrix, we have a starting cell, which is given. Starting cell means that we have a starting value, and we have a starting column value. What we do is change the color of the starting cell, and what we do is change the color value in the question. We have to change the starting cell value and insert a new value there. And as we have done this for the starting cell, we have to repeat the same work for all the edges and neighbors. Like neighbors means that for this cell, which is vertically, top and bottom neighbors, horizontally, left and right neighbors, we will check these four cells next time. The color of the cell, which is also the color of the starting cell, will match the original color. That is, if the color of the other cells is the color, then we will change the color for them. Let's look at this example and see exactly what we have to do. We will basically start with this cell. The question is, we have this image m cross n matrix, which is given in the starting row and column 1.1. So, 1.1 is the cell, that is this cell in the grid. Now, what we will do in this cell is, we will change the color of the starting cell to this new color value. We can also say this as our new color value. We will change the value of this new color, and then we will see all the horizontal and vertical neighbors. We will see the horizontal neighbors, so we have one left. Now, this one is matching the original color. Our original cell has an original color, which is equal to 1. This is our starting cell color. We will replace the original color of the new color in our neighbors. So, here, the first neighbor is this left neighbor. We can replace this one. We will replace the top neighbor, because the right neighbor's value is 0, which does not match the original color. So, we will not replace it. And, for the bottom cell, we will not replace it, because the original color does not match the value. And next, we will repeat the same thing here. All the different neighbors colors change. That is, if the color of this color changes here, then we will see the left neighbor. So, here, the value will change. We will see the right neighbor here. If we talk about this cell, then we will see the bottom neighbor here. So, here, the value will change. And finally, what our matrix will be, will be the way it looks. And, the question is, we have to return this final changed altered image. So, this is basically what we have to do in the question. Now, this question, if we have a concept of graph already, if we have a question in our DAS series, then the answer to the question is, we should go to the brain to answer this question. Basically, what we will do is, to solve this problem, we are going to imagine this grid as a graph. This grid, which is the number of each cell, is the way our graph is going to be a node. How will it be a node? Basically, if we look at our grid, then can we say that we can represent this grid in the form of a graph, where this is our starting cell. And, each cell has four different neighbors. The four different neighbors, basically, our horizontal and vertical cells, So, these four nodes are neighbor and in this way, we have other nodes. And, we can imagine our graph to be something like this. Now, this graph has already given in our starting cell, this is the starting cell. What can we do? We will change the color of starting cell in graph. And, then we can perform DFS. What will we do with DFS? We are going to put a call of each neighbor. First, we will put a call of neighbor, here we will see, what color change is, what color we will change, if we put a call of neighbor, we will change its color. And, in this neighbor's call, we will change its color. So, in this way, we can perform DFS, where we already have our source node given, we have the entire graph's information given in the form of this grid. So, to solve our problem, we have our DFS function. We have a DFS function, we can create. And, in this function, we have some variables. First of all, we will need our image matrix. Also, we are also going to require our starting node or current cell. Which we have also on cell. We can go to our current cell. How we can represent current cell, i,j. So, this will be our current cell values and the starting value, i,c, value will be the source row and j,c, value will be the source column. So, we have i,c,c, value will be added. Plus, we are also going to have this new color value and original color value. We will need both values, we need new color because we have to replace values. So, that will be converted into a tube. And, the value of the original color will be the source column. So, we can know that which cell has the original color. Because, we have to change its values. As we know, we will change its value here and do two things. We will not change the value of the tube. So, these are the values that we are going to require. Now, here, because we are performing DFS. A logical thing in our demand is that we also need a visited matrix. To track, which cells are already in our cone cone. Which we have visited. Now, we will be using visited matrix here. And, we will be doing this in real time. We will actually perform DFS. We do not need visited here. This is going to be a void DFS function. And, I am assuming that in the graph, we already know DFS. Which is pretty simple. So, what we will do in the graph? First of all, we will assume that we will change the cell on the line. That is a valid cell. Which we will change in value. So, first of all, we will come into our image. Which is our i,j, We will change the value of our new color. And, DFS says that we are going to apply the names of all the names. So, we can use four names for each cell. We can use four names for each cell. So, if we talk here, This is my cell i,j. So, the value on the right side will be i,j plus 1. For bottom, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1. So, in this way, we can traverse to four different directions. Now, we will check, where does this color exist in all the four directions? But, we are simply applying four directions. So, before applying the DFS call, we can apply the first one for our image. If we talk about the top, then it will be i minus 1, Our new color and original color. So, in this way, this will be the top call. And, in the same way, we repeat the same line for four different times to actually make the four different calls. So, in this way, we will have four different calls. For four different directions. Next time, we can apply i,j plus 1. Next time, we will apply i plus 1, i plus 1, j. And, after this, we will apply i,j minus 1. So, this is our top call. Let us minimize this a bit. So, our top call is here. This is basically our right call. This is for bottom and this is for left. Now, we have to check all the conditions. Which condition? We have traveled to any cell. So, we traveled to the right. But, we have reached the same cell. Where, the original color value is not. This is an invalid cell. Where, we have to perform any operation. We have to return simply. Or, if we are standing on this cell and trying to go to the right or top, then we are basically out of the grid. So, in this way, the conditions, we will write all these in our base case. Where, we have to perform any action. So, we have to return simply. So, in our return statement, Which conditions will we get? First, we will be in the basic condition. We are calling all the directions in each cell. So, if we are in the corner cell, then we can go out of the matrix. We can go out of the grid. So, here, the condition is that if i is less than 0 or if j is less than 0 and i is greater than equal to m or rj is greater than equal to n. m and n, we will calculate our image matrix values. These are basically our total number of row and column values. So, this is the basic condition. Now, we have a more condition. Suppose, we have changed the value of 1 on 1. And we have set the right. We have set the right and reach here. Where the image value is not equal to the original color value. So, in that case, we will not perform any operations here. So, in that case, we will also be returning. If we know that image of i, j is not equal to the original color value. This is one condition. Here, we have another additional condition, which we have to write. Let's write this in the next line. Suppose, we have started this cell. This is our original cell. First of all, we will apply top-key call. So, we have come here. We have replaced it. Now, from here, we will apply top-key call. If we apply top-key call, we do not exist any value. After that, we will apply the right call for this particular cell. If we apply the right call, we will also apply it. Now, for this cell, we will not do the top-key call. We will not do the right or bottom. We have already seen or changed it. Now, what we will do is apply the left call for this cell. We have started this cell. From here, we went to the top. From the top, we went to the right. And, we are looking at the right cell, that we will go to the left neighbor. When we go to the left neighbor, then, from the top, we can record the top, left, right and bottom calls. So, what we will do here, we will pass it in a loop. And, the way to escape from this loop is that, if we go to the neighbor, and we are looking at the neighbor, then, the new color already exists. The new color already exists on the neighbor. The neighbor, which is our call stack, our recursion stack already exists somewhere. The recursion stack means, that we had started this cell, which is 1.1. From 1.1 to 0.1. And, from 0.1 to 1. When we go to the right, then, we actually went to 0.2. From 0.2 to 0, if we are trying to go left, then, we are trying to go to 0.1. And, 0.1 already exists on our new color. So, we need to go to the cell twice, because, here, the color has already changed, has already changed, means, that we reach here, when the original cell is already in the previous cell, it is already in the color. So, if we go to the same cell twice, then, we will enter a loop. And, from this situation, we protect our visited matrix. But, here, we don't need to make a different visited matrix. We can make it, to track, we already have a visitor, but, there is a visitor, which we can already track from our color, then, we don't need to use an additional data structure. So, what we can do, we can write another condition, that, if we go to the image i,j, there is already a value, which is equal to the new color. Means, if we go to the image, if we go to the image, there is already a new color value, then, in this case, we don't need to apply a new color, so, these are the situations, where we will return. And, we don't need to do any value return. We simply, whenever there are conditions, means, when we don't have any other option to perform the DFS, then, we will return. Otherwise, we will visit every neighbor. So, this is the entire DFS logic, which we will perform, which we will convert to this particular image. Let's convert this entire logic into code. In the code, we have this function, which we have to complete, in this function, we have the image given, source, and column given, and color given. Now, what we will do? We will make another additional DFS function. Let's create a void DFS function, which we have to have a image inside, plus, we will have all the values in it. Now, we will give our color to our new color variable, and we will have another value with the new color, which will basically be old color, or we can call it our original color. First of all, in our image, let's convert this into i, and this into j. For our image, for our particular i, j, we will replace our new color, then we are going to make the calls for all different directions. So, we will have an image, we will have i-1, or in fact, we will pass this i and j, and we will pass our original color to our new color. So, this is going to be the value for one direction, and in this way, we will call it for four different neighbors. We will keep this for the top, this will be i-1, this will be for right direction, right, this will be j plus 1, this will be for bottom, so this will be i plus 1, and this will be left direction, which means, j minus 1. Here, we can keep the base case, because if the value of i is less than 0, and j value is less than 0, and i is greater than equal to, our image dot size, or j is greater than equal to, image of 0 dot size, or we have two more conditions. If our image of i, j is, that value is equal to, already equal to the original color, or image of i, j is not equal to, this is equal to, new color, that is, we have already changed the value of the image, or if we want to change, then it is not equal to, this will be the original color, that is not equal, in all these cases, we do not need to change the value of the front, so we are simply going to return from here. So this is the core logic, we just need to call the simple function, the function means, we will call the DFS, where we will pass the image, initial i and j, our source row, we will get the color, plus the initial original color, that will be image, source row, source column color, and from here, we will return our image. Because we are passing by reference, so all the changes we will reflect, and this is the entire logic, which we will solve our question. Let's run our code, and let's also submit it. So this is how we have successfully completed the flood fill algorithm, or the flood fill question. So in this way, we solve our question, we have used the simple DFS, we are trying to visit every cell com single time, in our matrix, so if you have successfully completed today's lecture, then you can mark it in the comments. We can also share your progress with me on Twitter, which will be available in the description box, and we will meet you in the next lecture today, in the till and keep learning and keep practicing.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.86,
+            "text": " I would want to welcome the DSS series and today we are going to solve one more interesting"
+        },
+        {
+            "start": 8.86,
+            "end": 10.86,
+            "text": " DSS problem which is called flood film."
+        },
+        {
+            "start": 10.86,
+            "end": 18.0,
+            "text": " If we want to ask some other question, then we will get the playlist in the description box."
+        },
+        {
+            "start": 18.0,
+            "end": 22.44,
+            "text": " So start with your question and this problem is called flood fill or flood fill algorithm."
+        },
+        {
+            "start": 22.44,
+            "end": 26.76,
+            "text": " This is also problem 733 on lead code and this is a very simple problem."
+        },
+        {
+            "start": 26.76,
+            "end": 31.62,
+            "text": " In fact, we have already solved all the questions in the graph series that we have solved."
+        },
+        {
+            "start": 31.62,
+            "end": 34.82,
+            "text": " This question will be very easy for us."
+        },
+        {
+            "start": 34.82,
+            "end": 38.660000000000004,
+            "text": " In the question, we have a image given in the form of a grid."
+        },
+        {
+            "start": 38.660000000000004,
+            "end": 46.1,
+            "text": " Basically, when we represent the images in the form of pixels, we represent the form of pixels."
+        },
+        {
+            "start": 46.1,
+            "end": 52.06,
+            "text": " So, we have the pixels that are the values given in the form of this grid, which is the name of the image."
+        },
+        {
+            "start": 52.06,
+            "end": 55.900000000000006,
+            "text": " So, the image is a 2D grid, which is the size of n cross m."
+        },
+        {
+            "start": 55.900000000000006,
+            "end": 60.06,
+            "text": " And every cell of this image has a value of a present."
+        },
+        {
+            "start": 60.06,
+            "end": 64.22,
+            "text": " Now, these values are written in the question, which means there is no color."
+        },
+        {
+            "start": 64.22,
+            "end": 69.06,
+            "text": " Like zero is different color, one is different color, two is different color, three is different color,"
+        },
+        {
+            "start": 69.06,
+            "end": 71.38,
+            "text": " so if there is any integer number, then there is a different color."
+        },
+        {
+            "start": 71.38,
+            "end": 78.9,
+            "text": " Now, the question is something like this, that our m cross n matrix is actually an image of m cross n."
+        },
+        {
+            "start": 78.9,
+            "end": 85.22,
+            "text": " So, we have m cross n columns, and in this matrix, we have a starting cell, which is given."
+        },
+        {
+            "start": 85.22,
+            "end": 90.30000000000001,
+            "text": " Starting cell means that we have a starting value, and we have a starting column value."
+        },
+        {
+            "start": 90.30000000000001,
+            "end": 96.9,
+            "text": " What we do is change the color of the starting cell, and what we do is change the color value in the question."
+        },
+        {
+            "start": 96.9,
+            "end": 101.5,
+            "text": " We have to change the starting cell value and insert a new value there."
+        },
+        {
+            "start": 101.5,
+            "end": 108.18,
+            "text": " And as we have done this for the starting cell, we have to repeat the same work for all the edges and neighbors."
+        },
+        {
+            "start": 108.18,
+            "end": 115.78,
+            "text": " Like neighbors means that for this cell, which is vertically, top and bottom neighbors, horizontally, left and right neighbors,"
+        },
+        {
+            "start": 115.78,
+            "end": 117.86000000000001,
+            "text": " we will check these four cells next time."
+        },
+        {
+            "start": 117.86000000000001,
+            "end": 122.9,
+            "text": " The color of the cell, which is also the color of the starting cell, will match the original color."
+        },
+        {
+            "start": 122.9,
+            "end": 126.74000000000001,
+            "text": " That is, if the color of the other cells is the color, then we will change the color for them."
+        },
+        {
+            "start": 126.74000000000001,
+            "end": 129.62,
+            "text": " Let's look at this example and see exactly what we have to do."
+        },
+        {
+            "start": 129.62,
+            "end": 131.98000000000002,
+            "text": " We will basically start with this cell."
+        },
+        {
+            "start": 131.98000000000002,
+            "end": 137.70000000000002,
+            "text": " The question is, we have this image m cross n matrix, which is given in the starting row and column 1.1."
+        },
+        {
+            "start": 137.7,
+            "end": 140.89999999999998,
+            "text": " So, 1.1 is the cell, that is this cell in the grid."
+        },
+        {
+            "start": 140.89999999999998,
+            "end": 146.5,
+            "text": " Now, what we will do in this cell is, we will change the color of the starting cell to this new color value."
+        },
+        {
+            "start": 146.5,
+            "end": 149.29999999999998,
+            "text": " We can also say this as our new color value."
+        },
+        {
+            "start": 149.29999999999998,
+            "end": 155.1,
+            "text": " We will change the value of this new color, and then we will see all the horizontal and vertical neighbors."
+        },
+        {
+            "start": 155.1,
+            "end": 158.1,
+            "text": " We will see the horizontal neighbors, so we have one left."
+        },
+        {
+            "start": 158.1,
+            "end": 160.89999999999998,
+            "text": " Now, this one is matching the original color."
+        },
+        {
+            "start": 160.89999999999998,
+            "end": 165.1,
+            "text": " Our original cell has an original color, which is equal to 1."
+        },
+        {
+            "start": 165.1,
+            "end": 167.1,
+            "text": " This is our starting cell color."
+        },
+        {
+            "start": 167.1,
+            "end": 171.29999999999998,
+            "text": " We will replace the original color of the new color in our neighbors."
+        },
+        {
+            "start": 171.29999999999998,
+            "end": 173.7,
+            "text": " So, here, the first neighbor is this left neighbor."
+        },
+        {
+            "start": 173.7,
+            "end": 175.2,
+            "text": " We can replace this one."
+        },
+        {
+            "start": 175.2,
+            "end": 180.1,
+            "text": " We will replace the top neighbor, because the right neighbor's value is 0, which does not match the original color."
+        },
+        {
+            "start": 180.1,
+            "end": 182.1,
+            "text": " So, we will not replace it."
+        },
+        {
+            "start": 182.1,
+            "end": 186.7,
+            "text": " And, for the bottom cell, we will not replace it, because the original color does not match the value."
+        },
+        {
+            "start": 186.7,
+            "end": 188.7,
+            "text": " And next, we will repeat the same thing here."
+        },
+        {
+            "start": 188.7,
+            "end": 191.2,
+            "text": " All the different neighbors colors change."
+        },
+        {
+            "start": 191.2,
+            "end": 195.1,
+            "text": " That is, if the color of this color changes here, then we will see the left neighbor."
+        },
+        {
+            "start": 195.1,
+            "end": 196.79999999999998,
+            "text": " So, here, the value will change."
+        },
+        {
+            "start": 196.79999999999998,
+            "end": 199.29999999999998,
+            "text": " We will see the right neighbor here."
+        },
+        {
+            "start": 199.29999999999998,
+            "end": 202.5,
+            "text": " If we talk about this cell, then we will see the bottom neighbor here."
+        },
+        {
+            "start": 202.5,
+            "end": 204.2,
+            "text": " So, here, the value will change."
+        },
+        {
+            "start": 204.2,
+            "end": 207.4,
+            "text": " And finally, what our matrix will be, will be the way it looks."
+        },
+        {
+            "start": 207.4,
+            "end": 212.0,
+            "text": " And, the question is, we have to return this final changed altered image."
+        },
+        {
+            "start": 212.0,
+            "end": 214.5,
+            "text": " So, this is basically what we have to do in the question."
+        },
+        {
+            "start": 214.5,
+            "end": 220.0,
+            "text": " Now, this question, if we have a concept of graph already, if we have a question in our DAS series,"
+        },
+        {
+            "start": 220.0,
+            "end": 224.0,
+            "text": " then the answer to the question is, we should go to the brain to answer this question."
+        },
+        {
+            "start": 224.1,
+            "end": 229.4,
+            "text": " Basically, what we will do is, to solve this problem, we are going to imagine this grid as a graph."
+        },
+        {
+            "start": 229.4,
+            "end": 233.6,
+            "text": " This grid, which is the number of each cell, is the way our graph is going to be a node."
+        },
+        {
+            "start": 233.6,
+            "end": 234.6,
+            "text": " How will it be a node?"
+        },
+        {
+            "start": 234.6,
+            "end": 240.6,
+            "text": " Basically, if we look at our grid, then can we say that we can represent this grid in the form of a graph,"
+        },
+        {
+            "start": 240.6,
+            "end": 242.6,
+            "text": " where this is our starting cell."
+        },
+        {
+            "start": 242.6,
+            "end": 245.6,
+            "text": " And, each cell has four different neighbors."
+        },
+        {
+            "start": 245.6,
+            "end": 251.6,
+            "text": " The four different neighbors, basically, our horizontal and vertical cells,"
+        },
+        {
+            "start": 252.0,
+            "end": 257.0,
+            "text": " So, these four nodes are neighbor and in this way, we have other nodes."
+        },
+        {
+            "start": 257.0,
+            "end": 260.8,
+            "text": " And, we can imagine our graph to be something like this."
+        },
+        {
+            "start": 260.8,
+            "end": 265.5,
+            "text": " Now, this graph has already given in our starting cell, this is the starting cell."
+        },
+        {
+            "start": 265.5,
+            "end": 268.4,
+            "text": " What can we do? We will change the color of starting cell in graph."
+        },
+        {
+            "start": 268.4,
+            "end": 270.5,
+            "text": " And, then we can perform DFS."
+        },
+        {
+            "start": 270.5,
+            "end": 274.2,
+            "text": " What will we do with DFS? We are going to put a call of each neighbor."
+        },
+        {
+            "start": 274.2,
+            "end": 277.5,
+            "text": " First, we will put a call of neighbor, here we will see, what color change is,"
+        },
+        {
+            "start": 277.5,
+            "end": 281.0,
+            "text": " what color we will change, if we put a call of neighbor, we will change its color."
+        },
+        {
+            "start": 281.1,
+            "end": 283.6,
+            "text": " And, in this neighbor's call, we will change its color."
+        },
+        {
+            "start": 283.6,
+            "end": 288.6,
+            "text": " So, in this way, we can perform DFS, where we already have our source node given,"
+        },
+        {
+            "start": 288.6,
+            "end": 292.4,
+            "text": " we have the entire graph's information given in the form of this grid."
+        },
+        {
+            "start": 292.4,
+            "end": 295.2,
+            "text": " So, to solve our problem, we have our DFS function."
+        },
+        {
+            "start": 295.2,
+            "end": 298.6,
+            "text": " We have a DFS function, we can create."
+        },
+        {
+            "start": 298.6,
+            "end": 300.6,
+            "text": " And, in this function, we have some variables."
+        },
+        {
+            "start": 300.6,
+            "end": 303.8,
+            "text": " First of all, we will need our image matrix."
+        },
+        {
+            "start": 303.8,
+            "end": 308.6,
+            "text": " Also, we are also going to require our starting node or current cell."
+        },
+        {
+            "start": 308.70000000000005,
+            "end": 312.0,
+            "text": " Which we have also on cell. We can go to our current cell."
+        },
+        {
+            "start": 312.0,
+            "end": 315.0,
+            "text": " How we can represent current cell, i,j."
+        },
+        {
+            "start": 315.0,
+            "end": 320.0,
+            "text": " So, this will be our current cell values and the starting value, i,c, value will be the source row"
+        },
+        {
+            "start": 320.0,
+            "end": 322.20000000000005,
+            "text": " and j,c, value will be the source column."
+        },
+        {
+            "start": 322.20000000000005,
+            "end": 324.5,
+            "text": " So, we have i,c,c, value will be added."
+        },
+        {
+            "start": 324.5,
+            "end": 330.0,
+            "text": " Plus, we are also going to have this new color value and original color value."
+        },
+        {
+            "start": 330.0,
+            "end": 334.5,
+            "text": " We will need both values, we need new color because we have to replace values."
+        },
+        {
+            "start": 334.5,
+            "end": 336.3,
+            "text": " So, that will be converted into a tube."
+        },
+        {
+            "start": 336.40000000000003,
+            "end": 338.7,
+            "text": " And, the value of the original color will be the source column."
+        },
+        {
+            "start": 338.7,
+            "end": 340.7,
+            "text": " So, we can know that which cell has the original color."
+        },
+        {
+            "start": 340.7,
+            "end": 342.7,
+            "text": " Because, we have to change its values."
+        },
+        {
+            "start": 342.7,
+            "end": 346.0,
+            "text": " As we know, we will change its value here and do two things."
+        },
+        {
+            "start": 346.0,
+            "end": 348.7,
+            "text": " We will not change the value of the tube."
+        },
+        {
+            "start": 348.7,
+            "end": 351.0,
+            "text": " So, these are the values that we are going to require."
+        },
+        {
+            "start": 351.0,
+            "end": 353.2,
+            "text": " Now, here, because we are performing DFS."
+        },
+        {
+            "start": 353.2,
+            "end": 358.8,
+            "text": " A logical thing in our demand is that we also need a visited matrix."
+        },
+        {
+            "start": 358.8,
+            "end": 361.5,
+            "text": " To track, which cells are already in our cone cone."
+        },
+        {
+            "start": 361.5,
+            "end": 362.7,
+            "text": " Which we have visited."
+        },
+        {
+            "start": 362.8,
+            "end": 365.09999999999997,
+            "text": " Now, we will be using visited matrix here."
+        },
+        {
+            "start": 365.09999999999997,
+            "end": 366.59999999999997,
+            "text": " And, we will be doing this in real time."
+        },
+        {
+            "start": 366.59999999999997,
+            "end": 368.4,
+            "text": " We will actually perform DFS."
+        },
+        {
+            "start": 368.4,
+            "end": 369.5,
+            "text": " We do not need visited here."
+        },
+        {
+            "start": 369.5,
+            "end": 371.7,
+            "text": " This is going to be a void DFS function."
+        },
+        {
+            "start": 371.7,
+            "end": 374.2,
+            "text": " And, I am assuming that in the graph, we already know DFS."
+        },
+        {
+            "start": 374.2,
+            "end": 375.2,
+            "text": " Which is pretty simple."
+        },
+        {
+            "start": 375.2,
+            "end": 376.8,
+            "text": " So, what we will do in the graph?"
+        },
+        {
+            "start": 376.8,
+            "end": 380.2,
+            "text": " First of all, we will assume that we will change the cell on the line."
+        },
+        {
+            "start": 380.2,
+            "end": 381.2,
+            "text": " That is a valid cell."
+        },
+        {
+            "start": 381.2,
+            "end": 382.7,
+            "text": " Which we will change in value."
+        },
+        {
+            "start": 382.7,
+            "end": 385.59999999999997,
+            "text": " So, first of all, we will come into our image."
+        },
+        {
+            "start": 385.59999999999997,
+            "end": 388.09999999999997,
+            "text": " Which is our i,j,"
+        },
+        {
+            "start": 388.09999999999997,
+            "end": 391.8,
+            "text": " We will change the value of our new color."
+        },
+        {
+            "start": 391.90000000000003,
+            "end": 394.90000000000003,
+            "text": " And, DFS says that we are going to apply the names of all the names."
+        },
+        {
+            "start": 394.90000000000003,
+            "end": 397.7,
+            "text": " So, we can use four names for each cell."
+        },
+        {
+            "start": 397.7,
+            "end": 399.90000000000003,
+            "text": " We can use four names for each cell."
+        },
+        {
+            "start": 399.90000000000003,
+            "end": 401.1,
+            "text": " So, if we talk here,"
+        },
+        {
+            "start": 401.1,
+            "end": 403.1,
+            "text": " This is my cell i,j."
+        },
+        {
+            "start": 403.1,
+            "end": 407.1,
+            "text": " So, the value on the right side will be i,j plus 1."
+        },
+        {
+            "start": 407.1,
+            "end": 415.1,
+            "text": " For bottom, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1, i plus 1."
+        },
+        {
+            "start": 415.1,
+            "end": 417.8,
+            "text": " So, in this way, we can traverse to four different directions."
+        },
+        {
+            "start": 417.8,
+            "end": 421.7,
+            "text": " Now, we will check, where does this color exist in all the four directions?"
+        },
+        {
+            "start": 421.7,
+            "end": 424.5,
+            "text": " But, we are simply applying four directions."
+        },
+        {
+            "start": 424.5,
+            "end": 429.3,
+            "text": " So, before applying the DFS call, we can apply the first one for our image."
+        },
+        {
+            "start": 429.3,
+            "end": 432.56,
+            "text": " If we talk about the top, then it will be i minus 1,"
+        },
+        {
+            "start": 432.56,
+            "end": 436.9,
+            "text": " Our new color and original color."
+        },
+        {
+            "start": 436.9,
+            "end": 439.09999999999997,
+            "text": " So, in this way, this will be the top call."
+        },
+        {
+            "start": 439.09999999999997,
+            "end": 445.4,
+            "text": " And, in the same way, we repeat the same line for four different times to actually make the four different calls."
+        },
+        {
+            "start": 445.4,
+            "end": 447.9,
+            "text": " So, in this way, we will have four different calls."
+        },
+        {
+            "start": 447.9,
+            "end": 449.7,
+            "text": " For four different directions."
+        },
+        {
+            "start": 449.7,
+            "end": 453.9,
+            "text": " Next time, we can apply i,j plus 1."
+        },
+        {
+            "start": 453.9,
+            "end": 458.8,
+            "text": " Next time, we will apply i plus 1, i plus 1, j."
+        },
+        {
+            "start": 458.8,
+            "end": 462.7,
+            "text": " And, after this, we will apply i,j minus 1."
+        },
+        {
+            "start": 462.7,
+            "end": 464.0,
+            "text": " So, this is our top call."
+        },
+        {
+            "start": 464.0,
+            "end": 465.5,
+            "text": " Let us minimize this a bit."
+        },
+        {
+            "start": 465.5,
+            "end": 467.0,
+            "text": " So, our top call is here."
+        },
+        {
+            "start": 467.0,
+            "end": 469.0,
+            "text": " This is basically our right call."
+        },
+        {
+            "start": 469.0,
+            "end": 472.7,
+            "text": " This is for bottom and this is for left."
+        },
+        {
+            "start": 472.7,
+            "end": 474.3,
+            "text": " Now, we have to check all the conditions."
+        },
+        {
+            "start": 474.3,
+            "end": 475.59999999999997,
+            "text": " Which condition?"
+        },
+        {
+            "start": 475.59999999999997,
+            "end": 477.2,
+            "text": " We have traveled to any cell."
+        },
+        {
+            "start": 477.2,
+            "end": 479.2,
+            "text": " So, we traveled to the right."
+        },
+        {
+            "start": 479.2,
+            "end": 480.7,
+            "text": " But, we have reached the same cell."
+        },
+        {
+            "start": 480.7,
+            "end": 482.7,
+            "text": " Where, the original color value is not."
+        },
+        {
+            "start": 482.7,
+            "end": 484.2,
+            "text": " This is an invalid cell."
+        },
+        {
+            "start": 484.2,
+            "end": 486.2,
+            "text": " Where, we have to perform any operation."
+        },
+        {
+            "start": 486.2,
+            "end": 487.7,
+            "text": " We have to return simply."
+        },
+        {
+            "start": 487.7,
+            "end": 491.7,
+            "text": " Or, if we are standing on this cell and trying to go to the right or top,"
+        },
+        {
+            "start": 491.7,
+            "end": 493.2,
+            "text": " then we are basically out of the grid."
+        },
+        {
+            "start": 493.2,
+            "end": 496.7,
+            "text": " So, in this way, the conditions, we will write all these in our base case."
+        },
+        {
+            "start": 496.7,
+            "end": 499.2,
+            "text": " Where, we have to perform any action."
+        },
+        {
+            "start": 499.2,
+            "end": 499.7,
+            "text": " So, we have to return simply."
+        },
+        {
+            "start": 499.7,
+            "end": 501.7,
+            "text": " So, in our return statement,"
+        },
+        {
+            "start": 501.7,
+            "end": 503.2,
+            "text": " Which conditions will we get?"
+        },
+        {
+            "start": 503.2,
+            "end": 505.2,
+            "text": " First, we will be in the basic condition."
+        },
+        {
+            "start": 505.2,
+            "end": 508.2,
+            "text": " We are calling all the directions in each cell."
+        },
+        {
+            "start": 508.2,
+            "end": 510.2,
+            "text": " So, if we are in the corner cell,"
+        },
+        {
+            "start": 510.2,
+            "end": 512.2,
+            "text": " then we can go out of the matrix."
+        },
+        {
+            "start": 512.2,
+            "end": 513.2,
+            "text": " We can go out of the grid."
+        },
+        {
+            "start": 513.2,
+            "end": 517.2,
+            "text": " So, here, the condition is that if i is less than 0"
+        },
+        {
+            "start": 517.2,
+            "end": 519.2,
+            "text": " or if j is less than 0"
+        },
+        {
+            "start": 519.2,
+            "end": 521.7,
+            "text": " and i is greater than equal to m"
+        },
+        {
+            "start": 521.7,
+            "end": 524.2,
+            "text": " or rj is greater than equal to n."
+        },
+        {
+            "start": 524.2,
+            "end": 528.2,
+            "text": " m and n, we will calculate our image matrix values."
+        },
+        {
+            "start": 528.2,
+            "end": 530.7,
+            "text": " These are basically our total number of row and column values."
+        },
+        {
+            "start": 530.7,
+            "end": 532.2,
+            "text": " So, this is the basic condition."
+        },
+        {
+            "start": 532.2,
+            "end": 534.2,
+            "text": " Now, we have a more condition."
+        },
+        {
+            "start": 534.2,
+            "end": 536.2,
+            "text": " Suppose, we have changed the value of 1 on 1."
+        },
+        {
+            "start": 536.2,
+            "end": 538.2,
+            "text": " And we have set the right."
+        },
+        {
+            "start": 538.2,
+            "end": 540.2,
+            "text": " We have set the right and reach here."
+        },
+        {
+            "start": 540.2,
+            "end": 544.2,
+            "text": " Where the image value is not equal to the original color value."
+        },
+        {
+            "start": 544.2,
+            "end": 547.2,
+            "text": " So, in that case, we will not perform any operations here."
+        },
+        {
+            "start": 547.2,
+            "end": 549.2,
+            "text": " So, in that case, we will also be returning."
+        },
+        {
+            "start": 549.2,
+            "end": 556.2,
+            "text": " If we know that image of i, j is not equal to the original color value."
+        },
+        {
+            "start": 556.2,
+            "end": 558.2,
+            "text": " This is one condition."
+        },
+        {
+            "start": 558.2,
+            "end": 560.2,
+            "text": " Here, we have another additional condition,"
+        },
+        {
+            "start": 560.2,
+            "end": 562.2,
+            "text": " which we have to write."
+        },
+        {
+            "start": 562.2,
+            "end": 564.2,
+            "text": " Let's write this in the next line."
+        },
+        {
+            "start": 564.2,
+            "end": 566.2,
+            "text": " Suppose, we have started this cell."
+        },
+        {
+            "start": 566.2,
+            "end": 567.2,
+            "text": " This is our original cell."
+        },
+        {
+            "start": 567.2,
+            "end": 569.2,
+            "text": " First of all, we will apply top-key call."
+        },
+        {
+            "start": 569.2,
+            "end": 570.2,
+            "text": " So, we have come here."
+        },
+        {
+            "start": 570.2,
+            "end": 571.2,
+            "text": " We have replaced it."
+        },
+        {
+            "start": 571.2,
+            "end": 573.2,
+            "text": " Now, from here, we will apply top-key call."
+        },
+        {
+            "start": 573.2,
+            "end": 576.2,
+            "text": " If we apply top-key call, we do not exist any value."
+        },
+        {
+            "start": 576.2,
+            "end": 580.2,
+            "text": " After that, we will apply the right call for this particular cell."
+        },
+        {
+            "start": 580.2,
+            "end": 583.2,
+            "text": " If we apply the right call, we will also apply it."
+        },
+        {
+            "start": 583.2,
+            "end": 585.2,
+            "text": " Now, for this cell, we will not do the top-key call."
+        },
+        {
+            "start": 585.2,
+            "end": 587.2,
+            "text": " We will not do the right or bottom."
+        },
+        {
+            "start": 587.2,
+            "end": 589.2,
+            "text": " We have already seen or changed it."
+        },
+        {
+            "start": 589.2,
+            "end": 593.2,
+            "text": " Now, what we will do is apply the left call for this cell."
+        },
+        {
+            "start": 593.2,
+            "end": 595.2,
+            "text": " We have started this cell."
+        },
+        {
+            "start": 595.2,
+            "end": 597.2,
+            "text": " From here, we went to the top."
+        },
+        {
+            "start": 597.2,
+            "end": 598.2,
+            "text": " From the top, we went to the right."
+        },
+        {
+            "start": 598.2,
+            "end": 601.2,
+            "text": " And, we are looking at the right cell, that we will go to the left neighbor."
+        },
+        {
+            "start": 601.2,
+            "end": 603.2,
+            "text": " When we go to the left neighbor,"
+        },
+        {
+            "start": 603.2,
+            "end": 608.2,
+            "text": " then, from the top, we can record the top, left, right and bottom calls."
+        },
+        {
+            "start": 608.2,
+            "end": 610.2,
+            "text": " So, what we will do here, we will pass it in a loop."
+        },
+        {
+            "start": 610.2,
+            "end": 612.2,
+            "text": " And, the way to escape from this loop is that,"
+        },
+        {
+            "start": 612.2,
+            "end": 615.2,
+            "text": " if we go to the neighbor,"
+        },
+        {
+            "start": 615.2,
+            "end": 616.2,
+            "text": " and we are looking at the neighbor,"
+        },
+        {
+            "start": 616.2,
+            "end": 618.2,
+            "text": " then, the new color already exists."
+        },
+        {
+            "start": 618.2,
+            "end": 621.2,
+            "text": " The new color already exists on the neighbor."
+        },
+        {
+            "start": 621.2,
+            "end": 623.2,
+            "text": " The neighbor, which is our call stack,"
+        },
+        {
+            "start": 623.2,
+            "end": 626.2,
+            "text": " our recursion stack already exists somewhere."
+        },
+        {
+            "start": 626.2,
+            "end": 628.2,
+            "text": " The recursion stack means,"
+        },
+        {
+            "start": 628.2,
+            "end": 630.2,
+            "text": " that we had started this cell,"
+        },
+        {
+            "start": 630.2,
+            "end": 632.2,
+            "text": " which is 1.1."
+        },
+        {
+            "start": 632.2,
+            "end": 634.2,
+            "text": " From 1.1 to 0.1."
+        },
+        {
+            "start": 634.2,
+            "end": 636.2,
+            "text": " And, from 0.1 to 1."
+        },
+        {
+            "start": 636.2,
+            "end": 637.2,
+            "text": " When we go to the right,"
+        },
+        {
+            "start": 637.2,
+            "end": 639.2,
+            "text": " then, we actually went to 0.2."
+        },
+        {
+            "start": 639.2,
+            "end": 641.2,
+            "text": " From 0.2 to 0,"
+        },
+        {
+            "start": 641.2,
+            "end": 644.2,
+            "text": " if we are trying to go left,"
+        },
+        {
+            "start": 644.2,
+            "end": 646.2,
+            "text": " then, we are trying to go to 0.1."
+        },
+        {
+            "start": 646.2,
+            "end": 649.2,
+            "text": " And, 0.1 already exists on our new color."
+        },
+        {
+            "start": 649.2,
+            "end": 652.2,
+            "text": " So, we need to go to the cell twice,"
+        },
+        {
+            "start": 652.2,
+            "end": 654.2,
+            "text": " because, here, the color has already changed,"
+        },
+        {
+            "start": 654.2,
+            "end": 655.2,
+            "text": " has already changed,"
+        },
+        {
+            "start": 655.2,
+            "end": 657.2,
+            "text": " means, that we reach here,"
+        },
+        {
+            "start": 657.2,
+            "end": 659.2,
+            "text": " when the original cell is already in the previous cell,"
+        },
+        {
+            "start": 659.2,
+            "end": 660.2,
+            "text": " it is already in the color."
+        },
+        {
+            "start": 660.2,
+            "end": 662.2,
+            "text": " So, if we go to the same cell twice,"
+        },
+        {
+            "start": 662.2,
+            "end": 664.2,
+            "text": " then, we will enter a loop."
+        },
+        {
+            "start": 664.2,
+            "end": 665.2,
+            "text": " And, from this situation,"
+        },
+        {
+            "start": 665.2,
+            "end": 668.2,
+            "text": " we protect our visited matrix."
+        },
+        {
+            "start": 668.2,
+            "end": 671.2,
+            "text": " But, here, we don't need to make a different visited matrix."
+        },
+        {
+            "start": 671.2,
+            "end": 673.2,
+            "text": " We can make it,"
+        },
+        {
+            "start": 673.2,
+            "end": 675.2,
+            "text": " to track, we already have a visitor,"
+        },
+        {
+            "start": 675.2,
+            "end": 677.2,
+            "text": " but, there is a visitor,"
+        },
+        {
+            "start": 677.2,
+            "end": 679.2,
+            "text": " which we can already track from our color,"
+        },
+        {
+            "start": 679.2,
+            "end": 682.2,
+            "text": " then, we don't need to use an additional data structure."
+        },
+        {
+            "start": 682.2,
+            "end": 684.2,
+            "text": " So, what we can do,"
+        },
+        {
+            "start": 684.2,
+            "end": 686.2,
+            "text": " we can write another condition,"
+        },
+        {
+            "start": 686.2,
+            "end": 688.2,
+            "text": " that, if we go to the image i,j,"
+        },
+        {
+            "start": 688.2,
+            "end": 690.2,
+            "text": " there is already a value,"
+        },
+        {
+            "start": 690.2,
+            "end": 692.2,
+            "text": " which is equal to the new color."
+        },
+        {
+            "start": 692.2,
+            "end": 693.2,
+            "text": " Means,"
+        },
+        {
+            "start": 693.2,
+            "end": 695.2,
+            "text": " if we go to the image,"
+        },
+        {
+            "start": 695.2,
+            "end": 696.2,
+            "text": " if we go to the image,"
+        },
+        {
+            "start": 696.2,
+            "end": 698.2,
+            "text": " there is already a new color value,"
+        },
+        {
+            "start": 698.2,
+            "end": 699.2,
+            "text": " then, in this case,"
+        },
+        {
+            "start": 699.2,
+            "end": 701.2,
+            "text": " we don't need to apply a new color,"
+        },
+        {
+            "start": 701.2,
+            "end": 703.2,
+            "text": " so, these are the situations,"
+        },
+        {
+            "start": 703.2,
+            "end": 705.2,
+            "text": " where we will return."
+        },
+        {
+            "start": 705.2,
+            "end": 707.2,
+            "text": " And, we don't need to do any value return."
+        },
+        {
+            "start": 707.2,
+            "end": 709.2,
+            "text": " We simply, whenever there are conditions,"
+        },
+        {
+            "start": 709.2,
+            "end": 712.2,
+            "text": " means, when we don't have any other option to perform the DFS,"
+        },
+        {
+            "start": 712.2,
+            "end": 714.2,
+            "text": " then, we will return."
+        },
+        {
+            "start": 714.2,
+            "end": 716.2,
+            "text": " Otherwise, we will visit every neighbor."
+        },
+        {
+            "start": 716.2,
+            "end": 718.2,
+            "text": " So, this is the entire DFS logic,"
+        },
+        {
+            "start": 718.2,
+            "end": 720.2,
+            "text": " which we will perform,"
+        },
+        {
+            "start": 720.2,
+            "end": 723.2,
+            "text": " which we will convert to this particular image."
+        },
+        {
+            "start": 723.2,
+            "end": 725.2,
+            "text": " Let's convert this entire logic into code."
+        },
+        {
+            "start": 725.2,
+            "end": 727.2,
+            "text": " In the code, we have this function,"
+        },
+        {
+            "start": 727.2,
+            "end": 729.2,
+            "text": " which we have to complete,"
+        },
+        {
+            "start": 729.2,
+            "end": 730.2,
+            "text": " in this function,"
+        },
+        {
+            "start": 730.2,
+            "end": 732.2,
+            "text": " we have the image given, source,"
+        },
+        {
+            "start": 732.2,
+            "end": 734.2,
+            "text": " and column given, and color given."
+        },
+        {
+            "start": 734.2,
+            "end": 735.2,
+            "text": " Now, what we will do?"
+        },
+        {
+            "start": 735.2,
+            "end": 737.2,
+            "text": " We will make another additional DFS function."
+        },
+        {
+            "start": 737.2,
+            "end": 740.2,
+            "text": " Let's create a void DFS function,"
+        },
+        {
+            "start": 740.2,
+            "end": 743.2,
+            "text": " which we have to have a image inside,"
+        },
+        {
+            "start": 743.2,
+            "end": 745.2,
+            "text": " plus, we will have all the values in it."
+        },
+        {
+            "start": 745.2,
+            "end": 749.2,
+            "text": " Now, we will give our color to our new color variable,"
+        },
+        {
+            "start": 749.2,
+            "end": 751.2,
+            "text": " and we will have another value with the new color,"
+        },
+        {
+            "start": 751.2,
+            "end": 753.2,
+            "text": " which will basically be old color,"
+        },
+        {
+            "start": 753.2,
+            "end": 755.2,
+            "text": " or we can call it our original color."
+        },
+        {
+            "start": 755.2,
+            "end": 756.2,
+            "text": " First of all,"
+        },
+        {
+            "start": 756.2,
+            "end": 757.2,
+            "text": " in our image,"
+        },
+        {
+            "start": 757.2,
+            "end": 759.2,
+            "text": " let's convert this into i,"
+        },
+        {
+            "start": 759.2,
+            "end": 761.2,
+            "text": " and this into j."
+        },
+        {
+            "start": 761.2,
+            "end": 763.2,
+            "text": " For our image,"
+        },
+        {
+            "start": 763.2,
+            "end": 765.2,
+            "text": " for our particular i, j,"
+        },
+        {
+            "start": 765.2,
+            "end": 767.2,
+            "text": " we will replace our new color,"
+        },
+        {
+            "start": 767.2,
+            "end": 770.2,
+            "text": " then we are going to make the calls for all different directions."
+        },
+        {
+            "start": 770.2,
+            "end": 772.2,
+            "text": " So, we will have an image,"
+        },
+        {
+            "start": 772.2,
+            "end": 774.2,
+            "text": " we will have i-1,"
+        },
+        {
+            "start": 774.2,
+            "end": 776.2,
+            "text": " or in fact, we will pass this i and j,"
+        },
+        {
+            "start": 776.2,
+            "end": 779.2,
+            "text": " and we will pass our original color to our new color."
+        },
+        {
+            "start": 779.2,
+            "end": 784.2,
+            "text": " So, this is going to be the value for one direction,"
+        },
+        {
+            "start": 784.2,
+            "end": 787.2,
+            "text": " and in this way, we will call it for four different neighbors."
+        },
+        {
+            "start": 787.2,
+            "end": 789.2,
+            "text": " We will keep this for the top,"
+        },
+        {
+            "start": 789.2,
+            "end": 790.2,
+            "text": " this will be i-1,"
+        },
+        {
+            "start": 790.2,
+            "end": 792.2,
+            "text": " this will be for right direction,"
+        },
+        {
+            "start": 792.2,
+            "end": 794.2,
+            "text": " right, this will be j plus 1,"
+        },
+        {
+            "start": 794.2,
+            "end": 797.2,
+            "text": " this will be for bottom,"
+        },
+        {
+            "start": 797.2,
+            "end": 799.2,
+            "text": " so this will be i plus 1,"
+        },
+        {
+            "start": 799.2,
+            "end": 801.2,
+            "text": " and this will be left direction,"
+        },
+        {
+            "start": 801.2,
+            "end": 804.2,
+            "text": " which means, j minus 1."
+        },
+        {
+            "start": 804.2,
+            "end": 806.2,
+            "text": " Here, we can keep the base case,"
+        },
+        {
+            "start": 806.2,
+            "end": 808.2,
+            "text": " because if the value of i is less than 0,"
+        },
+        {
+            "start": 808.2,
+            "end": 811.2,
+            "text": " and j value is less than 0,"
+        },
+        {
+            "start": 811.2,
+            "end": 814.2,
+            "text": " and i is greater than equal to,"
+        },
+        {
+            "start": 814.2,
+            "end": 817.2,
+            "text": " our image dot size,"
+        },
+        {
+            "start": 817.2,
+            "end": 820.2,
+            "text": " or j is greater than equal to,"
+        },
+        {
+            "start": 820.2,
+            "end": 823.2,
+            "text": " image of 0 dot size,"
+        },
+        {
+            "start": 823.2,
+            "end": 826.2,
+            "text": " or we have two more conditions."
+        },
+        {
+            "start": 826.2,
+            "end": 829.2,
+            "text": " If our image of i, j is,"
+        },
+        {
+            "start": 829.2,
+            "end": 831.2,
+            "text": " that value is equal to,"
+        },
+        {
+            "start": 831.2,
+            "end": 833.2,
+            "text": " already equal to the original color,"
+        },
+        {
+            "start": 833.2,
+            "end": 837.2,
+            "text": " or image of i, j is not equal to,"
+        },
+        {
+            "start": 837.2,
+            "end": 839.2,
+            "text": " this is equal to, new color,"
+        },
+        {
+            "start": 839.2,
+            "end": 841.2,
+            "text": " that is, we have already changed the value of the image,"
+        },
+        {
+            "start": 841.2,
+            "end": 843.2,
+            "text": " or if we want to change,"
+        },
+        {
+            "start": 843.2,
+            "end": 845.2,
+            "text": " then it is not equal to,"
+        },
+        {
+            "start": 845.2,
+            "end": 847.2,
+            "text": " this will be the original color,"
+        },
+        {
+            "start": 847.2,
+            "end": 848.2,
+            "text": " that is not equal,"
+        },
+        {
+            "start": 848.2,
+            "end": 849.2,
+            "text": " in all these cases,"
+        },
+        {
+            "start": 849.2,
+            "end": 851.2,
+            "text": " we do not need to change the value of the front,"
+        },
+        {
+            "start": 851.2,
+            "end": 853.2,
+            "text": " so we are simply going to return from here."
+        },
+        {
+            "start": 853.2,
+            "end": 854.2,
+            "text": " So this is the core logic,"
+        },
+        {
+            "start": 854.2,
+            "end": 856.2,
+            "text": " we just need to call the simple function,"
+        },
+        {
+            "start": 856.2,
+            "end": 858.2,
+            "text": " the function means,"
+        },
+        {
+            "start": 858.2,
+            "end": 859.2,
+            "text": " we will call the DFS,"
+        },
+        {
+            "start": 859.2,
+            "end": 860.2,
+            "text": " where we will pass the image,"
+        },
+        {
+            "start": 860.2,
+            "end": 862.2,
+            "text": " initial i and j,"
+        },
+        {
+            "start": 862.2,
+            "end": 863.2,
+            "text": " our source row,"
+        },
+        {
+            "start": 863.2,
+            "end": 864.2,
+            "text": " we will get the color,"
+        },
+        {
+            "start": 864.2,
+            "end": 867.2,
+            "text": " plus the initial original color,"
+        },
+        {
+            "start": 867.2,
+            "end": 868.2,
+            "text": " that will be image,"
+        },
+        {
+            "start": 868.2,
+            "end": 869.2,
+            "text": " source row,"
+        },
+        {
+            "start": 869.2,
+            "end": 870.2,
+            "text": " source column color,"
+        },
+        {
+            "start": 870.2,
+            "end": 871.2,
+            "text": " and from here,"
+        },
+        {
+            "start": 871.2,
+            "end": 873.2,
+            "text": " we will return our image."
+        },
+        {
+            "start": 874.2,
+            "end": 875.2,
+            "text": " Because we are passing by reference,"
+        },
+        {
+            "start": 875.2,
+            "end": 877.2,
+            "text": " so all the changes we will reflect,"
+        },
+        {
+            "start": 877.2,
+            "end": 879.2,
+            "text": " and this is the entire logic,"
+        },
+        {
+            "start": 879.2,
+            "end": 881.2,
+            "text": " which we will solve our question."
+        },
+        {
+            "start": 881.2,
+            "end": 882.2,
+            "text": " Let's run our code,"
+        },
+        {
+            "start": 882.2,
+            "end": 885.2,
+            "text": " and let's also submit it."
+        },
+        {
+            "start": 885.2,
+            "end": 890.2,
+            "text": " So this is how we have successfully completed the flood fill algorithm,"
+        },
+        {
+            "start": 890.2,
+            "end": 891.2,
+            "text": " or the flood fill question."
+        },
+        {
+            "start": 891.2,
+            "end": 892.2,
+            "text": " So in this way,"
+        },
+        {
+            "start": 892.2,
+            "end": 893.2,
+            "text": " we solve our question,"
+        },
+        {
+            "start": 893.2,
+            "end": 895.2,
+            "text": " we have used the simple DFS,"
+        },
+        {
+            "start": 895.2,
+            "end": 897.2,
+            "text": " we are trying to visit every cell com single time,"
+        },
+        {
+            "start": 897.2,
+            "end": 898.2,
+            "text": " in our matrix,"
+        },
+        {
+            "start": 898.2,
+            "end": 900.2,
+            "text": " so if you have successfully completed today's lecture,"
+        },
+        {
+            "start": 900.2,
+            "end": 902.2,
+            "text": " then you can mark it in the comments."
+        },
+        {
+            "start": 902.2,
+            "end": 904.2,
+            "text": " We can also share your progress with me on Twitter,"
+        },
+        {
+            "start": 904.2,
+            "end": 906.2,
+            "text": " which will be available in the description box,"
+        },
+        {
+            "start": 906.2,
+            "end": 908.2,
+            "text": " and we will meet you in the next lecture today,"
+        },
+        {
+            "start": 908.2,
+            "end": 910.2,
+            "text": " in the till and keep learning and keep practicing."
+        }
+    ]
+}

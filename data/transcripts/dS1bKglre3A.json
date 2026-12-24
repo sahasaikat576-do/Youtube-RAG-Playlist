@@ -1,0 +1,1668 @@
+{
+    "video_id": "dS1bKglre3A",
+    "title": "BST Iterator | DSA Series : L.107",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve one more important BST problem which is called BST Iterator. Now if we want to question DASA, then we will get the playlist in the development. Also there is a link for a company-wise DSC sheet in the description box. To start with the tip of the question, this problem is called BST Iterator. The question is given by our binary search tree and for this we will design a Iterator class. This is the class which we want to complete. This class has one of our own constructors and we have two important functions which we want to complete. Basically this Iterator logic should be that we can iterate through this order traversal. So it has a function called has next. So whenever our Iterator is pointing towards us, if the next node exists, then this function will return or it will return to function false. And whenever we want the next value in this order traversal, then we will get the next function. Basically implementation wise if this is my BST. So in BST we already know how to work in this order sequence. First we travel the left sub tree and then we travel the root and then we travel the right sub tree. Which means our tree is in this order traversal. First we have 5, then 7, then 9, 15 and 20. So the BST which is in order traversal is always sorted. So here we have to come from a method in order traversal. So Iterator means in simulation implementation we will see that first time when we call the next function, then we will get 5. Next time when we call the same function, then we will get 7. Next time when we call the same function, then we will get 9. And if we suppose the current is this, then if we call the next as the Boolean function, then it will return to true. If the next value exists, then it will return to function false. For example, if we came to 9 and we want to check the next value, then it will return to true. Then if we call the next time, then we will get 15. So here our answer will be 5, 7, 9, this will be equal to true and this will be equal to 15. So this is two functions that we have to implement. And we have to design as well as implement our entire Iterator class. Now here there is a question in the question which basically is that we have some suggested time and space complexity. That is, we will say that whatever is next and has next function, we have to implement it with an average runtime complexity of big of 1. And in memory terms, our worst case complexity is big of h, which means big of height of the tree. Now how do we implement that? Basically if we say that our average time complexity is big of 1 on average, for every single call. And our overall space complexity is at max big of height. Which means that we cannot perform a non-autodotroversial every time. So the first way is to track the value of the root force of the tree. So every next and has next call, we perform a non-autodotroversial recursively. Which means that our time complexity will be big of a function. But that will be a very unoptimized solution. We have to optimize our solution in this direction. Basically we have to figure out how to perform these order traversals in binary search tree. But we have to perform all these order traversals together. We have to try to traverse each function with one node with an average. So it is very important to figure out how to perform these orders in the entire recursive traversal. In that we have to store the information for future calls. Basically we have to perform all the recursions in the entire recursion. So next time we have to go to the concy node. Before we went to the concy node, all the information in the recursion stack is stored. But how do we store this information when we are not doing an in-order traversal. And to solve this specific problem, we have to replicate the recursion stack in the order. We have to replicate the recursion stack with the help of an actual stack. Basically we are going to take the help of an actual stack data structure, which will work as a form of information in which we will store something. What exactly we are going to do is complete the three functions. The first function we have to complete is basically our constructor. The constructor will have a tree root in the constructor. And here we can process some information that we can save for ourselves. So what we will do in our constructor is, we will store all the leftmost nodes in our BST. We are going to store all the leftmost nodes. The starting from the root, we will store all the nodes in the left. Basically, for example, if we had another node in the left of the tree, let us assume it to be 2. So what we would do is, first we would store the stack in our 7. Then we would store the stack in our 3. And then we would store the stack in our 2. In order to work the same way, first we would reverse the left subtree. Then we would reverse our root. Then we would reverse our right subtree. Now, as we have stored all the left nodes, we have the entire information that we have left. We have stored the root information. And we would want to do the same thing. So we can travel the right subtree. So if we have 7 information, we can travel the right subtree. Similarly, if we have 5 in the right of the tree, then if we have 3 nodes, then we can travel the entire subtree. So basically, we would follow the rules of this order. We would do the same thing. We would first store the stack in the first node. So when we would have stored the left root and the right order, then we would have stored the left part of the information. Then whenever we would have to return the next node, whenever we would have to return the next node, what exactly would we do? We would always return the node on the top of the stack. So basically, what we would do is, we would have to get the same order from the order we would have to perform the stack. Which means, the top node on the top of the stack is the current node. And we would always return the current node. So from here, when we would have to call the next node, we would always return the top node on the top of the stack. And we would have to pop that node from the stack. So 2 is the first node that we will return. And in our inaudible traversal, the node comes first. And now comes the most interesting part. Basically, as we have traversed 2. We know that in the inaudible traversal, we would also have to return the top node on the stack. Now if we have two nodes in the right, for example, 2K in the right, there is 2.5 in the right, or if we have two points in the left, if we are storing the left most nodes, then these three nodes are stored in the stack. As we have traversed 2. Next time, in order to get 2.5, we should get 2.7 before 3. So what we will do is, whenever we will traverse the node. If the right sub-tree exists in the right and additional nodes, that means the right sub-tree, starting from this, if the additional nodes exist, then we will store the left most nodes for the next time iteration for the stack. Let's look at the dry run of the approach. What are we going to exactly? Basically, if we started with 2, what we have done to 2, we have popped 2. Now we will check that we have popped the node. Let us call this answer node. Whatever is our answer, if someone exists for the right value, then all the stores and left most nodes, starting from, our node is the right one. Basically, first we will pop 2 here, so our answer has popped first. Now we will check that there is no right-child exist. If there is no right-child, then we do not perform any such thing. Next time, we will pop 3 from our stack. So we have 3. For 3, we will check the same thing. If there is no right-child, then there is no right-child. We will perform the same thing for 7. So 7 has come to us. Now we will check for 7. If there is any right-child exist, then yes, the right-child exists. So what we will do is, we will start from 7's right-child. We will store the left-most nodes from the back. In the stack. So the stack was already popped in 2, 3 and 7. We will start from 7's right-child. Means, we will start from 15. We will store all the left-most nodes from the back. In the stack, which means, we will come to the 19th stack and come to the 9th stack. Now, as we have the value of the left-most nodes, we can calculate the current and the right-most nodes. So we will repeat the same thing. Next time, we will pop 9 from the stack. So we have 9. We will check for 9. What is the right-child exists? It does not exist. After that, we will pop 15. We have 15. We will check for 15. What is the right-child exists? So yes, the right-child exists. It is equal to 20. So we will start from the right-child. We will store all the left-most nodes. In the right-child, we have 20. So we are going to store 20 in the stack. And next time, when we pop 20, we will pop 20. So we will pop 20. We will pop 20. No right-child exists. And in this way, with the help of a stack, we are going to get all of the nodes in in-order traversal fashion. So this logic, which we will perform in the next. Third function, which we wanted to complete, that was the Boolean function called hasnxt. Hasnxt function, we know that our stack is in-order traversal. So until the stack has no value node, then we have no value node. And as soon as we get the stack empty, we complete the entire in-order traversal. So hasnxt basically returned. Our jubi stack is its size. If the size is greater than zero, in that case, we will return true, not false. So this function is very easy to implement. In both the functions, we basically have to figure out that if we start with some nodes, how do we get the leftmost nodes? The logic of the leftmost nodes is very simple. Basically, for our constructor and our next function, we can make a more helper function. We can call it store-left nodes. Store-left nodes, whatever node we have, will have no root node. What we will do is, we will do a loop, until the root is not equal to null. We will push the root value in every time, and update the root to root. So this is the while loop, and this is the function, which we can complete. So, we will call this function, for a specific node, all the left-value nodes of this node, will be stored in our stack. So, basically, we have to call this function, so we are going to call this function, which is called store-left nodes. Similarly, what we will do here? The top of the stack value, we will store it in our answer node, and pop it from the stack. After that, if there is a right value for answer, then what we will do? We will call the same function, which is called store-left nodes. But, we will call this function, for answer-right. Because, for any node, we have to store all the right and right nodes of this node. So, this is exactly how we are going to implement our BST iterator class. So, once we convert this whole logic into code, then we are going to analyze the time and phase complexity. So, in the code, this is the class that we have to complete. Now, we will need a stack, so, first of all, we will create a stack, a stack of node pointers. Let's call it s. And, we will create a helper function. Let's call this store-left nodes. If there is any root value in which we will start, until root is not equal to null, then we have to push the stack in, value of the root, and we will update the root every time. So, this is the entire function. In fact, this will be left. Now, in the BST iterator, we will call the same function for tree-key root. So, we will store all the left and right nodes in the beginning. Now, whenever we have a next call, we have to return here, sometimes the size of the stack is greater than zero. That means, we have the next value, if the stack is empty, then no next value exists. First of all, we will store our answer which is available at the top of the stack. Then, we will pop that value from the stack. And, all the left nodes will store for answer. So, answer can already be null. In that case, this function is in here, this condition will be satisfied. If we return false, then the stack will not store anything. If the value is in the answer's right, then we will store our stack in some value. And, we will return this function from this function to our answer. For answer, we only need to return its integer value. So, we are going to return answer value. Also, we can update our node as tree node, because tree node is the classes name. So, this is how we have completed the entire class code. Let's run this code. And, let's also try to submit it. So, this is how we successfully solve the problem of implementing an iterator class. Now, if we talk about time and space complexity. In the space complexity, we have used our stack. We are not performing any recursion. So, at max, we are storing our stack. At max, we are storing all the left nodes in our stack. If the next function is in here, if the BST iterator class is in here. Then, we are storing our left most nodes. So, at max, we are storing our stack in the left most nodes. Which means, the height of our BST will be the same as the height of our stack. So, that basically means that the space complexity at max is going to be big of h. That means, height of the binary search tree. And, if we talk about time complexity. Even though, we are using extra time in our constructor. Because, we are not single node. We are storing all the height equal nodes. Also, in the next function, we can also say that we are storing some particular set of calls in a particular particular column. But, the average time complexity is coming out. That means, the average time complexity is coming out of the next function. That will be big of 1. Why will it be big of 1? This is the average time complexity. Not the worst case time complexity. This amortized complexity will be big of 1. Because, in our code, we are actually performing that we have a step. And, on average, we are pushing each node in a stack. And, we are doing the same node with the stack. Our store left node function is pushing each node in a particular stack. And, this next function is doing the same node with the stack. So, for all the other calls, all the nodes are pushing each stack in one time. And, the next call will be performing each time. That means, in all the next calls, we are performing on average into n operations. Which includes the push and the pop operation in the stack. That means, the average will come out of the stack. That will be big of 1. This is the amortized or the average time complexity. Which is the function of our function. If we talk about the next function, this is the constant time complexity function. Next key is, we have to have constant time complexity. So, we have implemented our entire class with keeping the conditions that were given to us in the question in mind. So, I hope that we will have a full question of logic. This is a very good question. This is an important concept which we can remember for our interviews. And, if you have successfully completed today's lecture, then you can mark it in the comments. This is what you can also share with us on Twitter. Just, you can find the link in the description box. Today, we will meet in a very new lecture, Till then, keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 9.0,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve one more important"
+        },
+        {
+            "start": 9.0,
+            "end": 11.0,
+            "text": " BST problem which is called BST Iterator."
+        },
+        {
+            "start": 11.0,
+            "end": 15.0,
+            "text": " Now if we want to question DASA, then we will get the playlist in the development."
+        },
+        {
+            "start": 15.0,
+            "end": 18.0,
+            "text": " Also there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 18.0,
+            "end": 22.0,
+            "text": " To start with the tip of the question, this problem is called BST Iterator."
+        },
+        {
+            "start": 22.0,
+            "end": 28.0,
+            "text": " The question is given by our binary search tree and for this we will design a Iterator class."
+        },
+        {
+            "start": 28.0,
+            "end": 31.0,
+            "text": " This is the class which we want to complete."
+        },
+        {
+            "start": 31.0,
+            "end": 37.0,
+            "text": " This class has one of our own constructors and we have two important functions which we want to complete."
+        },
+        {
+            "start": 37.0,
+            "end": 45.0,
+            "text": " Basically this Iterator logic should be that we can iterate through this order traversal."
+        },
+        {
+            "start": 45.0,
+            "end": 48.0,
+            "text": " So it has a function called has next."
+        },
+        {
+            "start": 48.0,
+            "end": 57.0,
+            "text": " So whenever our Iterator is pointing towards us, if the next node exists, then this function will return or it will return to function false."
+        },
+        {
+            "start": 57.0,
+            "end": 64.0,
+            "text": " And whenever we want the next value in this order traversal, then we will get the next function."
+        },
+        {
+            "start": 64.0,
+            "end": 68.0,
+            "text": " Basically implementation wise if this is my BST."
+        },
+        {
+            "start": 68.0,
+            "end": 71.0,
+            "text": " So in BST we already know how to work in this order sequence."
+        },
+        {
+            "start": 71.0,
+            "end": 78.0,
+            "text": " First we travel the left sub tree and then we travel the root and then we travel the right sub tree."
+        },
+        {
+            "start": 78.0,
+            "end": 82.0,
+            "text": " Which means our tree is in this order traversal."
+        },
+        {
+            "start": 82.0,
+            "end": 86.0,
+            "text": " First we have 5, then 7, then 9, 15 and 20."
+        },
+        {
+            "start": 86.0,
+            "end": 90.0,
+            "text": " So the BST which is in order traversal is always sorted."
+        },
+        {
+            "start": 90.0,
+            "end": 93.0,
+            "text": " So here we have to come from a method in order traversal."
+        },
+        {
+            "start": 93.0,
+            "end": 103.0,
+            "text": " So Iterator means in simulation implementation we will see that first time when we call the next function, then we will get 5."
+        },
+        {
+            "start": 103.0,
+            "end": 107.0,
+            "text": " Next time when we call the same function, then we will get 7."
+        },
+        {
+            "start": 107.0,
+            "end": 110.0,
+            "text": " Next time when we call the same function, then we will get 9."
+        },
+        {
+            "start": 110.0,
+            "end": 120.0,
+            "text": " And if we suppose the current is this, then if we call the next as the Boolean function, then it will return to true."
+        },
+        {
+            "start": 120.0,
+            "end": 124.0,
+            "text": " If the next value exists, then it will return to function false."
+        },
+        {
+            "start": 124.0,
+            "end": 136.0,
+            "text": " For example, if we came to 9 and we want to check the next value, then it will return to true."
+        },
+        {
+            "start": 136.0,
+            "end": 142.0,
+            "text": " Then if we call the next time, then we will get 15."
+        },
+        {
+            "start": 142.0,
+            "end": 148.0,
+            "text": " So here our answer will be 5, 7, 9, this will be equal to true and this will be equal to 15."
+        },
+        {
+            "start": 148.0,
+            "end": 151.0,
+            "text": " So this is two functions that we have to implement."
+        },
+        {
+            "start": 151.0,
+            "end": 156.0,
+            "text": " And we have to design as well as implement our entire Iterator class."
+        },
+        {
+            "start": 156.0,
+            "end": 162.0,
+            "text": " Now here there is a question in the question which basically is that we have some suggested time and space complexity."
+        },
+        {
+            "start": 162.0,
+            "end": 171.0,
+            "text": " That is, we will say that whatever is next and has next function, we have to implement it with an average runtime complexity of big of 1."
+        },
+        {
+            "start": 171.0,
+            "end": 176.0,
+            "text": " And in memory terms, our worst case complexity is big of h, which means big of height of the tree."
+        },
+        {
+            "start": 176.0,
+            "end": 178.0,
+            "text": " Now how do we implement that?"
+        },
+        {
+            "start": 178.0,
+            "end": 184.0,
+            "text": " Basically if we say that our average time complexity is big of 1 on average, for every single call."
+        },
+        {
+            "start": 184.0,
+            "end": 189.0,
+            "text": " And our overall space complexity is at max big of height."
+        },
+        {
+            "start": 189.0,
+            "end": 193.0,
+            "text": " Which means that we cannot perform a non-autodotroversial every time."
+        },
+        {
+            "start": 193.0,
+            "end": 200.0,
+            "text": " So the first way is to track the value of the root force of the tree."
+        },
+        {
+            "start": 200.0,
+            "end": 207.0,
+            "text": " So every next and has next call, we perform a non-autodotroversial recursively."
+        },
+        {
+            "start": 207.0,
+            "end": 210.0,
+            "text": " Which means that our time complexity will be big of a function."
+        },
+        {
+            "start": 210.0,
+            "end": 212.0,
+            "text": " But that will be a very unoptimized solution."
+        },
+        {
+            "start": 212.0,
+            "end": 217.0,
+            "text": " We have to optimize our solution in this direction."
+        },
+        {
+            "start": 217.0,
+            "end": 224.0,
+            "text": " Basically we have to figure out how to perform these order traversals in binary search tree."
+        },
+        {
+            "start": 224.0,
+            "end": 228.0,
+            "text": " But we have to perform all these order traversals together."
+        },
+        {
+            "start": 228.0,
+            "end": 234.0,
+            "text": " We have to try to traverse each function with one node with an average."
+        },
+        {
+            "start": 234.0,
+            "end": 242.0,
+            "text": " So it is very important to figure out how to perform these orders in the entire recursive traversal."
+        },
+        {
+            "start": 243.0,
+            "end": 247.0,
+            "text": " In that we have to store the information for future calls."
+        },
+        {
+            "start": 247.0,
+            "end": 250.0,
+            "text": " Basically we have to perform all the recursions in the entire recursion."
+        },
+        {
+            "start": 250.0,
+            "end": 253.0,
+            "text": " So next time we have to go to the concy node."
+        },
+        {
+            "start": 253.0,
+            "end": 258.0,
+            "text": " Before we went to the concy node, all the information in the recursion stack is stored."
+        },
+        {
+            "start": 258.0,
+            "end": 263.0,
+            "text": " But how do we store this information when we are not doing an in-order traversal."
+        },
+        {
+            "start": 263.0,
+            "end": 269.0,
+            "text": " And to solve this specific problem, we have to replicate the recursion stack in the order."
+        },
+        {
+            "start": 269.0,
+            "end": 272.0,
+            "text": " We have to replicate the recursion stack with the help of an actual stack."
+        },
+        {
+            "start": 272.0,
+            "end": 276.0,
+            "text": " Basically we are going to take the help of an actual stack data structure,"
+        },
+        {
+            "start": 276.0,
+            "end": 280.0,
+            "text": " which will work as a form of information in which we will store something."
+        },
+        {
+            "start": 280.0,
+            "end": 284.0,
+            "text": " What exactly we are going to do is complete the three functions."
+        },
+        {
+            "start": 284.0,
+            "end": 287.0,
+            "text": " The first function we have to complete is basically our constructor."
+        },
+        {
+            "start": 287.0,
+            "end": 290.0,
+            "text": " The constructor will have a tree root in the constructor."
+        },
+        {
+            "start": 290.0,
+            "end": 296.0,
+            "text": " And here we can process some information that we can save for ourselves."
+        },
+        {
+            "start": 296.0,
+            "end": 299.0,
+            "text": " So what we will do in our constructor is,"
+        },
+        {
+            "start": 299.0,
+            "end": 307.0,
+            "text": " we will store all the leftmost nodes in our BST."
+        },
+        {
+            "start": 307.0,
+            "end": 311.0,
+            "text": " We are going to store all the leftmost nodes."
+        },
+        {
+            "start": 311.0,
+            "end": 319.0,
+            "text": " The starting from the root, we will store all the nodes in the left."
+        },
+        {
+            "start": 319.0,
+            "end": 325.0,
+            "text": " Basically, for example, if we had another node in the left of the tree,"
+        },
+        {
+            "start": 325.0,
+            "end": 327.0,
+            "text": " let us assume it to be 2."
+        },
+        {
+            "start": 327.0,
+            "end": 331.0,
+            "text": " So what we would do is, first we would store the stack in our 7."
+        },
+        {
+            "start": 331.0,
+            "end": 334.0,
+            "text": " Then we would store the stack in our 3."
+        },
+        {
+            "start": 334.0,
+            "end": 337.0,
+            "text": " And then we would store the stack in our 2."
+        },
+        {
+            "start": 337.0,
+            "end": 342.0,
+            "text": " In order to work the same way, first we would reverse the left subtree."
+        },
+        {
+            "start": 342.0,
+            "end": 346.0,
+            "text": " Then we would reverse our root. Then we would reverse our right subtree."
+        },
+        {
+            "start": 346.0,
+            "end": 349.0,
+            "text": " Now, as we have stored all the left nodes,"
+        },
+        {
+            "start": 349.0,
+            "end": 352.0,
+            "text": " we have the entire information that we have left."
+        },
+        {
+            "start": 352.0,
+            "end": 354.0,
+            "text": " We have stored the root information."
+        },
+        {
+            "start": 354.0,
+            "end": 356.0,
+            "text": " And we would want to do the same thing."
+        },
+        {
+            "start": 356.0,
+            "end": 359.0,
+            "text": " So we can travel the right subtree."
+        },
+        {
+            "start": 359.0,
+            "end": 362.0,
+            "text": " So if we have 7 information,"
+        },
+        {
+            "start": 362.0,
+            "end": 365.0,
+            "text": " we can travel the right subtree."
+        },
+        {
+            "start": 365.0,
+            "end": 369.0,
+            "text": " Similarly, if we have 5 in the right of the tree,"
+        },
+        {
+            "start": 369.0,
+            "end": 375.0,
+            "text": " then if we have 3 nodes, then we can travel the entire subtree."
+        },
+        {
+            "start": 375.0,
+            "end": 378.0,
+            "text": " So basically, we would follow the rules of this order."
+        },
+        {
+            "start": 378.0,
+            "end": 380.0,
+            "text": " We would do the same thing."
+        },
+        {
+            "start": 380.0,
+            "end": 383.0,
+            "text": " We would first store the stack in the first node."
+        },
+        {
+            "start": 383.0,
+            "end": 388.0,
+            "text": " So when we would have stored the left root and the right order,"
+        },
+        {
+            "start": 388.0,
+            "end": 392.0,
+            "text": " then we would have stored the left part of the information."
+        },
+        {
+            "start": 392.0,
+            "end": 396.0,
+            "text": " Then whenever we would have to return the next node,"
+        },
+        {
+            "start": 396.0,
+            "end": 398.0,
+            "text": " whenever we would have to return the next node,"
+        },
+        {
+            "start": 398.0,
+            "end": 400.0,
+            "text": " what exactly would we do?"
+        },
+        {
+            "start": 400.0,
+            "end": 404.0,
+            "text": " We would always return the node on the top of the stack."
+        },
+        {
+            "start": 404.0,
+            "end": 406.0,
+            "text": " So basically, what we would do is,"
+        },
+        {
+            "start": 406.0,
+            "end": 410.0,
+            "text": " we would have to get the same order from the order we would have to perform the stack."
+        },
+        {
+            "start": 410.0,
+            "end": 414.0,
+            "text": " Which means, the top node on the top of the stack is the current node."
+        },
+        {
+            "start": 414.0,
+            "end": 417.0,
+            "text": " And we would always return the current node."
+        },
+        {
+            "start": 417.0,
+            "end": 420.0,
+            "text": " So from here, when we would have to call the next node,"
+        },
+        {
+            "start": 420.0,
+            "end": 423.0,
+            "text": " we would always return the top node on the top of the stack."
+        },
+        {
+            "start": 423.0,
+            "end": 426.0,
+            "text": " And we would have to pop that node from the stack."
+        },
+        {
+            "start": 426.0,
+            "end": 429.0,
+            "text": " So 2 is the first node that we will return."
+        },
+        {
+            "start": 429.0,
+            "end": 431.0,
+            "text": " And in our inaudible traversal,"
+        },
+        {
+            "start": 431.0,
+            "end": 432.0,
+            "text": " the node comes first."
+        },
+        {
+            "start": 432.0,
+            "end": 434.0,
+            "text": " And now comes the most interesting part."
+        },
+        {
+            "start": 434.0,
+            "end": 436.0,
+            "text": " Basically, as we have traversed 2."
+        },
+        {
+            "start": 436.0,
+            "end": 439.0,
+            "text": " We know that in the inaudible traversal,"
+        },
+        {
+            "start": 439.0,
+            "end": 442.0,
+            "text": " we would also have to return the top node on the stack."
+        },
+        {
+            "start": 442.0,
+            "end": 445.0,
+            "text": " Now if we have two nodes in the right,"
+        },
+        {
+            "start": 445.0,
+            "end": 447.0,
+            "text": " for example, 2K in the right,"
+        },
+        {
+            "start": 447.0,
+            "end": 449.0,
+            "text": " there is 2.5 in the right,"
+        },
+        {
+            "start": 449.0,
+            "end": 451.0,
+            "text": " or if we have two points in the left,"
+        },
+        {
+            "start": 451.0,
+            "end": 453.0,
+            "text": " if we are storing the left most nodes,"
+        },
+        {
+            "start": 453.0,
+            "end": 456.0,
+            "text": " then these three nodes are stored in the stack."
+        },
+        {
+            "start": 456.0,
+            "end": 458.0,
+            "text": " As we have traversed 2."
+        },
+        {
+            "start": 458.0,
+            "end": 461.0,
+            "text": " Next time, in order to get 2.5,"
+        },
+        {
+            "start": 461.0,
+            "end": 464.0,
+            "text": " we should get 2.7 before 3."
+        },
+        {
+            "start": 464.0,
+            "end": 465.0,
+            "text": " So what we will do is,"
+        },
+        {
+            "start": 465.0,
+            "end": 467.0,
+            "text": " whenever we will traverse the node."
+        },
+        {
+            "start": 467.0,
+            "end": 471.0,
+            "text": " If the right sub-tree exists in the right and additional nodes,"
+        },
+        {
+            "start": 471.0,
+            "end": 474.0,
+            "text": " that means the right sub-tree,"
+        },
+        {
+            "start": 474.0,
+            "end": 475.0,
+            "text": " starting from this,"
+        },
+        {
+            "start": 475.0,
+            "end": 477.0,
+            "text": " if the additional nodes exist,"
+        },
+        {
+            "start": 477.0,
+            "end": 480.0,
+            "text": " then we will store the left most nodes"
+        },
+        {
+            "start": 480.0,
+            "end": 483.0,
+            "text": " for the next time iteration for the stack."
+        },
+        {
+            "start": 483.0,
+            "end": 485.0,
+            "text": " Let's look at the dry run of the approach."
+        },
+        {
+            "start": 485.0,
+            "end": 487.0,
+            "text": " What are we going to exactly?"
+        },
+        {
+            "start": 487.0,
+            "end": 489.0,
+            "text": " Basically, if we started with 2,"
+        },
+        {
+            "start": 489.0,
+            "end": 491.0,
+            "text": " what we have done to 2, we have popped 2."
+        },
+        {
+            "start": 491.0,
+            "end": 495.0,
+            "text": " Now we will check that we have popped the node."
+        },
+        {
+            "start": 495.0,
+            "end": 497.0,
+            "text": " Let us call this answer node."
+        },
+        {
+            "start": 497.0,
+            "end": 499.0,
+            "text": " Whatever is our answer,"
+        },
+        {
+            "start": 499.0,
+            "end": 503.0,
+            "text": " if someone exists for the right value,"
+        },
+        {
+            "start": 503.0,
+            "end": 509.0,
+            "text": " then all the stores and left most nodes,"
+        },
+        {
+            "start": 511.0,
+            "end": 513.0,
+            "text": " starting from,"
+        },
+        {
+            "start": 513.0,
+            "end": 516.0,
+            "text": " our node is the right one."
+        },
+        {
+            "start": 517.0,
+            "end": 518.0,
+            "text": " Basically,"
+        },
+        {
+            "start": 518.0,
+            "end": 520.0,
+            "text": " first we will pop 2 here,"
+        },
+        {
+            "start": 520.0,
+            "end": 522.0,
+            "text": " so our answer has popped first."
+        },
+        {
+            "start": 522.0,
+            "end": 525.0,
+            "text": " Now we will check that there is no right-child exist."
+        },
+        {
+            "start": 525.0,
+            "end": 526.0,
+            "text": " If there is no right-child,"
+        },
+        {
+            "start": 526.0,
+            "end": 528.0,
+            "text": " then we do not perform any such thing."
+        },
+        {
+            "start": 528.0,
+            "end": 531.0,
+            "text": " Next time, we will pop 3 from our stack."
+        },
+        {
+            "start": 531.0,
+            "end": 533.0,
+            "text": " So we have 3."
+        },
+        {
+            "start": 533.0,
+            "end": 534.0,
+            "text": " For 3, we will check the same thing."
+        },
+        {
+            "start": 534.0,
+            "end": 535.0,
+            "text": " If there is no right-child,"
+        },
+        {
+            "start": 535.0,
+            "end": 537.0,
+            "text": " then there is no right-child."
+        },
+        {
+            "start": 537.0,
+            "end": 540.0,
+            "text": " We will perform the same thing for 7."
+        },
+        {
+            "start": 540.0,
+            "end": 542.0,
+            "text": " So 7 has come to us."
+        },
+        {
+            "start": 542.0,
+            "end": 543.0,
+            "text": " Now we will check for 7."
+        },
+        {
+            "start": 543.0,
+            "end": 545.0,
+            "text": " If there is any right-child exist,"
+        },
+        {
+            "start": 545.0,
+            "end": 547.0,
+            "text": " then yes, the right-child exists."
+        },
+        {
+            "start": 547.0,
+            "end": 548.0,
+            "text": " So what we will do is,"
+        },
+        {
+            "start": 548.0,
+            "end": 550.0,
+            "text": " we will start from 7's right-child."
+        },
+        {
+            "start": 550.0,
+            "end": 553.0,
+            "text": " We will store the left-most nodes from the back."
+        },
+        {
+            "start": 553.0,
+            "end": 554.0,
+            "text": " In the stack."
+        },
+        {
+            "start": 554.0,
+            "end": 557.0,
+            "text": " So the stack was already popped in 2, 3 and 7."
+        },
+        {
+            "start": 557.0,
+            "end": 560.0,
+            "text": " We will start from 7's right-child."
+        },
+        {
+            "start": 560.0,
+            "end": 562.0,
+            "text": " Means, we will start from 15."
+        },
+        {
+            "start": 562.0,
+            "end": 565.0,
+            "text": " We will store all the left-most nodes from the back."
+        },
+        {
+            "start": 565.0,
+            "end": 566.0,
+            "text": " In the stack,"
+        },
+        {
+            "start": 566.0,
+            "end": 567.0,
+            "text": " which means,"
+        },
+        {
+            "start": 567.0,
+            "end": 570.0,
+            "text": " we will come to the 19th stack and come to the 9th stack."
+        },
+        {
+            "start": 570.0,
+            "end": 573.0,
+            "text": " Now, as we have the value of the left-most nodes,"
+        },
+        {
+            "start": 573.0,
+            "end": 576.0,
+            "text": " we can calculate the current and the right-most nodes."
+        },
+        {
+            "start": 576.0,
+            "end": 578.0,
+            "text": " So we will repeat the same thing."
+        },
+        {
+            "start": 578.0,
+            "end": 580.0,
+            "text": " Next time, we will pop 9 from the stack."
+        },
+        {
+            "start": 580.0,
+            "end": 582.0,
+            "text": " So we have 9."
+        },
+        {
+            "start": 582.0,
+            "end": 583.0,
+            "text": " We will check for 9."
+        },
+        {
+            "start": 583.0,
+            "end": 585.0,
+            "text": " What is the right-child exists?"
+        },
+        {
+            "start": 585.0,
+            "end": 586.0,
+            "text": " It does not exist."
+        },
+        {
+            "start": 586.0,
+            "end": 587.0,
+            "text": " After that, we will pop 15."
+        },
+        {
+            "start": 587.0,
+            "end": 588.0,
+            "text": " We have 15."
+        },
+        {
+            "start": 588.0,
+            "end": 589.0,
+            "text": " We will check for 15."
+        },
+        {
+            "start": 589.0,
+            "end": 591.0,
+            "text": " What is the right-child exists?"
+        },
+        {
+            "start": 591.0,
+            "end": 592.0,
+            "text": " So yes, the right-child exists."
+        },
+        {
+            "start": 592.0,
+            "end": 593.0,
+            "text": " It is equal to 20."
+        },
+        {
+            "start": 593.0,
+            "end": 595.0,
+            "text": " So we will start from the right-child."
+        },
+        {
+            "start": 595.0,
+            "end": 597.0,
+            "text": " We will store all the left-most nodes."
+        },
+        {
+            "start": 597.0,
+            "end": 599.0,
+            "text": " In the right-child, we have 20."
+        },
+        {
+            "start": 599.0,
+            "end": 601.0,
+            "text": " So we are going to store 20 in the stack."
+        },
+        {
+            "start": 601.0,
+            "end": 603.0,
+            "text": " And next time, when we pop 20,"
+        },
+        {
+            "start": 603.0,
+            "end": 604.0,
+            "text": " we will pop 20."
+        },
+        {
+            "start": 604.0,
+            "end": 605.0,
+            "text": " So we will pop 20."
+        },
+        {
+            "start": 605.0,
+            "end": 606.0,
+            "text": " We will pop 20."
+        },
+        {
+            "start": 606.0,
+            "end": 607.0,
+            "text": " No right-child exists."
+        },
+        {
+            "start": 607.0,
+            "end": 609.0,
+            "text": " And in this way, with the help of a stack,"
+        },
+        {
+            "start": 609.0,
+            "end": 612.0,
+            "text": " we are going to get all of the nodes in in-order traversal fashion."
+        },
+        {
+            "start": 612.0,
+            "end": 615.0,
+            "text": " So this logic, which we will perform in the next."
+        },
+        {
+            "start": 615.0,
+            "end": 617.0,
+            "text": " Third function, which we wanted to complete,"
+        },
+        {
+            "start": 617.0,
+            "end": 620.0,
+            "text": " that was the Boolean function called hasnxt."
+        },
+        {
+            "start": 620.0,
+            "end": 621.0,
+            "text": " Hasnxt function,"
+        },
+        {
+            "start": 621.0,
+            "end": 624.0,
+            "text": " we know that our stack is in-order traversal."
+        },
+        {
+            "start": 624.0,
+            "end": 627.0,
+            "text": " So until the stack has no value node,"
+        },
+        {
+            "start": 627.0,
+            "end": 629.0,
+            "text": " then we have no value node."
+        },
+        {
+            "start": 629.0,
+            "end": 632.0,
+            "text": " And as soon as we get the stack empty,"
+        },
+        {
+            "start": 632.0,
+            "end": 635.0,
+            "text": " we complete the entire in-order traversal."
+        },
+        {
+            "start": 635.0,
+            "end": 638.0,
+            "text": " So hasnxt basically returned."
+        },
+        {
+            "start": 638.0,
+            "end": 642.0,
+            "text": " Our jubi stack is its size."
+        },
+        {
+            "start": 642.0,
+            "end": 644.0,
+            "text": " If the size is greater than zero,"
+        },
+        {
+            "start": 644.0,
+            "end": 645.0,
+            "text": " in that case, we will return true,"
+        },
+        {
+            "start": 645.0,
+            "end": 647.0,
+            "text": " not false."
+        },
+        {
+            "start": 647.0,
+            "end": 649.0,
+            "text": " So this function is very easy to implement."
+        },
+        {
+            "start": 649.0,
+            "end": 652.0,
+            "text": " In both the functions, we basically have to figure out"
+        },
+        {
+            "start": 652.0,
+            "end": 654.0,
+            "text": " that if we start with some nodes,"
+        },
+        {
+            "start": 654.0,
+            "end": 656.0,
+            "text": " how do we get the leftmost nodes?"
+        },
+        {
+            "start": 656.0,
+            "end": 659.0,
+            "text": " The logic of the leftmost nodes is very simple."
+        },
+        {
+            "start": 659.0,
+            "end": 662.0,
+            "text": " Basically, for our constructor and our next function,"
+        },
+        {
+            "start": 662.0,
+            "end": 665.0,
+            "text": " we can make a more helper function."
+        },
+        {
+            "start": 665.0,
+            "end": 669.0,
+            "text": " We can call it store-left nodes."
+        },
+        {
+            "start": 669.0,
+            "end": 671.0,
+            "text": " Store-left nodes,"
+        },
+        {
+            "start": 671.0,
+            "end": 673.0,
+            "text": " whatever node we have, will have no root node."
+        },
+        {
+            "start": 673.0,
+            "end": 675.0,
+            "text": " What we will do is, we will do a loop,"
+        },
+        {
+            "start": 675.0,
+            "end": 679.0,
+            "text": " until the root is not equal to null."
+        },
+        {
+            "start": 680.0,
+            "end": 684.0,
+            "text": " We will push the root value in every time,"
+        },
+        {
+            "start": 684.0,
+            "end": 690.0,
+            "text": " and update the root to root."
+        },
+        {
+            "start": 690.0,
+            "end": 694.0,
+            "text": " So this is the while loop,"
+        },
+        {
+            "start": 694.0,
+            "end": 698.0,
+            "text": " and this is the function, which we can complete."
+        },
+        {
+            "start": 698.0,
+            "end": 700.0,
+            "text": " So, we will call this function,"
+        },
+        {
+            "start": 700.0,
+            "end": 702.0,
+            "text": " for a specific node,"
+        },
+        {
+            "start": 702.0,
+            "end": 704.0,
+            "text": " all the left-value nodes of this node,"
+        },
+        {
+            "start": 704.0,
+            "end": 706.0,
+            "text": " will be stored in our stack."
+        },
+        {
+            "start": 706.0,
+            "end": 709.0,
+            "text": " So, basically, we have to call this function,"
+        },
+        {
+            "start": 709.0,
+            "end": 712.0,
+            "text": " so we are going to call this function,"
+        },
+        {
+            "start": 712.0,
+            "end": 715.0,
+            "text": " which is called store-left nodes."
+        },
+        {
+            "start": 715.0,
+            "end": 718.0,
+            "text": " Similarly, what we will do here?"
+        },
+        {
+            "start": 718.0,
+            "end": 720.0,
+            "text": " The top of the stack value,"
+        },
+        {
+            "start": 720.0,
+            "end": 723.0,
+            "text": " we will store it in our answer node,"
+        },
+        {
+            "start": 723.0,
+            "end": 725.0,
+            "text": " and pop it from the stack."
+        },
+        {
+            "start": 725.0,
+            "end": 728.0,
+            "text": " After that, if there is a right value for answer,"
+        },
+        {
+            "start": 728.0,
+            "end": 730.0,
+            "text": " then what we will do?"
+        },
+        {
+            "start": 730.0,
+            "end": 732.0,
+            "text": " We will call the same function,"
+        },
+        {
+            "start": 732.0,
+            "end": 735.0,
+            "text": " which is called store-left nodes."
+        },
+        {
+            "start": 736.0,
+            "end": 738.0,
+            "text": " But, we will call this function,"
+        },
+        {
+            "start": 738.0,
+            "end": 740.0,
+            "text": " for answer-right."
+        },
+        {
+            "start": 740.0,
+            "end": 742.0,
+            "text": " Because, for any node,"
+        },
+        {
+            "start": 742.0,
+            "end": 745.0,
+            "text": " we have to store all the right and right nodes of this node."
+        },
+        {
+            "start": 745.0,
+            "end": 749.0,
+            "text": " So, this is exactly how we are going to implement our BST iterator class."
+        },
+        {
+            "start": 749.0,
+            "end": 752.0,
+            "text": " So, once we convert this whole logic into code,"
+        },
+        {
+            "start": 752.0,
+            "end": 755.0,
+            "text": " then we are going to analyze the time and phase complexity."
+        },
+        {
+            "start": 755.0,
+            "end": 758.0,
+            "text": " So, in the code, this is the class that we have to complete."
+        },
+        {
+            "start": 758.0,
+            "end": 760.0,
+            "text": " Now, we will need a stack,"
+        },
+        {
+            "start": 760.0,
+            "end": 763.0,
+            "text": " so, first of all, we will create a stack,"
+        },
+        {
+            "start": 763.0,
+            "end": 765.0,
+            "text": " a stack of node pointers."
+        },
+        {
+            "start": 765.0,
+            "end": 766.0,
+            "text": " Let's call it s."
+        },
+        {
+            "start": 766.0,
+            "end": 770.0,
+            "text": " And, we will create a helper function."
+        },
+        {
+            "start": 770.0,
+            "end": 774.0,
+            "text": " Let's call this store-left nodes."
+        },
+        {
+            "start": 774.0,
+            "end": 778.0,
+            "text": " If there is any root value in which we will start,"
+        },
+        {
+            "start": 778.0,
+            "end": 781.0,
+            "text": " until root is not equal to null,"
+        },
+        {
+            "start": 781.0,
+            "end": 784.0,
+            "text": " then we have to push the stack in,"
+        },
+        {
+            "start": 784.0,
+            "end": 787.0,
+            "text": " value of the root,"
+        },
+        {
+            "start": 787.0,
+            "end": 791.0,
+            "text": " and we will update the root every time."
+        },
+        {
+            "start": 792.0,
+            "end": 794.0,
+            "text": " So, this is the entire function."
+        },
+        {
+            "start": 794.0,
+            "end": 796.0,
+            "text": " In fact, this will be left."
+        },
+        {
+            "start": 796.0,
+            "end": 798.0,
+            "text": " Now, in the BST iterator,"
+        },
+        {
+            "start": 798.0,
+            "end": 801.0,
+            "text": " we will call the same function for tree-key root."
+        },
+        {
+            "start": 801.0,
+            "end": 805.0,
+            "text": " So, we will store all the left and right nodes in the beginning."
+        },
+        {
+            "start": 805.0,
+            "end": 807.0,
+            "text": " Now, whenever we have a next call,"
+        },
+        {
+            "start": 807.0,
+            "end": 808.0,
+            "text": " we have to return here,"
+        },
+        {
+            "start": 808.0,
+            "end": 810.0,
+            "text": " sometimes the size of the stack is greater than zero."
+        },
+        {
+            "start": 810.0,
+            "end": 812.0,
+            "text": " That means, we have the next value,"
+        },
+        {
+            "start": 812.0,
+            "end": 814.0,
+            "text": " if the stack is empty,"
+        },
+        {
+            "start": 814.0,
+            "end": 816.0,
+            "text": " then no next value exists."
+        },
+        {
+            "start": 816.0,
+            "end": 818.0,
+            "text": " First of all, we will store our answer"
+        },
+        {
+            "start": 818.0,
+            "end": 821.0,
+            "text": " which is available at the top of the stack."
+        },
+        {
+            "start": 821.0,
+            "end": 824.0,
+            "text": " Then, we will pop that value from the stack."
+        },
+        {
+            "start": 824.0,
+            "end": 827.0,
+            "text": " And, all the left nodes"
+        },
+        {
+            "start": 827.0,
+            "end": 836.0,
+            "text": " will store for answer."
+        },
+        {
+            "start": 836.0,
+            "end": 839.0,
+            "text": " So, answer can already be null."
+        },
+        {
+            "start": 839.0,
+            "end": 841.0,
+            "text": " In that case, this function is in here,"
+        },
+        {
+            "start": 841.0,
+            "end": 844.0,
+            "text": " this condition will be satisfied."
+        },
+        {
+            "start": 844.0,
+            "end": 845.0,
+            "text": " If we return false,"
+        },
+        {
+            "start": 845.0,
+            "end": 847.0,
+            "text": " then the stack will not store anything."
+        },
+        {
+            "start": 847.0,
+            "end": 849.0,
+            "text": " If the value is in the answer's right,"
+        },
+        {
+            "start": 849.0,
+            "end": 852.0,
+            "text": " then we will store our stack in some value."
+        },
+        {
+            "start": 852.0,
+            "end": 855.0,
+            "text": " And, we will return this function from this function to our answer."
+        },
+        {
+            "start": 855.0,
+            "end": 858.0,
+            "text": " For answer, we only need to return its integer value."
+        },
+        {
+            "start": 858.0,
+            "end": 861.0,
+            "text": " So, we are going to return answer value."
+        },
+        {
+            "start": 861.0,
+            "end": 866.0,
+            "text": " Also, we can update our node as tree node,"
+        },
+        {
+            "start": 866.0,
+            "end": 870.0,
+            "text": " because tree node is the classes name."
+        },
+        {
+            "start": 870.0,
+            "end": 875.0,
+            "text": " So, this is how we have completed the entire class code."
+        },
+        {
+            "start": 875.0,
+            "end": 877.0,
+            "text": " Let's run this code."
+        },
+        {
+            "start": 877.0,
+            "end": 879.0,
+            "text": " And, let's also try to submit it."
+        },
+        {
+            "start": 879.0,
+            "end": 882.0,
+            "text": " So, this is how we successfully solve the problem"
+        },
+        {
+            "start": 882.0,
+            "end": 884.0,
+            "text": " of implementing an iterator class."
+        },
+        {
+            "start": 884.0,
+            "end": 887.0,
+            "text": " Now, if we talk about time and space complexity."
+        },
+        {
+            "start": 887.0,
+            "end": 890.0,
+            "text": " In the space complexity, we have used our stack."
+        },
+        {
+            "start": 890.0,
+            "end": 892.0,
+            "text": " We are not performing any recursion."
+        },
+        {
+            "start": 892.0,
+            "end": 895.0,
+            "text": " So, at max, we are storing our stack."
+        },
+        {
+            "start": 895.0,
+            "end": 899.0,
+            "text": " At max, we are storing all the left nodes in our stack."
+        },
+        {
+            "start": 899.0,
+            "end": 901.0,
+            "text": " If the next function is in here,"
+        },
+        {
+            "start": 901.0,
+            "end": 904.0,
+            "text": " if the BST iterator class is in here."
+        },
+        {
+            "start": 904.0,
+            "end": 907.0,
+            "text": " Then, we are storing our left most nodes."
+        },
+        {
+            "start": 907.0,
+            "end": 910.0,
+            "text": " So, at max, we are storing our stack in the left most nodes."
+        },
+        {
+            "start": 910.0,
+            "end": 916.0,
+            "text": " Which means, the height of our BST will be the same as the height of our stack."
+        },
+        {
+            "start": 916.0,
+            "end": 921.0,
+            "text": " So, that basically means that the space complexity at max is going to be big of h."
+        },
+        {
+            "start": 921.0,
+            "end": 923.0,
+            "text": " That means, height of the binary search tree."
+        },
+        {
+            "start": 923.0,
+            "end": 925.0,
+            "text": " And, if we talk about time complexity."
+        },
+        {
+            "start": 925.0,
+            "end": 928.0,
+            "text": " Even though, we are using extra time in our constructor."
+        },
+        {
+            "start": 928.0,
+            "end": 930.0,
+            "text": " Because, we are not single node."
+        },
+        {
+            "start": 930.0,
+            "end": 932.0,
+            "text": " We are storing all the height equal nodes."
+        },
+        {
+            "start": 932.0,
+            "end": 935.0,
+            "text": " Also, in the next function, we can also say that"
+        },
+        {
+            "start": 935.0,
+            "end": 941.0,
+            "text": " we are storing some particular set of calls in a particular particular column."
+        },
+        {
+            "start": 941.0,
+            "end": 945.0,
+            "text": " But, the average time complexity is coming out."
+        },
+        {
+            "start": 945.0,
+            "end": 948.0,
+            "text": " That means, the average time complexity is coming out of the next function."
+        },
+        {
+            "start": 948.0,
+            "end": 950.0,
+            "text": " That will be big of 1."
+        },
+        {
+            "start": 950.0,
+            "end": 952.0,
+            "text": " Why will it be big of 1?"
+        },
+        {
+            "start": 952.0,
+            "end": 954.0,
+            "text": " This is the average time complexity."
+        },
+        {
+            "start": 954.0,
+            "end": 955.0,
+            "text": " Not the worst case time complexity."
+        },
+        {
+            "start": 955.0,
+            "end": 958.0,
+            "text": " This amortized complexity will be big of 1."
+        },
+        {
+            "start": 958.0,
+            "end": 961.0,
+            "text": " Because, in our code, we are actually performing that we have a step."
+        },
+        {
+            "start": 961.0,
+            "end": 967.0,
+            "text": " And, on average, we are pushing each node in a stack."
+        },
+        {
+            "start": 967.0,
+            "end": 969.0,
+            "text": " And, we are doing the same node with the stack."
+        },
+        {
+            "start": 969.0,
+            "end": 974.0,
+            "text": " Our store left node function is pushing each node in a particular stack."
+        },
+        {
+            "start": 974.0,
+            "end": 977.0,
+            "text": " And, this next function is doing the same node with the stack."
+        },
+        {
+            "start": 977.0,
+            "end": 980.0,
+            "text": " So, for all the other calls,"
+        },
+        {
+            "start": 980.0,
+            "end": 983.0,
+            "text": " all the nodes are pushing each stack in one time."
+        },
+        {
+            "start": 983.0,
+            "end": 985.0,
+            "text": " And, the next call will be performing each time."
+        },
+        {
+            "start": 985.0,
+            "end": 987.0,
+            "text": " That means, in all the next calls,"
+        },
+        {
+            "start": 987.0,
+            "end": 990.0,
+            "text": " we are performing on average into n operations."
+        },
+        {
+            "start": 990.0,
+            "end": 993.0,
+            "text": " Which includes the push and the pop operation in the stack."
+        },
+        {
+            "start": 993.0,
+            "end": 996.0,
+            "text": " That means, the average will come out of the stack."
+        },
+        {
+            "start": 996.0,
+            "end": 998.0,
+            "text": " That will be big of 1."
+        },
+        {
+            "start": 998.0,
+            "end": 1002.0,
+            "text": " This is the amortized or the average time complexity."
+        },
+        {
+            "start": 1002.0,
+            "end": 1005.0,
+            "text": " Which is the function of our function."
+        },
+        {
+            "start": 1005.0,
+            "end": 1007.0,
+            "text": " If we talk about the next function,"
+        },
+        {
+            "start": 1007.0,
+            "end": 1009.0,
+            "text": " this is the constant time complexity function."
+        },
+        {
+            "start": 1009.0,
+            "end": 1011.0,
+            "text": " Next key is, we have to have constant time complexity."
+        },
+        {
+            "start": 1011.0,
+            "end": 1015.0,
+            "text": " So, we have implemented our entire class with keeping the conditions"
+        },
+        {
+            "start": 1015.0,
+            "end": 1017.0,
+            "text": " that were given to us in the question in mind."
+        },
+        {
+            "start": 1017.0,
+            "end": 1019.0,
+            "text": " So, I hope that we will have a full question of logic."
+        },
+        {
+            "start": 1019.0,
+            "end": 1021.0,
+            "text": " This is a very good question."
+        },
+        {
+            "start": 1021.0,
+            "end": 1024.0,
+            "text": " This is an important concept which we can remember for our interviews."
+        },
+        {
+            "start": 1024.0,
+            "end": 1026.0,
+            "text": " And, if you have successfully completed today's lecture,"
+        },
+        {
+            "start": 1026.0,
+            "end": 1028.0,
+            "text": " then you can mark it in the comments."
+        },
+        {
+            "start": 1028.0,
+            "end": 1030.0,
+            "text": " This is what you can also share with us on Twitter."
+        },
+        {
+            "start": 1030.0,
+            "end": 1032.0,
+            "text": " Just, you can find the link in the description box."
+        },
+        {
+            "start": 1032.0,
+            "end": 1034.0,
+            "text": " Today, we will meet in a very new lecture,"
+        },
+        {
+            "start": 1034.0,
+            "end": 1036.0,
+            "text": " Till then, keep learning and keep exploring."
+        }
+    ]
+}

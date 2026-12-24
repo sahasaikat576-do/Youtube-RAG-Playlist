@@ -1,0 +1,1343 @@
+{
+    "video_id": "3czYbhac160",
+    "title": "DFS Traversal in Graphs | Data Structure & Algorithms",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and in today's lecture we will study the DFS traversal code in detail. From this we will study the graph in the graph on BF-stroversal. In today's lecture we will explore the graph DFS traversal algorithm, dry run code and time space complexity. Next traversal which we will study is depth for search, DFS-stroversal. Now DFS traversal is different from BF-stroversal. DFS traversal rule says keep going to first unvisited neighbor. BF-stroversal says that before all this, the immediate unvisited neighbor has to visit them. But DFS traversal says that whatever unvisited neighbor comes, it has to visit them. It is not necessary that it is our immediate neighbor. So we already know that BF-stroversal is between 0, 1, 2, 3 and 4. So let us suppose that the source node is as 0. So what we will do is we will do visited. Then we will go to the first unvisited neighbor. We will visit 1 from 0 to 1, then 1 from 0 to 1. Then 1 from 0 to 1, we will visit 1 from 0 to 1. 1 from 0 to 1, we will visit 2 from 0 to 2. Next we will visit 2 from 0 to 1. So we went to 1 from 0 to 1, then 2. Now we have to do the same thing for 2. For 2, 1 is 1, which is already visited. The second neighbor is 4, which is not visited. So what we will do is, we will go to 4 first. We will visit 4, which means we will print the value of 4. And we will go to the first unvisited neighbor. Now because no one else does not exist, we can come back to the old node. On the old node, this neighbor is also visited, this is also visited. Now we will visit this neighbor. So for 1, we will visit 3 from 0 to 1. And in this way we have covered the entire graph. So basically, the rule of our change is, keep going to the first unvisited neighbor. Because of that, the immediate neighbors do not exist before. The first two and three were visited together. Now the first two, the entire branch of the branch will be visited. After that, the entire branch of the three will be visited. If the third one had been a neighbor, then the next one was the fifth one. When the first two, the first two, the first two, the first two, the fourth one, the fourth one, the first two, the fourth one, the fourth one. So this is the difference between the first and the fourth one. So for the implementation of the DFS traversal, we have already seen that once we go into a branch, once we go into a direction, then we have to come back. This is basically backtracking. So we have a hint that to implement the DFS, we will use the recursion. The DFS traversal is basically a recursive traversal, which we go into a neighbor's particular direction. Then we come back, then we go into a second direction, then we come back, then we go into the third direction, then we come back. And this way, our DFS traversal works. So if we implement the DFS traversal, then we can implement the plain normal simple recursion. Or we can also use an explicit stack. Now generally, the majority of the DFS implementation will be using recursion, which in my opinion is a much simpler implementation as compared to using an explicit stack. So we will also use the recursion. Now how do we write the code for DFS? For the code for DFS, we create a function. Let us call this function DFS. The first thing we have to do is, we have our source node. We have to use the source node as our U node. So we have to use the U and V node as the nodes that are in the middle of the edge. So we have to use the source node as our U node. And also, we are also going to get our vector of Boolean values visited. We have our visited B, which we will mark all our visited values. So for this graph, we will see the visited values that we have visited. So for this graph, we will see the visited values that we have visited. So as we have a source node, we can print it first and then we can mark it as visited. So we will simply set the source node as our own. And then we will mark the visited of U as true. Now we will see the next step, that our source node is as much as the neighbors. Like the neighbors of U, who are the neighbors of the neighbors, will be the list of U. We can run a loop for V in L of U. If any neighbor is not visited, if visited of V is false, then we will first visit the unvisited neighbor. So for that neighbor, we will call DFS. Next time, the source node will be V. So just to specify this is our U and this is our V. This is basically the source node and this is basically the destination. So the destination of edge will be the source for the next time. And we will mark the visited with our own. So this is the if statement, this is the for loop and this is the DFS code. So this is the code of DFS. If we look at its dry run, let us suppose we have started with zero as our U node. The value of our U is equal to zero. Here we are going to print our output. So this is basically our output window. We started with zero. So we will print zero and then we are going to market as visited. So we have visited zero. So let us mark the true here. Then we will check the neighbors of zero. We have visited zero. This first neighbor unvisited is equal to one. So the loop of zero is on the neighbors. So we have placed one on the next call. So the next one is on the first one. Then we will mark the visited first one. Then we will print one. Then we will check the neighbors of one. So one is zero. So the second neighbor is two. So the next one is two. So the next one is two. To do two, we placed two calls. We will print two. So the next two is two. And next we are going to analyze two's neighbor. So two is one who has already visited. The second neighbor is four who are unvisited. So the next call we will place is four. We will go to four. We will print four. We will visit them again. So we will print four. We will visit four here. And we have marked it as visited. Now no other neighbor who does not exist here who is unvisited. So we will go back and track. We will come back to track four. We will come back to track four. There is no unvisited neighbor. We will come back to track four. Now when we come to track four, one neighbor is unvisited. That is three. Next call will be three. If we call three, we will print three. We will visit three. And this is also visited. Now we will come back to track four. We will come back to track four. And we will go back to the main function. So we have traversed all the graphs. And this is the traversal sequence. The DFS sequence that we have gotten. And in this way, we perform our DFS traversal. Now let us convert this pseudo code into C++ code. For C++ code, we basically need to write a DFS function. Which we can traversal in DFS. So let us write this function. Now the DFS function which is going to be returned type, that will be void. We know that in DFS, we are expecting our source node U. And we are also expecting this vector of Boolean values, which is called visited. Which is called visited. Which is called already false values. We have initialized it. We want to see out the first value in DFS with some space. And after that, we want to mark our source as visited. So let us try to mark this. After that, we will run all the neighbors. So integer V in list of U. We will check first if the neighbor is unvisited. So visited of V value is false. So first, we will visit V in DFS with our neighbor V. And we will also pass visited. So this is the simple code of this method. Recursive code is within our DFS. Now the problem in this code is that we need to implement this code to visit source node and visited. And this is the thing which we do not want to create in main function. So what we will do is, the code logic of DFS is written within a helper function. So instead of calling this function DFS, we are going to call this DFS helper. And we will make DFS function from different types. There are no parameters within which we will define the source node. That is going to be zero. And with that, we will initialize a vector of Boolean values. And we will call this visited with false values. And we will call DFS helper for our source node along with visited vector. So whenever we call this main function, we will call this DFS. This function will call. Zero will be our source node, visited vector will pass. And this DFS helper function will be the core logic of the core logic. We will invoke it. Let us save the code and run it. So our output is not exactly the same. And let us check the graph once. In our graph, we should get edge from zero to one. Correct. We should get edge from zero to one. We should get edge from zero to one. We should get edge from zero to two. So the edge from zero to two is not existing in our graph. We have created an extra. So we are going to remove this edge. This is the graph. We have tried both the DFS and DFS. So first we will implement the DFS output. So for DFS, this is the output that we have gotten. Let us also do Cout end of line here. So for DFS, we have the output that is this output which is 0,1,2,4 and 3. In fact, here let us see out DFS. And in similar way, we will print the output of our BFS. Let's save this and run. So first we have the DFS output which is 0,1,2,4 and 3. In BFS, it is 0,1,2,3 and 4. So there is a difference in both the outputs. And in this way, our DFS and BFS traversals work. Now if we talk about the time complexity of DFS traversals, then what we have done here is that we are doing all the Nebars in B-Core logic. For each one of the vertexes, we are doing all the Nebars. So whenever we put all the Nebars in every vertex, the time complexity is same for the graph which is big of V plus E. So BFS and DFS traversals are the same time complexity. But depending upon the situation, in any case, we will first of all have to visit our immediate neighbors. So in that case, we will pick up BFS traversals. In any case, we will pick up DFS traversals. Now just like I suggested for BFS traversals, I have to drive on three examples. And we also have to practice writing the code and also check if the answer of our dry run and the answer of our code are same or not. Now another extra thing which I wanted to share with you regarding BFS and DFS. Basically, now just like we have implemented the DFS, we have assumed that the entire graph is connected. But this can also be done by a disconnected graph in this graph. Which has a lot of components. For example, the graph in which we have connected with 1, 1 is connected with 2, 2 is connected with 3 and 4 here in different. In fact, this connection does not exist, if 3 and 4 are connected alone, then in this way, the graph in which we have two different connections, or three different connections exist, we will perform DFS and BFS. So our code is the same, but whenever we have our graph in this way, then we have to pick multiple source points for DFS or for BFS traversals. For example, if we have let's suppose, three different components exist. So first, we will pick our source as zero. If we pick zero, then this whole component will be visited. After that, we will pick our source as three. Then this whole component will be visited. And next time we pick our source as four. So the more we have vertices, the more vertices we do not have, the more we pick our single source. We pick all those next time sources, we implement our BFS and DFS. What that means is, if we have our DSE equation, then we can also disconnect our graph. So in this case, we have to call the DFS code to simply call the DFS helper. We will check all the vertices in the loop. From V is equal to zero to V less than V plus this. We will check all the vertices. Whatever the vertices will not be visited. In fact, in this V, we call it i. Whatever the vertices will not be visited. For the DFS helper, we will pass it as the source. So that will be the source for us. And from this way, we have multiple starting points to perform different components on DFS or BFS. So this is a simple change that we can do to our code. Now, this is not going to work for us. But in the future, in the lectures, we will see all the disconnected graphs. From this way, we are going to do our DFS implementation. But for the sake of practice and for the sake of dry runs, we need to assume that our graph is connected completely. And for that, we need to dry run the code. It is the same code. So we can do the same DFS and BFS code. So I hope that from today's lecture, I will explain in detail in detail that we apply the DFS traversal in the graph. If you have successfully completed today's lecture, then you can mark it and is down in the comments. This is also shared by your progress with me on Twitter, in the description box. Today, we will have a more detailed lecture on keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 11.0,
+            "text": " Hi everyone and welcome to the complete DSC series and in today's lecture we will study the DFS traversal code in detail."
+        },
+        {
+            "start": 11.0,
+            "end": 16.0,
+            "text": " From this we will study the graph in the graph on BF-stroversal."
+        },
+        {
+            "start": 16.0,
+            "end": 23.0,
+            "text": " In today's lecture we will explore the graph DFS traversal algorithm, dry run code and time space complexity."
+        },
+        {
+            "start": 23.0,
+            "end": 28.0,
+            "text": " Next traversal which we will study is depth for search, DFS-stroversal."
+        },
+        {
+            "start": 28.0,
+            "end": 31.0,
+            "text": " Now DFS traversal is different from BF-stroversal."
+        },
+        {
+            "start": 31.0,
+            "end": 41.0,
+            "text": " DFS traversal rule says keep going to first unvisited neighbor."
+        },
+        {
+            "start": 41.0,
+            "end": 47.0,
+            "text": " BF-stroversal says that before all this, the immediate unvisited neighbor has to visit them."
+        },
+        {
+            "start": 47.0,
+            "end": 52.0,
+            "text": " But DFS traversal says that whatever unvisited neighbor comes, it has to visit them."
+        },
+        {
+            "start": 52.0,
+            "end": 55.0,
+            "text": " It is not necessary that it is our immediate neighbor."
+        },
+        {
+            "start": 55.0,
+            "end": 63.0,
+            "text": " So we already know that BF-stroversal is between 0, 1, 2, 3 and 4."
+        },
+        {
+            "start": 63.0,
+            "end": 69.0,
+            "text": " So let us suppose that the source node is as 0."
+        },
+        {
+            "start": 69.0,
+            "end": 72.0,
+            "text": " So what we will do is we will do visited."
+        },
+        {
+            "start": 72.0,
+            "end": 75.0,
+            "text": " Then we will go to the first unvisited neighbor."
+        },
+        {
+            "start": 76.0,
+            "end": 82.0,
+            "text": " We will visit 1 from 0 to 1, then 1 from 0 to 1."
+        },
+        {
+            "start": 82.0,
+            "end": 85.0,
+            "text": " Then 1 from 0 to 1, we will visit 1 from 0 to 1."
+        },
+        {
+            "start": 85.0,
+            "end": 90.0,
+            "text": " 1 from 0 to 1, we will visit 2 from 0 to 2."
+        },
+        {
+            "start": 90.0,
+            "end": 93.0,
+            "text": " Next we will visit 2 from 0 to 1."
+        },
+        {
+            "start": 93.0,
+            "end": 98.0,
+            "text": " So we went to 1 from 0 to 1, then 2."
+        },
+        {
+            "start": 98.0,
+            "end": 100.0,
+            "text": " Now we have to do the same thing for 2."
+        },
+        {
+            "start": 101.0,
+            "end": 104.0,
+            "text": " For 2, 1 is 1, which is already visited."
+        },
+        {
+            "start": 104.0,
+            "end": 107.0,
+            "text": " The second neighbor is 4, which is not visited."
+        },
+        {
+            "start": 107.0,
+            "end": 109.0,
+            "text": " So what we will do is, we will go to 4 first."
+        },
+        {
+            "start": 109.0,
+            "end": 112.0,
+            "text": " We will visit 4, which means we will print the value of 4."
+        },
+        {
+            "start": 112.0,
+            "end": 115.0,
+            "text": " And we will go to the first unvisited neighbor."
+        },
+        {
+            "start": 115.0,
+            "end": 119.0,
+            "text": " Now because no one else does not exist, we can come back to the old node."
+        },
+        {
+            "start": 119.0,
+            "end": 122.0,
+            "text": " On the old node, this neighbor is also visited, this is also visited."
+        },
+        {
+            "start": 122.0,
+            "end": 124.0,
+            "text": " Now we will visit this neighbor."
+        },
+        {
+            "start": 124.0,
+            "end": 127.0,
+            "text": " So for 1, we will visit 3 from 0 to 1."
+        },
+        {
+            "start": 127.0,
+            "end": 129.0,
+            "text": " And in this way we have covered the entire graph."
+        },
+        {
+            "start": 129.0,
+            "end": 131.0,
+            "text": " So basically, the rule of our change is,"
+        },
+        {
+            "start": 131.0,
+            "end": 134.0,
+            "text": " keep going to the first unvisited neighbor."
+        },
+        {
+            "start": 134.0,
+            "end": 137.0,
+            "text": " Because of that, the immediate neighbors do not exist before."
+        },
+        {
+            "start": 137.0,
+            "end": 139.0,
+            "text": " The first two and three were visited together."
+        },
+        {
+            "start": 139.0,
+            "end": 142.0,
+            "text": " Now the first two, the entire branch of the branch will be visited."
+        },
+        {
+            "start": 142.0,
+            "end": 144.0,
+            "text": " After that, the entire branch of the three will be visited."
+        },
+        {
+            "start": 144.0,
+            "end": 149.0,
+            "text": " If the third one had been a neighbor, then the next one was the fifth one."
+        },
+        {
+            "start": 149.0,
+            "end": 155.0,
+            "text": " When the first two, the first two, the first two, the first two, the fourth one, the fourth one, the first two, the fourth one, the fourth one."
+        },
+        {
+            "start": 155.0,
+            "end": 158.0,
+            "text": " So this is the difference between the first and the fourth one."
+        },
+        {
+            "start": 158.0,
+            "end": 163.0,
+            "text": " So for the implementation of the DFS traversal, we have already seen that once we go into a branch,"
+        },
+        {
+            "start": 163.0,
+            "end": 167.0,
+            "text": " once we go into a direction, then we have to come back."
+        },
+        {
+            "start": 167.0,
+            "end": 169.0,
+            "text": " This is basically backtracking."
+        },
+        {
+            "start": 169.0,
+            "end": 173.0,
+            "text": " So we have a hint that to implement the DFS, we will use the recursion."
+        },
+        {
+            "start": 173.0,
+            "end": 177.0,
+            "text": " The DFS traversal is basically a recursive traversal,"
+        },
+        {
+            "start": 177.0,
+            "end": 180.0,
+            "text": " which we go into a neighbor's particular direction."
+        },
+        {
+            "start": 180.0,
+            "end": 185.0,
+            "text": " Then we come back, then we go into a second direction, then we come back, then we go into the third direction, then we come back."
+        },
+        {
+            "start": 185.0,
+            "end": 188.0,
+            "text": " And this way, our DFS traversal works."
+        },
+        {
+            "start": 188.0,
+            "end": 194.0,
+            "text": " So if we implement the DFS traversal, then we can implement the plain normal simple recursion."
+        },
+        {
+            "start": 194.0,
+            "end": 196.0,
+            "text": " Or we can also use an explicit stack."
+        },
+        {
+            "start": 196.0,
+            "end": 201.0,
+            "text": " Now generally, the majority of the DFS implementation will be using recursion,"
+        },
+        {
+            "start": 201.0,
+            "end": 205.0,
+            "text": " which in my opinion is a much simpler implementation as compared to using an explicit stack."
+        },
+        {
+            "start": 205.0,
+            "end": 208.0,
+            "text": " So we will also use the recursion."
+        },
+        {
+            "start": 208.0,
+            "end": 210.0,
+            "text": " Now how do we write the code for DFS?"
+        },
+        {
+            "start": 210.0,
+            "end": 213.0,
+            "text": " For the code for DFS, we create a function."
+        },
+        {
+            "start": 213.0,
+            "end": 215.0,
+            "text": " Let us call this function DFS."
+        },
+        {
+            "start": 215.0,
+            "end": 218.0,
+            "text": " The first thing we have to do is, we have our source node."
+        },
+        {
+            "start": 218.0,
+            "end": 221.0,
+            "text": " We have to use the source node as our U node."
+        },
+        {
+            "start": 221.0,
+            "end": 225.0,
+            "text": " So we have to use the U and V node as the nodes that are in the middle of the edge."
+        },
+        {
+            "start": 225.0,
+            "end": 227.0,
+            "text": " So we have to use the source node as our U node."
+        },
+        {
+            "start": 227.0,
+            "end": 233.0,
+            "text": " And also, we are also going to get our vector of Boolean values visited."
+        },
+        {
+            "start": 233.0,
+            "end": 238.0,
+            "text": " We have our visited B, which we will mark all our visited values."
+        },
+        {
+            "start": 238.0,
+            "end": 241.0,
+            "text": " So for this graph, we will see the visited values that we have visited."
+        },
+        {
+            "start": 241.0,
+            "end": 248.0,
+            "text": " So for this graph, we will see the visited values that we have visited."
+        },
+        {
+            "start": 248.0,
+            "end": 253.0,
+            "text": " So as we have a source node, we can print it first and then we can mark it as visited."
+        },
+        {
+            "start": 253.0,
+            "end": 258.0,
+            "text": " So we will simply set the source node as our own."
+        },
+        {
+            "start": 258.0,
+            "end": 262.0,
+            "text": " And then we will mark the visited of U as true."
+        },
+        {
+            "start": 262.0,
+            "end": 266.0,
+            "text": " Now we will see the next step, that our source node is as much as the neighbors."
+        },
+        {
+            "start": 266.0,
+            "end": 270.0,
+            "text": " Like the neighbors of U, who are the neighbors of the neighbors, will be the list of U."
+        },
+        {
+            "start": 270.0,
+            "end": 274.0,
+            "text": " We can run a loop for V in L of U."
+        },
+        {
+            "start": 274.0,
+            "end": 279.0,
+            "text": " If any neighbor is not visited, if visited of V is false,"
+        },
+        {
+            "start": 279.0,
+            "end": 283.0,
+            "text": " then we will first visit the unvisited neighbor."
+        },
+        {
+            "start": 283.0,
+            "end": 286.0,
+            "text": " So for that neighbor, we will call DFS."
+        },
+        {
+            "start": 286.0,
+            "end": 288.0,
+            "text": " Next time, the source node will be V."
+        },
+        {
+            "start": 288.0,
+            "end": 292.0,
+            "text": " So just to specify this is our U and this is our V."
+        },
+        {
+            "start": 292.0,
+            "end": 295.0,
+            "text": " This is basically the source node and this is basically the destination."
+        },
+        {
+            "start": 295.0,
+            "end": 299.0,
+            "text": " So the destination of edge will be the source for the next time."
+        },
+        {
+            "start": 299.0,
+            "end": 302.0,
+            "text": " And we will mark the visited with our own."
+        },
+        {
+            "start": 302.0,
+            "end": 310.0,
+            "text": " So this is the if statement, this is the for loop and this is the DFS code."
+        },
+        {
+            "start": 310.0,
+            "end": 312.0,
+            "text": " So this is the code of DFS."
+        },
+        {
+            "start": 312.0,
+            "end": 317.0,
+            "text": " If we look at its dry run, let us suppose we have started with zero as our U node."
+        },
+        {
+            "start": 317.0,
+            "end": 320.0,
+            "text": " The value of our U is equal to zero."
+        },
+        {
+            "start": 320.0,
+            "end": 323.0,
+            "text": " Here we are going to print our output."
+        },
+        {
+            "start": 323.0,
+            "end": 325.0,
+            "text": " So this is basically our output window."
+        },
+        {
+            "start": 325.0,
+            "end": 327.0,
+            "text": " We started with zero."
+        },
+        {
+            "start": 327.0,
+            "end": 331.0,
+            "text": " So we will print zero and then we are going to market as visited."
+        },
+        {
+            "start": 331.0,
+            "end": 333.0,
+            "text": " So we have visited zero."
+        },
+        {
+            "start": 333.0,
+            "end": 335.0,
+            "text": " So let us mark the true here."
+        },
+        {
+            "start": 335.0,
+            "end": 338.0,
+            "text": " Then we will check the neighbors of zero."
+        },
+        {
+            "start": 338.0,
+            "end": 339.0,
+            "text": " We have visited zero."
+        },
+        {
+            "start": 339.0,
+            "end": 342.0,
+            "text": " This first neighbor unvisited is equal to one."
+        },
+        {
+            "start": 342.0,
+            "end": 344.0,
+            "text": " So the loop of zero is on the neighbors."
+        },
+        {
+            "start": 344.0,
+            "end": 348.0,
+            "text": " So we have placed one on the next call."
+        },
+        {
+            "start": 348.0,
+            "end": 351.0,
+            "text": " So the next one is on the first one."
+        },
+        {
+            "start": 351.0,
+            "end": 353.0,
+            "text": " Then we will mark the visited first one."
+        },
+        {
+            "start": 353.0,
+            "end": 355.0,
+            "text": " Then we will print one."
+        },
+        {
+            "start": 355.0,
+            "end": 357.0,
+            "text": " Then we will check the neighbors of one."
+        },
+        {
+            "start": 357.0,
+            "end": 359.0,
+            "text": " So one is zero."
+        },
+        {
+            "start": 359.0,
+            "end": 361.0,
+            "text": " So the second neighbor is two."
+        },
+        {
+            "start": 361.0,
+            "end": 363.0,
+            "text": " So the next one is two."
+        },
+        {
+            "start": 363.0,
+            "end": 365.0,
+            "text": " So the next one is two."
+        },
+        {
+            "start": 365.0,
+            "end": 367.0,
+            "text": " To do two, we placed two calls."
+        },
+        {
+            "start": 367.0,
+            "end": 368.0,
+            "text": " We will print two."
+        },
+        {
+            "start": 368.0,
+            "end": 371.0,
+            "text": " So the next two is two."
+        },
+        {
+            "start": 371.0,
+            "end": 374.0,
+            "text": " And next we are going to analyze two's neighbor."
+        },
+        {
+            "start": 374.0,
+            "end": 376.0,
+            "text": " So two is one who has already visited."
+        },
+        {
+            "start": 376.0,
+            "end": 378.0,
+            "text": " The second neighbor is four who are unvisited."
+        },
+        {
+            "start": 378.0,
+            "end": 380.0,
+            "text": " So the next call we will place is four."
+        },
+        {
+            "start": 380.0,
+            "end": 381.0,
+            "text": " We will go to four."
+        },
+        {
+            "start": 381.0,
+            "end": 382.0,
+            "text": " We will print four."
+        },
+        {
+            "start": 382.0,
+            "end": 384.0,
+            "text": " We will visit them again."
+        },
+        {
+            "start": 384.0,
+            "end": 385.0,
+            "text": " So we will print four."
+        },
+        {
+            "start": 385.0,
+            "end": 387.0,
+            "text": " We will visit four here."
+        },
+        {
+            "start": 387.0,
+            "end": 389.0,
+            "text": " And we have marked it as visited."
+        },
+        {
+            "start": 389.0,
+            "end": 392.0,
+            "text": " Now no other neighbor who does not exist here who is unvisited."
+        },
+        {
+            "start": 392.0,
+            "end": 394.0,
+            "text": " So we will go back and track."
+        },
+        {
+            "start": 394.0,
+            "end": 396.0,
+            "text": " We will come back to track four."
+        },
+        {
+            "start": 396.0,
+            "end": 397.0,
+            "text": " We will come back to track four."
+        },
+        {
+            "start": 397.0,
+            "end": 399.0,
+            "text": " There is no unvisited neighbor."
+        },
+        {
+            "start": 399.0,
+            "end": 401.0,
+            "text": " We will come back to track four."
+        },
+        {
+            "start": 401.0,
+            "end": 405.0,
+            "text": " Now when we come to track four, one neighbor is unvisited."
+        },
+        {
+            "start": 405.0,
+            "end": 406.0,
+            "text": " That is three."
+        },
+        {
+            "start": 406.0,
+            "end": 407.0,
+            "text": " Next call will be three."
+        },
+        {
+            "start": 407.0,
+            "end": 409.0,
+            "text": " If we call three, we will print three."
+        },
+        {
+            "start": 409.0,
+            "end": 411.0,
+            "text": " We will visit three."
+        },
+        {
+            "start": 411.0,
+            "end": 412.0,
+            "text": " And this is also visited."
+        },
+        {
+            "start": 412.0,
+            "end": 414.0,
+            "text": " Now we will come back to track four."
+        },
+        {
+            "start": 414.0,
+            "end": 416.0,
+            "text": " We will come back to track four."
+        },
+        {
+            "start": 416.0,
+            "end": 418.0,
+            "text": " And we will go back to the main function."
+        },
+        {
+            "start": 418.0,
+            "end": 420.0,
+            "text": " So we have traversed all the graphs."
+        },
+        {
+            "start": 420.0,
+            "end": 422.0,
+            "text": " And this is the traversal sequence."
+        },
+        {
+            "start": 422.0,
+            "end": 424.0,
+            "text": " The DFS sequence that we have gotten."
+        },
+        {
+            "start": 424.0,
+            "end": 427.0,
+            "text": " And in this way, we perform our DFS traversal."
+        },
+        {
+            "start": 428.0,
+            "end": 430.0,
+            "text": " Now let us convert this pseudo code into C++ code."
+        },
+        {
+            "start": 430.0,
+            "end": 434.0,
+            "text": " For C++ code, we basically need to write a DFS function."
+        },
+        {
+            "start": 434.0,
+            "end": 437.0,
+            "text": " Which we can traversal in DFS."
+        },
+        {
+            "start": 437.0,
+            "end": 439.0,
+            "text": " So let us write this function."
+        },
+        {
+            "start": 439.0,
+            "end": 442.0,
+            "text": " Now the DFS function which is going to be returned type, that will be void."
+        },
+        {
+            "start": 442.0,
+            "end": 446.0,
+            "text": " We know that in DFS, we are expecting our source node U."
+        },
+        {
+            "start": 446.0,
+            "end": 451.0,
+            "text": " And we are also expecting this vector of Boolean values, which is called visited."
+        },
+        {
+            "start": 451.0,
+            "end": 452.0,
+            "text": " Which is called visited."
+        },
+        {
+            "start": 452.0,
+            "end": 454.0,
+            "text": " Which is called already false values."
+        },
+        {
+            "start": 454.0,
+            "end": 455.0,
+            "text": " We have initialized it."
+        },
+        {
+            "start": 455.0,
+            "end": 461.0,
+            "text": " We want to see out the first value in DFS with some space."
+        },
+        {
+            "start": 461.0,
+            "end": 465.0,
+            "text": " And after that, we want to mark our source as visited."
+        },
+        {
+            "start": 465.0,
+            "end": 467.0,
+            "text": " So let us try to mark this."
+        },
+        {
+            "start": 467.0,
+            "end": 470.0,
+            "text": " After that, we will run all the neighbors."
+        },
+        {
+            "start": 470.0,
+            "end": 474.0,
+            "text": " So integer V in list of U."
+        },
+        {
+            "start": 474.0,
+            "end": 478.0,
+            "text": " We will check first if the neighbor is unvisited."
+        },
+        {
+            "start": 478.0,
+            "end": 481.0,
+            "text": " So visited of V value is false."
+        },
+        {
+            "start": 481.0,
+            "end": 485.0,
+            "text": " So first, we will visit V in DFS with our neighbor V."
+        },
+        {
+            "start": 485.0,
+            "end": 487.0,
+            "text": " And we will also pass visited."
+        },
+        {
+            "start": 487.0,
+            "end": 489.0,
+            "text": " So this is the simple code of this method."
+        },
+        {
+            "start": 489.0,
+            "end": 491.0,
+            "text": " Recursive code is within our DFS."
+        },
+        {
+            "start": 491.0,
+            "end": 497.0,
+            "text": " Now the problem in this code is that we need to implement this code to visit source node and visited."
+        },
+        {
+            "start": 497.0,
+            "end": 501.0,
+            "text": " And this is the thing which we do not want to create in main function."
+        },
+        {
+            "start": 501.0,
+            "end": 506.0,
+            "text": " So what we will do is, the code logic of DFS is written within a helper function."
+        },
+        {
+            "start": 506.0,
+            "end": 510.0,
+            "text": " So instead of calling this function DFS, we are going to call this DFS helper."
+        },
+        {
+            "start": 510.0,
+            "end": 513.0,
+            "text": " And we will make DFS function from different types."
+        },
+        {
+            "start": 513.0,
+            "end": 519.0,
+            "text": " There are no parameters within which we will define the source node."
+        },
+        {
+            "start": 519.0,
+            "end": 521.0,
+            "text": " That is going to be zero."
+        },
+        {
+            "start": 521.0,
+            "end": 525.0,
+            "text": " And with that, we will initialize a vector of Boolean values."
+        },
+        {
+            "start": 525.0,
+            "end": 530.0,
+            "text": " And we will call this visited with false values."
+        },
+        {
+            "start": 530.0,
+            "end": 537.0,
+            "text": " And we will call DFS helper for our source node along with visited vector."
+        },
+        {
+            "start": 538.0,
+            "end": 542.0,
+            "text": " So whenever we call this main function, we will call this DFS."
+        },
+        {
+            "start": 542.0,
+            "end": 544.0,
+            "text": " This function will call."
+        },
+        {
+            "start": 544.0,
+            "end": 547.0,
+            "text": " Zero will be our source node, visited vector will pass."
+        },
+        {
+            "start": 547.0,
+            "end": 550.0,
+            "text": " And this DFS helper function will be the core logic of the core logic."
+        },
+        {
+            "start": 550.0,
+            "end": 551.0,
+            "text": " We will invoke it."
+        },
+        {
+            "start": 551.0,
+            "end": 553.0,
+            "text": " Let us save the code and run it."
+        },
+        {
+            "start": 553.0,
+            "end": 556.0,
+            "text": " So our output is not exactly the same."
+        },
+        {
+            "start": 556.0,
+            "end": 559.0,
+            "text": " And let us check the graph once."
+        },
+        {
+            "start": 559.0,
+            "end": 562.0,
+            "text": " In our graph, we should get edge from zero to one."
+        },
+        {
+            "start": 562.0,
+            "end": 563.0,
+            "text": " Correct."
+        },
+        {
+            "start": 563.0,
+            "end": 566.0,
+            "text": " We should get edge from zero to one."
+        },
+        {
+            "start": 566.0,
+            "end": 569.0,
+            "text": " We should get edge from zero to one."
+        },
+        {
+            "start": 569.0,
+            "end": 571.0,
+            "text": " We should get edge from zero to two."
+        },
+        {
+            "start": 571.0,
+            "end": 574.0,
+            "text": " So the edge from zero to two is not existing in our graph."
+        },
+        {
+            "start": 574.0,
+            "end": 576.0,
+            "text": " We have created an extra."
+        },
+        {
+            "start": 576.0,
+            "end": 578.0,
+            "text": " So we are going to remove this edge."
+        },
+        {
+            "start": 578.0,
+            "end": 580.0,
+            "text": " This is the graph."
+        },
+        {
+            "start": 580.0,
+            "end": 583.0,
+            "text": " We have tried both the DFS and DFS."
+        },
+        {
+            "start": 583.0,
+            "end": 588.0,
+            "text": " So first we will implement the DFS output."
+        },
+        {
+            "start": 588.0,
+            "end": 591.0,
+            "text": " So for DFS, this is the output that we have gotten."
+        },
+        {
+            "start": 591.0,
+            "end": 595.0,
+            "text": " Let us also do Cout end of line here."
+        },
+        {
+            "start": 597.0,
+            "end": 603.0,
+            "text": " So for DFS, we have the output that is this output which is 0,1,2,4 and 3."
+        },
+        {
+            "start": 603.0,
+            "end": 609.0,
+            "text": " In fact, here let us see out DFS."
+        },
+        {
+            "start": 609.0,
+            "end": 616.0,
+            "text": " And in similar way, we will print the output of our BFS."
+        },
+        {
+            "start": 617.0,
+            "end": 619.0,
+            "text": " Let's save this and run."
+        },
+        {
+            "start": 619.0,
+            "end": 623.0,
+            "text": " So first we have the DFS output which is 0,1,2,4 and 3."
+        },
+        {
+            "start": 623.0,
+            "end": 626.0,
+            "text": " In BFS, it is 0,1,2,3 and 4."
+        },
+        {
+            "start": 626.0,
+            "end": 628.0,
+            "text": " So there is a difference in both the outputs."
+        },
+        {
+            "start": 628.0,
+            "end": 631.0,
+            "text": " And in this way, our DFS and BFS traversals work."
+        },
+        {
+            "start": 631.0,
+            "end": 634.0,
+            "text": " Now if we talk about the time complexity of DFS traversals,"
+        },
+        {
+            "start": 634.0,
+            "end": 637.0,
+            "text": " then what we have done here is that we are doing all the Nebars in B-Core logic."
+        },
+        {
+            "start": 637.0,
+            "end": 640.0,
+            "text": " For each one of the vertexes, we are doing all the Nebars."
+        },
+        {
+            "start": 640.0,
+            "end": 644.0,
+            "text": " So whenever we put all the Nebars in every vertex,"
+        },
+        {
+            "start": 644.0,
+            "end": 648.0,
+            "text": " the time complexity is same for the graph which is big of V plus E."
+        },
+        {
+            "start": 648.0,
+            "end": 652.0,
+            "text": " So BFS and DFS traversals are the same time complexity."
+        },
+        {
+            "start": 652.0,
+            "end": 654.0,
+            "text": " But depending upon the situation, in any case,"
+        },
+        {
+            "start": 654.0,
+            "end": 657.0,
+            "text": " we will first of all have to visit our immediate neighbors."
+        },
+        {
+            "start": 657.0,
+            "end": 659.0,
+            "text": " So in that case, we will pick up BFS traversals."
+        },
+        {
+            "start": 659.0,
+            "end": 663.0,
+            "text": " In any case, we will pick up DFS traversals."
+        },
+        {
+            "start": 663.0,
+            "end": 665.0,
+            "text": " Now just like I suggested for BFS traversals,"
+        },
+        {
+            "start": 665.0,
+            "end": 669.0,
+            "text": " I have to drive on three examples."
+        },
+        {
+            "start": 669.0,
+            "end": 673.0,
+            "text": " And we also have to practice writing the code and also check if the answer of our dry run"
+        },
+        {
+            "start": 673.0,
+            "end": 675.0,
+            "text": " and the answer of our code are same or not."
+        },
+        {
+            "start": 675.0,
+            "end": 680.0,
+            "text": " Now another extra thing which I wanted to share with you regarding BFS and DFS."
+        },
+        {
+            "start": 680.0,
+            "end": 683.0,
+            "text": " Basically, now just like we have implemented the DFS,"
+        },
+        {
+            "start": 683.0,
+            "end": 686.0,
+            "text": " we have assumed that the entire graph is connected."
+        },
+        {
+            "start": 686.0,
+            "end": 690.0,
+            "text": " But this can also be done by a disconnected graph in this graph."
+        },
+        {
+            "start": 690.0,
+            "end": 692.0,
+            "text": " Which has a lot of components."
+        },
+        {
+            "start": 692.0,
+            "end": 695.0,
+            "text": " For example, the graph in which we have connected with 1,"
+        },
+        {
+            "start": 695.0,
+            "end": 699.0,
+            "text": " 1 is connected with 2, 2 is connected with 3 and 4 here in different."
+        },
+        {
+            "start": 700.0,
+            "end": 702.0,
+            "text": " In fact, this connection does not exist,"
+        },
+        {
+            "start": 702.0,
+            "end": 704.0,
+            "text": " if 3 and 4 are connected alone,"
+        },
+        {
+            "start": 704.0,
+            "end": 707.0,
+            "text": " then in this way, the graph in which we have two different connections,"
+        },
+        {
+            "start": 707.0,
+            "end": 709.0,
+            "text": " or three different connections exist,"
+        },
+        {
+            "start": 709.0,
+            "end": 712.0,
+            "text": " we will perform DFS and BFS."
+        },
+        {
+            "start": 712.0,
+            "end": 714.0,
+            "text": " So our code is the same,"
+        },
+        {
+            "start": 714.0,
+            "end": 716.0,
+            "text": " but whenever we have our graph in this way,"
+        },
+        {
+            "start": 716.0,
+            "end": 721.0,
+            "text": " then we have to pick multiple source points for DFS or for BFS traversals."
+        },
+        {
+            "start": 721.0,
+            "end": 724.0,
+            "text": " For example, if we have let's suppose,"
+        },
+        {
+            "start": 724.0,
+            "end": 726.0,
+            "text": " three different components exist."
+        },
+        {
+            "start": 726.0,
+            "end": 730.0,
+            "text": " So first, we will pick our source as zero."
+        },
+        {
+            "start": 730.0,
+            "end": 733.0,
+            "text": " If we pick zero, then this whole component will be visited."
+        },
+        {
+            "start": 733.0,
+            "end": 736.0,
+            "text": " After that, we will pick our source as three."
+        },
+        {
+            "start": 736.0,
+            "end": 738.0,
+            "text": " Then this whole component will be visited."
+        },
+        {
+            "start": 738.0,
+            "end": 740.0,
+            "text": " And next time we pick our source as four."
+        },
+        {
+            "start": 740.0,
+            "end": 742.0,
+            "text": " So the more we have vertices,"
+        },
+        {
+            "start": 742.0,
+            "end": 744.0,
+            "text": " the more vertices we do not have,"
+        },
+        {
+            "start": 744.0,
+            "end": 746.0,
+            "text": " the more we pick our single source."
+        },
+        {
+            "start": 746.0,
+            "end": 748.0,
+            "text": " We pick all those next time sources,"
+        },
+        {
+            "start": 748.0,
+            "end": 750.0,
+            "text": " we implement our BFS and DFS."
+        },
+        {
+            "start": 750.0,
+            "end": 751.0,
+            "text": " What that means is,"
+        },
+        {
+            "start": 751.0,
+            "end": 753.0,
+            "text": " if we have our DSE equation,"
+        },
+        {
+            "start": 753.0,
+            "end": 756.0,
+            "text": " then we can also disconnect our graph."
+        },
+        {
+            "start": 756.0,
+            "end": 759.0,
+            "text": " So in this case, we have to call the DFS code"
+        },
+        {
+            "start": 759.0,
+            "end": 762.0,
+            "text": " to simply call the DFS helper."
+        },
+        {
+            "start": 762.0,
+            "end": 766.0,
+            "text": " We will check all the vertices in the loop."
+        },
+        {
+            "start": 766.0,
+            "end": 770.0,
+            "text": " From V is equal to zero to V less than V plus this."
+        },
+        {
+            "start": 770.0,
+            "end": 772.0,
+            "text": " We will check all the vertices."
+        },
+        {
+            "start": 772.0,
+            "end": 776.0,
+            "text": " Whatever the vertices will not be visited."
+        },
+        {
+            "start": 776.0,
+            "end": 779.0,
+            "text": " In fact, in this V, we call it i."
+        },
+        {
+            "start": 779.0,
+            "end": 782.0,
+            "text": " Whatever the vertices will not be visited."
+        },
+        {
+            "start": 782.0,
+            "end": 784.0,
+            "text": " For the DFS helper,"
+        },
+        {
+            "start": 784.0,
+            "end": 788.0,
+            "text": " we will pass it as the source."
+        },
+        {
+            "start": 788.0,
+            "end": 790.0,
+            "text": " So that will be the source for us."
+        },
+        {
+            "start": 790.0,
+            "end": 793.0,
+            "text": " And from this way, we have multiple starting points"
+        },
+        {
+            "start": 793.0,
+            "end": 797.0,
+            "text": " to perform different components on DFS or BFS."
+        },
+        {
+            "start": 797.0,
+            "end": 800.0,
+            "text": " So this is a simple change that we can do to our code."
+        },
+        {
+            "start": 800.0,
+            "end": 802.0,
+            "text": " Now, this is not going to work for us."
+        },
+        {
+            "start": 802.0,
+            "end": 804.0,
+            "text": " But in the future, in the lectures,"
+        },
+        {
+            "start": 804.0,
+            "end": 806.0,
+            "text": " we will see all the disconnected graphs."
+        },
+        {
+            "start": 806.0,
+            "end": 809.0,
+            "text": " From this way, we are going to do our DFS implementation."
+        },
+        {
+            "start": 810.0,
+            "end": 813.0,
+            "text": " But for the sake of practice and for the sake of dry runs,"
+        },
+        {
+            "start": 813.0,
+            "end": 816.0,
+            "text": " we need to assume that our graph is connected completely."
+        },
+        {
+            "start": 816.0,
+            "end": 819.0,
+            "text": " And for that, we need to dry run the code."
+        },
+        {
+            "start": 819.0,
+            "end": 820.0,
+            "text": " It is the same code."
+        },
+        {
+            "start": 820.0,
+            "end": 825.0,
+            "text": " So we can do the same DFS and BFS code."
+        },
+        {
+            "start": 825.0,
+            "end": 827.0,
+            "text": " So I hope that from today's lecture,"
+        },
+        {
+            "start": 827.0,
+            "end": 828.0,
+            "text": " I will explain in detail in detail that"
+        },
+        {
+            "start": 828.0,
+            "end": 831.0,
+            "text": " we apply the DFS traversal in the graph."
+        },
+        {
+            "start": 831.0,
+            "end": 833.0,
+            "text": " If you have successfully completed today's lecture,"
+        },
+        {
+            "start": 833.0,
+            "end": 835.0,
+            "text": " then you can mark it and is down in the comments."
+        },
+        {
+            "start": 835.0,
+            "end": 837.0,
+            "text": " This is also shared by your progress with me on Twitter,"
+        },
+        {
+            "start": 837.0,
+            "end": 839.0,
+            "text": " in the description box."
+        },
+        {
+            "start": 839.0,
+            "end": 840.0,
+            "text": " Today, we will have a more detailed lecture on"
+        },
+        {
+            "start": 840.0,
+            "end": 842.0,
+            "text": " keep learning and keep exploring."
+        }
+    ]
+}

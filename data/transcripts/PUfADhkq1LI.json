@@ -1,0 +1,1543 @@
+{
+    "video_id": "PUfADhkq1LI",
+    "title": "Morris Inorder Traversal | DSA Series : L.94",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSS series and today we are going to cover the concept of Morris in Auditor's Voices. Now if we want to do any more concept of DSS then we will get the available list in the description box. To start with the question, we have a binary tree given and this is basically conceptual question. This is a fixed algorithm which we will try to learn in today's lecture. We will calculate the binary tree in the order traversal. Now to calculate the order traversal we have already covered the first lecture in the first lecture and that is one of the simplest approach. Basically we cover the left sub tree in order traversal and then the root and then the entire right sub tree. Which means if we talk about the tree in order traversal then first of all we have two nodes. Then we will have four, three and five. So this is going to be the in order traversal. Now we have to take out the recursion of this in order traversal but we will learn a new algorithm which is called Morris in order traversal. Which means we will use it in iterative way and use the in order traversal. And this approach is not like we are converting the recursion because we will use the stack in iteration. We are not going to use any stack. We will use a completely new algorithm which means we are going to create temporary threads inside this binary tree. Now if we consider this algorithm as core logic. So to consider core logic we need to understand a important concept. Which is the concept of in order predecessors. In order predecessors we need to know the first node in the order sequence. In short we can say IPP. For example if we take out the 3 of the IP in order predecessors then that is going to be 4. Because in order sequence we have four nodes in the first node. So 4 is going to be IP if we have three current nodes. Similarly if we take out the in order predecessors for one node then that is going to be 2 because we have two nodes in the sequence. So in this way we can take out the in order predecessors for any node. Now we are using the recursive approach because we are using recursion. So if we start with root then we go to the left sub tree. So there we have a very simple way to come back and backtrack. Because in recursion there is a backtrack automatically when we are using the return statement. So we can come back from the left sub tree. If we go to the right sub tree then we can come back. But in iteration once we move the left sub tree then we cannot come back from root. So we solve the problem in the in order traversal. Similarly if we talk about the in order traversal then we have to cover the left sub tree first and then we have to come back from root. So the in order traversal says that once we go to the left sub tree then what we do? We do the same with the left sub tree which will be our in order predecessors for the root node. We create a temporary connection of those two nodes before reversing the entire left sub tree. So that once we have the left sub tree then we can come back from root. This is a very simple way to see more examples of the draw. For example I have this tree which is in which we have these types of nodes. Then we have a 3 and we have a 4. Now if we start from root node then we can start from root node. This entire tree will be in order traversal 3, 2, 4 and 1. So here if we go to the left sub tree then we can go to the left sub tree again. So for example we have considered the left sub tree. So if we have this entire tree then we cannot come back from root. So from the left sub tree to the root we will create a temporary thread. And we will create that thread between the root and the in order predecessors of the root node. In fact the root node of this is the current node because for different nodes we will try to find out the in order predecessors. For example if this is the root and this is the in order predecessors. In order predecessors means that before we have a 4 node. So what we will do here is we are going to create a temporary thread. So that once we have visited 2, 3 and 4. Then directly from the right child we will come back from root node. And as soon as we come back from root node we will traverse all these nodes. Means we will find out the in order sequence. So after that we are going to delete this connection. So we will make temporary threads and temporary connections. So that we have to traverse all the left sub trees. Then we will come back from the iteratively to the root. So first of all we have to know that for any root if we have to remove the in order predecessors from the left sub tree. Basically if we notice the tree inside what is the in order predecessors. In order to remove the root we should have all the left sub trees. And because in the left sub tree we will also get in order. So before the left sub tree we have to have all the right sub trees. Means in the left sub tree we will have the right most node. Let me also write this down. In order predecessors basically the right most node in the left sub tree. If we are talking about the in order predecessors of root node. The root node is always in order predecessors. I am repeating it left sub tree is the right most node. Now if we look at the left sub tree in the right most node this is equal to 4. That is why 4 is the in order predecessors. Similarly if we look at the right most node in the left sub tree that is 2. So 2 is once in order predecessors. So whenever we have to remove in order predecessors for any root node then we should simply search this node. And to search this node we should have a very simple idea of what to do. If we stand on any root node then let's call this current node. So what can we do? In the beginning we can initialize the in order predecessors with the current left. We have the left sub tree in the right sub tree. So we start searching in order predecessors from here. And what we do is we simply go from the right to right to the right. And where the last right node was created this would become the IP that we are trying to find. So we basically put a loop in the simple where when we are not able to get the right in order predecessors equal to 0. So till then what we want to do? We have to update the in order predecessors to IP. And in this way we find out the in order predecessors of a node. So before understanding the whole algorithm we need to understand all the problems that are very important. Now if we look at the in order algorithm of the in order traversal, it looks something like this. We start with the current node. Let's suppose this tree is in which this is my current node. We will try to traverse the entire tree iteratively until our current node is finally null. Every time there are some basic conditions in which we have to follow. Now the first condition is that if our current node is null, for example if our current node is 2. Because the left sub tree is completely null. Which means if we follow the in order rule, the left root and right root. So if the left is null, we don't need to traverse the as such. So whenever the left node is null, we do what we do directly. We do the root towards the root. So we will do the root towards the root, we will do the current to the root. And then we will take the current to the right sub tree. So first if the condition is in the simple logic following. The other condition is that if the current is null, we will have to traverse the left sub tree. Now the left sub tree, if we have the root node here and we have to traverse the left sub tree. So we don't have to come back to the root node. So first we have to find the order predecessor to find out the order predecessor. So here our order predecessor will find out the logic of the logic. All logic, which we have covered here. And then we check for two conditions. Either here a temporary thread will already be created. Or that temporary thread will not be created. If the temporary thread is not created, which means IP's right is equal to null. Like here this is the in order predecessor, which is not pointing up right now. That means the value of its right is null. So in that case, we create a temporary thread. And then we update the current to the current left. And the opposite case is that if the thread is already created, then we have to restore it. Which is also started by binary tree. We go back to that binary tree. So we have to delete the thread. And then we traverse the current node and then we go to the current right. Now we will apply this approach to theoretical theoretical. But once we run this tree, we will do the dry run. Then it is going to be very clear. So once we try to dry run it, we started with this current node, which is the root node. Our answer is, let's suppose we will store it here. This is our answer, where our in order traverses. Let's write in order here. We are starting with current. Current is not equal to null. Current is equal to one. We will check what current is left null. No, current is left null. Which means, our else condition followed. Here first we will look for the in order predecessor. For one, its in order predecessor will be 2k equal. So let us create this pointer, which is now pointing up to 2k. Here is our in order predecessor. Now we will check, is this in order predecessor's right equal to null? Yes, its right is equal to null. So what we will do is, we will join its right from current. We will join its right from current, which means, we will create a temporary thread here. Then we will update the current to current left. So for next time, for next iteration, our current will come here to 2. And from the second, we will repeat our loop. We will check again, current is not null, it is not current null. This is the old in order predecessor. Here we have already checked. Then we will check, is the current left null? This is the current node, is the current left null? Yes, its left null. Which means, we have no left subtrees, we can print the root here. So we are going to print the current value, which is going to be 2. And then the current will be the right of the current. Now because this current's right is now our new connection, which is equal to 1. It is not equal to the null node. So we will take the current back to 1. So what happened here? We have iteratively, this new connection's reason, is the way to go back to child's root. Then we are going to repeat the process again. This time we will check, the current's left value is not current null. Which means, this condition will run. We need to find the in order predecessor. Now from the second, we will find out, this is the in order predecessor. We will check, is the in order predecessor equal to null? So no, the right is not equal to null. Which means, the thread is already created, we need to delete the thread. To delete, we will point the right of the in order predecessor's right to null. The null point will be deleted from the thread. Then we will print the current node, which is this 1 value node. So we will print the answer inside it. And then we will take the current to the current's right. So the current's right will be our 3 value node. Now we will notice, that we have 2B prints left, 1B prints left, and in this way we have used the threads to track the order of nodes. Then we will do the same thing with 3. 3 is our current node, 3 is not equal to null. What is the current's left? The null is equal to null. The null is not equal to null. So what we need to do is, find out the in order predecessor. For 3, we will find the in order predecessor, 4 equal. Then we will try to find, the right of the IP is equal to null. Yes, it is equal to null. So in that case, we will create a temporary thread. So that we can go back to the 4 to the 3. Then we will sign the current to the current's left. And now the current will come to the 4. Then from the 2nd, our entire process is going to be repeated. The current is not equal to null. The current is equal to 4. What is the current's left? Yes, the current's left. So what does it mean? We will print the current value. The current value is now 4. So we will print the in order in the 4. And we are going to update to the current's right. The current's right is now made on a backward loop. It is now made on a backward thread. So we will go back to 3. For 3, we will check it out again. The left of the 3 is null. No, no, no, no, no. So this condition will run. We will find the in order predecessor. In order predecessor turns out to be 4. This IP's right equal to null. No, IP's right is not equal to null. So in that case, we will delete the thread. So the right of the IP will be pointed to null. And then we will print the current value. So the current value will be 3. And the current will be updated to the current's right. So we are going to go to 5. Here the new current node will be 5. We will check it out for 5. If it is null, no, it is not equal to null. The current's left is equal to null. Yes, the current's left is equal to null. So in that case, we are going to print current. So we are going to print the value of 5. And we are going to go to the current's right. The current's right is obviously null node. So we will now point the null. The next loop will be the current's right is equal to null. Yes, current is equal to null. Which means that our entire in-order traversal is complete. And this is the answer that we have gotten. In order traversal, we have to complete the entire answer from the right. So we basically have to convert this entire pseudo code into actual C++ code. Now here, when we find out these in-order predecessors, Because we are using threads. So this in-order predecessors is the code of finding out these in-order predecessors. The code is going to add one more condition. And that condition is that our in-order predecessors' right is equal to current. So we have to stop when we write in-order predecessors' right. Why? Because here, we have created a temporary thread for 4 to 3. And we have created a temporary thread for 2 to 1. So when this thread already exists. And when we find in-order predecessors for 1 to 1, So we have no point in finding out where our in-order predecessors' right is equal to null. Because this backward connection exists. So in this case, we have to stop the condition of this connection. When we write in-order predecessors' right connection, That is pointing to the current node. So that is also a stopping condition for us. In-case the thread has already been created. So this whole code is inserted into this line. Let us convert this entire logic into C++ code. So the code is the function that we have to complete. In this function, we create a vector integer answer. And we return this answer to the last one. And let us create a current node, which we will initialize with the root. And we will run a loop until our current is not equal to null. Now first we have to check the current. If the left is equal to null, then directly inside the answer, we will push back the place where we are printing. We will return the value of our root. And then we are going to move to current. Right? And the else case will be that first we find the in-order predecessors. In-order predecessors can find out we can create a variable. Tree node IP. Let's initialize it with current curl left. And we will run a loop until IP curl right. Or it is not equal to null. And until IP curl right is also not equal to current. Till then we will update the in-order predecessors' right value. As we found in-order predecessors, we will check. If in-order predecessors' right is equal to null, that means we will have to create a connection. To create a connection, we will point the right of the in-order predecessors' right to the current value. And then we will update the current to the current's left. And the else case will be that the connection exists. We will point the right of the in-order to null. So this is the statement to create connection. And this is the statement to destroy or delete the connection. As the connection is deleted, we can push back the in-order node. So the current value is the same. We will push back and update the current to the current. So this is the entire logic in which our in-order predecessors' right-order predecessors' right-order. Let us make this little change. Here we should have the current value of the root value. And now run our code and submit it. So in this way, we find the in-order traversal using this algorithm. If we talk about the time complexity of this solution, we will basically reverse our T-code. Once we enter the left sub-tree, we are forming this connection. And then we are going to repeatedly go to the left sub-tree. So our immortal time complexity will be that is going to be linear, that means we will not be able to find the equal. So in the recursion, we get the same time complexity. And here, in the iterative approach, we also get the same time complexity. So I hope that we have successfully completed today's lecture. If you have done it, you can mark your 10th down in the comments. And with that, we can also share your progress with me on Twitter, which will be available in the description box. And for today, we will meet in a lecture on the till and keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 10.0,
+            "text": " Hi everyone and welcome to the complete DSS series and today we are going to cover the concept of Morris in Auditor's Voices."
+        },
+        {
+            "start": 10.0,
+            "end": 17.0,
+            "text": " Now if we want to do any more concept of DSS then we will get the available list in the description box."
+        },
+        {
+            "start": 17.0,
+            "end": 23.0,
+            "text": " To start with the question, we have a binary tree given and this is basically conceptual question."
+        },
+        {
+            "start": 23.0,
+            "end": 26.0,
+            "text": " This is a fixed algorithm which we will try to learn in today's lecture."
+        },
+        {
+            "start": 26.0,
+            "end": 30.0,
+            "text": " We will calculate the binary tree in the order traversal."
+        },
+        {
+            "start": 30.0,
+            "end": 37.0,
+            "text": " Now to calculate the order traversal we have already covered the first lecture in the first lecture and that is one of the simplest approach."
+        },
+        {
+            "start": 37.0,
+            "end": 44.0,
+            "text": " Basically we cover the left sub tree in order traversal and then the root and then the entire right sub tree."
+        },
+        {
+            "start": 44.0,
+            "end": 51.0,
+            "text": " Which means if we talk about the tree in order traversal then first of all we have two nodes."
+        },
+        {
+            "start": 51.0,
+            "end": 57.0,
+            "text": " Then we will have four, three and five. So this is going to be the in order traversal."
+        },
+        {
+            "start": 57.0,
+            "end": 64.0,
+            "text": " Now we have to take out the recursion of this in order traversal but we will learn a new algorithm which is called Morris in order traversal."
+        },
+        {
+            "start": 64.0,
+            "end": 71.0,
+            "text": " Which means we will use it in iterative way and use the in order traversal."
+        },
+        {
+            "start": 71.0,
+            "end": 76.0,
+            "text": " And this approach is not like we are converting the recursion because we will use the stack in iteration."
+        },
+        {
+            "start": 76.0,
+            "end": 86.0,
+            "text": " We are not going to use any stack. We will use a completely new algorithm which means we are going to create temporary threads inside this binary tree."
+        },
+        {
+            "start": 86.0,
+            "end": 89.0,
+            "text": " Now if we consider this algorithm as core logic."
+        },
+        {
+            "start": 89.0,
+            "end": 93.0,
+            "text": " So to consider core logic we need to understand a important concept."
+        },
+        {
+            "start": 93.0,
+            "end": 98.0,
+            "text": " Which is the concept of in order predecessors."
+        },
+        {
+            "start": 98.0,
+            "end": 104.0,
+            "text": " In order predecessors we need to know the first node in the order sequence."
+        },
+        {
+            "start": 104.0,
+            "end": 111.0,
+            "text": " In short we can say IPP. For example if we take out the 3 of the IP in order predecessors then that is going to be 4."
+        },
+        {
+            "start": 111.0,
+            "end": 119.0,
+            "text": " Because in order sequence we have four nodes in the first node. So 4 is going to be IP if we have three current nodes."
+        },
+        {
+            "start": 119.0,
+            "end": 126.0,
+            "text": " Similarly if we take out the in order predecessors for one node then that is going to be 2 because we have two nodes in the sequence."
+        },
+        {
+            "start": 126.0,
+            "end": 130.0,
+            "text": " So in this way we can take out the in order predecessors for any node."
+        },
+        {
+            "start": 130.0,
+            "end": 134.0,
+            "text": " Now we are using the recursive approach because we are using recursion."
+        },
+        {
+            "start": 134.0,
+            "end": 137.0,
+            "text": " So if we start with root then we go to the left sub tree."
+        },
+        {
+            "start": 137.0,
+            "end": 142.0,
+            "text": " So there we have a very simple way to come back and backtrack."
+        },
+        {
+            "start": 142.0,
+            "end": 147.0,
+            "text": " Because in recursion there is a backtrack automatically when we are using the return statement."
+        },
+        {
+            "start": 147.0,
+            "end": 150.0,
+            "text": " So we can come back from the left sub tree."
+        },
+        {
+            "start": 150.0,
+            "end": 153.0,
+            "text": " If we go to the right sub tree then we can come back."
+        },
+        {
+            "start": 153.0,
+            "end": 161.0,
+            "text": " But in iteration once we move the left sub tree then we cannot come back from root."
+        },
+        {
+            "start": 161.0,
+            "end": 165.0,
+            "text": " So we solve the problem in the in order traversal."
+        },
+        {
+            "start": 165.0,
+            "end": 173.0,
+            "text": " Similarly if we talk about the in order traversal then we have to cover the left sub tree first and then we have to come back from root."
+        },
+        {
+            "start": 173.0,
+            "end": 179.0,
+            "text": " So the in order traversal says that once we go to the left sub tree then what we do?"
+        },
+        {
+            "start": 179.0,
+            "end": 185.0,
+            "text": " We do the same with the left sub tree which will be our in order predecessors for the root node."
+        },
+        {
+            "start": 185.0,
+            "end": 191.0,
+            "text": " We create a temporary connection of those two nodes before reversing the entire left sub tree."
+        },
+        {
+            "start": 191.0,
+            "end": 197.0,
+            "text": " So that once we have the left sub tree then we can come back from root."
+        },
+        {
+            "start": 197.0,
+            "end": 201.0,
+            "text": " This is a very simple way to see more examples of the draw."
+        },
+        {
+            "start": 201.0,
+            "end": 205.0,
+            "text": " For example I have this tree which is in which we have these types of nodes."
+        },
+        {
+            "start": 205.0,
+            "end": 210.0,
+            "text": " Then we have a 3 and we have a 4."
+        },
+        {
+            "start": 210.0,
+            "end": 213.0,
+            "text": " Now if we start from root node then we can start from root node."
+        },
+        {
+            "start": 213.0,
+            "end": 218.0,
+            "text": " This entire tree will be in order traversal 3, 2, 4 and 1."
+        },
+        {
+            "start": 218.0,
+            "end": 225.0,
+            "text": " So here if we go to the left sub tree then we can go to the left sub tree again."
+        },
+        {
+            "start": 225.0,
+            "end": 228.0,
+            "text": " So for example we have considered the left sub tree."
+        },
+        {
+            "start": 228.0,
+            "end": 234.0,
+            "text": " So if we have this entire tree then we cannot come back from root."
+        },
+        {
+            "start": 234.0,
+            "end": 239.0,
+            "text": " So from the left sub tree to the root we will create a temporary thread."
+        },
+        {
+            "start": 239.0,
+            "end": 247.0,
+            "text": " And we will create that thread between the root and the in order predecessors of the root node."
+        },
+        {
+            "start": 247.0,
+            "end": 254.0,
+            "text": " In fact the root node of this is the current node because for different nodes we will try to find out the in order predecessors."
+        },
+        {
+            "start": 254.0,
+            "end": 259.0,
+            "text": " For example if this is the root and this is the in order predecessors."
+        },
+        {
+            "start": 259.0,
+            "end": 262.0,
+            "text": " In order predecessors means that before we have a 4 node."
+        },
+        {
+            "start": 262.0,
+            "end": 267.0,
+            "text": " So what we will do here is we are going to create a temporary thread."
+        },
+        {
+            "start": 267.0,
+            "end": 270.0,
+            "text": " So that once we have visited 2, 3 and 4."
+        },
+        {
+            "start": 270.0,
+            "end": 276.0,
+            "text": " Then directly from the right child we will come back from root node."
+        },
+        {
+            "start": 276.0,
+            "end": 280.0,
+            "text": " And as soon as we come back from root node we will traverse all these nodes."
+        },
+        {
+            "start": 280.0,
+            "end": 283.0,
+            "text": " Means we will find out the in order sequence."
+        },
+        {
+            "start": 283.0,
+            "end": 285.0,
+            "text": " So after that we are going to delete this connection."
+        },
+        {
+            "start": 285.0,
+            "end": 289.0,
+            "text": " So we will make temporary threads and temporary connections."
+        },
+        {
+            "start": 289.0,
+            "end": 292.0,
+            "text": " So that we have to traverse all the left sub trees."
+        },
+        {
+            "start": 292.0,
+            "end": 296.0,
+            "text": " Then we will come back from the iteratively to the root."
+        },
+        {
+            "start": 296.0,
+            "end": 306.0,
+            "text": " So first of all we have to know that for any root if we have to remove the in order predecessors from the left sub tree."
+        },
+        {
+            "start": 306.0,
+            "end": 310.0,
+            "text": " Basically if we notice the tree inside what is the in order predecessors."
+        },
+        {
+            "start": 310.0,
+            "end": 314.0,
+            "text": " In order to remove the root we should have all the left sub trees."
+        },
+        {
+            "start": 314.0,
+            "end": 317.0,
+            "text": " And because in the left sub tree we will also get in order."
+        },
+        {
+            "start": 317.0,
+            "end": 323.0,
+            "text": " So before the left sub tree we have to have all the right sub trees."
+        },
+        {
+            "start": 323.0,
+            "end": 328.0,
+            "text": " Means in the left sub tree we will have the right most node."
+        },
+        {
+            "start": 328.0,
+            "end": 330.0,
+            "text": " Let me also write this down."
+        },
+        {
+            "start": 330.0,
+            "end": 341.0,
+            "text": " In order predecessors basically the right most node in the left sub tree."
+        },
+        {
+            "start": 342.0,
+            "end": 345.0,
+            "text": " If we are talking about the in order predecessors of root node."
+        },
+        {
+            "start": 345.0,
+            "end": 348.0,
+            "text": " The root node is always in order predecessors."
+        },
+        {
+            "start": 348.0,
+            "end": 352.0,
+            "text": " I am repeating it left sub tree is the right most node."
+        },
+        {
+            "start": 352.0,
+            "end": 356.0,
+            "text": " Now if we look at the left sub tree in the right most node this is equal to 4."
+        },
+        {
+            "start": 356.0,
+            "end": 358.0,
+            "text": " That is why 4 is the in order predecessors."
+        },
+        {
+            "start": 358.0,
+            "end": 362.0,
+            "text": " Similarly if we look at the right most node in the left sub tree that is 2."
+        },
+        {
+            "start": 362.0,
+            "end": 365.0,
+            "text": " So 2 is once in order predecessors."
+        },
+        {
+            "start": 365.0,
+            "end": 370.0,
+            "text": " So whenever we have to remove in order predecessors for any root node then we should simply search this node."
+        },
+        {
+            "start": 370.0,
+            "end": 375.0,
+            "text": " And to search this node we should have a very simple idea of what to do."
+        },
+        {
+            "start": 375.0,
+            "end": 380.0,
+            "text": " If we stand on any root node then let's call this current node."
+        },
+        {
+            "start": 380.0,
+            "end": 382.0,
+            "text": " So what can we do?"
+        },
+        {
+            "start": 382.0,
+            "end": 386.0,
+            "text": " In the beginning we can initialize the in order predecessors with the current left."
+        },
+        {
+            "start": 386.0,
+            "end": 390.0,
+            "text": " We have the left sub tree in the right sub tree."
+        },
+        {
+            "start": 390.0,
+            "end": 394.0,
+            "text": " So we start searching in order predecessors from here."
+        },
+        {
+            "start": 394.0,
+            "end": 399.0,
+            "text": " And what we do is we simply go from the right to right to the right."
+        },
+        {
+            "start": 399.0,
+            "end": 405.0,
+            "text": " And where the last right node was created this would become the IP that we are trying to find."
+        },
+        {
+            "start": 405.0,
+            "end": 413.0,
+            "text": " So we basically put a loop in the simple where when we are not able to get the right in order predecessors equal to 0."
+        },
+        {
+            "start": 413.0,
+            "end": 415.0,
+            "text": " So till then what we want to do?"
+        },
+        {
+            "start": 415.0,
+            "end": 418.0,
+            "text": " We have to update the in order predecessors to IP."
+        },
+        {
+            "start": 418.0,
+            "end": 422.0,
+            "text": " And in this way we find out the in order predecessors of a node."
+        },
+        {
+            "start": 422.0,
+            "end": 426.0,
+            "text": " So before understanding the whole algorithm we need to understand all the problems that are very important."
+        },
+        {
+            "start": 427.0,
+            "end": 432.0,
+            "text": " Now if we look at the in order algorithm of the in order traversal, it looks something like this."
+        },
+        {
+            "start": 432.0,
+            "end": 435.0,
+            "text": " We start with the current node."
+        },
+        {
+            "start": 435.0,
+            "end": 438.0,
+            "text": " Let's suppose this tree is in which this is my current node."
+        },
+        {
+            "start": 438.0,
+            "end": 444.0,
+            "text": " We will try to traverse the entire tree iteratively until our current node is finally null."
+        },
+        {
+            "start": 444.0,
+            "end": 447.0,
+            "text": " Every time there are some basic conditions in which we have to follow."
+        },
+        {
+            "start": 447.0,
+            "end": 453.0,
+            "text": " Now the first condition is that if our current node is null, for example if our current node is 2."
+        },
+        {
+            "start": 453.0,
+            "end": 456.0,
+            "text": " Because the left sub tree is completely null."
+        },
+        {
+            "start": 456.0,
+            "end": 461.0,
+            "text": " Which means if we follow the in order rule, the left root and right root."
+        },
+        {
+            "start": 461.0,
+            "end": 465.0,
+            "text": " So if the left is null, we don't need to traverse the as such."
+        },
+        {
+            "start": 465.0,
+            "end": 468.0,
+            "text": " So whenever the left node is null, we do what we do directly."
+        },
+        {
+            "start": 468.0,
+            "end": 470.0,
+            "text": " We do the root towards the root."
+        },
+        {
+            "start": 470.0,
+            "end": 473.0,
+            "text": " So we will do the root towards the root, we will do the current to the root."
+        },
+        {
+            "start": 473.0,
+            "end": 476.0,
+            "text": " And then we will take the current to the right sub tree."
+        },
+        {
+            "start": 476.0,
+            "end": 479.0,
+            "text": " So first if the condition is in the simple logic following."
+        },
+        {
+            "start": 480.0,
+            "end": 485.0,
+            "text": " The other condition is that if the current is null, we will have to traverse the left sub tree."
+        },
+        {
+            "start": 485.0,
+            "end": 490.0,
+            "text": " Now the left sub tree, if we have the root node here and we have to traverse the left sub tree."
+        },
+        {
+            "start": 490.0,
+            "end": 493.0,
+            "text": " So we don't have to come back to the root node."
+        },
+        {
+            "start": 493.0,
+            "end": 497.0,
+            "text": " So first we have to find the order predecessor to find out the order predecessor."
+        },
+        {
+            "start": 497.0,
+            "end": 501.0,
+            "text": " So here our order predecessor will find out the logic of the logic."
+        },
+        {
+            "start": 501.0,
+            "end": 503.0,
+            "text": " All logic, which we have covered here."
+        },
+        {
+            "start": 503.0,
+            "end": 506.0,
+            "text": " And then we check for two conditions."
+        },
+        {
+            "start": 506.0,
+            "end": 509.0,
+            "text": " Either here a temporary thread will already be created."
+        },
+        {
+            "start": 509.0,
+            "end": 511.0,
+            "text": " Or that temporary thread will not be created."
+        },
+        {
+            "start": 511.0,
+            "end": 516.0,
+            "text": " If the temporary thread is not created, which means IP's right is equal to null."
+        },
+        {
+            "start": 516.0,
+            "end": 520.0,
+            "text": " Like here this is the in order predecessor, which is not pointing up right now."
+        },
+        {
+            "start": 520.0,
+            "end": 522.0,
+            "text": " That means the value of its right is null."
+        },
+        {
+            "start": 522.0,
+            "end": 525.0,
+            "text": " So in that case, we create a temporary thread."
+        },
+        {
+            "start": 525.0,
+            "end": 528.0,
+            "text": " And then we update the current to the current left."
+        },
+        {
+            "start": 528.0,
+            "end": 533.0,
+            "text": " And the opposite case is that if the thread is already created, then we have to restore it."
+        },
+        {
+            "start": 533.0,
+            "end": 535.0,
+            "text": " Which is also started by binary tree."
+        },
+        {
+            "start": 535.0,
+            "end": 537.0,
+            "text": " We go back to that binary tree."
+        },
+        {
+            "start": 537.0,
+            "end": 539.0,
+            "text": " So we have to delete the thread."
+        },
+        {
+            "start": 539.0,
+            "end": 543.0,
+            "text": " And then we traverse the current node and then we go to the current right."
+        },
+        {
+            "start": 543.0,
+            "end": 545.0,
+            "text": " Now we will apply this approach to theoretical theoretical."
+        },
+        {
+            "start": 545.0,
+            "end": 548.0,
+            "text": " But once we run this tree, we will do the dry run."
+        },
+        {
+            "start": 548.0,
+            "end": 549.0,
+            "text": " Then it is going to be very clear."
+        },
+        {
+            "start": 549.0,
+            "end": 554.0,
+            "text": " So once we try to dry run it, we started with this current node, which is the root node."
+        },
+        {
+            "start": 554.0,
+            "end": 558.0,
+            "text": " Our answer is, let's suppose we will store it here."
+        },
+        {
+            "start": 558.0,
+            "end": 561.0,
+            "text": " This is our answer, where our in order traverses."
+        },
+        {
+            "start": 561.0,
+            "end": 563.0,
+            "text": " Let's write in order here."
+        },
+        {
+            "start": 563.0,
+            "end": 565.0,
+            "text": " We are starting with current."
+        },
+        {
+            "start": 565.0,
+            "end": 566.0,
+            "text": " Current is not equal to null."
+        },
+        {
+            "start": 566.0,
+            "end": 567.0,
+            "text": " Current is equal to one."
+        },
+        {
+            "start": 567.0,
+            "end": 570.0,
+            "text": " We will check what current is left null."
+        },
+        {
+            "start": 570.0,
+            "end": 571.0,
+            "text": " No, current is left null."
+        },
+        {
+            "start": 571.0,
+            "end": 574.0,
+            "text": " Which means, our else condition followed."
+        },
+        {
+            "start": 574.0,
+            "end": 577.0,
+            "text": " Here first we will look for the in order predecessor."
+        },
+        {
+            "start": 577.0,
+            "end": 580.0,
+            "text": " For one, its in order predecessor will be 2k equal."
+        },
+        {
+            "start": 580.0,
+            "end": 584.0,
+            "text": " So let us create this pointer, which is now pointing up to 2k."
+        },
+        {
+            "start": 584.0,
+            "end": 585.0,
+            "text": " Here is our in order predecessor."
+        },
+        {
+            "start": 585.0,
+            "end": 588.0,
+            "text": " Now we will check, is this in order predecessor's right equal to null?"
+        },
+        {
+            "start": 588.0,
+            "end": 590.0,
+            "text": " Yes, its right is equal to null."
+        },
+        {
+            "start": 590.0,
+            "end": 593.0,
+            "text": " So what we will do is, we will join its right from current."
+        },
+        {
+            "start": 593.0,
+            "end": 599.0,
+            "text": " We will join its right from current, which means, we will create a temporary thread here."
+        },
+        {
+            "start": 599.0,
+            "end": 602.0,
+            "text": " Then we will update the current to current left."
+        },
+        {
+            "start": 602.0,
+            "end": 607.0,
+            "text": " So for next time, for next iteration, our current will come here to 2."
+        },
+        {
+            "start": 607.0,
+            "end": 611.0,
+            "text": " And from the second, we will repeat our loop."
+        },
+        {
+            "start": 611.0,
+            "end": 614.0,
+            "text": " We will check again, current is not null, it is not current null."
+        },
+        {
+            "start": 614.0,
+            "end": 616.0,
+            "text": " This is the old in order predecessor."
+        },
+        {
+            "start": 616.0,
+            "end": 617.0,
+            "text": " Here we have already checked."
+        },
+        {
+            "start": 618.0,
+            "end": 620.0,
+            "text": " Then we will check, is the current left null?"
+        },
+        {
+            "start": 620.0,
+            "end": 622.0,
+            "text": " This is the current node, is the current left null?"
+        },
+        {
+            "start": 622.0,
+            "end": 623.0,
+            "text": " Yes, its left null."
+        },
+        {
+            "start": 623.0,
+            "end": 627.0,
+            "text": " Which means, we have no left subtrees, we can print the root here."
+        },
+        {
+            "start": 627.0,
+            "end": 630.0,
+            "text": " So we are going to print the current value, which is going to be 2."
+        },
+        {
+            "start": 630.0,
+            "end": 633.0,
+            "text": " And then the current will be the right of the current."
+        },
+        {
+            "start": 633.0,
+            "end": 638.0,
+            "text": " Now because this current's right is now our new connection, which is equal to 1."
+        },
+        {
+            "start": 638.0,
+            "end": 640.0,
+            "text": " It is not equal to the null node."
+        },
+        {
+            "start": 640.0,
+            "end": 643.0,
+            "text": " So we will take the current back to 1."
+        },
+        {
+            "start": 644.0,
+            "end": 645.0,
+            "text": " So what happened here?"
+        },
+        {
+            "start": 645.0,
+            "end": 648.0,
+            "text": " We have iteratively, this new connection's reason,"
+        },
+        {
+            "start": 648.0,
+            "end": 650.0,
+            "text": " is the way to go back to child's root."
+        },
+        {
+            "start": 650.0,
+            "end": 653.0,
+            "text": " Then we are going to repeat the process again."
+        },
+        {
+            "start": 653.0,
+            "end": 657.0,
+            "text": " This time we will check, the current's left value is not current null."
+        },
+        {
+            "start": 657.0,
+            "end": 660.0,
+            "text": " Which means, this condition will run."
+        },
+        {
+            "start": 660.0,
+            "end": 662.0,
+            "text": " We need to find the in order predecessor."
+        },
+        {
+            "start": 662.0,
+            "end": 665.0,
+            "text": " Now from the second, we will find out, this is the in order predecessor."
+        },
+        {
+            "start": 665.0,
+            "end": 668.0,
+            "text": " We will check, is the in order predecessor equal to null?"
+        },
+        {
+            "start": 668.0,
+            "end": 670.0,
+            "text": " So no, the right is not equal to null."
+        },
+        {
+            "start": 670.0,
+            "end": 673.0,
+            "text": " Which means, the thread is already created, we need to delete the thread."
+        },
+        {
+            "start": 673.0,
+            "end": 677.0,
+            "text": " To delete, we will point the right of the in order predecessor's right to null."
+        },
+        {
+            "start": 677.0,
+            "end": 680.0,
+            "text": " The null point will be deleted from the thread."
+        },
+        {
+            "start": 680.0,
+            "end": 684.0,
+            "text": " Then we will print the current node, which is this 1 value node."
+        },
+        {
+            "start": 684.0,
+            "end": 686.0,
+            "text": " So we will print the answer inside it."
+        },
+        {
+            "start": 686.0,
+            "end": 689.0,
+            "text": " And then we will take the current to the current's right."
+        },
+        {
+            "start": 689.0,
+            "end": 692.0,
+            "text": " So the current's right will be our 3 value node."
+        },
+        {
+            "start": 692.0,
+            "end": 696.0,
+            "text": " Now we will notice, that we have 2B prints left, 1B prints left,"
+        },
+        {
+            "start": 696.0,
+            "end": 701.0,
+            "text": " and in this way we have used the threads to track the order of nodes."
+        },
+        {
+            "start": 701.0,
+            "end": 703.0,
+            "text": " Then we will do the same thing with 3."
+        },
+        {
+            "start": 703.0,
+            "end": 706.0,
+            "text": " 3 is our current node, 3 is not equal to null."
+        },
+        {
+            "start": 706.0,
+            "end": 707.0,
+            "text": " What is the current's left?"
+        },
+        {
+            "start": 707.0,
+            "end": 708.0,
+            "text": " The null is equal to null."
+        },
+        {
+            "start": 708.0,
+            "end": 709.0,
+            "text": " The null is not equal to null."
+        },
+        {
+            "start": 709.0,
+            "end": 712.0,
+            "text": " So what we need to do is, find out the in order predecessor."
+        },
+        {
+            "start": 712.0,
+            "end": 716.0,
+            "text": " For 3, we will find the in order predecessor, 4 equal."
+        },
+        {
+            "start": 716.0,
+            "end": 719.0,
+            "text": " Then we will try to find, the right of the IP is equal to null."
+        },
+        {
+            "start": 719.0,
+            "end": 720.0,
+            "text": " Yes, it is equal to null."
+        },
+        {
+            "start": 720.0,
+            "end": 722.0,
+            "text": " So in that case, we will create a temporary thread."
+        },
+        {
+            "start": 722.0,
+            "end": 725.0,
+            "text": " So that we can go back to the 4 to the 3."
+        },
+        {
+            "start": 725.0,
+            "end": 728.0,
+            "text": " Then we will sign the current to the current's left."
+        },
+        {
+            "start": 728.0,
+            "end": 730.0,
+            "text": " And now the current will come to the 4."
+        },
+        {
+            "start": 730.0,
+            "end": 733.0,
+            "text": " Then from the 2nd, our entire process is going to be repeated."
+        },
+        {
+            "start": 733.0,
+            "end": 735.0,
+            "text": " The current is not equal to null."
+        },
+        {
+            "start": 735.0,
+            "end": 736.0,
+            "text": " The current is equal to 4."
+        },
+        {
+            "start": 736.0,
+            "end": 737.0,
+            "text": " What is the current's left?"
+        },
+        {
+            "start": 737.0,
+            "end": 738.0,
+            "text": " Yes, the current's left."
+        },
+        {
+            "start": 738.0,
+            "end": 739.0,
+            "text": " So what does it mean?"
+        },
+        {
+            "start": 739.0,
+            "end": 741.0,
+            "text": " We will print the current value."
+        },
+        {
+            "start": 741.0,
+            "end": 743.0,
+            "text": " The current value is now 4."
+        },
+        {
+            "start": 743.0,
+            "end": 747.0,
+            "text": " So we will print the in order in the 4."
+        },
+        {
+            "start": 747.0,
+            "end": 750.0,
+            "text": " And we are going to update to the current's right."
+        },
+        {
+            "start": 750.0,
+            "end": 753.0,
+            "text": " The current's right is now made on a backward loop."
+        },
+        {
+            "start": 753.0,
+            "end": 755.0,
+            "text": " It is now made on a backward thread."
+        },
+        {
+            "start": 755.0,
+            "end": 757.0,
+            "text": " So we will go back to 3."
+        },
+        {
+            "start": 757.0,
+            "end": 759.0,
+            "text": " For 3, we will check it out again."
+        },
+        {
+            "start": 759.0,
+            "end": 760.0,
+            "text": " The left of the 3 is null."
+        },
+        {
+            "start": 760.0,
+            "end": 761.0,
+            "text": " No, no, no, no, no."
+        },
+        {
+            "start": 761.0,
+            "end": 763.0,
+            "text": " So this condition will run."
+        },
+        {
+            "start": 763.0,
+            "end": 765.0,
+            "text": " We will find the in order predecessor."
+        },
+        {
+            "start": 765.0,
+            "end": 767.0,
+            "text": " In order predecessor turns out to be 4."
+        },
+        {
+            "start": 767.0,
+            "end": 769.0,
+            "text": " This IP's right equal to null."
+        },
+        {
+            "start": 769.0,
+            "end": 771.0,
+            "text": " No, IP's right is not equal to null."
+        },
+        {
+            "start": 771.0,
+            "end": 773.0,
+            "text": " So in that case, we will delete the thread."
+        },
+        {
+            "start": 773.0,
+            "end": 775.0,
+            "text": " So the right of the IP will be pointed to null."
+        },
+        {
+            "start": 775.0,
+            "end": 777.0,
+            "text": " And then we will print the current value."
+        },
+        {
+            "start": 777.0,
+            "end": 780.0,
+            "text": " So the current value will be 3."
+        },
+        {
+            "start": 780.0,
+            "end": 783.0,
+            "text": " And the current will be updated to the current's right."
+        },
+        {
+            "start": 783.0,
+            "end": 785.0,
+            "text": " So we are going to go to 5."
+        },
+        {
+            "start": 785.0,
+            "end": 788.0,
+            "text": " Here the new current node will be 5."
+        },
+        {
+            "start": 788.0,
+            "end": 790.0,
+            "text": " We will check it out for 5."
+        },
+        {
+            "start": 790.0,
+            "end": 792.0,
+            "text": " If it is null, no, it is not equal to null."
+        },
+        {
+            "start": 792.0,
+            "end": 794.0,
+            "text": " The current's left is equal to null."
+        },
+        {
+            "start": 794.0,
+            "end": 796.0,
+            "text": " Yes, the current's left is equal to null."
+        },
+        {
+            "start": 796.0,
+            "end": 798.0,
+            "text": " So in that case, we are going to print current."
+        },
+        {
+            "start": 798.0,
+            "end": 800.0,
+            "text": " So we are going to print the value of 5."
+        },
+        {
+            "start": 800.0,
+            "end": 802.0,
+            "text": " And we are going to go to the current's right."
+        },
+        {
+            "start": 802.0,
+            "end": 804.0,
+            "text": " The current's right is obviously null node."
+        },
+        {
+            "start": 804.0,
+            "end": 806.0,
+            "text": " So we will now point the null."
+        },
+        {
+            "start": 806.0,
+            "end": 809.0,
+            "text": " The next loop will be the current's right is equal to null."
+        },
+        {
+            "start": 809.0,
+            "end": 810.0,
+            "text": " Yes, current is equal to null."
+        },
+        {
+            "start": 810.0,
+            "end": 813.0,
+            "text": " Which means that our entire in-order traversal is complete."
+        },
+        {
+            "start": 813.0,
+            "end": 816.0,
+            "text": " And this is the answer that we have gotten."
+        },
+        {
+            "start": 816.0,
+            "end": 820.0,
+            "text": " In order traversal, we have to complete the entire answer from the right."
+        },
+        {
+            "start": 820.0,
+            "end": 825.0,
+            "text": " So we basically have to convert this entire pseudo code into actual C++ code."
+        },
+        {
+            "start": 825.0,
+            "end": 828.0,
+            "text": " Now here, when we find out these in-order predecessors,"
+        },
+        {
+            "start": 828.0,
+            "end": 831.0,
+            "text": " Because we are using threads."
+        },
+        {
+            "start": 831.0,
+            "end": 834.0,
+            "text": " So this in-order predecessors is the code of finding out these in-order predecessors."
+        },
+        {
+            "start": 834.0,
+            "end": 837.0,
+            "text": " The code is going to add one more condition."
+        },
+        {
+            "start": 837.0,
+            "end": 846.0,
+            "text": " And that condition is that our in-order predecessors' right is equal to current."
+        },
+        {
+            "start": 846.0,
+            "end": 851.0,
+            "text": " So we have to stop when we write in-order predecessors' right."
+        },
+        {
+            "start": 851.0,
+            "end": 852.0,
+            "text": " Why?"
+        },
+        {
+            "start": 852.0,
+            "end": 856.0,
+            "text": " Because here, we have created a temporary thread for 4 to 3."
+        },
+        {
+            "start": 856.0,
+            "end": 859.0,
+            "text": " And we have created a temporary thread for 2 to 1."
+        },
+        {
+            "start": 859.0,
+            "end": 861.0,
+            "text": " So when this thread already exists."
+        },
+        {
+            "start": 861.0,
+            "end": 864.0,
+            "text": " And when we find in-order predecessors for 1 to 1,"
+        },
+        {
+            "start": 864.0,
+            "end": 870.0,
+            "text": " So we have no point in finding out where our in-order predecessors' right is equal to null."
+        },
+        {
+            "start": 870.0,
+            "end": 872.0,
+            "text": " Because this backward connection exists."
+        },
+        {
+            "start": 872.0,
+            "end": 875.0,
+            "text": " So in this case, we have to stop the condition of this connection."
+        },
+        {
+            "start": 875.0,
+            "end": 879.0,
+            "text": " When we write in-order predecessors' right connection,"
+        },
+        {
+            "start": 879.0,
+            "end": 882.0,
+            "text": " That is pointing to the current node."
+        },
+        {
+            "start": 882.0,
+            "end": 885.0,
+            "text": " So that is also a stopping condition for us."
+        },
+        {
+            "start": 885.0,
+            "end": 888.0,
+            "text": " In-case the thread has already been created."
+        },
+        {
+            "start": 888.0,
+            "end": 892.0,
+            "text": " So this whole code is inserted into this line."
+        },
+        {
+            "start": 892.0,
+            "end": 896.0,
+            "text": " Let us convert this entire logic into C++ code."
+        },
+        {
+            "start": 896.0,
+            "end": 898.0,
+            "text": " So the code is the function that we have to complete."
+        },
+        {
+            "start": 898.0,
+            "end": 903.0,
+            "text": " In this function, we create a vector integer answer."
+        },
+        {
+            "start": 903.0,
+            "end": 906.0,
+            "text": " And we return this answer to the last one."
+        },
+        {
+            "start": 906.0,
+            "end": 909.0,
+            "text": " And let us create a current node,"
+        },
+        {
+            "start": 909.0,
+            "end": 911.0,
+            "text": " which we will initialize with the root."
+        },
+        {
+            "start": 911.0,
+            "end": 916.0,
+            "text": " And we will run a loop until our current is not equal to null."
+        },
+        {
+            "start": 916.0,
+            "end": 919.0,
+            "text": " Now first we have to check the current."
+        },
+        {
+            "start": 919.0,
+            "end": 921.0,
+            "text": " If the left is equal to null,"
+        },
+        {
+            "start": 921.0,
+            "end": 923.0,
+            "text": " then directly inside the answer,"
+        },
+        {
+            "start": 923.0,
+            "end": 926.0,
+            "text": " we will push back the place where we are printing."
+        },
+        {
+            "start": 926.0,
+            "end": 928.0,
+            "text": " We will return the value of our root."
+        },
+        {
+            "start": 928.0,
+            "end": 931.0,
+            "text": " And then we are going to move to current."
+        },
+        {
+            "start": 931.0,
+            "end": 933.0,
+            "text": " Right?"
+        },
+        {
+            "start": 933.0,
+            "end": 937.0,
+            "text": " And the else case will be that first we find the in-order predecessors."
+        },
+        {
+            "start": 937.0,
+            "end": 940.0,
+            "text": " In-order predecessors can find out"
+        },
+        {
+            "start": 941.0,
+            "end": 943.0,
+            "text": " we can create a variable."
+        },
+        {
+            "start": 943.0,
+            "end": 946.0,
+            "text": " Tree node IP."
+        },
+        {
+            "start": 946.0,
+            "end": 949.0,
+            "text": " Let's initialize it with current curl left."
+        },
+        {
+            "start": 949.0,
+            "end": 954.0,
+            "text": " And we will run a loop until IP curl right."
+        },
+        {
+            "start": 954.0,
+            "end": 956.0,
+            "text": " Or it is not equal to null."
+        },
+        {
+            "start": 956.0,
+            "end": 962.0,
+            "text": " And until IP curl right is also not equal to current."
+        },
+        {
+            "start": 962.0,
+            "end": 968.0,
+            "text": " Till then we will update the in-order predecessors' right value."
+        },
+        {
+            "start": 968.0,
+            "end": 971.0,
+            "text": " As we found in-order predecessors,"
+        },
+        {
+            "start": 971.0,
+            "end": 973.0,
+            "text": " we will check."
+        },
+        {
+            "start": 973.0,
+            "end": 976.0,
+            "text": " If in-order predecessors' right is equal to null,"
+        },
+        {
+            "start": 976.0,
+            "end": 979.0,
+            "text": " that means we will have to create a connection."
+        },
+        {
+            "start": 979.0,
+            "end": 981.0,
+            "text": " To create a connection,"
+        },
+        {
+            "start": 981.0,
+            "end": 985.0,
+            "text": " we will point the right of the in-order predecessors' right"
+        },
+        {
+            "start": 985.0,
+            "end": 987.0,
+            "text": " to the current value."
+        },
+        {
+            "start": 987.0,
+            "end": 991.0,
+            "text": " And then we will update the current to the current's left."
+        },
+        {
+            "start": 991.0,
+            "end": 995.0,
+            "text": " And the else case will be that the connection exists."
+        },
+        {
+            "start": 996.0,
+            "end": 999.0,
+            "text": " We will point the right of the in-order to null."
+        },
+        {
+            "start": 999.0,
+            "end": 1002.0,
+            "text": " So this is the statement to create connection."
+        },
+        {
+            "start": 1002.0,
+            "end": 1005.0,
+            "text": " And this is the statement to destroy or delete the connection."
+        },
+        {
+            "start": 1005.0,
+            "end": 1007.0,
+            "text": " As the connection is deleted,"
+        },
+        {
+            "start": 1007.0,
+            "end": 1011.0,
+            "text": " we can push back the in-order node."
+        },
+        {
+            "start": 1011.0,
+            "end": 1013.0,
+            "text": " So the current value is the same."
+        },
+        {
+            "start": 1013.0,
+            "end": 1018.0,
+            "text": " We will push back and update the current to the current."
+        },
+        {
+            "start": 1018.0,
+            "end": 1023.0,
+            "text": " So this is the entire logic in which our in-order predecessors' right-order predecessors' right-order."
+        },
+        {
+            "start": 1023.0,
+            "end": 1025.0,
+            "text": " Let us make this little change."
+        },
+        {
+            "start": 1025.0,
+            "end": 1028.0,
+            "text": " Here we should have the current value of the root value."
+        },
+        {
+            "start": 1028.0,
+            "end": 1031.0,
+            "text": " And now run our code and submit it."
+        },
+        {
+            "start": 1031.0,
+            "end": 1035.0,
+            "text": " So in this way, we find the in-order traversal using this algorithm."
+        },
+        {
+            "start": 1035.0,
+            "end": 1038.0,
+            "text": " If we talk about the time complexity of this solution,"
+        },
+        {
+            "start": 1038.0,
+            "end": 1040.0,
+            "text": " we will basically reverse our T-code."
+        },
+        {
+            "start": 1040.0,
+            "end": 1042.0,
+            "text": " Once we enter the left sub-tree,"
+        },
+        {
+            "start": 1042.0,
+            "end": 1043.0,
+            "text": " we are forming this connection."
+        },
+        {
+            "start": 1043.0,
+            "end": 1046.0,
+            "text": " And then we are going to repeatedly go to the left sub-tree."
+        },
+        {
+            "start": 1046.0,
+            "end": 1050.0,
+            "text": " So our immortal time complexity will be that is going to be linear,"
+        },
+        {
+            "start": 1050.0,
+            "end": 1052.0,
+            "text": " that means we will not be able to find the equal."
+        },
+        {
+            "start": 1052.0,
+            "end": 1055.0,
+            "text": " So in the recursion, we get the same time complexity."
+        },
+        {
+            "start": 1055.0,
+            "end": 1057.0,
+            "text": " And here, in the iterative approach,"
+        },
+        {
+            "start": 1057.0,
+            "end": 1059.0,
+            "text": " we also get the same time complexity."
+        },
+        {
+            "start": 1059.0,
+            "end": 1061.0,
+            "text": " So I hope that we have successfully completed today's lecture."
+        },
+        {
+            "start": 1061.0,
+            "end": 1063.0,
+            "text": " If you have done it, you can mark your 10th down in the comments."
+        },
+        {
+            "start": 1063.0,
+            "end": 1065.0,
+            "text": " And with that, we can also share your progress with me on Twitter,"
+        },
+        {
+            "start": 1065.0,
+            "end": 1067.0,
+            "text": " which will be available in the description box."
+        },
+        {
+            "start": 1067.0,
+            "end": 1071.0,
+            "text": " And for today, we will meet in a lecture on the till and keep learning and keep exploring."
+        }
+    ]
+}

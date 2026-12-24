@@ -1,0 +1,2038 @@
+{
+    "video_id": "MIjOkApZ39g",
+    "title": "Detect a Cycle in Undirected Graph using BFS | Data Structure & Algorithms",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to talk about cycle detection in undirected drafts using BFS. Abhiskeh Lava, if you want to learn about DSC then you will get the latest vendor available also there is a link for a company wise DSC sheet in the description box. To start with your question, this problem is called cycle detection in undirected graph. This is the same question we solved in the first lecture. In the first lecture we will focus on breadth first search. So my basic expectation before starting the lecture is that we will have a breadth first search which means BFS will be available. We have already covered BFS traversals in the graph lecture. We covered two or three lectures before we had covered BFS. The code was also written in the time complexity logic. All the things were discussed. So if we are a student who has not read BFS yet then my strong suggestion would be that we have to complete BFS first. But if we are using BFS algorithm then we will understand the use of BFS with cycle detection. Basically if we have an undirected draft which is the graph example then this is the cycle which exists. This is a cycle and this is a loop which exists and this loop has to detect the cycle. So if we have a graph given in the question if the cycle exists then we have to return and the cycle does not exist then we have to return false. And the cycle which is the basic condition in the undirected draft we discussed in the last lecture. Which is basically the condition of a back edge. Back edge is a special type edge. Basically we perform BFS, perform DFS, perform any traversal. What do we do? Every time we visit our neighbors in any traversal which is our node's neighbors. If we talk about zero then zero is the neighbor, the neighbor is the neighbor. So we try to visit our neighbors in every traversal step. And our neighbors exist in two conditions. Either we have a neighbor that is unvisited or we have a neighbor that is visited. For example if we perform BFS on this graph then what is the logic of BFS? First of all let us write the logic of basic BFS. For BFS we generally make a function which we have the source node, we can get our visited Boolean array. We track the Boolean array from which nodes we have already visited. This way our BFS logic is in which we initialize Q. We have Q which we store our integer values. And we initially push Q into our source node. For example if our source node is going to be zero then no source node is basically the starting node. Then we start with BFS and push Q into our node. So we will mark the source node as true. Then we run our basic Y loop until Q does not become empty. So until Q size is greater than zero then we do our current node. In fact we take this current node as our U node. We give U node as our U node. We pop it from Q. And then we have U node for all the neighbors. Suppose U node is Vk. So our V nodes are V. We will run all the neighbors on U and the neighbors. And generally we check if there is a node which is not visited. There is a node V which is not visited. So what we have to do is push Q into the V. And we mark that as we are visited. So that we do not push Q into the second time. We go to the node once and then push Q into the V. So this is our F condition. This becomes our for loop on the neighbors. And in this way we complete the entire Y loop. So this is the entire logic of how BFS traversal works. So once we minimize this a little bit. So this is our complete BFS logic. The logic that we do on our entire algorithm is over. Now in this BFS algorithm, let us suppose we want to perform on this graph. So we start with 0th node. As we create a Q node, let us suppose this is my Q. As we push Q into the node, what we do is we mark the 0th node. That is, we have visited it. Then we pop one by one and then we will pop our elements. So we have visited the 0th node. Then we push all the unvisited neighbors into the Q. So the 1st neighbor of the 0th node is unvisited. So we pushed the 1 into the Q and we have visited it. We pushed the 2 into the Q and we have visited it. We pushed the 3 into the Q and we have visited it. So next time we will pop our Q from the 1 to the 1. We will pop the 1 as we do. Now we have control of 1. The 2 neighbors of 1 are 0 and 2. These are both already visited neighbors. 0 is already visited and 2 is already visited. That is, 1 of them does not exist any unvisited neighbor. So when a person is unvisited neighbor, what we do is push Q in the Q. Because we are visiting the neighbor. So if a person is unvisited neighbor, we try to visit the neighbor. But if a person is unvisited neighbor, then we have 2 cases of visiting neighbor. First cases when our visited neighbor is the parent node. The node is visited and there is a parent. And the second case is the node that does not have a parent. What does parent mean? Whenever we have a path in the BFS, which we traverse through. Suppose we take 2 from 0 to 2. So before we go to 1, then 1 will be the parent of 0. If we come to 2, then 2 will be the parent of 1. Similarly, if we go to 3 from 0 to 3, then 0 will be the parent of 0 to 4. So for 4, 3 will be the parent of the parent. So we have visited the first level in the node. That becomes our parent. The parent logic does not exist in the graph. This is a theoretical logic which we are discussing. We discuss the parent in binary trees. But here we are supposing that every node is a parent. For example, for 0, the parent is not a parent. But because we have visited 1 from 0 to 2, and for 0 to 3, we have visited all the nodes. So for 0, the parent will be 0. For 0, the parent will be 0. So when we come to 1, there are 2 nodes for 1. They are two neighbors, which are already visited. The first neighbor is 0, which is the parent of 1. If there is a neighbor of some node, and it is visited, then this is a very normal thing. Because we have visited 1 from this path. So the node we have visited earlier, then if we have a node for the current node, then we have visited it naturally before. But if there is another node for this, there is another neighbor, which is 2, which is visited, but 2 is not parent of 1. So this means that here a special extra edge exists, which we call as back edge. Back edge means that this extra edge exists, which is the undirected graph of the cycle condition. Basically, one thought that I have not visited 2 through, so who has visited 2 through? Basically, one knows that only one has a path to reach 2. This path is for reaching 2. There is another path, which means there are multiple ways to reach the same node, which means this is the condition of a cycle. So whenever we meet the back edge condition in the BFS, or in any traversal in the DFS, then we know that here, we have tested the cycle in this graph. So basically, this is the back edge condition, which we have to detect. How we will detect the back edge condition? For each node, whenever we want to detect the back edge, we will store the parent node with each node. So for 0, the parent node will be minus 1, for 1, for 0, for 2, for 2, for 3, for 3, for 0, for 3, for 0, then each node will have a parent. Similarly, when we travel 4 from 3 to 3, then the parent will be 3. So this way, every node has its immediate parent, which we will store in our queue. And when we are checking for some node, we are looking for neighbors. So we are looking for unvisited neighbors. But we also need to check that any neighbor who already has visited any neighbor, which is already visited and which is not the parent, this is the condition for the back edge. That means, we have found our cycle here. So by implementing these two things, we can change our BFS and do our cycle detection. So basically, what exactly do we have to do? Let us remove this. In our code, what exactly do we have to do? So one of the queue we will store two integer values. First, our node will go and the second integer value is going to be the parent. So now we will store the parent node, and the second one will store the parent in our queue. So this is the queue. So in our queue, now we will store the node and the parent node with the pairs of pairs, so that each node can drag the parent. So when we will enter our source node, then the source node will be parent. Minus 1 is equal to equal to any valid parent exist. And whenever we will go on our neighbors, we would visit unvisited neighbors. But this time, what do we have to do? Our already visited neighbors, that is, here we will get an L-save condition. If the neighbor is already visited, but the neighbor's value is not equal to the parent value. Where will the parent come from? We will pop the parent queue. So we will pop the current node along with the parent. So if the neighbor we get, which already visited is not the parent. That is, this is the condition of a cycle. And we will return the true value here. That we have our cycle. Otherwise, we can return a false. So this becomes for, and this way, our Y-loop will be completed. And in the last, that is, after this Y-loop, if we do not get a cycle, then in that case, we will write false key return statement in our code. So this is the overall logic, which we will detect on the basis of the BFS. Now, in this logic, we have seen that the BFS is used in the algorithm. As it is used, we have changed it, like we have to store the pair in the queue. Every time we store our parent, and if we pop the queue, then we will pop the parent. Plus, the condition that we have to track to detect the back edge. This is the same condition in the code of the DFS. This is the same condition in the code of the BFS. So if we look at the dry run of the entire process, we basically have to do logic. We will start with zero. So zero and parent minus 1 will push the queue in. So next time, and we will mark this visited. So next time, we will do all the neighbors for the loop. So the first neighbor will come, the one whose parent will be zero. We will visit the second neighbor, the one whose parent will be zero. The third neighbor will come, the one whose parent will be zero. So next time, we will pop the queue from our queue. So this time, we have one in the queue. So we will pop the queue from our queue. Now we are standing at one. So one neighbor is zero, but what is zero is the parent's. So this is not the back edge. The second neighbor is two, which is already visited, but one parent is two. One parent is zero, which means that the condition of our back edge is meeting and we have a cycle detector here. So we will return the same thing here. True value. So this is the entire logic of cycle detection and undirected graph using BFS. Now let us convert this logic into C++ code. So the code that we have created, the same graph, which we have dry run on. So this way, our graph class exists, which we have created in the ad-edge name. If you have created your own custom code for graph, then there is no point in talking about it. You can tweak your own code a little bit. We have discussed the core logic of this. It is just a neighbor's condition, which I will change a little bit and click on the logic. The rest of the entire code is the same for us. So basically, we will create a function. Let us call this Boolean is cycle. This cycle function is our normal function, which we will access from our main function. So we will set out the logic of our cycle. And our core BFS code, we will perform it in the other function. Let us call this is cycle in undirected graph using BFS. So this is our function, which we will write in BFS code. So here we have our source node. And we are going to get a Boolean vector, which we will mark in our visited. Let us create a queue. We will have a queue of pair of integer values. Let us call this as queue. Because we will push in the beginning, we will push in the first node, and we will keep the parent to our source node. And we will mark the visited of source node as true. Then we will run a loop, until the queue size is greater than zero. So we will pop up the queue, so we will pop up the queue on the front of the queue. The first element will be the current node, which is the U- node. And parent of U is equal to the second value of the queue on the front of the queue. And we will pop up the queue on our pair. We have to run all the neighbors on the loop. Where are all the neighbors of the U- node? They are in the list. So let us see how do we access the neighbors. Basically list of integer. If I want to access the neighbors, this is going to be L of U. And we will run all the neighbors on the loop on the integer V. This is a for each loop for all the neighbors. We will check if there is an unvisited neighbor V. So we have to visit it. The meaning of visiting is, first we will push the queue inside the queue. And the queue will be the parent of V, the parent of V will be the parent of V. Because we assume that we can get a V with the user. Then we will mark the V of V as true. And the L of L will be the case that V is already visited. This is not equal to U-Current or Parent of U. So in this case, we have a back edge that exists. If U-Current is not equal to V, then here this is the condition and we will return it from here. The true value, that there is a cycle that exists. So this is basically our cycle condition. This whole loop is going to end if it is not detected yet. So we will return it to false. So this is the core logic that will be the cycle detection. This cycle can be created for all sorts of sources. So we will create a vector. Which will be visited. So we will initialize the false value. And all the nodes on our graph will be visited. If there is an unvisited node, then we have to use the BFS. This loop is going to be written in this function because our graph is disconnected. Generally, when we imagine a graph, we imagine a connected graph. But the graph that we get is also connected. It means that within the graph, there are 3 nodes. 1, 2, 3, which exists in this way. And the next node is 4, 5, 6, which exists in this way. Even though this component and this component are not connected, but we can create a single graph between these two. So we can create a second component that we have to enter into the second component. So we should have a loop to ensure that all the components are visited and we are visiting all the nodes to find a cycle. So here, if we find out that this function has returned a cycle for our i-at node, which we have visited, we will send it here, so we will return it here, true value. Or else, we will return it in the last one, false value. So this is the function, just call it main function, call it this cycle. And what will we do directly in this cycle? Call it our BFS value function. Now, here, the overall time complexity is going to be the same as BFS function time complexity, which will be big of V plus E. So the same time complexity in BFS is the same time complexity. We will solve our question in the same time complexity. So we have called this, for the same graph, let's test it. So here, we have one print, that is true, we have a cycle exists. But let us suppose, if we don't exist in this edge, or if we don't exist in this edge, then there will be no cycle exists. Let us remove this 0 to 2, if we comment on this, in this case, we have false print, false means there is no cycle exists. Similarly, if we keep this edge, if we don't exist in this edge, then there will be no cycle exists. So 0 and 1, we will take this edge, then we should have a false value, which is 0. Which means, our cycle detection code is working well. Now, this is the core logic for cycle detection. We have questions about this. Generally, the preferred approach is using DFS. We covered the last lecture in the DFS approach. That is the most preferred, most intuitive approach. If we want to detect this method, then we can do it. The core logic has discussed. Depending upon the question, we have graph, which way will we represent, on its basis, we can tweak our code. The logic of the other cycle detection will be there. So I hope that we have successfully completed today's lecture. If you have completed the lecture, you can mark it in the comments. Also, we can also share your progress with me on Twitter, which will be available in the description box. Today, we will meet in the next lecture, till then keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.16,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to talk about"
+        },
+        {
+            "start": 8.16,
+            "end": 11.120000000000001,
+            "text": " cycle detection in undirected drafts using BFS."
+        },
+        {
+            "start": 11.120000000000001,
+            "end": 15.200000000000001,
+            "text": " Abhiskeh Lava, if you want to learn about DSC then you will get the latest vendor available"
+        },
+        {
+            "start": 15.200000000000001,
+            "end": 18.6,
+            "text": " also there is a link for a company wise DSC sheet in the description box."
+        },
+        {
+            "start": 18.6,
+            "end": 22.48,
+            "text": " To start with your question, this problem is called cycle detection in undirected"
+        },
+        {
+            "start": 22.48,
+            "end": 23.48,
+            "text": " graph."
+        },
+        {
+            "start": 23.48,
+            "end": 26.72,
+            "text": " This is the same question we solved in the first lecture."
+        },
+        {
+            "start": 26.72,
+            "end": 31.4,
+            "text": " In the first lecture we will focus on breadth first search."
+        },
+        {
+            "start": 31.4,
+            "end": 35.12,
+            "text": " So my basic expectation before starting the lecture is that we will have a breadth first"
+        },
+        {
+            "start": 35.12,
+            "end": 37.36,
+            "text": " search which means BFS will be available."
+        },
+        {
+            "start": 37.36,
+            "end": 40.519999999999996,
+            "text": " We have already covered BFS traversals in the graph lecture."
+        },
+        {
+            "start": 40.519999999999996,
+            "end": 43.28,
+            "text": " We covered two or three lectures before we had covered BFS."
+        },
+        {
+            "start": 43.28,
+            "end": 45.28,
+            "text": " The code was also written in the time complexity logic."
+        },
+        {
+            "start": 45.28,
+            "end": 46.28,
+            "text": " All the things were discussed."
+        },
+        {
+            "start": 46.28,
+            "end": 50.28,
+            "text": " So if we are a student who has not read BFS yet then my strong suggestion would be that"
+        },
+        {
+            "start": 50.28,
+            "end": 52.04,
+            "text": " we have to complete BFS first."
+        },
+        {
+            "start": 52.04,
+            "end": 57.12,
+            "text": " But if we are using BFS algorithm then we will understand the use of BFS with cycle detection."
+        },
+        {
+            "start": 57.12,
+            "end": 62.0,
+            "text": " Basically if we have an undirected draft which is the graph example then this is the"
+        },
+        {
+            "start": 62.0,
+            "end": 63.8,
+            "text": " cycle which exists."
+        },
+        {
+            "start": 63.8,
+            "end": 69.03999999999999,
+            "text": " This is a cycle and this is a loop which exists and this loop has to detect the cycle."
+        },
+        {
+            "start": 69.03999999999999,
+            "end": 74.4,
+            "text": " So if we have a graph given in the question if the cycle exists then we have to return"
+        },
+        {
+            "start": 74.4,
+            "end": 77.84,
+            "text": " and the cycle does not exist then we have to return false."
+        },
+        {
+            "start": 77.84,
+            "end": 81.84,
+            "text": " And the cycle which is the basic condition in the undirected draft we discussed in the last"
+        },
+        {
+            "start": 81.84,
+            "end": 82.84,
+            "text": " lecture."
+        },
+        {
+            "start": 82.84,
+            "end": 88.84,
+            "text": " Which is basically the condition of a back edge."
+        },
+        {
+            "start": 88.84,
+            "end": 90.84,
+            "text": " Back edge is a special type edge."
+        },
+        {
+            "start": 90.84,
+            "end": 95.84,
+            "text": " Basically we perform BFS, perform DFS, perform any traversal."
+        },
+        {
+            "start": 95.84,
+            "end": 96.84,
+            "text": " What do we do?"
+        },
+        {
+            "start": 96.84,
+            "end": 101.84,
+            "text": " Every time we visit our neighbors in any traversal which is our node's neighbors."
+        },
+        {
+            "start": 101.84,
+            "end": 106.84,
+            "text": " If we talk about zero then zero is the neighbor, the neighbor is the neighbor."
+        },
+        {
+            "start": 106.84,
+            "end": 111.84,
+            "text": " So we try to visit our neighbors in every traversal step."
+        },
+        {
+            "start": 111.84,
+            "end": 115.84,
+            "text": " And our neighbors exist in two conditions."
+        },
+        {
+            "start": 115.84,
+            "end": 120.84,
+            "text": " Either we have a neighbor that is unvisited or we have a neighbor that is visited."
+        },
+        {
+            "start": 120.84,
+            "end": 125.84,
+            "text": " For example if we perform BFS on this graph then what is the logic of BFS?"
+        },
+        {
+            "start": 125.84,
+            "end": 128.84,
+            "text": " First of all let us write the logic of basic BFS."
+        },
+        {
+            "start": 128.84,
+            "end": 134.84,
+            "text": " For BFS we generally make a function which we have the source node, we can get our"
+        },
+        {
+            "start": 134.84,
+            "end": 136.84,
+            "text": " visited Boolean array."
+        },
+        {
+            "start": 136.84,
+            "end": 141.84,
+            "text": " We track the Boolean array from which nodes we have already visited."
+        },
+        {
+            "start": 141.84,
+            "end": 145.84,
+            "text": " This way our BFS logic is in which we initialize Q."
+        },
+        {
+            "start": 145.84,
+            "end": 150.84,
+            "text": " We have Q which we store our integer values."
+        },
+        {
+            "start": 150.84,
+            "end": 153.84,
+            "text": " And we initially push Q into our source node."
+        },
+        {
+            "start": 153.84,
+            "end": 160.84,
+            "text": " For example if our source node is going to be zero then no source node is basically the starting node."
+        },
+        {
+            "start": 160.84,
+            "end": 165.84,
+            "text": " Then we start with BFS and push Q into our node."
+        },
+        {
+            "start": 165.84,
+            "end": 171.84,
+            "text": " So we will mark the source node as true."
+        },
+        {
+            "start": 171.84,
+            "end": 176.84,
+            "text": " Then we run our basic Y loop until Q does not become empty."
+        },
+        {
+            "start": 176.84,
+            "end": 182.84,
+            "text": " So until Q size is greater than zero then we do our current node."
+        },
+        {
+            "start": 182.84,
+            "end": 186.84,
+            "text": " In fact we take this current node as our U node."
+        },
+        {
+            "start": 186.84,
+            "end": 188.84,
+            "text": " We give U node as our U node."
+        },
+        {
+            "start": 188.84,
+            "end": 190.84,
+            "text": " We pop it from Q."
+        },
+        {
+            "start": 190.84,
+            "end": 193.84,
+            "text": " And then we have U node for all the neighbors."
+        },
+        {
+            "start": 193.84,
+            "end": 196.84,
+            "text": " Suppose U node is Vk."
+        },
+        {
+            "start": 196.84,
+            "end": 199.84,
+            "text": " So our V nodes are V."
+        },
+        {
+            "start": 199.84,
+            "end": 202.84,
+            "text": " We will run all the neighbors on U and the neighbors."
+        },
+        {
+            "start": 202.84,
+            "end": 208.84,
+            "text": " And generally we check if there is a node which is not visited."
+        },
+        {
+            "start": 208.84,
+            "end": 211.84,
+            "text": " There is a node V which is not visited."
+        },
+        {
+            "start": 211.84,
+            "end": 215.84,
+            "text": " So what we have to do is push Q into the V."
+        },
+        {
+            "start": 215.84,
+            "end": 218.84,
+            "text": " And we mark that as we are visited."
+        },
+        {
+            "start": 218.84,
+            "end": 221.84,
+            "text": " So that we do not push Q into the second time."
+        },
+        {
+            "start": 221.84,
+            "end": 224.84,
+            "text": " We go to the node once and then push Q into the V."
+        },
+        {
+            "start": 224.84,
+            "end": 226.84,
+            "text": " So this is our F condition."
+        },
+        {
+            "start": 226.84,
+            "end": 230.84,
+            "text": " This becomes our for loop on the neighbors."
+        },
+        {
+            "start": 230.84,
+            "end": 234.84,
+            "text": " And in this way we complete the entire Y loop."
+        },
+        {
+            "start": 234.84,
+            "end": 238.84,
+            "text": " So this is the entire logic of how BFS traversal works."
+        },
+        {
+            "start": 238.84,
+            "end": 240.84,
+            "text": " So once we minimize this a little bit."
+        },
+        {
+            "start": 240.84,
+            "end": 242.84,
+            "text": " So this is our complete BFS logic."
+        },
+        {
+            "start": 242.84,
+            "end": 245.84,
+            "text": " The logic that we do on our entire algorithm is over."
+        },
+        {
+            "start": 245.84,
+            "end": 250.84,
+            "text": " Now in this BFS algorithm, let us suppose we want to perform on this graph."
+        },
+        {
+            "start": 250.84,
+            "end": 252.84,
+            "text": " So we start with 0th node."
+        },
+        {
+            "start": 252.84,
+            "end": 257.84000000000003,
+            "text": " As we create a Q node, let us suppose this is my Q."
+        },
+        {
+            "start": 257.84000000000003,
+            "end": 262.84000000000003,
+            "text": " As we push Q into the node, what we do is we mark the 0th node."
+        },
+        {
+            "start": 262.84000000000003,
+            "end": 264.84000000000003,
+            "text": " That is, we have visited it."
+        },
+        {
+            "start": 264.84000000000003,
+            "end": 267.84000000000003,
+            "text": " Then we pop one by one and then we will pop our elements."
+        },
+        {
+            "start": 267.84,
+            "end": 269.84,
+            "text": " So we have visited the 0th node."
+        },
+        {
+            "start": 269.84,
+            "end": 273.84,
+            "text": " Then we push all the unvisited neighbors into the Q."
+        },
+        {
+            "start": 273.84,
+            "end": 276.84,
+            "text": " So the 1st neighbor of the 0th node is unvisited."
+        },
+        {
+            "start": 276.84,
+            "end": 279.84,
+            "text": " So we pushed the 1 into the Q and we have visited it."
+        },
+        {
+            "start": 279.84,
+            "end": 281.84,
+            "text": " We pushed the 2 into the Q and we have visited it."
+        },
+        {
+            "start": 281.84,
+            "end": 284.84,
+            "text": " We pushed the 3 into the Q and we have visited it."
+        },
+        {
+            "start": 284.84,
+            "end": 287.84,
+            "text": " So next time we will pop our Q from the 1 to the 1."
+        },
+        {
+            "start": 287.84,
+            "end": 288.84,
+            "text": " We will pop the 1 as we do."
+        },
+        {
+            "start": 288.84,
+            "end": 289.84,
+            "text": " Now we have control of 1."
+        },
+        {
+            "start": 289.84,
+            "end": 291.84,
+            "text": " The 2 neighbors of 1 are 0 and 2."
+        },
+        {
+            "start": 291.84,
+            "end": 294.84,
+            "text": " These are both already visited neighbors."
+        },
+        {
+            "start": 294.84,
+            "end": 297.84,
+            "text": " 0 is already visited and 2 is already visited."
+        },
+        {
+            "start": 297.84,
+            "end": 300.84,
+            "text": " That is, 1 of them does not exist any unvisited neighbor."
+        },
+        {
+            "start": 300.84,
+            "end": 303.84,
+            "text": " So when a person is unvisited neighbor,"
+        },
+        {
+            "start": 303.84,
+            "end": 305.84,
+            "text": " what we do is push Q in the Q."
+        },
+        {
+            "start": 305.84,
+            "end": 309.84,
+            "text": " Because we are visiting the neighbor."
+        },
+        {
+            "start": 309.84,
+            "end": 312.84,
+            "text": " So if a person is unvisited neighbor,"
+        },
+        {
+            "start": 312.84,
+            "end": 315.84,
+            "text": " we try to visit the neighbor."
+        },
+        {
+            "start": 315.84,
+            "end": 317.84,
+            "text": " But if a person is unvisited neighbor,"
+        },
+        {
+            "start": 317.84,
+            "end": 320.84,
+            "text": " then we have 2 cases of visiting neighbor."
+        },
+        {
+            "start": 321.84,
+            "end": 325.84,
+            "text": " First cases when our visited neighbor is the parent node."
+        },
+        {
+            "start": 325.84,
+            "end": 328.84,
+            "text": " The node is visited and there is a parent."
+        },
+        {
+            "start": 328.84,
+            "end": 330.84,
+            "text": " And the second case is the node that does not have a parent."
+        },
+        {
+            "start": 330.84,
+            "end": 332.84,
+            "text": " What does parent mean?"
+        },
+        {
+            "start": 332.84,
+            "end": 334.84,
+            "text": " Whenever we have a path in the BFS,"
+        },
+        {
+            "start": 334.84,
+            "end": 336.84,
+            "text": " which we traverse through."
+        },
+        {
+            "start": 336.84,
+            "end": 338.84,
+            "text": " Suppose we take 2 from 0 to 2."
+        },
+        {
+            "start": 338.84,
+            "end": 340.84,
+            "text": " So before we go to 1,"
+        },
+        {
+            "start": 340.84,
+            "end": 342.84,
+            "text": " then 1 will be the parent of 0."
+        },
+        {
+            "start": 342.84,
+            "end": 345.84,
+            "text": " If we come to 2, then 2 will be the parent of 1."
+        },
+        {
+            "start": 345.84,
+            "end": 347.84,
+            "text": " Similarly, if we go to 3 from 0 to 3,"
+        },
+        {
+            "start": 347.84,
+            "end": 349.84,
+            "text": " then 0 will be the parent of 0 to 4."
+        },
+        {
+            "start": 349.84,
+            "end": 352.84,
+            "text": " So for 4, 3 will be the parent of the parent."
+        },
+        {
+            "start": 352.84,
+            "end": 355.84,
+            "text": " So we have visited the first level in the node."
+        },
+        {
+            "start": 355.84,
+            "end": 356.84,
+            "text": " That becomes our parent."
+        },
+        {
+            "start": 356.84,
+            "end": 358.84,
+            "text": " The parent logic does not exist in the graph."
+        },
+        {
+            "start": 358.84,
+            "end": 361.84,
+            "text": " This is a theoretical logic which we are discussing."
+        },
+        {
+            "start": 361.84,
+            "end": 364.84,
+            "text": " We discuss the parent in binary trees."
+        },
+        {
+            "start": 364.84,
+            "end": 367.84,
+            "text": " But here we are supposing that every node is a parent."
+        },
+        {
+            "start": 367.84,
+            "end": 370.84,
+            "text": " For example, for 0, the parent is not a parent."
+        },
+        {
+            "start": 370.84,
+            "end": 375.84,
+            "text": " But because we have visited 1 from 0 to 2,"
+        },
+        {
+            "start": 375.84,
+            "end": 378.84,
+            "text": " and for 0 to 3, we have visited all the nodes."
+        },
+        {
+            "start": 378.84,
+            "end": 380.84,
+            "text": " So for 0, the parent will be 0."
+        },
+        {
+            "start": 380.84,
+            "end": 382.84,
+            "text": " For 0, the parent will be 0."
+        },
+        {
+            "start": 382.84,
+            "end": 384.84,
+            "text": " So when we come to 1,"
+        },
+        {
+            "start": 384.84,
+            "end": 386.84,
+            "text": " there are 2 nodes for 1."
+        },
+        {
+            "start": 386.84,
+            "end": 388.84,
+            "text": " They are two neighbors, which are already visited."
+        },
+        {
+            "start": 388.84,
+            "end": 391.84,
+            "text": " The first neighbor is 0, which is the parent of 1."
+        },
+        {
+            "start": 391.84,
+            "end": 393.84,
+            "text": " If there is a neighbor of some node,"
+        },
+        {
+            "start": 393.84,
+            "end": 396.84,
+            "text": " and it is visited, then this is a very normal thing."
+        },
+        {
+            "start": 396.84,
+            "end": 399.84,
+            "text": " Because we have visited 1 from this path."
+        },
+        {
+            "start": 399.84,
+            "end": 402.84,
+            "text": " So the node we have visited earlier,"
+        },
+        {
+            "start": 402.84,
+            "end": 404.84,
+            "text": " then if we have a node for the current node,"
+        },
+        {
+            "start": 404.84,
+            "end": 407.84,
+            "text": " then we have visited it naturally before."
+        },
+        {
+            "start": 407.84,
+            "end": 411.84,
+            "text": " But if there is another node for this,"
+        },
+        {
+            "start": 411.84,
+            "end": 413.84,
+            "text": " there is another neighbor, which is 2,"
+        },
+        {
+            "start": 413.84,
+            "end": 416.84,
+            "text": " which is visited, but 2 is not parent of 1."
+        },
+        {
+            "start": 416.84,
+            "end": 420.84,
+            "text": " So this means that here a special extra edge exists,"
+        },
+        {
+            "start": 420.84,
+            "end": 423.84,
+            "text": " which we call as back edge."
+        },
+        {
+            "start": 423.84,
+            "end": 427.84,
+            "text": " Back edge means that this extra edge exists,"
+        },
+        {
+            "start": 427.84,
+            "end": 430.84,
+            "text": " which is the undirected graph of the cycle condition."
+        },
+        {
+            "start": 430.84,
+            "end": 432.84,
+            "text": " Basically, one thought that"
+        },
+        {
+            "start": 432.84,
+            "end": 434.84,
+            "text": " I have not visited 2 through,"
+        },
+        {
+            "start": 434.84,
+            "end": 436.84,
+            "text": " so who has visited 2 through?"
+        },
+        {
+            "start": 436.84,
+            "end": 438.84,
+            "text": " Basically, one knows that"
+        },
+        {
+            "start": 438.84,
+            "end": 440.84,
+            "text": " only one has a path to reach 2."
+        },
+        {
+            "start": 440.84,
+            "end": 442.84,
+            "text": " This path is for reaching 2."
+        },
+        {
+            "start": 442.84,
+            "end": 445.84,
+            "text": " There is another path, which means"
+        },
+        {
+            "start": 445.84,
+            "end": 448.84,
+            "text": " there are multiple ways to reach the same node,"
+        },
+        {
+            "start": 448.84,
+            "end": 450.84,
+            "text": " which means this is the condition of a cycle."
+        },
+        {
+            "start": 450.84,
+            "end": 454.84,
+            "text": " So whenever we meet the back edge condition in the BFS,"
+        },
+        {
+            "start": 454.84,
+            "end": 456.84,
+            "text": " or in any traversal in the DFS,"
+        },
+        {
+            "start": 456.84,
+            "end": 458.84,
+            "text": " then we know that here,"
+        },
+        {
+            "start": 458.84,
+            "end": 460.84,
+            "text": " we have tested the cycle in this graph."
+        },
+        {
+            "start": 460.84,
+            "end": 462.84,
+            "text": " So basically, this is the back edge condition,"
+        },
+        {
+            "start": 462.84,
+            "end": 464.84,
+            "text": " which we have to detect."
+        },
+        {
+            "start": 464.84,
+            "end": 466.84,
+            "text": " How we will detect the back edge condition?"
+        },
+        {
+            "start": 466.84,
+            "end": 470.84,
+            "text": " For each node, whenever we want to detect the back edge,"
+        },
+        {
+            "start": 470.84,
+            "end": 475.84,
+            "text": " we will store the parent node with each node."
+        },
+        {
+            "start": 475.84,
+            "end": 478.84,
+            "text": " So for 0, the parent node will be minus 1,"
+        },
+        {
+            "start": 478.84,
+            "end": 481.84,
+            "text": " for 1, for 0, for 2, for 2, for 3, for 3, for 0,"
+        },
+        {
+            "start": 481.84,
+            "end": 483.84,
+            "text": " for 3, for 0, then each node will have a parent."
+        },
+        {
+            "start": 483.84,
+            "end": 486.84,
+            "text": " Similarly, when we travel 4 from 3 to 3,"
+        },
+        {
+            "start": 486.84,
+            "end": 487.84,
+            "text": " then the parent will be 3."
+        },
+        {
+            "start": 487.84,
+            "end": 490.84,
+            "text": " So this way, every node has its immediate parent,"
+        },
+        {
+            "start": 490.84,
+            "end": 492.84,
+            "text": " which we will store in our queue."
+        },
+        {
+            "start": 492.84,
+            "end": 494.84,
+            "text": " And when we are checking for some node,"
+        },
+        {
+            "start": 494.84,
+            "end": 496.84,
+            "text": " we are looking for neighbors."
+        },
+        {
+            "start": 496.84,
+            "end": 499.84,
+            "text": " So we are looking for unvisited neighbors."
+        },
+        {
+            "start": 499.84,
+            "end": 501.84,
+            "text": " But we also need to check that"
+        },
+        {
+            "start": 501.84,
+            "end": 504.84,
+            "text": " any neighbor who already has visited"
+        },
+        {
+            "start": 504.84,
+            "end": 507.84,
+            "text": " any neighbor, which is already visited"
+        },
+        {
+            "start": 507.84,
+            "end": 509.84,
+            "text": " and which is not the parent,"
+        },
+        {
+            "start": 509.84,
+            "end": 511.84,
+            "text": " this is the condition for the back edge."
+        },
+        {
+            "start": 511.84,
+            "end": 513.8399999999999,
+            "text": " That means, we have found our cycle here."
+        },
+        {
+            "start": 513.8399999999999,
+            "end": 515.8399999999999,
+            "text": " So by implementing these two things,"
+        },
+        {
+            "start": 515.84,
+            "end": 519.84,
+            "text": " we can change our BFS and do our cycle detection."
+        },
+        {
+            "start": 519.84,
+            "end": 522.84,
+            "text": " So basically, what exactly do we have to do?"
+        },
+        {
+            "start": 522.84,
+            "end": 524.84,
+            "text": " Let us remove this."
+        },
+        {
+            "start": 524.84,
+            "end": 527.84,
+            "text": " In our code, what exactly do we have to do?"
+        },
+        {
+            "start": 527.84,
+            "end": 532.84,
+            "text": " So one of the queue we will store two integer values."
+        },
+        {
+            "start": 532.84,
+            "end": 535.84,
+            "text": " First, our node will go and the second integer value"
+        },
+        {
+            "start": 535.84,
+            "end": 537.84,
+            "text": " is going to be the parent."
+        },
+        {
+            "start": 537.84,
+            "end": 539.84,
+            "text": " So now we will store the parent node,"
+        },
+        {
+            "start": 539.84,
+            "end": 541.84,
+            "text": " and the second one will store the parent"
+        },
+        {
+            "start": 541.84,
+            "end": 543.84,
+            "text": " in our queue."
+        },
+        {
+            "start": 543.84,
+            "end": 545.84,
+            "text": " So this is the queue."
+        },
+        {
+            "start": 545.84,
+            "end": 547.84,
+            "text": " So in our queue,"
+        },
+        {
+            "start": 547.84,
+            "end": 550.84,
+            "text": " now we will store the node and the parent node"
+        },
+        {
+            "start": 550.84,
+            "end": 552.84,
+            "text": " with the pairs of pairs,"
+        },
+        {
+            "start": 552.84,
+            "end": 554.84,
+            "text": " so that each node can drag the parent."
+        },
+        {
+            "start": 554.84,
+            "end": 557.84,
+            "text": " So when we will enter our source node,"
+        },
+        {
+            "start": 557.84,
+            "end": 559.84,
+            "text": " then the source node will be parent."
+        },
+        {
+            "start": 559.84,
+            "end": 562.84,
+            "text": " Minus 1 is equal to equal to any valid parent exist."
+        },
+        {
+            "start": 562.84,
+            "end": 564.84,
+            "text": " And whenever we will go on our neighbors,"
+        },
+        {
+            "start": 564.84,
+            "end": 566.84,
+            "text": " we would visit unvisited neighbors."
+        },
+        {
+            "start": 566.84,
+            "end": 568.84,
+            "text": " But this time,"
+        },
+        {
+            "start": 568.84,
+            "end": 570.84,
+            "text": " what do we have to do?"
+        },
+        {
+            "start": 570.84,
+            "end": 572.84,
+            "text": " Our already visited neighbors,"
+        },
+        {
+            "start": 572.84,
+            "end": 574.84,
+            "text": " that is, here we will get an L-save condition."
+        },
+        {
+            "start": 574.84,
+            "end": 576.84,
+            "text": " If the neighbor is already visited,"
+        },
+        {
+            "start": 576.84,
+            "end": 579.84,
+            "text": " but the neighbor's value is not equal to the parent value."
+        },
+        {
+            "start": 579.84,
+            "end": 581.84,
+            "text": " Where will the parent come from?"
+        },
+        {
+            "start": 581.84,
+            "end": 583.84,
+            "text": " We will pop the parent queue."
+        },
+        {
+            "start": 583.84,
+            "end": 585.84,
+            "text": " So we will pop the current node"
+        },
+        {
+            "start": 585.84,
+            "end": 588.84,
+            "text": " along with the parent."
+        },
+        {
+            "start": 588.84,
+            "end": 590.84,
+            "text": " So if the neighbor we get,"
+        },
+        {
+            "start": 590.84,
+            "end": 592.84,
+            "text": " which already visited is not the parent."
+        },
+        {
+            "start": 592.84,
+            "end": 594.84,
+            "text": " That is, this is the condition of a cycle."
+        },
+        {
+            "start": 594.84,
+            "end": 597.84,
+            "text": " And we will return the true value here."
+        },
+        {
+            "start": 597.84,
+            "end": 598.84,
+            "text": " That we have our cycle."
+        },
+        {
+            "start": 598.84,
+            "end": 601.84,
+            "text": " Otherwise, we can return a false."
+        },
+        {
+            "start": 601.84,
+            "end": 603.84,
+            "text": " So this becomes for,"
+        },
+        {
+            "start": 603.84,
+            "end": 605.84,
+            "text": " and this way, our Y-loop will be completed."
+        },
+        {
+            "start": 605.84,
+            "end": 607.84,
+            "text": " And in the last,"
+        },
+        {
+            "start": 607.84,
+            "end": 608.84,
+            "text": " that is, after this Y-loop,"
+        },
+        {
+            "start": 608.84,
+            "end": 610.84,
+            "text": " if we do not get a cycle,"
+        },
+        {
+            "start": 610.84,
+            "end": 612.84,
+            "text": " then in that case, we will write false key return statement"
+        },
+        {
+            "start": 612.84,
+            "end": 614.84,
+            "text": " in our code."
+        },
+        {
+            "start": 614.84,
+            "end": 616.84,
+            "text": " So this is the overall logic,"
+        },
+        {
+            "start": 616.84,
+            "end": 618.84,
+            "text": " which we will detect on the basis of the BFS."
+        },
+        {
+            "start": 618.84,
+            "end": 620.84,
+            "text": " Now, in this logic,"
+        },
+        {
+            "start": 620.84,
+            "end": 622.84,
+            "text": " we have seen that the BFS is used in the algorithm."
+        },
+        {
+            "start": 622.84,
+            "end": 623.84,
+            "text": " As it is used,"
+        },
+        {
+            "start": 623.84,
+            "end": 624.84,
+            "text": " we have changed it,"
+        },
+        {
+            "start": 624.84,
+            "end": 626.84,
+            "text": " like we have to store the pair in the queue."
+        },
+        {
+            "start": 626.84,
+            "end": 628.84,
+            "text": " Every time we store our parent,"
+        },
+        {
+            "start": 628.84,
+            "end": 630.84,
+            "text": " and if we pop the queue,"
+        },
+        {
+            "start": 630.84,
+            "end": 632.84,
+            "text": " then we will pop the parent."
+        },
+        {
+            "start": 632.84,
+            "end": 635.84,
+            "text": " Plus, the condition that we have to track"
+        },
+        {
+            "start": 635.84,
+            "end": 637.84,
+            "text": " to detect the back edge."
+        },
+        {
+            "start": 637.84,
+            "end": 639.84,
+            "text": " This is the same condition in the code of the DFS."
+        },
+        {
+            "start": 639.84,
+            "end": 641.84,
+            "text": " This is the same condition in the code of the BFS."
+        },
+        {
+            "start": 641.84,
+            "end": 644.84,
+            "text": " So if we look at the dry run of the entire process,"
+        },
+        {
+            "start": 644.84,
+            "end": 646.84,
+            "text": " we basically have to do logic."
+        },
+        {
+            "start": 646.84,
+            "end": 648.84,
+            "text": " We will start with zero."
+        },
+        {
+            "start": 648.84,
+            "end": 651.84,
+            "text": " So zero and parent minus 1 will push the queue in."
+        },
+        {
+            "start": 651.84,
+            "end": 652.84,
+            "text": " So next time,"
+        },
+        {
+            "start": 652.84,
+            "end": 654.84,
+            "text": " and we will mark this visited."
+        },
+        {
+            "start": 654.84,
+            "end": 655.84,
+            "text": " So next time,"
+        },
+        {
+            "start": 655.84,
+            "end": 658.84,
+            "text": " we will do all the neighbors for the loop."
+        },
+        {
+            "start": 658.84,
+            "end": 660.84,
+            "text": " So the first neighbor will come,"
+        },
+        {
+            "start": 660.84,
+            "end": 662.84,
+            "text": " the one whose parent will be zero."
+        },
+        {
+            "start": 662.84,
+            "end": 664.84,
+            "text": " We will visit the second neighbor,"
+        },
+        {
+            "start": 664.84,
+            "end": 666.84,
+            "text": " the one whose parent will be zero."
+        },
+        {
+            "start": 666.84,
+            "end": 668.84,
+            "text": " The third neighbor will come,"
+        },
+        {
+            "start": 668.84,
+            "end": 670.84,
+            "text": " the one whose parent will be zero."
+        },
+        {
+            "start": 670.84,
+            "end": 672.84,
+            "text": " So next time,"
+        },
+        {
+            "start": 672.84,
+            "end": 674.84,
+            "text": " we will pop the queue from our queue."
+        },
+        {
+            "start": 674.84,
+            "end": 675.84,
+            "text": " So this time,"
+        },
+        {
+            "start": 675.84,
+            "end": 677.84,
+            "text": " we have one in the queue."
+        },
+        {
+            "start": 677.84,
+            "end": 679.84,
+            "text": " So we will pop the queue from our queue."
+        },
+        {
+            "start": 679.84,
+            "end": 681.84,
+            "text": " Now we are standing at one."
+        },
+        {
+            "start": 681.84,
+            "end": 683.84,
+            "text": " So one neighbor is zero,"
+        },
+        {
+            "start": 683.84,
+            "end": 685.84,
+            "text": " but what is zero is the parent's."
+        },
+        {
+            "start": 685.84,
+            "end": 686.84,
+            "text": " So this is not the back edge."
+        },
+        {
+            "start": 686.84,
+            "end": 688.84,
+            "text": " The second neighbor is two,"
+        },
+        {
+            "start": 688.84,
+            "end": 689.84,
+            "text": " which is already visited,"
+        },
+        {
+            "start": 689.84,
+            "end": 691.84,
+            "text": " but one parent is two."
+        },
+        {
+            "start": 691.84,
+            "end": 692.84,
+            "text": " One parent is zero,"
+        },
+        {
+            "start": 692.84,
+            "end": 695.84,
+            "text": " which means that the condition of our back edge"
+        },
+        {
+            "start": 695.84,
+            "end": 698.84,
+            "text": " is meeting and we have a cycle detector here."
+        },
+        {
+            "start": 698.84,
+            "end": 700.84,
+            "text": " So we will return the same thing here."
+        },
+        {
+            "start": 700.84,
+            "end": 701.84,
+            "text": " True value."
+        },
+        {
+            "start": 701.84,
+            "end": 703.84,
+            "text": " So this is the entire logic of cycle detection"
+        },
+        {
+            "start": 703.84,
+            "end": 705.84,
+            "text": " and undirected graph using BFS."
+        },
+        {
+            "start": 705.84,
+            "end": 708.84,
+            "text": " Now let us convert this logic into C++ code."
+        },
+        {
+            "start": 708.84,
+            "end": 710.84,
+            "text": " So the code that we have created,"
+        },
+        {
+            "start": 710.84,
+            "end": 711.84,
+            "text": " the same graph,"
+        },
+        {
+            "start": 711.84,
+            "end": 712.84,
+            "text": " which we have dry run on."
+        },
+        {
+            "start": 712.84,
+            "end": 713.84,
+            "text": " So this way,"
+        },
+        {
+            "start": 713.84,
+            "end": 715.84,
+            "text": " our graph class exists,"
+        },
+        {
+            "start": 715.84,
+            "end": 717.84,
+            "text": " which we have created in the ad-edge name."
+        },
+        {
+            "start": 717.84,
+            "end": 720.84,
+            "text": " If you have created your own custom code for graph,"
+        },
+        {
+            "start": 720.84,
+            "end": 722.84,
+            "text": " then there is no point in talking about it."
+        },
+        {
+            "start": 722.84,
+            "end": 724.84,
+            "text": " You can tweak your own code a little bit."
+        },
+        {
+            "start": 724.84,
+            "end": 726.84,
+            "text": " We have discussed the core logic of this."
+        },
+        {
+            "start": 726.84,
+            "end": 728.84,
+            "text": " It is just a neighbor's condition,"
+        },
+        {
+            "start": 728.84,
+            "end": 730.84,
+            "text": " which I will change a little bit and click on the logic."
+        },
+        {
+            "start": 730.84,
+            "end": 732.84,
+            "text": " The rest of the entire code is the same for us."
+        },
+        {
+            "start": 732.84,
+            "end": 734.84,
+            "text": " So basically, we will create a function."
+        },
+        {
+            "start": 734.84,
+            "end": 736.84,
+            "text": " Let us call this Boolean is cycle."
+        },
+        {
+            "start": 736.84,
+            "end": 739.84,
+            "text": " This cycle function is our normal function,"
+        },
+        {
+            "start": 739.84,
+            "end": 744.84,
+            "text": " which we will access from our main function."
+        },
+        {
+            "start": 744.84,
+            "end": 749.84,
+            "text": " So we will set out the logic of our cycle."
+        },
+        {
+            "start": 749.84,
+            "end": 751.84,
+            "text": " And our core BFS code,"
+        },
+        {
+            "start": 751.84,
+            "end": 754.84,
+            "text": " we will perform it in the other function."
+        },
+        {
+            "start": 754.84,
+            "end": 760.84,
+            "text": " Let us call this is cycle in undirected graph using BFS."
+        },
+        {
+            "start": 760.84,
+            "end": 762.84,
+            "text": " So this is our function,"
+        },
+        {
+            "start": 762.84,
+            "end": 766.84,
+            "text": " which we will write in BFS code."
+        },
+        {
+            "start": 766.84,
+            "end": 769.84,
+            "text": " So here we have our source node."
+        },
+        {
+            "start": 769.84,
+            "end": 773.84,
+            "text": " And we are going to get a Boolean vector,"
+        },
+        {
+            "start": 773.84,
+            "end": 777.84,
+            "text": " which we will mark in our visited."
+        },
+        {
+            "start": 777.84,
+            "end": 779.84,
+            "text": " Let us create a queue."
+        },
+        {
+            "start": 779.84,
+            "end": 787.84,
+            "text": " We will have a queue of pair of integer values."
+        },
+        {
+            "start": 787.84,
+            "end": 789.84,
+            "text": " Let us call this as queue."
+        },
+        {
+            "start": 789.84,
+            "end": 792.84,
+            "text": " Because we will push in the beginning,"
+        },
+        {
+            "start": 793.84,
+            "end": 795.84,
+            "text": " we will push in the first node,"
+        },
+        {
+            "start": 795.84,
+            "end": 798.84,
+            "text": " and we will keep the parent to our source node."
+        },
+        {
+            "start": 798.84,
+            "end": 802.84,
+            "text": " And we will mark the visited of source node as true."
+        },
+        {
+            "start": 802.84,
+            "end": 804.84,
+            "text": " Then we will run a loop,"
+        },
+        {
+            "start": 804.84,
+            "end": 807.84,
+            "text": " until the queue size is greater than zero."
+        },
+        {
+            "start": 807.84,
+            "end": 810.84,
+            "text": " So we will pop up the queue,"
+        },
+        {
+            "start": 810.84,
+            "end": 813.84,
+            "text": " so we will pop up the queue on the front of the queue."
+        },
+        {
+            "start": 813.84,
+            "end": 816.84,
+            "text": " The first element will be the current node,"
+        },
+        {
+            "start": 816.84,
+            "end": 818.84,
+            "text": " which is the U- node."
+        },
+        {
+            "start": 818.84,
+            "end": 821.84,
+            "text": " And parent of U is equal to"
+        },
+        {
+            "start": 821.84,
+            "end": 824.84,
+            "text": " the second value of the queue on the front of the queue."
+        },
+        {
+            "start": 824.84,
+            "end": 827.84,
+            "text": " And we will pop up the queue on our pair."
+        },
+        {
+            "start": 827.84,
+            "end": 830.84,
+            "text": " We have to run all the neighbors on the loop."
+        },
+        {
+            "start": 830.84,
+            "end": 832.84,
+            "text": " Where are all the neighbors of the U- node?"
+        },
+        {
+            "start": 832.84,
+            "end": 834.84,
+            "text": " They are in the list."
+        },
+        {
+            "start": 834.84,
+            "end": 836.84,
+            "text": " So let us see how do we access the neighbors."
+        },
+        {
+            "start": 836.84,
+            "end": 839.84,
+            "text": " Basically list of integer."
+        },
+        {
+            "start": 839.84,
+            "end": 841.84,
+            "text": " If I want to access the neighbors,"
+        },
+        {
+            "start": 841.84,
+            "end": 843.84,
+            "text": " this is going to be L of U."
+        },
+        {
+            "start": 843.84,
+            "end": 846.84,
+            "text": " And we will run all the neighbors on the loop on the integer V."
+        },
+        {
+            "start": 846.84,
+            "end": 849.84,
+            "text": " This is a for each loop for all the neighbors."
+        },
+        {
+            "start": 850.84,
+            "end": 853.84,
+            "text": " We will check if there is an unvisited neighbor V."
+        },
+        {
+            "start": 853.84,
+            "end": 855.84,
+            "text": " So we have to visit it."
+        },
+        {
+            "start": 855.84,
+            "end": 857.84,
+            "text": " The meaning of visiting is,"
+        },
+        {
+            "start": 857.84,
+            "end": 859.84,
+            "text": " first we will push the queue inside the queue."
+        },
+        {
+            "start": 859.84,
+            "end": 861.84,
+            "text": " And the queue will be the parent of V,"
+        },
+        {
+            "start": 861.84,
+            "end": 863.84,
+            "text": " the parent of V will be the parent of V."
+        },
+        {
+            "start": 863.84,
+            "end": 867.84,
+            "text": " Because we assume that we can get a V with the user."
+        },
+        {
+            "start": 867.84,
+            "end": 871.84,
+            "text": " Then we will mark the V of V as true."
+        },
+        {
+            "start": 871.84,
+            "end": 875.84,
+            "text": " And the L of L will be the case that V is already visited."
+        },
+        {
+            "start": 875.84,
+            "end": 881.84,
+            "text": " This is not equal to U-Current or Parent of U."
+        },
+        {
+            "start": 881.84,
+            "end": 885.84,
+            "text": " So in this case, we have a back edge that exists."
+        },
+        {
+            "start": 885.84,
+            "end": 887.84,
+            "text": " If U-Current is not equal to V,"
+        },
+        {
+            "start": 887.84,
+            "end": 890.84,
+            "text": " then here this is the condition and we will return it from here."
+        },
+        {
+            "start": 890.84,
+            "end": 893.84,
+            "text": " The true value, that there is a cycle that exists."
+        },
+        {
+            "start": 893.84,
+            "end": 896.84,
+            "text": " So this is basically our cycle condition."
+        },
+        {
+            "start": 896.84,
+            "end": 899.84,
+            "text": " This whole loop is going to end if it is not detected yet."
+        },
+        {
+            "start": 899.84,
+            "end": 901.84,
+            "text": " So we will return it to false."
+        },
+        {
+            "start": 901.84,
+            "end": 909.84,
+            "text": " So this is the core logic that will be the cycle detection."
+        },
+        {
+            "start": 909.84,
+            "end": 915.84,
+            "text": " This cycle can be created for all sorts of sources."
+        },
+        {
+            "start": 915.84,
+            "end": 917.84,
+            "text": " So we will create a vector."
+        },
+        {
+            "start": 917.84,
+            "end": 919.84,
+            "text": " Which will be visited."
+        },
+        {
+            "start": 919.84,
+            "end": 922.84,
+            "text": " So we will initialize the false value."
+        },
+        {
+            "start": 922.84,
+            "end": 927.84,
+            "text": " And all the nodes on our graph will be visited."
+        },
+        {
+            "start": 927.84,
+            "end": 929.84,
+            "text": " If there is an unvisited node,"
+        },
+        {
+            "start": 929.84,
+            "end": 932.84,
+            "text": " then we have to use the BFS."
+        },
+        {
+            "start": 932.84,
+            "end": 935.84,
+            "text": " This loop is going to be written in this function"
+        },
+        {
+            "start": 935.84,
+            "end": 938.84,
+            "text": " because our graph is disconnected."
+        },
+        {
+            "start": 938.84,
+            "end": 940.84,
+            "text": " Generally, when we imagine a graph,"
+        },
+        {
+            "start": 940.84,
+            "end": 942.84,
+            "text": " we imagine a connected graph."
+        },
+        {
+            "start": 942.84,
+            "end": 945.84,
+            "text": " But the graph that we get is also connected."
+        },
+        {
+            "start": 945.84,
+            "end": 948.84,
+            "text": " It means that within the graph,"
+        },
+        {
+            "start": 948.84,
+            "end": 950.84,
+            "text": " there are 3 nodes."
+        },
+        {
+            "start": 950.84,
+            "end": 952.84,
+            "text": " 1, 2, 3, which exists in this way."
+        },
+        {
+            "start": 952.84,
+            "end": 956.84,
+            "text": " And the next node is 4, 5, 6, which exists in this way."
+        },
+        {
+            "start": 956.84,
+            "end": 960.84,
+            "text": " Even though this component and this component are not connected,"
+        },
+        {
+            "start": 960.84,
+            "end": 964.84,
+            "text": " but we can create a single graph"
+        },
+        {
+            "start": 964.84,
+            "end": 966.84,
+            "text": " between these two."
+        },
+        {
+            "start": 966.84,
+            "end": 968.84,
+            "text": " So we can create a second component"
+        },
+        {
+            "start": 968.84,
+            "end": 971.84,
+            "text": " that we have to enter into the second component."
+        },
+        {
+            "start": 971.84,
+            "end": 974.84,
+            "text": " So we should have a loop to ensure that all the components are visited"
+        },
+        {
+            "start": 974.84,
+            "end": 977.84,
+            "text": " and we are visiting all the nodes to find a cycle."
+        },
+        {
+            "start": 977.84,
+            "end": 982.84,
+            "text": " So here, if we find out that this function"
+        },
+        {
+            "start": 982.84,
+            "end": 989.84,
+            "text": " has returned a cycle for our i-at node,"
+        },
+        {
+            "start": 989.84,
+            "end": 991.84,
+            "text": " which we have visited,"
+        },
+        {
+            "start": 991.84,
+            "end": 993.84,
+            "text": " we will send it here,"
+        },
+        {
+            "start": 993.84,
+            "end": 996.84,
+            "text": " so we will return it here, true value."
+        },
+        {
+            "start": 996.84,
+            "end": 999.84,
+            "text": " Or else, we will return it in the last one, false value."
+        },
+        {
+            "start": 999.84,
+            "end": 1000.84,
+            "text": " So this is the function,"
+        },
+        {
+            "start": 1000.84,
+            "end": 1003.84,
+            "text": " just call it main function, call it this cycle."
+        },
+        {
+            "start": 1003.84,
+            "end": 1005.84,
+            "text": " And what will we do directly in this cycle?"
+        },
+        {
+            "start": 1005.84,
+            "end": 1007.84,
+            "text": " Call it our BFS value function."
+        },
+        {
+            "start": 1007.84,
+            "end": 1010.84,
+            "text": " Now, here, the overall time complexity"
+        },
+        {
+            "start": 1010.84,
+            "end": 1014.84,
+            "text": " is going to be the same as BFS function time complexity,"
+        },
+        {
+            "start": 1014.84,
+            "end": 1016.84,
+            "text": " which will be big of V plus E."
+        },
+        {
+            "start": 1016.84,
+            "end": 1019.84,
+            "text": " So the same time complexity in BFS is the same time complexity."
+        },
+        {
+            "start": 1019.84,
+            "end": 1021.84,
+            "text": " We will solve our question in the same time complexity."
+        },
+        {
+            "start": 1021.84,
+            "end": 1023.84,
+            "text": " So we have called this,"
+        },
+        {
+            "start": 1023.84,
+            "end": 1026.8400000000001,
+            "text": " for the same graph, let's test it."
+        },
+        {
+            "start": 1026.8400000000001,
+            "end": 1028.8400000000001,
+            "text": " So here, we have one print,"
+        },
+        {
+            "start": 1028.8400000000001,
+            "end": 1030.8400000000001,
+            "text": " that is true, we have a cycle exists."
+        },
+        {
+            "start": 1030.8400000000001,
+            "end": 1031.8400000000001,
+            "text": " But let us suppose,"
+        },
+        {
+            "start": 1031.8400000000001,
+            "end": 1035.8400000000001,
+            "text": " if we don't exist in this edge,"
+        },
+        {
+            "start": 1035.8400000000001,
+            "end": 1037.8400000000001,
+            "text": " or if we don't exist in this edge,"
+        },
+        {
+            "start": 1037.84,
+            "end": 1039.84,
+            "text": " then there will be no cycle exists."
+        },
+        {
+            "start": 1039.84,
+            "end": 1041.84,
+            "text": " Let us remove this 0 to 2,"
+        },
+        {
+            "start": 1041.84,
+            "end": 1043.84,
+            "text": " if we comment on this,"
+        },
+        {
+            "start": 1043.84,
+            "end": 1045.84,
+            "text": " in this case, we have false print,"
+        },
+        {
+            "start": 1045.84,
+            "end": 1047.84,
+            "text": " false means there is no cycle exists."
+        },
+        {
+            "start": 1047.84,
+            "end": 1049.84,
+            "text": " Similarly, if we keep this edge,"
+        },
+        {
+            "start": 1049.84,
+            "end": 1052.84,
+            "text": " if we don't exist in this edge,"
+        },
+        {
+            "start": 1052.84,
+            "end": 1054.84,
+            "text": " then there will be no cycle exists."
+        },
+        {
+            "start": 1054.84,
+            "end": 1056.84,
+            "text": " So 0 and 1,"
+        },
+        {
+            "start": 1056.84,
+            "end": 1058.84,
+            "text": " we will take this edge,"
+        },
+        {
+            "start": 1058.84,
+            "end": 1060.84,
+            "text": " then we should have a false value, which is 0."
+        },
+        {
+            "start": 1060.84,
+            "end": 1063.84,
+            "text": " Which means, our cycle detection code is working well."
+        },
+        {
+            "start": 1063.84,
+            "end": 1065.84,
+            "text": " Now, this is the core logic for cycle detection."
+        },
+        {
+            "start": 1065.84,
+            "end": 1066.84,
+            "text": " We have questions about this."
+        },
+        {
+            "start": 1066.84,
+            "end": 1069.84,
+            "text": " Generally, the preferred approach is using DFS."
+        },
+        {
+            "start": 1069.84,
+            "end": 1072.84,
+            "text": " We covered the last lecture in the DFS approach."
+        },
+        {
+            "start": 1072.84,
+            "end": 1074.84,
+            "text": " That is the most preferred, most intuitive approach."
+        },
+        {
+            "start": 1074.84,
+            "end": 1076.84,
+            "text": " If we want to detect this method,"
+        },
+        {
+            "start": 1076.84,
+            "end": 1077.84,
+            "text": " then we can do it."
+        },
+        {
+            "start": 1077.84,
+            "end": 1079.84,
+            "text": " The core logic has discussed."
+        },
+        {
+            "start": 1079.84,
+            "end": 1080.84,
+            "text": " Depending upon the question,"
+        },
+        {
+            "start": 1080.84,
+            "end": 1081.84,
+            "text": " we have graph,"
+        },
+        {
+            "start": 1081.84,
+            "end": 1083.84,
+            "text": " which way will we represent,"
+        },
+        {
+            "start": 1083.84,
+            "end": 1084.84,
+            "text": " on its basis,"
+        },
+        {
+            "start": 1084.84,
+            "end": 1086.84,
+            "text": " we can tweak our code."
+        },
+        {
+            "start": 1086.84,
+            "end": 1088.84,
+            "text": " The logic of the other cycle detection will be there."
+        },
+        {
+            "start": 1088.84,
+            "end": 1091.84,
+            "text": " So I hope that we have successfully completed today's lecture."
+        },
+        {
+            "start": 1091.84,
+            "end": 1092.84,
+            "text": " If you have completed the lecture,"
+        },
+        {
+            "start": 1092.84,
+            "end": 1093.84,
+            "text": " you can mark it in the comments."
+        },
+        {
+            "start": 1093.84,
+            "end": 1095.84,
+            "text": " Also, we can also share your progress with me on Twitter,"
+        },
+        {
+            "start": 1095.84,
+            "end": 1097.84,
+            "text": " which will be available in the description box."
+        },
+        {
+            "start": 1097.84,
+            "end": 1099.84,
+            "text": " Today, we will meet in the next lecture,"
+        },
+        {
+            "start": 1099.84,
+            "end": 1101.84,
+            "text": " till then keep learning and keep exploring."
+        }
+    ]
+}

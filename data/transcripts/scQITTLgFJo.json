@@ -1,0 +1,2023 @@
+{
+    "video_id": "scQITTLgFJo",
+    "title": "BFS Traversal in Graphs | Data Structure & Algorithms",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to cover BFS traversals in graphs. Now from the first lecture we have already covered what exactly are graphs and how do we create them. And in today's lecture we will cover BFS traversals in detail. So today we will explore the algorithm, dry run code and time and space complexity. Now when we talk about graph traversals, this is how we read the traversals of trees. In the trees we read the order post order pre order traversals, the level order traversals. So in this graph we have BFS traversals and DFS traversals. So we are going to cover both the traversals. First let's talk about BFS traversals which is also called breadth first search. A breadth first search traversal is a very fundamental common rule which we can remember. Basically BFS and DFS have BFS, we call it travel to immediate neighbors first. If we stand on any node then first we will travel to immediate neighbors before we travel any other node in the graph. So basically if we talk about this graph then let us suppose we should use BFS traversals for this graph. Now first we have a major difference between graph and tree traversals. We know that in trees we have a starting point. Whenever we have a tree structure then the starting point of the tree structure in traversals is always the root of the tree. But in the graph we have no such a starting point. We can start any vertex of the graph. For the sake of simplicity what we will do is start our zero vertex from this. Now the breadth first search rule says travel to the immediate neighbors first. Let us suppose we have started from zero. Now as we travel to any node in the graph then let us suppose we have printed the value of that node. Similarly we will mark it as visited. Now this visited mark is important for both BFS and DFS. Important is because graphs exist in many cycles. In trees there is a hierarchy structure. So there is no such thing that in the child's connection we will get a ancestor from the back. But in graphs there is no parent child relationship. So it is possible that if we go from zero to one to two to four and come back from connection to us. So we do not go into this loop again and again. That is why it is important to ensure that we have visited the conconcee vertex. And the concee vertex is in the new one of our traversals. So as we have traversed zero we have visited it. The rule says travel to immediate neighbors first. So for zero concon immediate neighbors is zero to immediate neighbors. So what next time we will visit one, we will print one value of one. So next we will visit one of our immediate neighbors. So if we see immediate neighbors then the value of immediate neighbors is zero, two and three. If the zero already has visited us then we will not have to visit. So next we will visit two and three. So first we will mark two, then we will mark three. And after that we will mark two immediate neighbors. So two immediate neighbors are two. One is already visited. Next is four which we have not visited yet. So next we will visit four which means we will print four values. So this is how we do BFS traversal in a graph. So BFS traversal rule says that we have to visit immediate neighbors first. Now what can we do about this? So if we were on one, we would know that if we were on one, then we would visit four and then three. But because one for one is immediate neighbors two and three. So we will visit two and three first and then four. So this is how BFS works. In which immediate neighbors we will visit first. So we can visualize this in this way. This is the source node. Source node is basically our starting node. So source node is the next level value nodes. So we will visit the next traversal. Then the next level value nodes will visit the next time. And then the next level value nodes will visit. This is very similar to level order traversal in trees. In trees, level order traversal says that if our tree structure is shown like this, then we will visit each time at one level. So in level order traversal, we used to use Q. So in BFS we are travelling from level wise to level. We are just deciding on our neighbors. And to implement BFS, we are using Q. How do we exactly implement BFS traversal? Let's take the example of the same graph. Before implementing BFS, we take Q. We create Q. So let's suppose this is our Q. And also we create an area called Boolean area, which we will use as our visited. For example, this is the area we created. If we have five vertices, then we will also use our size of the area equal to 5. So we will use equal to 2, 3 and 4. And we will initialize our area with all the false values. The false value means that this is our visited area, which we have not visited yet. We will always start with a particular source node. For example, 0 is our source node. And to start with the initialization process, we will use our source node. Like we would insert the root in the tree, we will insert our starting node in the tree, and we will mark it as visited. To mark the true tree, we have marked it as visited. So now we will start with Q. We have to pop nodes and the nodes that are first immediate neighbors. We will mark them as visited, and we will also push them in the tree. Until we travel all the nodes, we will not be able to eat our Q. Basically, what do we have to do? We have created our Q and visited the tree, so we will move to a loop. Until we have Q, we will not be able to eat it. Till we have Q, we will pop our Q from our value. And let us suppose this is our integer U value. Basically, if we consider 1 from 0 to 1, we will get a edge from U to V to the edge, where we have U value. Let us suppose we have popped one by one from Q. So we will use one from U value. And we will get a edge from U to V to the edge. And we will get a edge from U to V. So we will mark it as our source node, and this is our destination node. So whenever we want to say source node, we will mark it as U and whenever we want to say destination, we can say V. So these are easily recognizable symbols that we can use. So basically, we are popping our source node, and now we will find all the destinations for source node. After popping it, we can print it, we have set the U and then we will run a loop for all neighbors of U. We want to track all the neighbors on the loop, that if we want to track any unvisited neighbor, we always know that we always visit the unvisited neighbor. So we will check that if our V is basically the neighbor, we will denote every neighbor as V. If we visit V is false, in this case, we have to do two things. Let us resize this a bit, and in fact, we will take our visited neighbor here. And let us resize this. If we have V, the neighbor, if that is unvisited, then we will mark it as V, that is, we will set the V value of the visited neighbor, and then we will push the unvisited neighbor V into V. So these are the two steps that we want to do, and in this way, we can run a loop for all the neighbors. And this is our outer loop, where we will pop up an element and push the neighbors, until our entire v is removed. So this is the basic logic that we are going to follow. This logic is very similar to the way we have done the level order reversal, and once we see this implementation, we have started to push our source node into the QK, which is zero, and we have made it true. Now what we will do is, first of all, we will pop up our source node from Q. So we have popped up the zero, and now our U value is zero. Next thing we will do is print the zero, so let us suppose this is my output window, which we have printed the zero. Then we will check all the neighbors' views, for all the neighbors of U, we will check if it is visited or not for each neighbor. So we already know that the zero is one neighbor, one, but if it is false, then it is not visited. So what we will do is, first of all, we will visit one. We will visit one. We have made the true mark here, and then we have visited the one. Then we will push one into the Q. So we will push one into the QK. So we have the next one. Then we will repeat our process twice, and then we will pop up our next value. So we have popped up the next QK. We will print the one in the output window, this is our output. And then we will check all the neighbors of one. For one, we will do three neighbors, which exist 0, 2 and 3. So we will check for three neighbors, for one, we will do the first one, when we will check the zero, we already have visited. So we will not do these two things. The next neighbor of one is two, two is not visited. So two are not visited, so we will visit the first one. We will do the true mark here, and we will do the true mark here. Then we will push two into the QK. But we will not pop up now. The one of the one that is one neighbor is also saved. So for the next neighbor of three, we will visit the first one. So we will do the true mark here. And then we are also going to push three at the end of the Q. Before popping two, we will push three into the QK, which means that our immediate neighbors will be the first process, as compared to immediate neighbors. So the next level, we will be the next one. After popping two, two are popped, then this becomes our next U. And after popping two, we will also do the print. Now we will check the neighbors of two. The first neighbor of two is one, which is already visited. So we will not do anything. The second neighbor of four is not visited. So first of all, we will mark the first one. Then we will mark it with a V. And we will push four into the QK. So we pushed four into the QK. Next we are going to pop three. This time, we have given three to us. Now for three neighbors, we will see three neighbors, which is already visited. So we will not take action. After popping four, now we have U4. And we have also given four to us. For four, there is only one neighbor, which is already visited. So we do not do anything. And finally, the QK is completely empty. And this way, we have gotten our BFS traversal. So in BFS traversal, we have 0, 1, 2, 3, 4, a whole sending order sequence of our nodes comes out. And in this way, we implement BFS traversal. So this is the basic logic of BFS traversal. We will run all the neighbors' loops for our U. We have all the neighbors' values in the list. So when we go to UIT index, we have all V, which means our neighbors' values will be added. So this is how we are going to implement our for loop. Other things are going to be very simple in our implementation. So let us convert this entire pseudo code into C++ code. And then we are going to discuss the time complexity of BFS traversal. So the code was in the graph, which we have already implemented. This was the same graph, which we have tried. Let us remove this print adjacency list function, because we need this as such. We will make a new function, which will be for BFS traversal. So let us call this function BFS. And in the BFS traversal, we do not have any such as such. First of all, we will create a queue of integer. Let us call this queue. And in fact, we will include this queue. So why? So why we have to push the first node, to take our source node as zero. And we will visit it. So to create a vector, we will create as vector of Boolean values. The size of the vertices will initialize as the size of all the vertices. So the size of the nodes will be visited to us. And we will initialize all the values as false. So this is our visited vector. We will mark the visible of zero as true. Then we are going to have a while loop, until our queue size is greater than zero. So we need our source node, which we will pop from our queue. So in fact, we will check the queue dot front. And then we will pop this value from the queue. Basically, we have given this name U, we could also name this source. Our variable is this, we could also name this source. Because whenever we are talking about neighbors, we are talking about immediate neighbors. But we are talking about the destination of the source and destination. We are saying destination is V and we are saying source is U. We are saying U. Then we are going to simply see out U with some space. And then we are going to have a loop on the neighbors. U that all the neighbors are, they exist in the list of index U. So we will use a for each loop, where all the values of this list will be in V. We have to check for every variable, if this is visited or not visited. So if the neighbor is not visited, V is our immediate neighbor. If the immediate neighbor is not visited, in that case, we will visit first. Visited of V is equal to true. And then why we will push into V in V. Visited V value. As our value will be complete, we are going to have end offline. And this is how the entire BFS traversal is going to work. Let us also call this function. Here for graph, we will call BFS function. Let's save this and run. Our output is the same as the dry run output that we had, which is 0, 1, 2 and 3. So here, if we talk about time and complexity, then why we are visiting all the neighbors for each vertex. So whenever we visit all the neighbors for each single vertex, in that case, we have a graph of the worst case time and complexity. That is V plus E. All the vertices plus all the edges in the graph. This is the worst case time and complexity for BFS traversal. So I hope that we will get the complete logic of BFS traversal. Now let me also tell you one more thing, where many beginners confuse each other. Sometimes beginners don't remember BFS' code or anything. And they implement it themselves. So there is this one common mistake that a lot of beginners do when they are studying BFS for the first time. And that mistake basically is that whatever we have to do to visit our neighbor, they do not visit when they are pushing in the queue, but when they are printing the node. Basically, let me give you an example of this. Let us suppose that we have a graph in which we have three nodes. These nodes are connected with each other in the form of this triangle and this is the graph that we have. Now let us suppose we are performing BFS. Now if we perform BFS in normal way, then why we will perform BFS? Because we will insert one in the queue. We have made one mark as true. We have one print. One came in the immediate neighbors and two came in the same way. We have made two mark as true. Three came in the same way. Next we will pop up the two. So all neighbors are visited. Then we will pop up the three. And this way BFS will be completed. But a common mistake that we do is that when we print our source node we write the line of true mark on our source node. Now this becomes a wrong implementation. How does it become a wrong implementation? Basically whenever we print a node we should first print our node visit mark in the queue or we have a wrong implementation. How does it come to the wrong implementation? Let us suppose that we have started with one. We have pushed one in the queue. When we pop one in the queue we have made it a top-visited mark. Then we have pushed one in the queue. Then we are popping it. So we have printed one. Now we will push one immediate neighbor in the queue. So one of the one immediate neighbor is 2. One immediate neighbor is 3. And we have not even visited the two. This is the wrong implementation. We have not visited the two. Next we are popping two. If we pop it, then we will mark it with this. So we will see what we will see for two. We will see for two. One neighbor is visited but the other neighbor is not visited. The other neighbor is not visited. That means we will add the other neighbor in the queue. Then we will pop three. We will mark three as visits. We will pop three from the second. We will mark three as visits. And the third will be 3. So this is a common mistake that we do not want to do. We will mark the elements as visits. When we will push them in the queue. This is the line. We will push them in the queue. If we print the elements that we will mark. Then we will not have any output of the BFS traversal. So this is a common mistake that we have to avoid. Whenever we talk about BFS and DFS codes. There are many fundamental programming codes. Whenever we talk about graphs. And these are the codes that we should have on our tips. As much as we can write a forward loop. As much as we can write a forward loop. For the graph, we should remember the BFS traversal code. Then we will solve the questions of graphs. Because these are very basic codes. Like pre-order of trees. These are the order of post-order traversal. This is the basic code for us. The tips for us should be on our tips. So that is why it is my strong advice to you. To pause the lecture once. And to take three different examples of graphs. You can draw them by thinking about any graph. You have to dry run the BFS traversal. And also you have to write the BFS code. That is exactly what I am answering. That is what I have got in my dry run. So if we practice on three different examples. So our BFS code will be on our tips. And it will be easier for us to solve the graph questions in the future lectures. So I hope in today's lecture we will understand BFS traversal very well. In the next lecture we will complete the DFS traversal in graphs. In today's lecture we will learn and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.0,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to cover"
+        },
+        {
+            "start": 8.0,
+            "end": 9.0,
+            "text": " BFS traversals in graphs."
+        },
+        {
+            "start": 9.0,
+            "end": 14.0,
+            "text": " Now from the first lecture we have already covered what exactly are graphs and how do we create them."
+        },
+        {
+            "start": 14.0,
+            "end": 18.0,
+            "text": " And in today's lecture we will cover BFS traversals in detail."
+        },
+        {
+            "start": 18.0,
+            "end": 23.0,
+            "text": " So today we will explore the algorithm, dry run code and time and space complexity."
+        },
+        {
+            "start": 23.0,
+            "end": 27.0,
+            "text": " Now when we talk about graph traversals, this is how we read the traversals of trees."
+        },
+        {
+            "start": 27.0,
+            "end": 31.0,
+            "text": " In the trees we read the order post order pre order traversals, the level order traversals."
+        },
+        {
+            "start": 31.0,
+            "end": 35.0,
+            "text": " So in this graph we have BFS traversals and DFS traversals."
+        },
+        {
+            "start": 35.0,
+            "end": 37.0,
+            "text": " So we are going to cover both the traversals."
+        },
+        {
+            "start": 37.0,
+            "end": 42.0,
+            "text": " First let's talk about BFS traversals which is also called breadth first search."
+        },
+        {
+            "start": 42.0,
+            "end": 48.0,
+            "text": " A breadth first search traversal is a very fundamental common rule which we can remember."
+        },
+        {
+            "start": 48.0,
+            "end": 56.0,
+            "text": " Basically BFS and DFS have BFS, we call it travel to immediate neighbors first."
+        },
+        {
+            "start": 56.0,
+            "end": 66.0,
+            "text": " If we stand on any node then first we will travel to immediate neighbors before we travel any other node in the graph."
+        },
+        {
+            "start": 66.0,
+            "end": 72.0,
+            "text": " So basically if we talk about this graph then let us suppose we should use BFS traversals for this graph."
+        },
+        {
+            "start": 72.0,
+            "end": 75.0,
+            "text": " Now first we have a major difference between graph and tree traversals."
+        },
+        {
+            "start": 75.0,
+            "end": 77.0,
+            "text": " We know that in trees we have a starting point."
+        },
+        {
+            "start": 77.0,
+            "end": 84.0,
+            "text": " Whenever we have a tree structure then the starting point of the tree structure in traversals is always the root of the tree."
+        },
+        {
+            "start": 84.0,
+            "end": 87.0,
+            "text": " But in the graph we have no such a starting point."
+        },
+        {
+            "start": 87.0,
+            "end": 90.0,
+            "text": " We can start any vertex of the graph."
+        },
+        {
+            "start": 90.0,
+            "end": 95.0,
+            "text": " For the sake of simplicity what we will do is start our zero vertex from this."
+        },
+        {
+            "start": 95.0,
+            "end": 100.0,
+            "text": " Now the breadth first search rule says travel to the immediate neighbors first."
+        },
+        {
+            "start": 100.0,
+            "end": 102.0,
+            "text": " Let us suppose we have started from zero."
+        },
+        {
+            "start": 102.0,
+            "end": 109.0,
+            "text": " Now as we travel to any node in the graph then let us suppose we have printed the value of that node."
+        },
+        {
+            "start": 110.0,
+            "end": 113.0,
+            "text": " Similarly we will mark it as visited."
+        },
+        {
+            "start": 113.0,
+            "end": 118.0,
+            "text": " Now this visited mark is important for both BFS and DFS."
+        },
+        {
+            "start": 118.0,
+            "end": 122.0,
+            "text": " Important is because graphs exist in many cycles."
+        },
+        {
+            "start": 122.0,
+            "end": 124.0,
+            "text": " In trees there is a hierarchy structure."
+        },
+        {
+            "start": 124.0,
+            "end": 129.0,
+            "text": " So there is no such thing that in the child's connection we will get a ancestor from the back."
+        },
+        {
+            "start": 129.0,
+            "end": 133.0,
+            "text": " But in graphs there is no parent child relationship."
+        },
+        {
+            "start": 133.0,
+            "end": 139.0,
+            "text": " So it is possible that if we go from zero to one to two to four and come back from connection to us."
+        },
+        {
+            "start": 139.0,
+            "end": 142.0,
+            "text": " So we do not go into this loop again and again."
+        },
+        {
+            "start": 142.0,
+            "end": 146.0,
+            "text": " That is why it is important to ensure that we have visited the conconcee vertex."
+        },
+        {
+            "start": 146.0,
+            "end": 149.0,
+            "text": " And the concee vertex is in the new one of our traversals."
+        },
+        {
+            "start": 149.0,
+            "end": 152.0,
+            "text": " So as we have traversed zero we have visited it."
+        },
+        {
+            "start": 152.0,
+            "end": 156.0,
+            "text": " The rule says travel to immediate neighbors first."
+        },
+        {
+            "start": 156.0,
+            "end": 159.0,
+            "text": " So for zero concon immediate neighbors is zero to immediate neighbors."
+        },
+        {
+            "start": 159.0,
+            "end": 164.0,
+            "text": " So what next time we will visit one, we will print one value of one."
+        },
+        {
+            "start": 164.0,
+            "end": 169.0,
+            "text": " So next we will visit one of our immediate neighbors."
+        },
+        {
+            "start": 169.0,
+            "end": 174.0,
+            "text": " So if we see immediate neighbors then the value of immediate neighbors is zero, two and three."
+        },
+        {
+            "start": 174.0,
+            "end": 177.0,
+            "text": " If the zero already has visited us then we will not have to visit."
+        },
+        {
+            "start": 177.0,
+            "end": 180.0,
+            "text": " So next we will visit two and three."
+        },
+        {
+            "start": 180.0,
+            "end": 184.0,
+            "text": " So first we will mark two, then we will mark three."
+        },
+        {
+            "start": 185.0,
+            "end": 191.0,
+            "text": " And after that we will mark two immediate neighbors."
+        },
+        {
+            "start": 191.0,
+            "end": 193.0,
+            "text": " So two immediate neighbors are two."
+        },
+        {
+            "start": 193.0,
+            "end": 195.0,
+            "text": " One is already visited."
+        },
+        {
+            "start": 195.0,
+            "end": 197.0,
+            "text": " Next is four which we have not visited yet."
+        },
+        {
+            "start": 197.0,
+            "end": 201.0,
+            "text": " So next we will visit four which means we will print four values."
+        },
+        {
+            "start": 201.0,
+            "end": 204.0,
+            "text": " So this is how we do BFS traversal in a graph."
+        },
+        {
+            "start": 204.0,
+            "end": 209.0,
+            "text": " So BFS traversal rule says that we have to visit immediate neighbors first."
+        },
+        {
+            "start": 209.0,
+            "end": 211.0,
+            "text": " Now what can we do about this?"
+        },
+        {
+            "start": 211.0,
+            "end": 218.0,
+            "text": " So if we were on one, we would know that if we were on one, then we would visit four and then three."
+        },
+        {
+            "start": 218.0,
+            "end": 221.0,
+            "text": " But because one for one is immediate neighbors two and three."
+        },
+        {
+            "start": 221.0,
+            "end": 224.0,
+            "text": " So we will visit two and three first and then four."
+        },
+        {
+            "start": 224.0,
+            "end": 226.0,
+            "text": " So this is how BFS works."
+        },
+        {
+            "start": 226.0,
+            "end": 229.0,
+            "text": " In which immediate neighbors we will visit first."
+        },
+        {
+            "start": 229.0,
+            "end": 231.0,
+            "text": " So we can visualize this in this way."
+        },
+        {
+            "start": 231.0,
+            "end": 232.0,
+            "text": " This is the source node."
+        },
+        {
+            "start": 232.0,
+            "end": 234.0,
+            "text": " Source node is basically our starting node."
+        },
+        {
+            "start": 234.0,
+            "end": 237.0,
+            "text": " So source node is the next level value nodes."
+        },
+        {
+            "start": 237.0,
+            "end": 239.0,
+            "text": " So we will visit the next traversal."
+        },
+        {
+            "start": 239.0,
+            "end": 242.0,
+            "text": " Then the next level value nodes will visit the next time."
+        },
+        {
+            "start": 242.0,
+            "end": 245.0,
+            "text": " And then the next level value nodes will visit."
+        },
+        {
+            "start": 245.0,
+            "end": 248.0,
+            "text": " This is very similar to level order traversal in trees."
+        },
+        {
+            "start": 248.0,
+            "end": 253.0,
+            "text": " In trees, level order traversal says that if our tree structure is shown like this,"
+        },
+        {
+            "start": 253.0,
+            "end": 255.0,
+            "text": " then we will visit each time at one level."
+        },
+        {
+            "start": 255.0,
+            "end": 258.0,
+            "text": " So in level order traversal, we used to use Q."
+        },
+        {
+            "start": 258.0,
+            "end": 261.0,
+            "text": " So in BFS we are travelling from level wise to level."
+        },
+        {
+            "start": 261.0,
+            "end": 263.0,
+            "text": " We are just deciding on our neighbors."
+        },
+        {
+            "start": 263.0,
+            "end": 266.0,
+            "text": " And to implement BFS, we are using Q."
+        },
+        {
+            "start": 266.0,
+            "end": 269.0,
+            "text": " How do we exactly implement BFS traversal?"
+        },
+        {
+            "start": 269.0,
+            "end": 271.0,
+            "text": " Let's take the example of the same graph."
+        },
+        {
+            "start": 271.0,
+            "end": 274.0,
+            "text": " Before implementing BFS, we take Q."
+        },
+        {
+            "start": 274.0,
+            "end": 276.0,
+            "text": " We create Q."
+        },
+        {
+            "start": 276.0,
+            "end": 278.0,
+            "text": " So let's suppose this is our Q."
+        },
+        {
+            "start": 278.0,
+            "end": 282.0,
+            "text": " And also we create an area called Boolean area,"
+        },
+        {
+            "start": 282.0,
+            "end": 284.0,
+            "text": " which we will use as our visited."
+        },
+        {
+            "start": 284.0,
+            "end": 287.0,
+            "text": " For example, this is the area we created."
+        },
+        {
+            "start": 287.0,
+            "end": 292.0,
+            "text": " If we have five vertices, then we will also use our size of the area equal to 5."
+        },
+        {
+            "start": 292.0,
+            "end": 295.0,
+            "text": " So we will use equal to 2, 3 and 4."
+        },
+        {
+            "start": 295.0,
+            "end": 299.0,
+            "text": " And we will initialize our area with all the false values."
+        },
+        {
+            "start": 299.0,
+            "end": 302.0,
+            "text": " The false value means that this is our visited area,"
+        },
+        {
+            "start": 302.0,
+            "end": 305.0,
+            "text": " which we have not visited yet."
+        },
+        {
+            "start": 305.0,
+            "end": 308.0,
+            "text": " We will always start with a particular source node."
+        },
+        {
+            "start": 308.0,
+            "end": 311.0,
+            "text": " For example, 0 is our source node."
+        },
+        {
+            "start": 311.0,
+            "end": 314.0,
+            "text": " And to start with the initialization process, we will use our source node."
+        },
+        {
+            "start": 314.0,
+            "end": 317.0,
+            "text": " Like we would insert the root in the tree,"
+        },
+        {
+            "start": 317.0,
+            "end": 320.0,
+            "text": " we will insert our starting node in the tree,"
+        },
+        {
+            "start": 320.0,
+            "end": 322.0,
+            "text": " and we will mark it as visited."
+        },
+        {
+            "start": 322.0,
+            "end": 325.0,
+            "text": " To mark the true tree, we have marked it as visited."
+        },
+        {
+            "start": 325.0,
+            "end": 327.0,
+            "text": " So now we will start with Q."
+        },
+        {
+            "start": 327.0,
+            "end": 332.0,
+            "text": " We have to pop nodes and the nodes that are first immediate neighbors."
+        },
+        {
+            "start": 332.0,
+            "end": 336.0,
+            "text": " We will mark them as visited, and we will also push them in the tree."
+        },
+        {
+            "start": 336.0,
+            "end": 339.0,
+            "text": " Until we travel all the nodes,"
+        },
+        {
+            "start": 339.0,
+            "end": 342.0,
+            "text": " we will not be able to eat our Q."
+        },
+        {
+            "start": 342.0,
+            "end": 344.0,
+            "text": " Basically, what do we have to do?"
+        },
+        {
+            "start": 344.0,
+            "end": 347.0,
+            "text": " We have created our Q and visited the tree,"
+        },
+        {
+            "start": 347.0,
+            "end": 349.0,
+            "text": " so we will move to a loop."
+        },
+        {
+            "start": 349.0,
+            "end": 351.0,
+            "text": " Until we have Q, we will not be able to eat it."
+        },
+        {
+            "start": 351.0,
+            "end": 356.0,
+            "text": " Till we have Q, we will pop our Q from our value."
+        },
+        {
+            "start": 356.0,
+            "end": 361.0,
+            "text": " And let us suppose this is our integer U value."
+        },
+        {
+            "start": 361.0,
+            "end": 364.0,
+            "text": " Basically, if we consider 1 from 0 to 1,"
+        },
+        {
+            "start": 364.0,
+            "end": 367.0,
+            "text": " we will get a edge from U to V to the edge,"
+        },
+        {
+            "start": 367.0,
+            "end": 369.0,
+            "text": " where we have U value."
+        },
+        {
+            "start": 369.0,
+            "end": 372.0,
+            "text": " Let us suppose we have popped one by one from Q."
+        },
+        {
+            "start": 372.0,
+            "end": 374.0,
+            "text": " So we will use one from U value."
+        },
+        {
+            "start": 374.0,
+            "end": 377.0,
+            "text": " And we will get a edge from U to V to the edge."
+        },
+        {
+            "start": 377.0,
+            "end": 379.0,
+            "text": " And we will get a edge from U to V."
+        },
+        {
+            "start": 379.0,
+            "end": 381.0,
+            "text": " So we will mark it as our source node,"
+        },
+        {
+            "start": 381.0,
+            "end": 383.0,
+            "text": " and this is our destination node."
+        },
+        {
+            "start": 383.0,
+            "end": 385.0,
+            "text": " So whenever we want to say source node,"
+        },
+        {
+            "start": 385.0,
+            "end": 389.0,
+            "text": " we will mark it as U and whenever we want to say destination,"
+        },
+        {
+            "start": 389.0,
+            "end": 390.0,
+            "text": " we can say V."
+        },
+        {
+            "start": 390.0,
+            "end": 393.0,
+            "text": " So these are easily recognizable symbols that we can use."
+        },
+        {
+            "start": 393.0,
+            "end": 396.0,
+            "text": " So basically, we are popping our source node,"
+        },
+        {
+            "start": 396.0,
+            "end": 400.0,
+            "text": " and now we will find all the destinations for source node."
+        },
+        {
+            "start": 400.0,
+            "end": 403.0,
+            "text": " After popping it, we can print it,"
+        },
+        {
+            "start": 403.0,
+            "end": 409.0,
+            "text": " we have set the U and then we will run a loop for all neighbors of U."
+        },
+        {
+            "start": 409.0,
+            "end": 412.0,
+            "text": " We want to track all the neighbors on the loop,"
+        },
+        {
+            "start": 412.0,
+            "end": 414.0,
+            "text": " that if we want to track any unvisited neighbor,"
+        },
+        {
+            "start": 414.0,
+            "end": 417.0,
+            "text": " we always know that we always visit the unvisited neighbor."
+        },
+        {
+            "start": 417.0,
+            "end": 422.0,
+            "text": " So we will check that if our V is basically the neighbor,"
+        },
+        {
+            "start": 422.0,
+            "end": 424.0,
+            "text": " we will denote every neighbor as V."
+        },
+        {
+            "start": 424.0,
+            "end": 429.0,
+            "text": " If we visit V is false,"
+        },
+        {
+            "start": 429.0,
+            "end": 432.0,
+            "text": " in this case, we have to do two things."
+        },
+        {
+            "start": 432.0,
+            "end": 435.0,
+            "text": " Let us resize this a bit,"
+        },
+        {
+            "start": 435.0,
+            "end": 440.0,
+            "text": " and in fact, we will take our visited neighbor here."
+        },
+        {
+            "start": 440.0,
+            "end": 443.0,
+            "text": " And let us resize this."
+        },
+        {
+            "start": 443.0,
+            "end": 447.0,
+            "text": " If we have V, the neighbor, if that is unvisited,"
+        },
+        {
+            "start": 447.0,
+            "end": 450.0,
+            "text": " then we will mark it as V,"
+        },
+        {
+            "start": 450.0,
+            "end": 453.0,
+            "text": " that is, we will set the V value of the visited neighbor,"
+        },
+        {
+            "start": 453.0,
+            "end": 457.0,
+            "text": " and then we will push the unvisited neighbor V into V."
+        },
+        {
+            "start": 457.0,
+            "end": 460.0,
+            "text": " So these are the two steps that we want to do,"
+        },
+        {
+            "start": 460.0,
+            "end": 463.0,
+            "text": " and in this way, we can run a loop for all the neighbors."
+        },
+        {
+            "start": 463.0,
+            "end": 465.0,
+            "text": " And this is our outer loop,"
+        },
+        {
+            "start": 465.0,
+            "end": 469.0,
+            "text": " where we will pop up an element and push the neighbors,"
+        },
+        {
+            "start": 469.0,
+            "end": 471.0,
+            "text": " until our entire v is removed."
+        },
+        {
+            "start": 471.0,
+            "end": 474.0,
+            "text": " So this is the basic logic that we are going to follow."
+        },
+        {
+            "start": 474.0,
+            "end": 478.0,
+            "text": " This logic is very similar to the way we have done the level order reversal,"
+        },
+        {
+            "start": 478.0,
+            "end": 480.0,
+            "text": " and once we see this implementation,"
+        },
+        {
+            "start": 480.0,
+            "end": 484.0,
+            "text": " we have started to push our source node into the QK,"
+        },
+        {
+            "start": 484.0,
+            "end": 486.0,
+            "text": " which is zero, and we have made it true."
+        },
+        {
+            "start": 486.0,
+            "end": 488.0,
+            "text": " Now what we will do is, first of all,"
+        },
+        {
+            "start": 488.0,
+            "end": 490.0,
+            "text": " we will pop up our source node from Q."
+        },
+        {
+            "start": 490.0,
+            "end": 492.0,
+            "text": " So we have popped up the zero,"
+        },
+        {
+            "start": 492.0,
+            "end": 494.0,
+            "text": " and now our U value is zero."
+        },
+        {
+            "start": 494.0,
+            "end": 496.0,
+            "text": " Next thing we will do is print the zero,"
+        },
+        {
+            "start": 496.0,
+            "end": 498.0,
+            "text": " so let us suppose this is my output window,"
+        },
+        {
+            "start": 498.0,
+            "end": 500.0,
+            "text": " which we have printed the zero."
+        },
+        {
+            "start": 500.0,
+            "end": 504.0,
+            "text": " Then we will check all the neighbors' views,"
+        },
+        {
+            "start": 504.0,
+            "end": 506.0,
+            "text": " for all the neighbors of U,"
+        },
+        {
+            "start": 506.0,
+            "end": 508.0,
+            "text": " we will check if it is visited or not for each neighbor."
+        },
+        {
+            "start": 508.0,
+            "end": 511.0,
+            "text": " So we already know that the zero is one neighbor,"
+        },
+        {
+            "start": 511.0,
+            "end": 514.0,
+            "text": " one, but if it is false, then it is not visited."
+        },
+        {
+            "start": 514.0,
+            "end": 517.0,
+            "text": " So what we will do is, first of all, we will visit one."
+        },
+        {
+            "start": 517.0,
+            "end": 519.0,
+            "text": " We will visit one."
+        },
+        {
+            "start": 519.0,
+            "end": 521.0,
+            "text": " We have made the true mark here,"
+        },
+        {
+            "start": 521.0,
+            "end": 523.0,
+            "text": " and then we have visited the one."
+        },
+        {
+            "start": 523.0,
+            "end": 525.0,
+            "text": " Then we will push one into the Q."
+        },
+        {
+            "start": 525.0,
+            "end": 528.0,
+            "text": " So we will push one into the QK."
+        },
+        {
+            "start": 528.0,
+            "end": 530.0,
+            "text": " So we have the next one."
+        },
+        {
+            "start": 530.0,
+            "end": 532.0,
+            "text": " Then we will repeat our process twice,"
+        },
+        {
+            "start": 532.0,
+            "end": 535.0,
+            "text": " and then we will pop up our next value."
+        },
+        {
+            "start": 535.0,
+            "end": 537.0,
+            "text": " So we have popped up the next QK."
+        },
+        {
+            "start": 537.0,
+            "end": 540.0,
+            "text": " We will print the one in the output window,"
+        },
+        {
+            "start": 540.0,
+            "end": 542.0,
+            "text": " this is our output."
+        },
+        {
+            "start": 542.0,
+            "end": 545.0,
+            "text": " And then we will check all the neighbors of one."
+        },
+        {
+            "start": 545.0,
+            "end": 547.0,
+            "text": " For one, we will do three neighbors,"
+        },
+        {
+            "start": 547.0,
+            "end": 549.0,
+            "text": " which exist 0, 2 and 3."
+        },
+        {
+            "start": 549.0,
+            "end": 551.0,
+            "text": " So we will check for three neighbors,"
+        },
+        {
+            "start": 551.0,
+            "end": 553.0,
+            "text": " for one, we will do the first one,"
+        },
+        {
+            "start": 553.0,
+            "end": 555.0,
+            "text": " when we will check the zero,"
+        },
+        {
+            "start": 555.0,
+            "end": 557.0,
+            "text": " we already have visited."
+        },
+        {
+            "start": 557.0,
+            "end": 559.0,
+            "text": " So we will not do these two things."
+        },
+        {
+            "start": 559.0,
+            "end": 560.0,
+            "text": " The next neighbor of one is two,"
+        },
+        {
+            "start": 560.0,
+            "end": 561.0,
+            "text": " two is not visited."
+        },
+        {
+            "start": 561.0,
+            "end": 562.0,
+            "text": " So two are not visited,"
+        },
+        {
+            "start": 562.0,
+            "end": 564.0,
+            "text": " so we will visit the first one."
+        },
+        {
+            "start": 564.0,
+            "end": 566.0,
+            "text": " We will do the true mark here,"
+        },
+        {
+            "start": 566.0,
+            "end": 568.0,
+            "text": " and we will do the true mark here."
+        },
+        {
+            "start": 568.0,
+            "end": 570.0,
+            "text": " Then we will push two into the QK."
+        },
+        {
+            "start": 570.0,
+            "end": 573.0,
+            "text": " But we will not pop up now."
+        },
+        {
+            "start": 573.0,
+            "end": 576.0,
+            "text": " The one of the one that is one neighbor is also saved."
+        },
+        {
+            "start": 576.0,
+            "end": 578.0,
+            "text": " So for the next neighbor of three,"
+        },
+        {
+            "start": 578.0,
+            "end": 580.0,
+            "text": " we will visit the first one."
+        },
+        {
+            "start": 580.0,
+            "end": 582.0,
+            "text": " So we will do the true mark here."
+        },
+        {
+            "start": 582.0,
+            "end": 586.0,
+            "text": " And then we are also going to push three at the end of the Q."
+        },
+        {
+            "start": 586.0,
+            "end": 587.0,
+            "text": " Before popping two,"
+        },
+        {
+            "start": 587.0,
+            "end": 589.0,
+            "text": " we will push three into the QK,"
+        },
+        {
+            "start": 589.0,
+            "end": 591.0,
+            "text": " which means that our immediate neighbors"
+        },
+        {
+            "start": 591.0,
+            "end": 593.0,
+            "text": " will be the first process,"
+        },
+        {
+            "start": 593.0,
+            "end": 596.0,
+            "text": " as compared to immediate neighbors."
+        },
+        {
+            "start": 596.0,
+            "end": 597.0,
+            "text": " So the next level,"
+        },
+        {
+            "start": 597.0,
+            "end": 599.0,
+            "text": " we will be the next one."
+        },
+        {
+            "start": 600.0,
+            "end": 602.0,
+            "text": " After popping two,"
+        },
+        {
+            "start": 602.0,
+            "end": 603.0,
+            "text": " two are popped,"
+        },
+        {
+            "start": 603.0,
+            "end": 605.0,
+            "text": " then this becomes our next U."
+        },
+        {
+            "start": 605.0,
+            "end": 606.0,
+            "text": " And after popping two,"
+        },
+        {
+            "start": 606.0,
+            "end": 607.0,
+            "text": " we will also do the print."
+        },
+        {
+            "start": 607.0,
+            "end": 609.0,
+            "text": " Now we will check the neighbors of two."
+        },
+        {
+            "start": 609.0,
+            "end": 611.0,
+            "text": " The first neighbor of two is one,"
+        },
+        {
+            "start": 611.0,
+            "end": 612.0,
+            "text": " which is already visited."
+        },
+        {
+            "start": 612.0,
+            "end": 613.0,
+            "text": " So we will not do anything."
+        },
+        {
+            "start": 613.0,
+            "end": 615.0,
+            "text": " The second neighbor of four is not visited."
+        },
+        {
+            "start": 615.0,
+            "end": 617.0,
+            "text": " So first of all, we will mark the first one."
+        },
+        {
+            "start": 617.0,
+            "end": 619.0,
+            "text": " Then we will mark it with a V."
+        },
+        {
+            "start": 619.0,
+            "end": 622.0,
+            "text": " And we will push four into the QK."
+        },
+        {
+            "start": 622.0,
+            "end": 624.0,
+            "text": " So we pushed four into the QK."
+        },
+        {
+            "start": 624.0,
+            "end": 626.0,
+            "text": " Next we are going to pop three."
+        },
+        {
+            "start": 626.0,
+            "end": 628.0,
+            "text": " This time, we have given three to us."
+        },
+        {
+            "start": 628.0,
+            "end": 630.0,
+            "text": " Now for three neighbors,"
+        },
+        {
+            "start": 630.0,
+            "end": 631.0,
+            "text": " we will see three neighbors,"
+        },
+        {
+            "start": 631.0,
+            "end": 633.0,
+            "text": " which is already visited."
+        },
+        {
+            "start": 633.0,
+            "end": 634.0,
+            "text": " So we will not take action."
+        },
+        {
+            "start": 634.0,
+            "end": 636.0,
+            "text": " After popping four,"
+        },
+        {
+            "start": 636.0,
+            "end": 637.0,
+            "text": " now we have U4."
+        },
+        {
+            "start": 637.0,
+            "end": 639.0,
+            "text": " And we have also given four to us."
+        },
+        {
+            "start": 639.0,
+            "end": 641.0,
+            "text": " For four, there is only one neighbor,"
+        },
+        {
+            "start": 641.0,
+            "end": 642.0,
+            "text": " which is already visited."
+        },
+        {
+            "start": 642.0,
+            "end": 643.0,
+            "text": " So we do not do anything."
+        },
+        {
+            "start": 643.0,
+            "end": 644.0,
+            "text": " And finally,"
+        },
+        {
+            "start": 644.0,
+            "end": 646.0,
+            "text": " the QK is completely empty."
+        },
+        {
+            "start": 646.0,
+            "end": 649.0,
+            "text": " And this way, we have gotten our BFS traversal."
+        },
+        {
+            "start": 649.0,
+            "end": 650.0,
+            "text": " So in BFS traversal,"
+        },
+        {
+            "start": 650.0,
+            "end": 652.0,
+            "text": " we have 0, 1, 2, 3, 4,"
+        },
+        {
+            "start": 652.0,
+            "end": 654.0,
+            "text": " a whole sending order sequence"
+        },
+        {
+            "start": 654.0,
+            "end": 656.0,
+            "text": " of our nodes comes out."
+        },
+        {
+            "start": 656.0,
+            "end": 659.0,
+            "text": " And in this way, we implement BFS traversal."
+        },
+        {
+            "start": 659.0,
+            "end": 661.0,
+            "text": " So this is the basic logic of BFS traversal."
+        },
+        {
+            "start": 661.0,
+            "end": 664.0,
+            "text": " We will run all the neighbors' loops for our U."
+        },
+        {
+            "start": 664.0,
+            "end": 666.0,
+            "text": " We have all the neighbors' values in the list."
+        },
+        {
+            "start": 666.0,
+            "end": 669.0,
+            "text": " So when we go to UIT index,"
+        },
+        {
+            "start": 669.0,
+            "end": 671.0,
+            "text": " we have all V,"
+        },
+        {
+            "start": 671.0,
+            "end": 673.0,
+            "text": " which means our neighbors' values will be added."
+        },
+        {
+            "start": 673.0,
+            "end": 675.0,
+            "text": " So this is how we are going to implement our for loop."
+        },
+        {
+            "start": 675.0,
+            "end": 678.0,
+            "text": " Other things are going to be very simple in our implementation."
+        },
+        {
+            "start": 678.0,
+            "end": 682.0,
+            "text": " So let us convert this entire pseudo code into C++ code."
+        },
+        {
+            "start": 682.0,
+            "end": 685.0,
+            "text": " And then we are going to discuss the time complexity of BFS traversal."
+        },
+        {
+            "start": 685.0,
+            "end": 688.0,
+            "text": " So the code was in the graph,"
+        },
+        {
+            "start": 688.0,
+            "end": 690.0,
+            "text": " which we have already implemented."
+        },
+        {
+            "start": 690.0,
+            "end": 692.0,
+            "text": " This was the same graph, which we have tried."
+        },
+        {
+            "start": 692.0,
+            "end": 695.0,
+            "text": " Let us remove this print adjacency list function,"
+        },
+        {
+            "start": 695.0,
+            "end": 697.0,
+            "text": " because we need this as such."
+        },
+        {
+            "start": 697.0,
+            "end": 699.0,
+            "text": " We will make a new function,"
+        },
+        {
+            "start": 699.0,
+            "end": 702.0,
+            "text": " which will be for BFS traversal."
+        },
+        {
+            "start": 702.0,
+            "end": 705.0,
+            "text": " So let us call this function BFS."
+        },
+        {
+            "start": 705.0,
+            "end": 708.0,
+            "text": " And in the BFS traversal,"
+        },
+        {
+            "start": 708.0,
+            "end": 710.0,
+            "text": " we do not have any such as such."
+        },
+        {
+            "start": 710.0,
+            "end": 713.0,
+            "text": " First of all, we will create a queue of integer."
+        },
+        {
+            "start": 713.0,
+            "end": 715.0,
+            "text": " Let us call this queue."
+        },
+        {
+            "start": 715.0,
+            "end": 718.0,
+            "text": " And in fact, we will include this queue."
+        },
+        {
+            "start": 718.0,
+            "end": 720.0,
+            "text": " So why?"
+        },
+        {
+            "start": 720.0,
+            "end": 725.0,
+            "text": " So why we have to push the first node,"
+        },
+        {
+            "start": 725.0,
+            "end": 729.0,
+            "text": " to take our source node as zero."
+        },
+        {
+            "start": 729.0,
+            "end": 732.0,
+            "text": " And we will visit it."
+        },
+        {
+            "start": 732.0,
+            "end": 734.0,
+            "text": " So to create a vector,"
+        },
+        {
+            "start": 734.0,
+            "end": 737.0,
+            "text": " we will create as vector of Boolean values."
+        },
+        {
+            "start": 737.0,
+            "end": 741.0,
+            "text": " The size of the vertices will initialize as the size of all the vertices."
+        },
+        {
+            "start": 741.0,
+            "end": 744.0,
+            "text": " So the size of the nodes will be visited to us."
+        },
+        {
+            "start": 744.0,
+            "end": 747.0,
+            "text": " And we will initialize all the values as false."
+        },
+        {
+            "start": 747.0,
+            "end": 749.0,
+            "text": " So this is our visited vector."
+        },
+        {
+            "start": 749.0,
+            "end": 754.0,
+            "text": " We will mark the visible of zero as true."
+        },
+        {
+            "start": 754.0,
+            "end": 757.0,
+            "text": " Then we are going to have a while loop,"
+        },
+        {
+            "start": 757.0,
+            "end": 760.0,
+            "text": " until our queue size is greater than zero."
+        },
+        {
+            "start": 760.0,
+            "end": 763.0,
+            "text": " So we need our source node,"
+        },
+        {
+            "start": 763.0,
+            "end": 765.0,
+            "text": " which we will pop from our queue."
+        },
+        {
+            "start": 765.0,
+            "end": 768.0,
+            "text": " So in fact, we will check the queue dot front."
+        },
+        {
+            "start": 768.0,
+            "end": 771.0,
+            "text": " And then we will pop this value from the queue."
+        },
+        {
+            "start": 771.0,
+            "end": 774.0,
+            "text": " Basically, we have given this name U,"
+        },
+        {
+            "start": 774.0,
+            "end": 776.0,
+            "text": " we could also name this source."
+        },
+        {
+            "start": 776.0,
+            "end": 779.0,
+            "text": " Our variable is this, we could also name this source."
+        },
+        {
+            "start": 779.0,
+            "end": 781.0,
+            "text": " Because whenever we are talking about neighbors,"
+        },
+        {
+            "start": 781.0,
+            "end": 784.0,
+            "text": " we are talking about immediate neighbors."
+        },
+        {
+            "start": 784.0,
+            "end": 787.0,
+            "text": " But we are talking about the destination of the source and destination."
+        },
+        {
+            "start": 787.0,
+            "end": 790.0,
+            "text": " We are saying destination is V and we are saying source is U."
+        },
+        {
+            "start": 790.0,
+            "end": 792.0,
+            "text": " We are saying U."
+        },
+        {
+            "start": 792.0,
+            "end": 795.0,
+            "text": " Then we are going to simply see out U with some space."
+        },
+        {
+            "start": 796.0,
+            "end": 798.0,
+            "text": " And then we are going to have a loop on the neighbors."
+        },
+        {
+            "start": 798.0,
+            "end": 800.0,
+            "text": " U that all the neighbors are,"
+        },
+        {
+            "start": 800.0,
+            "end": 803.0,
+            "text": " they exist in the list of index U."
+        },
+        {
+            "start": 803.0,
+            "end": 805.0,
+            "text": " So we will use a for each loop,"
+        },
+        {
+            "start": 805.0,
+            "end": 809.0,
+            "text": " where all the values of this list will be in V."
+        },
+        {
+            "start": 809.0,
+            "end": 812.0,
+            "text": " We have to check for every variable,"
+        },
+        {
+            "start": 812.0,
+            "end": 814.0,
+            "text": " if this is visited or not visited."
+        },
+        {
+            "start": 814.0,
+            "end": 816.0,
+            "text": " So if the neighbor is not visited,"
+        },
+        {
+            "start": 816.0,
+            "end": 819.0,
+            "text": " V is our immediate neighbor."
+        },
+        {
+            "start": 819.0,
+            "end": 821.0,
+            "text": " If the immediate neighbor is not visited,"
+        },
+        {
+            "start": 821.0,
+            "end": 824.0,
+            "text": " in that case, we will visit first."
+        },
+        {
+            "start": 824.0,
+            "end": 826.0,
+            "text": " Visited of V is equal to true."
+        },
+        {
+            "start": 826.0,
+            "end": 829.0,
+            "text": " And then why we will push into V in V."
+        },
+        {
+            "start": 829.0,
+            "end": 830.0,
+            "text": " Visited V value."
+        },
+        {
+            "start": 830.0,
+            "end": 832.0,
+            "text": " As our value will be complete,"
+        },
+        {
+            "start": 833.0,
+            "end": 836.0,
+            "text": " we are going to have end offline."
+        },
+        {
+            "start": 836.0,
+            "end": 840.0,
+            "text": " And this is how the entire BFS traversal is going to work."
+        },
+        {
+            "start": 840.0,
+            "end": 842.0,
+            "text": " Let us also call this function."
+        },
+        {
+            "start": 842.0,
+            "end": 845.0,
+            "text": " Here for graph, we will call BFS function."
+        },
+        {
+            "start": 845.0,
+            "end": 847.0,
+            "text": " Let's save this and run."
+        },
+        {
+            "start": 847.0,
+            "end": 851.0,
+            "text": " Our output is the same as the dry run output that we had,"
+        },
+        {
+            "start": 851.0,
+            "end": 853.0,
+            "text": " which is 0, 1, 2 and 3."
+        },
+        {
+            "start": 853.0,
+            "end": 856.0,
+            "text": " So here, if we talk about time and complexity,"
+        },
+        {
+            "start": 856.0,
+            "end": 860.0,
+            "text": " then why we are visiting all the neighbors"
+        },
+        {
+            "start": 860.0,
+            "end": 862.0,
+            "text": " for each vertex."
+        },
+        {
+            "start": 862.0,
+            "end": 866.0,
+            "text": " So whenever we visit all the neighbors for each single vertex,"
+        },
+        {
+            "start": 866.0,
+            "end": 871.0,
+            "text": " in that case, we have a graph of the worst case time and complexity."
+        },
+        {
+            "start": 871.0,
+            "end": 873.0,
+            "text": " That is V plus E."
+        },
+        {
+            "start": 873.0,
+            "end": 876.0,
+            "text": " All the vertices plus all the edges in the graph."
+        },
+        {
+            "start": 876.0,
+            "end": 879.0,
+            "text": " This is the worst case time and complexity for BFS traversal."
+        },
+        {
+            "start": 879.0,
+            "end": 883.0,
+            "text": " So I hope that we will get the complete logic of BFS traversal."
+        },
+        {
+            "start": 883.0,
+            "end": 885.0,
+            "text": " Now let me also tell you one more thing,"
+        },
+        {
+            "start": 885.0,
+            "end": 888.0,
+            "text": " where many beginners confuse each other."
+        },
+        {
+            "start": 888.0,
+            "end": 890.0,
+            "text": " Sometimes beginners don't remember BFS' code or anything."
+        },
+        {
+            "start": 890.0,
+            "end": 892.0,
+            "text": " And they implement it themselves."
+        },
+        {
+            "start": 892.0,
+            "end": 895.0,
+            "text": " So there is this one common mistake that a lot of beginners"
+        },
+        {
+            "start": 895.0,
+            "end": 897.0,
+            "text": " do when they are studying BFS for the first time."
+        },
+        {
+            "start": 897.0,
+            "end": 901.0,
+            "text": " And that mistake basically is that whatever we have to do"
+        },
+        {
+            "start": 901.0,
+            "end": 903.0,
+            "text": " to visit our neighbor,"
+        },
+        {
+            "start": 903.0,
+            "end": 906.0,
+            "text": " they do not visit when they are pushing in the queue,"
+        },
+        {
+            "start": 907.0,
+            "end": 909.0,
+            "text": " but when they are printing the node."
+        },
+        {
+            "start": 909.0,
+            "end": 912.0,
+            "text": " Basically, let me give you an example of this."
+        },
+        {
+            "start": 912.0,
+            "end": 918.0,
+            "text": " Let us suppose that we have a graph in which we have three nodes."
+        },
+        {
+            "start": 918.0,
+            "end": 922.0,
+            "text": " These nodes are connected with each other in the form of this triangle"
+        },
+        {
+            "start": 922.0,
+            "end": 924.0,
+            "text": " and this is the graph that we have."
+        },
+        {
+            "start": 924.0,
+            "end": 927.0,
+            "text": " Now let us suppose we are performing BFS."
+        },
+        {
+            "start": 927.0,
+            "end": 930.0,
+            "text": " Now if we perform BFS in normal way,"
+        },
+        {
+            "start": 930.0,
+            "end": 933.0,
+            "text": " then why we will perform BFS?"
+        },
+        {
+            "start": 933.0,
+            "end": 935.0,
+            "text": " Because we will insert one in the queue."
+        },
+        {
+            "start": 935.0,
+            "end": 937.0,
+            "text": " We have made one mark as true."
+        },
+        {
+            "start": 937.0,
+            "end": 938.0,
+            "text": " We have one print."
+        },
+        {
+            "start": 938.0,
+            "end": 940.0,
+            "text": " One came in the immediate neighbors and two came in the same way."
+        },
+        {
+            "start": 940.0,
+            "end": 942.0,
+            "text": " We have made two mark as true."
+        },
+        {
+            "start": 942.0,
+            "end": 944.0,
+            "text": " Three came in the same way."
+        },
+        {
+            "start": 944.0,
+            "end": 946.0,
+            "text": " Next we will pop up the two."
+        },
+        {
+            "start": 946.0,
+            "end": 948.0,
+            "text": " So all neighbors are visited."
+        },
+        {
+            "start": 948.0,
+            "end": 950.0,
+            "text": " Then we will pop up the three."
+        },
+        {
+            "start": 950.0,
+            "end": 952.0,
+            "text": " And this way BFS will be completed."
+        },
+        {
+            "start": 952.0,
+            "end": 954.0,
+            "text": " But a common mistake that we do is that"
+        },
+        {
+            "start": 954.0,
+            "end": 959.0,
+            "text": " when we print our source node"
+        },
+        {
+            "start": 959.0,
+            "end": 963.0,
+            "text": " we write the line of true mark on our source node."
+        },
+        {
+            "start": 963.0,
+            "end": 965.0,
+            "text": " Now this becomes a wrong implementation."
+        },
+        {
+            "start": 965.0,
+            "end": 967.0,
+            "text": " How does it become a wrong implementation?"
+        },
+        {
+            "start": 967.0,
+            "end": 969.0,
+            "text": " Basically whenever we print a node"
+        },
+        {
+            "start": 969.0,
+            "end": 973.0,
+            "text": " we should first print our node visit mark"
+        },
+        {
+            "start": 973.0,
+            "end": 976.0,
+            "text": " in the queue or we have a wrong implementation."
+        },
+        {
+            "start": 976.0,
+            "end": 978.0,
+            "text": " How does it come to the wrong implementation?"
+        },
+        {
+            "start": 978.0,
+            "end": 980.0,
+            "text": " Let us suppose that we have started with one."
+        },
+        {
+            "start": 980.0,
+            "end": 982.0,
+            "text": " We have pushed one in the queue."
+        },
+        {
+            "start": 982.0,
+            "end": 984.0,
+            "text": " When we pop one in the queue"
+        },
+        {
+            "start": 984.0,
+            "end": 986.0,
+            "text": " we have made it a top-visited mark."
+        },
+        {
+            "start": 986.0,
+            "end": 988.0,
+            "text": " Then we have pushed one in the queue."
+        },
+        {
+            "start": 988.0,
+            "end": 990.0,
+            "text": " Then we are popping it."
+        },
+        {
+            "start": 990.0,
+            "end": 992.0,
+            "text": " So we have printed one."
+        },
+        {
+            "start": 992.0,
+            "end": 995.0,
+            "text": " Now we will push one immediate neighbor in the queue."
+        },
+        {
+            "start": 995.0,
+            "end": 997.0,
+            "text": " So one of the one immediate neighbor is 2."
+        },
+        {
+            "start": 997.0,
+            "end": 999.0,
+            "text": " One immediate neighbor is 3."
+        },
+        {
+            "start": 999.0,
+            "end": 1001.0,
+            "text": " And we have not even visited the two."
+        },
+        {
+            "start": 1001.0,
+            "end": 1003.0,
+            "text": " This is the wrong implementation."
+        },
+        {
+            "start": 1003.0,
+            "end": 1005.0,
+            "text": " We have not visited the two."
+        },
+        {
+            "start": 1005.0,
+            "end": 1007.0,
+            "text": " Next we are popping two."
+        },
+        {
+            "start": 1007.0,
+            "end": 1009.0,
+            "text": " If we pop it, then we will mark it with this."
+        },
+        {
+            "start": 1009.0,
+            "end": 1011.0,
+            "text": " So we will see what we will see for two."
+        },
+        {
+            "start": 1011.0,
+            "end": 1012.0,
+            "text": " We will see for two."
+        },
+        {
+            "start": 1012.0,
+            "end": 1014.0,
+            "text": " One neighbor is visited but the other neighbor is not visited."
+        },
+        {
+            "start": 1014.0,
+            "end": 1016.0,
+            "text": " The other neighbor is not visited."
+        },
+        {
+            "start": 1016.0,
+            "end": 1019.0,
+            "text": " That means we will add the other neighbor in the queue."
+        },
+        {
+            "start": 1019.0,
+            "end": 1021.0,
+            "text": " Then we will pop three."
+        },
+        {
+            "start": 1021.0,
+            "end": 1023.0,
+            "text": " We will mark three as visits."
+        },
+        {
+            "start": 1023.0,
+            "end": 1025.0,
+            "text": " We will pop three from the second."
+        },
+        {
+            "start": 1025.0,
+            "end": 1027.0,
+            "text": " We will mark three as visits."
+        },
+        {
+            "start": 1027.0,
+            "end": 1028.0,
+            "text": " And the third will be 3."
+        },
+        {
+            "start": 1028.0,
+            "end": 1030.0,
+            "text": " So this is a common mistake that we do not want to do."
+        },
+        {
+            "start": 1030.0,
+            "end": 1032.0,
+            "text": " We will mark the elements as visits."
+        },
+        {
+            "start": 1032.0,
+            "end": 1034.0,
+            "text": " When we will push them in the queue."
+        },
+        {
+            "start": 1034.0,
+            "end": 1035.0,
+            "text": " This is the line."
+        },
+        {
+            "start": 1035.0,
+            "end": 1037.0,
+            "text": " We will push them in the queue."
+        },
+        {
+            "start": 1037.0,
+            "end": 1040.0,
+            "text": " If we print the elements that we will mark."
+        },
+        {
+            "start": 1040.0,
+            "end": 1043.0,
+            "text": " Then we will not have any output of the BFS traversal."
+        },
+        {
+            "start": 1043.0,
+            "end": 1046.0,
+            "text": " So this is a common mistake that we have to avoid."
+        },
+        {
+            "start": 1046.0,
+            "end": 1048.0,
+            "text": " Whenever we talk about BFS and DFS codes."
+        },
+        {
+            "start": 1048.0,
+            "end": 1050.0,
+            "text": " There are many fundamental programming codes."
+        },
+        {
+            "start": 1050.0,
+            "end": 1052.0,
+            "text": " Whenever we talk about graphs."
+        },
+        {
+            "start": 1052.0,
+            "end": 1054.0,
+            "text": " And these are the codes that we should have on our tips."
+        },
+        {
+            "start": 1054.0,
+            "end": 1057.0,
+            "text": " As much as we can write a forward loop."
+        },
+        {
+            "start": 1057.0,
+            "end": 1059.0,
+            "text": " As much as we can write a forward loop."
+        },
+        {
+            "start": 1059.0,
+            "end": 1062.0,
+            "text": " For the graph, we should remember the BFS traversal code."
+        },
+        {
+            "start": 1062.0,
+            "end": 1065.0,
+            "text": " Then we will solve the questions of graphs."
+        },
+        {
+            "start": 1065.0,
+            "end": 1066.0,
+            "text": " Because these are very basic codes."
+        },
+        {
+            "start": 1066.0,
+            "end": 1068.0,
+            "text": " Like pre-order of trees."
+        },
+        {
+            "start": 1068.0,
+            "end": 1070.0,
+            "text": " These are the order of post-order traversal."
+        },
+        {
+            "start": 1070.0,
+            "end": 1072.0,
+            "text": " This is the basic code for us."
+        },
+        {
+            "start": 1072.0,
+            "end": 1073.0,
+            "text": " The tips for us should be on our tips."
+        },
+        {
+            "start": 1073.0,
+            "end": 1076.0,
+            "text": " So that is why it is my strong advice to you."
+        },
+        {
+            "start": 1076.0,
+            "end": 1078.0,
+            "text": " To pause the lecture once."
+        },
+        {
+            "start": 1078.0,
+            "end": 1081.0,
+            "text": " And to take three different examples of graphs."
+        },
+        {
+            "start": 1081.0,
+            "end": 1084.0,
+            "text": " You can draw them by thinking about any graph."
+        },
+        {
+            "start": 1084.0,
+            "end": 1086.0,
+            "text": " You have to dry run the BFS traversal."
+        },
+        {
+            "start": 1086.0,
+            "end": 1088.0,
+            "text": " And also you have to write the BFS code."
+        },
+        {
+            "start": 1088.0,
+            "end": 1090.0,
+            "text": " That is exactly what I am answering."
+        },
+        {
+            "start": 1090.0,
+            "end": 1092.0,
+            "text": " That is what I have got in my dry run."
+        },
+        {
+            "start": 1092.0,
+            "end": 1094.0,
+            "text": " So if we practice on three different examples."
+        },
+        {
+            "start": 1094.0,
+            "end": 1096.0,
+            "text": " So our BFS code will be on our tips."
+        },
+        {
+            "start": 1096.0,
+            "end": 1099.0,
+            "text": " And it will be easier for us to solve the graph questions in the future lectures."
+        },
+        {
+            "start": 1099.0,
+            "end": 1102.0,
+            "text": " So I hope in today's lecture we will understand BFS traversal very well."
+        },
+        {
+            "start": 1102.0,
+            "end": 1106.0,
+            "text": " In the next lecture we will complete the DFS traversal in graphs."
+        },
+        {
+            "start": 1106.0,
+            "end": 1110.0,
+            "text": " In today's lecture we will learn and keep exploring."
+        }
+    ]
+}

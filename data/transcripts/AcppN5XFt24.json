@@ -1,0 +1,1673 @@
+{
+    "video_id": "AcppN5XFt24",
+    "title": "Detect a Cycle in Directed Graph using DFS | Lecture 116",
+    "language": "hi",
+    "text": " I run and record the complete DSS series and today we are going to learn about cycle detection in a directed graph using DFS. He said already cycle detection in undirected graph come complete. He said if we want to ask any other question, then we will get the playles in the development. Also there is a link for a company wise, DSS sheet in the description box. To start, we are given this directed graph, just can there we have some directed edges. Now here we have an example of this graph, this is a graph which exists in the cycle. 0 to 2, 1 edge we have 2 to 3, 2 to 2, and 3 to 0 to 2 to 3, and all of these edges are forming a cycle or a loop in this graph. So in our directed graph, if the cycle exists, then in that case we have to return true and cycle does not exist, then in that case we want to return false in that case. So we can solve our questions in this way. Basically, before this we talked about the undirected graphs, when we talked about the cycle detection, there was a concept that we learnt about which was the concept of a back edge. Back edge is basically that edge which is a cycle form. For example, if we are going from 0 to 2 to 2 to 3, and 3 to 3 to 0, then from 0 to 0, this is what is called a back edge. Back edge basically, we left some path in DFS and that path was looped and we started or we were going to return some node to DFS, that means that there is a cycle that exists. So for the cycle detection we have to find this back edge. Now how to find the undirected graph? Its approaches have already discussed, but undirected graph-wally back edge approaches, not for directed graphs. Because undirected graph-wally approach is placed on directed graph. Even though we do not have any loop in our graph, then we also give undirected graph-wally approach, which is a different answer. If you want a detailed video on why the undirected graph approach does not work for a directed graph, you can let me know in the comments. But today we will discuss the approach that will be different from the undirected approaches. Basically, we have to detect this back edge and we will detect this with DFS. So through DFS, the back edge condition is to find out this, we will try to find out this in a direct graph. So for that, let's write the core logic of DFS. In the core logic of DFS, we have this DFS recursion function, which has a current node in which we have a Boolean visited array, which we all target the nodes in which we target the visited nodes. So before the DFS, we target the visited nodes in which we target the current node. So we target the node in which we target the node in which we target the node in which we target the nodes in which we target the current node. And we will check it once and twice and then if the neighbor is not visited, we will call every individual neighbor V. We will call it V. That if the neighbor is not visited, then in that case, we will visit the DFS. So, V as the current node passes past and with the same method, we will visit the DFS. So in this way, this is our if condition, this is our for loop and this is our DFS code. So in this dfs code. So, in this way, we work on our first search dfs algorithm. Now, what we will do in this dfs is that we can track back edge. So, to track back edge, the logic that we follow is that when we traverse the dfs, then we track all the nodes within our recursion. For example, we start the recursion with this node. We start the recursion with this node and see the neighbor node is equal to 1. So, we will visit the next node and then mark the next node. Now, to see the neighbors node, we will visit the node with this node. And in the recursion, we will go to the node with this node. Now, in the neighbors node, we will see the neighbor node with this node. Now, the neighbor node is equal to 1. And the node that is equal to 1. This recursion is used in the path of recursion. It is already visited. If a neighbor comes to us, which is already visited, and it is used in the path of recursion, where it exists. So, this is basically the condition for back edge in a directed graph. This is the back edge that we have tracked because of which the cycle is forming. Because of this edge, there is a loop that exists in a directed graph. So, we will go to the back edge that is directed in the directed graph. So, we will basically look for a node that is our neighbor. It is visited plus it occurs in the recursion path. The recursion path is our current node. Now, here, if we take a second graph example, for example, we have a graph which looks like this, which has one edge, which is going to 0. 0 to 1 edge, 2 to 2 edge, 2 to 2 edge, 3 to 2 edge, and 0 to 1 edge, 3 to 2 edge. So, this graph has no cycle existing in any graph. So, here, if we apply the same logic, suppose we start the recursion with 0, then we have visited 0, we have visited 0 and 0. Now, there are 2 neighbors, 2 and 3. We can visit someone before. Suppose we are visiting 2, so we have visited 2 and 0 from 0 to 2 edge. 2 is the neighbor of 2, 2 is the neighbor of 1, which is equal to 3. So, we will visit 3 and from the recursion, we have gone from 2 to 3. Now, there is no neighbor of 3. So, we will come back to 2 when we come back. So, in this case, we will come back to our recursion path, and then we will delete 3 and 3 from our recursion path. Then again, 2 is no neighbor of 2, so we will come back to 2 and 1. So, we will delete 2 and 3 from our recursion path. And for 0, we will see who are the neighbors who are unvisited. So, for 0, 1 neighbor of 2 has already been visited. So, we can't go anywhere from 0 to 2. So, we will come back to the main function, and we will delete our recursion path from 0 to 5. And we will not find a single condition, where we have already visited any node, and we have already existed in our recursion path. Here, an important step is that once we added the recursion path in the nodes, then we will also need to delete them. If we don't delete them, we will get a wrong answer. Basically, if we start with recursion path, and then we visit 2, we visit 3. And we will go back to 3 and we will not delete 2. So, 0 will show that it is a neighbor, which is already visited, and it is part of the recursion path. So, our package condition can be true, even though there is no cycle in the graph. So, let's make some changes in our existing code. Basically, we want to track our recursion path. What exactly is this recursion path? The recursion path is basically that in the current recursion, we are visiting the current recursive call, which nodes are we visiting? So, for that, we will make a new Boolean array, which we will mark the nodes in which we will visit. So, in the Boolean array, the nodes that are also visited, whether they are in the current recursion, or in some recursion call, we will mark all the visits. In the recursion path, we will mark the nodes of the current recursion call as well. We are going to create another Boolean array, which we will name as recursion path. This is also a Boolean array. And, as we will also enter the function call, such as recursion path for current node, we will mark as true. And, with that, our condition, the condition is basically else if, if any node is visited, there is a visitor. Plus, it is part of the recursion path. If the recursion path of V is true, in that case, we will return the true value here. And, with that, if we call a unvisited neighbor, we have a true return for a cycle, in that case, we have to return the true. So, here, let us minimize this a bit. And, if we make a call for our neighbor node, and if we return the true return from there, we will return the true value here. And, after everything, after checking for the backage condition, after making calls for the unvisited neighbors, if we don't return the true return, then, in the last, we will return the false value here, that there is no cycle which exists. Plus, we are going to a important step, our backtracking step, which we have to perform, which we have to perform, which we have recreated from the recursion path, which we have made the true value, which we will mark the same value as the false value. So, whenever we go backtracking, we will delete the previous value from the recursion path. So, here, from the recursion path, if we are returning a false value, we will mark the current node back as false. So, this is the entire logic of tracking a cycle in a directed graph. How we will do this is, the process of the dry run is very simple. We have to create two areas, let us suppose, this is our one visited area. This is visited, which is stored for our four nodes, 0, 1, 2 and 3, and we are storing our data. And, in this way, we have one more area, which is our recursion path. So, this is also a Boolean area, which we have created for our recursion path. So, let us start with our zero-end node. If we start with zero-end node, we will mark the visited area, in recursion path, we will mark the true value. So, for zero, both values will be true. So, we have visited this area, and after that, we will delete all the neighbors. So, zero-end node is the same, which is equal to two. So, next call will be taken for our two nodes. We will mark the two nodes from the visited area. So, here we have marked the true, plus we have added the recursion path. Now, we will make a call for two neighbors. So, two of the two nodes is equal to three. So, next call will be taken for our three nodes. We will mark the visited area, so, we have marked the true and the recursion path. Now, when we are moving the neighbors' loop, we have seen that the three nodes are one neighbor, which is zero. Zero is already visited, and it is also part of the recursion path. So, we will return the true from here. So, we will return the true, and we will return the true value from here. Plus, there is an additional function, for all the connected components that we are going to create. Connected components, the function of the function, we will see directly in the code, but this is the entire logic for the cycle detection. Now, let us write the code for it. So, in the code, for our graph, this is the class that we have already created. In the graph, we have added edge function, which is used for V value node, and is a directed edge, which is added in our graph. We have already created the graph on the graph. In our code, and here, we will create a function in the class for cycle detection. In our code, we will write the code logic in the whole logic. So, let us call this Boolean. This cycle in directed graph, which we will use for DFS. In this, we will have a current node, which is going to get a vector of Boolean, which is visited, plus a vector of Boolean, which is going to be the recursion path. So, we will do a visit mark on our current. So, it is going to be true. We will add the recursion path with it. So, this is also going to be true. We will have all the numbers on the loop. So, the graph implementation, all of the neighbor values are going to be list of current. So, all the neighbors' values are here. If you have any other implementation of graph, then according to our own, we have to have all the numbers on the loop. So, for all the neighbors, we will do a integer v in list of current. So, this is each neighbor. If the neighbor is unvisited, so, visited of v if it is false, then in that case, we will call for the same function, this cycle, which we will pass the v in the case of our visit, plus our recursion path. And if we have a true path from here, that there is a cycle that exists in the future neighbors. So, in that case, we will return a true value. Otherwise, here, it will be L. Otherwise, if the node is neighbor is already visited, plus the neighbor is part of the recursion path. The recursion path of v is true. So, we will return the true value here. And if we do not get a cycle from here, in that case, we will delete the current from the recursion path, plus we will return the false value here. So, this is the overall DFS code, which we have written. This function is its time complexity, because of v plus eql, that means we are going to visit all of the nodes of the graph. Plus, we have to write a more function with this. This is basically the helper function, which is in the core logic. But because we can also use the connected components within the graph. For example, if we take an example of this graph, then if, let's suppose, here, the cycle does not exist, like if we have this graph within the graph, then this graph, if this is in this direction, then there was no cycle. But let's suppose, one node has a cycle, which goes to x node, this goes to y, and goes back to 1. So, we can get it in the cycle, but we can get it in the cycle. So, after we traverse one set of nodes, then we need to traverse the other set of nodes, which is already not visited. We are going to create another function, which is Boolean, this cycle. Which we do not have any parameters in it. Simply, here, first of all, we will create a Boolean, which will be the size of the V, and initialize with false values. Similarly, we are going to have a recursion path, and we will run a loop, on all the nodes of the entire graph, i++. There is no node, if un-visited, not visited of i. So, in this case, we will call this function by passing i, visited and recursion path, and if we get true value, then we are also going to return a true value. And if we do not get the end, then we will also return our false value. So, this is the function, which we will call from main function, and this is the helper, df, which will call this function. So, here, let's see out, g.is cycle. Now, in our graph, the cycle that exists, in this case, we have the answer, that should be equal to 1. But if we remove the edge of the cycle, for example, here, if I remove this edge, which is going from 3 to 0, then in this case, we will return a zero to the cycle. So, in this case, we are going to get a zero. Similarly, we perform cycle detection in a directed graph using dfs. Now, in this directory, the cycle detection is only from dfs. We have dfs algorithm, which exists. But dfs is generally the more intuitive algorithm for a lot of programmers. So, generally, when we have a directory, we will perform dfs. Apart from that, there is a dfs algorithm, which is called Khanz algorithm. So, Khanz algorithm will be studied in its series. Khanz algorithm is used for topological sorting. So, what is the topological sorting in the series? What is the topological sorting? But, we can also use the cycle detection in a directed graph. But generally, if we have a straightforward cycle detection, then we will use our dfs algorithm. So, if we have successfully completed today's lecture, then we can mark our attendance down in the comments. Along with this, we can also share your progress with me on Twitter, which will be available in the description of the video. Today, we will meet again in the next lecture, and then keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.0,
+            "text": " I run and record the complete DSS series and today we are going to learn about"
+        },
+        {
+            "start": 8.0,
+            "end": 11.0,
+            "text": " cycle detection in a directed graph using DFS."
+        },
+        {
+            "start": 11.0,
+            "end": 15.0,
+            "text": " He said already cycle detection in undirected graph come complete."
+        },
+        {
+            "start": 15.0,
+            "end": 18.0,
+            "text": " He said if we want to ask any other question, then we will get the"
+        },
+        {
+            "start": 18.0,
+            "end": 20.0,
+            "text": " playles in the development. Also there is a link for a company wise,"
+        },
+        {
+            "start": 20.0,
+            "end": 22.0,
+            "text": " DSS sheet in the description box."
+        },
+        {
+            "start": 22.0,
+            "end": 27.0,
+            "text": " To start, we are given this directed graph, just can there we have some"
+        },
+        {
+            "start": 27.0,
+            "end": 31.0,
+            "text": " directed edges. Now here we have an example of this graph, this is a graph which"
+        },
+        {
+            "start": 31.0,
+            "end": 37.0,
+            "text": " exists in the cycle. 0 to 2, 1 edge we have 2 to 3, 2 to 2, and 3 to 0 to"
+        },
+        {
+            "start": 37.0,
+            "end": 42.0,
+            "text": " 2 to 3, and all of these edges are forming a cycle or a loop in this graph."
+        },
+        {
+            "start": 42.0,
+            "end": 46.0,
+            "text": " So in our directed graph, if the cycle exists, then in that case we"
+        },
+        {
+            "start": 46.0,
+            "end": 50.0,
+            "text": " have to return true and cycle does not exist, then in that case we want to return false"
+        },
+        {
+            "start": 50.0,
+            "end": 54.0,
+            "text": " in that case. So we can solve our questions in this way."
+        },
+        {
+            "start": 54.0,
+            "end": 58.0,
+            "text": " Basically, before this we talked about the undirected graphs, when we talked about"
+        },
+        {
+            "start": 58.0,
+            "end": 63.0,
+            "text": " the cycle detection, there was a concept that we learnt about which was the"
+        },
+        {
+            "start": 63.0,
+            "end": 68.0,
+            "text": " concept of a back edge. Back edge is basically that edge which is a"
+        },
+        {
+            "start": 68.0,
+            "end": 74.0,
+            "text": " cycle form. For example, if we are going from 0 to 2 to 2 to 3, and"
+        },
+        {
+            "start": 74.0,
+            "end": 80.0,
+            "text": " 3 to 3 to 0, then from 0 to 0, this is what is called a back edge."
+        },
+        {
+            "start": 80.0,
+            "end": 85.0,
+            "text": " Back edge basically, we left some path in DFS and that path"
+        },
+        {
+            "start": 85.0,
+            "end": 90.0,
+            "text": " was looped and we started or we were going to return some node to"
+        },
+        {
+            "start": 90.0,
+            "end": 95.0,
+            "text": " DFS, that means that there is a cycle that exists. So for the cycle detection"
+        },
+        {
+            "start": 95.0,
+            "end": 100.0,
+            "text": " we have to find this back edge. Now how to find the"
+        },
+        {
+            "start": 100.0,
+            "end": 104.0,
+            "text": " undirected graph? Its approaches have already discussed, but"
+        },
+        {
+            "start": 104.0,
+            "end": 109.0,
+            "text": " undirected graph-wally back edge approaches, not for directed graphs."
+        },
+        {
+            "start": 109.0,
+            "end": 113.0,
+            "text": " Because undirected graph-wally approach is placed on directed graph."
+        },
+        {
+            "start": 113.0,
+            "end": 116.0,
+            "text": " Even though we do not have any loop in our graph, then we also give"
+        },
+        {
+            "start": 116.0,
+            "end": 119.0,
+            "text": " undirected graph-wally approach, which is a different answer. If you want a detailed"
+        },
+        {
+            "start": 119.0,
+            "end": 123.0,
+            "text": " video on why the undirected graph approach does not work for a directed graph,"
+        },
+        {
+            "start": 123.0,
+            "end": 127.0,
+            "text": " you can let me know in the comments. But today we will discuss the approach that"
+        },
+        {
+            "start": 127.0,
+            "end": 131.0,
+            "text": " will be different from the undirected approaches. Basically, we have to detect this"
+        },
+        {
+            "start": 131.0,
+            "end": 135.0,
+            "text": " back edge and we will detect this with DFS. So through DFS, the"
+        },
+        {
+            "start": 135.0,
+            "end": 139.0,
+            "text": " back edge condition is to find out this, we will try to find out this in a"
+        },
+        {
+            "start": 139.0,
+            "end": 143.0,
+            "text": " direct graph. So for that, let's write the core logic of DFS."
+        },
+        {
+            "start": 143.0,
+            "end": 147.0,
+            "text": " In the core logic of DFS, we have this DFS recursion function, which"
+        },
+        {
+            "start": 147.0,
+            "end": 151.0,
+            "text": " has a current node in which we have a Boolean visited array, which"
+        },
+        {
+            "start": 151.0,
+            "end": 155.0,
+            "text": " we all target the nodes in which we target the visited nodes. So before"
+        },
+        {
+            "start": 155.0,
+            "end": 159.0,
+            "text": " the DFS, we target the visited nodes in which we target the current node."
+        },
+        {
+            "start": 159.0,
+            "end": 163.0,
+            "text": " So we target the node in which we target the node in which we target the node in which we"
+        },
+        {
+            "start": 163.0,
+            "end": 167.0,
+            "text": " target the nodes in which we target the current node. And we will check it once and"
+        },
+        {
+            "start": 167.0,
+            "end": 173.0,
+            "text": " twice and then if the neighbor is not visited, we will call every individual neighbor"
+        },
+        {
+            "start": 173.0,
+            "end": 177.0,
+            "text": " V. We will call it V. That if the neighbor is not visited, then in that case,"
+        },
+        {
+            "start": 177.0,
+            "end": 181.0,
+            "text": " we will visit the DFS. So, V as the current node passes past and"
+        },
+        {
+            "start": 181.0,
+            "end": 183.0,
+            "text": " with the same method, we will visit the DFS. So in this way, this is our"
+        },
+        {
+            "start": 183.0,
+            "end": 191.0,
+            "text": " if condition, this is our for loop and this is our DFS code. So in this"
+        },
+        {
+            "start": 191.0,
+            "end": 192.0,
+            "text": " dfs code."
+        },
+        {
+            "start": 192.0,
+            "end": 196.0,
+            "text": " So, in this way, we work on our first search dfs algorithm."
+        },
+        {
+            "start": 196.0,
+            "end": 202.0,
+            "text": " Now, what we will do in this dfs is that we can track back edge."
+        },
+        {
+            "start": 202.0,
+            "end": 209.0,
+            "text": " So, to track back edge, the logic that we follow is that when we traverse the dfs,"
+        },
+        {
+            "start": 209.0,
+            "end": 215.0,
+            "text": " then we track all the nodes within our recursion."
+        },
+        {
+            "start": 215.0,
+            "end": 218.0,
+            "text": " For example, we start the recursion with this node."
+        },
+        {
+            "start": 218.0,
+            "end": 223.0,
+            "text": " We start the recursion with this node and see the neighbor node is equal to 1."
+        },
+        {
+            "start": 223.0,
+            "end": 230.0,
+            "text": " So, we will visit the next node and then mark the next node."
+        },
+        {
+            "start": 230.0,
+            "end": 237.0,
+            "text": " Now, to see the neighbors node, we will visit the node with this node."
+        },
+        {
+            "start": 237.0,
+            "end": 240.0,
+            "text": " And in the recursion, we will go to the node with this node."
+        },
+        {
+            "start": 240.0,
+            "end": 243.0,
+            "text": " Now, in the neighbors node, we will see the neighbor node with this node."
+        },
+        {
+            "start": 243.0,
+            "end": 245.0,
+            "text": " Now, the neighbor node is equal to 1."
+        },
+        {
+            "start": 245.0,
+            "end": 247.0,
+            "text": " And the node that is equal to 1."
+        },
+        {
+            "start": 247.0,
+            "end": 250.0,
+            "text": " This recursion is used in the path of recursion."
+        },
+        {
+            "start": 250.0,
+            "end": 251.0,
+            "text": " It is already visited."
+        },
+        {
+            "start": 251.0,
+            "end": 255.0,
+            "text": " If a neighbor comes to us, which is already visited,"
+        },
+        {
+            "start": 255.0,
+            "end": 258.0,
+            "text": " and it is used in the path of recursion,"
+        },
+        {
+            "start": 258.0,
+            "end": 259.0,
+            "text": " where it exists."
+        },
+        {
+            "start": 259.0,
+            "end": 263.0,
+            "text": " So, this is basically the condition for back edge in a directed graph."
+        },
+        {
+            "start": 263.0,
+            "end": 268.0,
+            "text": " This is the back edge that we have tracked because of which the cycle is forming."
+        },
+        {
+            "start": 268.0,
+            "end": 272.0,
+            "text": " Because of this edge, there is a loop that exists in a directed graph."
+        },
+        {
+            "start": 272.0,
+            "end": 276.0,
+            "text": " So, we will go to the back edge that is directed in the directed graph."
+        },
+        {
+            "start": 276.0,
+            "end": 280.0,
+            "text": " So, we will basically look for a node that is our neighbor."
+        },
+        {
+            "start": 280.0,
+            "end": 283.0,
+            "text": " It is visited plus it occurs in the recursion path."
+        },
+        {
+            "start": 283.0,
+            "end": 286.0,
+            "text": " The recursion path is our current node."
+        },
+        {
+            "start": 286.0,
+            "end": 289.0,
+            "text": " Now, here, if we take a second graph example,"
+        },
+        {
+            "start": 289.0,
+            "end": 292.0,
+            "text": " for example, we have a graph which looks like this,"
+        },
+        {
+            "start": 292.0,
+            "end": 294.0,
+            "text": " which has one edge, which is going to 0."
+        },
+        {
+            "start": 294.0,
+            "end": 297.0,
+            "text": " 0 to 1 edge, 2 to 2 edge, 2 to 2 edge, 3 to 2 edge,"
+        },
+        {
+            "start": 297.0,
+            "end": 300.0,
+            "text": " and 0 to 1 edge, 3 to 2 edge."
+        },
+        {
+            "start": 300.0,
+            "end": 303.0,
+            "text": " So, this graph has no cycle existing in any graph."
+        },
+        {
+            "start": 303.0,
+            "end": 306.0,
+            "text": " So, here, if we apply the same logic,"
+        },
+        {
+            "start": 306.0,
+            "end": 308.0,
+            "text": " suppose we start the recursion with 0,"
+        },
+        {
+            "start": 308.0,
+            "end": 311.0,
+            "text": " then we have visited 0, we have visited 0 and 0."
+        },
+        {
+            "start": 311.0,
+            "end": 313.0,
+            "text": " Now, there are 2 neighbors, 2 and 3."
+        },
+        {
+            "start": 313.0,
+            "end": 315.0,
+            "text": " We can visit someone before."
+        },
+        {
+            "start": 315.0,
+            "end": 317.0,
+            "text": " Suppose we are visiting 2,"
+        },
+        {
+            "start": 317.0,
+            "end": 321.0,
+            "text": " so we have visited 2 and 0 from 0 to 2 edge."
+        },
+        {
+            "start": 321.0,
+            "end": 324.0,
+            "text": " 2 is the neighbor of 2, 2 is the neighbor of 1, which is equal to 3."
+        },
+        {
+            "start": 324.0,
+            "end": 328.0,
+            "text": " So, we will visit 3 and from the recursion,"
+        },
+        {
+            "start": 328.0,
+            "end": 330.0,
+            "text": " we have gone from 2 to 3."
+        },
+        {
+            "start": 330.0,
+            "end": 332.0,
+            "text": " Now, there is no neighbor of 3."
+        },
+        {
+            "start": 332.0,
+            "end": 336.0,
+            "text": " So, we will come back to 2 when we come back."
+        },
+        {
+            "start": 336.0,
+            "end": 339.0,
+            "text": " So, in this case, we will come back to our recursion path,"
+        },
+        {
+            "start": 339.0,
+            "end": 342.0,
+            "text": " and then we will delete 3 and 3 from our recursion path."
+        },
+        {
+            "start": 342.0,
+            "end": 344.0,
+            "text": " Then again, 2 is no neighbor of 2,"
+        },
+        {
+            "start": 344.0,
+            "end": 347.0,
+            "text": " so we will come back to 2 and 1."
+        },
+        {
+            "start": 347.0,
+            "end": 350.0,
+            "text": " So, we will delete 2 and 3 from our recursion path."
+        },
+        {
+            "start": 350.0,
+            "end": 354.0,
+            "text": " And for 0, we will see who are the neighbors who are unvisited."
+        },
+        {
+            "start": 354.0,
+            "end": 357.0,
+            "text": " So, for 0, 1 neighbor of 2 has already been visited."
+        },
+        {
+            "start": 357.0,
+            "end": 360.0,
+            "text": " So, we can't go anywhere from 0 to 2."
+        },
+        {
+            "start": 360.0,
+            "end": 363.0,
+            "text": " So, we will come back to the main function,"
+        },
+        {
+            "start": 363.0,
+            "end": 366.0,
+            "text": " and we will delete our recursion path from 0 to 5."
+        },
+        {
+            "start": 366.0,
+            "end": 369.0,
+            "text": " And we will not find a single condition,"
+        },
+        {
+            "start": 369.0,
+            "end": 372.0,
+            "text": " where we have already visited any node,"
+        },
+        {
+            "start": 372.0,
+            "end": 375.0,
+            "text": " and we have already existed in our recursion path."
+        },
+        {
+            "start": 375.0,
+            "end": 379.0,
+            "text": " Here, an important step is that once we added the recursion path in the nodes,"
+        },
+        {
+            "start": 379.0,
+            "end": 382.0,
+            "text": " then we will also need to delete them."
+        },
+        {
+            "start": 382.0,
+            "end": 384.0,
+            "text": " If we don't delete them, we will get a wrong answer."
+        },
+        {
+            "start": 384.0,
+            "end": 387.0,
+            "text": " Basically, if we start with recursion path,"
+        },
+        {
+            "start": 387.0,
+            "end": 390.0,
+            "text": " and then we visit 2, we visit 3."
+        },
+        {
+            "start": 390.0,
+            "end": 395.0,
+            "text": " And we will go back to 3 and we will not delete 2."
+        },
+        {
+            "start": 395.0,
+            "end": 398.0,
+            "text": " So, 0 will show that it is a neighbor,"
+        },
+        {
+            "start": 398.0,
+            "end": 401.0,
+            "text": " which is already visited, and it is part of the recursion path."
+        },
+        {
+            "start": 401.0,
+            "end": 403.0,
+            "text": " So, our package condition can be true,"
+        },
+        {
+            "start": 403.0,
+            "end": 405.0,
+            "text": " even though there is no cycle in the graph."
+        },
+        {
+            "start": 405.0,
+            "end": 408.0,
+            "text": " So, let's make some changes in our existing code."
+        },
+        {
+            "start": 408.0,
+            "end": 411.0,
+            "text": " Basically, we want to track our recursion path."
+        },
+        {
+            "start": 411.0,
+            "end": 413.0,
+            "text": " What exactly is this recursion path?"
+        },
+        {
+            "start": 413.0,
+            "end": 416.0,
+            "text": " The recursion path is basically that in the current recursion,"
+        },
+        {
+            "start": 416.0,
+            "end": 418.0,
+            "text": " we are visiting the current recursive call,"
+        },
+        {
+            "start": 418.0,
+            "end": 420.0,
+            "text": " which nodes are we visiting?"
+        },
+        {
+            "start": 420.0,
+            "end": 423.0,
+            "text": " So, for that, we will make a new Boolean array,"
+        },
+        {
+            "start": 423.0,
+            "end": 425.0,
+            "text": " which we will mark the nodes in which we will visit."
+        },
+        {
+            "start": 425.0,
+            "end": 427.0,
+            "text": " So, in the Boolean array,"
+        },
+        {
+            "start": 427.0,
+            "end": 429.0,
+            "text": " the nodes that are also visited,"
+        },
+        {
+            "start": 429.0,
+            "end": 431.0,
+            "text": " whether they are in the current recursion,"
+        },
+        {
+            "start": 431.0,
+            "end": 433.0,
+            "text": " or in some recursion call, we will mark all the visits."
+        },
+        {
+            "start": 433.0,
+            "end": 435.0,
+            "text": " In the recursion path,"
+        },
+        {
+            "start": 435.0,
+            "end": 438.0,
+            "text": " we will mark the nodes of the current recursion call as well."
+        },
+        {
+            "start": 438.0,
+            "end": 441.0,
+            "text": " We are going to create another Boolean array,"
+        },
+        {
+            "start": 441.0,
+            "end": 444.0,
+            "text": " which we will name as recursion path."
+        },
+        {
+            "start": 444.0,
+            "end": 446.0,
+            "text": " This is also a Boolean array."
+        },
+        {
+            "start": 446.0,
+            "end": 451.0,
+            "text": " And, as we will also enter the function call,"
+        },
+        {
+            "start": 451.0,
+            "end": 456.0,
+            "text": " such as recursion path for current node,"
+        },
+        {
+            "start": 456.0,
+            "end": 458.0,
+            "text": " we will mark as true."
+        },
+        {
+            "start": 458.0,
+            "end": 460.0,
+            "text": " And, with that, our condition,"
+        },
+        {
+            "start": 460.0,
+            "end": 464.0,
+            "text": " the condition is basically else if,"
+        },
+        {
+            "start": 464.0,
+            "end": 466.0,
+            "text": " if any node is visited,"
+        },
+        {
+            "start": 466.0,
+            "end": 468.0,
+            "text": " there is a visitor."
+        },
+        {
+            "start": 468.0,
+            "end": 470.0,
+            "text": " Plus, it is part of the recursion path."
+        },
+        {
+            "start": 470.0,
+            "end": 475.0,
+            "text": " If the recursion path of V is true,"
+        },
+        {
+            "start": 475.0,
+            "end": 479.0,
+            "text": " in that case, we will return the true value here."
+        },
+        {
+            "start": 479.0,
+            "end": 481.0,
+            "text": " And, with that,"
+        },
+        {
+            "start": 481.0,
+            "end": 484.0,
+            "text": " if we call a unvisited neighbor,"
+        },
+        {
+            "start": 484.0,
+            "end": 486.0,
+            "text": " we have a true return for a cycle,"
+        },
+        {
+            "start": 486.0,
+            "end": 489.0,
+            "text": " in that case, we have to return the true."
+        },
+        {
+            "start": 489.0,
+            "end": 493.0,
+            "text": " So, here, let us minimize this a bit."
+        },
+        {
+            "start": 494.0,
+            "end": 498.0,
+            "text": " And, if we make a call for our neighbor node,"
+        },
+        {
+            "start": 498.0,
+            "end": 501.0,
+            "text": " and if we return the true return from there,"
+        },
+        {
+            "start": 501.0,
+            "end": 504.0,
+            "text": " we will return the true value here."
+        },
+        {
+            "start": 504.0,
+            "end": 507.0,
+            "text": " And, after everything, after checking for the backage condition,"
+        },
+        {
+            "start": 507.0,
+            "end": 510.0,
+            "text": " after making calls for the unvisited neighbors,"
+        },
+        {
+            "start": 510.0,
+            "end": 512.0,
+            "text": " if we don't return the true return,"
+        },
+        {
+            "start": 512.0,
+            "end": 513.0,
+            "text": " then, in the last,"
+        },
+        {
+            "start": 513.0,
+            "end": 516.0,
+            "text": " we will return the false value here,"
+        },
+        {
+            "start": 516.0,
+            "end": 519.0,
+            "text": " that there is no cycle which exists."
+        },
+        {
+            "start": 519.0,
+            "end": 520.0,
+            "text": " Plus,"
+        },
+        {
+            "start": 520.0,
+            "end": 522.0,
+            "text": " we are going to a important step,"
+        },
+        {
+            "start": 522.0,
+            "end": 524.0,
+            "text": " our backtracking step, which we have to perform,"
+        },
+        {
+            "start": 524.0,
+            "end": 525.0,
+            "text": " which we have to perform,"
+        },
+        {
+            "start": 525.0,
+            "end": 527.0,
+            "text": " which we have recreated from the recursion path,"
+        },
+        {
+            "start": 527.0,
+            "end": 529.0,
+            "text": " which we have made the true value,"
+        },
+        {
+            "start": 529.0,
+            "end": 531.0,
+            "text": " which we will mark the same value as the false value."
+        },
+        {
+            "start": 531.0,
+            "end": 533.0,
+            "text": " So, whenever we go backtracking,"
+        },
+        {
+            "start": 533.0,
+            "end": 536.0,
+            "text": " we will delete the previous value from the recursion path."
+        },
+        {
+            "start": 536.0,
+            "end": 537.0,
+            "text": " So, here,"
+        },
+        {
+            "start": 537.0,
+            "end": 539.0,
+            "text": " from the recursion path,"
+        },
+        {
+            "start": 539.0,
+            "end": 541.0,
+            "text": " if we are returning a false value,"
+        },
+        {
+            "start": 541.0,
+            "end": 545.0,
+            "text": " we will mark the current node back as false."
+        },
+        {
+            "start": 545.0,
+            "end": 548.0,
+            "text": " So, this is the entire logic of tracking a cycle in a directed graph."
+        },
+        {
+            "start": 548.0,
+            "end": 551.0,
+            "text": " How we will do this is, the process of the dry run is very simple."
+        },
+        {
+            "start": 551.0,
+            "end": 554.0,
+            "text": " We have to create two areas,"
+        },
+        {
+            "start": 554.0,
+            "end": 557.0,
+            "text": " let us suppose, this is our one visited area."
+        },
+        {
+            "start": 557.0,
+            "end": 558.0,
+            "text": " This is visited,"
+        },
+        {
+            "start": 558.0,
+            "end": 560.0,
+            "text": " which is stored for our four nodes,"
+        },
+        {
+            "start": 560.0,
+            "end": 561.0,
+            "text": " 0, 1, 2 and 3,"
+        },
+        {
+            "start": 561.0,
+            "end": 563.0,
+            "text": " and we are storing our data."
+        },
+        {
+            "start": 563.0,
+            "end": 566.0,
+            "text": " And, in this way, we have one more area,"
+        },
+        {
+            "start": 566.0,
+            "end": 568.0,
+            "text": " which is our recursion path."
+        },
+        {
+            "start": 568.0,
+            "end": 570.0,
+            "text": " So, this is also a Boolean area,"
+        },
+        {
+            "start": 570.0,
+            "end": 573.0,
+            "text": " which we have created for our recursion path."
+        },
+        {
+            "start": 573.0,
+            "end": 576.0,
+            "text": " So, let us start with our zero-end node."
+        },
+        {
+            "start": 576.0,
+            "end": 578.0,
+            "text": " If we start with zero-end node,"
+        },
+        {
+            "start": 578.0,
+            "end": 580.0,
+            "text": " we will mark the visited area,"
+        },
+        {
+            "start": 580.0,
+            "end": 582.0,
+            "text": " in recursion path, we will mark the true value."
+        },
+        {
+            "start": 582.0,
+            "end": 584.0,
+            "text": " So, for zero, both values will be true."
+        },
+        {
+            "start": 584.0,
+            "end": 586.0,
+            "text": " So, we have visited this area,"
+        },
+        {
+            "start": 586.0,
+            "end": 588.0,
+            "text": " and after that, we will delete all the neighbors."
+        },
+        {
+            "start": 588.0,
+            "end": 590.0,
+            "text": " So, zero-end node is the same, which is equal to two."
+        },
+        {
+            "start": 590.0,
+            "end": 592.0,
+            "text": " So, next call will be taken for our two nodes."
+        },
+        {
+            "start": 592.0,
+            "end": 594.0,
+            "text": " We will mark the two nodes from the visited area."
+        },
+        {
+            "start": 594.0,
+            "end": 596.0,
+            "text": " So, here we have marked the true,"
+        },
+        {
+            "start": 596.0,
+            "end": 598.0,
+            "text": " plus we have added the recursion path."
+        },
+        {
+            "start": 598.0,
+            "end": 600.0,
+            "text": " Now, we will make a call for two neighbors."
+        },
+        {
+            "start": 600.0,
+            "end": 602.0,
+            "text": " So, two of the two nodes is equal to three."
+        },
+        {
+            "start": 602.0,
+            "end": 604.0,
+            "text": " So, next call will be taken for our three nodes."
+        },
+        {
+            "start": 604.0,
+            "end": 606.0,
+            "text": " We will mark the visited area,"
+        },
+        {
+            "start": 606.0,
+            "end": 608.0,
+            "text": " so, we have marked the true and the recursion path."
+        },
+        {
+            "start": 608.0,
+            "end": 610.0,
+            "text": " Now, when we are moving the neighbors' loop,"
+        },
+        {
+            "start": 610.0,
+            "end": 614.0,
+            "text": " we have seen that the three nodes are one neighbor,"
+        },
+        {
+            "start": 614.0,
+            "end": 616.0,
+            "text": " which is zero."
+        },
+        {
+            "start": 616.0,
+            "end": 618.0,
+            "text": " Zero is already visited,"
+        },
+        {
+            "start": 618.0,
+            "end": 620.0,
+            "text": " and it is also part of the recursion path."
+        },
+        {
+            "start": 620.0,
+            "end": 622.0,
+            "text": " So, we will return the true from here."
+        },
+        {
+            "start": 622.0,
+            "end": 624.0,
+            "text": " So, we will return the true,"
+        },
+        {
+            "start": 624.0,
+            "end": 626.0,
+            "text": " and we will return the true value from here."
+        },
+        {
+            "start": 626.0,
+            "end": 628.0,
+            "text": " Plus, there is an additional function,"
+        },
+        {
+            "start": 628.0,
+            "end": 630.0,
+            "text": " for all the connected components that we are going to create."
+        },
+        {
+            "start": 630.0,
+            "end": 632.0,
+            "text": " Connected components, the function of the function,"
+        },
+        {
+            "start": 632.0,
+            "end": 634.0,
+            "text": " we will see directly in the code,"
+        },
+        {
+            "start": 634.0,
+            "end": 636.0,
+            "text": " but this is the entire logic for the cycle detection."
+        },
+        {
+            "start": 636.0,
+            "end": 638.0,
+            "text": " Now, let us write the code for it."
+        },
+        {
+            "start": 638.0,
+            "end": 640.0,
+            "text": " So, in the code, for our graph,"
+        },
+        {
+            "start": 640.0,
+            "end": 642.0,
+            "text": " this is the class that we have already created."
+        },
+        {
+            "start": 642.0,
+            "end": 644.0,
+            "text": " In the graph, we have added edge function,"
+        },
+        {
+            "start": 644.0,
+            "end": 646.0,
+            "text": " which is used for V value node,"
+        },
+        {
+            "start": 646.0,
+            "end": 648.0,
+            "text": " and is a directed edge, which is added in our graph."
+        },
+        {
+            "start": 648.0,
+            "end": 652.0,
+            "text": " We have already created the graph on the graph."
+        },
+        {
+            "start": 652.0,
+            "end": 654.0,
+            "text": " In our code,"
+        },
+        {
+            "start": 654.0,
+            "end": 656.0,
+            "text": " and here,"
+        },
+        {
+            "start": 656.0,
+            "end": 658.0,
+            "text": " we will create a function in the class for"
+        },
+        {
+            "start": 658.0,
+            "end": 660.0,
+            "text": " cycle detection."
+        },
+        {
+            "start": 660.0,
+            "end": 664.0,
+            "text": " In our code, we will write the code logic in the whole logic."
+        },
+        {
+            "start": 664.0,
+            "end": 666.0,
+            "text": " So, let us call this Boolean."
+        },
+        {
+            "start": 666.0,
+            "end": 668.0,
+            "text": " This cycle in directed graph,"
+        },
+        {
+            "start": 668.0,
+            "end": 670.0,
+            "text": " which we will use for DFS."
+        },
+        {
+            "start": 670.0,
+            "end": 672.0,
+            "text": " In this, we will have a current node,"
+        },
+        {
+            "start": 672.0,
+            "end": 676.0,
+            "text": " which is going to get a vector of Boolean,"
+        },
+        {
+            "start": 676.0,
+            "end": 678.0,
+            "text": " which is visited,"
+        },
+        {
+            "start": 678.0,
+            "end": 680.0,
+            "text": " plus a vector of Boolean,"
+        },
+        {
+            "start": 680.0,
+            "end": 684.0,
+            "text": " which is going to be the recursion path."
+        },
+        {
+            "start": 690.0,
+            "end": 694.0,
+            "text": " So, we will do a visit mark on our current."
+        },
+        {
+            "start": 694.0,
+            "end": 696.0,
+            "text": " So, it is going to be true."
+        },
+        {
+            "start": 696.0,
+            "end": 698.0,
+            "text": " We will add the recursion path with it."
+        },
+        {
+            "start": 698.0,
+            "end": 700.0,
+            "text": " So, this is also going to be true."
+        },
+        {
+            "start": 700.0,
+            "end": 702.0,
+            "text": " We will have all the numbers on the loop."
+        },
+        {
+            "start": 702.0,
+            "end": 704.0,
+            "text": " So, the graph implementation,"
+        },
+        {
+            "start": 704.0,
+            "end": 708.0,
+            "text": " all of the neighbor values are going to be list of current."
+        },
+        {
+            "start": 708.0,
+            "end": 712.0,
+            "text": " So, all the neighbors' values are here."
+        },
+        {
+            "start": 712.0,
+            "end": 714.0,
+            "text": " If you have any other implementation of graph,"
+        },
+        {
+            "start": 714.0,
+            "end": 716.0,
+            "text": " then according to our own,"
+        },
+        {
+            "start": 716.0,
+            "end": 718.0,
+            "text": " we have to have all the numbers on the loop."
+        },
+        {
+            "start": 718.0,
+            "end": 720.0,
+            "text": " So, for all the neighbors,"
+        },
+        {
+            "start": 720.0,
+            "end": 724.0,
+            "text": " we will do a integer v in list of current."
+        },
+        {
+            "start": 724.0,
+            "end": 726.0,
+            "text": " So, this is each neighbor."
+        },
+        {
+            "start": 726.0,
+            "end": 728.0,
+            "text": " If the neighbor is unvisited,"
+        },
+        {
+            "start": 728.0,
+            "end": 730.0,
+            "text": " so, visited of v if it is false,"
+        },
+        {
+            "start": 730.0,
+            "end": 734.0,
+            "text": " then in that case, we will call for the same function,"
+        },
+        {
+            "start": 734.0,
+            "end": 738.0,
+            "text": " this cycle, which we will pass the v in the case of our visit,"
+        },
+        {
+            "start": 738.0,
+            "end": 740.0,
+            "text": " plus our recursion path."
+        },
+        {
+            "start": 740.0,
+            "end": 742.0,
+            "text": " And if we have a true path from here,"
+        },
+        {
+            "start": 742.0,
+            "end": 746.0,
+            "text": " that there is a cycle that exists in the future neighbors."
+        },
+        {
+            "start": 746.0,
+            "end": 749.0,
+            "text": " So, in that case, we will return a true value."
+        },
+        {
+            "start": 749.0,
+            "end": 751.0,
+            "text": " Otherwise, here, it will be L."
+        },
+        {
+            "start": 751.0,
+            "end": 755.0,
+            "text": " Otherwise, if the node is neighbor is already visited,"
+        },
+        {
+            "start": 755.0,
+            "end": 758.0,
+            "text": " plus the neighbor is part of the recursion path."
+        },
+        {
+            "start": 758.0,
+            "end": 760.0,
+            "text": " The recursion path of v is true."
+        },
+        {
+            "start": 760.0,
+            "end": 763.0,
+            "text": " So, we will return the true value here."
+        },
+        {
+            "start": 763.0,
+            "end": 766.0,
+            "text": " And if we do not get a cycle from here,"
+        },
+        {
+            "start": 766.0,
+            "end": 770.0,
+            "text": " in that case, we will delete the current from the recursion path,"
+        },
+        {
+            "start": 770.0,
+            "end": 773.0,
+            "text": " plus we will return the false value here."
+        },
+        {
+            "start": 773.0,
+            "end": 776.0,
+            "text": " So, this is the overall DFS code, which we have written."
+        },
+        {
+            "start": 776.0,
+            "end": 778.0,
+            "text": " This function is its time complexity,"
+        },
+        {
+            "start": 778.0,
+            "end": 780.0,
+            "text": " because of v plus eql,"
+        },
+        {
+            "start": 780.0,
+            "end": 783.0,
+            "text": " that means we are going to visit all of the nodes of the graph."
+        },
+        {
+            "start": 783.0,
+            "end": 786.0,
+            "text": " Plus, we have to write a more function with this."
+        },
+        {
+            "start": 786.0,
+            "end": 788.0,
+            "text": " This is basically the helper function, which is in the core logic."
+        },
+        {
+            "start": 788.0,
+            "end": 792.0,
+            "text": " But because we can also use the connected components within the graph."
+        },
+        {
+            "start": 792.0,
+            "end": 794.0,
+            "text": " For example, if we take an example of this graph,"
+        },
+        {
+            "start": 794.0,
+            "end": 796.0,
+            "text": " then if, let's suppose,"
+        },
+        {
+            "start": 796.0,
+            "end": 798.0,
+            "text": " here, the cycle does not exist,"
+        },
+        {
+            "start": 798.0,
+            "end": 801.0,
+            "text": " like if we have this graph within the graph,"
+        },
+        {
+            "start": 801.0,
+            "end": 803.0,
+            "text": " then this graph, if this is in this direction,"
+        },
+        {
+            "start": 803.0,
+            "end": 804.0,
+            "text": " then there was no cycle."
+        },
+        {
+            "start": 804.0,
+            "end": 806.0,
+            "text": " But let's suppose, one node has a cycle,"
+        },
+        {
+            "start": 806.0,
+            "end": 808.0,
+            "text": " which goes to x node,"
+        },
+        {
+            "start": 808.0,
+            "end": 811.0,
+            "text": " this goes to y, and goes back to 1."
+        },
+        {
+            "start": 811.0,
+            "end": 813.0,
+            "text": " So, we can get it in the cycle,"
+        },
+        {
+            "start": 813.0,
+            "end": 815.0,
+            "text": " but we can get it in the cycle."
+        },
+        {
+            "start": 815.0,
+            "end": 817.0,
+            "text": " So, after we traverse one set of nodes,"
+        },
+        {
+            "start": 817.0,
+            "end": 819.0,
+            "text": " then we need to traverse the other set of nodes,"
+        },
+        {
+            "start": 819.0,
+            "end": 821.0,
+            "text": " which is already not visited."
+        },
+        {
+            "start": 821.0,
+            "end": 823.0,
+            "text": " We are going to create another function,"
+        },
+        {
+            "start": 823.0,
+            "end": 825.0,
+            "text": " which is Boolean, this cycle."
+        },
+        {
+            "start": 825.0,
+            "end": 827.0,
+            "text": " Which we do not have any parameters in it."
+        },
+        {
+            "start": 828.0,
+            "end": 831.0,
+            "text": " Simply, here, first of all, we will create a Boolean,"
+        },
+        {
+            "start": 831.0,
+            "end": 833.0,
+            "text": " which will be the size of the V,"
+        },
+        {
+            "start": 833.0,
+            "end": 836.0,
+            "text": " and initialize with false values."
+        },
+        {
+            "start": 837.0,
+            "end": 840.0,
+            "text": " Similarly, we are going to have a recursion path,"
+        },
+        {
+            "start": 841.0,
+            "end": 843.0,
+            "text": " and we will run a loop,"
+        },
+        {
+            "start": 843.0,
+            "end": 846.0,
+            "text": " on all the nodes of the entire graph, i++."
+        },
+        {
+            "start": 846.0,
+            "end": 849.0,
+            "text": " There is no node, if un-visited,"
+        },
+        {
+            "start": 849.0,
+            "end": 852.0,
+            "text": " not visited of i."
+        },
+        {
+            "start": 852.0,
+            "end": 854.0,
+            "text": " So, in this case,"
+        },
+        {
+            "start": 855.0,
+            "end": 859.0,
+            "text": " we will call this function by passing i,"
+        },
+        {
+            "start": 859.0,
+            "end": 862.0,
+            "text": " visited and recursion path,"
+        },
+        {
+            "start": 863.0,
+            "end": 866.0,
+            "text": " and if we get true value,"
+        },
+        {
+            "start": 867.0,
+            "end": 870.0,
+            "text": " then we are also going to return a true value."
+        },
+        {
+            "start": 870.0,
+            "end": 872.0,
+            "text": " And if we do not get the end,"
+        },
+        {
+            "start": 872.0,
+            "end": 874.0,
+            "text": " then we will also return our false value."
+        },
+        {
+            "start": 874.0,
+            "end": 876.0,
+            "text": " So, this is the function,"
+        },
+        {
+            "start": 876.0,
+            "end": 878.0,
+            "text": " which we will call from main function,"
+        },
+        {
+            "start": 878.0,
+            "end": 880.0,
+            "text": " and this is the helper, df, which will call this function."
+        },
+        {
+            "start": 880.0,
+            "end": 885.0,
+            "text": " So, here, let's see out, g.is cycle."
+        },
+        {
+            "start": 885.0,
+            "end": 888.0,
+            "text": " Now, in our graph, the cycle that exists,"
+        },
+        {
+            "start": 888.0,
+            "end": 890.0,
+            "text": " in this case, we have the answer,"
+        },
+        {
+            "start": 890.0,
+            "end": 892.0,
+            "text": " that should be equal to 1."
+        },
+        {
+            "start": 892.0,
+            "end": 894.0,
+            "text": " But if we remove the edge of the cycle,"
+        },
+        {
+            "start": 894.0,
+            "end": 896.0,
+            "text": " for example,"
+        },
+        {
+            "start": 896.0,
+            "end": 898.0,
+            "text": " here, if I remove this edge,"
+        },
+        {
+            "start": 898.0,
+            "end": 900.0,
+            "text": " which is going from 3 to 0,"
+        },
+        {
+            "start": 900.0,
+            "end": 903.0,
+            "text": " then in this case, we will return a zero to the cycle."
+        },
+        {
+            "start": 903.0,
+            "end": 905.0,
+            "text": " So, in this case, we are going to get a zero."
+        },
+        {
+            "start": 905.0,
+            "end": 907.0,
+            "text": " Similarly, we perform cycle detection"
+        },
+        {
+            "start": 907.0,
+            "end": 909.0,
+            "text": " in a directed graph using dfs."
+        },
+        {
+            "start": 909.0,
+            "end": 912.0,
+            "text": " Now, in this directory, the cycle detection is only from dfs."
+        },
+        {
+            "start": 912.0,
+            "end": 915.0,
+            "text": " We have dfs algorithm, which exists."
+        },
+        {
+            "start": 915.0,
+            "end": 918.0,
+            "text": " But dfs is generally the more intuitive algorithm"
+        },
+        {
+            "start": 918.0,
+            "end": 920.0,
+            "text": " for a lot of programmers."
+        },
+        {
+            "start": 920.0,
+            "end": 922.0,
+            "text": " So, generally, when we have a directory,"
+        },
+        {
+            "start": 922.0,
+            "end": 924.0,
+            "text": " we will perform dfs."
+        },
+        {
+            "start": 924.0,
+            "end": 926.0,
+            "text": " Apart from that, there is a dfs algorithm,"
+        },
+        {
+            "start": 926.0,
+            "end": 928.0,
+            "text": " which is called Khanz algorithm."
+        },
+        {
+            "start": 928.0,
+            "end": 931.0,
+            "text": " So, Khanz algorithm will be studied in its series."
+        },
+        {
+            "start": 931.0,
+            "end": 934.0,
+            "text": " Khanz algorithm is used for topological sorting."
+        },
+        {
+            "start": 934.0,
+            "end": 937.0,
+            "text": " So, what is the topological sorting in the series?"
+        },
+        {
+            "start": 937.0,
+            "end": 938.0,
+            "text": " What is the topological sorting?"
+        },
+        {
+            "start": 938.0,
+            "end": 940.0,
+            "text": " But, we can also use the cycle detection"
+        },
+        {
+            "start": 940.0,
+            "end": 942.0,
+            "text": " in a directed graph."
+        },
+        {
+            "start": 942.0,
+            "end": 944.0,
+            "text": " But generally, if we have a straightforward"
+        },
+        {
+            "start": 944.0,
+            "end": 946.0,
+            "text": " cycle detection, then we will use our"
+        },
+        {
+            "start": 946.0,
+            "end": 947.0,
+            "text": " dfs algorithm."
+        },
+        {
+            "start": 947.0,
+            "end": 949.0,
+            "text": " So, if we have successfully completed today's lecture,"
+        },
+        {
+            "start": 949.0,
+            "end": 951.0,
+            "text": " then we can mark our attendance down in the comments."
+        },
+        {
+            "start": 951.0,
+            "end": 953.0,
+            "text": " Along with this, we can also share your progress with me on Twitter,"
+        },
+        {
+            "start": 953.0,
+            "end": 955.0,
+            "text": " which will be available in the description of the video."
+        },
+        {
+            "start": 955.0,
+            "end": 956.0,
+            "text": " Today, we will meet again in the next lecture,"
+        },
+        {
+            "start": 956.0,
+            "end": 958.0,
+            "text": " and then keep learning and keep exploring."
+        }
+    ]
+}

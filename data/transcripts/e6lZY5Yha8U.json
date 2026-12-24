@@ -1,0 +1,4208 @@
+{
+    "video_id": "e6lZY5Yha8U",
+    "title": "Circular Linked List in Data Structures",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to cover the concept of a circular linked list in detail. Now if you want to know about DSC, you will get a playlist in the link for a company-wise DSC sheet in the description box. So before the circular linked list, we have already covered our single linked list and our W linked list in detail. So that lecture is already in our DSC series. When we talk about a circular linked list, how is it exactly different from a normal linked list? Whenever we talk about a normal single linked list, we have multiple nodes in it, which is different from the way it is. And these nodes are connected to each other with the help of a next pointer. So our general linked list structure is shown like this, which is that we have a head pointer and we have a tail pointer. Now generally in the normal linked list, the next pointer is pointing to a null value so our single linked list is a linear structure. In the circular linked list, as compared to a normal linked list, a major change is that is the tail pointer of our linked list that is connected to the head of the linked list. That is, the tail that was pointing to the next null, we did not point to the null. Now the next pointer of the tail is pointing to the head of our linked list. So we have shown our circular linked list like this. Also, generally, to implement the circular linked list, we did not need such head pointer. We only used tail pointer to implement our circular linked list. And the reason is that we also need to head into circular linked list if we need to insertion it. So basically to head insertion it, we have to insert a new node here, which will be inserted. Now whenever we insert this new node here, the last connection of our tail is the same as we have to change it. So to change the last connection, we have the last connection, that is, the last node that we need to access. So that is why we need to need a tail node to be able to implement the functions which are related to head. Head can address any way we have to come along, if we have the tail pointer value. Because the head of a circular linked list is always equal to tail pointer. Next node because our tail pointer is always connected to our head node. So, in the end, we can implement our circular linked list without the head pointer. But we are going to use both the head and the tail pointer for the implementation. But in the implementation, I will also show you that we can implement the same function without the head pointer's help, so this is the basic concept of what a circular linked list looks like. Circular linked list's multiple questions come to us. Although we talk about the placements, whenever we talk about the placements, the majority questions are about a simple linked list. After that, we ask about the number of questions about the W linked list. Circular linked list doesn't go as far as the placements go, but we will also cover the concept. Now, the implementation of the circular linked list and the single linked list is, first of all, we will represent the node of the linked list to create a class node. And our class node will have the same properties in it, which are in a normal linked list. Because in circular linked list, we don't implement anything like that in terms of the structure, in terms of the basic class structure. We are just going to form an extra connection that will work in our functions. So, in the class node, we will take the same integer data, which we will take the data from our linked list nodes. And, with that, we will be taking a node pointer next. In this way, we will implement our node class and our circular linked list class, which is also an implement, which we have done in the single linked list and W linked list. So, let us implement our classes from scratch. This is the C++ boilerplate code. First of all, we will create our class node, which we will create in some of the properties in the public. Because we want to access these properties in a second class. So, integer data will come to us. And, in addition, we will have node pointer next. Let us create a constructor, which will have value in us. So, we can assign our data value. And, next is going to point to the null value. So, this is our node class. Along with that, we can create another class. Let us call it circular list. And, we will create two pointers. One is the head pointer and the other is the tail pointer. Along with that, we can create a constructor. Circular list. And, we will initialize the head and tail together. So, this is what the basic structure of the linked list is going to look like. And, here, in the main function, we will create a circular linked list. Now, first of all, we will start implementing the functions of the linked list. In which, the common function is to insert at the head of the linked list. In the beginning, we have two pointers in our linked list. One is our head pointer and one is our tail pointer. Now, these two pointers are pointing to the null value. That is, we have already inserted our linked list. Whenever we want to insert the linked list into the valid list, we can exist two cases. One case, where our linked list is empty, linked list is empty. That means, whether it is the tail pointer or the head pointer. We can also check it for some reason. So, let's suppose our first case is, when our head value is equal to null. In this case, our linked list is empty. Now, let's suppose we call our circular linked list for the function called, insert at head, which has the value of the one's equal. So, first of all, we want to insert the value of the node. So, the first step is to create a node. To create the node, we have already seen a lot of lectures in the last lecture. That node, star, new node is equal to. We will create our new node dynamically, which will pass our value inside it. So, whatever our value is, we will create a node like this. And, if our linked list is empty, that is, if the head of the linked list is pointing to null value, in this case, our head will also point to our new node, and our tail will also point to our new node. Basically, if we don't have any other node in the circular linked list, then we will point both the head and tail to the same node. So, here we can write our first case. If the linked list head is pointing to null value, in this case, first of all, head is going to become equal to tail, and it's going to become equal to the new node. Now, the new node that we have here, because we know that it is a circular linked list. The tail node that we always have in the circular linked list, it points to the head node. Now, because the tail and head node are both the same nodes, then we will point the same node to the same point. So, basically, here we can say that our tail node, next, is going to point to the head node, which is the basic condition of a circular linked list. So, in this case, we will insert the head node in our linked list, at the head node. What will happen in the second case? The second case, in which there is already a node in the linked list, already exists, and now we will insert a new node. So, let us take an example. Let's suppose we called the head to some value. So, first of all, we have to work on the same thing, which is also to insert the value. First of all, we have to create a node for it. So, we can create a node for our two values. So, this is how our node is created. This is basically the else's case. Now, as we have created the node, we know that this insertion is to head. So, basically, we have to establish a connection, from the old node to the new node. So, the next point of the new node, is to point the head node towards the current node. Whenever we want to insert the front of the node, then its next pointer will now start pointing to the head value. So, first of all, we have the idea that our new node, next, is going to be equal to the head value, which already exists in our linked list. And in fact, let us minimize this, and we can write our else condition here. So, basically, the two nodes of our node, its next pointer is going to point to the head value. And finally, now, our linked list head, will be our new node. So, we can update the head value, this is going to be equal to the new node. And also, because this circular linked list, we have to fix our connection. Our circular linked list is called the rule, that the tail of the next head, we always have to point the head. So, the same line, we can write, that our tail of the next head, that will now point to the head node. We can also say head node, we can also say new node. Because both the two values are representing the same thing. So, basically, from here, our pointer will be dropped, and now, we will point the head node. So, this is how we insert a new node in the linked list, when we already exist in our circular linked list, there is already someone who has a node that exists. Now, to insert the values of our circular linked list, we have written these statements, in these statements, we have used our head pointer. But, we want this, so, we can implement all these things without the head pointer. Let us assume that we do not have any head pointer. In that case, how do we write these same connections? Basically, we want our new node to be next, we want to point to the head node. What can we say that we should write head if we want to. So, we could write here that the next point of the new node should point to tail. So, we can write head in the linked list, if we do not have the value given in head, then, we can use tail next to the tail, because tail next pointer is always pointing to the head pointer. The second statement is that, we basically need to replace the head from this. So, we can replace the head, that now, our tail is next, it is now going to point to the new node of the linked list. So, tail next to it, now, we will point to the new node of our linked list, so, basically, our new connection system is established. When we are implementing insertion at head or at the beginning of the linked list, then, if we want to implement the head pointer, then, we need to write the third statement as such, because, the second statement is the same. So, this proves that, we can perform all the operations within the linked list, we simply need to replace the head logic with tail next to the next pointer. So, this is how we implement it. Let's do a more example with this. Let's suppose, now, we want to hit insert at head, we want to hit our value 3. To insert the value, first, we need to create the node. Let us create a node, so, we have a new node from this way, with the new value. Now, we already showed the linked list to the circle, and this linked list is definitely non-empty. Non-empty means, this is our elsewhere case, which, first, we need to point the next head, which means, this node, this node, we will update the head to point to the new node. So, the head will come here, and the tail next to it will now point to the head node. So, this is tail, tail next to it, now, this pointer will point here, we can simply remove this, and, a new connection will be established in some way, and, in this way, we can build our own circle, so, let us convert this pseudo code into actual code. In actual code, in our circular list class, we are going to implement a function. Let us call it insert at head, and, in insert at beginning, we can say, which, we have our value barometer in which, first, we will create a new node, new node is equal to, new node of value. We will check that, the linked list is the head of the node, if the head is equal to the node, or, here, we can change this condition and also do tail. Both of us have the same implementation. If the tail is equal to the null, the tabi linked list is empty, the head is equal to null, the tabi circle linked list is empty. In this case, our head is going to become equal to the tail, is going to become equal to the new node. Along with that, our tail, the next step, we can say, it is going to point to the new node, which is also the same value, or, here, we can also write the head. If we want to write the line by line logic, in the case of else, first, the next step is the new node, it will point to the head value, we will update the head, to be new node, and finally, the tail is next to it, it will now point to the new head. So, in this way, we insert our linked list into our values. In the circle linked list, we will also insert values, and see, so let us insert one, two, then three, and let us create one more function, which will be our circle linked list. This function is going to be pretty similar to the one we have implemented in the word linked list, the single linked list, we will create a print function, which, first of all, we can check, our linked list is empty, in which case, we will return in that case. Otherwise, we can simply set out our head data, with an arrow, and another temporary node, which will point to head context. Then we can set the loop, until our temporary value is 2x head equal, this is a change in the circle linked list, the condition in the normal linked list, temporary should not be equal to null. But if we take a temporary variable, then temporary will increase, and there is no end, there is no next pointer, which is pointing to a null value. So we can create an infinite loop, to save it, we have to check, temporary should not be equal to the head value, until then we have to see, temporary data, with an arrow, and every time we will update temporary to point to the next value. And last, we can simply set out, let us suppose, we will set out the head data, to show that there is actually a cycle that exists. We can print the temporary data, and then end of 9. Let us call print, CLL dot print, and run the code. So we have a circular linked list, which is in head node 3, and then 2, this is the same list, which we created with the functions. Now the next function, we are going to implement, that is the insert at tail function. Insert at tail is very similar to, how we implemented insert at head. We have two cases in it, we need to insert a node, for example, we want to do insert at tail value 1. So first of all, we have to create that node. So this is one value node, which we have created. In the beginning, we have the head pointer, and the tail pointer, they are both pointing to the null values. So first of all, we will create our node. So node star, new node, is equal to, new node, this is the new keyword, with the value we have passed. So we have created our new node. First of all, we will check, what our linked list is empty, this is the first case, in which case, the linked list empty, in that case, the head will also be here, the tail will also be here, and we will know that the next, the same value, means the head value will point to it. So the same if, if the head value is equal to null, or the tail value is equal to null, in that case, our head will become equal to tail, will become equal to the new node, and we can simply say, the tail of the next, that is going to be equal to the head value. Along with this, we will have an else case, else case, first of all, we will have to create our new node. So here, insert, we will take the tail value to, we will have to create the node before inserting the value to, so we have this value to, now we have to insert the node in the tail, means, now this node is the new tail value of our linked list. Now, because our linked list, we have to create a new tail value, so ideally, the tail should point to the head value. So what we will do is, our new node, is the next, will now start pointing to the head value. So we can say, the new node, the next, it is now pointing to the head value, and our old tail value, we have pointed out, this connection, now our old tail value, it will start pointing to the new node, because we have already turned the tail, now we don't need any loop, we have to point out the new tail to the next pointer, so the tail, the next, it will now start pointing to the new node. Basically, we are breaking this connection, so this connection will be removed from here, and the tail of the next will now point to this two-value node. So connection wise, we have created our linked list well, now we have to update our new tail value, and now our new tail will be created, our new node. So we can write, that the tail is now going to be the new node, or the new node is now going to be the tail of the circular linked list. So in these three steps, we can insert our KCB circular linked list into our new node. Let us dry run it on a different value. Let's suppose, now we have to insert our tail value to our new node. So first of all, we have to make a new node, we have to make a new node, so we will create a new node here, which we have created in the new node. Our linked list is not empty, so our else value will be the same. First of all, the next new node will now point to the head value. So this is our new node. The next one is this, will now point to the new value. Along with that, the next tail will now point to new node. This is our tail, the next tail, now we will point this value from here. So we will establish this connection, and from here this connection will be removed. And finally, the tail will be removed, our new node, so we will update the tail, and we will take it here. And in this way, our linked list has inserted a new node in our new circle. And the tail. So let us convert the pseudo code into actual code. Code can then let us create one more function and this function, we are going to name it insert at tail, the void insert at tail, which will have value in it. In fact, we can copy this, insert at head value code. This statement will have the same, this condition will have the same, in the case of else, first of all, the next node, it will keep pointing to the null value. After that, the tail next to it, we will point it to the new node. And finally, our tail, we will update it to the new node value. So in this way, we can take insert at tail. Finally, insert at tail, we will try to print our circular linked list. So now, we will show our circular linked list in which we have one two three nodes. And then we will factor back to one. So one two three nodes and three nodes, it is now reconnecting to the one value node. So in this way, we can insert the values of our linked list plus we can also traverse or print our linked list by forming a loop. So this is our print function. Basically, we are giving a general logic that if we want to search in the linked list, we can form linear search. By searching the linked list in the same fashion, in this way, we have to write a loop that if we have any function, we will not talk about how we can delete the nodes from the linked list. Now to solve this, let us take an example of a circular linked list. Let's suppose our circular linked list is shown like this. Now, whenever we want to delete our head value node, then basically we can exist three cases. First case, we have this, in which we have the linked list, that is empty. In the empty case, we definitely know that we do not have any other to delete anything. So empty case means that if we don't have any head value, in that case, we cannot delete any node in the head of the linked list. And in that case, we will simply return here. Second case, we have that, in which we have a single node in our linked list. In this case, we will see that we are going to solve the third case first. The third case is basically, when we have two linked nodes in our linked list, or we have more nodes in it, like the example of our linked list. Now, if we want to delete our head value node here, so in the third case, what exactly are we going to do? First of all, we want to delete the node and store the node's address somewhere so that we can delete dynamically. We created all our nodes from new keywords, basically created dynamically. So to make all the nodes' memory free, we have to free the memory explicitly from the delete keywords. So for that, we will create a temporary pointer. Let's call this temp, which will now point our head node. Basically, we will point the temporary node where we want to delete. So what we will do? We will create a node star, temporary, which will start pointing to the head node. Now, in a way, we have deleted the address of our head, we have stored here, which we want to delete in this node. Now, we can update our head pointer. Now, our linked list head is head, but as soon as this node is deleted, our linked list head will be called, which is the next node from the head pointer. So what we will do? We will update our head to point to head next. And finally, because our linked list head is also changed. So, in the circular linked list, we always point the head to point. So, we will break this connection and now, the tail of the linked list will point to the head. That is, the tail of the next node, it will start pointing to the new head of the linked list. So, our connection will break and this new connection will be established. So, the same linked list, this is basically our new linked list, the new circular linked list that is being deleted after the head is deleted. Now, we have to delete this node. Before deleting this node, we have to break this extra connection, which we have to break. To break this connection, we will write that the next temporary, it should now start pointing to the null value. So, this connection will break from here. And this next will now start pointing to the null. Now, our circular linked list has been in two parts. This is the new circular linked list. And this node, we can simply delete this node. So, we can write the delete keyword along with the temp pointer. The temporary pointer, which is also pointing towards memory, will be dynamically deallocated for us. So, from here, this memory is going to get deallocated. And now, we will show our linked list. The same thing we can repeat twice. Let's suppose, we have to delete again if we want to do so. So, what we have to do in this case? First of all, we will point the temporary, like our null value. This will be our temporary, which is going to point the null. Then, the head will be the next head. So, head is now going to point to three. The next tail, it will start pointing to the head value. This is my tail node. The next tail node will point the head, which means, it will come to a cell, and this connection will break from here. After that, we will point the next temporary, like the null, so this connection will break. And finally, we will delete the temporary, so this node will be deleted for us. So, in this way, we can delete the same node in our linked list. Finally, now, we will talk about the second case. In which, we have single node exists, which is the case. Whenever we have the single node in the linked list, what can we do? Simply, the head value or tail node, which is also pointing to the node. Basically, we have to duplicate this memory dynamically. D-allocate means, what is the second case? The second case basically says that if our head value is equal to our tail value, that means, we have a single node. In the case of single node, we can directly delete the head memory. Directly delete means, this node will break from the memory. And finally, we will assign the head and tail to both the null values. So, the head and tail, they will both become equal to null value. So, in this way, we delete single node. From our linked list. So, we have seen the first case, the second case, and the third case, we have seen the same. In this way, from our linked list, we delete our nodes. Let us convert the pseudo code into code. In our circular list class, we will make another function. Let's call it delete at head. In which our first case will come, if the head value is null, we will not do anything in that case. We will simply return here. The second case says that if the head value is equal to the tail, this is the case when we have a single node. In the circular linked list. In this case, we can directly free the head memory. And head will become equal to tail. And this is going to become equal to null value. And the third case, in which we have two or more nodes, that exist. In this case, what will we do first? First of all, we will create a temporary variable, which will start pointing to the head value. After that, we will update the head to head next. And the tail of our node, this next will start pointing to the head. Finally, our temporary node is next. We will assign the same null value. And we are going to delete the temporary pointer. Let's save this once. This is the linked list, which we have created. Currently, the linked list is shown in this link list. As we will do, we will delete the CLL.delete at head. So, our linked list is now one value of one. And this will be deleted for us. So, the values in the linked list will be 2 and 3. And 3 is going back to the two node. From the second, if we do delete at head. Now, from the third node in our linked list, the point that we have to do is to point. And from the second, if we delete the last node, So, in this case, now our linked list will be empty. And we will not print anything. So, in this way, we can delete the values in our linked list. At the head. Similarly, we can implement another function. Which will help us delete values at the tail of the circular linked list. For this, let us consider the same example. And the same conditions we talked about. First of all, the condition is that, if we don't exist in our linked list, we don't even exist in one node. In that case, we can't delete any node. In that case, we will simply return. The second case, which exists in our linked list, means when we have equal the value of the head value of the tail. When we have equal the value of the tail value, we will delete the head, we will delete the tail, we will be the same logic. So, we will follow the same logic, which we have done in the last function. Basically, we will simply call the delete for the head pointer. And finally, our head. And we will assign our tail to both of us. And then, our third case, which is two or more nodes in the linked list, will exist in the general case of this way. So, the third case will be written here. Suppose, we want to delete this node of our tail node. Now, we want to delete the node. First of all, we want to store it. So, we will point this node like this. Temporary pointer. So, let's create a temporary pointer, which is pointing towards our tail node. Now, we will know that, as soon as this node is deleted from here, our linked list will be the new tail, which is going to be the previous node of this node. That is, the previous node of the tail node will be our new tail. So, basically, we want to go to the tail pointer, to get the tail to point towards this two. But, we don't have a previous pointer. So, we have to find this previous node with the help of a loop. Now, this node means, what is this node? This is basically our previous node. And, what is previous node? Our previous node is the one, which becomes equal to the tail value, which is also the next point of the node. We point the tail to point towards our tail. This is basically our previous node. And, this is our previous node. Our new tail node will be the new one. Now, we will go to a loop to find this previous node. The loop means, we basically create a previous pointer, which we can initialize with our head. So, let us create a previous pointer, which we initialize with our head. And, we will update this previous pointer again and again, until we don't get to our right place. That is, we will go to a loop, until we find our previous, our next is not equal to tail node. Until we find our previous tail, we have to find our previous right value. Till then, what we will do? We will always update our previous node, to point to previous's next value. So, basically, if we initialize our head value, then we know that the previous node is not equal to tail. So, what we will do? We will update the previous node from here and check it again. The previous node is now equal to the tail value. So, that means, we have found the previous node. As we have found the previous node, we know that the tail should point to our tail, where we should point to the previous node. So, what we will do? We will re-assign our tail value. So, the previous node is now pointing to our new tail of our circular link. This will be now pointing to the previous value. And, the tail value of the circular link is pointing to the head. So, we have to establish that connection. We have to re-establish that. So, we will simply write that the new tail of our new node will now start pointing to the head value. So, this tail will now start pointing to this head value. As we will establish this connection, this connection will break. This node can exist in the next point. If we were to point to the next point, we have established the new connection. So, we don't need the previous point. And, this is what the final link is going to look like. Now, before we delete the temporary, we have to break this connection. So, we can write that the temporary, which is next, it should become equal to null. This connection will break for us. And, now, we can delete our temporary value. So, we will simply write that the temporary, as soon as we delete the temporary, this node will be removed from our link. And, we will show our final circular link. The nodes that are in the node are 1 and 2. We can repeat the same process. Let us suppose, we have to delete the two. To delete the two, first, we will point the temporary to the head. So, this temporary. We will start with a previous point, so, here, our previous point will be here. Now, we will run a loop, until we don't get the next tail, which we have taken previously, it already has the same tail value. So, we will get it from the loop. Tail will now point to the previous value. So, tail basically, from here, we will remove the new link. Our head value. And, tail next will now start pointing to head. This is tail next. This connection will break from here. It will start pointing to head. It means itself. The next temporary, we will point it from there. So, this connection will break. And, we will simply delete the temporary. So, the final link list is like this. If we want to delete the node from this, this is the second case, the second node is in the single node. In this, we simply allocate the memory of the head. And, tail and tail will point to head. So, this is how we delete a node at the tail of a circular link list. So, let us convert this pseudo code into actual code. Code can basically create another function. Let us call it void delete at tail. There are three cases. First, if the head value is 0, then we will simply return the case. Second case, if the head value is equal to tail, this is our single node case. In that case, we can simply delete the memory of the head. And, head will become equal to tail, will become equal to the null value. And, in the case of our multiple nodes, in which we will point the temporary to the tail node. After that, we can take a previous pointer. Let us call it prep, we will initialize it with head. Until the previous one is not equal to the tail node, we have to update the previous one. So, previous will keep pointing to previous one. And, in this way, finally, we will have a new value of tail, which is the previous value. The new connection of tail is the tail. It should start pointing to the head node. And, before deleting the temporary, we know that our temporary is, this next one will become null and we will simply delete our temporary pointer. So, this is how we delete a node at the tail of our circular link list. We have already saved it. We have already created our link list. Here, we will take the delete at tail. And, let us see what is the output. In fact, we will print our circular link list and then reprint it after deleting the tail. But, from the second, we will delete our tail off the link list. And, from the second, we will print our value and same thing. Let us save it and run it. Basically, we have shown a link list in our beginning. We deleted the tail from the link list. So, we deleted the tail from the link list. So, we deleted the tail from the link list. And, finally, we deleted our one by the third time. So, in this way, we will insert our circular link list into the values of the head and the tail. We can traverse it. We can also delete the values of the head and the tail. So, this lecture was all about circular link list. Apart from this, if we solve more questions about the link list, we will get to know our DSS series. If you have successfully completed today's lecture, then you can mark your attendance down in the comments. This way, you can also share your progress with me on Twitter, which will be called the link up in the description box. Today, we will meet in the next lecture till then keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.84,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to cover the concept"
+        },
+        {
+            "start": 8.84,
+            "end": 10.64,
+            "text": " of a circular linked list in detail."
+        },
+        {
+            "start": 10.64,
+            "end": 16.38,
+            "text": " Now if you want to know about DSC, you will get a playlist in the link for a company-wise"
+        },
+        {
+            "start": 16.38,
+            "end": 18.54,
+            "text": " DSC sheet in the description box."
+        },
+        {
+            "start": 18.54,
+            "end": 21.64,
+            "text": " So before the circular linked list, we have already covered our single linked list and"
+        },
+        {
+            "start": 21.64,
+            "end": 24.18,
+            "text": " our W linked list in detail."
+        },
+        {
+            "start": 24.18,
+            "end": 27.52,
+            "text": " So that lecture is already in our DSC series."
+        },
+        {
+            "start": 27.52,
+            "end": 31.52,
+            "text": " When we talk about a circular linked list, how is it exactly different from a normal"
+        },
+        {
+            "start": 31.52,
+            "end": 32.519999999999996,
+            "text": " linked list?"
+        },
+        {
+            "start": 32.519999999999996,
+            "end": 37.12,
+            "text": " Whenever we talk about a normal single linked list, we have multiple nodes in it, which"
+        },
+        {
+            "start": 37.12,
+            "end": 39.480000000000004,
+            "text": " is different from the way it is."
+        },
+        {
+            "start": 39.480000000000004,
+            "end": 42.96,
+            "text": " And these nodes are connected to each other with the help of a next pointer."
+        },
+        {
+            "start": 42.96,
+            "end": 47.879999999999995,
+            "text": " So our general linked list structure is shown like this, which is that we have a head"
+        },
+        {
+            "start": 47.879999999999995,
+            "end": 51.32,
+            "text": " pointer and we have a tail pointer."
+        },
+        {
+            "start": 51.32,
+            "end": 57.44,
+            "text": " Now generally in the normal linked list, the next pointer is pointing to a null value"
+        },
+        {
+            "start": 57.44,
+            "end": 61.64,
+            "text": " so our single linked list is a linear structure."
+        },
+        {
+            "start": 61.64,
+            "end": 64.92,
+            "text": " In the circular linked list, as compared to a normal linked list, a major change is"
+        },
+        {
+            "start": 64.92,
+            "end": 69.72,
+            "text": " that is the tail pointer of our linked list that is connected to the head of the"
+        },
+        {
+            "start": 69.72,
+            "end": 70.72,
+            "text": " linked list."
+        },
+        {
+            "start": 70.72,
+            "end": 75.56,
+            "text": " That is, the tail that was pointing to the next null, we did not point to the null."
+        },
+        {
+            "start": 75.56,
+            "end": 79.56,
+            "text": " Now the next pointer of the tail is pointing to the head of our linked list."
+        },
+        {
+            "start": 79.56,
+            "end": 81.92,
+            "text": " So we have shown our circular linked list like this."
+        },
+        {
+            "start": 81.92,
+            "end": 85.6,
+            "text": " Also, generally, to implement the circular linked list, we did not need such head"
+        },
+        {
+            "start": 85.6,
+            "end": 86.6,
+            "text": " pointer."
+        },
+        {
+            "start": 86.6,
+            "end": 91.47999999999999,
+            "text": " We only used tail pointer to implement our circular linked list."
+        },
+        {
+            "start": 91.47999999999999,
+            "end": 95.56,
+            "text": " And the reason is that we also need to head into circular linked list if we need to insertion"
+        },
+        {
+            "start": 95.56,
+            "end": 96.56,
+            "text": " it."
+        },
+        {
+            "start": 96.56,
+            "end": 100.52,
+            "text": " So basically to head insertion it, we have to insert a new node here, which will"
+        },
+        {
+            "start": 100.52,
+            "end": 101.52,
+            "text": " be inserted."
+        },
+        {
+            "start": 101.52,
+            "end": 106.91999999999999,
+            "text": " Now whenever we insert this new node here, the last connection of our tail is the same"
+        },
+        {
+            "start": 106.91999999999999,
+            "end": 108.44,
+            "text": " as we have to change it."
+        },
+        {
+            "start": 108.44,
+            "end": 111.72,
+            "text": " So to change the last connection, we have the last connection, that is, the last node"
+        },
+        {
+            "start": 111.72,
+            "end": 112.72,
+            "text": " that we need to access."
+        },
+        {
+            "start": 112.72,
+            "end": 117.28,
+            "text": " So that is why we need to need a tail node to be able to implement the functions which"
+        },
+        {
+            "start": 117.28,
+            "end": 118.8,
+            "text": " are related to head."
+        },
+        {
+            "start": 118.8,
+            "end": 122.88,
+            "text": " Head can address any way we have to come along, if we have the tail pointer value."
+        },
+        {
+            "start": 122.88,
+            "end": 129.44,
+            "text": " Because the head of a circular linked list is always equal to tail pointer."
+        },
+        {
+            "start": 129.44,
+            "end": 133.28,
+            "text": " Next node because our tail pointer is always connected to our head node."
+        },
+        {
+            "start": 133.28,
+            "end": 137.8,
+            "text": " So, in the end, we can implement our circular linked list without the head pointer."
+        },
+        {
+            "start": 137.8,
+            "end": 141.64,
+            "text": " But we are going to use both the head and the tail pointer for the implementation."
+        },
+        {
+            "start": 141.64,
+            "end": 146.44,
+            "text": " But in the implementation, I will also show you that we can implement the same function"
+        },
+        {
+            "start": 146.44,
+            "end": 152.92,
+            "text": " without the head pointer's help, so this is the basic concept of what a circular linked"
+        },
+        {
+            "start": 152.92,
+            "end": 153.92,
+            "text": " list looks like."
+        },
+        {
+            "start": 153.92,
+            "end": 156.11999999999998,
+            "text": " Circular linked list's multiple questions come to us."
+        },
+        {
+            "start": 156.11999999999998,
+            "end": 159.67999999999998,
+            "text": " Although we talk about the placements, whenever we talk about the placements, the majority"
+        },
+        {
+            "start": 159.67999999999998,
+            "end": 162.11999999999998,
+            "text": " questions are about a simple linked list."
+        },
+        {
+            "start": 162.11999999999998,
+            "end": 164.72,
+            "text": " After that, we ask about the number of questions about the W linked list."
+        },
+        {
+            "start": 164.72,
+            "end": 168.32,
+            "text": " Circular linked list doesn't go as far as the placements go, but we will also cover the"
+        },
+        {
+            "start": 168.32,
+            "end": 169.32,
+            "text": " concept."
+        },
+        {
+            "start": 169.72,
+            "end": 173.2,
+            "text": " Now, the implementation of the circular linked list and the single linked list is,"
+        },
+        {
+            "start": 173.2,
+            "end": 178.48,
+            "text": " first of all, we will represent the node of the linked list to create a class node."
+        },
+        {
+            "start": 178.48,
+            "end": 183.64,
+            "text": " And our class node will have the same properties in it, which are in a normal linked list."
+        },
+        {
+            "start": 183.64,
+            "end": 187.04,
+            "text": " Because in circular linked list, we don't implement anything like that in terms of the"
+        },
+        {
+            "start": 187.04,
+            "end": 189.51999999999998,
+            "text": " structure, in terms of the basic class structure."
+        },
+        {
+            "start": 189.51999999999998,
+            "end": 194.12,
+            "text": " We are just going to form an extra connection that will work in our functions."
+        },
+        {
+            "start": 194.12,
+            "end": 198.24,
+            "text": " So, in the class node, we will take the same integer data, which we will take the data"
+        },
+        {
+            "start": 198.24,
+            "end": 200.56,
+            "text": " from our linked list nodes."
+        },
+        {
+            "start": 200.56,
+            "end": 204.36,
+            "text": " And, with that, we will be taking a node pointer next."
+        },
+        {
+            "start": 204.36,
+            "end": 208.52,
+            "text": " In this way, we will implement our node class and our circular linked list class,"
+        },
+        {
+            "start": 208.52,
+            "end": 213.12,
+            "text": " which is also an implement, which we have done in the single linked list and W linked list."
+        },
+        {
+            "start": 213.12,
+            "end": 216.16000000000003,
+            "text": " So, let us implement our classes from scratch."
+        },
+        {
+            "start": 216.16000000000003,
+            "end": 218.44,
+            "text": " This is the C++ boilerplate code."
+        },
+        {
+            "start": 218.44,
+            "end": 223.20000000000002,
+            "text": " First of all, we will create our class node, which we will create in some of the"
+        },
+        {
+            "start": 223.20000000000002,
+            "end": 224.52,
+            "text": " properties in the public."
+        },
+        {
+            "start": 224.52,
+            "end": 227.64000000000001,
+            "text": " Because we want to access these properties in a second class."
+        },
+        {
+            "start": 227.67999999999998,
+            "end": 230.55999999999997,
+            "text": " So, integer data will come to us."
+        },
+        {
+            "start": 230.55999999999997,
+            "end": 234.64,
+            "text": " And, in addition, we will have node pointer next."
+        },
+        {
+            "start": 234.64,
+            "end": 238.95999999999998,
+            "text": " Let us create a constructor, which will have value in us."
+        },
+        {
+            "start": 238.95999999999998,
+            "end": 243.07999999999998,
+            "text": " So, we can assign our data value."
+        },
+        {
+            "start": 243.07999999999998,
+            "end": 247.11999999999998,
+            "text": " And, next is going to point to the null value."
+        },
+        {
+            "start": 247.11999999999998,
+            "end": 248.51999999999998,
+            "text": " So, this is our node class."
+        },
+        {
+            "start": 248.51999999999998,
+            "end": 251.48,
+            "text": " Along with that, we can create another class."
+        },
+        {
+            "start": 251.48,
+            "end": 255.32,
+            "text": " Let us call it circular list."
+        },
+        {
+            "start": 255.32,
+            "end": 258.24,
+            "text": " And, we will create two pointers."
+        },
+        {
+            "start": 258.24,
+            "end": 262.59999999999997,
+            "text": " One is the head pointer and the other is the tail pointer."
+        },
+        {
+            "start": 262.59999999999997,
+            "end": 265.92,
+            "text": " Along with that, we can create a constructor."
+        },
+        {
+            "start": 265.92,
+            "end": 268.32,
+            "text": " Circular list."
+        },
+        {
+            "start": 268.32,
+            "end": 272.64,
+            "text": " And, we will initialize the head and tail together."
+        },
+        {
+            "start": 272.64,
+            "end": 275.76,
+            "text": " So, this is what the basic structure of the linked list is going to look like."
+        },
+        {
+            "start": 275.76,
+            "end": 280.36,
+            "text": " And, here, in the main function, we will create a circular linked list."
+        },
+        {
+            "start": 280.36,
+            "end": 283.8,
+            "text": " Now, first of all, we will start implementing the functions of the linked list."
+        },
+        {
+            "start": 283.8,
+            "end": 288.2,
+            "text": " In which, the common function is to insert at the head of the linked list."
+        },
+        {
+            "start": 288.2,
+            "end": 291.48,
+            "text": " In the beginning, we have two pointers in our linked list."
+        },
+        {
+            "start": 291.48,
+            "end": 295.40000000000003,
+            "text": " One is our head pointer and one is our tail pointer."
+        },
+        {
+            "start": 295.40000000000003,
+            "end": 298.88,
+            "text": " Now, these two pointers are pointing to the null value."
+        },
+        {
+            "start": 298.88,
+            "end": 300.88,
+            "text": " That is, we have already inserted our linked list."
+        },
+        {
+            "start": 300.88,
+            "end": 303.68,
+            "text": " Whenever we want to insert the linked list into the valid list,"
+        },
+        {
+            "start": 303.68,
+            "end": 306.08000000000004,
+            "text": " we can exist two cases."
+        },
+        {
+            "start": 306.08000000000004,
+            "end": 308.2,
+            "text": " One case, where our linked list is empty,"
+        },
+        {
+            "start": 308.2,
+            "end": 309.28000000000003,
+            "text": " linked list is empty."
+        },
+        {
+            "start": 309.28000000000003,
+            "end": 313.0,
+            "text": " That means, whether it is the tail pointer or the head pointer."
+        },
+        {
+            "start": 313.0,
+            "end": 315.08,
+            "text": " We can also check it for some reason."
+        },
+        {
+            "start": 315.08,
+            "end": 320.0,
+            "text": " So, let's suppose our first case is, when our head value is equal to null."
+        },
+        {
+            "start": 320.0,
+            "end": 322.08,
+            "text": " In this case, our linked list is empty."
+        },
+        {
+            "start": 322.08,
+            "end": 324.88,
+            "text": " Now, let's suppose we call our circular linked list for the function called,"
+        },
+        {
+            "start": 324.88,
+            "end": 328.24,
+            "text": " insert at head, which has the value of the one's equal."
+        },
+        {
+            "start": 328.24,
+            "end": 332.48,
+            "text": " So, first of all, we want to insert the value of the node."
+        },
+        {
+            "start": 332.48,
+            "end": 335.52,
+            "text": " So, the first step is to create a node."
+        },
+        {
+            "start": 335.52,
+            "end": 338.88,
+            "text": " To create the node, we have already seen a lot of lectures in the last lecture."
+        },
+        {
+            "start": 338.88,
+            "end": 340.96,
+            "text": " That node, star, new node is equal to."
+        },
+        {
+            "start": 340.96,
+            "end": 343.2,
+            "text": " We will create our new node dynamically,"
+        },
+        {
+            "start": 343.2,
+            "end": 345.44,
+            "text": " which will pass our value inside it."
+        },
+        {
+            "start": 345.44,
+            "end": 349.59999999999997,
+            "text": " So, whatever our value is, we will create a node like this."
+        },
+        {
+            "start": 349.59999999999997,
+            "end": 351.84,
+            "text": " And, if our linked list is empty,"
+        },
+        {
+            "start": 351.84,
+            "end": 354.68,
+            "text": " that is, if the head of the linked list is pointing to null value,"
+        },
+        {
+            "start": 354.68,
+            "end": 358.47999999999996,
+            "text": " in this case, our head will also point to our new node,"
+        },
+        {
+            "start": 358.47999999999996,
+            "end": 362.08,
+            "text": " and our tail will also point to our new node."
+        },
+        {
+            "start": 362.08,
+            "end": 365.84,
+            "text": " Basically, if we don't have any other node in the circular linked list,"
+        },
+        {
+            "start": 365.84,
+            "end": 368.56,
+            "text": " then we will point both the head and tail to the same node."
+        },
+        {
+            "start": 368.56,
+            "end": 371.64,
+            "text": " So, here we can write our first case."
+        },
+        {
+            "start": 371.64,
+            "end": 376.36,
+            "text": " If the linked list head is pointing to null value,"
+        },
+        {
+            "start": 376.36,
+            "end": 380.96,
+            "text": " in this case, first of all, head is going to become equal to tail,"
+        },
+        {
+            "start": 380.96,
+            "end": 384.04,
+            "text": " and it's going to become equal to the new node."
+        },
+        {
+            "start": 384.04,
+            "end": 385.72,
+            "text": " Now, the new node that we have here,"
+        },
+        {
+            "start": 385.72,
+            "end": 388.04,
+            "text": " because we know that it is a circular linked list."
+        },
+        {
+            "start": 388.04,
+            "end": 391.52,
+            "text": " The tail node that we always have in the circular linked list,"
+        },
+        {
+            "start": 391.52,
+            "end": 393.36,
+            "text": " it points to the head node."
+        },
+        {
+            "start": 393.36,
+            "end": 396.88,
+            "text": " Now, because the tail and head node are both the same nodes,"
+        },
+        {
+            "start": 396.92,
+            "end": 399.71999999999997,
+            "text": " then we will point the same node to the same point."
+        },
+        {
+            "start": 399.71999999999997,
+            "end": 404.08,
+            "text": " So, basically, here we can say that our tail node,"
+        },
+        {
+            "start": 404.08,
+            "end": 408.12,
+            "text": " next, is going to point to the head node,"
+        },
+        {
+            "start": 408.12,
+            "end": 410.36,
+            "text": " which is the basic condition of a circular linked list."
+        },
+        {
+            "start": 410.36,
+            "end": 413.96,
+            "text": " So, in this case, we will insert the head node in our linked list,"
+        },
+        {
+            "start": 413.96,
+            "end": 415.08,
+            "text": " at the head node."
+        },
+        {
+            "start": 415.08,
+            "end": 416.48,
+            "text": " What will happen in the second case?"
+        },
+        {
+            "start": 416.48,
+            "end": 418.8,
+            "text": " The second case, in which there is already a node in the linked list,"
+        },
+        {
+            "start": 418.8,
+            "end": 421.64,
+            "text": " already exists, and now we will insert a new node."
+        },
+        {
+            "start": 421.64,
+            "end": 422.84,
+            "text": " So, let us take an example."
+        },
+        {
+            "start": 422.84,
+            "end": 426.36,
+            "text": " Let's suppose we called the head to some value."
+        },
+        {
+            "start": 426.36,
+            "end": 428.32,
+            "text": " So, first of all, we have to work on the same thing,"
+        },
+        {
+            "start": 428.32,
+            "end": 429.92,
+            "text": " which is also to insert the value."
+        },
+        {
+            "start": 429.92,
+            "end": 432.24,
+            "text": " First of all, we have to create a node for it."
+        },
+        {
+            "start": 432.24,
+            "end": 434.84000000000003,
+            "text": " So, we can create a node for our two values."
+        },
+        {
+            "start": 434.84000000000003,
+            "end": 436.84000000000003,
+            "text": " So, this is how our node is created."
+        },
+        {
+            "start": 436.84000000000003,
+            "end": 439.24,
+            "text": " This is basically the else's case."
+        },
+        {
+            "start": 439.24,
+            "end": 440.92,
+            "text": " Now, as we have created the node,"
+        },
+        {
+            "start": 440.92,
+            "end": 444.44,
+            "text": " we know that this insertion is to head."
+        },
+        {
+            "start": 444.44,
+            "end": 447.6,
+            "text": " So, basically, we have to establish a connection,"
+        },
+        {
+            "start": 447.6,
+            "end": 450.12,
+            "text": " from the old node to the new node."
+        },
+        {
+            "start": 450.12,
+            "end": 452.6,
+            "text": " So, the next point of the new node,"
+        },
+        {
+            "start": 452.6,
+            "end": 455.24,
+            "text": " is to point the head node towards the current node."
+        },
+        {
+            "start": 455.28000000000003,
+            "end": 458.48,
+            "text": " Whenever we want to insert the front of the node,"
+        },
+        {
+            "start": 458.48,
+            "end": 462.0,
+            "text": " then its next pointer will now start pointing to the head value."
+        },
+        {
+            "start": 462.0,
+            "end": 466.08,
+            "text": " So, first of all, we have the idea that our new node,"
+        },
+        {
+            "start": 466.08,
+            "end": 469.76,
+            "text": " next, is going to be equal to the head value,"
+        },
+        {
+            "start": 469.76,
+            "end": 471.88,
+            "text": " which already exists in our linked list."
+        },
+        {
+            "start": 471.88,
+            "end": 474.04,
+            "text": " And in fact, let us minimize this,"
+        },
+        {
+            "start": 474.04,
+            "end": 477.28000000000003,
+            "text": " and we can write our else condition here."
+        },
+        {
+            "start": 477.28000000000003,
+            "end": 478.56,
+            "text": " So, basically, the two nodes of our node,"
+        },
+        {
+            "start": 478.56,
+            "end": 480.64,
+            "text": " its next pointer is going to point to the head value."
+        },
+        {
+            "start": 480.64,
+            "end": 482.92,
+            "text": " And finally, now, our linked list head,"
+        },
+        {
+            "start": 482.92,
+            "end": 485.0,
+            "text": " will be our new node."
+        },
+        {
+            "start": 485.04,
+            "end": 487.24,
+            "text": " So, we can update the head value,"
+        },
+        {
+            "start": 487.24,
+            "end": 490.36,
+            "text": " this is going to be equal to the new node."
+        },
+        {
+            "start": 490.36,
+            "end": 492.6,
+            "text": " And also, because this circular linked list,"
+        },
+        {
+            "start": 492.6,
+            "end": 494.56,
+            "text": " we have to fix our connection."
+        },
+        {
+            "start": 494.56,
+            "end": 496.28,
+            "text": " Our circular linked list is called the rule,"
+        },
+        {
+            "start": 496.28,
+            "end": 497.4,
+            "text": " that the tail of the next head,"
+        },
+        {
+            "start": 497.4,
+            "end": 499.24,
+            "text": " we always have to point the head."
+        },
+        {
+            "start": 499.24,
+            "end": 500.68,
+            "text": " So, the same line, we can write,"
+        },
+        {
+            "start": 500.68,
+            "end": 502.84,
+            "text": " that our tail of the next head,"
+        },
+        {
+            "start": 502.84,
+            "end": 505.92,
+            "text": " that will now point to the head node."
+        },
+        {
+            "start": 505.92,
+            "end": 507.28,
+            "text": " We can also say head node,"
+        },
+        {
+            "start": 507.28,
+            "end": 508.48,
+            "text": " we can also say new node."
+        },
+        {
+            "start": 508.48,
+            "end": 511.44,
+            "text": " Because both the two values are representing the same thing."
+        },
+        {
+            "start": 511.44,
+            "end": 512.68,
+            "text": " So, basically, from here,"
+        },
+        {
+            "start": 512.68,
+            "end": 514.04,
+            "text": " our pointer will be dropped,"
+        },
+        {
+            "start": 514.04,
+            "end": 517.0,
+            "text": " and now, we will point the head node."
+        },
+        {
+            "start": 517.0,
+            "end": 519.92,
+            "text": " So, this is how we insert a new node in the linked list,"
+        },
+        {
+            "start": 519.92,
+            "end": 521.64,
+            "text": " when we already exist in our circular linked list,"
+        },
+        {
+            "start": 521.64,
+            "end": 523.7199999999999,
+            "text": " there is already someone who has a node that exists."
+        },
+        {
+            "start": 523.7199999999999,
+            "end": 526.1999999999999,
+            "text": " Now, to insert the values of our circular linked list,"
+        },
+        {
+            "start": 526.1999999999999,
+            "end": 527.76,
+            "text": " we have written these statements,"
+        },
+        {
+            "start": 527.76,
+            "end": 531.0,
+            "text": " in these statements, we have used our head pointer."
+        },
+        {
+            "start": 531.0,
+            "end": 531.9599999999999,
+            "text": " But, we want this,"
+        },
+        {
+            "start": 531.9599999999999,
+            "end": 535.36,
+            "text": " so, we can implement all these things without the head pointer."
+        },
+        {
+            "start": 535.36,
+            "end": 538.1999999999999,
+            "text": " Let us assume that we do not have any head pointer."
+        },
+        {
+            "start": 538.1999999999999,
+            "end": 540.4,
+            "text": " In that case, how do we write these same connections?"
+        },
+        {
+            "start": 540.4,
+            "end": 543.1999999999999,
+            "text": " Basically, we want our new node to be next,"
+        },
+        {
+            "start": 543.24,
+            "end": 545.0400000000001,
+            "text": " we want to point to the head node."
+        },
+        {
+            "start": 545.0400000000001,
+            "end": 548.0,
+            "text": " What can we say that we should write head if we want to."
+        },
+        {
+            "start": 548.0,
+            "end": 555.2,
+            "text": " So, we could write here that the next point of the new node should point to tail."
+        },
+        {
+            "start": 555.2,
+            "end": 557.0,
+            "text": " So, we can write head in the linked list,"
+        },
+        {
+            "start": 557.0,
+            "end": 558.76,
+            "text": " if we do not have the value given in head,"
+        },
+        {
+            "start": 558.76,
+            "end": 560.72,
+            "text": " then, we can use tail next to the tail,"
+        },
+        {
+            "start": 560.72,
+            "end": 563.6800000000001,
+            "text": " because tail next pointer is always pointing to the head pointer."
+        },
+        {
+            "start": 563.6800000000001,
+            "end": 564.72,
+            "text": " The second statement is that,"
+        },
+        {
+            "start": 564.72,
+            "end": 567.5600000000001,
+            "text": " we basically need to replace the head from this."
+        },
+        {
+            "start": 567.5600000000001,
+            "end": 569.6800000000001,
+            "text": " So, we can replace the head,"
+        },
+        {
+            "start": 569.6800000000001,
+            "end": 571.6800000000001,
+            "text": " that now, our tail is next,"
+        },
+        {
+            "start": 571.7199999999999,
+            "end": 575.52,
+            "text": " it is now going to point to the new node of the linked list."
+        },
+        {
+            "start": 575.52,
+            "end": 576.64,
+            "text": " So, tail next to it,"
+        },
+        {
+            "start": 576.64,
+            "end": 579.28,
+            "text": " now, we will point to the new node of our linked list,"
+        },
+        {
+            "start": 579.28,
+            "end": 581.4799999999999,
+            "text": " so, basically, our new connection system is established."
+        },
+        {
+            "start": 581.4799999999999,
+            "end": 582.8399999999999,
+            "text": " When we are implementing insertion at head"
+        },
+        {
+            "start": 582.8399999999999,
+            "end": 585.5999999999999,
+            "text": " or at the beginning of the linked list,"
+        },
+        {
+            "start": 585.5999999999999,
+            "end": 588.12,
+            "text": " then, if we want to implement the head pointer,"
+        },
+        {
+            "start": 588.12,
+            "end": 590.5999999999999,
+            "text": " then, we need to write the third statement as such,"
+        },
+        {
+            "start": 590.5999999999999,
+            "end": 593.1999999999999,
+            "text": " because, the second statement is the same."
+        },
+        {
+            "start": 593.1999999999999,
+            "end": 594.28,
+            "text": " So, this proves that,"
+        },
+        {
+            "start": 594.28,
+            "end": 600.0,
+            "text": " we can perform all the operations within the linked list,"
+        },
+        {
+            "start": 600.04,
+            "end": 602.16,
+            "text": " we simply need to replace the head logic"
+        },
+        {
+            "start": 602.16,
+            "end": 604.84,
+            "text": " with tail next to the next pointer."
+        },
+        {
+            "start": 604.84,
+            "end": 607.04,
+            "text": " So, this is how we implement it."
+        },
+        {
+            "start": 607.04,
+            "end": 609.4,
+            "text": " Let's do a more example with this."
+        },
+        {
+            "start": 609.4,
+            "end": 611.64,
+            "text": " Let's suppose, now, we want to hit insert at head,"
+        },
+        {
+            "start": 611.64,
+            "end": 612.96,
+            "text": " we want to hit our value 3."
+        },
+        {
+            "start": 612.96,
+            "end": 614.44,
+            "text": " To insert the value,"
+        },
+        {
+            "start": 614.44,
+            "end": 616.52,
+            "text": " first, we need to create the node."
+        },
+        {
+            "start": 616.52,
+            "end": 617.48,
+            "text": " Let us create a node,"
+        },
+        {
+            "start": 617.48,
+            "end": 619.56,
+            "text": " so, we have a new node from this way,"
+        },
+        {
+            "start": 619.56,
+            "end": 620.72,
+            "text": " with the new value."
+        },
+        {
+            "start": 620.72,
+            "end": 623.68,
+            "text": " Now, we already showed the linked list to the circle,"
+        },
+        {
+            "start": 623.68,
+            "end": 626.28,
+            "text": " and this linked list is definitely non-empty."
+        },
+        {
+            "start": 626.28,
+            "end": 628.56,
+            "text": " Non-empty means, this is our elsewhere case,"
+        },
+        {
+            "start": 628.5999999999999,
+            "end": 631.3599999999999,
+            "text": " which, first, we need to point the next head,"
+        },
+        {
+            "start": 631.3599999999999,
+            "end": 634.3599999999999,
+            "text": " which means, this node, this node,"
+        },
+        {
+            "start": 634.3599999999999,
+            "end": 637.3199999999999,
+            "text": " we will update the head to point to the new node."
+        },
+        {
+            "start": 637.3199999999999,
+            "end": 639.16,
+            "text": " So, the head will come here,"
+        },
+        {
+            "start": 639.16,
+            "end": 642.2399999999999,
+            "text": " and the tail next to it will now point to the head node."
+        },
+        {
+            "start": 642.2399999999999,
+            "end": 644.3199999999999,
+            "text": " So, this is tail, tail next to it,"
+        },
+        {
+            "start": 644.3199999999999,
+            "end": 646.4399999999999,
+            "text": " now, this pointer will point here,"
+        },
+        {
+            "start": 646.4399999999999,
+            "end": 648.28,
+            "text": " we can simply remove this,"
+        },
+        {
+            "start": 648.28,
+            "end": 651.2399999999999,
+            "text": " and, a new connection will be established in some way,"
+        },
+        {
+            "start": 651.2399999999999,
+            "end": 654.92,
+            "text": " and, in this way, we can build our own circle,"
+        },
+        {
+            "start": 654.92,
+            "end": 657.92,
+            "text": " so, let us convert this pseudo code into actual code."
+        },
+        {
+            "start": 657.9599999999999,
+            "end": 661.16,
+            "text": " In actual code, in our circular list class,"
+        },
+        {
+            "start": 661.16,
+            "end": 663.5999999999999,
+            "text": " we are going to implement a function."
+        },
+        {
+            "start": 663.5999999999999,
+            "end": 665.4799999999999,
+            "text": " Let us call it insert at head,"
+        },
+        {
+            "start": 665.4799999999999,
+            "end": 668.0,
+            "text": " and, in insert at beginning, we can say,"
+        },
+        {
+            "start": 668.0,
+            "end": 670.9599999999999,
+            "text": " which, we have our value barometer in which,"
+        },
+        {
+            "start": 670.9599999999999,
+            "end": 674.4399999999999,
+            "text": " first, we will create a new node,"
+        },
+        {
+            "start": 674.4399999999999,
+            "end": 677.24,
+            "text": " new node is equal to,"
+        },
+        {
+            "start": 677.24,
+            "end": 680.56,
+            "text": " new node of value."
+        },
+        {
+            "start": 680.56,
+            "end": 684.5999999999999,
+            "text": " We will check that, the linked list is the head of the node,"
+        },
+        {
+            "start": 684.5999999999999,
+            "end": 686.04,
+            "text": " if the head is equal to the node,"
+        },
+        {
+            "start": 686.0799999999999,
+            "end": 689.52,
+            "text": " or, here, we can change this condition and also do tail."
+        },
+        {
+            "start": 689.52,
+            "end": 692.7199999999999,
+            "text": " Both of us have the same implementation."
+        },
+        {
+            "start": 692.7199999999999,
+            "end": 693.92,
+            "text": " If the tail is equal to the null,"
+        },
+        {
+            "start": 693.92,
+            "end": 694.92,
+            "text": " the tabi linked list is empty,"
+        },
+        {
+            "start": 694.92,
+            "end": 695.8,
+            "text": " the head is equal to null,"
+        },
+        {
+            "start": 695.8,
+            "end": 697.64,
+            "text": " the tabi circle linked list is empty."
+        },
+        {
+            "start": 697.64,
+            "end": 700.92,
+            "text": " In this case, our head is going to become equal to the tail,"
+        },
+        {
+            "start": 700.92,
+            "end": 703.28,
+            "text": " is going to become equal to the new node."
+        },
+        {
+            "start": 703.28,
+            "end": 705.4,
+            "text": " Along with that, our tail,"
+        },
+        {
+            "start": 706.5999999999999,
+            "end": 708.0799999999999,
+            "text": " the next step,"
+        },
+        {
+            "start": 708.0799999999999,
+            "end": 710.68,
+            "text": " we can say, it is going to point to the new node,"
+        },
+        {
+            "start": 710.68,
+            "end": 712.52,
+            "text": " which is also the same value,"
+        },
+        {
+            "start": 712.52,
+            "end": 714.28,
+            "text": " or, here, we can also write the head."
+        },
+        {
+            "start": 714.3199999999999,
+            "end": 716.16,
+            "text": " If we want to write the line by line logic,"
+        },
+        {
+            "start": 716.9599999999999,
+            "end": 718.68,
+            "text": " in the case of else,"
+        },
+        {
+            "start": 718.68,
+            "end": 721.76,
+            "text": " first, the next step is the new node,"
+        },
+        {
+            "start": 721.76,
+            "end": 724.88,
+            "text": " it will point to the head value,"
+        },
+        {
+            "start": 724.88,
+            "end": 726.88,
+            "text": " we will update the head,"
+        },
+        {
+            "start": 726.88,
+            "end": 728.24,
+            "text": " to be new node,"
+        },
+        {
+            "start": 728.24,
+            "end": 730.48,
+            "text": " and finally, the tail is next to it,"
+        },
+        {
+            "start": 730.48,
+            "end": 733.0,
+            "text": " it will now point to the new head."
+        },
+        {
+            "start": 733.0,
+            "end": 735.36,
+            "text": " So, in this way, we insert our linked list"
+        },
+        {
+            "start": 735.36,
+            "end": 736.72,
+            "text": " into our values."
+        },
+        {
+            "start": 736.72,
+            "end": 738.76,
+            "text": " In the circle linked list, we will also insert values,"
+        },
+        {
+            "start": 738.76,
+            "end": 740.4,
+            "text": " and see,"
+        },
+        {
+            "start": 740.4,
+            "end": 742.8399999999999,
+            "text": " so let us insert one,"
+        },
+        {
+            "start": 743.12,
+            "end": 744.12,
+            "text": " two, then three,"
+        },
+        {
+            "start": 746.12,
+            "end": 747.8000000000001,
+            "text": " and let us create one more function,"
+        },
+        {
+            "start": 747.8000000000001,
+            "end": 750.24,
+            "text": " which will be our circle linked list."
+        },
+        {
+            "start": 750.24,
+            "end": 752.1600000000001,
+            "text": " This function is going to be pretty similar to"
+        },
+        {
+            "start": 752.1600000000001,
+            "end": 753.76,
+            "text": " the one we have implemented in the word linked list,"
+        },
+        {
+            "start": 753.76,
+            "end": 755.5600000000001,
+            "text": " the single linked list,"
+        },
+        {
+            "start": 755.5600000000001,
+            "end": 758.24,
+            "text": " we will create a print function,"
+        },
+        {
+            "start": 759.0,
+            "end": 760.64,
+            "text": " which, first of all, we can check,"
+        },
+        {
+            "start": 760.64,
+            "end": 762.2,
+            "text": " our linked list is empty,"
+        },
+        {
+            "start": 762.2,
+            "end": 764.44,
+            "text": " in which case, we will return in that case."
+        },
+        {
+            "start": 764.84,
+            "end": 768.24,
+            "text": " Otherwise, we can simply set out our head data,"
+        },
+        {
+            "start": 769.0400000000001,
+            "end": 771.1600000000001,
+            "text": " with an arrow,"
+        },
+        {
+            "start": 771.64,
+            "end": 774.68,
+            "text": " and another temporary node,"
+        },
+        {
+            "start": 774.68,
+            "end": 776.68,
+            "text": " which will point to head context."
+        },
+        {
+            "start": 778.24,
+            "end": 779.64,
+            "text": " Then we can set the loop,"
+        },
+        {
+            "start": 779.64,
+            "end": 783.1999999999999,
+            "text": " until our temporary value is 2x head equal,"
+        },
+        {
+            "start": 783.1999999999999,
+            "end": 785.64,
+            "text": " this is a change in the circle linked list,"
+        },
+        {
+            "start": 785.64,
+            "end": 787.64,
+            "text": " the condition in the normal linked list,"
+        },
+        {
+            "start": 787.64,
+            "end": 790.12,
+            "text": " temporary should not be equal to null."
+        },
+        {
+            "start": 790.88,
+            "end": 794.9599999999999,
+            "text": " But if we take a temporary variable,"
+        },
+        {
+            "start": 794.9599999999999,
+            "end": 796.9599999999999,
+            "text": " then temporary will increase,"
+        },
+        {
+            "start": 796.9599999999999,
+            "end": 798.16,
+            "text": " and there is no end,"
+        },
+        {
+            "start": 798.16,
+            "end": 799.24,
+            "text": " there is no next pointer,"
+        },
+        {
+            "start": 799.24,
+            "end": 800.72,
+            "text": " which is pointing to a null value."
+        },
+        {
+            "start": 800.8000000000001,
+            "end": 802.6,
+            "text": " So we can create an infinite loop,"
+        },
+        {
+            "start": 802.6,
+            "end": 804.28,
+            "text": " to save it, we have to check,"
+        },
+        {
+            "start": 804.28,
+            "end": 807.0,
+            "text": " temporary should not be equal to the head value,"
+        },
+        {
+            "start": 807.52,
+            "end": 809.64,
+            "text": " until then we have to see,"
+        },
+        {
+            "start": 810.12,
+            "end": 811.5600000000001,
+            "text": " temporary data,"
+        },
+        {
+            "start": 813.0,
+            "end": 814.1600000000001,
+            "text": " with an arrow,"
+        },
+        {
+            "start": 814.48,
+            "end": 819.0,
+            "text": " and every time we will update temporary to point to the next value."
+        },
+        {
+            "start": 819.48,
+            "end": 821.76,
+            "text": " And last, we can simply set out,"
+        },
+        {
+            "start": 822.0,
+            "end": 823.48,
+            "text": " let us suppose,"
+        },
+        {
+            "start": 823.48,
+            "end": 824.96,
+            "text": " we will set out the head data,"
+        },
+        {
+            "start": 824.96,
+            "end": 828.2,
+            "text": " to show that there is actually a cycle that exists."
+        },
+        {
+            "start": 828.36,
+            "end": 831.76,
+            "text": " We can print the temporary data,"
+        },
+        {
+            "start": 831.76,
+            "end": 833.24,
+            "text": " and then end of 9."
+        },
+        {
+            "start": 833.88,
+            "end": 836.48,
+            "text": " Let us call print,"
+        },
+        {
+            "start": 837.08,
+            "end": 838.48,
+            "text": " CLL dot print,"
+        },
+        {
+            "start": 840.32,
+            "end": 841.44,
+            "text": " and run the code."
+        },
+        {
+            "start": 842.12,
+            "end": 844.4000000000001,
+            "text": " So we have a circular linked list,"
+        },
+        {
+            "start": 844.4000000000001,
+            "end": 845.8000000000001,
+            "text": " which is in head node 3,"
+        },
+        {
+            "start": 845.8000000000001,
+            "end": 847.32,
+            "text": " and then 2,"
+        },
+        {
+            "start": 847.32,
+            "end": 848.8000000000001,
+            "text": " this is the same list,"
+        },
+        {
+            "start": 848.8000000000001,
+            "end": 851.1600000000001,
+            "text": " which we created with the functions."
+        },
+        {
+            "start": 851.4000000000001,
+            "end": 853.2,
+            "text": " Now the next function,"
+        },
+        {
+            "start": 853.2,
+            "end": 853.6,
+            "text": " we are going to implement,"
+        },
+        {
+            "start": 853.6,
+            "end": 855.9200000000001,
+            "text": " that is the insert at tail function."
+        },
+        {
+            "start": 855.9200000000001,
+            "end": 857.88,
+            "text": " Insert at tail is very similar to,"
+        },
+        {
+            "start": 857.88,
+            "end": 859.68,
+            "text": " how we implemented insert at head."
+        },
+        {
+            "start": 859.68,
+            "end": 861.68,
+            "text": " We have two cases in it,"
+        },
+        {
+            "start": 861.68,
+            "end": 863.68,
+            "text": " we need to insert a node,"
+        },
+        {
+            "start": 863.68,
+            "end": 866.68,
+            "text": " for example, we want to do insert at tail value 1."
+        },
+        {
+            "start": 866.68,
+            "end": 869.68,
+            "text": " So first of all, we have to create that node."
+        },
+        {
+            "start": 869.68,
+            "end": 871.28,
+            "text": " So this is one value node,"
+        },
+        {
+            "start": 871.28,
+            "end": 872.68,
+            "text": " which we have created."
+        },
+        {
+            "start": 872.68,
+            "end": 874.48,
+            "text": " In the beginning, we have the head pointer,"
+        },
+        {
+            "start": 874.48,
+            "end": 875.96,
+            "text": " and the tail pointer,"
+        },
+        {
+            "start": 875.96,
+            "end": 878.28,
+            "text": " they are both pointing to the null values."
+        },
+        {
+            "start": 878.28,
+            "end": 880.88,
+            "text": " So first of all, we will create our node."
+        },
+        {
+            "start": 880.88,
+            "end": 882.08,
+            "text": " So node star,"
+        },
+        {
+            "start": 882.08,
+            "end": 883.08,
+            "text": " new node,"
+        },
+        {
+            "start": 883.88,
+            "end": 884.88,
+            "text": " is equal to,"
+        },
+        {
+            "start": 885.28,
+            "end": 886.48,
+            "text": " new node,"
+        },
+        {
+            "start": 887.08,
+            "end": 889.08,
+            "text": " this is the new keyword,"
+        },
+        {
+            "start": 889.08,
+            "end": 891.28,
+            "text": " with the value we have passed."
+        },
+        {
+            "start": 891.28,
+            "end": 893.28,
+            "text": " So we have created our new node."
+        },
+        {
+            "start": 893.28,
+            "end": 894.48,
+            "text": " First of all, we will check,"
+        },
+        {
+            "start": 894.48,
+            "end": 895.88,
+            "text": " what our linked list is empty,"
+        },
+        {
+            "start": 895.88,
+            "end": 896.88,
+            "text": " this is the first case,"
+        },
+        {
+            "start": 896.88,
+            "end": 898.28,
+            "text": " in which case, the linked list empty,"
+        },
+        {
+            "start": 898.28,
+            "end": 899.6800000000001,
+            "text": " in that case, the head will also be here,"
+        },
+        {
+            "start": 899.6800000000001,
+            "end": 900.6800000000001,
+            "text": " the tail will also be here,"
+        },
+        {
+            "start": 900.6800000000001,
+            "end": 902.28,
+            "text": " and we will know that the next,"
+        },
+        {
+            "start": 902.28,
+            "end": 903.08,
+            "text": " the same value,"
+        },
+        {
+            "start": 903.08,
+            "end": 904.6800000000001,
+            "text": " means the head value will point to it."
+        },
+        {
+            "start": 905.08,
+            "end": 906.08,
+            "text": " So the same if,"
+        },
+        {
+            "start": 906.08,
+            "end": 909.08,
+            "text": " if the head value is equal to null,"
+        },
+        {
+            "start": 909.08,
+            "end": 910.88,
+            "text": " or the tail value is equal to null,"
+        },
+        {
+            "start": 910.88,
+            "end": 911.88,
+            "text": " in that case,"
+        },
+        {
+            "start": 912.08,
+            "end": 915.08,
+            "text": " our head will become equal to tail,"
+        },
+        {
+            "start": 915.2800000000001,
+            "end": 917.6800000000001,
+            "text": " will become equal to the new node,"
+        },
+        {
+            "start": 917.6800000000001,
+            "end": 919.6800000000001,
+            "text": " and we can simply say,"
+        },
+        {
+            "start": 919.6800000000001,
+            "end": 920.88,
+            "text": " the tail of the next,"
+        },
+        {
+            "start": 920.88,
+            "end": 924.48,
+            "text": " that is going to be equal to the head value."
+        },
+        {
+            "start": 924.48,
+            "end": 925.48,
+            "text": " Along with this,"
+        },
+        {
+            "start": 925.48,
+            "end": 926.88,
+            "text": " we will have an else case,"
+        },
+        {
+            "start": 926.88,
+            "end": 927.6800000000001,
+            "text": " else case,"
+        },
+        {
+            "start": 927.6800000000001,
+            "end": 930.08,
+            "text": " first of all, we will have to create our new node."
+        },
+        {
+            "start": 930.08,
+            "end": 931.08,
+            "text": " So here,"
+        },
+        {
+            "start": 931.08,
+            "end": 931.6800000000001,
+            "text": " insert,"
+        },
+        {
+            "start": 931.6800000000001,
+            "end": 933.08,
+            "text": " we will take the tail value to,"
+        },
+        {
+            "start": 933.08,
+            "end": 936.2800000000001,
+            "text": " we will have to create the node before inserting the value to,"
+        },
+        {
+            "start": 936.2800000000001,
+            "end": 937.48,
+            "text": " so we have this value to,"
+        },
+        {
+            "start": 937.48,
+            "end": 939.2800000000001,
+            "text": " now we have to insert the node in the tail,"
+        },
+        {
+            "start": 939.2800000000001,
+            "end": 939.48,
+            "text": " means,"
+        },
+        {
+            "start": 939.48,
+            "end": 942.88,
+            "text": " now this node is the new tail value of our linked list."
+        },
+        {
+            "start": 942.88,
+            "end": 944.2800000000001,
+            "text": " Now, because our linked list,"
+        },
+        {
+            "start": 944.28,
+            "end": 945.88,
+            "text": " we have to create a new tail value,"
+        },
+        {
+            "start": 945.88,
+            "end": 946.68,
+            "text": " so ideally,"
+        },
+        {
+            "start": 946.68,
+            "end": 948.68,
+            "text": " the tail should point to the head value."
+        },
+        {
+            "start": 948.68,
+            "end": 949.68,
+            "text": " So what we will do is,"
+        },
+        {
+            "start": 949.68,
+            "end": 950.88,
+            "text": " our new node,"
+        },
+        {
+            "start": 950.88,
+            "end": 951.88,
+            "text": " is the next,"
+        },
+        {
+            "start": 951.88,
+            "end": 954.88,
+            "text": " will now start pointing to the head value."
+        },
+        {
+            "start": 954.88,
+            "end": 955.88,
+            "text": " So we can say,"
+        },
+        {
+            "start": 955.88,
+            "end": 956.88,
+            "text": " the new node,"
+        },
+        {
+            "start": 956.88,
+            "end": 957.88,
+            "text": " the next,"
+        },
+        {
+            "start": 957.88,
+            "end": 962.48,
+            "text": " it is now pointing to the head value,"
+        },
+        {
+            "start": 962.48,
+            "end": 965.48,
+            "text": " and our old tail value,"
+        },
+        {
+            "start": 965.48,
+            "end": 967.68,
+            "text": " we have pointed out,"
+        },
+        {
+            "start": 967.68,
+            "end": 968.68,
+            "text": " this connection,"
+        },
+        {
+            "start": 968.68,
+            "end": 971.0799999999999,
+            "text": " now our old tail value,"
+        },
+        {
+            "start": 971.0799999999999,
+            "end": 973.0799999999999,
+            "text": " it will start pointing to the new node,"
+        },
+        {
+            "start": 973.2800000000001,
+            "end": 974.88,
+            "text": " because we have already turned the tail,"
+        },
+        {
+            "start": 974.88,
+            "end": 976.2800000000001,
+            "text": " now we don't need any loop,"
+        },
+        {
+            "start": 976.2800000000001,
+            "end": 980.2800000000001,
+            "text": " we have to point out the new tail to the next pointer,"
+        },
+        {
+            "start": 980.2800000000001,
+            "end": 981.6800000000001,
+            "text": " so the tail,"
+        },
+        {
+            "start": 981.6800000000001,
+            "end": 982.88,
+            "text": " the next,"
+        },
+        {
+            "start": 982.88,
+            "end": 985.88,
+            "text": " it will now start pointing to the new node."
+        },
+        {
+            "start": 985.88,
+            "end": 988.2800000000001,
+            "text": " Basically, we are breaking this connection,"
+        },
+        {
+            "start": 988.2800000000001,
+            "end": 989.88,
+            "text": " so this connection will be removed from here,"
+        },
+        {
+            "start": 989.88,
+            "end": 993.08,
+            "text": " and the tail of the next will now point to this two-value node."
+        },
+        {
+            "start": 993.08,
+            "end": 993.88,
+            "text": " So connection wise,"
+        },
+        {
+            "start": 993.88,
+            "end": 996.2800000000001,
+            "text": " we have created our linked list well,"
+        },
+        {
+            "start": 996.2800000000001,
+            "end": 998.6800000000001,
+            "text": " now we have to update our new tail value,"
+        },
+        {
+            "start": 998.6800000000001,
+            "end": 1000.88,
+            "text": " and now our new tail will be created,"
+        },
+        {
+            "start": 1000.88,
+            "end": 1002.08,
+            "text": " our new node."
+        },
+        {
+            "start": 1002.08,
+            "end": 1003.2800000000001,
+            "text": " So we can write,"
+        },
+        {
+            "start": 1003.2800000000001,
+            "end": 1006.88,
+            "text": " that the tail is now going to be the new node,"
+        },
+        {
+            "start": 1006.88,
+            "end": 1010.2800000000001,
+            "text": " or the new node is now going to be the tail of the circular linked list."
+        },
+        {
+            "start": 1010.2800000000001,
+            "end": 1011.48,
+            "text": " So in these three steps,"
+        },
+        {
+            "start": 1011.48,
+            "end": 1015.48,
+            "text": " we can insert our KCB circular linked list into our new node."
+        },
+        {
+            "start": 1015.48,
+            "end": 1018.6800000000001,
+            "text": " Let us dry run it on a different value."
+        },
+        {
+            "start": 1018.6800000000001,
+            "end": 1019.2800000000001,
+            "text": " Let's suppose,"
+        },
+        {
+            "start": 1019.2800000000001,
+            "end": 1022.08,
+            "text": " now we have to insert our tail value to our new node."
+        },
+        {
+            "start": 1022.08,
+            "end": 1022.88,
+            "text": " So first of all,"
+        },
+        {
+            "start": 1022.88,
+            "end": 1023.88,
+            "text": " we have to make a new node,"
+        },
+        {
+            "start": 1023.88,
+            "end": 1025.08,
+            "text": " we have to make a new node,"
+        },
+        {
+            "start": 1025.08,
+            "end": 1028.28,
+            "text": " so we will create a new node here,"
+        },
+        {
+            "start": 1028.28,
+            "end": 1030.68,
+            "text": " which we have created in the new node."
+        },
+        {
+            "start": 1030.68,
+            "end": 1032.28,
+            "text": " Our linked list is not empty,"
+        },
+        {
+            "start": 1032.28,
+            "end": 1033.48,
+            "text": " so our else value will be the same."
+        },
+        {
+            "start": 1033.48,
+            "end": 1036.68,
+            "text": " First of all, the next new node will now point to the head value."
+        },
+        {
+            "start": 1036.68,
+            "end": 1038.28,
+            "text": " So this is our new node."
+        },
+        {
+            "start": 1038.28,
+            "end": 1040.0800000000002,
+            "text": " The next one is this,"
+        },
+        {
+            "start": 1040.0800000000002,
+            "end": 1043.0800000000002,
+            "text": " will now point to the new value."
+        },
+        {
+            "start": 1043.0800000000002,
+            "end": 1045.88,
+            "text": " Along with that, the next tail will now point to new node."
+        },
+        {
+            "start": 1045.88,
+            "end": 1046.88,
+            "text": " This is our tail,"
+        },
+        {
+            "start": 1046.88,
+            "end": 1047.68,
+            "text": " the next tail,"
+        },
+        {
+            "start": 1047.68,
+            "end": 1050.48,
+            "text": " now we will point this value from here."
+        },
+        {
+            "start": 1050.48,
+            "end": 1052.68,
+            "text": " So we will establish this connection,"
+        },
+        {
+            "start": 1052.68,
+            "end": 1054.68,
+            "text": " and from here this connection will be removed."
+        },
+        {
+            "start": 1054.68,
+            "end": 1055.48,
+            "text": " And finally,"
+        },
+        {
+            "start": 1055.48,
+            "end": 1056.28,
+            "text": " the tail will be removed,"
+        },
+        {
+            "start": 1056.28,
+            "end": 1057.0800000000002,
+            "text": " our new node,"
+        },
+        {
+            "start": 1057.0800000000002,
+            "end": 1058.48,
+            "text": " so we will update the tail,"
+        },
+        {
+            "start": 1058.48,
+            "end": 1059.68,
+            "text": " and we will take it here."
+        },
+        {
+            "start": 1059.68,
+            "end": 1060.68,
+            "text": " And in this way,"
+        },
+        {
+            "start": 1060.68,
+            "end": 1064.0800000000002,
+            "text": " our linked list has inserted a new node in our new circle."
+        },
+        {
+            "start": 1064.0800000000002,
+            "end": 1065.0800000000002,
+            "text": " And the tail."
+        },
+        {
+            "start": 1065.0800000000002,
+            "end": 1067.48,
+            "text": " So let us convert the pseudo code into actual code."
+        },
+        {
+            "start": 1067.48,
+            "end": 1070.28,
+            "text": " Code can then let us create one more function"
+        },
+        {
+            "start": 1070.28,
+            "end": 1071.48,
+            "text": " and this function,"
+        },
+        {
+            "start": 1071.48,
+            "end": 1073.88,
+            "text": " we are going to name it insert at tail,"
+        },
+        {
+            "start": 1073.88,
+            "end": 1076.48,
+            "text": " the void insert at tail,"
+        },
+        {
+            "start": 1076.48,
+            "end": 1079.48,
+            "text": " which will have value in it."
+        },
+        {
+            "start": 1079.48,
+            "end": 1081.88,
+            "text": " In fact, we can copy this,"
+        },
+        {
+            "start": 1081.88,
+            "end": 1084.68,
+            "text": " insert at head value code."
+        },
+        {
+            "start": 1086.68,
+            "end": 1088.48,
+            "text": " This statement will have the same,"
+        },
+        {
+            "start": 1088.48,
+            "end": 1090.28,
+            "text": " this condition will have the same,"
+        },
+        {
+            "start": 1090.28,
+            "end": 1091.28,
+            "text": " in the case of else,"
+        },
+        {
+            "start": 1091.28,
+            "end": 1093.28,
+            "text": " first of all, the next node,"
+        },
+        {
+            "start": 1093.28,
+            "end": 1095.88,
+            "text": " it will keep pointing to the null value."
+        },
+        {
+            "start": 1095.88,
+            "end": 1096.88,
+            "text": " After that,"
+        },
+        {
+            "start": 1096.88,
+            "end": 1098.88,
+            "text": " the tail next to it,"
+        },
+        {
+            "start": 1098.88,
+            "end": 1101.08,
+            "text": " we will point it to the new node."
+        },
+        {
+            "start": 1101.08,
+            "end": 1102.28,
+            "text": " And finally,"
+        },
+        {
+            "start": 1102.28,
+            "end": 1103.68,
+            "text": " our tail,"
+        },
+        {
+            "start": 1103.68,
+            "end": 1106.88,
+            "text": " we will update it to the new node value."
+        },
+        {
+            "start": 1106.88,
+            "end": 1107.68,
+            "text": " So in this way,"
+        },
+        {
+            "start": 1107.68,
+            "end": 1109.28,
+            "text": " we can take insert at tail."
+        },
+        {
+            "start": 1109.28,
+            "end": 1112.48,
+            "text": " Finally, insert at tail,"
+        },
+        {
+            "start": 1112.48,
+            "end": 1116.68,
+            "text": " we will try to print our circular linked list."
+        },
+        {
+            "start": 1116.88,
+            "end": 1118.88,
+            "text": " So now, we will show our circular linked list"
+        },
+        {
+            "start": 1118.88,
+            "end": 1120.28,
+            "text": " in which we have one two three nodes."
+        },
+        {
+            "start": 1120.28,
+            "end": 1123.0800000000002,
+            "text": " And then we will factor back to one."
+        },
+        {
+            "start": 1123.0800000000002,
+            "end": 1126.0800000000002,
+            "text": " So one two three nodes and three nodes,"
+        },
+        {
+            "start": 1126.0800000000002,
+            "end": 1128.48,
+            "text": " it is now reconnecting to the one value node."
+        },
+        {
+            "start": 1128.48,
+            "end": 1129.28,
+            "text": " So in this way,"
+        },
+        {
+            "start": 1129.28,
+            "end": 1132.28,
+            "text": " we can insert the values of our linked list"
+        },
+        {
+            "start": 1132.28,
+            "end": 1133.28,
+            "text": " plus we can also"
+        },
+        {
+            "start": 1133.28,
+            "end": 1136.0800000000002,
+            "text": " traverse or print our linked list by forming a loop."
+        },
+        {
+            "start": 1136.0800000000002,
+            "end": 1137.68,
+            "text": " So this is our print function."
+        },
+        {
+            "start": 1137.68,
+            "end": 1139.28,
+            "text": " Basically, we are giving a general logic"
+        },
+        {
+            "start": 1139.28,
+            "end": 1142.68,
+            "text": " that if we want to search in the linked list,"
+        },
+        {
+            "start": 1142.68,
+            "end": 1145.28,
+            "text": " we can form linear search."
+        },
+        {
+            "start": 1145.28,
+            "end": 1147.68,
+            "text": " By searching the linked list in the same fashion,"
+        },
+        {
+            "start": 1147.68,
+            "end": 1149.48,
+            "text": " in this way, we have to write a loop"
+        },
+        {
+            "start": 1149.48,
+            "end": 1151.48,
+            "text": " that if we have any function,"
+        },
+        {
+            "start": 1151.48,
+            "end": 1153.48,
+            "text": " we will not talk about"
+        },
+        {
+            "start": 1153.48,
+            "end": 1156.8799999999999,
+            "text": " how we can delete the nodes from the linked list."
+        },
+        {
+            "start": 1156.8799999999999,
+            "end": 1157.8799999999999,
+            "text": " Now to solve this,"
+        },
+        {
+            "start": 1157.8799999999999,
+            "end": 1160.08,
+            "text": " let us take an example of a circular linked list."
+        },
+        {
+            "start": 1160.08,
+            "end": 1162.08,
+            "text": " Let's suppose our circular linked list"
+        },
+        {
+            "start": 1162.08,
+            "end": 1163.28,
+            "text": " is shown like this."
+        },
+        {
+            "start": 1163.28,
+            "end": 1167.08,
+            "text": " Now, whenever we want to delete our head value node,"
+        },
+        {
+            "start": 1167.08,
+            "end": 1170.08,
+            "text": " then basically we can exist three cases."
+        },
+        {
+            "start": 1170.08,
+            "end": 1171.08,
+            "text": " First case,"
+        },
+        {
+            "start": 1171.08,
+            "end": 1172.08,
+            "text": " we have this,"
+        },
+        {
+            "start": 1172.08,
+            "end": 1173.68,
+            "text": " in which we have the linked list,"
+        },
+        {
+            "start": 1173.68,
+            "end": 1175.08,
+            "text": " that is empty."
+        },
+        {
+            "start": 1175.08,
+            "end": 1176.8799999999999,
+            "text": " In the empty case, we definitely know"
+        },
+        {
+            "start": 1176.8799999999999,
+            "end": 1177.8799999999999,
+            "text": " that we do not have any other"
+        },
+        {
+            "start": 1177.8799999999999,
+            "end": 1178.8799999999999,
+            "text": " to delete anything."
+        },
+        {
+            "start": 1178.8799999999999,
+            "end": 1180.48,
+            "text": " So empty case means that"
+        },
+        {
+            "start": 1180.48,
+            "end": 1182.8799999999999,
+            "text": " if we don't have any head value,"
+        },
+        {
+            "start": 1182.8799999999999,
+            "end": 1184.6799999999998,
+            "text": " in that case, we cannot delete any node"
+        },
+        {
+            "start": 1184.6799999999998,
+            "end": 1185.6799999999998,
+            "text": " in the head of the linked list."
+        },
+        {
+            "start": 1185.6799999999998,
+            "end": 1188.6799999999998,
+            "text": " And in that case, we will simply return here."
+        },
+        {
+            "start": 1188.6799999999998,
+            "end": 1189.6799999999998,
+            "text": " Second case,"
+        },
+        {
+            "start": 1189.6799999999998,
+            "end": 1190.6799999999998,
+            "text": " we have that,"
+        },
+        {
+            "start": 1190.6799999999998,
+            "end": 1194.28,
+            "text": " in which we have a single node in our linked list."
+        },
+        {
+            "start": 1194.28,
+            "end": 1195.6799999999998,
+            "text": " In this case, we will see"
+        },
+        {
+            "start": 1195.6799999999998,
+            "end": 1198.48,
+            "text": " that we are going to solve the third case first."
+        },
+        {
+            "start": 1198.48,
+            "end": 1199.6799999999998,
+            "text": " The third case is basically,"
+        },
+        {
+            "start": 1199.6799999999998,
+            "end": 1201.6799999999998,
+            "text": " when we have two linked nodes in our linked list,"
+        },
+        {
+            "start": 1201.6799999999998,
+            "end": 1203.6799999999998,
+            "text": " or we have more nodes in it,"
+        },
+        {
+            "start": 1203.88,
+            "end": 1205.88,
+            "text": " like the example of our linked list."
+        },
+        {
+            "start": 1205.88,
+            "end": 1209.28,
+            "text": " Now, if we want to delete our head value node here,"
+        },
+        {
+            "start": 1209.28,
+            "end": 1210.88,
+            "text": " so in the third case,"
+        },
+        {
+            "start": 1210.88,
+            "end": 1212.88,
+            "text": " what exactly are we going to do?"
+        },
+        {
+            "start": 1212.88,
+            "end": 1213.88,
+            "text": " First of all,"
+        },
+        {
+            "start": 1213.88,
+            "end": 1215.48,
+            "text": " we want to delete the node"
+        },
+        {
+            "start": 1215.48,
+            "end": 1218.0800000000002,
+            "text": " and store the node's address somewhere"
+        },
+        {
+            "start": 1218.0800000000002,
+            "end": 1220.28,
+            "text": " so that we can delete dynamically."
+        },
+        {
+            "start": 1220.28,
+            "end": 1223.28,
+            "text": " We created all our nodes from new keywords,"
+        },
+        {
+            "start": 1223.28,
+            "end": 1225.0800000000002,
+            "text": " basically created dynamically."
+        },
+        {
+            "start": 1225.0800000000002,
+            "end": 1227.0800000000002,
+            "text": " So to make all the nodes' memory free,"
+        },
+        {
+            "start": 1227.0800000000002,
+            "end": 1231.0800000000002,
+            "text": " we have to free the memory explicitly from the delete keywords."
+        },
+        {
+            "start": 1231.48,
+            "end": 1234.28,
+            "text": " So for that, we will create a temporary pointer."
+        },
+        {
+            "start": 1234.28,
+            "end": 1235.48,
+            "text": " Let's call this temp,"
+        },
+        {
+            "start": 1235.48,
+            "end": 1238.28,
+            "text": " which will now point our head node."
+        },
+        {
+            "start": 1238.28,
+            "end": 1241.28,
+            "text": " Basically, we will point the temporary node where we want to delete."
+        },
+        {
+            "start": 1241.28,
+            "end": 1242.28,
+            "text": " So what we will do?"
+        },
+        {
+            "start": 1242.28,
+            "end": 1243.48,
+            "text": " We will create a node star,"
+        },
+        {
+            "start": 1243.48,
+            "end": 1245.08,
+            "text": " temporary,"
+        },
+        {
+            "start": 1245.08,
+            "end": 1247.6799999999998,
+            "text": " which will start pointing to the head node."
+        },
+        {
+            "start": 1247.6799999999998,
+            "end": 1249.6799999999998,
+            "text": " Now, in a way, we have deleted the address of our head,"
+        },
+        {
+            "start": 1249.6799999999998,
+            "end": 1250.6799999999998,
+            "text": " we have stored here,"
+        },
+        {
+            "start": 1250.6799999999998,
+            "end": 1252.28,
+            "text": " which we want to delete in this node."
+        },
+        {
+            "start": 1252.28,
+            "end": 1254.6799999999998,
+            "text": " Now, we can update our head pointer."
+        },
+        {
+            "start": 1254.6799999999998,
+            "end": 1256.28,
+            "text": " Now, our linked list head is head,"
+        },
+        {
+            "start": 1256.28,
+            "end": 1257.6799999999998,
+            "text": " but as soon as this node is deleted,"
+        },
+        {
+            "start": 1257.6799999999998,
+            "end": 1259.6799999999998,
+            "text": " our linked list head will be called,"
+        },
+        {
+            "start": 1259.68,
+            "end": 1264.0800000000002,
+            "text": " which is the next node from the head pointer."
+        },
+        {
+            "start": 1264.0800000000002,
+            "end": 1266.0800000000002,
+            "text": " So what we will do?"
+        },
+        {
+            "start": 1266.0800000000002,
+            "end": 1271.0800000000002,
+            "text": " We will update our head to point to head next."
+        },
+        {
+            "start": 1271.0800000000002,
+            "end": 1273.0800000000002,
+            "text": " And finally,"
+        },
+        {
+            "start": 1273.0800000000002,
+            "end": 1275.0800000000002,
+            "text": " because our linked list head is also changed."
+        },
+        {
+            "start": 1275.0800000000002,
+            "end": 1276.68,
+            "text": " So, in the circular linked list,"
+        },
+        {
+            "start": 1276.68,
+            "end": 1279.0800000000002,
+            "text": " we always point the head to point."
+        },
+        {
+            "start": 1279.0800000000002,
+            "end": 1281.48,
+            "text": " So, we will break this connection"
+        },
+        {
+            "start": 1281.48,
+            "end": 1284.28,
+            "text": " and now, the tail of the linked list will point to the head."
+        },
+        {
+            "start": 1284.28,
+            "end": 1287.48,
+            "text": " That is, the tail of the next node,"
+        },
+        {
+            "start": 1287.88,
+            "end": 1291.28,
+            "text": " it will start pointing to the new head of the linked list."
+        },
+        {
+            "start": 1291.28,
+            "end": 1294.28,
+            "text": " So, our connection will break and this new connection"
+        },
+        {
+            "start": 1294.28,
+            "end": 1296.08,
+            "text": " will be established."
+        },
+        {
+            "start": 1296.08,
+            "end": 1298.08,
+            "text": " So, the same linked list,"
+        },
+        {
+            "start": 1298.08,
+            "end": 1299.88,
+            "text": " this is basically our new linked list,"
+        },
+        {
+            "start": 1299.88,
+            "end": 1302.68,
+            "text": " the new circular linked list that is being deleted after the head is deleted."
+        },
+        {
+            "start": 1302.68,
+            "end": 1304.48,
+            "text": " Now, we have to delete this node."
+        },
+        {
+            "start": 1304.48,
+            "end": 1305.88,
+            "text": " Before deleting this node,"
+        },
+        {
+            "start": 1305.88,
+            "end": 1307.88,
+            "text": " we have to break this extra connection,"
+        },
+        {
+            "start": 1307.88,
+            "end": 1309.08,
+            "text": " which we have to break."
+        },
+        {
+            "start": 1309.08,
+            "end": 1310.48,
+            "text": " To break this connection,"
+        },
+        {
+            "start": 1310.48,
+            "end": 1313.48,
+            "text": " we will write that the next temporary,"
+        },
+        {
+            "start": 1313.48,
+            "end": 1316.28,
+            "text": " it should now start pointing to the null value."
+        },
+        {
+            "start": 1316.28,
+            "end": 1318.08,
+            "text": " So, this connection will break from here."
+        },
+        {
+            "start": 1318.08,
+            "end": 1320.8799999999999,
+            "text": " And this next will now start pointing to the null."
+        },
+        {
+            "start": 1320.8799999999999,
+            "end": 1323.8799999999999,
+            "text": " Now, our circular linked list has been in two parts."
+        },
+        {
+            "start": 1323.8799999999999,
+            "end": 1325.68,
+            "text": " This is the new circular linked list."
+        },
+        {
+            "start": 1325.68,
+            "end": 1326.68,
+            "text": " And this node,"
+        },
+        {
+            "start": 1326.68,
+            "end": 1328.48,
+            "text": " we can simply delete this node."
+        },
+        {
+            "start": 1328.48,
+            "end": 1333.08,
+            "text": " So, we can write the delete keyword along with the temp pointer."
+        },
+        {
+            "start": 1333.08,
+            "end": 1334.08,
+            "text": " The temporary pointer,"
+        },
+        {
+            "start": 1334.08,
+            "end": 1335.68,
+            "text": " which is also pointing towards memory,"
+        },
+        {
+            "start": 1335.68,
+            "end": 1338.28,
+            "text": " will be dynamically deallocated for us."
+        },
+        {
+            "start": 1338.28,
+            "end": 1339.08,
+            "text": " So, from here,"
+        },
+        {
+            "start": 1339.08,
+            "end": 1341.28,
+            "text": " this memory is going to get deallocated."
+        },
+        {
+            "start": 1341.28,
+            "end": 1343.8799999999999,
+            "text": " And now, we will show our linked list."
+        },
+        {
+            "start": 1343.8799999999999,
+            "end": 1345.68,
+            "text": " The same thing we can repeat twice."
+        },
+        {
+            "start": 1345.68,
+            "end": 1346.28,
+            "text": " Let's suppose,"
+        },
+        {
+            "start": 1346.28,
+            "end": 1348.48,
+            "text": " we have to delete again if we want to do so."
+        },
+        {
+            "start": 1348.48,
+            "end": 1349.88,
+            "text": " So, what we have to do in this case?"
+        },
+        {
+            "start": 1349.88,
+            "end": 1351.48,
+            "text": " First of all, we will point the temporary,"
+        },
+        {
+            "start": 1351.48,
+            "end": 1352.88,
+            "text": " like our null value."
+        },
+        {
+            "start": 1352.88,
+            "end": 1354.48,
+            "text": " This will be our temporary,"
+        },
+        {
+            "start": 1354.48,
+            "end": 1356.48,
+            "text": " which is going to point the null."
+        },
+        {
+            "start": 1356.48,
+            "end": 1358.88,
+            "text": " Then, the head will be the next head."
+        },
+        {
+            "start": 1358.88,
+            "end": 1361.28,
+            "text": " So, head is now going to point to three."
+        },
+        {
+            "start": 1361.28,
+            "end": 1362.88,
+            "text": " The next tail,"
+        },
+        {
+            "start": 1362.88,
+            "end": 1364.88,
+            "text": " it will start pointing to the head value."
+        },
+        {
+            "start": 1364.88,
+            "end": 1366.48,
+            "text": " This is my tail node."
+        },
+        {
+            "start": 1366.48,
+            "end": 1368.68,
+            "text": " The next tail node will point the head,"
+        },
+        {
+            "start": 1368.68,
+            "end": 1369.88,
+            "text": " which means, it will come to a cell,"
+        },
+        {
+            "start": 1369.88,
+            "end": 1371.88,
+            "text": " and this connection will break from here."
+        },
+        {
+            "start": 1371.88,
+            "end": 1372.88,
+            "text": " After that,"
+        },
+        {
+            "start": 1372.88,
+            "end": 1374.48,
+            "text": " we will point the next temporary,"
+        },
+        {
+            "start": 1374.48,
+            "end": 1375.48,
+            "text": " like the null,"
+        },
+        {
+            "start": 1375.48,
+            "end": 1376.88,
+            "text": " so this connection will break."
+        },
+        {
+            "start": 1376.88,
+            "end": 1379.08,
+            "text": " And finally, we will delete the temporary,"
+        },
+        {
+            "start": 1379.08,
+            "end": 1381.08,
+            "text": " so this node will be deleted for us."
+        },
+        {
+            "start": 1381.08,
+            "end": 1382.08,
+            "text": " So, in this way,"
+        },
+        {
+            "start": 1382.08,
+            "end": 1384.88,
+            "text": " we can delete the same node in our linked list."
+        },
+        {
+            "start": 1384.88,
+            "end": 1387.08,
+            "text": " Finally, now, we will talk about the second case."
+        },
+        {
+            "start": 1387.08,
+            "end": 1389.88,
+            "text": " In which, we have single node exists,"
+        },
+        {
+            "start": 1389.88,
+            "end": 1391.48,
+            "text": " which is the case."
+        },
+        {
+            "start": 1391.48,
+            "end": 1394.28,
+            "text": " Whenever we have the single node in the linked list,"
+        },
+        {
+            "start": 1394.28,
+            "end": 1395.28,
+            "text": " what can we do?"
+        },
+        {
+            "start": 1395.28,
+            "end": 1397.68,
+            "text": " Simply, the head value or tail node,"
+        },
+        {
+            "start": 1397.68,
+            "end": 1399.48,
+            "text": " which is also pointing to the node."
+        },
+        {
+            "start": 1399.48,
+            "end": 1402.48,
+            "text": " Basically, we have to duplicate this memory dynamically."
+        },
+        {
+            "start": 1402.48,
+            "end": 1404.28,
+            "text": " D-allocate means,"
+        },
+        {
+            "start": 1404.28,
+            "end": 1405.88,
+            "text": " what is the second case?"
+        },
+        {
+            "start": 1405.88,
+            "end": 1407.28,
+            "text": " The second case basically says that"
+        },
+        {
+            "start": 1407.28,
+            "end": 1412.88,
+            "text": " if our head value is equal to our tail value,"
+        },
+        {
+            "start": 1412.88,
+            "end": 1414.68,
+            "text": " that means, we have a single node."
+        },
+        {
+            "start": 1414.68,
+            "end": 1415.88,
+            "text": " In the case of single node,"
+        },
+        {
+            "start": 1415.88,
+            "end": 1418.68,
+            "text": " we can directly delete the head memory."
+        },
+        {
+            "start": 1418.68,
+            "end": 1420.28,
+            "text": " Directly delete means,"
+        },
+        {
+            "start": 1420.28,
+            "end": 1422.28,
+            "text": " this node will break from the memory."
+        },
+        {
+            "start": 1422.28,
+            "end": 1423.08,
+            "text": " And finally,"
+        },
+        {
+            "start": 1423.08,
+            "end": 1425.88,
+            "text": " we will assign the head and tail to both the null values."
+        },
+        {
+            "start": 1425.88,
+            "end": 1430.28,
+            "text": " So, the head and tail,"
+        },
+        {
+            "start": 1430.28,
+            "end": 1432.8799999999999,
+            "text": " they will both become equal to null value."
+        },
+        {
+            "start": 1432.8799999999999,
+            "end": 1435.68,
+            "text": " So, in this way, we delete single node."
+        },
+        {
+            "start": 1435.68,
+            "end": 1437.28,
+            "text": " From our linked list."
+        },
+        {
+            "start": 1437.28,
+            "end": 1438.68,
+            "text": " So, we have seen the first case,"
+        },
+        {
+            "start": 1438.68,
+            "end": 1439.68,
+            "text": " the second case,"
+        },
+        {
+            "start": 1439.68,
+            "end": 1440.68,
+            "text": " and the third case,"
+        },
+        {
+            "start": 1440.68,
+            "end": 1441.48,
+            "text": " we have seen the same."
+        },
+        {
+            "start": 1441.48,
+            "end": 1443.28,
+            "text": " In this way, from our linked list,"
+        },
+        {
+            "start": 1443.28,
+            "end": 1444.68,
+            "text": " we delete our nodes."
+        },
+        {
+            "start": 1444.68,
+            "end": 1447.28,
+            "text": " Let us convert the pseudo code into code."
+        },
+        {
+            "start": 1447.28,
+            "end": 1449.68,
+            "text": " In our circular list class,"
+        },
+        {
+            "start": 1449.68,
+            "end": 1451.28,
+            "text": " we will make another function."
+        },
+        {
+            "start": 1451.28,
+            "end": 1455.28,
+            "text": " Let's call it delete at head."
+        },
+        {
+            "start": 1455.28,
+            "end": 1457.08,
+            "text": " In which our first case will come,"
+        },
+        {
+            "start": 1457.08,
+            "end": 1459.08,
+            "text": " if the head value is null,"
+        },
+        {
+            "start": 1459.08,
+            "end": 1460.28,
+            "text": " we will not do anything in that case."
+        },
+        {
+            "start": 1460.28,
+            "end": 1462.48,
+            "text": " We will simply return here."
+        },
+        {
+            "start": 1462.48,
+            "end": 1463.8799999999999,
+            "text": " The second case says that"
+        },
+        {
+            "start": 1463.8799999999999,
+            "end": 1467.08,
+            "text": " if the head value is equal to the tail,"
+        },
+        {
+            "start": 1467.08,
+            "end": 1470.28,
+            "text": " this is the case when we have a single node."
+        },
+        {
+            "start": 1470.28,
+            "end": 1471.6799999999998,
+            "text": " In the circular linked list."
+        },
+        {
+            "start": 1471.6799999999998,
+            "end": 1474.8799999999999,
+            "text": " In this case, we can directly free the head memory."
+        },
+        {
+            "start": 1474.8799999999999,
+            "end": 1477.6799999999998,
+            "text": " And head will become equal to tail."
+        },
+        {
+            "start": 1477.6799999999998,
+            "end": 1480.28,
+            "text": " And this is going to become equal to null value."
+        },
+        {
+            "start": 1480.28,
+            "end": 1482.48,
+            "text": " And the third case,"
+        },
+        {
+            "start": 1482.48,
+            "end": 1485.28,
+            "text": " in which we have two or more nodes,"
+        },
+        {
+            "start": 1485.28,
+            "end": 1486.6799999999998,
+            "text": " that exist."
+        },
+        {
+            "start": 1486.6799999999998,
+            "end": 1488.8799999999999,
+            "text": " In this case, what will we do first?"
+        },
+        {
+            "start": 1488.88,
+            "end": 1491.68,
+            "text": " First of all, we will create a temporary variable,"
+        },
+        {
+            "start": 1491.68,
+            "end": 1494.2800000000002,
+            "text": " which will start pointing to the head value."
+        },
+        {
+            "start": 1494.2800000000002,
+            "end": 1499.2800000000002,
+            "text": " After that, we will update the head to head next."
+        },
+        {
+            "start": 1499.2800000000002,
+            "end": 1501.48,
+            "text": " And the tail of our node,"
+        },
+        {
+            "start": 1501.48,
+            "end": 1504.0800000000002,
+            "text": " this next will start pointing to the head."
+        },
+        {
+            "start": 1504.0800000000002,
+            "end": 1506.48,
+            "text": " Finally, our temporary node is next."
+        },
+        {
+            "start": 1506.48,
+            "end": 1508.68,
+            "text": " We will assign the same null value."
+        },
+        {
+            "start": 1508.68,
+            "end": 1511.68,
+            "text": " And we are going to delete the temporary pointer."
+        },
+        {
+            "start": 1511.68,
+            "end": 1513.2800000000002,
+            "text": " Let's save this once."
+        },
+        {
+            "start": 1513.2800000000002,
+            "end": 1514.88,
+            "text": " This is the linked list,"
+        },
+        {
+            "start": 1514.88,
+            "end": 1516.48,
+            "text": " which we have created."
+        },
+        {
+            "start": 1516.48,
+            "end": 1520.28,
+            "text": " Currently, the linked list is shown in this link list."
+        },
+        {
+            "start": 1520.28,
+            "end": 1523.28,
+            "text": " As we will do, we will delete the CLL.delete at head."
+        },
+        {
+            "start": 1523.28,
+            "end": 1525.68,
+            "text": " So, our linked list is now one value of one."
+        },
+        {
+            "start": 1525.68,
+            "end": 1528.08,
+            "text": " And this will be deleted for us."
+        },
+        {
+            "start": 1528.08,
+            "end": 1530.08,
+            "text": " So, the values in the linked list will be 2 and 3."
+        },
+        {
+            "start": 1530.08,
+            "end": 1533.28,
+            "text": " And 3 is going back to the two node."
+        },
+        {
+            "start": 1533.28,
+            "end": 1536.88,
+            "text": " From the second, if we do delete at head."
+        },
+        {
+            "start": 1536.88,
+            "end": 1539.08,
+            "text": " Now, from the third node in our linked list,"
+        },
+        {
+            "start": 1539.08,
+            "end": 1540.68,
+            "text": " the point that we have to do is to point."
+        },
+        {
+            "start": 1540.68,
+            "end": 1541.88,
+            "text": " And from the second,"
+        },
+        {
+            "start": 1541.88,
+            "end": 1544.08,
+            "text": " if we delete the last node,"
+        },
+        {
+            "start": 1544.28,
+            "end": 1546.28,
+            "text": " So, in this case, now our linked list will be empty."
+        },
+        {
+            "start": 1546.28,
+            "end": 1548.28,
+            "text": " And we will not print anything."
+        },
+        {
+            "start": 1548.28,
+            "end": 1551.28,
+            "text": " So, in this way, we can delete the values in our linked list."
+        },
+        {
+            "start": 1551.28,
+            "end": 1552.28,
+            "text": " At the head."
+        },
+        {
+            "start": 1552.28,
+            "end": 1554.8799999999999,
+            "text": " Similarly, we can implement another function."
+        },
+        {
+            "start": 1554.8799999999999,
+            "end": 1558.8799999999999,
+            "text": " Which will help us delete values at the tail of the circular linked list."
+        },
+        {
+            "start": 1558.8799999999999,
+            "end": 1561.6799999999998,
+            "text": " For this, let us consider the same example."
+        },
+        {
+            "start": 1561.6799999999998,
+            "end": 1564.8799999999999,
+            "text": " And the same conditions we talked about."
+        },
+        {
+            "start": 1564.8799999999999,
+            "end": 1566.48,
+            "text": " First of all, the condition is that,"
+        },
+        {
+            "start": 1566.48,
+            "end": 1569.08,
+            "text": " if we don't exist in our linked list,"
+        },
+        {
+            "start": 1569.08,
+            "end": 1571.28,
+            "text": " we don't even exist in one node."
+        },
+        {
+            "start": 1571.28,
+            "end": 1574.48,
+            "text": " In that case, we can't delete any node."
+        },
+        {
+            "start": 1574.48,
+            "end": 1576.48,
+            "text": " In that case, we will simply return."
+        },
+        {
+            "start": 1576.48,
+            "end": 1581.08,
+            "text": " The second case, which exists in our linked list,"
+        },
+        {
+            "start": 1581.08,
+            "end": 1584.08,
+            "text": " means when we have equal the value of the head value of the tail."
+        },
+        {
+            "start": 1584.08,
+            "end": 1586.28,
+            "text": " When we have equal the value of the tail value,"
+        },
+        {
+            "start": 1586.28,
+            "end": 1587.8799999999999,
+            "text": " we will delete the head,"
+        },
+        {
+            "start": 1587.8799999999999,
+            "end": 1588.8799999999999,
+            "text": " we will delete the tail,"
+        },
+        {
+            "start": 1588.8799999999999,
+            "end": 1590.28,
+            "text": " we will be the same logic."
+        },
+        {
+            "start": 1590.28,
+            "end": 1591.68,
+            "text": " So, we will follow the same logic,"
+        },
+        {
+            "start": 1591.68,
+            "end": 1593.08,
+            "text": " which we have done in the last function."
+        },
+        {
+            "start": 1593.08,
+            "end": 1596.68,
+            "text": " Basically, we will simply call the delete for the head pointer."
+        },
+        {
+            "start": 1596.68,
+            "end": 1599.08,
+            "text": " And finally, our head."
+        },
+        {
+            "start": 1599.08,
+            "end": 1603.28,
+            "text": " And we will assign our tail to both of us."
+        },
+        {
+            "start": 1603.28,
+            "end": 1605.6799999999998,
+            "text": " And then, our third case,"
+        },
+        {
+            "start": 1605.6799999999998,
+            "end": 1608.28,
+            "text": " which is two or more nodes in the linked list,"
+        },
+        {
+            "start": 1608.28,
+            "end": 1611.08,
+            "text": " will exist in the general case of this way."
+        },
+        {
+            "start": 1611.08,
+            "end": 1613.6799999999998,
+            "text": " So, the third case will be written here."
+        },
+        {
+            "start": 1613.6799999999998,
+            "end": 1617.6799999999998,
+            "text": " Suppose, we want to delete this node of our tail node."
+        },
+        {
+            "start": 1617.6799999999998,
+            "end": 1619.28,
+            "text": " Now, we want to delete the node."
+        },
+        {
+            "start": 1619.28,
+            "end": 1621.48,
+            "text": " First of all, we want to store it."
+        },
+        {
+            "start": 1621.48,
+            "end": 1623.48,
+            "text": " So, we will point this node like this."
+        },
+        {
+            "start": 1623.48,
+            "end": 1625.08,
+            "text": " Temporary pointer."
+        },
+        {
+            "start": 1625.08,
+            "end": 1628.08,
+            "text": " So, let's create a temporary pointer,"
+        },
+        {
+            "start": 1628.08,
+            "end": 1630.8799999999999,
+            "text": " which is pointing towards our tail node."
+        },
+        {
+            "start": 1630.8799999999999,
+            "end": 1631.8799999999999,
+            "text": " Now, we will know that,"
+        },
+        {
+            "start": 1631.8799999999999,
+            "end": 1634.28,
+            "text": " as soon as this node is deleted from here,"
+        },
+        {
+            "start": 1634.28,
+            "end": 1636.8799999999999,
+            "text": " our linked list will be the new tail,"
+        },
+        {
+            "start": 1636.8799999999999,
+            "end": 1639.28,
+            "text": " which is going to be the previous node of this node."
+        },
+        {
+            "start": 1639.28,
+            "end": 1642.48,
+            "text": " That is, the previous node of the tail node will be our new tail."
+        },
+        {
+            "start": 1642.48,
+            "end": 1644.6799999999998,
+            "text": " So, basically, we want to go to the tail pointer,"
+        },
+        {
+            "start": 1644.6799999999998,
+            "end": 1647.28,
+            "text": " to get the tail to point towards this two."
+        },
+        {
+            "start": 1647.28,
+            "end": 1649.6799999999998,
+            "text": " But, we don't have a previous pointer."
+        },
+        {
+            "start": 1649.6799999999998,
+            "end": 1653.28,
+            "text": " So, we have to find this previous node with the help of a loop."
+        },
+        {
+            "start": 1653.28,
+            "end": 1656.48,
+            "text": " Now, this node means, what is this node?"
+        },
+        {
+            "start": 1656.48,
+            "end": 1659.08,
+            "text": " This is basically our previous node."
+        },
+        {
+            "start": 1659.08,
+            "end": 1660.48,
+            "text": " And, what is previous node?"
+        },
+        {
+            "start": 1660.48,
+            "end": 1662.48,
+            "text": " Our previous node is the one,"
+        },
+        {
+            "start": 1662.48,
+            "end": 1666.8799999999999,
+            "text": " which becomes equal to the tail value,"
+        },
+        {
+            "start": 1666.8799999999999,
+            "end": 1668.68,
+            "text": " which is also the next point of the node."
+        },
+        {
+            "start": 1668.68,
+            "end": 1670.08,
+            "text": " We point the tail to point towards our tail."
+        },
+        {
+            "start": 1670.08,
+            "end": 1672.28,
+            "text": " This is basically our previous node."
+        },
+        {
+            "start": 1672.28,
+            "end": 1673.48,
+            "text": " And, this is our previous node."
+        },
+        {
+            "start": 1673.48,
+            "end": 1675.28,
+            "text": " Our new tail node will be the new one."
+        },
+        {
+            "start": 1675.28,
+            "end": 1677.8799999999999,
+            "text": " Now, we will go to a loop to find this previous node."
+        },
+        {
+            "start": 1677.8799999999999,
+            "end": 1680.68,
+            "text": " The loop means, we basically create a previous pointer,"
+        },
+        {
+            "start": 1680.68,
+            "end": 1682.68,
+            "text": " which we can initialize with our head."
+        },
+        {
+            "start": 1682.88,
+            "end": 1685.88,
+            "text": " So, let us create a previous pointer,"
+        },
+        {
+            "start": 1685.88,
+            "end": 1688.28,
+            "text": " which we initialize with our head."
+        },
+        {
+            "start": 1688.28,
+            "end": 1691.88,
+            "text": " And, we will update this previous pointer again and again,"
+        },
+        {
+            "start": 1691.88,
+            "end": 1694.28,
+            "text": " until we don't get to our right place."
+        },
+        {
+            "start": 1694.28,
+            "end": 1695.88,
+            "text": " That is, we will go to a loop,"
+        },
+        {
+            "start": 1695.88,
+            "end": 1698.28,
+            "text": " until we find our previous,"
+        },
+        {
+            "start": 1698.28,
+            "end": 1702.28,
+            "text": " our next is not equal to tail node."
+        },
+        {
+            "start": 1702.28,
+            "end": 1704.68,
+            "text": " Until we find our previous tail,"
+        },
+        {
+            "start": 1704.68,
+            "end": 1706.88,
+            "text": " we have to find our previous right value."
+        },
+        {
+            "start": 1706.88,
+            "end": 1708.28,
+            "text": " Till then, what we will do?"
+        },
+        {
+            "start": 1708.28,
+            "end": 1710.88,
+            "text": " We will always update our previous node,"
+        },
+        {
+            "start": 1711.0800000000002,
+            "end": 1713.2800000000002,
+            "text": " to point to previous's next value."
+        },
+        {
+            "start": 1713.2800000000002,
+            "end": 1716.2800000000002,
+            "text": " So, basically, if we initialize our head value,"
+        },
+        {
+            "start": 1716.2800000000002,
+            "end": 1718.88,
+            "text": " then we know that the previous node is not equal to tail."
+        },
+        {
+            "start": 1718.88,
+            "end": 1719.68,
+            "text": " So, what we will do?"
+        },
+        {
+            "start": 1719.68,
+            "end": 1722.0800000000002,
+            "text": " We will update the previous node from here and check it again."
+        },
+        {
+            "start": 1722.0800000000002,
+            "end": 1725.88,
+            "text": " The previous node is now equal to the tail value."
+        },
+        {
+            "start": 1725.88,
+            "end": 1728.2800000000002,
+            "text": " So, that means, we have found the previous node."
+        },
+        {
+            "start": 1728.2800000000002,
+            "end": 1730.2800000000002,
+            "text": " As we have found the previous node,"
+        },
+        {
+            "start": 1730.2800000000002,
+            "end": 1732.2800000000002,
+            "text": " we know that the tail should point to our tail,"
+        },
+        {
+            "start": 1732.2800000000002,
+            "end": 1735.2800000000002,
+            "text": " where we should point to the previous node."
+        },
+        {
+            "start": 1735.2800000000002,
+            "end": 1737.0800000000002,
+            "text": " So, what we will do?"
+        },
+        {
+            "start": 1737.0800000000002,
+            "end": 1740.48,
+            "text": " We will re-assign our tail value."
+        },
+        {
+            "start": 1740.48,
+            "end": 1745.68,
+            "text": " So, the previous node is now pointing to our new tail of our circular link."
+        },
+        {
+            "start": 1745.68,
+            "end": 1749.08,
+            "text": " This will be now pointing to the previous value."
+        },
+        {
+            "start": 1749.08,
+            "end": 1752.68,
+            "text": " And, the tail value of the circular link is pointing to the head."
+        },
+        {
+            "start": 1752.68,
+            "end": 1754.68,
+            "text": " So, we have to establish that connection."
+        },
+        {
+            "start": 1754.68,
+            "end": 1756.48,
+            "text": " We have to re-establish that."
+        },
+        {
+            "start": 1756.48,
+            "end": 1759.68,
+            "text": " So, we will simply write that the new tail of our new node"
+        },
+        {
+            "start": 1759.68,
+            "end": 1763.48,
+            "text": " will now start pointing to the head value."
+        },
+        {
+            "start": 1763.48,
+            "end": 1767.08,
+            "text": " So, this tail will now start pointing to this head value."
+        },
+        {
+            "start": 1767.28,
+            "end": 1769.28,
+            "text": " As we will establish this connection,"
+        },
+        {
+            "start": 1769.28,
+            "end": 1771.28,
+            "text": " this connection will break."
+        },
+        {
+            "start": 1771.28,
+            "end": 1774.28,
+            "text": " This node can exist in the next point."
+        },
+        {
+            "start": 1774.28,
+            "end": 1776.28,
+            "text": " If we were to point to the next point,"
+        },
+        {
+            "start": 1776.28,
+            "end": 1779.28,
+            "text": " we have established the new connection."
+        },
+        {
+            "start": 1779.28,
+            "end": 1781.8799999999999,
+            "text": " So, we don't need the previous point."
+        },
+        {
+            "start": 1781.8799999999999,
+            "end": 1784.8799999999999,
+            "text": " And, this is what the final link is going to look like."
+        },
+        {
+            "start": 1784.8799999999999,
+            "end": 1787.28,
+            "text": " Now, before we delete the temporary,"
+        },
+        {
+            "start": 1787.28,
+            "end": 1789.48,
+            "text": " we have to break this connection."
+        },
+        {
+            "start": 1789.48,
+            "end": 1791.8799999999999,
+            "text": " So, we can write that the temporary,"
+        },
+        {
+            "start": 1791.8799999999999,
+            "end": 1793.28,
+            "text": " which is next,"
+        },
+        {
+            "start": 1793.28,
+            "end": 1795.48,
+            "text": " it should become equal to null."
+        },
+        {
+            "start": 1795.48,
+            "end": 1797.48,
+            "text": " This connection will break for us."
+        },
+        {
+            "start": 1797.48,
+            "end": 1800.28,
+            "text": " And, now, we can delete our temporary value."
+        },
+        {
+            "start": 1800.28,
+            "end": 1804.08,
+            "text": " So, we will simply write that the temporary,"
+        },
+        {
+            "start": 1804.08,
+            "end": 1805.68,
+            "text": " as soon as we delete the temporary,"
+        },
+        {
+            "start": 1805.68,
+            "end": 1807.68,
+            "text": " this node will be removed from our link."
+        },
+        {
+            "start": 1807.68,
+            "end": 1810.48,
+            "text": " And, we will show our final circular link."
+        },
+        {
+            "start": 1810.48,
+            "end": 1812.28,
+            "text": " The nodes that are in the node are 1 and 2."
+        },
+        {
+            "start": 1812.28,
+            "end": 1814.28,
+            "text": " We can repeat the same process."
+        },
+        {
+            "start": 1814.28,
+            "end": 1816.08,
+            "text": " Let us suppose, we have to delete the two."
+        },
+        {
+            "start": 1816.08,
+            "end": 1817.48,
+            "text": " To delete the two,"
+        },
+        {
+            "start": 1817.48,
+            "end": 1820.68,
+            "text": " first, we will point the temporary to the head."
+        },
+        {
+            "start": 1820.68,
+            "end": 1822.68,
+            "text": " So, this temporary."
+        },
+        {
+            "start": 1822.68,
+            "end": 1825.68,
+            "text": " We will start with a previous point,"
+        },
+        {
+            "start": 1825.68,
+            "end": 1828.48,
+            "text": " so, here, our previous point will be here."
+        },
+        {
+            "start": 1828.48,
+            "end": 1829.88,
+            "text": " Now, we will run a loop,"
+        },
+        {
+            "start": 1829.88,
+            "end": 1832.28,
+            "text": " until we don't get the next tail,"
+        },
+        {
+            "start": 1832.28,
+            "end": 1833.88,
+            "text": " which we have taken previously,"
+        },
+        {
+            "start": 1833.88,
+            "end": 1836.28,
+            "text": " it already has the same tail value."
+        },
+        {
+            "start": 1836.28,
+            "end": 1837.88,
+            "text": " So, we will get it from the loop."
+        },
+        {
+            "start": 1837.88,
+            "end": 1840.88,
+            "text": " Tail will now point to the previous value."
+        },
+        {
+            "start": 1840.88,
+            "end": 1842.88,
+            "text": " So, tail basically, from here,"
+        },
+        {
+            "start": 1842.88,
+            "end": 1844.88,
+            "text": " we will remove the new link."
+        },
+        {
+            "start": 1844.88,
+            "end": 1846.0800000000002,
+            "text": " Our head value."
+        },
+        {
+            "start": 1846.0800000000002,
+            "end": 1848.88,
+            "text": " And, tail next will now start pointing to head."
+        },
+        {
+            "start": 1848.88,
+            "end": 1850.28,
+            "text": " This is tail next."
+        },
+        {
+            "start": 1850.28,
+            "end": 1851.88,
+            "text": " This connection will break from here."
+        },
+        {
+            "start": 1852.0800000000002,
+            "end": 1853.48,
+            "text": " It will start pointing to head."
+        },
+        {
+            "start": 1853.48,
+            "end": 1854.68,
+            "text": " It means itself."
+        },
+        {
+            "start": 1854.68,
+            "end": 1856.2800000000002,
+            "text": " The next temporary,"
+        },
+        {
+            "start": 1856.2800000000002,
+            "end": 1857.68,
+            "text": " we will point it from there."
+        },
+        {
+            "start": 1857.68,
+            "end": 1859.0800000000002,
+            "text": " So, this connection will break."
+        },
+        {
+            "start": 1859.0800000000002,
+            "end": 1861.2800000000002,
+            "text": " And, we will simply delete the temporary."
+        },
+        {
+            "start": 1861.2800000000002,
+            "end": 1864.2800000000002,
+            "text": " So, the final link list is like this."
+        },
+        {
+            "start": 1864.2800000000002,
+            "end": 1866.88,
+            "text": " If we want to delete the node from this,"
+        },
+        {
+            "start": 1866.88,
+            "end": 1869.88,
+            "text": " this is the second case,"
+        },
+        {
+            "start": 1869.88,
+            "end": 1872.0800000000002,
+            "text": " the second node is in the single node."
+        },
+        {
+            "start": 1872.0800000000002,
+            "end": 1875.48,
+            "text": " In this, we simply allocate the memory of the head."
+        },
+        {
+            "start": 1875.48,
+            "end": 1876.48,
+            "text": " And,"
+        },
+        {
+            "start": 1876.48,
+            "end": 1879.2800000000002,
+            "text": " tail and tail will point to head."
+        },
+        {
+            "start": 1879.48,
+            "end": 1883.8799999999999,
+            "text": " So, this is how we delete a node at the tail of a circular link list."
+        },
+        {
+            "start": 1883.8799999999999,
+            "end": 1886.68,
+            "text": " So, let us convert this pseudo code into actual code."
+        },
+        {
+            "start": 1886.68,
+            "end": 1890.08,
+            "text": " Code can basically create another function."
+        },
+        {
+            "start": 1890.08,
+            "end": 1894.48,
+            "text": " Let us call it void delete at tail."
+        },
+        {
+            "start": 1894.48,
+            "end": 1895.8799999999999,
+            "text": " There are three cases."
+        },
+        {
+            "start": 1895.8799999999999,
+            "end": 1898.28,
+            "text": " First, if the head value is 0,"
+        },
+        {
+            "start": 1898.28,
+            "end": 1901.08,
+            "text": " then we will simply return the case."
+        },
+        {
+            "start": 1901.08,
+            "end": 1903.8799999999999,
+            "text": " Second case, if the head value is equal to tail,"
+        },
+        {
+            "start": 1903.8799999999999,
+            "end": 1905.8799999999999,
+            "text": " this is our single node case."
+        },
+        {
+            "start": 1905.8799999999999,
+            "end": 1908.68,
+            "text": " In that case, we can simply delete the memory of the head."
+        },
+        {
+            "start": 1908.68,
+            "end": 1911.28,
+            "text": " And, head will become equal to tail,"
+        },
+        {
+            "start": 1911.28,
+            "end": 1913.88,
+            "text": " will become equal to the null value."
+        },
+        {
+            "start": 1913.88,
+            "end": 1916.88,
+            "text": " And, in the case of our multiple nodes,"
+        },
+        {
+            "start": 1916.88,
+            "end": 1920.48,
+            "text": " in which we will point the temporary to the tail node."
+        },
+        {
+            "start": 1923.0800000000002,
+            "end": 1926.88,
+            "text": " After that, we can take a previous pointer."
+        },
+        {
+            "start": 1926.88,
+            "end": 1928.88,
+            "text": " Let us call it prep,"
+        },
+        {
+            "start": 1928.88,
+            "end": 1931.0800000000002,
+            "text": " we will initialize it with head."
+        },
+        {
+            "start": 1931.0800000000002,
+            "end": 1937.28,
+            "text": " Until the previous one is not equal to the tail node,"
+        },
+        {
+            "start": 1937.28,
+            "end": 1939.48,
+            "text": " we have to update the previous one."
+        },
+        {
+            "start": 1939.48,
+            "end": 1943.68,
+            "text": " So, previous will keep pointing to previous one."
+        },
+        {
+            "start": 1943.68,
+            "end": 1947.08,
+            "text": " And, in this way, finally, we will have a new value of tail,"
+        },
+        {
+            "start": 1947.08,
+            "end": 1949.8799999999999,
+            "text": " which is the previous value."
+        },
+        {
+            "start": 1949.8799999999999,
+            "end": 1953.08,
+            "text": " The new connection of tail is the tail."
+        },
+        {
+            "start": 1953.08,
+            "end": 1955.48,
+            "text": " It should start pointing to the head node."
+        },
+        {
+            "start": 1955.48,
+            "end": 1957.28,
+            "text": " And, before deleting the temporary,"
+        },
+        {
+            "start": 1957.28,
+            "end": 1959.68,
+            "text": " we know that our temporary is,"
+        },
+        {
+            "start": 1959.68,
+            "end": 1965.28,
+            "text": " this next one will become null and we will simply delete our temporary pointer."
+        },
+        {
+            "start": 1965.28,
+            "end": 1969.08,
+            "text": " So, this is how we delete a node at the tail of our circular link list."
+        },
+        {
+            "start": 1969.08,
+            "end": 1970.08,
+            "text": " We have already saved it."
+        },
+        {
+            "start": 1970.08,
+            "end": 1972.68,
+            "text": " We have already created our link list."
+        },
+        {
+            "start": 1972.68,
+            "end": 1975.48,
+            "text": " Here, we will take the delete at tail."
+        },
+        {
+            "start": 1975.48,
+            "end": 1978.48,
+            "text": " And, let us see what is the output."
+        },
+        {
+            "start": 1978.48,
+            "end": 1981.48,
+            "text": " In fact, we will print our circular link list"
+        },
+        {
+            "start": 1981.48,
+            "end": 1984.48,
+            "text": " and then reprint it after deleting the tail."
+        },
+        {
+            "start": 1984.48,
+            "end": 1988.08,
+            "text": " But, from the second, we will delete our tail off the link list."
+        },
+        {
+            "start": 1988.08,
+            "end": 1991.28,
+            "text": " And, from the second, we will print our value and same thing."
+        },
+        {
+            "start": 1991.28,
+            "end": 1994.08,
+            "text": " Let us save it and run it."
+        },
+        {
+            "start": 1994.08,
+            "end": 1996.8799999999999,
+            "text": " Basically, we have shown a link list in our beginning."
+        },
+        {
+            "start": 1996.8799999999999,
+            "end": 1999.8799999999999,
+            "text": " We deleted the tail from the link list."
+        },
+        {
+            "start": 1999.8799999999999,
+            "end": 2001.8799999999999,
+            "text": " So, we deleted the tail from the link list."
+        },
+        {
+            "start": 2001.8799999999999,
+            "end": 2003.8799999999999,
+            "text": " So, we deleted the tail from the link list."
+        },
+        {
+            "start": 2003.8799999999999,
+            "end": 2006.6799999999998,
+            "text": " And, finally, we deleted our one by the third time."
+        },
+        {
+            "start": 2006.6799999999998,
+            "end": 2011.8799999999999,
+            "text": " So, in this way, we will insert our circular link list into the values of the head and the tail."
+        },
+        {
+            "start": 2011.8799999999999,
+            "end": 2012.8799999999999,
+            "text": " We can traverse it."
+        },
+        {
+            "start": 2012.8799999999999,
+            "end": 2016.28,
+            "text": " We can also delete the values of the head and the tail."
+        },
+        {
+            "start": 2016.28,
+            "end": 2018.6799999999998,
+            "text": " So, this lecture was all about circular link list."
+        },
+        {
+            "start": 2018.6799999999998,
+            "end": 2021.48,
+            "text": " Apart from this, if we solve more questions about the link list,"
+        },
+        {
+            "start": 2021.48,
+            "end": 2023.48,
+            "text": " we will get to know our DSS series."
+        },
+        {
+            "start": 2023.48,
+            "end": 2025.28,
+            "text": " If you have successfully completed today's lecture,"
+        },
+        {
+            "start": 2025.28,
+            "end": 2027.28,
+            "text": " then you can mark your attendance down in the comments."
+        },
+        {
+            "start": 2027.28,
+            "end": 2029.28,
+            "text": " This way, you can also share your progress with me on Twitter,"
+        },
+        {
+            "start": 2029.28,
+            "end": 2031.78,
+            "text": " which will be called the link up in the description box."
+        },
+        {
+            "start": 2031.78,
+            "end": 2033.28,
+            "text": " Today, we will meet in the next lecture"
+        },
+        {
+            "start": 2033.28,
+            "end": 2035.08,
+            "text": " till then keep learning and keep exploring."
+        }
+    ]
+}

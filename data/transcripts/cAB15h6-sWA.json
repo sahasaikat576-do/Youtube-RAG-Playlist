@@ -1,0 +1,1693 @@
+{
+    "video_id": "cAB15h6-sWA",
+    "title": "String Compression problem - Lecture 32 | Leetcode 443",
+    "language": "hi",
+    "text": " I have drawn in welcome to the complete DASA series which is going to be in today's today's string is a very important interview problem which is called string compression. Now if you want to learn DASA from this channel, you will get the same press playlist in it. Also there is a link to the company wise DASA sheet if you want to practice DASA questions for placements and internships. So that link will be in the description box below. So let's start with the question of your strings. This question is called string compression and this is problem number 443 on lead code. Now in question we have a character area given. Now exactly the character area but we have a vector of characters which is similar to the character area which can be used in runtime. In this character area we have different characters and what we have to do is compress the sequence of this character. It means that we are trying to reduce the size of the character. Now we have two rules to compress the sequence. First rule is that if any character has multiple times in our area, suppose we have a 2 times here. So we will replace this a with a 2. We will have to write a 2 times here but we will be writing the character and we will do it again and again. If any character is the only one in our area, we only have a, so in that case we will only write a. We will not write a 1. So these two rules that we will be using to compress the character. So to compress this example, we have double a, so we will write a 2. Then we have 2 bs, so we will write b 2. We have 3 cs, so we will write c 3. And this is how we are going to compress our characters. Now the character that is to compress the character is the same in the same character area. What we will do is to remove the original characters of this area. We will replace them with a 2 b 2 and c 3. So our final character area should be like this and we have to return the character area size. So after compressing the string, how many characters in the string are we going to return the total number of characters. Which is going to be 1, 2, 3, 4, 5 and 6. So for this example, our answer will be 6. If we consider this as an example, let's suppose we have this character area. So to compress this, first we have a, so we will not write a 1, we will write a 1. Then we have b 2, then we have a 2, then we have a 2, then we have a 2. So here our string length is 5. So 5 is going to be our answer. So basically, the continuous set of characters in the string, we will combine them and replace them with the number count. Now to do this, we know that we have to club the continuous characters together. So first of all, this will be the thing that we identify from the way we identify that our continuous characters are on the way. So let's suppose we have started with this A. So first of all, our task will be that in this string, we have to now how many continuous A's exist after this A. So we can calculate the count. Here count 1 will be equal to that. Then we can go to the next index, here count 2 will be equal to that. Then we can go to the next index and here our character will change. So basically we know that A exists. That is, our first character, which we have started, is A. And the A that exists twice. So we will replace A with A2. Then our next character will be equal to B. So we will count B again. Here B is the one that will be equal to count 1. Then we will go to the next index, here B is the count 2. Then we will go to the next index, here our character will change. So we know that our next character B was the count that was 2 that was left with the maximum amount. So we will take the next one with the 2. Then we will start counting from the next character which is going to be equal to C. C is the count 1, we will start from the next index, this will be count 2. Then we will go to the next index, this will be count 3. Now we will go to the next index, so here our area is finished. So we know that our latest character, Hisi, for that count is 3k equal. So we are going to replace the original characters with C3. Now the first thing is that we will count our continuous characters. The second thing will happen to us that how we can replace the continuous characters. So first we will try to write our first part for the first part. We know that we have no other string, so we will start counting our index. So basically we can put a loop for integer i equal 0. i less than n i plus plus. Every time whatever our current character is, let us suppose we have stored in the CH. So in CH our character, the index is here and we can take our count variable, which will count the number of occurrences of the same character. Now if we want to count the same character of the same loop, then we can put one more loop in this loop until our current character is in the string. For example, if our current character is A, then the value of CH is equal to A. A is the equal of count 0. So what we will do is, we will go to the index of our string and we will go to the index of A. So until our string is finished, or until we are getting the same character which is equal to A. So until we get A, we simply have to replace our i and we have to replace our count. So here we can put a y loop here. Until our i is less than n and until our next character is at index i, that is equal to the CH. So if CH is equal to A, then until our next index is A i, then we have to replace our count. So here we can do the same in this y loop as we can. Plus plus. Along with that, we want to increase our index, so we can also replace our i. So until we get the same loop, we will not reverse the string. Or until we get the same character as we are going to replace our same character, we will not get the same loop. So in this way, we can check our continuous set of characters for their count. So we will start with this index 0. Here our CH value is equal to A. Now our count value is equal to 0. Then our loop will go to the same value as we are going to see the current which is equal to A. This is the equal of CH. Yes this is equal to CH, so we will update our count and then update our index as well. Now we will check the next character which is equal to this character. So we will update our count from here, and also update our index. Now our index is 2 and we are at the same character B. B is definitely not equal to A. So here our loop will stop and now we have our count value which is equal to 2. Now next is for us. So this is the rule of our question that if our count is equal to 1, then we have to replace CH in our final string. But if the count is greater than 1, then our character will come first. Then we have to convert our count to a character and add our original character in it. For example, if our character is now like this, then in the final string, we should have A in the first string, then we should have 2 in the second string. So the 2 is the count of the string in the form of the character. Then we should have B in the second string, then we should get another 2. Then we should have C in the second string, then we should get a 3. So in this way we should have our count, then we have to consider A2 here. We know that our current character is A in the second string. Now where do we start from? We want to start from this index. This A will replace us with the original character and this A will replace us with 2. Then we will get the changes in our original character area. So we want to change the area in which we want to track the changes. We want to make another index for it to track. Because our index is here, we will keep updating every character's count to check. But where do we need to change? We will need a separate index. So for separate index, we can take another variable, which we can take in the form of the form of the character. We will start with the index, we will need to change the first one here. We should have the next one here. So accordingly, our count is 1 or greater than 1. We will do our changes. Let us bring this here. We will know that if our count value is 1. In this case, we simply have to go into the character area and assign the value of the CH. And after assigning the value of the CH, we will do it in the index plus plus. So this is the first case. This case A will be our case B. Now we have to bring the character in the case B. And then we have to store the count as the form of a character. Let us minimize this a bit. So the case B is our else value. When we have not got the value of the count, we will definitely get 1. If we have started the count, we have got a character. So the minimum value of the count is 1. So in this case, the first thing we will do is that we will assign the characters at index. And then the integer count. We have to convert the characters into the characters. Now to convert the integer into the character, there is a simple trick that we use, which we can use in multiple questions. And that is that if we have any integer value, let us suppose we have an integer count for 12. For example, we have taken 12 and this integer value. Because we don't need to have a single digit in our count. If there is a 2 here, we can use this 20. So we will store the two characters as separate. We will store the two characters as separate. So if we take 12's example, then what we will do first is, we will convert this 12 to a string called 1,2. And what we will do to do that is, there is a special function in C++ called 2 string, which we pass the integer variable into. So we convert the integer into the string. And this function is to remember this because sometimes, we get questions from the interview, which sometimes we need to convert an integer to a string. And that is an important step. But if we don't remember, then we are not able to solve the problem properly. So this is an important function which we can remember. Which we convert to a string in our integer. Now because this string is converted into, then we can remove individual characters. We want to remove individual characters for each loop. Let's call it digit in my string. Or we can also get a string STR. Now we have individual digits in our string. Now if we want individual, then we can perform any operation. First, we can get one value in digit. Then we can get two values in digit. Now we can go to individual digits and store our original character area. To track this, we are using this index variable. So basically, first of all, we are going to create a string STR. We will convert the count into a string. So we will use two string functions. And here we are going to pass our count. Then we can get a four-leach loop in digit. In my string. And every time, as we stored our character on index variable, we will store our original index variable on our digit. So here we are going to use the same logic. We are going to store the individual digit in our index plus plus. Now after this whole logic, our character area will be A2. But if we look at our eye, then we are pointing our eye B. And we are doing a eye plus plus here in loop. So we can remove this eye plus plus because we already have our index on the index. We have to start counting our character from where we are going to start. Or we can give the eye minus minus here before the eye plus plus. So that this plus plus and this minus minus are going to be counted. Both of us can do anything. If we don't want to write this, we can remove this eye plus plus. Otherwise, we can give an additional eye minus minus. So that we can go to the previous index and return this eye plus plus. And next time, we will start counting B. So this is our main overall logic. Which we are going to compress our string from which we will see our logic. Once we see this logic, we will see the entire dry run. Let us create our character area within the dry run. Our character area is shown like this. This is our index variable. Which is currently starting from the 0th index. Along with that, we have an index i variable which is going to start from here. Along with that, we take our character CH and take our count variable. We have started the value of the count with zero. In the beginning, our CH will be the character store. That is, the character will be A.K. We will start our count already. And then we will start the count plus plus. Count plus plus, okay. We will start the start. We will update our index. We will come here. After that, A is equal to A. So the count will be updated from the second. We will update our index. This time, B is equal to A. That means, we have found A's total count. That is 2. That means, it is equal to 1. So, the case of L is equal to 1. So, we will start the index and then we will store the character. So, here already A is equal to index. That means, we will replace this A to the previous A. With the new A value. And then we will convert this count to 2 into string 2. And then we will store the next index in the next digit. So, we will change the index every time and then we will do plus. Next index, we will store the next value to our 2. So, in the original string, we have replaced A's with A to the next time. For the next time, we will do I plus to counter the I plus. So, we will take the value of I. Then, from the second, I will go and plus. So, I will get 1 value. Finally, we will come to the next character. Which is equal to B. So, in the next time, the next character will be the value of B. And we will start the count from the second. Because, we will start with the count from the second. We will start the count from the second. Now, we will take the B count. So, this is going to be equal to 1. We will update the index. So, this is going to be equal to 2. And, in fact, we will store this 2. And, the index value will be in the last. We will point this index here. Because, after storing each time, we will automatically do plus. Then, from the second, we will update the I. We will point the I's with A. So, we will find out that we have to store the B with a count of 2. So, from the second, we will replace the index value here. And, from this, we will replace the B index. We will add the count here. Which is going to be equal to 2. We will add the index. This time, we will make the I by I by the I, minus, minus and plus, plus. So, this time, the new character will be C. So, we will start with C. And, we will start with the count with 0. If we match with C, we will be equal to 1. If we will add I, we will add 2 again. If we will add I, we will add plus. So, this time, the count will be equal to 3. تو our condition reach will be, i.e. less than n condition breach will be breached and we will go out of this loop. We know that count is not equal to 1, count is greater than 1, so our else's case will go. Here we will replace our index value with R character which is also equal to c, we will plus the index, then we will store our count which is equal to 3 and our index will finally be here. So we are replacing our original string with our compressed characters. Now we have to replace the last one which is the only one we want to replace. We already know that after compressing our valid string, we can reduce the size of the value. So we want this vector to be resized, so we can use a function called resize. So our vector's name is character, so we can use the resize function. And now how much is our new string length? The new string length is simply equal to this index value. Because the index value is tracking, the index value always works in the new characters in the old string. So the new string length, the size of the new string is tracking the index value. Now what is the index value? This is equal to 0, 1, 2, 3, 4, 5 and 6 and how much is our new string length? This is also equal to 6. So we can use a function called resize to value 6. So what will happen? This index will be reduced from here and our original character area will be in this character area. So we have to return the new string length. So we can return the index in this length or the new character area's size will be in return. Simply if we choose to return the index value, that is also fine, so this will be our final answer. So in this way we solve our problem of string compression. Once we write this code quickly. In the code we have to complete this compress function. So first of all we take a index value, that is going to start from 0. We take a n with it, which we can calculate the size of the character. We can run our loop until i is 0, i is less than n i plus plus. Every time we want to do something, first we have to take a character, which we will initialize, the number of i, and we will initialize the count with it. Then we will calculate the character's count, so until i is less than n and until our number of i is equal to my current character. We have to count the plus plus, and i also have to do it. Plus plus. As we have taken out the loop, first of all we will check that our count is equal to 1. If the count is equal to 1, then in that we have to do a count store, not just a character store. In the same case, we have to store the first character, and then we have to store it. So to store the count, we are going to create a string STR, which is, we will convert our integer count into string. For each individual digit, we will convert our string STR into our individual digit, and we will update our individual digit, and then we will store our digit. So in this way we have stored our character plus digit. In the last one, we have to count this plus plus, i am just going to write an i minus minus. And in the last string, we have to resize all my characters, and then we will resize to this index value. And in the last one, we can return our index value. Let's run this once and let us submit it. So this is how we can solve our string compression problem. Now if we talk about time complexity, then we will notice that even the fall loop is going in here, and our while loop is going in here. So this time complexity is not n squared, because both the loops of both are updating each single iterator. This fall loop is updating i, and this while loop is also updating i. So every time we control our loops, we have a particular string on it. If we are doing this area example, then we are doing this every time we traverse our character. And that is why the time complexity is going to be equal to big off n, i.e. linear time complexity, and we are solving our questions. By hope that this string has come to an important question, if we complete this lecture successfully, then we can mark our attendance down in the comments. And also share your progress with me on twitter, which will be in the description box. And in the next lecture, we will learn and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.0,
+            "text": " I have drawn in welcome to the complete DASA series which is going to be in today's"
+        },
+        {
+            "start": 8.0,
+            "end": 13.0,
+            "text": " today's string is a very important interview problem which is called string compression."
+        },
+        {
+            "start": 13.0,
+            "end": 18.0,
+            "text": " Now if you want to learn DASA from this channel, you will get the same press playlist in it."
+        },
+        {
+            "start": 18.0,
+            "end": 23.0,
+            "text": " Also there is a link to the company wise DASA sheet if you want to practice DASA questions for"
+        },
+        {
+            "start": 23.0,
+            "end": 24.0,
+            "text": " placements and internships."
+        },
+        {
+            "start": 24.0,
+            "end": 26.0,
+            "text": " So that link will be in the description box below."
+        },
+        {
+            "start": 26.0,
+            "end": 28.0,
+            "text": " So let's start with the question of your strings."
+        },
+        {
+            "start": 28.0,
+            "end": 34.0,
+            "text": " This question is called string compression and this is problem number 443 on lead code."
+        },
+        {
+            "start": 34.0,
+            "end": 37.0,
+            "text": " Now in question we have a character area given."
+        },
+        {
+            "start": 37.0,
+            "end": 42.0,
+            "text": " Now exactly the character area but we have a vector of characters which is similar to the"
+        },
+        {
+            "start": 42.0,
+            "end": 44.0,
+            "text": " character area which can be used in runtime."
+        },
+        {
+            "start": 44.0,
+            "end": 50.0,
+            "text": " In this character area we have different characters and what we have to do is"
+        },
+        {
+            "start": 50.0,
+            "end": 52.0,
+            "text": " compress the sequence of this character."
+        },
+        {
+            "start": 52.0,
+            "end": 56.0,
+            "text": " It means that we are trying to reduce the size of the character."
+        },
+        {
+            "start": 56.0,
+            "end": 58.0,
+            "text": " Now we have two rules to compress the sequence."
+        },
+        {
+            "start": 58.0,
+            "end": 62.0,
+            "text": " First rule is that if any character has multiple times in our area,"
+        },
+        {
+            "start": 62.0,
+            "end": 65.0,
+            "text": " suppose we have a 2 times here."
+        },
+        {
+            "start": 65.0,
+            "end": 68.0,
+            "text": " So we will replace this a with a 2."
+        },
+        {
+            "start": 68.0,
+            "end": 72.0,
+            "text": " We will have to write a 2 times here but we will be writing the character and"
+        },
+        {
+            "start": 72.0,
+            "end": 74.0,
+            "text": " we will do it again and again."
+        },
+        {
+            "start": 74.0,
+            "end": 79.0,
+            "text": " If any character is the only one in our area, we only have a,"
+        },
+        {
+            "start": 79.0,
+            "end": 81.0,
+            "text": " so in that case we will only write a."
+        },
+        {
+            "start": 81.0,
+            "end": 84.0,
+            "text": " We will not write a 1."
+        },
+        {
+            "start": 84.0,
+            "end": 88.0,
+            "text": " So these two rules that we will be using to compress the character."
+        },
+        {
+            "start": 88.0,
+            "end": 93.0,
+            "text": " So to compress this example, we have double a, so we will write a 2."
+        },
+        {
+            "start": 93.0,
+            "end": 96.0,
+            "text": " Then we have 2 bs, so we will write b 2."
+        },
+        {
+            "start": 96.0,
+            "end": 98.0,
+            "text": " We have 3 cs, so we will write c 3."
+        },
+        {
+            "start": 98.0,
+            "end": 101.0,
+            "text": " And this is how we are going to compress our characters."
+        },
+        {
+            "start": 101.0,
+            "end": 107.0,
+            "text": " Now the character that is to compress the character is the same in the same"
+        },
+        {
+            "start": 107.0,
+            "end": 108.0,
+            "text": " character area."
+        },
+        {
+            "start": 108.0,
+            "end": 112.0,
+            "text": " What we will do is to remove the original characters of this area."
+        },
+        {
+            "start": 112.0,
+            "end": 119.0,
+            "text": " We will replace them with a 2 b 2 and c 3."
+        },
+        {
+            "start": 119.0,
+            "end": 124.0,
+            "text": " So our final character area should be like this and we have to return the"
+        },
+        {
+            "start": 124.0,
+            "end": 126.0,
+            "text": " character area size."
+        },
+        {
+            "start": 126.0,
+            "end": 131.0,
+            "text": " So after compressing the string, how many characters in the string are we going to return the"
+        },
+        {
+            "start": 131.0,
+            "end": 133.0,
+            "text": " total number of characters."
+        },
+        {
+            "start": 133.0,
+            "end": 136.0,
+            "text": " Which is going to be 1, 2, 3, 4, 5 and 6."
+        },
+        {
+            "start": 136.0,
+            "end": 139.0,
+            "text": " So for this example, our answer will be 6."
+        },
+        {
+            "start": 139.0,
+            "end": 144.0,
+            "text": " If we consider this as an example, let's suppose we have this character area."
+        },
+        {
+            "start": 144.0,
+            "end": 149.0,
+            "text": " So to compress this, first we have a, so we will not write a 1, we will write a 1."
+        },
+        {
+            "start": 149.0,
+            "end": 153.0,
+            "text": " Then we have b 2, then we have a 2, then we have a 2, then we have a 2."
+        },
+        {
+            "start": 153.0,
+            "end": 155.0,
+            "text": " So here our string length is 5."
+        },
+        {
+            "start": 155.0,
+            "end": 157.0,
+            "text": " So 5 is going to be our answer."
+        },
+        {
+            "start": 157.0,
+            "end": 162.0,
+            "text": " So basically, the continuous set of characters in the string, we will combine them and"
+        },
+        {
+            "start": 162.0,
+            "end": 165.0,
+            "text": " replace them with the number count."
+        },
+        {
+            "start": 165.0,
+            "end": 170.0,
+            "text": " Now to do this, we know that we have to club the continuous characters together."
+        },
+        {
+            "start": 170.0,
+            "end": 174.0,
+            "text": " So first of all, this will be the thing that we identify from the way we"
+        },
+        {
+            "start": 174.0,
+            "end": 178.0,
+            "text": " identify that our continuous characters are on the way."
+        },
+        {
+            "start": 178.0,
+            "end": 181.0,
+            "text": " So let's suppose we have started with this A."
+        },
+        {
+            "start": 181.0,
+            "end": 185.0,
+            "text": " So first of all, our task will be that in this string, we have to"
+        },
+        {
+            "start": 185.0,
+            "end": 189.0,
+            "text": " now how many continuous A's exist after this A."
+        },
+        {
+            "start": 189.0,
+            "end": 191.0,
+            "text": " So we can calculate the count."
+        },
+        {
+            "start": 191.0,
+            "end": 193.0,
+            "text": " Here count 1 will be equal to that."
+        },
+        {
+            "start": 193.0,
+            "end": 196.0,
+            "text": " Then we can go to the next index, here count 2 will be equal to that."
+        },
+        {
+            "start": 196.0,
+            "end": 200.0,
+            "text": " Then we can go to the next index and here our character will change."
+        },
+        {
+            "start": 200.0,
+            "end": 203.0,
+            "text": " So basically we know that A exists."
+        },
+        {
+            "start": 203.0,
+            "end": 207.0,
+            "text": " That is, our first character, which we have started, is A."
+        },
+        {
+            "start": 207.0,
+            "end": 209.0,
+            "text": " And the A that exists twice."
+        },
+        {
+            "start": 209.0,
+            "end": 212.0,
+            "text": " So we will replace A with A2."
+        },
+        {
+            "start": 212.0,
+            "end": 215.0,
+            "text": " Then our next character will be equal to B."
+        },
+        {
+            "start": 215.0,
+            "end": 217.0,
+            "text": " So we will count B again."
+        },
+        {
+            "start": 217.0,
+            "end": 219.0,
+            "text": " Here B is the one that will be equal to count 1."
+        },
+        {
+            "start": 219.0,
+            "end": 222.0,
+            "text": " Then we will go to the next index, here B is the count 2."
+        },
+        {
+            "start": 222.0,
+            "end": 226.0,
+            "text": " Then we will go to the next index, here our character will change."
+        },
+        {
+            "start": 226.0,
+            "end": 229.0,
+            "text": " So we know that our next character B was the count that was"
+        },
+        {
+            "start": 229.0,
+            "end": 231.0,
+            "text": " 2 that was left with the maximum amount."
+        },
+        {
+            "start": 231.0,
+            "end": 233.0,
+            "text": " So we will take the next one with the 2."
+        },
+        {
+            "start": 233.0,
+            "end": 237.0,
+            "text": " Then we will start counting from the next character which is going to be equal to C."
+        },
+        {
+            "start": 237.0,
+            "end": 241.0,
+            "text": " C is the count 1, we will start from the next index, this will be count 2."
+        },
+        {
+            "start": 241.0,
+            "end": 244.0,
+            "text": " Then we will go to the next index, this will be count 3."
+        },
+        {
+            "start": 244.0,
+            "end": 247.0,
+            "text": " Now we will go to the next index, so here our area is finished."
+        },
+        {
+            "start": 247.0,
+            "end": 251.0,
+            "text": " So we know that our latest character, Hisi, for that count is 3k equal."
+        },
+        {
+            "start": 251.0,
+            "end": 255.0,
+            "text": " So we are going to replace the original characters with C3."
+        },
+        {
+            "start": 255.0,
+            "end": 258.0,
+            "text": " Now the first thing is that we will count our continuous characters."
+        },
+        {
+            "start": 258.0,
+            "end": 262.0,
+            "text": " The second thing will happen to us that how we can replace the continuous characters."
+        },
+        {
+            "start": 262.0,
+            "end": 267.0,
+            "text": " So first we will try to write our first part for the first part."
+        },
+        {
+            "start": 267.0,
+            "end": 275.0,
+            "text": " We know that we have no other string, so we will start counting our index."
+        },
+        {
+            "start": 275.0,
+            "end": 280.0,
+            "text": " So basically we can put a loop for integer i equal 0."
+        },
+        {
+            "start": 280.0,
+            "end": 283.0,
+            "text": " i less than n i plus plus."
+        },
+        {
+            "start": 283.0,
+            "end": 289.0,
+            "text": " Every time whatever our current character is, let us suppose we have stored in the CH."
+        },
+        {
+            "start": 289.0,
+            "end": 295.0,
+            "text": " So in CH our character, the index is here and we can take our count variable,"
+        },
+        {
+            "start": 295.0,
+            "end": 298.0,
+            "text": " which will count the number of occurrences of the same character."
+        },
+        {
+            "start": 298.0,
+            "end": 301.0,
+            "text": " Now if we want to count the same character of the same loop,"
+        },
+        {
+            "start": 301.0,
+            "end": 307.0,
+            "text": " then we can put one more loop in this loop until our current character is in the string."
+        },
+        {
+            "start": 307.0,
+            "end": 312.0,
+            "text": " For example, if our current character is A, then the value of CH is equal to A."
+        },
+        {
+            "start": 312.0,
+            "end": 314.0,
+            "text": " A is the equal of count 0."
+        },
+        {
+            "start": 314.0,
+            "end": 319.0,
+            "text": " So what we will do is, we will go to the index of our string and we will go to the index of A."
+        },
+        {
+            "start": 319.0,
+            "end": 325.0,
+            "text": " So until our string is finished, or until we are getting the same character which is equal to A."
+        },
+        {
+            "start": 325.0,
+            "end": 330.0,
+            "text": " So until we get A, we simply have to replace our i and we have to replace our count."
+        },
+        {
+            "start": 330.0,
+            "end": 333.0,
+            "text": " So here we can put a y loop here."
+        },
+        {
+            "start": 333.0,
+            "end": 339.0,
+            "text": " Until our i is less than n and until our next character is at index i,"
+        },
+        {
+            "start": 339.0,
+            "end": 341.0,
+            "text": " that is equal to the CH."
+        },
+        {
+            "start": 341.0,
+            "end": 345.0,
+            "text": " So if CH is equal to A, then until our next index is A i,"
+        },
+        {
+            "start": 345.0,
+            "end": 347.0,
+            "text": " then we have to replace our count."
+        },
+        {
+            "start": 347.0,
+            "end": 351.0,
+            "text": " So here we can do the same in this y loop as we can."
+        },
+        {
+            "start": 351.0,
+            "end": 352.0,
+            "text": " Plus plus."
+        },
+        {
+            "start": 352.0,
+            "end": 357.0,
+            "text": " Along with that, we want to increase our index, so we can also replace our i."
+        },
+        {
+            "start": 357.0,
+            "end": 361.0,
+            "text": " So until we get the same loop, we will not reverse the string."
+        },
+        {
+            "start": 361.0,
+            "end": 365.0,
+            "text": " Or until we get the same character as we are going to replace our same character,"
+        },
+        {
+            "start": 365.0,
+            "end": 367.0,
+            "text": " we will not get the same loop."
+        },
+        {
+            "start": 367.0,
+            "end": 371.0,
+            "text": " So in this way, we can check our continuous set of characters for their count."
+        },
+        {
+            "start": 371.0,
+            "end": 375.0,
+            "text": " So we will start with this index 0."
+        },
+        {
+            "start": 375.0,
+            "end": 378.0,
+            "text": " Here our CH value is equal to A."
+        },
+        {
+            "start": 378.0,
+            "end": 380.0,
+            "text": " Now our count value is equal to 0."
+        },
+        {
+            "start": 380.0,
+            "end": 386.0,
+            "text": " Then our loop will go to the same value as we are going to see the current which is equal to A."
+        },
+        {
+            "start": 386.0,
+            "end": 388.0,
+            "text": " This is the equal of CH."
+        },
+        {
+            "start": 388.0,
+            "end": 394.0,
+            "text": " Yes this is equal to CH, so we will update our count and then update our index as well."
+        },
+        {
+            "start": 394.0,
+            "end": 398.0,
+            "text": " Now we will check the next character which is equal to this character."
+        },
+        {
+            "start": 398.0,
+            "end": 402.0,
+            "text": " So we will update our count from here, and also update our index."
+        },
+        {
+            "start": 402.0,
+            "end": 405.0,
+            "text": " Now our index is 2 and we are at the same character B."
+        },
+        {
+            "start": 405.0,
+            "end": 407.0,
+            "text": " B is definitely not equal to A."
+        },
+        {
+            "start": 407.0,
+            "end": 412.0,
+            "text": " So here our loop will stop and now we have our count value which is equal to 2."
+        },
+        {
+            "start": 412.0,
+            "end": 414.0,
+            "text": " Now next is for us."
+        },
+        {
+            "start": 414.0,
+            "end": 420.0,
+            "text": " So this is the rule of our question that if our count is equal to 1,"
+        },
+        {
+            "start": 420.0,
+            "end": 426.0,
+            "text": " then we have to replace CH in our final string."
+        },
+        {
+            "start": 426.0,
+            "end": 431.0,
+            "text": " But if the count is greater than 1, then our character will come first."
+        },
+        {
+            "start": 431.0,
+            "end": 438.0,
+            "text": " Then we have to convert our count to a character and add our original character in it."
+        },
+        {
+            "start": 439.0,
+            "end": 444.0,
+            "text": " For example, if our character is now like this, then in the final string,"
+        },
+        {
+            "start": 444.0,
+            "end": 447.0,
+            "text": " we should have A in the first string, then we should have 2 in the second string."
+        },
+        {
+            "start": 447.0,
+            "end": 452.0,
+            "text": " So the 2 is the count of the string in the form of the character."
+        },
+        {
+            "start": 452.0,
+            "end": 455.0,
+            "text": " Then we should have B in the second string, then we should get another 2."
+        },
+        {
+            "start": 455.0,
+            "end": 458.0,
+            "text": " Then we should have C in the second string, then we should get a 3."
+        },
+        {
+            "start": 458.0,
+            "end": 462.0,
+            "text": " So in this way we should have our count, then we have to consider A2 here."
+        },
+        {
+            "start": 462.0,
+            "end": 465.0,
+            "text": " We know that our current character is A in the second string."
+        },
+        {
+            "start": 465.0,
+            "end": 467.0,
+            "text": " Now where do we start from?"
+        },
+        {
+            "start": 467.0,
+            "end": 470.0,
+            "text": " We want to start from this index."
+        },
+        {
+            "start": 470.0,
+            "end": 476.0,
+            "text": " This A will replace us with the original character and this A will replace us with 2."
+        },
+        {
+            "start": 476.0,
+            "end": 479.0,
+            "text": " Then we will get the changes in our original character area."
+        },
+        {
+            "start": 479.0,
+            "end": 483.0,
+            "text": " So we want to change the area in which we want to track the changes."
+        },
+        {
+            "start": 483.0,
+            "end": 486.0,
+            "text": " We want to make another index for it to track."
+        },
+        {
+            "start": 486.0,
+            "end": 492.0,
+            "text": " Because our index is here, we will keep updating every character's count to check."
+        },
+        {
+            "start": 492.0,
+            "end": 494.0,
+            "text": " But where do we need to change?"
+        },
+        {
+            "start": 494.0,
+            "end": 496.0,
+            "text": " We will need a separate index."
+        },
+        {
+            "start": 496.0,
+            "end": 499.0,
+            "text": " So for separate index, we can take another variable,"
+        },
+        {
+            "start": 499.0,
+            "end": 502.0,
+            "text": " which we can take in the form of the form of the character."
+        },
+        {
+            "start": 502.0,
+            "end": 506.0,
+            "text": " We will start with the index, we will need to change the first one here."
+        },
+        {
+            "start": 506.0,
+            "end": 508.0,
+            "text": " We should have the next one here."
+        },
+        {
+            "start": 508.0,
+            "end": 512.0,
+            "text": " So accordingly, our count is 1 or greater than 1."
+        },
+        {
+            "start": 512.0,
+            "end": 514.0,
+            "text": " We will do our changes."
+        },
+        {
+            "start": 514.0,
+            "end": 516.0,
+            "text": " Let us bring this here."
+        },
+        {
+            "start": 516.0,
+            "end": 519.0,
+            "text": " We will know that if our count value is 1."
+        },
+        {
+            "start": 519.0,
+            "end": 527.0,
+            "text": " In this case, we simply have to go into the character area and assign the value of the CH."
+        },
+        {
+            "start": 527.0,
+            "end": 532.0,
+            "text": " And after assigning the value of the CH, we will do it in the index plus plus."
+        },
+        {
+            "start": 532.0,
+            "end": 534.0,
+            "text": " So this is the first case."
+        },
+        {
+            "start": 534.0,
+            "end": 538.0,
+            "text": " This case A will be our case B."
+        },
+        {
+            "start": 538.0,
+            "end": 541.0,
+            "text": " Now we have to bring the character in the case B."
+        },
+        {
+            "start": 541.0,
+            "end": 544.0,
+            "text": " And then we have to store the count as the form of a character."
+        },
+        {
+            "start": 544.0,
+            "end": 546.0,
+            "text": " Let us minimize this a bit."
+        },
+        {
+            "start": 546.0,
+            "end": 548.0,
+            "text": " So the case B is our else value."
+        },
+        {
+            "start": 548.0,
+            "end": 551.0,
+            "text": " When we have not got the value of the count, we will definitely get 1."
+        },
+        {
+            "start": 551.0,
+            "end": 554.0,
+            "text": " If we have started the count, we have got a character."
+        },
+        {
+            "start": 554.0,
+            "end": 556.0,
+            "text": " So the minimum value of the count is 1."
+        },
+        {
+            "start": 556.0,
+            "end": 565.0,
+            "text": " So in this case, the first thing we will do is that we will assign the characters at index."
+        },
+        {
+            "start": 565.0,
+            "end": 567.0,
+            "text": " And then the integer count."
+        },
+        {
+            "start": 567.0,
+            "end": 569.0,
+            "text": " We have to convert the characters into the characters."
+        },
+        {
+            "start": 569.0,
+            "end": 572.0,
+            "text": " Now to convert the integer into the character,"
+        },
+        {
+            "start": 572.0,
+            "end": 577.0,
+            "text": " there is a simple trick that we use, which we can use in multiple questions."
+        },
+        {
+            "start": 577.0,
+            "end": 580.0,
+            "text": " And that is that if we have any integer value,"
+        },
+        {
+            "start": 580.0,
+            "end": 583.0,
+            "text": " let us suppose we have an integer count for 12."
+        },
+        {
+            "start": 583.0,
+            "end": 586.0,
+            "text": " For example, we have taken 12 and this integer value."
+        },
+        {
+            "start": 586.0,
+            "end": 589.0,
+            "text": " Because we don't need to have a single digit in our count."
+        },
+        {
+            "start": 589.0,
+            "end": 591.0,
+            "text": " If there is a 2 here, we can use this 20."
+        },
+        {
+            "start": 591.0,
+            "end": 594.0,
+            "text": " So we will store the two characters as separate."
+        },
+        {
+            "start": 594.0,
+            "end": 596.0,
+            "text": " We will store the two characters as separate."
+        },
+        {
+            "start": 596.0,
+            "end": 599.0,
+            "text": " So if we take 12's example, then what we will do first is,"
+        },
+        {
+            "start": 599.0,
+            "end": 604.0,
+            "text": " we will convert this 12 to a string called 1,2."
+        },
+        {
+            "start": 604.0,
+            "end": 609.0,
+            "text": " And what we will do to do that is, there is a special function in C++ called 2 string,"
+        },
+        {
+            "start": 609.0,
+            "end": 612.0,
+            "text": " which we pass the integer variable into."
+        },
+        {
+            "start": 612.0,
+            "end": 615.0,
+            "text": " So we convert the integer into the string."
+        },
+        {
+            "start": 615.0,
+            "end": 618.0,
+            "text": " And this function is to remember this because sometimes,"
+        },
+        {
+            "start": 618.0,
+            "end": 620.0,
+            "text": " we get questions from the interview,"
+        },
+        {
+            "start": 620.0,
+            "end": 623.0,
+            "text": " which sometimes we need to convert an integer to a string."
+        },
+        {
+            "start": 623.0,
+            "end": 625.0,
+            "text": " And that is an important step."
+        },
+        {
+            "start": 625.0,
+            "end": 628.0,
+            "text": " But if we don't remember, then we are not able to solve the problem properly."
+        },
+        {
+            "start": 628.0,
+            "end": 631.0,
+            "text": " So this is an important function which we can remember."
+        },
+        {
+            "start": 631.0,
+            "end": 634.0,
+            "text": " Which we convert to a string in our integer."
+        },
+        {
+            "start": 634.0,
+            "end": 636.0,
+            "text": " Now because this string is converted into,"
+        },
+        {
+            "start": 636.0,
+            "end": 638.0,
+            "text": " then we can remove individual characters."
+        },
+        {
+            "start": 638.0,
+            "end": 643.0,
+            "text": " We want to remove individual characters for each loop."
+        },
+        {
+            "start": 643.0,
+            "end": 646.0,
+            "text": " Let's call it digit in my string."
+        },
+        {
+            "start": 646.0,
+            "end": 648.0,
+            "text": " Or we can also get a string STR."
+        },
+        {
+            "start": 648.0,
+            "end": 651.0,
+            "text": " Now we have individual digits in our string."
+        },
+        {
+            "start": 651.0,
+            "end": 654.0,
+            "text": " Now if we want individual, then we can perform any operation."
+        },
+        {
+            "start": 654.0,
+            "end": 657.0,
+            "text": " First, we can get one value in digit."
+        },
+        {
+            "start": 657.0,
+            "end": 659.0,
+            "text": " Then we can get two values in digit."
+        },
+        {
+            "start": 659.0,
+            "end": 664.0,
+            "text": " Now we can go to individual digits and store our original character area."
+        },
+        {
+            "start": 664.0,
+            "end": 667.0,
+            "text": " To track this, we are using this index variable."
+        },
+        {
+            "start": 667.0,
+            "end": 670.0,
+            "text": " So basically, first of all, we are going to create a string STR."
+        },
+        {
+            "start": 670.0,
+            "end": 673.0,
+            "text": " We will convert the count into a string."
+        },
+        {
+            "start": 673.0,
+            "end": 676.0,
+            "text": " So we will use two string functions."
+        },
+        {
+            "start": 676.0,
+            "end": 679.0,
+            "text": " And here we are going to pass our count."
+        },
+        {
+            "start": 679.0,
+            "end": 683.0,
+            "text": " Then we can get a four-leach loop in digit."
+        },
+        {
+            "start": 683.0,
+            "end": 684.0,
+            "text": " In my string."
+        },
+        {
+            "start": 684.0,
+            "end": 688.0,
+            "text": " And every time, as we stored our character on index variable,"
+        },
+        {
+            "start": 688.0,
+            "end": 692.0,
+            "text": " we will store our original index variable on our digit."
+        },
+        {
+            "start": 692.0,
+            "end": 695.0,
+            "text": " So here we are going to use the same logic."
+        },
+        {
+            "start": 695.0,
+            "end": 701.0,
+            "text": " We are going to store the individual digit in our index plus plus."
+        },
+        {
+            "start": 701.0,
+            "end": 705.0,
+            "text": " Now after this whole logic, our character area will be A2."
+        },
+        {
+            "start": 705.0,
+            "end": 709.0,
+            "text": " But if we look at our eye, then we are pointing our eye B."
+        },
+        {
+            "start": 709.0,
+            "end": 712.0,
+            "text": " And we are doing a eye plus plus here in loop."
+        },
+        {
+            "start": 712.0,
+            "end": 717.0,
+            "text": " So we can remove this eye plus plus because we already have our index on the index."
+        },
+        {
+            "start": 717.0,
+            "end": 721.0,
+            "text": " We have to start counting our character from where we are going to start."
+        },
+        {
+            "start": 721.0,
+            "end": 724.0,
+            "text": " Or we can give the eye minus minus here before the eye plus plus."
+        },
+        {
+            "start": 724.0,
+            "end": 727.0,
+            "text": " So that this plus plus and this minus minus are going to be counted."
+        },
+        {
+            "start": 727.0,
+            "end": 729.0,
+            "text": " Both of us can do anything."
+        },
+        {
+            "start": 729.0,
+            "end": 732.0,
+            "text": " If we don't want to write this, we can remove this eye plus plus."
+        },
+        {
+            "start": 732.0,
+            "end": 734.0,
+            "text": " Otherwise, we can give an additional eye minus minus."
+        },
+        {
+            "start": 734.0,
+            "end": 738.0,
+            "text": " So that we can go to the previous index and return this eye plus plus."
+        },
+        {
+            "start": 738.0,
+            "end": 741.0,
+            "text": " And next time, we will start counting B."
+        },
+        {
+            "start": 741.0,
+            "end": 743.0,
+            "text": " So this is our main overall logic."
+        },
+        {
+            "start": 743.0,
+            "end": 746.0,
+            "text": " Which we are going to compress our string from which we will see our logic."
+        },
+        {
+            "start": 746.0,
+            "end": 749.0,
+            "text": " Once we see this logic, we will see the entire dry run."
+        },
+        {
+            "start": 749.0,
+            "end": 753.0,
+            "text": " Let us create our character area within the dry run."
+        },
+        {
+            "start": 753.0,
+            "end": 756.0,
+            "text": " Our character area is shown like this."
+        },
+        {
+            "start": 756.0,
+            "end": 757.0,
+            "text": " This is our index variable."
+        },
+        {
+            "start": 757.0,
+            "end": 760.0,
+            "text": " Which is currently starting from the 0th index."
+        },
+        {
+            "start": 760.0,
+            "end": 764.0,
+            "text": " Along with that, we have an index i variable which is going to start from here."
+        },
+        {
+            "start": 764.0,
+            "end": 768.0,
+            "text": " Along with that, we take our character CH and take our count variable."
+        },
+        {
+            "start": 769.0,
+            "end": 771.0,
+            "text": " We have started the value of the count with zero."
+        },
+        {
+            "start": 771.0,
+            "end": 774.0,
+            "text": " In the beginning, our CH will be the character store."
+        },
+        {
+            "start": 774.0,
+            "end": 776.0,
+            "text": " That is, the character will be A.K."
+        },
+        {
+            "start": 776.0,
+            "end": 779.0,
+            "text": " We will start our count already."
+        },
+        {
+            "start": 779.0,
+            "end": 781.0,
+            "text": " And then we will start the count plus plus."
+        },
+        {
+            "start": 781.0,
+            "end": 783.0,
+            "text": " Count plus plus, okay."
+        },
+        {
+            "start": 783.0,
+            "end": 784.0,
+            "text": " We will start the start."
+        },
+        {
+            "start": 784.0,
+            "end": 786.0,
+            "text": " We will update our index."
+        },
+        {
+            "start": 786.0,
+            "end": 787.0,
+            "text": " We will come here."
+        },
+        {
+            "start": 787.0,
+            "end": 789.0,
+            "text": " After that, A is equal to A."
+        },
+        {
+            "start": 789.0,
+            "end": 791.0,
+            "text": " So the count will be updated from the second."
+        },
+        {
+            "start": 791.0,
+            "end": 793.0,
+            "text": " We will update our index."
+        },
+        {
+            "start": 793.0,
+            "end": 795.0,
+            "text": " This time, B is equal to A."
+        },
+        {
+            "start": 795.0,
+            "end": 797.0,
+            "text": " That means, we have found A's total count."
+        },
+        {
+            "start": 797.0,
+            "end": 798.0,
+            "text": " That is 2."
+        },
+        {
+            "start": 798.0,
+            "end": 799.0,
+            "text": " That means, it is equal to 1."
+        },
+        {
+            "start": 799.0,
+            "end": 800.0,
+            "text": " So, the case of L is equal to 1."
+        },
+        {
+            "start": 800.0,
+            "end": 803.0,
+            "text": " So, we will start the index and then we will store the character."
+        },
+        {
+            "start": 803.0,
+            "end": 806.0,
+            "text": " So, here already A is equal to index."
+        },
+        {
+            "start": 806.0,
+            "end": 811.0,
+            "text": " That means, we will replace this A to the previous A."
+        },
+        {
+            "start": 811.0,
+            "end": 813.0,
+            "text": " With the new A value."
+        },
+        {
+            "start": 813.0,
+            "end": 816.0,
+            "text": " And then we will convert this count to 2 into string 2."
+        },
+        {
+            "start": 816.0,
+            "end": 819.0,
+            "text": " And then we will store the next index in the next digit."
+        },
+        {
+            "start": 819.0,
+            "end": 822.0,
+            "text": " So, we will change the index every time and then we will do plus."
+        },
+        {
+            "start": 822.0,
+            "end": 825.0,
+            "text": " Next index, we will store the next value to our 2."
+        },
+        {
+            "start": 825.0,
+            "end": 830.0,
+            "text": " So, in the original string, we have replaced A's with A to the next time."
+        },
+        {
+            "start": 830.0,
+            "end": 834.0,
+            "text": " For the next time, we will do I plus to counter the I plus."
+        },
+        {
+            "start": 834.0,
+            "end": 836.0,
+            "text": " So, we will take the value of I."
+        },
+        {
+            "start": 836.0,
+            "end": 838.0,
+            "text": " Then, from the second, I will go and plus."
+        },
+        {
+            "start": 838.0,
+            "end": 840.0,
+            "text": " So, I will get 1 value."
+        },
+        {
+            "start": 840.0,
+            "end": 843.0,
+            "text": " Finally, we will come to the next character."
+        },
+        {
+            "start": 843.0,
+            "end": 844.0,
+            "text": " Which is equal to B."
+        },
+        {
+            "start": 844.0,
+            "end": 846.0,
+            "text": " So, in the next time, the next character will be the value of B."
+        },
+        {
+            "start": 846.0,
+            "end": 848.0,
+            "text": " And we will start the count from the second."
+        },
+        {
+            "start": 848.0,
+            "end": 851.0,
+            "text": " Because, we will start with the count from the second."
+        },
+        {
+            "start": 851.0,
+            "end": 853.0,
+            "text": " We will start the count from the second."
+        },
+        {
+            "start": 853.0,
+            "end": 855.0,
+            "text": " Now, we will take the B count."
+        },
+        {
+            "start": 855.0,
+            "end": 857.0,
+            "text": " So, this is going to be equal to 1."
+        },
+        {
+            "start": 857.0,
+            "end": 859.0,
+            "text": " We will update the index."
+        },
+        {
+            "start": 859.0,
+            "end": 861.0,
+            "text": " So, this is going to be equal to 2."
+        },
+        {
+            "start": 861.0,
+            "end": 863.0,
+            "text": " And, in fact, we will store this 2."
+        },
+        {
+            "start": 863.0,
+            "end": 865.0,
+            "text": " And, the index value will be in the last."
+        },
+        {
+            "start": 865.0,
+            "end": 867.0,
+            "text": " We will point this index here."
+        },
+        {
+            "start": 867.0,
+            "end": 870.0,
+            "text": " Because, after storing each time, we will automatically do plus."
+        },
+        {
+            "start": 870.0,
+            "end": 872.0,
+            "text": " Then, from the second, we will update the I."
+        },
+        {
+            "start": 872.0,
+            "end": 874.0,
+            "text": " We will point the I's with A."
+        },
+        {
+            "start": 874.0,
+            "end": 877.0,
+            "text": " So, we will find out that we have to store the B with a count of 2."
+        },
+        {
+            "start": 877.0,
+            "end": 880.0,
+            "text": " So, from the second, we will replace the index value here."
+        },
+        {
+            "start": 880.0,
+            "end": 882.0,
+            "text": " And, from this, we will replace the B index."
+        },
+        {
+            "start": 882.0,
+            "end": 884.0,
+            "text": " We will add the count here."
+        },
+        {
+            "start": 884.0,
+            "end": 886.0,
+            "text": " Which is going to be equal to 2."
+        },
+        {
+            "start": 886.0,
+            "end": 888.0,
+            "text": " We will add the index."
+        },
+        {
+            "start": 888.0,
+            "end": 891.0,
+            "text": " This time, we will make the I by I by the I, minus, minus and plus, plus."
+        },
+        {
+            "start": 891.0,
+            "end": 893.0,
+            "text": " So, this time, the new character will be C."
+        },
+        {
+            "start": 893.0,
+            "end": 895.0,
+            "text": " So, we will start with C."
+        },
+        {
+            "start": 895.0,
+            "end": 897.0,
+            "text": " And, we will start with the count with 0."
+        },
+        {
+            "start": 897.0,
+            "end": 900.0,
+            "text": " If we match with C, we will be equal to 1."
+        },
+        {
+            "start": 900.0,
+            "end": 903.0,
+            "text": " If we will add I, we will add 2 again."
+        },
+        {
+            "start": 903.0,
+            "end": 905.0,
+            "text": " If we will add I, we will add plus."
+        },
+        {
+            "start": 905.0,
+            "end": 908.0,
+            "text": " So, this time, the count will be equal to 3."
+        },
+        {
+            "start": 908.0,
+            "end": 914.0,
+            "text": " تو our condition reach will be, i.e. less than n condition breach will be breached and we will go out of this loop."
+        },
+        {
+            "start": 914.0,
+            "end": 919.0,
+            "text": " We know that count is not equal to 1, count is greater than 1, so our else's case will go."
+        },
+        {
+            "start": 919.0,
+            "end": 926.0,
+            "text": " Here we will replace our index value with R character which is also equal to c, we will plus the index,"
+        },
+        {
+            "start": 926.0,
+            "end": 931.0,
+            "text": " then we will store our count which is equal to 3 and our index will finally be here."
+        },
+        {
+            "start": 931.0,
+            "end": 937.0,
+            "text": " So we are replacing our original string with our compressed characters."
+        },
+        {
+            "start": 937.0,
+            "end": 940.0,
+            "text": " Now we have to replace the last one which is the only one we want to replace."
+        },
+        {
+            "start": 940.0,
+            "end": 944.0,
+            "text": " We already know that after compressing our valid string, we can reduce the size of the value."
+        },
+        {
+            "start": 944.0,
+            "end": 950.0,
+            "text": " So we want this vector to be resized, so we can use a function called resize."
+        },
+        {
+            "start": 950.0,
+            "end": 954.0,
+            "text": " So our vector's name is character, so we can use the resize function."
+        },
+        {
+            "start": 954.0,
+            "end": 957.0,
+            "text": " And now how much is our new string length?"
+        },
+        {
+            "start": 957.0,
+            "end": 960.0,
+            "text": " The new string length is simply equal to this index value."
+        },
+        {
+            "start": 960.0,
+            "end": 966.0,
+            "text": " Because the index value is tracking, the index value always works in the new characters in the old string."
+        },
+        {
+            "start": 966.0,
+            "end": 971.0,
+            "text": " So the new string length, the size of the new string is tracking the index value."
+        },
+        {
+            "start": 971.0,
+            "end": 973.0,
+            "text": " Now what is the index value?"
+        },
+        {
+            "start": 973.0,
+            "end": 978.0,
+            "text": " This is equal to 0, 1, 2, 3, 4, 5 and 6 and how much is our new string length?"
+        },
+        {
+            "start": 978.0,
+            "end": 980.0,
+            "text": " This is also equal to 6."
+        },
+        {
+            "start": 980.0,
+            "end": 982.0,
+            "text": " So we can use a function called resize to value 6."
+        },
+        {
+            "start": 982.0,
+            "end": 983.0,
+            "text": " So what will happen?"
+        },
+        {
+            "start": 983.0,
+            "end": 989.0,
+            "text": " This index will be reduced from here and our original character area will be in this character area."
+        },
+        {
+            "start": 989.0,
+            "end": 992.0,
+            "text": " So we have to return the new string length."
+        },
+        {
+            "start": 992.0,
+            "end": 997.0,
+            "text": " So we can return the index in this length or the new character area's size will be in return."
+        },
+        {
+            "start": 997.0,
+            "end": 1003.0,
+            "text": " Simply if we choose to return the index value, that is also fine, so this will be our final answer."
+        },
+        {
+            "start": 1003.0,
+            "end": 1006.0,
+            "text": " So in this way we solve our problem of string compression."
+        },
+        {
+            "start": 1006.0,
+            "end": 1008.0,
+            "text": " Once we write this code quickly."
+        },
+        {
+            "start": 1008.0,
+            "end": 1011.0,
+            "text": " In the code we have to complete this compress function."
+        },
+        {
+            "start": 1011.0,
+            "end": 1015.0,
+            "text": " So first of all we take a index value, that is going to start from 0."
+        },
+        {
+            "start": 1015.0,
+            "end": 1020.0,
+            "text": " We take a n with it, which we can calculate the size of the character."
+        },
+        {
+            "start": 1020.0,
+            "end": 1025.0,
+            "text": " We can run our loop until i is 0, i is less than n i plus plus."
+        },
+        {
+            "start": 1025.0,
+            "end": 1030.0,
+            "text": " Every time we want to do something, first we have to take a character, which we will initialize,"
+        },
+        {
+            "start": 1030.0,
+            "end": 1035.0,
+            "text": " the number of i, and we will initialize the count with it."
+        },
+        {
+            "start": 1035.0,
+            "end": 1044.0,
+            "text": " Then we will calculate the character's count, so until i is less than n and until our number of i is equal to my current character."
+        },
+        {
+            "start": 1044.0,
+            "end": 1047.0,
+            "text": " We have to count the plus plus, and i also have to do it."
+        },
+        {
+            "start": 1047.0,
+            "end": 1049.0,
+            "text": " Plus plus."
+        },
+        {
+            "start": 1049.0,
+            "end": 1053.0,
+            "text": " As we have taken out the loop, first of all we will check that our count is equal to 1."
+        },
+        {
+            "start": 1053.0,
+            "end": 1059.0,
+            "text": " If the count is equal to 1, then in that we have to do a count store, not just a character store."
+        },
+        {
+            "start": 1059.0,
+            "end": 1065.0,
+            "text": " In the same case, we have to store the first character, and then we have to store it."
+        },
+        {
+            "start": 1065.0,
+            "end": 1069.0,
+            "text": " So to store the count, we are going to create a string STR, which is,"
+        },
+        {
+            "start": 1069.0,
+            "end": 1073.0,
+            "text": " we will convert our integer count into string."
+        },
+        {
+            "start": 1074.0,
+            "end": 1082.0,
+            "text": " For each individual digit, we will convert our string STR into our individual digit,"
+        },
+        {
+            "start": 1082.0,
+            "end": 1088.0,
+            "text": " and we will update our individual digit, and then we will store our digit."
+        },
+        {
+            "start": 1088.0,
+            "end": 1091.0,
+            "text": " So in this way we have stored our character plus digit."
+        },
+        {
+            "start": 1091.0,
+            "end": 1097.0,
+            "text": " In the last one, we have to count this plus plus, i am just going to write an i minus minus."
+        },
+        {
+            "start": 1097.0,
+            "end": 1101.0,
+            "text": " And in the last string, we have to resize all my characters,"
+        },
+        {
+            "start": 1101.0,
+            "end": 1105.0,
+            "text": " and then we will resize to this index value."
+        },
+        {
+            "start": 1105.0,
+            "end": 1110.0,
+            "text": " And in the last one, we can return our index value."
+        },
+        {
+            "start": 1110.0,
+            "end": 1114.0,
+            "text": " Let's run this once and let us submit it."
+        },
+        {
+            "start": 1114.0,
+            "end": 1117.0,
+            "text": " So this is how we can solve our string compression problem."
+        },
+        {
+            "start": 1117.0,
+            "end": 1122.0,
+            "text": " Now if we talk about time complexity, then we will notice that even the fall loop is going in here,"
+        },
+        {
+            "start": 1122.0,
+            "end": 1124.0,
+            "text": " and our while loop is going in here."
+        },
+        {
+            "start": 1124.0,
+            "end": 1130.0,
+            "text": " So this time complexity is not n squared, because both the loops of both are updating each single iterator."
+        },
+        {
+            "start": 1130.0,
+            "end": 1134.0,
+            "text": " This fall loop is updating i, and this while loop is also updating i."
+        },
+        {
+            "start": 1134.0,
+            "end": 1140.0,
+            "text": " So every time we control our loops, we have a particular string on it."
+        },
+        {
+            "start": 1140.0,
+            "end": 1145.0,
+            "text": " If we are doing this area example, then we are doing this every time we traverse our character."
+        },
+        {
+            "start": 1145.0,
+            "end": 1149.0,
+            "text": " And that is why the time complexity is going to be equal to big off n,"
+        },
+        {
+            "start": 1149.0,
+            "end": 1152.0,
+            "text": " i.e. linear time complexity, and we are solving our questions."
+        },
+        {
+            "start": 1152.0,
+            "end": 1157.0,
+            "text": " By hope that this string has come to an important question, if we complete this lecture successfully,"
+        },
+        {
+            "start": 1157.0,
+            "end": 1160.0,
+            "text": " then we can mark our attendance down in the comments."
+        },
+        {
+            "start": 1160.0,
+            "end": 1164.0,
+            "text": " And also share your progress with me on twitter, which will be in the description box."
+        },
+        {
+            "start": 1164.0,
+            "end": 1168.0,
+            "text": " And in the next lecture, we will learn and keep exploring."
+        }
+    ]
+}

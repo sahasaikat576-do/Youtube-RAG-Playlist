@@ -1,0 +1,3228 @@
+{
+    "video_id": "lqY8TE0P1S8",
+    "title": "Strongly Connected Components - Kosaraju's Algorithm | Graphs",
+    "language": "hi",
+    "text": " Hi everyone, I am Delkham to the complete DSC series and today we are going to learn about strongly connected components in graphs using Kosa Raju's algorithm. Now if we want to question some of the DSC's, then we will get the help of this playlist. Also, there is a link for a company-wise DSC sheet in the description box. So let's start with the concept. First of all, let's talk about exactly what we mean by strongly connected components. After that we will talk about the algorithm. Basically, the concept of strongly connected components is in our directed graphs. We will divide a directed graph into strong connected components. And we will divide a strong connected component into the same layer. We can reach all the other vertexes. For example, if we take this graph, let's look at this component from this graph. Here, in this part, if we start from zero, then from zero to zero, we can reach every node itself. From zero to two, we can reach both. And from zero to this path, we can reach both. Basically, from zero to all nodes, we can reach all the nodes. Similarly, if we talk about one, we can reach both and one. We can talk about two from two to one, and we can reach both from zero to zero. In this particular component, we can reach both nodes from each node. It is reachable. And that is why this particular group is called a strongly connected component. In our graph, one of our strongly connected components is similarly, this is also a strongly connected component. It means that the single node is also a strongly connected component. Because only one node in this group can reach the same node. Similarly, here, this is our third strongly connected components. So, if we combine all the strong connected components of this particular graph, then we will have zero, one and two, the other strong connected components will be three, and the next strong connected component will be four. So, in this way, we have a problem with which we have a graph, which is going to be a directed graph. We want to find what are the strong connected components in a particular graph. Now, here, one can think that if we can reach this node from zero, then we can reach three parts of the group. Three parts of the group is not the first one, because it is possible to reach three to three. But if we take this group of three parts, we will reach three to zero, or two to reach two, or one to one. So, it is necessary that we can reach the same node from the group, which we can reach two other pairs of nodes. This is the concept of strongly connected components in graph. Now, how do we solve the strong connected components in graph? So, we have a special algorithm, which is called Kosa Raju Zilgordo. Now, to understand Kosa Raju Zilgordo, let's take an example of these two graphs. This graph has already been created, and this is our strong connected component, and this is the one. So, this number of SEC is equal to three. Similarly, if we look at this graph, then we have two strong connected components in this graph. This is first SEC, this is second SEC. Because if we look at this, if we look at this, there is a cycle that exists. The cycle will exist, so every node will be the second node. Without the cycle, the director of the director of the graph will not be possible. Similarly, if we look at this, then there is a cycle that exists in the director of the graph. So, whenever we find out SEC, we have to look for cycles inside the graph. And wherever we don't exist, we take individual nodes. So, here the cycle exists, this is individual node, this is individual node. Similarly, in this particular graph, this cycle exists, this is our cycle, so the number of strong connected components is equal to two in this graph. Now, how do we find out the strong connected component? Kosa Raju Zilgordo basically uses DFS, but this is not a direct DFS. Instead of direct DFS, we basically use a reverse DFS. Now, why don't we use direct DFS? Why do we use reverse DFS? Let's try to understand it once. Let's suppose we are looking at this particular graph. In this graph, if we perform the normal DFS, the normal DFS code is called, the normal DFS is basically what do we do? If we have a DFS code, then we have a current node inside the DFS. Along with that, we have a visited Boolean area. First of all, we have to check the current within the DFS, which means we are visiting the current, and then we have to check all the neighbors for all the neighbors of current. We check all the neighbors, if the neighbor is not visited. If the neighbor is not visited, we will also call the neighbors for the neighbor. This will be our full loop, this will be our function block. And this is basically the overall core logic of DFS. Now, if we reverse the DFS inside the normal DFS, suppose we have started the graph from the zero, then we have to travel. If we see the neighbors of the zero, then the first neighbor is two. Then we have to travel to two. Then we will visit the two neighbors, then we will visit the one in the unvisited neighbors. We have also traveled to one of the neighbors of the one, which is already visited, so we do not visit it. We have to come here and do a backtrack, and we have to come back from two. We will visit the next neighbor, and then we will visit the three neighbors. We have to visit the next neighbor, and then we will visit the four neighbors. If the normal DFS is performed, then what happens? We end up visiting the entire graph. So, it means that if we perform the normal DFS, and we visit the same graph directly, then we cannot separate the connected components from the strongly connected components. We cannot independent it. So, this is why we need to modify the DFS's cushion to be able to track the strongly connected components. And this is why we perform reverse DFS. The reverse DFS basically means that we have a topological sorted order. Topological sorting has already been studied in the graph series. In fact, we have studied in detail. Topological sorting has solved multiple questions. So, my assumption is that this algorithm is considered above medium level algorithm in graphs. So, if we are studying this algorithm, then we already get a DFS of very good. We have tips on this. Along with that, we also get topological sorting. If we do not have topological sorting, then we can also do this in this particular lecture. Basically, today we are going to travel in reverse. That our topological order is going to be travelling within the graph. There are some variations in this, but we will talk about the exact steps. Now we are talking about a overview. Topological order means that we will start visiting the four neighbors. After visiting the four, there is no more component to visit. There is no more node connected. So, this is our one strong connected component. Next, we will visit the three. This is our second strong connected component. And we will visit the two. After that, we can start with two. We can start with one. We started with two. We visited the one. We have one in the same loop. We have one, and we have zero. And then, all the neighbors have already visited. So, this is why we have to reverse DFS. We have one strong connected component. And this is a component. So, that is why we are using a modified form of DFS in Kosa Raju-Gurdam. Now, for exactly reverse DFS, we will use the topological order. We will discuss about the logic in the next few days. First, let's talk in depth about what exactly is Kosa Raju-Gurdam? This is why we have three major steps inside the Gurdam. And these three steps are very easy. The first step is that, for all the nodes, we will store them in a stack in the topological sorted order. We already know the topological sorting. Let's look at the code for topological sorting. We already know that our DFS is a normal code. If we add one extra line in the normal code of DFS, then the topological sorting will be the code. And what is that extra line? That extra line is basically what we do in the DFS. We pass a extra stack. Let's suppose we have a stack S. And we push the stack in the last step. We push the current node in the last step. And this basically becomes the code for topological sorting. So, we don't have any topological sorting. It is a DFS version. If we implement the topological sorting on this particular graph, then let's perform the first step. In the first step of topological sorting, we are going to get a stack. And in this stack, we are going to store the elements. So, in the topological sorting, let's suppose we are starting with zero. We can start with whatever we do. We have started with zero. So, what do we do? First, we visit the topological sorting. We go to the end of the list node when all the nodes are visited. So, now that we have the unvisited nodes, We go to zero and visit the first two. Then we visit the first node, one node of the first node, that all the nodes are visited. So, we push the first node in the stack. Then, we will go back to the 2nd node, and then the 2 nodes that all the nodes are visited. اس کے بعد ہم 2 کو جاکہ stack keender push karding ke 2 سے vapas ayin ke 0 پر 0 ke abhi saare in ebus visited nye 0 سے جائیں گے ہم 3 پر 1 نیبر 4 4 4 4 4 4 4 4 4 4 3 3 3 3 0 0 4 4 4 4 4 4 4 4 4 4 4 4 4 steps ke taloge ke abhi hum thoda sa in dutavili samjenge par abhi palem steps per focus karrin transpose graph keenikah mthlebe hek ki hum ece same graph ke ek copy banaatayem let's create that copy to this ay hum re-size karr le te and let's create a copy graph copy graph keenikah mthlebe hek ki bu yehi same graph hoga uske under same vertices hoge to maripas vertices me we are going to have zero we are going to have one we are going to have two three and four bus difference yeh oga ki hum saare ke saare ece sko reverse kar de te transpose ke concept hum email math hek under podau ka hum metrix ke transpose nikalteti math ke under me actresses ka to transpose graph kem e similar saie concepta jaapar votas is saare same he bus ece is reverse hoge to ye ece if one se zero ke terafar aata to ye eva la ece zero se one ke terafa ga agar ye ece to se one ke terafa jaar aata to this is going to go from one to two ye eva la ece zero se to ke terafar aata تو یہ 2 سے 0 کی طرف ay ga similarly, یہ vala hb ہماری پاس reverse ho kar aaja e ga and یہ vala hb ہماری پاس reverse ho kar aaja e ga تو 2nd step, ہم نے komplیٹ کر دیا ہے which is creating this transpose graph اب ہاتھا ہے, ہمارے 3rd and final step 3rd final step, ہمیں dfs e kar na hai but dfs, ہمیں perform kar na hai according to this node order اور کان سے graph per perform kar na hai ہمیں s transpose graph per perform kar na hai and this is really really important and this is really really important and this logic will be in detail in the next video basically, when we perform this order on this graph, how to perform dfs so let's see what is the reason first of all, we will pop up the 0 and start with 0 if we start with 0, then we will visit the 0 then the con-con neighbours 0 has 1 neighbour so we will visit 1 so we have visited 1 1 has con-neber 1 has 1 has 1 has 1 2 we have visited 2 now 2 has con-con neighbours 2 has 1 neighbour 0 which is already visited so we don't need to go ahead we will come back to track so this whole connected component is which we have traversed and in this way, we will complete 1 traversal, 1 traversal meaning 1 connected component is traversed then we will pop up 3 3 will pop up so we will visit 3 in the 2nd call now we will see 3 neighbours but that is already visited so we don't need to visit so this is our 2nd connected component then we will pop up the 4 and visit 4 so we have visited 4 and 4 has 1 neighbour which is already visited so we don't need to visit it so this is our 3rd connected component which is already visited then we will pop up 2 but 2 is already visited we will pop up 1 and this way we will pop up 2 and this way we will pop up 3 connected components and this is how we complete the 3rd step and we will work on these 3 steps and we will work on the 2nd now what is the logic behind having this topological sorted order and having this transpose graph so let's look at this particular graph if we look at this graph then we will see 3 connected components now whenever we have a strong connected component we will see that we have a basic idea we will also know that we will have a single node in the graph or whatever strong connected component we will see that we will have a cycle form which will be in every node in that particular group which will be possible if we perform the normal DFS in particular graph then we already saw that if we start from 0 then we will end up visiting the entire graph and we will not get any sense of the connection which we will not get so we need a way that we can visit the graph and track the connected components with each DFS call so we will have to reverse DFS whenever we are talking about the connected components let's imagine that all the connected components are a group that is one individual node let's suppose that we have a node A which is a CC and the second CC is a node B the third CC is a node C let's imagine this graph if I consider this individual node then can I say that my graph is going to become something like this this node A which will be a edge and then B will be a C so this graph will be able to and the strong connected component makes sense that when we are going to edge C because it is not possible to come back because it is possible that is the cycle that is formed then both the same connected components can be represented in the graph which is the same if this is CC and if we consider this as A then we will say that this is also a graph so when we visualize the individual nodes and write in the graph then we always have a directed A cycle graph which is the short term directed A cycle graph is also the old lectures that have been read directed A cycle graph that basically means that we have a directed graph which I will not use because if it was a cycle then this is a diagram we always have a create and we already read that whenever we want to order, we have to use proper sequence so we have to use topological sorting to use topological order so we have a strong connected components that will be added to it to travel we need the topological order so we have to take the topological order which is also called as A C B and finally A so this is the order that will be in this order this is what is in our stack we have a topological order now in this order if we apply DFS to travel our particular graph then we will end up visiting the entire graph if we apply DFS then we travel the A C B so no more point is needed we cannot separate the connected components so what do we do instead of having this particular graph we reverse the graph edges that is we will make a transpose graph how we will make a transpose graph simply reverse the edges now if we travel the A then first we will travel the A first we will travel the A first we will travel the A then if we travel the B then we will travel the B and the B which is a neighbor similarly we will travel the C and the rest of the neighbors are already visited so we have a strong connected components A and C we will be able to reverse the A using the original algorithm the first thing we will do is we will use topological sorting because the individual strongly connected components we will form a graph to reverse the GIF and we will be able to perform the normal DFS because all the components will be turned off we will not be able to track individual components so we will be able to track individual components and we will use our transpose graph and that is why in the algorithm we are using topological sorting and the concept of the transpose graph now all the concepts we can understand the first time but this is actually a very interesting concept in graphs and this code is very simple in this we can understand very difficultly so let's directly jump into the code of the algorithm and then we will talk about the time complexity so let's talk about the code of the algorithm I have already created this graph class I have already initialized a graph in this graph class I have already initialized a graph in this graph and we have already initialized a graph in this graph and we have already written the function for U node we will create a directed edge and to write this as a cos-arajual algorithm I have created this null function so here in the main function we have already created a graph which has five vertices this is the same graph which we have already driven we call cos-arajual algorithm so I task is to complete this particular function in the function we know that we call cos-arajual algorithm we have three steps first we have to perform topological sorting and the order we have to take is to take a stack in it first step we need a topological sorted order first we have to make a function to sort the topological let's create a function let's call it topos sort or topological sorting we have a current node we have to take a visited Boolean so we have a Boolean visited plus we will also get the stack of integer values which we will store in order I have already imported all the important things so topological sorting how to work out first we will present the current of the visited let's do the true mark let's do the entire neighbors for all the neighbors who are the neighbors? our adjacency list which will also be our neighbor this adjacency list of current so for the current for the current, we will have all the neighbors so this is our for each loop and here we will check if the neighbor is not visited so if the neighbor is not visited if the neighbor is not visited in this case, we call the topological sorted function for the neighbor we will pass visited and we will pass the stack last step we will go into the stack we are going to push the current node so our entire code is sorted we will not simply do something here first of all, we have to create a stack of integer values and we will make a Boolean visited which we will initialize for V false values for all the nodes from I equal to I less than V I plus V for all nodes we will check if they are not visited that is, if the value of I is false in this case, in the first step we will call the topological sorting for each I visited and at the end of this first step we will have all the topological sorted order so we have no difficulty in the first step in the second step, we basically have to create the transpose graph we already have our original graph we have created the original graph in this adjacency list we just have to copy it and reverse the edges first of all, we will create the graph what is our graph? vector, vector, integer and we will name this graph we will initialize this graph with V values let's create a copy of the graph to make the graph of all the vertices and all the vertices which are the edges we will save them in the reverse form so all the vertices we will use for each vertex in fact, we call it U for each vertex U in our graph, we will know that whatever edge is there, we will use it with any use and V values we will reverse all the edges so let's call for all the neighbors whatever is the neighbor V neighbor is V in adjacency list of U we will reverse all the nodes which means we will transpose V values and we will push back our U value what we are doing here? we will basically create a edge with V which was in the original edge and we will reverse the edge and create the graph also let's initialize all the visited values all the nodes will be visited let's unvisit them once again so that we can use the same values for our BFS we will mark the V so this is our transpose graph we will go to the final step which is step 3 which we will perform in DFS on the transpose graph we don't need to do normal DFS we need to perform the DFS on the graph how do we do that? we will write a normal DFS code the normal DFS code means void DFS we will have the current value and we will get this vector visited plus because we don't have the graph so we will have to pass the graph which means we will pass this graph let's call it graph and transpose graph let's call it graph transpose graph our DFS code will be the same we will mark the visited off current we will mark the same as the same as the same as the same but this is our transpose graph and we will check if the neighbor is visited and if the neighbor is not visited then we will call the DFS for the neighbor visited and transpose graph let's save it also the DFS in which we will visit the nodes in the same order we will get the current node in our node we will get the current node in which we will mark the non-incredible node and here we will perform the DFS we will perform the DFS in this order in which we will perform the DFS in which we will perform the top of the DFS in which the node is stored so let's apply a clue when the stack is not empty and the stack size is greater than zero then what will we do? we will pop out the current node from the stack we will pop out the top of the stack and if the node is not visited node is not visited if visited of current is false. So in this case we will do the DFS through our current. Plus we are going to pass the visited Boolean array and we are also going to pass the transpose graph. And sadh me, because here our first connected component is going to be printed. Means every DFS call will be printed for our SCCA to print a connected component. So in this case we will print the end of line. In fact, we can also print here that we are doing what we are printing the strongly connected components. Let's save it. And this is our entire logic of the cross-araju algorithm. In step 1 we take the topological sorted order using topological sorting, which is already done in the previous lectures. In step 2 we create our transpose graph which is very simple. We are making a graph which is made of its copy. In step 3 we are using topological sorted order in the stack. In the transpose graph we are performing DFS which is already done in the logic of DFS. And we are printing our nodes. So from the main function we are going to call the function and here let's execute this. So we have our strongly connected components printed. We have 0, 1, 2. This is our first strongly connected component, then 3 and then 4. So in this way our cross-araju algorithm works. Now we will talk about the time complexity of the algorithm. We can look at the individual steps. The first step is the topological sorting. The topological sorting is already known that our time complexity is V plus E k. So this is the time complexity of the first step. Similarly, the second step also comes with the same time complexity. Because we are not doing a graph, we are simply copying the entire graph and doing it. So here also our time complexity is going to be V plus E. And when we perform the DFS, we are performing all these nodes in the stack. We don't have to perform DFS in the first step, but we are performing DFS. So here we get the same time complexity. So eventually our cross-araju algorithm works. This is the final time complexity that we get. And this is same as DFS. This is same as topological sorting. So this is actually a very optimized algorithm which is commonly used for the connected components. So this is how the concept of strongly connected components using cross-araju zilvardam work. And I hope that today's lecture will be very interesting to us. Plus, the algorithm we have done with the same time is deep. And topological sorting which we have already solved many questions. We will also be able to use both the algorithms in this video. So if we have successfully completed today's lecture, then we can mark our attendance down in the comments. Also share our progress with me on Twitter, which we will get in the description box. So today we will now add a few Visual Linux.-slecture learning and keep practicing.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 2.0,
+            "text": " Hi everyone, I am Delkham to the complete DSC series"
+        },
+        {
+            "start": 2.0,
+            "end": 7.0,
+            "text": " and today we are going to learn about strongly connected components in graphs using Kosa Raju's algorithm."
+        },
+        {
+            "start": 7.0,
+            "end": 11.0,
+            "text": " Now if we want to question some of the DSC's, then we will get the help of this playlist."
+        },
+        {
+            "start": 11.0,
+            "end": 14.0,
+            "text": " Also, there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 14.0,
+            "end": 16.0,
+            "text": " So let's start with the concept."
+        },
+        {
+            "start": 16.0,
+            "end": 20.0,
+            "text": " First of all, let's talk about exactly what we mean by strongly connected components."
+        },
+        {
+            "start": 20.0,
+            "end": 22.0,
+            "text": " After that we will talk about the algorithm."
+        },
+        {
+            "start": 22.0,
+            "end": 28.0,
+            "text": " Basically, the concept of strongly connected components is in our directed graphs."
+        },
+        {
+            "start": 28.0,
+            "end": 35.0,
+            "text": " We will divide a directed graph into strong connected components."
+        },
+        {
+            "start": 35.0,
+            "end": 38.0,
+            "text": " And we will divide a strong connected component into the same layer."
+        },
+        {
+            "start": 38.0,
+            "end": 44.0,
+            "text": " We can reach all the other vertexes."
+        },
+        {
+            "start": 44.0,
+            "end": 51.0,
+            "text": " For example, if we take this graph, let's look at this component from this graph."
+        },
+        {
+            "start": 51.0,
+            "end": 58.0,
+            "text": " Here, in this part, if we start from zero, then from zero to zero, we can reach every node itself."
+        },
+        {
+            "start": 58.0,
+            "end": 60.0,
+            "text": " From zero to two, we can reach both."
+        },
+        {
+            "start": 60.0,
+            "end": 64.0,
+            "text": " And from zero to this path, we can reach both."
+        },
+        {
+            "start": 64.0,
+            "end": 68.0,
+            "text": " Basically, from zero to all nodes, we can reach all the nodes."
+        },
+        {
+            "start": 68.0,
+            "end": 72.0,
+            "text": " Similarly, if we talk about one, we can reach both and one."
+        },
+        {
+            "start": 72.0,
+            "end": 76.0,
+            "text": " We can talk about two from two to one, and we can reach both from zero to zero."
+        },
+        {
+            "start": 77.0,
+            "end": 82.0,
+            "text": " In this particular component, we can reach both nodes from each node."
+        },
+        {
+            "start": 82.0,
+            "end": 83.0,
+            "text": " It is reachable."
+        },
+        {
+            "start": 83.0,
+            "end": 88.0,
+            "text": " And that is why this particular group is called a strongly connected component."
+        },
+        {
+            "start": 88.0,
+            "end": 94.0,
+            "text": " In our graph, one of our strongly connected components is similarly, this is also a strongly connected component."
+        },
+        {
+            "start": 94.0,
+            "end": 97.0,
+            "text": " It means that the single node is also a strongly connected component."
+        },
+        {
+            "start": 97.0,
+            "end": 101.0,
+            "text": " Because only one node in this group can reach the same node."
+        },
+        {
+            "start": 101.0,
+            "end": 105.0,
+            "text": " Similarly, here, this is our third strongly connected components."
+        },
+        {
+            "start": 105.0,
+            "end": 109.0,
+            "text": " So, if we combine all the strong connected components of this particular graph,"
+        },
+        {
+            "start": 109.0,
+            "end": 114.0,
+            "text": " then we will have zero, one and two, the other strong connected components will be three,"
+        },
+        {
+            "start": 114.0,
+            "end": 117.0,
+            "text": " and the next strong connected component will be four."
+        },
+        {
+            "start": 117.0,
+            "end": 123.0,
+            "text": " So, in this way, we have a problem with which we have a graph, which is going to be a directed graph."
+        },
+        {
+            "start": 123.0,
+            "end": 127.0,
+            "text": " We want to find what are the strong connected components in a particular graph."
+        },
+        {
+            "start": 127.0,
+            "end": 133.0,
+            "text": " Now, here, one can think that if we can reach this node from zero, then we can reach three parts of the group."
+        },
+        {
+            "start": 133.0,
+            "end": 137.0,
+            "text": " Three parts of the group is not the first one, because it is possible to reach three to three."
+        },
+        {
+            "start": 137.0,
+            "end": 143.0,
+            "text": " But if we take this group of three parts, we will reach three to zero, or two to reach two, or one to one."
+        },
+        {
+            "start": 143.0,
+            "end": 151.0,
+            "text": " So, it is necessary that we can reach the same node from the group, which we can reach two other pairs of nodes."
+        },
+        {
+            "start": 151.0,
+            "end": 155.0,
+            "text": " This is the concept of strongly connected components in graph."
+        },
+        {
+            "start": 155.0,
+            "end": 159.0,
+            "text": " Now, how do we solve the strong connected components in graph?"
+        },
+        {
+            "start": 159.0,
+            "end": 163.0,
+            "text": " So, we have a special algorithm, which is called Kosa Raju Zilgordo."
+        },
+        {
+            "start": 163.0,
+            "end": 167.0,
+            "text": " Now, to understand Kosa Raju Zilgordo, let's take an example of these two graphs."
+        },
+        {
+            "start": 167.0,
+            "end": 172.0,
+            "text": " This graph has already been created, and this is our strong connected component, and this is the one."
+        },
+        {
+            "start": 172.0,
+            "end": 175.0,
+            "text": " So, this number of SEC is equal to three."
+        },
+        {
+            "start": 175.0,
+            "end": 180.0,
+            "text": " Similarly, if we look at this graph, then we have two strong connected components in this graph."
+        },
+        {
+            "start": 180.0,
+            "end": 183.0,
+            "text": " This is first SEC, this is second SEC."
+        },
+        {
+            "start": 183.0,
+            "end": 193.0,
+            "text": " Because if we look at this, if we look at this, there is a cycle that exists."
+        },
+        {
+            "start": 193.0,
+            "end": 197.0,
+            "text": " The cycle will exist, so every node will be the second node."
+        },
+        {
+            "start": 197.0,
+            "end": 200.0,
+            "text": " Without the cycle, the director of the director of the graph will not be possible."
+        },
+        {
+            "start": 200.0,
+            "end": 206.0,
+            "text": " Similarly, if we look at this, then there is a cycle that exists in the director of the graph."
+        },
+        {
+            "start": 206.0,
+            "end": 211.0,
+            "text": " So, whenever we find out SEC, we have to look for cycles inside the graph."
+        },
+        {
+            "start": 211.0,
+            "end": 214.0,
+            "text": " And wherever we don't exist, we take individual nodes."
+        },
+        {
+            "start": 214.0,
+            "end": 218.0,
+            "text": " So, here the cycle exists, this is individual node, this is individual node."
+        },
+        {
+            "start": 218.0,
+            "end": 228.0,
+            "text": " Similarly, in this particular graph, this cycle exists, this is our cycle, so the number of strong connected components is equal to two in this graph."
+        },
+        {
+            "start": 228.0,
+            "end": 231.0,
+            "text": " Now, how do we find out the strong connected component?"
+        },
+        {
+            "start": 231.0,
+            "end": 237.0,
+            "text": " Kosa Raju Zilgordo basically uses DFS, but this is not a direct DFS."
+        },
+        {
+            "start": 238.0,
+            "end": 243.0,
+            "text": " Instead of direct DFS, we basically use a reverse DFS."
+        },
+        {
+            "start": 243.0,
+            "end": 247.0,
+            "text": " Now, why don't we use direct DFS? Why do we use reverse DFS?"
+        },
+        {
+            "start": 247.0,
+            "end": 249.0,
+            "text": " Let's try to understand it once."
+        },
+        {
+            "start": 249.0,
+            "end": 251.0,
+            "text": " Let's suppose we are looking at this particular graph."
+        },
+        {
+            "start": 251.0,
+            "end": 256.0,
+            "text": " In this graph, if we perform the normal DFS, the normal DFS code is called,"
+        },
+        {
+            "start": 256.0,
+            "end": 258.0,
+            "text": " the normal DFS is basically what do we do?"
+        },
+        {
+            "start": 258.0,
+            "end": 262.0,
+            "text": " If we have a DFS code, then we have a current node inside the DFS."
+        },
+        {
+            "start": 263.0,
+            "end": 265.0,
+            "text": " Along with that, we have a visited Boolean area."
+        },
+        {
+            "start": 265.0,
+            "end": 270.0,
+            "text": " First of all, we have to check the current within the DFS,"
+        },
+        {
+            "start": 270.0,
+            "end": 272.0,
+            "text": " which means we are visiting the current,"
+        },
+        {
+            "start": 272.0,
+            "end": 278.0,
+            "text": " and then we have to check all the neighbors for all the neighbors of current."
+        },
+        {
+            "start": 278.0,
+            "end": 282.0,
+            "text": " We check all the neighbors, if the neighbor is not visited."
+        },
+        {
+            "start": 282.0,
+            "end": 288.0,
+            "text": " If the neighbor is not visited, we will also call the neighbors for the neighbor."
+        },
+        {
+            "start": 288.0,
+            "end": 292.0,
+            "text": " This will be our full loop, this will be our function block."
+        },
+        {
+            "start": 292.0,
+            "end": 295.0,
+            "text": " And this is basically the overall core logic of DFS."
+        },
+        {
+            "start": 295.0,
+            "end": 298.0,
+            "text": " Now, if we reverse the DFS inside the normal DFS,"
+        },
+        {
+            "start": 298.0,
+            "end": 302.0,
+            "text": " suppose we have started the graph from the zero, then we have to travel."
+        },
+        {
+            "start": 302.0,
+            "end": 305.0,
+            "text": " If we see the neighbors of the zero, then the first neighbor is two."
+        },
+        {
+            "start": 305.0,
+            "end": 307.0,
+            "text": " Then we have to travel to two."
+        },
+        {
+            "start": 307.0,
+            "end": 310.0,
+            "text": " Then we will visit the two neighbors, then we will visit the one in the unvisited neighbors."
+        },
+        {
+            "start": 310.0,
+            "end": 313.0,
+            "text": " We have also traveled to one of the neighbors of the one,"
+        },
+        {
+            "start": 313.0,
+            "end": 316.0,
+            "text": " which is already visited, so we do not visit it."
+        },
+        {
+            "start": 316.0,
+            "end": 319.0,
+            "text": " We have to come here and do a backtrack, and we have to come back from two."
+        },
+        {
+            "start": 319.0,
+            "end": 322.0,
+            "text": " We will visit the next neighbor, and then we will visit the three neighbors."
+        },
+        {
+            "start": 322.0,
+            "end": 325.0,
+            "text": " We have to visit the next neighbor, and then we will visit the four neighbors."
+        },
+        {
+            "start": 325.0,
+            "end": 329.0,
+            "text": " If the normal DFS is performed, then what happens?"
+        },
+        {
+            "start": 329.0,
+            "end": 332.0,
+            "text": " We end up visiting the entire graph."
+        },
+        {
+            "start": 332.0,
+            "end": 335.0,
+            "text": " So, it means that if we perform the normal DFS,"
+        },
+        {
+            "start": 335.0,
+            "end": 337.0,
+            "text": " and we visit the same graph directly,"
+        },
+        {
+            "start": 337.0,
+            "end": 340.0,
+            "text": " then we cannot separate the connected components from the strongly connected components."
+        },
+        {
+            "start": 340.0,
+            "end": 342.0,
+            "text": " We cannot independent it."
+        },
+        {
+            "start": 342.0,
+            "end": 348.0,
+            "text": " So, this is why we need to modify the DFS's cushion to be able to track the strongly connected components."
+        },
+        {
+            "start": 348.0,
+            "end": 351.0,
+            "text": " And this is why we perform reverse DFS."
+        },
+        {
+            "start": 351.0,
+            "end": 355.0,
+            "text": " The reverse DFS basically means that we have a topological sorted order."
+        },
+        {
+            "start": 355.0,
+            "end": 358.0,
+            "text": " Topological sorting has already been studied in the graph series."
+        },
+        {
+            "start": 358.0,
+            "end": 360.0,
+            "text": " In fact, we have studied in detail."
+        },
+        {
+            "start": 360.0,
+            "end": 363.0,
+            "text": " Topological sorting has solved multiple questions."
+        },
+        {
+            "start": 363.0,
+            "end": 368.0,
+            "text": " So, my assumption is that this algorithm is considered above medium level algorithm in graphs."
+        },
+        {
+            "start": 368.0,
+            "end": 371.0,
+            "text": " So, if we are studying this algorithm, then we already get a DFS of very good."
+        },
+        {
+            "start": 371.0,
+            "end": 372.0,
+            "text": " We have tips on this."
+        },
+        {
+            "start": 372.0,
+            "end": 374.0,
+            "text": " Along with that, we also get topological sorting."
+        },
+        {
+            "start": 374.0,
+            "end": 379.0,
+            "text": " If we do not have topological sorting, then we can also do this in this particular lecture."
+        },
+        {
+            "start": 379.0,
+            "end": 382.0,
+            "text": " Basically, today we are going to travel in reverse."
+        },
+        {
+            "start": 382.0,
+            "end": 386.0,
+            "text": " That our topological order is going to be travelling within the graph."
+        },
+        {
+            "start": 386.0,
+            "end": 389.0,
+            "text": " There are some variations in this, but we will talk about the exact steps."
+        },
+        {
+            "start": 389.0,
+            "end": 391.0,
+            "text": " Now we are talking about a overview."
+        },
+        {
+            "start": 391.0,
+            "end": 397.0,
+            "text": " Topological order means that we will start visiting the four neighbors."
+        },
+        {
+            "start": 397.0,
+            "end": 400.0,
+            "text": " After visiting the four, there is no more component to visit."
+        },
+        {
+            "start": 400.0,
+            "end": 402.0,
+            "text": " There is no more node connected."
+        },
+        {
+            "start": 402.0,
+            "end": 404.0,
+            "text": " So, this is our one strong connected component."
+        },
+        {
+            "start": 404.0,
+            "end": 406.0,
+            "text": " Next, we will visit the three."
+        },
+        {
+            "start": 406.0,
+            "end": 408.0,
+            "text": " This is our second strong connected component."
+        },
+        {
+            "start": 408.0,
+            "end": 410.0,
+            "text": " And we will visit the two."
+        },
+        {
+            "start": 410.0,
+            "end": 412.0,
+            "text": " After that, we can start with two."
+        },
+        {
+            "start": 412.0,
+            "end": 413.0,
+            "text": " We can start with one."
+        },
+        {
+            "start": 413.0,
+            "end": 414.0,
+            "text": " We started with two."
+        },
+        {
+            "start": 414.0,
+            "end": 415.0,
+            "text": " We visited the one."
+        },
+        {
+            "start": 415.0,
+            "end": 417.0,
+            "text": " We have one in the same loop."
+        },
+        {
+            "start": 417.0,
+            "end": 419.0,
+            "text": " We have one, and we have zero."
+        },
+        {
+            "start": 419.0,
+            "end": 423.0,
+            "text": " And then, all the neighbors have already visited."
+        },
+        {
+            "start": 423.0,
+            "end": 425.0,
+            "text": " So, this is why we have to reverse DFS."
+        },
+        {
+            "start": 425.0,
+            "end": 428.0,
+            "text": " We have one strong connected component."
+        },
+        {
+            "start": 428.0,
+            "end": 430.0,
+            "text": " And this is a component."
+        },
+        {
+            "start": 430.0,
+            "end": 435.0,
+            "text": " So, that is why we are using a modified form of DFS in Kosa Raju-Gurdam."
+        },
+        {
+            "start": 435.0,
+            "end": 439.0,
+            "text": " Now, for exactly reverse DFS, we will use the topological order."
+        },
+        {
+            "start": 439.0,
+            "end": 441.0,
+            "text": " We will discuss about the logic in the next few days."
+        },
+        {
+            "start": 441.0,
+            "end": 446.0,
+            "text": " First, let's talk in depth about what exactly is Kosa Raju-Gurdam?"
+        },
+        {
+            "start": 446.0,
+            "end": 449.0,
+            "text": " This is why we have three major steps inside the Gurdam."
+        },
+        {
+            "start": 449.0,
+            "end": 452.0,
+            "text": " And these three steps are very easy."
+        },
+        {
+            "start": 452.0,
+            "end": 460.0,
+            "text": " The first step is that, for all the nodes, we will store them in a stack in the topological sorted order."
+        },
+        {
+            "start": 460.0,
+            "end": 462.0,
+            "text": " We already know the topological sorting."
+        },
+        {
+            "start": 462.0,
+            "end": 465.0,
+            "text": " Let's look at the code for topological sorting."
+        },
+        {
+            "start": 465.0,
+            "end": 469.0,
+            "text": " We already know that our DFS is a normal code."
+        },
+        {
+            "start": 469.0,
+            "end": 473.0,
+            "text": " If we add one extra line in the normal code of DFS,"
+        },
+        {
+            "start": 473.0,
+            "end": 475.0,
+            "text": " then the topological sorting will be the code."
+        },
+        {
+            "start": 475.0,
+            "end": 477.0,
+            "text": " And what is that extra line?"
+        },
+        {
+            "start": 477.0,
+            "end": 479.0,
+            "text": " That extra line is basically what we do in the DFS."
+        },
+        {
+            "start": 479.0,
+            "end": 482.0,
+            "text": " We pass a extra stack."
+        },
+        {
+            "start": 482.0,
+            "end": 484.0,
+            "text": " Let's suppose we have a stack S."
+        },
+        {
+            "start": 484.0,
+            "end": 487.0,
+            "text": " And we push the stack in the last step."
+        },
+        {
+            "start": 487.0,
+            "end": 489.0,
+            "text": " We push the current node in the last step."
+        },
+        {
+            "start": 489.0,
+            "end": 494.0,
+            "text": " And this basically becomes the code for topological sorting."
+        },
+        {
+            "start": 494.0,
+            "end": 496.0,
+            "text": " So, we don't have any topological sorting."
+        },
+        {
+            "start": 496.0,
+            "end": 497.0,
+            "text": " It is a DFS version."
+        },
+        {
+            "start": 497.0,
+            "end": 500.0,
+            "text": " If we implement the topological sorting on this particular graph,"
+        },
+        {
+            "start": 500.0,
+            "end": 502.0,
+            "text": " then let's perform the first step."
+        },
+        {
+            "start": 502.0,
+            "end": 505.0,
+            "text": " In the first step of topological sorting, we are going to get a stack."
+        },
+        {
+            "start": 505.0,
+            "end": 508.0,
+            "text": " And in this stack, we are going to store the elements."
+        },
+        {
+            "start": 509.0,
+            "end": 512.0,
+            "text": " So, in the topological sorting, let's suppose we are starting with zero."
+        },
+        {
+            "start": 512.0,
+            "end": 513.0,
+            "text": " We can start with whatever we do."
+        },
+        {
+            "start": 513.0,
+            "end": 514.0,
+            "text": " We have started with zero."
+        },
+        {
+            "start": 514.0,
+            "end": 515.0,
+            "text": " So, what do we do?"
+        },
+        {
+            "start": 515.0,
+            "end": 517.0,
+            "text": " First, we visit the topological sorting."
+        },
+        {
+            "start": 517.0,
+            "end": 520.0,
+            "text": " We go to the end of the list node when all the nodes are visited."
+        },
+        {
+            "start": 520.0,
+            "end": 522.0,
+            "text": " So, now that we have the unvisited nodes,"
+        },
+        {
+            "start": 522.0,
+            "end": 525.0,
+            "text": " We go to zero and visit the first two."
+        },
+        {
+            "start": 525.0,
+            "end": 528.0,
+            "text": " Then we visit the first node, one node of the first node,"
+        },
+        {
+            "start": 528.0,
+            "end": 529.0,
+            "text": " that all the nodes are visited."
+        },
+        {
+            "start": 529.0,
+            "end": 531.0,
+            "text": " So, we push the first node in the stack."
+        },
+        {
+            "start": 531.0,
+            "end": 533.0,
+            "text": " Then, we will go back to the 2nd node,"
+        },
+        {
+            "start": 533.0,
+            "end": 537.0,
+            "text": " and then the 2 nodes that all the nodes are visited."
+        },
+        {
+            "start": 537.0,
+            "end": 539.32,
+            "text": " اس کے بعد ہم 2 کو جاکہ stack keender push karding ke"
+        },
+        {
+            "start": 539.32,
+            "end": 542.8,
+            "text": " 2 سے vapas ayin ke 0 پر 0 ke abhi saare in ebus visited nye"
+        },
+        {
+            "start": 542.8,
+            "end": 544.2,
+            "text": " 0 سے جائیں گے ہم 3 پر"
+        },
+        {
+            "start": 544.2,
+            "end": 546.2,
+            "text": " 1 نیبر 4"
+        },
+        {
+            "start": 546.2,
+            "end": 548.0400000000001,
+            "text": " 4"
+        },
+        {
+            "start": 548.0400000000001,
+            "end": 549.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 549.0600000000001,
+            "end": 550.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 550.0600000000001,
+            "end": 551.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 551.0600000000001,
+            "end": 552.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 552.0600000000001,
+            "end": 553.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 553.0600000000001,
+            "end": 554.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 554.0600000000001,
+            "end": 555.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 555.0600000000001,
+            "end": 556.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 556.0600000000001,
+            "end": 557.0600000000001,
+            "text": " 3"
+        },
+        {
+            "start": 557.0600000000001,
+            "end": 558.0600000000001,
+            "text": " 3"
+        },
+        {
+            "start": 558.0600000000001,
+            "end": 559.0600000000001,
+            "text": " 3"
+        },
+        {
+            "start": 559.0600000000001,
+            "end": 560.0600000000001,
+            "text": " 3"
+        },
+        {
+            "start": 560.0600000000001,
+            "end": 561.0600000000001,
+            "text": " 0"
+        },
+        {
+            "start": 561.0600000000001,
+            "end": 562.0600000000001,
+            "text": " 0"
+        },
+        {
+            "start": 562.0600000000001,
+            "end": 563.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 563.0600000000001,
+            "end": 564.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 564.0600000000001,
+            "end": 565.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 565.0600000000001,
+            "end": 566.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 566.0600000000001,
+            "end": 567.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 567.0600000000001,
+            "end": 568.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 568.0600000000001,
+            "end": 569.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 569.0600000000001,
+            "end": 570.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 570.0600000000001,
+            "end": 571.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 571.0600000000001,
+            "end": 572.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 572.0600000000001,
+            "end": 573.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 573.0600000000001,
+            "end": 574.0600000000001,
+            "text": " 4"
+        },
+        {
+            "start": 574.06,
+            "end": 576.06,
+            "text": " 4 steps ke taloge ke abhi hum"
+        },
+        {
+            "start": 576.06,
+            "end": 578.78,
+            "text": " thoda sa in dutavili samjenge par abhi palem steps per focus karrin"
+        },
+        {
+            "start": 578.78,
+            "end": 582.8599999999999,
+            "text": " transpose graph keenikah mthlebe hek ki hum ece same graph ke ek copy"
+        },
+        {
+            "start": 582.8599999999999,
+            "end": 583.8599999999999,
+            "text": " banaatayem"
+        },
+        {
+            "start": 583.8599999999999,
+            "end": 585.8599999999999,
+            "text": " let's create that copy"
+        },
+        {
+            "start": 585.8599999999999,
+            "end": 587.38,
+            "text": " to this ay hum re-size karr le te"
+        },
+        {
+            "start": 587.38,
+            "end": 589.3599999999999,
+            "text": " and let's create a copy graph"
+        },
+        {
+            "start": 589.3599999999999,
+            "end": 591.6999999999999,
+            "text": " copy graph keenikah mthlebe hek ki bu yehi same graph"
+        },
+        {
+            "start": 591.6999999999999,
+            "end": 592.6999999999999,
+            "text": " hoga"
+        },
+        {
+            "start": 592.6999999999999,
+            "end": 594.14,
+            "text": " uske under same vertices hoge"
+        },
+        {
+            "start": 594.14,
+            "end": 596.26,
+            "text": " to maripas vertices me we are going to have zero"
+        },
+        {
+            "start": 596.26,
+            "end": 597.3,
+            "text": " we are going to have one"
+        },
+        {
+            "start": 597.3,
+            "end": 599.06,
+            "text": " we are going to have two"
+        },
+        {
+            "start": 599.06,
+            "end": 599.8199999999999,
+            "text": " three"
+        },
+        {
+            "start": 599.8199999999999,
+            "end": 600.8199999999999,
+            "text": " and four"
+        },
+        {
+            "start": 600.84,
+            "end": 604.5600000000001,
+            "text": " bus difference yeh oga ki hum saare ke saare ece sko reverse kar de te"
+        },
+        {
+            "start": 604.5600000000001,
+            "end": 608.84,
+            "text": " transpose ke concept hum email math hek under podau ka hum metrix ke transpose nikalteti"
+        },
+        {
+            "start": 608.84,
+            "end": 610.22,
+            "text": " math ke under me actresses ka"
+        },
+        {
+            "start": 610.22,
+            "end": 613.7,
+            "text": " to transpose graph kem e similar saie concepta jaapar"
+        },
+        {
+            "start": 613.7,
+            "end": 615.1,
+            "text": " votas is saare same he"
+        },
+        {
+            "start": 615.1,
+            "end": 616.34,
+            "text": " bus ece is reverse hoge"
+        },
+        {
+            "start": 616.34,
+            "end": 618.1400000000001,
+            "text": " to ye ece if one"
+        },
+        {
+            "start": 618.1400000000001,
+            "end": 619.5,
+            "text": " se zero ke terafar aata"
+        },
+        {
+            "start": 619.5,
+            "end": 622.1400000000001,
+            "text": " to ye eva la ece zero se one ke terafa ga"
+        },
+        {
+            "start": 622.1400000000001,
+            "end": 624.5200000000001,
+            "text": " agar ye ece to se one ke terafa jaar aata"
+        },
+        {
+            "start": 624.5200000000001,
+            "end": 627.0600000000001,
+            "text": " to this is going to go from one to two"
+        },
+        {
+            "start": 627.0600000000001,
+            "end": 629.12,
+            "text": " ye eva la ece zero se to ke terafar aata"
+        },
+        {
+            "start": 629.12,
+            "end": 630.92,
+            "text": " تو یہ 2 سے 0 کی طرف ay ga"
+        },
+        {
+            "start": 630.92,
+            "end": 632.76,
+            "text": " similarly, یہ vala hb"
+        },
+        {
+            "start": 632.76,
+            "end": 634.66,
+            "text": " ہماری پاس reverse ho kar aaja e ga"
+        },
+        {
+            "start": 634.66,
+            "end": 637.38,
+            "text": " and یہ vala hb ہماری پاس reverse ho kar aaja e ga"
+        },
+        {
+            "start": 637.38,
+            "end": 639.12,
+            "text": " تو 2nd step, ہم نے komplیٹ کر دیا ہے"
+        },
+        {
+            "start": 639.12,
+            "end": 640.82,
+            "text": " which is creating this"
+        },
+        {
+            "start": 640.82,
+            "end": 643.02,
+            "text": " transpose graph"
+        },
+        {
+            "start": 643.02,
+            "end": 645.52,
+            "text": " اب ہاتھا ہے, ہمارے 3rd and final step"
+        },
+        {
+            "start": 645.52,
+            "end": 648.2,
+            "text": " 3rd final step, ہمیں dfs e kar na hai"
+        },
+        {
+            "start": 648.2,
+            "end": 650.4,
+            "text": " but dfs, ہمیں perform kar na hai"
+        },
+        {
+            "start": 650.4,
+            "end": 652.68,
+            "text": " according to this node order"
+        },
+        {
+            "start": 652.68,
+            "end": 654.62,
+            "text": " اور کان سے graph per perform kar na hai"
+        },
+        {
+            "start": 654.62,
+            "end": 657.16,
+            "text": " ہمیں s transpose graph per perform kar na hai"
+        },
+        {
+            "start": 657.16,
+            "end": 659.16,
+            "text": " and this is really really important"
+        },
+        {
+            "start": 659.16,
+            "end": 661.16,
+            "text": " and this is really really important"
+        },
+        {
+            "start": 661.16,
+            "end": 663.16,
+            "text": " and this logic will be in detail in the next video"
+        },
+        {
+            "start": 663.16,
+            "end": 665.16,
+            "text": " basically, when we perform this order"
+        },
+        {
+            "start": 665.16,
+            "end": 667.16,
+            "text": " on this graph, how to perform dfs"
+        },
+        {
+            "start": 667.16,
+            "end": 669.16,
+            "text": " so let's see what is the reason"
+        },
+        {
+            "start": 669.16,
+            "end": 671.16,
+            "text": " first of all, we will pop up the 0"
+        },
+        {
+            "start": 671.16,
+            "end": 672.16,
+            "text": " and start with 0"
+        },
+        {
+            "start": 672.16,
+            "end": 675.16,
+            "text": " if we start with 0, then we will visit the 0"
+        },
+        {
+            "start": 675.16,
+            "end": 677.16,
+            "text": " then the con-con neighbours"
+        },
+        {
+            "start": 677.16,
+            "end": 678.16,
+            "text": " 0 has 1 neighbour"
+        },
+        {
+            "start": 678.16,
+            "end": 680.16,
+            "text": " so we will visit 1"
+        },
+        {
+            "start": 680.16,
+            "end": 681.16,
+            "text": " so we have visited 1"
+        },
+        {
+            "start": 681.16,
+            "end": 682.16,
+            "text": " 1 has con-neber"
+        },
+        {
+            "start": 682.16,
+            "end": 683.16,
+            "text": " 1 has 1 has 1 has 1"
+        },
+        {
+            "start": 683.16,
+            "end": 684.16,
+            "text": " 2 we have visited 2"
+        },
+        {
+            "start": 684.16,
+            "end": 686.16,
+            "text": " now 2 has con-con neighbours"
+        },
+        {
+            "start": 686.16,
+            "end": 688.16,
+            "text": " 2 has 1 neighbour"
+        },
+        {
+            "start": 688.16,
+            "end": 690.16,
+            "text": " 0 which is already visited"
+        },
+        {
+            "start": 690.16,
+            "end": 692.16,
+            "text": " so we don't need to go ahead"
+        },
+        {
+            "start": 692.16,
+            "end": 694.16,
+            "text": " we will come back to track"
+        },
+        {
+            "start": 694.16,
+            "end": 695.16,
+            "text": " so this whole"
+        },
+        {
+            "start": 695.16,
+            "end": 697.16,
+            "text": " connected component is"
+        },
+        {
+            "start": 697.16,
+            "end": 699.16,
+            "text": " which we have traversed"
+        },
+        {
+            "start": 699.16,
+            "end": 701.16,
+            "text": " and in this way, we will complete"
+        },
+        {
+            "start": 701.16,
+            "end": 703.16,
+            "text": " 1 traversal, 1 traversal meaning"
+        },
+        {
+            "start": 703.16,
+            "end": 705.16,
+            "text": " 1 connected component is"
+        },
+        {
+            "start": 705.16,
+            "end": 706.16,
+            "text": " traversed"
+        },
+        {
+            "start": 706.16,
+            "end": 708.16,
+            "text": " then we will pop up 3"
+        },
+        {
+            "start": 708.16,
+            "end": 709.16,
+            "text": " 3 will pop up"
+        },
+        {
+            "start": 709.16,
+            "end": 711.16,
+            "text": " so we will visit 3"
+        },
+        {
+            "start": 711.16,
+            "end": 712.16,
+            "text": " in the 2nd call"
+        },
+        {
+            "start": 712.16,
+            "end": 714.16,
+            "text": " now we will see 3 neighbours"
+        },
+        {
+            "start": 714.16,
+            "end": 716.16,
+            "text": " but that is already visited"
+        },
+        {
+            "start": 716.16,
+            "end": 718.16,
+            "text": " so we don't need to visit"
+        },
+        {
+            "start": 718.16,
+            "end": 720.16,
+            "text": " so this is our 2nd"
+        },
+        {
+            "start": 720.16,
+            "end": 722.16,
+            "text": " connected component"
+        },
+        {
+            "start": 722.16,
+            "end": 723.16,
+            "text": " then we will pop up the 4"
+        },
+        {
+            "start": 723.16,
+            "end": 725.16,
+            "text": " and visit 4"
+        },
+        {
+            "start": 725.16,
+            "end": 727.16,
+            "text": " so we have visited 4"
+        },
+        {
+            "start": 727.16,
+            "end": 728.16,
+            "text": " and 4 has 1 neighbour"
+        },
+        {
+            "start": 728.16,
+            "end": 730.16,
+            "text": " which is already visited"
+        },
+        {
+            "start": 730.16,
+            "end": 732.16,
+            "text": " so we don't need to visit it"
+        },
+        {
+            "start": 732.16,
+            "end": 733.16,
+            "text": " so this is our 3rd"
+        },
+        {
+            "start": 733.16,
+            "end": 734.16,
+            "text": " connected component"
+        },
+        {
+            "start": 734.16,
+            "end": 735.16,
+            "text": " which is already visited"
+        },
+        {
+            "start": 735.16,
+            "end": 737.16,
+            "text": " then we will pop up 2"
+        },
+        {
+            "start": 737.16,
+            "end": 739.16,
+            "text": " but 2 is already visited"
+        },
+        {
+            "start": 739.16,
+            "end": 741.16,
+            "text": " we will pop up 1"
+        },
+        {
+            "start": 741.16,
+            "end": 743.16,
+            "text": " and this way"
+        },
+        {
+            "start": 743.16,
+            "end": 745.16,
+            "text": " we will pop up 2"
+        },
+        {
+            "start": 745.16,
+            "end": 747.16,
+            "text": " and this way"
+        },
+        {
+            "start": 747.16,
+            "end": 749.16,
+            "text": " we will pop up 3"
+        },
+        {
+            "start": 749.16,
+            "end": 751.16,
+            "text": " connected components"
+        },
+        {
+            "start": 751.16,
+            "end": 753.16,
+            "text": " and this is how we complete the 3rd step"
+        },
+        {
+            "start": 753.16,
+            "end": 755.16,
+            "text": " and we will work on these 3 steps"
+        },
+        {
+            "start": 755.16,
+            "end": 757.16,
+            "text": " and we will work on the 2nd"
+        },
+        {
+            "start": 757.16,
+            "end": 759.16,
+            "text": " now what is the logic behind"
+        },
+        {
+            "start": 759.16,
+            "end": 761.16,
+            "text": " having this topological sorted order"
+        },
+        {
+            "start": 761.16,
+            "end": 763.16,
+            "text": " and having this transpose graph"
+        },
+        {
+            "start": 763.16,
+            "end": 765.16,
+            "text": " so let's look at this particular graph"
+        },
+        {
+            "start": 765.16,
+            "end": 767.16,
+            "text": " if we look at this graph"
+        },
+        {
+            "start": 767.16,
+            "end": 769.16,
+            "text": " then we will see"
+        },
+        {
+            "start": 769.16,
+            "end": 771.16,
+            "text": " 3 connected components"
+        },
+        {
+            "start": 771.16,
+            "end": 773.16,
+            "text": " now whenever we have a strong connected component"
+        },
+        {
+            "start": 773.16,
+            "end": 775.16,
+            "text": " we will see that we have a basic idea"
+        },
+        {
+            "start": 775.16,
+            "end": 777.16,
+            "text": " we will also know that"
+        },
+        {
+            "start": 777.16,
+            "end": 779.16,
+            "text": " we will have a single node in the graph"
+        },
+        {
+            "start": 779.16,
+            "end": 781.16,
+            "text": " or whatever strong connected component"
+        },
+        {
+            "start": 781.16,
+            "end": 783.16,
+            "text": " we will see that we will have a cycle form"
+        },
+        {
+            "start": 783.16,
+            "end": 785.16,
+            "text": " which will be in every node"
+        },
+        {
+            "start": 785.16,
+            "end": 787.16,
+            "text": " in that particular group"
+        },
+        {
+            "start": 787.16,
+            "end": 789.16,
+            "text": " which will be possible"
+        },
+        {
+            "start": 789.16,
+            "end": 791.16,
+            "text": " if we perform the normal DFS"
+        },
+        {
+            "start": 791.16,
+            "end": 793.16,
+            "text": " in particular graph"
+        },
+        {
+            "start": 793.16,
+            "end": 795.16,
+            "text": " then we already saw that"
+        },
+        {
+            "start": 795.16,
+            "end": 797.16,
+            "text": " if we start from 0"
+        },
+        {
+            "start": 797.16,
+            "end": 799.16,
+            "text": " then we will end up visiting the entire graph"
+        },
+        {
+            "start": 799.16,
+            "end": 801.16,
+            "text": " and we will not get any sense of the connection"
+        },
+        {
+            "start": 801.16,
+            "end": 803.16,
+            "text": " which we will not get"
+        },
+        {
+            "start": 803.16,
+            "end": 805.16,
+            "text": " so we need a way"
+        },
+        {
+            "start": 805.16,
+            "end": 807.16,
+            "text": " that we can visit the graph"
+        },
+        {
+            "start": 807.16,
+            "end": 809.16,
+            "text": " and track the connected components"
+        },
+        {
+            "start": 809.16,
+            "end": 811.16,
+            "text": " with each DFS call"
+        },
+        {
+            "start": 811.16,
+            "end": 813.16,
+            "text": " so we will have to reverse DFS"
+        },
+        {
+            "start": 813.16,
+            "end": 815.16,
+            "text": " whenever we are talking about the connected components"
+        },
+        {
+            "start": 815.16,
+            "end": 817.16,
+            "text": " let's imagine"
+        },
+        {
+            "start": 817.16,
+            "end": 819.16,
+            "text": " that all the connected components"
+        },
+        {
+            "start": 819.16,
+            "end": 821.16,
+            "text": " are a group"
+        },
+        {
+            "start": 821.16,
+            "end": 823.16,
+            "text": " that is one individual node"
+        },
+        {
+            "start": 823.16,
+            "end": 825.16,
+            "text": " let's suppose that we have a node A"
+        },
+        {
+            "start": 825.16,
+            "end": 827.16,
+            "text": " which is a CC"
+        },
+        {
+            "start": 827.16,
+            "end": 829.16,
+            "text": " and the second CC is a node B"
+        },
+        {
+            "start": 829.16,
+            "end": 831.16,
+            "text": " the third CC is a node C"
+        },
+        {
+            "start": 831.16,
+            "end": 833.16,
+            "text": " let's imagine this graph"
+        },
+        {
+            "start": 833.16,
+            "end": 835.16,
+            "text": " if I consider this individual node"
+        },
+        {
+            "start": 835.16,
+            "end": 837.16,
+            "text": " then can I say that my graph"
+        },
+        {
+            "start": 837.16,
+            "end": 839.16,
+            "text": " is going to become something like this"
+        },
+        {
+            "start": 839.16,
+            "end": 841.16,
+            "text": " this node A"
+        },
+        {
+            "start": 841.16,
+            "end": 843.16,
+            "text": " which will be a edge"
+        },
+        {
+            "start": 843.16,
+            "end": 845.16,
+            "text": " and then B will be a C"
+        },
+        {
+            "start": 845.16,
+            "end": 847.16,
+            "text": " so this graph will be able to"
+        },
+        {
+            "start": 847.16,
+            "end": 849.16,
+            "text": " and the strong connected component"
+        },
+        {
+            "start": 849.16,
+            "end": 851.16,
+            "text": " makes sense"
+        },
+        {
+            "start": 851.16,
+            "end": 853.16,
+            "text": " that when we are going to"
+        },
+        {
+            "start": 853.16,
+            "end": 855.16,
+            "text": " edge C"
+        },
+        {
+            "start": 855.16,
+            "end": 857.16,
+            "text": " because it is not possible to come back"
+        },
+        {
+            "start": 857.16,
+            "end": 859.16,
+            "text": " because it is possible"
+        },
+        {
+            "start": 859.16,
+            "end": 861.16,
+            "text": " that is the cycle that is formed"
+        },
+        {
+            "start": 861.16,
+            "end": 863.16,
+            "text": " then both the same connected components"
+        },
+        {
+            "start": 863.16,
+            "end": 865.16,
+            "text": " can be represented in the graph"
+        },
+        {
+            "start": 865.16,
+            "end": 867.16,
+            "text": " which is the same"
+        },
+        {
+            "start": 867.16,
+            "end": 869.16,
+            "text": " if this is CC"
+        },
+        {
+            "start": 869.16,
+            "end": 871.16,
+            "text": " and if we consider this as A"
+        },
+        {
+            "start": 871.16,
+            "end": 873.16,
+            "text": " then we will say that"
+        },
+        {
+            "start": 873.16,
+            "end": 875.16,
+            "text": " this is also a graph"
+        },
+        {
+            "start": 875.16,
+            "end": 879.16,
+            "text": " so when we visualize the individual nodes"
+        },
+        {
+            "start": 879.16,
+            "end": 881.16,
+            "text": " and write in the graph"
+        },
+        {
+            "start": 881.16,
+            "end": 885.16,
+            "text": " then we always have a directed A"
+        },
+        {
+            "start": 885.16,
+            "end": 887.16,
+            "text": " cycle graph"
+        },
+        {
+            "start": 887.16,
+            "end": 889.16,
+            "text": " which is the short term"
+        },
+        {
+            "start": 889.16,
+            "end": 891.16,
+            "text": " directed A cycle graph is also the old"
+        },
+        {
+            "start": 891.16,
+            "end": 893.16,
+            "text": " lectures that have been read"
+        },
+        {
+            "start": 893.16,
+            "end": 895.16,
+            "text": " directed A cycle graph"
+        },
+        {
+            "start": 895.16,
+            "end": 897.16,
+            "text": " that basically means that we have a directed graph"
+        },
+        {
+            "start": 897.16,
+            "end": 899.16,
+            "text": " which I will not use"
+        },
+        {
+            "start": 899.16,
+            "end": 901.16,
+            "text": " because if it was a cycle"
+        },
+        {
+            "start": 901.16,
+            "end": 903.16,
+            "text": " then this is a diagram"
+        },
+        {
+            "start": 903.16,
+            "end": 905.16,
+            "text": " we always have a create"
+        },
+        {
+            "start": 905.16,
+            "end": 907.16,
+            "text": " and we already read that"
+        },
+        {
+            "start": 907.16,
+            "end": 909.16,
+            "text": " whenever we want to"
+        },
+        {
+            "start": 909.16,
+            "end": 911.16,
+            "text": " order, we have to use proper sequence"
+        },
+        {
+            "start": 911.16,
+            "end": 913.16,
+            "text": " so we have to use topological sorting"
+        },
+        {
+            "start": 913.16,
+            "end": 915.16,
+            "text": " to use topological order"
+        },
+        {
+            "start": 915.16,
+            "end": 917.16,
+            "text": " so we have a strong connected"
+        },
+        {
+            "start": 917.16,
+            "end": 919.16,
+            "text": " components that will be"
+        },
+        {
+            "start": 919.16,
+            "end": 921.16,
+            "text": " added to it to travel"
+        },
+        {
+            "start": 921.16,
+            "end": 923.16,
+            "text": " we need the topological order"
+        },
+        {
+            "start": 923.16,
+            "end": 925.16,
+            "text": " so we have to take the topological order"
+        },
+        {
+            "start": 925.16,
+            "end": 927.16,
+            "text": " which is also called as A"
+        },
+        {
+            "start": 927.16,
+            "end": 928.16,
+            "text": " C"
+        },
+        {
+            "start": 928.16,
+            "end": 929.16,
+            "text": " B"
+        },
+        {
+            "start": 929.16,
+            "end": 931.16,
+            "text": " and finally A"
+        },
+        {
+            "start": 931.16,
+            "end": 933.16,
+            "text": " so this is the order that will be"
+        },
+        {
+            "start": 933.16,
+            "end": 935.16,
+            "text": " in this order"
+        },
+        {
+            "start": 935.16,
+            "end": 937.16,
+            "text": " this is what is in our stack"
+        },
+        {
+            "start": 937.16,
+            "end": 939.16,
+            "text": " we have a topological order"
+        },
+        {
+            "start": 939.16,
+            "end": 941.16,
+            "text": " now in this order"
+        },
+        {
+            "start": 941.16,
+            "end": 943.16,
+            "text": " if we apply DFS"
+        },
+        {
+            "start": 943.16,
+            "end": 945.16,
+            "text": " to travel our particular graph"
+        },
+        {
+            "start": 945.16,
+            "end": 947.16,
+            "text": " then we will end up visiting the entire graph"
+        },
+        {
+            "start": 947.16,
+            "end": 949.16,
+            "text": " if we apply DFS"
+        },
+        {
+            "start": 949.16,
+            "end": 951.16,
+            "text": " then we travel the A"
+        },
+        {
+            "start": 951.16,
+            "end": 953.16,
+            "text": " C B"
+        },
+        {
+            "start": 953.16,
+            "end": 955.16,
+            "text": " so no more point is needed"
+        },
+        {
+            "start": 955.16,
+            "end": 957.16,
+            "text": " we cannot separate the connected components"
+        },
+        {
+            "start": 957.16,
+            "end": 959.16,
+            "text": " so what do we do"
+        },
+        {
+            "start": 959.16,
+            "end": 961.16,
+            "text": " instead of having this particular graph"
+        },
+        {
+            "start": 961.16,
+            "end": 963.16,
+            "text": " we reverse the graph edges"
+        },
+        {
+            "start": 963.16,
+            "end": 965.16,
+            "text": " that is we will make a transpose graph"
+        },
+        {
+            "start": 965.16,
+            "end": 967.16,
+            "text": " how we will make a transpose graph"
+        },
+        {
+            "start": 967.16,
+            "end": 969.16,
+            "text": " simply reverse the edges"
+        },
+        {
+            "start": 969.16,
+            "end": 971.16,
+            "text": " now if we travel the A"
+        },
+        {
+            "start": 971.16,
+            "end": 973.16,
+            "text": " then first we will travel the A"
+        },
+        {
+            "start": 973.16,
+            "end": 975.16,
+            "text": " first we will travel the A"
+        },
+        {
+            "start": 975.16,
+            "end": 977.16,
+            "text": " first we will travel the A"
+        },
+        {
+            "start": 977.16,
+            "end": 979.16,
+            "text": " then if we travel the B"
+        },
+        {
+            "start": 979.16,
+            "end": 981.16,
+            "text": " then we will travel the B"
+        },
+        {
+            "start": 981.16,
+            "end": 983.16,
+            "text": " and the B"
+        },
+        {
+            "start": 983.16,
+            "end": 985.16,
+            "text": " which is a neighbor"
+        },
+        {
+            "start": 985.16,
+            "end": 987.16,
+            "text": " similarly we will travel the C"
+        },
+        {
+            "start": 987.16,
+            "end": 989.16,
+            "text": " and the rest of the neighbors"
+        },
+        {
+            "start": 989.16,
+            "end": 991.16,
+            "text": " are already visited"
+        },
+        {
+            "start": 991.16,
+            "end": 993.16,
+            "text": " so we have a strong connected"
+        },
+        {
+            "start": 993.16,
+            "end": 995.16,
+            "text": " components A"
+        },
+        {
+            "start": 995.16,
+            "end": 996.16,
+            "text": " and C"
+        },
+        {
+            "start": 996.16,
+            "end": 998.16,
+            "text": " we will be able to reverse the A"
+        },
+        {
+            "start": 998.16,
+            "end": 1000.16,
+            "text": " using the original algorithm"
+        },
+        {
+            "start": 1000.16,
+            "end": 1002.16,
+            "text": " the first thing we will do is"
+        },
+        {
+            "start": 1002.16,
+            "end": 1004.16,
+            "text": " we will use topological sorting"
+        },
+        {
+            "start": 1004.16,
+            "end": 1006.16,
+            "text": " because the individual strongly connected components"
+        },
+        {
+            "start": 1006.16,
+            "end": 1008.16,
+            "text": " we will form a graph"
+        },
+        {
+            "start": 1008.16,
+            "end": 1010.16,
+            "text": " to reverse the GIF"
+        },
+        {
+            "start": 1010.16,
+            "end": 1012.16,
+            "text": " and we will be able to"
+        },
+        {
+            "start": 1012.16,
+            "end": 1014.16,
+            "text": " perform the normal DFS"
+        },
+        {
+            "start": 1014.16,
+            "end": 1017.16,
+            "text": " because all the components will be turned off"
+        },
+        {
+            "start": 1017.16,
+            "end": 1019.16,
+            "text": " we will not be able to track individual components"
+        },
+        {
+            "start": 1019.16,
+            "end": 1021.16,
+            "text": " so we will be able to track individual components"
+        },
+        {
+            "start": 1021.16,
+            "end": 1023.16,
+            "text": " and we will use our transpose graph"
+        },
+        {
+            "start": 1023.16,
+            "end": 1025.1599999999999,
+            "text": " and that is why in the algorithm"
+        },
+        {
+            "start": 1025.1599999999999,
+            "end": 1027.1599999999999,
+            "text": " we are using topological sorting"
+        },
+        {
+            "start": 1027.1599999999999,
+            "end": 1029.1599999999999,
+            "text": " and the concept of the transpose graph"
+        },
+        {
+            "start": 1029.1599999999999,
+            "end": 1031.1599999999999,
+            "text": " now all the concepts"
+        },
+        {
+            "start": 1031.1599999999999,
+            "end": 1033.1599999999999,
+            "text": " we can understand the first time"
+        },
+        {
+            "start": 1033.1599999999999,
+            "end": 1036.1599999999999,
+            "text": " but this is actually a very interesting concept in graphs"
+        },
+        {
+            "start": 1036.1599999999999,
+            "end": 1038.1599999999999,
+            "text": " and this code is very simple"
+        },
+        {
+            "start": 1038.1599999999999,
+            "end": 1040.1599999999999,
+            "text": " in this we can understand"
+        },
+        {
+            "start": 1040.1599999999999,
+            "end": 1042.1599999999999,
+            "text": " very difficultly"
+        },
+        {
+            "start": 1042.1599999999999,
+            "end": 1044.1599999999999,
+            "text": " so let's directly jump into the code of the algorithm"
+        },
+        {
+            "start": 1044.1599999999999,
+            "end": 1046.1599999999999,
+            "text": " and then we will talk about the time complexity"
+        },
+        {
+            "start": 1046.1599999999999,
+            "end": 1048.1599999999999,
+            "text": " so let's talk about the code of the algorithm"
+        },
+        {
+            "start": 1048.1599999999999,
+            "end": 1050.1599999999999,
+            "text": " I have already created this graph class"
+        },
+        {
+            "start": 1050.16,
+            "end": 1053.16,
+            "text": " I have already initialized a graph in this graph class"
+        },
+        {
+            "start": 1053.16,
+            "end": 1056.16,
+            "text": " I have already initialized a graph in this graph"
+        },
+        {
+            "start": 1056.16,
+            "end": 1059.16,
+            "text": " and we have already initialized a graph in this graph"
+        },
+        {
+            "start": 1059.16,
+            "end": 1061.16,
+            "text": " and we have already written the function"
+        },
+        {
+            "start": 1061.16,
+            "end": 1063.16,
+            "text": " for U node"
+        },
+        {
+            "start": 1063.16,
+            "end": 1065.16,
+            "text": " we will create a directed edge"
+        },
+        {
+            "start": 1065.16,
+            "end": 1068.16,
+            "text": " and to write this as a cos-arajual algorithm"
+        },
+        {
+            "start": 1068.16,
+            "end": 1070.16,
+            "text": " I have created this null function"
+        },
+        {
+            "start": 1070.16,
+            "end": 1072.16,
+            "text": " so here in the main function"
+        },
+        {
+            "start": 1072.16,
+            "end": 1074.16,
+            "text": " we have already created a graph"
+        },
+        {
+            "start": 1074.16,
+            "end": 1076.16,
+            "text": " which has five vertices"
+        },
+        {
+            "start": 1076.16,
+            "end": 1077.16,
+            "text": " this is the same graph"
+        },
+        {
+            "start": 1077.16,
+            "end": 1079.16,
+            "text": " which we have already driven"
+        },
+        {
+            "start": 1079.16,
+            "end": 1080.16,
+            "text": " we call cos-arajual algorithm"
+        },
+        {
+            "start": 1080.16,
+            "end": 1083.16,
+            "text": " so I task is to complete this particular function"
+        },
+        {
+            "start": 1083.16,
+            "end": 1085.16,
+            "text": " in the function we know that"
+        },
+        {
+            "start": 1085.16,
+            "end": 1086.16,
+            "text": " we call cos-arajual algorithm"
+        },
+        {
+            "start": 1086.16,
+            "end": 1087.16,
+            "text": " we have three steps"
+        },
+        {
+            "start": 1087.16,
+            "end": 1089.16,
+            "text": " first we have to perform topological sorting"
+        },
+        {
+            "start": 1089.16,
+            "end": 1091.16,
+            "text": " and the order we have to take"
+        },
+        {
+            "start": 1091.16,
+            "end": 1092.16,
+            "text": " is to take a stack in it"
+        },
+        {
+            "start": 1092.16,
+            "end": 1095.16,
+            "text": " first step we need a topological sorted order"
+        },
+        {
+            "start": 1095.16,
+            "end": 1097.16,
+            "text": " first we have to make a function"
+        },
+        {
+            "start": 1097.16,
+            "end": 1099.16,
+            "text": " to sort the topological"
+        },
+        {
+            "start": 1099.16,
+            "end": 1101.16,
+            "text": " let's create a function"
+        },
+        {
+            "start": 1101.16,
+            "end": 1103.16,
+            "text": " let's call it topos sort"
+        },
+        {
+            "start": 1103.16,
+            "end": 1105.16,
+            "text": " or topological sorting"
+        },
+        {
+            "start": 1105.16,
+            "end": 1107.16,
+            "text": " we have a current node"
+        },
+        {
+            "start": 1107.16,
+            "end": 1110.16,
+            "text": " we have to take a visited Boolean"
+        },
+        {
+            "start": 1110.16,
+            "end": 1112.16,
+            "text": " so we have a Boolean visited"
+        },
+        {
+            "start": 1112.16,
+            "end": 1116.16,
+            "text": " plus we will also get the stack of integer values"
+        },
+        {
+            "start": 1116.16,
+            "end": 1118.16,
+            "text": " which we will store in order"
+        },
+        {
+            "start": 1118.16,
+            "end": 1121.16,
+            "text": " I have already imported all the important things"
+        },
+        {
+            "start": 1121.16,
+            "end": 1123.16,
+            "text": " so topological sorting how to work out"
+        },
+        {
+            "start": 1123.16,
+            "end": 1126.16,
+            "text": " first we will present the current of the visited"
+        },
+        {
+            "start": 1126.16,
+            "end": 1127.16,
+            "text": " let's do the true mark"
+        },
+        {
+            "start": 1127.16,
+            "end": 1128.16,
+            "text": " let's do the entire neighbors"
+        },
+        {
+            "start": 1128.16,
+            "end": 1129.16,
+            "text": " for all the neighbors"
+        },
+        {
+            "start": 1129.16,
+            "end": 1130.16,
+            "text": " who are the neighbors?"
+        },
+        {
+            "start": 1130.16,
+            "end": 1132.16,
+            "text": " our adjacency list"
+        },
+        {
+            "start": 1132.16,
+            "end": 1134.16,
+            "text": " which will also be our neighbor"
+        },
+        {
+            "start": 1135.16,
+            "end": 1138.16,
+            "text": " this adjacency list of current"
+        },
+        {
+            "start": 1138.16,
+            "end": 1139.16,
+            "text": " so for the current"
+        },
+        {
+            "start": 1139.16,
+            "end": 1141.16,
+            "text": " for the current, we will have all the neighbors"
+        },
+        {
+            "start": 1141.16,
+            "end": 1144.16,
+            "text": " so this is our for each loop"
+        },
+        {
+            "start": 1144.16,
+            "end": 1146.16,
+            "text": " and here we will check"
+        },
+        {
+            "start": 1146.16,
+            "end": 1147.16,
+            "text": " if the neighbor is not visited"
+        },
+        {
+            "start": 1147.16,
+            "end": 1149.16,
+            "text": " so if the neighbor is not visited"
+        },
+        {
+            "start": 1149.16,
+            "end": 1150.16,
+            "text": " if the neighbor is not visited"
+        },
+        {
+            "start": 1150.16,
+            "end": 1154.16,
+            "text": " in this case, we call the topological sorted function"
+        },
+        {
+            "start": 1154.16,
+            "end": 1155.16,
+            "text": " for the neighbor"
+        },
+        {
+            "start": 1155.16,
+            "end": 1157.16,
+            "text": " we will pass visited"
+        },
+        {
+            "start": 1157.16,
+            "end": 1158.16,
+            "text": " and we will pass the stack"
+        },
+        {
+            "start": 1158.16,
+            "end": 1161.16,
+            "text": " last step we will go into the stack"
+        },
+        {
+            "start": 1161.16,
+            "end": 1163.16,
+            "text": " we are going to push the current node"
+        },
+        {
+            "start": 1163.16,
+            "end": 1165.16,
+            "text": " so our entire code is sorted"
+        },
+        {
+            "start": 1165.16,
+            "end": 1167.16,
+            "text": " we will not simply do something here"
+        },
+        {
+            "start": 1167.16,
+            "end": 1170.16,
+            "text": " first of all, we have to create a stack of integer values"
+        },
+        {
+            "start": 1170.16,
+            "end": 1174.16,
+            "text": " and we will make a Boolean visited"
+        },
+        {
+            "start": 1174.16,
+            "end": 1177.16,
+            "text": " which we will initialize"
+        },
+        {
+            "start": 1177.16,
+            "end": 1180.16,
+            "text": " for V false values"
+        },
+        {
+            "start": 1180.16,
+            "end": 1182.16,
+            "text": " for all the nodes"
+        },
+        {
+            "start": 1182.16,
+            "end": 1184.16,
+            "text": " from I equal to I less than V"
+        },
+        {
+            "start": 1184.16,
+            "end": 1186.16,
+            "text": " I plus V for all nodes"
+        },
+        {
+            "start": 1186.16,
+            "end": 1188.16,
+            "text": " we will check if they are not visited"
+        },
+        {
+            "start": 1188.16,
+            "end": 1192.16,
+            "text": " that is, if the value of I is false"
+        },
+        {
+            "start": 1192.16,
+            "end": 1194.16,
+            "text": " in this case, in the first step"
+        },
+        {
+            "start": 1194.16,
+            "end": 1197.16,
+            "text": " we will call the topological sorting"
+        },
+        {
+            "start": 1197.16,
+            "end": 1199.16,
+            "text": " for each I visited"
+        },
+        {
+            "start": 1199.16,
+            "end": 1202.16,
+            "text": " and at the end of this first step"
+        },
+        {
+            "start": 1202.16,
+            "end": 1205.16,
+            "text": " we will have all the topological sorted order"
+        },
+        {
+            "start": 1205.16,
+            "end": 1209.16,
+            "text": " so we have no difficulty in the first step"
+        },
+        {
+            "start": 1209.16,
+            "end": 1213.16,
+            "text": " in the second step, we basically have to create the transpose graph"
+        },
+        {
+            "start": 1213.16,
+            "end": 1215.16,
+            "text": " we already have our original graph"
+        },
+        {
+            "start": 1215.16,
+            "end": 1217.16,
+            "text": " we have created the original graph"
+        },
+        {
+            "start": 1217.16,
+            "end": 1219.16,
+            "text": " in this adjacency list"
+        },
+        {
+            "start": 1219.16,
+            "end": 1221.16,
+            "text": " we just have to copy it"
+        },
+        {
+            "start": 1221.16,
+            "end": 1223.16,
+            "text": " and reverse the edges"
+        },
+        {
+            "start": 1223.16,
+            "end": 1225.16,
+            "text": " first of all, we will create the graph"
+        },
+        {
+            "start": 1225.16,
+            "end": 1226.16,
+            "text": " what is our graph?"
+        },
+        {
+            "start": 1226.16,
+            "end": 1228.16,
+            "text": " vector, vector, integer"
+        },
+        {
+            "start": 1228.16,
+            "end": 1230.16,
+            "text": " and we will name this graph"
+        },
+        {
+            "start": 1230.16,
+            "end": 1232.16,
+            "text": " we will initialize this graph"
+        },
+        {
+            "start": 1232.16,
+            "end": 1233.16,
+            "text": " with V values"
+        },
+        {
+            "start": 1233.16,
+            "end": 1235.16,
+            "text": " let's create a copy of the graph"
+        },
+        {
+            "start": 1235.16,
+            "end": 1238.16,
+            "text": " to make the graph of all the vertices"
+        },
+        {
+            "start": 1238.16,
+            "end": 1240.16,
+            "text": " and all the vertices"
+        },
+        {
+            "start": 1240.16,
+            "end": 1242.16,
+            "text": " which are the edges"
+        },
+        {
+            "start": 1242.16,
+            "end": 1244.16,
+            "text": " we will save them in the reverse form"
+        },
+        {
+            "start": 1244.16,
+            "end": 1246.16,
+            "text": " so all the vertices"
+        },
+        {
+            "start": 1246.16,
+            "end": 1248.16,
+            "text": " we will use for each vertex"
+        },
+        {
+            "start": 1248.16,
+            "end": 1250.16,
+            "text": " in fact, we call it U"
+        },
+        {
+            "start": 1250.16,
+            "end": 1252.16,
+            "text": " for each vertex U"
+        },
+        {
+            "start": 1252.16,
+            "end": 1254.16,
+            "text": " in our graph, we will know"
+        },
+        {
+            "start": 1254.16,
+            "end": 1256.16,
+            "text": " that whatever edge is there, we will use it"
+        },
+        {
+            "start": 1256.16,
+            "end": 1258.16,
+            "text": " with any use"
+        },
+        {
+            "start": 1258.16,
+            "end": 1259.16,
+            "text": " and V values"
+        },
+        {
+            "start": 1259.16,
+            "end": 1261.16,
+            "text": " we will reverse all the edges"
+        },
+        {
+            "start": 1261.16,
+            "end": 1264.16,
+            "text": " so let's call for all the neighbors"
+        },
+        {
+            "start": 1264.16,
+            "end": 1267.16,
+            "text": " whatever is the neighbor V"
+        },
+        {
+            "start": 1267.16,
+            "end": 1269.16,
+            "text": " neighbor is V"
+        },
+        {
+            "start": 1269.16,
+            "end": 1272.16,
+            "text": " in adjacency list of U"
+        },
+        {
+            "start": 1272.16,
+            "end": 1274.16,
+            "text": " we will reverse all the nodes"
+        },
+        {
+            "start": 1274.16,
+            "end": 1276.16,
+            "text": " which means we will transpose"
+        },
+        {
+            "start": 1276.16,
+            "end": 1277.16,
+            "text": " V values"
+        },
+        {
+            "start": 1277.16,
+            "end": 1279.16,
+            "text": " and we will push back our U"
+        },
+        {
+            "start": 1279.16,
+            "end": 1280.16,
+            "text": " value"
+        },
+        {
+            "start": 1280.16,
+            "end": 1282.16,
+            "text": " what we are doing here?"
+        },
+        {
+            "start": 1282.16,
+            "end": 1284.16,
+            "text": " we will basically create a edge"
+        },
+        {
+            "start": 1284.16,
+            "end": 1286.16,
+            "text": " with V"
+        },
+        {
+            "start": 1286.16,
+            "end": 1288.16,
+            "text": " which was in the original edge"
+        },
+        {
+            "start": 1288.16,
+            "end": 1290.16,
+            "text": " and we will reverse the edge"
+        },
+        {
+            "start": 1290.16,
+            "end": 1292.16,
+            "text": " and create the graph"
+        },
+        {
+            "start": 1292.16,
+            "end": 1294.16,
+            "text": " also let's initialize all the"
+        },
+        {
+            "start": 1294.16,
+            "end": 1296.16,
+            "text": " visited values"
+        },
+        {
+            "start": 1296.16,
+            "end": 1298.16,
+            "text": " all the nodes will be visited"
+        },
+        {
+            "start": 1298.16,
+            "end": 1300.16,
+            "text": " let's unvisit them once again"
+        },
+        {
+            "start": 1300.16,
+            "end": 1302.16,
+            "text": " so that we can use the same values"
+        },
+        {
+            "start": 1302.16,
+            "end": 1304.16,
+            "text": " for our BFS"
+        },
+        {
+            "start": 1304.16,
+            "end": 1308.16,
+            "text": " we will mark the V"
+        },
+        {
+            "start": 1308.16,
+            "end": 1310.16,
+            "text": " so this is our transpose graph"
+        },
+        {
+            "start": 1310.16,
+            "end": 1312.16,
+            "text": " we will go to the final step"
+        },
+        {
+            "start": 1312.16,
+            "end": 1314.16,
+            "text": " which is step 3"
+        },
+        {
+            "start": 1314.16,
+            "end": 1316.16,
+            "text": " which we will perform in DFS"
+        },
+        {
+            "start": 1316.16,
+            "end": 1318.16,
+            "text": " on the transpose graph"
+        },
+        {
+            "start": 1318.16,
+            "end": 1320.16,
+            "text": " we don't need to do normal DFS"
+        },
+        {
+            "start": 1320.16,
+            "end": 1322.16,
+            "text": " we need to perform the DFS"
+        },
+        {
+            "start": 1322.16,
+            "end": 1324.16,
+            "text": " on the graph"
+        },
+        {
+            "start": 1324.16,
+            "end": 1325.16,
+            "text": " how do we do that?"
+        },
+        {
+            "start": 1325.16,
+            "end": 1327.16,
+            "text": " we will write a normal DFS code"
+        },
+        {
+            "start": 1327.16,
+            "end": 1329.16,
+            "text": " the normal DFS code means"
+        },
+        {
+            "start": 1329.16,
+            "end": 1330.16,
+            "text": " void DFS"
+        },
+        {
+            "start": 1330.16,
+            "end": 1332.16,
+            "text": " we will have the current value"
+        },
+        {
+            "start": 1332.16,
+            "end": 1336.16,
+            "text": " and we will get this vector visited"
+        },
+        {
+            "start": 1336.16,
+            "end": 1339.16,
+            "text": " plus because we don't have the graph"
+        },
+        {
+            "start": 1339.16,
+            "end": 1341.16,
+            "text": " so we will have to pass the graph"
+        },
+        {
+            "start": 1341.16,
+            "end": 1344.16,
+            "text": " which means we will pass this graph"
+        },
+        {
+            "start": 1344.16,
+            "end": 1347.16,
+            "text": " let's call it graph"
+        },
+        {
+            "start": 1347.16,
+            "end": 1349.16,
+            "text": " and transpose graph"
+        },
+        {
+            "start": 1349.16,
+            "end": 1351.16,
+            "text": " let's call it graph"
+        },
+        {
+            "start": 1351.16,
+            "end": 1353.16,
+            "text": " transpose graph"
+        },
+        {
+            "start": 1353.16,
+            "end": 1356.16,
+            "text": " our DFS code will be the same"
+        },
+        {
+            "start": 1356.16,
+            "end": 1359.16,
+            "text": " we will mark the visited off current"
+        },
+        {
+            "start": 1359.16,
+            "end": 1362.16,
+            "text": " we will mark the same as the same as the same as the same"
+        },
+        {
+            "start": 1362.16,
+            "end": 1363.16,
+            "text": " but this is our"
+        },
+        {
+            "start": 1363.16,
+            "end": 1365.16,
+            "text": " transpose graph"
+        },
+        {
+            "start": 1365.16,
+            "end": 1368.16,
+            "text": " and we will check if the neighbor is visited"
+        },
+        {
+            "start": 1368.16,
+            "end": 1370.16,
+            "text": " and if the neighbor is not visited"
+        },
+        {
+            "start": 1370.16,
+            "end": 1372.16,
+            "text": " then we will call the DFS"
+        },
+        {
+            "start": 1372.16,
+            "end": 1373.16,
+            "text": " for the neighbor"
+        },
+        {
+            "start": 1373.16,
+            "end": 1374.16,
+            "text": " visited"
+        },
+        {
+            "start": 1374.16,
+            "end": 1377.16,
+            "text": " and transpose graph"
+        },
+        {
+            "start": 1377.16,
+            "end": 1378.16,
+            "text": " let's save it"
+        },
+        {
+            "start": 1378.16,
+            "end": 1379.16,
+            "text": " also the DFS"
+        },
+        {
+            "start": 1379.16,
+            "end": 1381.16,
+            "text": " in which we will visit the nodes"
+        },
+        {
+            "start": 1381.16,
+            "end": 1382.16,
+            "text": " in the same order"
+        },
+        {
+            "start": 1382.16,
+            "end": 1384.16,
+            "text": " we will get the current node"
+        },
+        {
+            "start": 1384.16,
+            "end": 1385.16,
+            "text": " in our node"
+        },
+        {
+            "start": 1385.16,
+            "end": 1387.16,
+            "text": " we will get the current node"
+        },
+        {
+            "start": 1387.16,
+            "end": 1391.16,
+            "text": " in which we will mark the non-incredible node"
+        },
+        {
+            "start": 1391.16,
+            "end": 1393.16,
+            "text": " and here we will perform the DFS"
+        },
+        {
+            "start": 1393.16,
+            "end": 1395.16,
+            "text": " we will perform the DFS"
+        },
+        {
+            "start": 1395.16,
+            "end": 1396.16,
+            "text": " in this order"
+        },
+        {
+            "start": 1396.16,
+            "end": 1398.16,
+            "text": " in which we will perform the DFS"
+        },
+        {
+            "start": 1398.16,
+            "end": 1401.16,
+            "text": " in which we will perform the top of the DFS"
+        },
+        {
+            "start": 1401.16,
+            "end": 1403.16,
+            "text": " in which the node is stored"
+        },
+        {
+            "start": 1403.16,
+            "end": 1404.16,
+            "text": " so let's apply a clue"
+        },
+        {
+            "start": 1404.16,
+            "end": 1406.16,
+            "text": " when the stack is not empty"
+        },
+        {
+            "start": 1406.16,
+            "end": 1408.16,
+            "text": " and the stack size is greater than zero"
+        },
+        {
+            "start": 1408.16,
+            "end": 1410.16,
+            "text": " then what will we do?"
+        },
+        {
+            "start": 1410.16,
+            "end": 1411.16,
+            "text": " we will pop out the current node"
+        },
+        {
+            "start": 1411.16,
+            "end": 1412.16,
+            "text": " from the stack"
+        },
+        {
+            "start": 1412.16,
+            "end": 1413.16,
+            "text": " we will pop out the top of the stack"
+        },
+        {
+            "start": 1413.16,
+            "end": 1416.16,
+            "text": " and if the node is not visited"
+        },
+        {
+            "start": 1416.16,
+            "end": 1420.3400000000001,
+            "text": " node is not visited if visited of current is false."
+        },
+        {
+            "start": 1420.3400000000001,
+            "end": 1424.8000000000002,
+            "text": " So in this case we will do the DFS through our current."
+        },
+        {
+            "start": 1424.8000000000002,
+            "end": 1432.2,
+            "text": " Plus we are going to pass the visited Boolean array and we are also going to pass the transpose graph."
+        },
+        {
+            "start": 1432.2,
+            "end": 1435.96,
+            "text": " And sadh me, because here our first connected component is going to be printed."
+        },
+        {
+            "start": 1435.96,
+            "end": 1441.3200000000002,
+            "text": " Means every DFS call will be printed for our SCCA to print a connected component."
+        },
+        {
+            "start": 1441.3200000000002,
+            "end": 1444.1200000000001,
+            "text": " So in this case we will print the end of line."
+        },
+        {
+            "start": 1444.12,
+            "end": 1454.28,
+            "text": " In fact, we can also print here that we are doing what we are printing the strongly connected components."
+        },
+        {
+            "start": 1454.28,
+            "end": 1457.28,
+            "text": " Let's save it."
+        },
+        {
+            "start": 1457.28,
+            "end": 1460.52,
+            "text": " And this is our entire logic of the cross-araju algorithm."
+        },
+        {
+            "start": 1460.52,
+            "end": 1466.9199999999998,
+            "text": " In step 1 we take the topological sorted order using topological sorting, which is already done in the previous lectures."
+        },
+        {
+            "start": 1466.9199999999998,
+            "end": 1470.7199999999998,
+            "text": " In step 2 we create our transpose graph which is very simple."
+        },
+        {
+            "start": 1470.72,
+            "end": 1473.88,
+            "text": " We are making a graph which is made of its copy."
+        },
+        {
+            "start": 1473.88,
+            "end": 1478.32,
+            "text": " In step 3 we are using topological sorted order in the stack."
+        },
+        {
+            "start": 1478.32,
+            "end": 1483.68,
+            "text": " In the transpose graph we are performing DFS which is already done in the logic of DFS."
+        },
+        {
+            "start": 1483.68,
+            "end": 1485.48,
+            "text": " And we are printing our nodes."
+        },
+        {
+            "start": 1485.48,
+            "end": 1492.1200000000001,
+            "text": " So from the main function we are going to call the function and here let's execute this."
+        },
+        {
+            "start": 1492.1200000000001,
+            "end": 1494.92,
+            "text": " So we have our strongly connected components printed."
+        },
+        {
+            "start": 1494.92,
+            "end": 1496.2,
+            "text": " We have 0, 1, 2."
+        },
+        {
+            "start": 1496.2,
+            "end": 1499.4,
+            "text": " This is our first strongly connected component, then 3 and then 4."
+        },
+        {
+            "start": 1499.68,
+            "end": 1502.3600000000001,
+            "text": " So in this way our cross-araju algorithm works."
+        },
+        {
+            "start": 1502.3600000000001,
+            "end": 1505.16,
+            "text": " Now we will talk about the time complexity of the algorithm."
+        },
+        {
+            "start": 1505.16,
+            "end": 1506.76,
+            "text": " We can look at the individual steps."
+        },
+        {
+            "start": 1506.76,
+            "end": 1508.8400000000001,
+            "text": " The first step is the topological sorting."
+        },
+        {
+            "start": 1508.8400000000001,
+            "end": 1513.8000000000002,
+            "text": " The topological sorting is already known that our time complexity is V plus E k."
+        },
+        {
+            "start": 1513.8000000000002,
+            "end": 1516.96,
+            "text": " So this is the time complexity of the first step."
+        },
+        {
+            "start": 1516.96,
+            "end": 1520.3200000000002,
+            "text": " Similarly, the second step also comes with the same time complexity."
+        },
+        {
+            "start": 1520.3200000000002,
+            "end": 1524.44,
+            "text": " Because we are not doing a graph, we are simply copying the entire graph and doing it."
+        },
+        {
+            "start": 1524.44,
+            "end": 1528.0800000000002,
+            "text": " So here also our time complexity is going to be V plus E."
+        },
+        {
+            "start": 1528.28,
+            "end": 1532.6399999999999,
+            "text": " And when we perform the DFS, we are performing all these nodes in the stack."
+        },
+        {
+            "start": 1532.6399999999999,
+            "end": 1536.6399999999999,
+            "text": " We don't have to perform DFS in the first step, but we are performing DFS."
+        },
+        {
+            "start": 1536.6399999999999,
+            "end": 1539.6399999999999,
+            "text": " So here we get the same time complexity."
+        },
+        {
+            "start": 1539.6399999999999,
+            "end": 1542.28,
+            "text": " So eventually our cross-araju algorithm works."
+        },
+        {
+            "start": 1542.28,
+            "end": 1546.3999999999999,
+            "text": " This is the final time complexity that we get."
+        },
+        {
+            "start": 1546.3999999999999,
+            "end": 1548.12,
+            "text": " And this is same as DFS."
+        },
+        {
+            "start": 1548.12,
+            "end": 1549.84,
+            "text": " This is same as topological sorting."
+        },
+        {
+            "start": 1549.84,
+            "end": 1554.6799999999998,
+            "text": " So this is actually a very optimized algorithm which is commonly used for the connected components."
+        },
+        {
+            "start": 1554.76,
+            "end": 1559.1200000000001,
+            "text": " So this is how the concept of strongly connected components using cross-araju zilvardam work."
+        },
+        {
+            "start": 1559.1200000000001,
+            "end": 1563.44,
+            "text": " And I hope that today's lecture will be very interesting to us."
+        },
+        {
+            "start": 1563.44,
+            "end": 1566.64,
+            "text": " Plus, the algorithm we have done with the same time is deep."
+        },
+        {
+            "start": 1566.64,
+            "end": 1570.2,
+            "text": " And topological sorting which we have already solved many questions."
+        },
+        {
+            "start": 1570.2,
+            "end": 1573.8,
+            "text": " We will also be able to use both the algorithms in this video."
+        },
+        {
+            "start": 1573.8,
+            "end": 1578.0,
+            "text": " So if we have successfully completed today's lecture, then we can mark our attendance down in the comments."
+        },
+        {
+            "start": 1578.0,
+            "end": 1582.6000000000001,
+            "text": " Also share our progress with me on Twitter, which we will get in the description box."
+        },
+        {
+            "start": 1582.6,
+            "end": 1585.6799999999998,
+            "text": " So today we will now add a few Visual Linux.-slecture learning and keep practicing."
+        }
+    ]
+}

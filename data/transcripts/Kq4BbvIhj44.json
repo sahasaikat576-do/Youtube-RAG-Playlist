@@ -1,0 +1,753 @@
+{
+    "video_id": "Kq4BbvIhj44",
+    "title": "Kth Smallest in BST | DSA Series : L.100",
+    "language": "hi",
+    "text": " Hi, it is one and welcome to the complete DSC series and today we are going to solve one more BST problem which is called Ket smallest in a BST. Now if we want to ask some other question about DSC then we will get the playlist in the available one. Also there is a link for a company-wise DSC sheet in the description box. To start, we will start with this problem called Ket smallest in a BST. This is also a 230 on lead code and this is very similar to one more problem which is called Ket largest. So, we have to solve some of the almost similar strategy. So, this is how we are going to solve the problem. Basically, we have a BST given which is the smallest value we need to return from this function. This is the function that we have to complete. For example, here let us suppose K-key value is 4k equal. Within our BST we know that this is the first smallest element. This is the second smallest element. This is the third smallest element and this is the fourth smallest element. So, for K is equal to 4, our answer we need to return is that is equal to 4. Now, in this way we can calculate Ket smallest element in BST. Because we will imagine that if we have all these BST nodes in the sorted order, then whenever data is sorted in the sorted order, it is very easy to find the smallest or the largest value. Basically, if we take this sorted order of the same tree, then that will be 1, 2, 3, 4, 5 and 6. And if we have this order, then we know that we will also reverse the fourth number in the node. That is going to be the Ket smallest number that we have to find. So, in some way, if we take BST nodes in the sorted order, then we can count the which node is coming in the order and compare that order with Ket and we can find out our answer. Now, in this way, we can take the nodes of our tree, they can take the sorted order. So, here the special property of BST is that we will help a lot which has been covered by almost every lecture. Which is the BST in BST. If we perform these order traversals, then in these order traversals, we are traversing the sorted order in our nodes. Basically, in order traversal goes like this, that first we will reverse our left sub tree, then we will reverse our root, then we are going to reverse the right sub tree. In this order, if we will reverse our tree, then we will travel in the sorted order of our nodes. Now, in this way, if we perform the main order, then we will travel in the sorted order of our nodes. But it is also essential to know that what is the exact order of our node? Like the first node order is equal to 1, the second node order is equal to 2, basically, which number of the number of occurrences is the sequence in which we are doing the sorted order of these order traversals. So, we have to travel in every node, and we have to track their order as well. So, what we can do is, we can use a global variable. We can take a global variable, let us call it order, which we will initialize with zero and basically, within this order, we will track each root value of order, we can order, we can say it as sequence, and this is the value that we will try to find out our k-at smallest. Whenever any node order is equal to k, we will get an answer there. So, we have created the order variable to track the order of all of the nodes. Along with that, how exactly are we going to track the order? Basically, if we talk about sorted or in order traversal, then in this way, we have the node arrangement of the range. Can we say that no node, let us suppose, this node is the order of this, if this is equal to some value x, so, the next node of the node will always be x plus 1. This will always be x plus 2, and this will always be x plus 3. Which means, if we know any node order, then in this order traversal, we always have to do the next root node, which we will do in the order of this, because we have sorted sequence, which we are doing. So, if we initialize the order, then whatever node in our first in order, we have to do the order value plus 1. Similarly, in second, we have to do the order value again plus 1, and in this way, in an incremented way, we will calculate the order for each node. So, first of all, let us look at the dry run for the entire approach, and then we will write our pseudo code. We will start with our root node, but because we are going to do the in order traversal, so, before the root node, we have to traverse the left subtree. So, before 5, we will go to 3, before 3, before 2, before 1, for 1, we will check its order. Now, on 1, we will go to our root node, and here, we have to check our order value. Basically, the order value, the order of 1 should be 1, but in order, there is a value stored in the order. So, this variable is basically storing the previous order value of the previous node. So, in the previous order, we have to do the same thing, so, we can check each node for each node, that whatever is the previous order, if we add 1 inside it, then what is the value of kk equal to 1? If the value of kk equal to 1, that means, we got our answer, so, from here, we can return the root value of the answer. So, for 1, here, the order should be equal to 1, that is, 0 plus 1, is this value equal to k? No. If our kk value is equal to 4, so, this value is not equal to k, which means, we will not get the answer here. So, what we will do? We will go back and go back, but one important step, before we perform the back track, that is, we have to always have to order the previous order in the next iteration, which we did not talk about. So, once we traverse the root, we will always update the order value by 1. We can call it order, or we can call it previous order. So, for the next iteration, the order of our order, the value of its value will be updated by 1. We calculated its order by 1, and now, we will talk about the order of 2. So, the previous order is 1 plus 1, this is not equal to k, k is equal to 4. So, in this case, we calculated the order here, but from here, we will go back and go back and go back and go back and update the order for the next iteration. Similarly, we will calculate the order for 3, this is equal to 3, 3 is not equal to k, so, this means, we have to update our order and we will go to our right subtremit for the next iteration. For 4, the previous order is 3 plus 1 is equal to 4, which means, here we have our answer. As we get our answer, we will return our old levels to our value, which is the final answer. So, if we get a answer, then we will return our root value in that case, and if we do not get the answer, then in that case, we are going to return minus 1 to indicate that the solution hasn't been found yet. So, here we got our final order which was equal to 4, which means, we will return from here, 3 by the right subtremit will come from 4, so, this will return the upper level to 4, 5 by the upper level to 4. So, when we perform the recursion in the main order, we will call the left subtrek, if the left subtrek has a valid answer, then we are going to return the valid answer because we don't need to check further. Otherwise, we will check for our root, and then we will call our right subtrek call, after updating the previous order. So, how is the entire pseudo code going to look like? Basically, in the pseudo code, we simply need to write our in order code for traversal. So, what can we do? We can make a variable, let's call it previous order, which we will initialize with the root, and we have a function called integer, let's call it kth smallest, which we have a root in it, and we have the k value. Now, in this order, first of all, we know that our base case will be, if the root value of the root is equal to 0, so, in this case, we don't do our answer, so, we will return minus 1, minus 1 indicates that we haven't got our answer yet. After that, if we have a left subtrek, we have no node in it, so, we are going to make the call for the left subtrek. If we call the left subtrek, then we will call the kth smallest for root, and we will pass it in k, from the left to the left, we have the value of the answer, if the answer value is not equal to minus 1, which means, for example, we have to stand on 5, from the left, the answer value is equal to 4, 4 is the answer that is in the left, which is the kth smallest already in the left, so, we don't need to perform any such extra, we will return the same, we will return the value of the our left answer value, so, this is the entire logic for traversing the left subtrek, then we will check our current value, if the previous order plus 1 becomes equal to k, in that case, we know that this condition is here, so, let us remove this line and put this condition here, so, we first need to check our current node, and for the next iteration, we will make our previous order, previous order plus 1 is equal to k, so, this is the work we are doing on our root level, this is the work for the left subtrek in an order to us, this is the work that we are doing for the root node, let us try and minimize this a bit, and finally, go to the last, we have to do this work for our root, if the root of the right subtrek exists, in that case, we will calculate the right answer, for the right answer, we will call the smallest by passing root of the right, and with that, our k value, if the right answer does not get us minus 1, in that case, we will return the right answer value, so, this is the logic for the right subtrek, if the left subtrek is valid answer, then we are going to return this, if we get valid answer, then we will return the right answer, then we will return the right answer, but if we do not get valid answer, which is the kth smallest value, in that case, at the end, we are just going to return minus 1 to indicate that we have not found the answer yet, so, this is the entire logic of finding the kth smallest in a BST, now, here, the time complexity will be, that will be the time complexity of an order traversal, which is big of n, that is, linear time complexity solution, we solve this question, now let us convert the pseudo code into c plus code, first of all, we will create a variable, let us call this previous order, we will initialize it with zero, if our root value is null, this is the base case, in that case, we are going to return minus 1 to indicate that kth smallest, now, we have not found it yet, and the minus 1 value, we are using this only, when we already have the question given, that our node value is never negative, in case negative values are allowed, so, we need to answer the global variable in the form of a pointer, we can store it, now, first of all, we are going to make the call for the left sub tree, if root k left node is not equal to null, in those case, we will get the left answer by calling kth smallest, this is the same function that we have to call for root k left and k value, if left answer is not equal to minus 1, in that case, we will return the left answer as the final answer, we will check our root value, for the root value, if previous order plus 1 becomes equal to k, in that case, we will found the answer at root level, and we are going to return root value, no, so, we will update previous order plus 1 for the next iteration, and this is the same function, we will do the right sub tree, so, we are going to make the call for root k right, where we have the right answer, and we can also compare it, we can return it from here, and at the end, if we do not find the answer, we are going to return a minus 1 value, so, this is the entire logic for solving the problem, let us run our code, we can just update integer values, let us rerun the code, and submit it, so, this is how we solve the problem of finding the kth smallest in a BST, so, if you have successfully completed today's lecture, you can mark it and is down in the comments, in this case, you can also share your DSA progress with me on twitter, which is coming, you will get a description box in the description box, today, we will have a look at the next lecture, till then keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.0,
+            "text": " Hi, it is one and welcome to the complete DSC series and today we are going to solve"
+        },
+        {
+            "start": 8.0,
+            "end": 11.0,
+            "text": " one more BST problem which is called Ket smallest in a BST."
+        },
+        {
+            "start": 11.0,
+            "end": 15.0,
+            "text": " Now if we want to ask some other question about DSC then we will get the playlist in the"
+        },
+        {
+            "start": 15.0,
+            "end": 19.0,
+            "text": " available one. Also there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 19.0,
+            "end": 25.0,
+            "text": " To start, we will start with this problem called Ket smallest in a BST. This is also a"
+        },
+        {
+            "start": 25.0,
+            "end": 31.0,
+            "text": " 230 on lead code and this is very similar to one more problem which is called Ket largest."
+        },
+        {
+            "start": 31.0,
+            "end": 35.0,
+            "text": " So, we have to solve some of the almost similar strategy. So, this is how we are going to solve"
+        },
+        {
+            "start": 35.0,
+            "end": 40.0,
+            "text": " the problem. Basically, we have a BST given which is the smallest value we need to return"
+        },
+        {
+            "start": 40.0,
+            "end": 45.0,
+            "text": " from this function. This is the function that we have to complete. For example, here"
+        },
+        {
+            "start": 45.0,
+            "end": 50.0,
+            "text": " let us suppose K-key value is 4k equal. Within our BST we know that this is the first smallest"
+        },
+        {
+            "start": 50.0,
+            "end": 54.0,
+            "text": " element. This is the second smallest element. This is the third smallest element and this is the"
+        },
+        {
+            "start": 55.0,
+            "end": 60.0,
+            "text": " fourth smallest element. So, for K is equal to 4, our answer we need to return is"
+        },
+        {
+            "start": 60.0,
+            "end": 66.0,
+            "text": " that is equal to 4. Now, in this way we can calculate Ket smallest element in BST."
+        },
+        {
+            "start": 66.0,
+            "end": 74.0,
+            "text": " Because we will imagine that if we have all these BST nodes in the sorted order, then"
+        },
+        {
+            "start": 74.0,
+            "end": 79.0,
+            "text": " whenever data is sorted in the sorted order, it is very easy to find the smallest or the largest"
+        },
+        {
+            "start": 80.0,
+            "end": 86.0,
+            "text": " value. Basically, if we take this sorted order of the same tree, then that will be 1, 2, 3, 4, 5 and 6."
+        },
+        {
+            "start": 86.0,
+            "end": 93.0,
+            "text": " And if we have this order, then we know that we will also reverse the fourth number in the"
+        },
+        {
+            "start": 93.0,
+            "end": 99.0,
+            "text": " node. That is going to be the Ket smallest number that we have to find. So, in some"
+        },
+        {
+            "start": 99.0,
+            "end": 105.0,
+            "text": " way, if we take BST nodes in the sorted order, then we can count the which node is coming"
+        },
+        {
+            "start": 106.0,
+            "end": 111.0,
+            "text": " in the order and compare that order with Ket and we can find out our answer."
+        },
+        {
+            "start": 111.0,
+            "end": 116.0,
+            "text": " Now, in this way, we can take the nodes of our tree, they can take the sorted order. So, here"
+        },
+        {
+            "start": 116.0,
+            "end": 120.0,
+            "text": " the special property of BST is that we will help a lot which has been covered by almost"
+        },
+        {
+            "start": 120.0,
+            "end": 129.0,
+            "text": " every lecture. Which is the BST in BST. If we perform these order traversals, then in these"
+        },
+        {
+            "start": 129.0,
+            "end": 134.0,
+            "text": " order traversals, we are traversing the sorted order in our nodes. Basically, in order"
+        },
+        {
+            "start": 135.0,
+            "end": 139.0,
+            "text": " traversal goes like this, that first we will reverse our left sub tree, then we will reverse"
+        },
+        {
+            "start": 139.0,
+            "end": 143.0,
+            "text": " our root, then we are going to reverse the right sub tree. In this order, if we will reverse"
+        },
+        {
+            "start": 143.0,
+            "end": 150.0,
+            "text": " our tree, then we will travel in the sorted order of our nodes. Now, in this way, if we"
+        },
+        {
+            "start": 150.0,
+            "end": 155.0,
+            "text": " perform the main order, then we will travel in the sorted order of our nodes. But it is also"
+        },
+        {
+            "start": 155.0,
+            "end": 162.0,
+            "text": " essential to know that what is the exact order of our node? Like the first node order is equal"
+        },
+        {
+            "start": 163.0,
+            "end": 168.0,
+            "text": " to 1, the second node order is equal to 2, basically, which number of the number of occurrences"
+        },
+        {
+            "start": 168.0,
+            "end": 174.0,
+            "text": " is the sequence in which we are doing the sorted order of these order traversals. So, we"
+        },
+        {
+            "start": 174.0,
+            "end": 179.0,
+            "text": " have to travel in every node, and we have to track their order as well. So, what we can do is,"
+        },
+        {
+            "start": 179.0,
+            "end": 184.0,
+            "text": " we can use a global variable. We can take a global variable, let us call it order,"
+        },
+        {
+            "start": 184.0,
+            "end": 189.0,
+            "text": " which we will initialize with zero and basically, within this order, we will track"
+        },
+        {
+            "start": 189.0,
+            "end": 196.0,
+            "text": " each root value of order, we can order, we can say it as sequence, and this is the"
+        },
+        {
+            "start": 196.0,
+            "end": 203.0,
+            "text": " value that we will try to find out our k-at smallest. Whenever any node order is equal to k,"
+        },
+        {
+            "start": 203.0,
+            "end": 208.0,
+            "text": " we will get an answer there. So, we have created the order variable to track the order of"
+        },
+        {
+            "start": 208.0,
+            "end": 213.0,
+            "text": " all of the nodes. Along with that, how exactly are we going to track the order? Basically, if"
+        },
+        {
+            "start": 213.0,
+            "end": 218.0,
+            "text": " we talk about sorted or in order traversal, then in this way, we have the node arrangement of the"
+        },
+        {
+            "start": 218.0,
+            "end": 225.0,
+            "text": " range. Can we say that no node, let us suppose, this node is the order of this, if this"
+        },
+        {
+            "start": 225.0,
+            "end": 231.0,
+            "text": " is equal to some value x, so, the next node of the node will always be x plus 1. This will"
+        },
+        {
+            "start": 231.0,
+            "end": 236.0,
+            "text": " always be x plus 2, and this will always be x plus 3. Which means, if we"
+        },
+        {
+            "start": 236.0,
+            "end": 242.0,
+            "text": " know any node order, then in this order traversal, we always have to do the next root node,"
+        },
+        {
+            "start": 242.0,
+            "end": 247.0,
+            "text": " which we will do in the order of this, because we have sorted sequence, which we are"
+        },
+        {
+            "start": 247.0,
+            "end": 253.0,
+            "text": " doing. So, if we initialize the order, then whatever node in our first in order, we"
+        },
+        {
+            "start": 253.0,
+            "end": 258.0,
+            "text": " have to do the order value plus 1. Similarly, in second, we have to do the order value"
+        },
+        {
+            "start": 258.0,
+            "end": 262.0,
+            "text": " again plus 1, and in this way, in an incremented way, we will calculate the order for"
+        },
+        {
+            "start": 262.0,
+            "end": 267.0,
+            "text": " each node. So, first of all, let us look at the dry run for the entire approach, and"
+        },
+        {
+            "start": 267.0,
+            "end": 272.0,
+            "text": " then we will write our pseudo code. We will start with our root node, but because we are going"
+        },
+        {
+            "start": 272.0,
+            "end": 275.0,
+            "text": " to do the in order traversal, so, before the root node, we have to traverse the left"
+        },
+        {
+            "start": 275.0,
+            "end": 280.0,
+            "text": " subtree. So, before 5, we will go to 3, before 3, before 2, before 1,"
+        },
+        {
+            "start": 280.0,
+            "end": 286.0,
+            "text": " for 1, we will check its order. Now, on 1, we will go to our root node, and here,"
+        },
+        {
+            "start": 286.0,
+            "end": 291.0,
+            "text": " we have to check our order value. Basically, the order value, the order of 1 should"
+        },
+        {
+            "start": 291.0,
+            "end": 295.0,
+            "text": " be 1, but in order, there is a value stored in the order. So, this variable is basically"
+        },
+        {
+            "start": 295.0,
+            "end": 300.0,
+            "text": " storing the previous order value of the previous node. So, in the previous order,"
+        },
+        {
+            "start": 300.0,
+            "end": 303.0,
+            "text": " we have to do the same thing, so, we can check each node for each node, that whatever"
+        },
+        {
+            "start": 303.0,
+            "end": 307.0,
+            "text": " is the previous order, if we add 1 inside it, then what is the value of kk"
+        },
+        {
+            "start": 307.0,
+            "end": 313.0,
+            "text": " equal to 1? If the value of kk equal to 1, that means, we got our answer, so,"
+        },
+        {
+            "start": 313.0,
+            "end": 318.0,
+            "text": " from here, we can return the root value of the answer. So, for 1, here,"
+        },
+        {
+            "start": 318.0,
+            "end": 323.0,
+            "text": " the order should be equal to 1, that is, 0 plus 1, is this value equal to k? No."
+        },
+        {
+            "start": 323.0,
+            "end": 327.0,
+            "text": " If our kk value is equal to 4, so, this value is not equal to k, which means,"
+        },
+        {
+            "start": 327.0,
+            "end": 332.0,
+            "text": " we will not get the answer here. So, what we will do? We will go back and go back, but"
+        },
+        {
+            "start": 332.0,
+            "end": 336.0,
+            "text": " one important step, before we perform the back track, that is,"
+        },
+        {
+            "start": 336.0,
+            "end": 341.0,
+            "text": " we have to always have to order the previous order in the next iteration,"
+        },
+        {
+            "start": 341.0,
+            "end": 346.0,
+            "text": " which we did not talk about. So, once we traverse the root, we will always"
+        },
+        {
+            "start": 346.0,
+            "end": 351.0,
+            "text": " update the order value by 1. We can call it order, or we can call it"
+        },
+        {
+            "start": 351.0,
+            "end": 353.0,
+            "text": " previous order. So, for the next iteration, the order of our"
+        },
+        {
+            "start": 353.0,
+            "end": 357.0,
+            "text": " order, the value of its value will be updated by 1. We calculated its order"
+        },
+        {
+            "start": 357.0,
+            "end": 362.0,
+            "text": " by 1, and now, we will talk about the order of 2. So, the previous order is 1 plus 1,"
+        },
+        {
+            "start": 362.0,
+            "end": 367.0,
+            "text": " this is not equal to k, k is equal to 4. So, in this case, we calculated the order here,"
+        },
+        {
+            "start": 367.0,
+            "end": 370.0,
+            "text": " but from here, we will go back and go back and go back and go back and"
+        },
+        {
+            "start": 370.0,
+            "end": 374.0,
+            "text": " update the order for the next iteration. Similarly, we will calculate the order for 3,"
+        },
+        {
+            "start": 374.0,
+            "end": 379.0,
+            "text": " this is equal to 3, 3 is not equal to k, so, this means, we have to"
+        },
+        {
+            "start": 379.0,
+            "end": 384.0,
+            "text": " update our order and we will go to our right subtremit for the next iteration."
+        },
+        {
+            "start": 384.0,
+            "end": 389.0,
+            "text": " For 4, the previous order is 3 plus 1 is equal to 4, which means,"
+        },
+        {
+            "start": 389.0,
+            "end": 394.0,
+            "text": " here we have our answer. As we get our answer, we will return our"
+        },
+        {
+            "start": 394.0,
+            "end": 399.0,
+            "text": " old levels to our value, which is the final answer. So, if we get"
+        },
+        {
+            "start": 399.0,
+            "end": 403.0,
+            "text": " a answer, then we will return our root value in that case, and if"
+        },
+        {
+            "start": 403.0,
+            "end": 406.0,
+            "text": " we do not get the answer, then in that case, we are going to return minus 1 to"
+        },
+        {
+            "start": 406.0,
+            "end": 410.0,
+            "text": " indicate that the solution hasn't been found yet. So, here we got our final"
+        },
+        {
+            "start": 410.0,
+            "end": 414.0,
+            "text": " order which was equal to 4, which means, we will return from here,"
+        },
+        {
+            "start": 414.0,
+            "end": 417.0,
+            "text": " 3 by the right subtremit will come from 4, so, this will return the upper level to 4,"
+        },
+        {
+            "start": 417.0,
+            "end": 421.0,
+            "text": " 5 by the upper level to 4. So, when we perform the recursion in the main"
+        },
+        {
+            "start": 421.0,
+            "end": 425.0,
+            "text": " order, we will call the left subtrek, if the left subtrek has a valid answer,"
+        },
+        {
+            "start": 425.0,
+            "end": 428.0,
+            "text": " then we are going to return the valid answer because we don't need to check"
+        },
+        {
+            "start": 428.0,
+            "end": 432.0,
+            "text": " further. Otherwise, we will check for our root, and then we will call our right subtrek"
+        },
+        {
+            "start": 432.0,
+            "end": 437.0,
+            "text": " call, after updating the previous order. So, how is the entire pseudo code going to"
+        },
+        {
+            "start": 437.0,
+            "end": 441.0,
+            "text": " look like? Basically, in the pseudo code, we simply need to write our"
+        },
+        {
+            "start": 441.0,
+            "end": 446.0,
+            "text": " in order code for traversal. So, what can we do?"
+        },
+        {
+            "start": 446.0,
+            "end": 450.0,
+            "text": " We can make a variable, let's call it previous order, which we will"
+        },
+        {
+            "start": 450.0,
+            "end": 455.0,
+            "text": " initialize with the root, and we have a function called integer, let's call"
+        },
+        {
+            "start": 455.0,
+            "end": 461.0,
+            "text": " it kth smallest, which we have a root in it, and we have the k value."
+        },
+        {
+            "start": 462.0,
+            "end": 466.0,
+            "text": " Now, in this order, first of all, we know that our base case will be, if the"
+        },
+        {
+            "start": 466.0,
+            "end": 470.0,
+            "text": " root value of the root is equal to 0, so, in this case, we don't"
+        },
+        {
+            "start": 470.0,
+            "end": 474.0,
+            "text": " do our answer, so, we will return minus 1, minus 1 indicates that we"
+        },
+        {
+            "start": 474.0,
+            "end": 477.0,
+            "text": " haven't got our answer yet. After that, if we have a left subtrek,"
+        },
+        {
+            "start": 477.0,
+            "end": 481.0,
+            "text": " we have no node in it, so, we are going to make the call for the left subtrek."
+        },
+        {
+            "start": 481.0,
+            "end": 486.0,
+            "text": " If we call the left subtrek, then we will call the kth smallest for"
+        },
+        {
+            "start": 486.0,
+            "end": 490.0,
+            "text": " root, and we will pass it in k, from the left to the left, we have"
+        },
+        {
+            "start": 490.0,
+            "end": 498.0,
+            "text": " the value of the answer, if the answer value is not equal to minus 1,"
+        },
+        {
+            "start": 498.0,
+            "end": 502.0,
+            "text": " which means, for example, we have to stand on 5, from the left, the answer value"
+        },
+        {
+            "start": 502.0,
+            "end": 507.0,
+            "text": " is equal to 4, 4 is the answer that is in the left, which is"
+        },
+        {
+            "start": 507.0,
+            "end": 511.0,
+            "text": " the kth smallest already in the left, so, we don't need to perform any such"
+        },
+        {
+            "start": 511.0,
+            "end": 515.0,
+            "text": " extra, we will return the same, we will return the value of the"
+        },
+        {
+            "start": 515.0,
+            "end": 521.0,
+            "text": " our left answer value, so, this is the entire logic for traversing the"
+        },
+        {
+            "start": 521.0,
+            "end": 527.0,
+            "text": " left subtrek, then we will check our current value, if the previous order plus"
+        },
+        {
+            "start": 527.0,
+            "end": 532.0,
+            "text": " 1 becomes equal to k, in that case, we know that this condition is"
+        },
+        {
+            "start": 532.0,
+            "end": 539.0,
+            "text": " here, so, let us remove this line and put this condition here, so,"
+        },
+        {
+            "start": 539.0,
+            "end": 543.0,
+            "text": " we first need to check our current node, and for the next iteration,"
+        },
+        {
+            "start": 543.0,
+            "end": 549.0,
+            "text": " we will make our previous order, previous order plus 1 is equal to k, so, this is the"
+        },
+        {
+            "start": 549.0,
+            "end": 552.0,
+            "text": " work we are doing on our root level, this is the work for the left subtrek"
+        },
+        {
+            "start": 552.0,
+            "end": 556.0,
+            "text": " in an order to us, this is the work that we are doing for the root node, let us"
+        },
+        {
+            "start": 556.0,
+            "end": 561.0,
+            "text": " try and minimize this a bit, and finally, go to the last, we have to do this"
+        },
+        {
+            "start": 561.0,
+            "end": 567.0,
+            "text": " work for our root, if the root of the right subtrek exists, in that case,"
+        },
+        {
+            "start": 567.0,
+            "end": 571.0,
+            "text": " we will calculate the right answer, for the right answer, we will call the"
+        },
+        {
+            "start": 571.0,
+            "end": 578.0,
+            "text": " smallest by passing root of the right, and with that, our k value, if the"
+        },
+        {
+            "start": 578.0,
+            "end": 587.0,
+            "text": " right answer does not get us minus 1, in that case, we will return the right answer"
+        },
+        {
+            "start": 587.0,
+            "end": 595.0,
+            "text": " value, so, this is the logic for the right subtrek, if the left subtrek"
+        },
+        {
+            "start": 595.0,
+            "end": 599.0,
+            "text": " is valid answer, then we are going to return this, if we get valid answer, then we will"
+        },
+        {
+            "start": 599.0,
+            "end": 604.0,
+            "text": " return the right answer, then we will return the right answer, but if we do not get"
+        },
+        {
+            "start": 604.0,
+            "end": 609.0,
+            "text": " valid answer, which is the kth smallest value, in that case, at the end, we are just"
+        },
+        {
+            "start": 609.0,
+            "end": 614.0,
+            "text": " going to return minus 1 to indicate that we have not found the answer yet, so, this is"
+        },
+        {
+            "start": 614.0,
+            "end": 618.0,
+            "text": " the entire logic of finding the kth smallest in a BST, now, here, the time complexity"
+        },
+        {
+            "start": 618.0,
+            "end": 622.0,
+            "text": " will be, that will be the time complexity of an order traversal, which is big of"
+        },
+        {
+            "start": 622.0,
+            "end": 626.0,
+            "text": " n, that is, linear time complexity solution, we solve this question, now let us"
+        },
+        {
+            "start": 626.0,
+            "end": 632.0,
+            "text": " convert the pseudo code into c plus code, first of all, we will create a variable, let us"
+        },
+        {
+            "start": 632.0,
+            "end": 638.0,
+            "text": " call this previous order, we will initialize it with zero, if our root value is null,"
+        },
+        {
+            "start": 638.0,
+            "end": 643.0,
+            "text": " this is the base case, in that case, we are going to return minus 1 to indicate that"
+        },
+        {
+            "start": 643.0,
+            "end": 647.0,
+            "text": " kth smallest, now, we have not found it yet, and the minus 1 value, we are using this"
+        },
+        {
+            "start": 647.0,
+            "end": 652.0,
+            "text": " only, when we already have the question given, that our node value is never"
+        },
+        {
+            "start": 653.0,
+            "end": 657.0,
+            "text": " negative, in case negative values are allowed, so, we need to answer the global variable"
+        },
+        {
+            "start": 657.0,
+            "end": 662.0,
+            "text": " in the form of a pointer, we can store it, now, first of all, we are going to make the"
+        },
+        {
+            "start": 662.0,
+            "end": 668.0,
+            "text": " call for the left sub tree, if root k left node is not equal to null, in those case, we"
+        },
+        {
+            "start": 668.0,
+            "end": 676.0,
+            "text": " will get the left answer by calling kth smallest, this is the same function that we have to call"
+        },
+        {
+            "start": 677.0,
+            "end": 685.0,
+            "text": " for root k left and k value, if left answer is not equal to minus 1, in that case, we"
+        },
+        {
+            "start": 685.0,
+            "end": 691.0,
+            "text": " will return the left answer as the final answer, we will check our root value,"
+        },
+        {
+            "start": 691.0,
+            "end": 698.0,
+            "text": " for the root value, if previous order plus 1 becomes equal to k, in that case, we will"
+        },
+        {
+            "start": 698.0,
+            "end": 703.0,
+            "text": " found the answer at root level, and we are going to return root value, no, so,"
+        },
+        {
+            "start": 704.0,
+            "end": 710.0,
+            "text": " we will update previous order plus 1 for the next iteration, and this is the same"
+        },
+        {
+            "start": 710.0,
+            "end": 715.0,
+            "text": " function, we will do the right sub tree, so, we are going to make the call for root"
+        },
+        {
+            "start": 715.0,
+            "end": 722.0,
+            "text": " k right, where we have the right answer, and we can also compare it, we can return it"
+        },
+        {
+            "start": 722.0,
+            "end": 726.0,
+            "text": " from here, and at the end, if we do not find the answer, we are going to return a minus"
+        },
+        {
+            "start": 726.0,
+            "end": 731.0,
+            "text": " 1 value, so, this is the entire logic for solving the problem, let us run our code,"
+        },
+        {
+            "start": 733.0,
+            "end": 740.0,
+            "text": " we can just update integer values, let us rerun the code, and submit it, so, this is"
+        },
+        {
+            "start": 740.0,
+            "end": 751.0,
+            "text": " how we solve the problem of finding the kth smallest in a BST, so, if you have successfully"
+        },
+        {
+            "start": 751.0,
+            "end": 753.0,
+            "text": " completed today's lecture, you can mark it and is down in the comments,"
+        },
+        {
+            "start": 753.0,
+            "end": 756.0,
+            "text": " in this case, you can also share your DSA progress with me on twitter,"
+        },
+        {
+            "start": 756.0,
+            "end": 758.0,
+            "text": " which is coming, you will get a description box in the description box,"
+        },
+        {
+            "start": 758.0,
+            "end": 762.0,
+            "text": " today, we will have a look at the next lecture, till then keep learning and keep exploring."
+        }
+    ]
+}

@@ -1,0 +1,728 @@
+{
+    "video_id": "nzaHG0dme4g",
+    "title": "Middle of a Linked List | DSA Series by @shradhaKD",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve one more important classical linked list problem which is called find the middle of linked list. Now if I want to do DSC then I will get the same play list in the development. Also there is a link for a company wise DSC sheet in the description box. To start with this problem is called middle of a linked list where we are given a linked list. This is a link for a company wise DSC sheet and it can also contain odd number of nodes. We have a middle of linked list node which is in the second node of the event and in the odd case it is obvious that this is going to be the middle node. In nodes we have to return this from the function. Now this problem is also question number 876 on lead code which is given in the linked list structure we have already given. We basically have to complete this function which is called middle node which is given in the head given by the link list and we have to return the middle node point. So to solve this question let us take an example of two linked lists. Our first linked list is that we have given the number of nodes which is the count of 6. This is a given size linked list. In the second linked list we have given the second linked list of 5. For the odd size linked list we know that this is going to be the middle node which we have highlighted and the head given is also given. For the size given given we know that we have to return the second node as the middle node. The answer will be equal to 4 and the head of the linked list is also given to us. Now this question is a comparatively easy question and we have multiple approaches available to solve this question. The simplest approach is that we have to calculate the size of the linked list first. We have to traverse the entire linked list and calculate the size of the linked list. After that we will divide the number of nodes by 2. For the first linked list we have the size that will be equal to 2. For the second linked list we have the size that will be equal to 5. For the size of this linked list we will divide the size by 2. We can take a temporary pointer which will be used on every node until our linked list is not reached to the null node. We will calculate the size of the linked list as we will reach the null node. After that we have calculated the size of the linked list by 2. For the second linked list we can return the node by calculating the size of the linked list. This is the most straightforward way to solve this problem. This approach is very simple. In fact I am 100% sure that we have already seen the two lectures of our linked list. So solving the question is very easy and this is the only thing we can do. We will use another interesting approach to solve this question which is called the slow fast pointer approach. In this approach we will benefit from that we will find a single loop in the middle of the linked list. This is a very classical linked list based approach. This approach is not only the question of the next lecture which will be about the cycle detection in the linked list. We will also use the same slow fast pointer approach. This approach is very important for the interview point of view which we should know about. In the slow fast pointer approach we will take two pointers. One is our slow pointer and the other is our fast pointer. So we will create two pointers for ourselves. One is our slow pointer which we will initialize with our head and the other is our fast pointer. And this too we will initialize our head. So let us take an example. This is the slow pointer and this is the fast pointer. Now the name of the slow and fast is basically the speed of moving them. We will update our slow pointer every time by 1. And we will update our fast pointer every time by 2. By 1 we will update the slow pointer that if we want to move the slow pointer to the next time, then we will move the slow pointer to the next time. We will update the slow pointer to the next time. Similarly, the fast pointer is not one but the other two. So if we want to update the fast, then the fast will always be equal to the next time. Next value. Similarly, we will do the slow again and again. And we will move the slow and fast pointers to the next time. Till the time our fast pointer does not cross our entire link list. Because we obviously know that fast pointer moves from the slow pointer to the double speed. So definitely first of all we will cover our entire link list. And as soon as we cover the fast pointer, our slow pointer will be pointing to the middle of the link list. We can verify this. Let's see how we will verify it. Let's take an example. First of all, we will start the slow and fast with the same head. Every time we will move the slow, fast will move by 2. Again, we will move the slow by 1, fast will move by 1, 2. Slow will move by 1, fast will move by 1 and 2. Now, as fast value is null, we cannot move further. So here we have to stop and where the slow is pointing to the middle of the link list. That is, the first case where our link list is even size, we will keep it there. We will keep it when our fast pointer becomes equal to the null value. So, the condition of one hand will be that when our fast becomes equal to the null value, that means we have to go up to the point where the value of the fast is null. Same thing, we will take the odd size of the link list. We will take slow and fast pointers. We will always move the slow by 1 or in fact, we will take a little bit from the bottom. We have moved the slow by 1, fast will move by 1 and 2. Now, the first point is that we always move from plus 2. We cannot take it from plus 1. So, to move from plus 2, because the next step is not to stop the execution here. Now, as fast has reached here, the slow is pointing at the middle of the link list. And this is the answer we will get. So, in the case of the odd link list, we have to stop where our fast is null. Because we point the next step, then the next step is null. So, the next step will not exist because the null is not valid. So, here in the case of the odd size link list, we have to stop here. Or we have to go up to here until the next step is not equal to the null value. So, in our pseudo code, we will start with slow and fast pointers. So, we will initialize the two points slow and fast. And we are going to run a loop. Until we get the null or the next step is null. Until we get the next step, then we have to go up to the next step. So, from this way, we will write the code. Until we get the null or the next step is null. Or the next step is not on the last node. Then we can move the fast. Because we already know that our link list is the odd size. Even if we reach any case, we will get the loop from here. And as we get the loop from here, we will know that our slow is pointing to the middle of the link list. So, in the last, we will return the slow pointer as our answer. So, in this way, we will write our pseudo code. Because we have used only two pointers extra. So, our space complexity is equal to big O1. Our time complexity is because we are running a single loop. We have put a single loop on the whole link list. So, our time complexity will be big O of n, where n represents the number of nodes in the link list. And slow fast pointer as compared to the brute force approach, is the benefit of using the root force. Here, we are taking a single pass. Single pass means, we will calculate this size of our link list once again. We will calculate this loop once again. We will try to find the second loop by 2 plus 1 node. Here, we will find the middle of the link list in the single iteration. And that is the beauty of this approach. So, we convert the pseudo code to actual code. So, in the question of the number, we are going to start with the link list nodes. In this, we will create our slow, initialize with the head. Along with that, we will create our first pointer. We have to run a loop, until my fast is not equal to null. And my fast, next is also not equal to null. Because we cannot do fast null, as in this case, fast is not equal to null. But, we should not even do the next step. Otherwise, we will move. Every time, we will update the slow by 1. That is, slow is equal to slow next. And we will update the fast by 2. That is, fast is equal to the next step of fast. And at the end of the loop, we will return the slow pointer as our final answer. Because the slow pointer is pointing to our middle of the link list. Before running the code, let us change this to fast is equal to head. And now, let us run the code. And submit it. So, in this way, our code is submitted successfully. And this is how we solve the problem of middle of a link list. So, if we have completed our lecture successfully, then we can mark our attendance down in the comments. And also share your progress with me on Twitter, which will be in the description box in the description box. Today, we will not get any clicks to learn till then, keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.72,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve one more"
+        },
+        {
+            "start": 8.72,
+            "end": 12.68,
+            "text": " important classical linked list problem which is called find the middle of linked list."
+        },
+        {
+            "start": 12.68,
+            "end": 17.400000000000002,
+            "text": " Now if I want to do DSC then I will get the same play list in the development."
+        },
+        {
+            "start": 17.400000000000002,
+            "end": 20.52,
+            "text": " Also there is a link for a company wise DSC sheet in the description box."
+        },
+        {
+            "start": 20.52,
+            "end": 25.84,
+            "text": " To start with this problem is called middle of a linked list where we are given a linked"
+        },
+        {
+            "start": 25.84,
+            "end": 26.84,
+            "text": " list."
+        },
+        {
+            "start": 26.84,
+            "end": 30.84,
+            "text": " This is a link for a company wise DSC sheet and it can also contain odd number of nodes."
+        },
+        {
+            "start": 30.84,
+            "end": 36.8,
+            "text": " We have a middle of linked list node which is in the second node of the event and in the"
+        },
+        {
+            "start": 36.8,
+            "end": 40.08,
+            "text": " odd case it is obvious that this is going to be the middle node."
+        },
+        {
+            "start": 40.08,
+            "end": 42.519999999999996,
+            "text": " In nodes we have to return this from the function."
+        },
+        {
+            "start": 42.519999999999996,
+            "end": 46.08,
+            "text": " Now this problem is also question number 876 on lead code which is given in the linked"
+        },
+        {
+            "start": 46.08,
+            "end": 48.32,
+            "text": " list structure we have already given."
+        },
+        {
+            "start": 48.32,
+            "end": 52.04,
+            "text": " We basically have to complete this function which is called middle node which is given"
+        },
+        {
+            "start": 52.04,
+            "end": 57.04,
+            "text": " in the head given by the link list and we have to return the middle node point."
+        },
+        {
+            "start": 57.04,
+            "end": 60.04,
+            "text": " So to solve this question let us take an example of two linked lists."
+        },
+        {
+            "start": 60.04,
+            "end": 66.03999999999999,
+            "text": " Our first linked list is that we have given the number of nodes which is the count of 6."
+        },
+        {
+            "start": 66.03999999999999,
+            "end": 68.03999999999999,
+            "text": " This is a given size linked list."
+        },
+        {
+            "start": 68.03999999999999,
+            "end": 73.03999999999999,
+            "text": " In the second linked list we have given the second linked list of 5."
+        },
+        {
+            "start": 73.03999999999999,
+            "end": 78.03999999999999,
+            "text": " For the odd size linked list we know that this is going to be the middle node which we have"
+        },
+        {
+            "start": 78.04,
+            "end": 83.04,
+            "text": " highlighted and the head given is also given."
+        },
+        {
+            "start": 83.04,
+            "end": 90.04,
+            "text": " For the size given given we know that we have to return the second node as the middle node."
+        },
+        {
+            "start": 90.04,
+            "end": 96.04,
+            "text": " The answer will be equal to 4 and the head of the linked list is also given to us."
+        },
+        {
+            "start": 96.04,
+            "end": 102.04,
+            "text": " Now this question is a comparatively easy question and we have multiple approaches available to solve this question."
+        },
+        {
+            "start": 102.04,
+            "end": 108.04,
+            "text": " The simplest approach is that we have to calculate the size of the linked list first."
+        },
+        {
+            "start": 108.04,
+            "end": 114.04,
+            "text": " We have to traverse the entire linked list and calculate the size of the linked list."
+        },
+        {
+            "start": 114.04,
+            "end": 117.04,
+            "text": " After that we will divide the number of nodes by 2."
+        },
+        {
+            "start": 117.04,
+            "end": 121.04,
+            "text": " For the first linked list we have the size that will be equal to 2."
+        },
+        {
+            "start": 121.04,
+            "end": 124.04,
+            "text": " For the second linked list we have the size that will be equal to 5."
+        },
+        {
+            "start": 124.04,
+            "end": 127.04,
+            "text": " For the size of this linked list we will divide the size by 2."
+        },
+        {
+            "start": 157.04,
+            "end": 166.04,
+            "text": " We can take a temporary pointer which will be used on every node until our linked list is not reached to the null node."
+        },
+        {
+            "start": 166.04,
+            "end": 169.04,
+            "text": " We will calculate the size of the linked list as we will reach the null node."
+        },
+        {
+            "start": 169.04,
+            "end": 173.04,
+            "text": " After that we have calculated the size of the linked list by 2."
+        },
+        {
+            "start": 173.04,
+            "end": 178.04,
+            "text": " For the second linked list we can return the node by calculating the size of the linked list."
+        },
+        {
+            "start": 178.04,
+            "end": 184.04,
+            "text": " This is the most straightforward way to solve this problem."
+        },
+        {
+            "start": 184.04,
+            "end": 187.04,
+            "text": " This approach is very simple."
+        },
+        {
+            "start": 187.04,
+            "end": 192.04,
+            "text": " In fact I am 100% sure that we have already seen the two lectures of our linked list."
+        },
+        {
+            "start": 192.04,
+            "end": 198.04,
+            "text": " So solving the question is very easy and this is the only thing we can do."
+        },
+        {
+            "start": 198.04,
+            "end": 205.04,
+            "text": " We will use another interesting approach to solve this question which is called the slow fast pointer approach."
+        },
+        {
+            "start": 206.04,
+            "end": 216.04,
+            "text": " In this approach we will benefit from that we will find a single loop in the middle of the linked list."
+        },
+        {
+            "start": 216.04,
+            "end": 220.04,
+            "text": " This is a very classical linked list based approach."
+        },
+        {
+            "start": 220.04,
+            "end": 226.04,
+            "text": " This approach is not only the question of the next lecture which will be about the cycle detection in the linked list."
+        },
+        {
+            "start": 226.04,
+            "end": 229.04,
+            "text": " We will also use the same slow fast pointer approach."
+        },
+        {
+            "start": 229.04,
+            "end": 234.04,
+            "text": " This approach is very important for the interview point of view which we should know about."
+        },
+        {
+            "start": 234.04,
+            "end": 237.04,
+            "text": " In the slow fast pointer approach we will take two pointers."
+        },
+        {
+            "start": 237.04,
+            "end": 240.04,
+            "text": " One is our slow pointer and the other is our fast pointer."
+        },
+        {
+            "start": 240.04,
+            "end": 243.04,
+            "text": " So we will create two pointers for ourselves."
+        },
+        {
+            "start": 243.04,
+            "end": 248.04,
+            "text": " One is our slow pointer which we will initialize with our head and the other is our fast pointer."
+        },
+        {
+            "start": 248.04,
+            "end": 251.04,
+            "text": " And this too we will initialize our head."
+        },
+        {
+            "start": 251.04,
+            "end": 253.04,
+            "text": " So let us take an example."
+        },
+        {
+            "start": 253.04,
+            "end": 256.03999999999996,
+            "text": " This is the slow pointer and this is the fast pointer."
+        },
+        {
+            "start": 256.03999999999996,
+            "end": 260.03999999999996,
+            "text": " Now the name of the slow and fast is basically the speed of moving them."
+        },
+        {
+            "start": 261.04,
+            "end": 264.04,
+            "text": " We will update our slow pointer every time by 1."
+        },
+        {
+            "start": 264.04,
+            "end": 268.04,
+            "text": " And we will update our fast pointer every time by 2."
+        },
+        {
+            "start": 268.04,
+            "end": 272.04,
+            "text": " By 1 we will update the slow pointer that if we want to move the slow pointer to the next time,"
+        },
+        {
+            "start": 272.04,
+            "end": 276.04,
+            "text": " then we will move the slow pointer to the next time."
+        },
+        {
+            "start": 276.04,
+            "end": 279.04,
+            "text": " We will update the slow pointer to the next time."
+        },
+        {
+            "start": 279.04,
+            "end": 287.04,
+            "text": " Similarly, the fast pointer is not one but the other two."
+        },
+        {
+            "start": 287.04,
+            "end": 294.04,
+            "text": " So if we want to update the fast, then the fast will always be equal to the next time."
+        },
+        {
+            "start": 294.04,
+            "end": 296.04,
+            "text": " Next value."
+        },
+        {
+            "start": 296.04,
+            "end": 300.04,
+            "text": " Similarly, we will do the slow again and again."
+        },
+        {
+            "start": 300.04,
+            "end": 304.04,
+            "text": " And we will move the slow and fast pointers to the next time."
+        },
+        {
+            "start": 304.04,
+            "end": 308.04,
+            "text": " Till the time our fast pointer does not cross our entire link list."
+        },
+        {
+            "start": 308.04,
+            "end": 313.04,
+            "text": " Because we obviously know that fast pointer moves from the slow pointer to the double speed."
+        },
+        {
+            "start": 313.04,
+            "end": 316.04,
+            "text": " So definitely first of all we will cover our entire link list."
+        },
+        {
+            "start": 316.04,
+            "end": 323.04,
+            "text": " And as soon as we cover the fast pointer, our slow pointer will be pointing to the middle of the link list."
+        },
+        {
+            "start": 323.04,
+            "end": 325.04,
+            "text": " We can verify this."
+        },
+        {
+            "start": 325.04,
+            "end": 327.04,
+            "text": " Let's see how we will verify it."
+        },
+        {
+            "start": 327.04,
+            "end": 329.04,
+            "text": " Let's take an example."
+        },
+        {
+            "start": 329.04,
+            "end": 334.04,
+            "text": " First of all, we will start the slow and fast with the same head."
+        },
+        {
+            "start": 334.04,
+            "end": 339.04,
+            "text": " Every time we will move the slow, fast will move by 2."
+        },
+        {
+            "start": 339.04,
+            "end": 344.04,
+            "text": " Again, we will move the slow by 1, fast will move by 1, 2."
+        },
+        {
+            "start": 344.04,
+            "end": 348.04,
+            "text": " Slow will move by 1, fast will move by 1 and 2."
+        },
+        {
+            "start": 348.04,
+            "end": 352.04,
+            "text": " Now, as fast value is null, we cannot move further."
+        },
+        {
+            "start": 352.04,
+            "end": 358.04,
+            "text": " So here we have to stop and where the slow is pointing to the middle of the link list."
+        },
+        {
+            "start": 358.04,
+            "end": 363.04,
+            "text": " That is, the first case where our link list is even size, we will keep it there."
+        },
+        {
+            "start": 363.04,
+            "end": 367.04,
+            "text": " We will keep it when our fast pointer becomes equal to the null value."
+        },
+        {
+            "start": 367.04,
+            "end": 373.04,
+            "text": " So, the condition of one hand will be that when our fast becomes equal to the null value,"
+        },
+        {
+            "start": 373.04,
+            "end": 376.04,
+            "text": " that means we have to go up to the point where the value of the fast is null."
+        },
+        {
+            "start": 376.04,
+            "end": 380.04,
+            "text": " Same thing, we will take the odd size of the link list."
+        },
+        {
+            "start": 380.04,
+            "end": 382.04,
+            "text": " We will take slow and fast pointers."
+        },
+        {
+            "start": 382.04,
+            "end": 388.04,
+            "text": " We will always move the slow by 1 or in fact, we will take a little bit from the bottom."
+        },
+        {
+            "start": 388.04,
+            "end": 393.04,
+            "text": " We have moved the slow by 1, fast will move by 1 and 2."
+        },
+        {
+            "start": 393.04,
+            "end": 401.04,
+            "text": " Now, the first point is that we always move from plus 2."
+        },
+        {
+            "start": 401.04,
+            "end": 404.04,
+            "text": " We cannot take it from plus 1."
+        },
+        {
+            "start": 404.04,
+            "end": 409.04,
+            "text": " So, to move from plus 2, because the next step is not to stop the execution here."
+        },
+        {
+            "start": 409.04,
+            "end": 416.04,
+            "text": " Now, as fast has reached here, the slow is pointing at the middle of the link list."
+        },
+        {
+            "start": 416.04,
+            "end": 418.04,
+            "text": " And this is the answer we will get."
+        },
+        {
+            "start": 419.04,
+            "end": 426.04,
+            "text": " So, in the case of the odd link list, we have to stop where our fast is null."
+        },
+        {
+            "start": 426.04,
+            "end": 430.04,
+            "text": " Because we point the next step, then the next step is null."
+        },
+        {
+            "start": 430.04,
+            "end": 434.04,
+            "text": " So, the next step will not exist because the null is not valid."
+        },
+        {
+            "start": 434.04,
+            "end": 438.04,
+            "text": " So, here in the case of the odd size link list, we have to stop here."
+        },
+        {
+            "start": 438.04,
+            "end": 445.04,
+            "text": " Or we have to go up to here until the next step is not equal to the null value."
+        },
+        {
+            "start": 445.04,
+            "end": 452.04,
+            "text": " So, in our pseudo code, we will start with slow and fast pointers."
+        },
+        {
+            "start": 452.04,
+            "end": 455.04,
+            "text": " So, we will initialize the two points slow and fast."
+        },
+        {
+            "start": 455.04,
+            "end": 457.04,
+            "text": " And we are going to run a loop."
+        },
+        {
+            "start": 457.04,
+            "end": 467.04,
+            "text": " Until we get the null or the next step is null."
+        },
+        {
+            "start": 467.04,
+            "end": 474.04,
+            "text": " Until we get the next step, then we have to go up to the next step."
+        },
+        {
+            "start": 474.04,
+            "end": 477.04,
+            "text": " So, from this way, we will write the code."
+        },
+        {
+            "start": 477.04,
+            "end": 481.04,
+            "text": " Until we get the null or the next step is null."
+        },
+        {
+            "start": 481.04,
+            "end": 484.04,
+            "text": " Or the next step is not on the last node."
+        },
+        {
+            "start": 484.04,
+            "end": 486.04,
+            "text": " Then we can move the fast."
+        },
+        {
+            "start": 486.04,
+            "end": 489.04,
+            "text": " Because we already know that our link list is the odd size."
+        },
+        {
+            "start": 489.04,
+            "end": 493.04,
+            "text": " Even if we reach any case, we will get the loop from here."
+        },
+        {
+            "start": 493.04,
+            "end": 499.04,
+            "text": " And as we get the loop from here, we will know that our slow is pointing to the middle of the link list."
+        },
+        {
+            "start": 499.04,
+            "end": 503.04,
+            "text": " So, in the last, we will return the slow pointer as our answer."
+        },
+        {
+            "start": 503.04,
+            "end": 506.04,
+            "text": " So, in this way, we will write our pseudo code."
+        },
+        {
+            "start": 506.04,
+            "end": 509.04,
+            "text": " Because we have used only two pointers extra."
+        },
+        {
+            "start": 509.04,
+            "end": 512.04,
+            "text": " So, our space complexity is equal to big O1."
+        },
+        {
+            "start": 512.04,
+            "end": 516.04,
+            "text": " Our time complexity is because we are running a single loop."
+        },
+        {
+            "start": 516.04,
+            "end": 518.04,
+            "text": " We have put a single loop on the whole link list."
+        },
+        {
+            "start": 518.04,
+            "end": 523.04,
+            "text": " So, our time complexity will be big O of n, where n represents the number of nodes in the link list."
+        },
+        {
+            "start": 523.04,
+            "end": 526.04,
+            "text": " And slow fast pointer as compared to the brute force approach,"
+        },
+        {
+            "start": 526.04,
+            "end": 527.04,
+            "text": " is the benefit of using the root force."
+        },
+        {
+            "start": 527.04,
+            "end": 529.04,
+            "text": " Here, we are taking a single pass."
+        },
+        {
+            "start": 529.04,
+            "end": 533.04,
+            "text": " Single pass means, we will calculate this size of our link list once again."
+        },
+        {
+            "start": 533.04,
+            "end": 535.04,
+            "text": " We will calculate this loop once again."
+        },
+        {
+            "start": 535.04,
+            "end": 539.04,
+            "text": " We will try to find the second loop by 2 plus 1 node."
+        },
+        {
+            "start": 539.04,
+            "end": 545.04,
+            "text": " Here, we will find the middle of the link list in the single iteration."
+        },
+        {
+            "start": 545.04,
+            "end": 547.04,
+            "text": " And that is the beauty of this approach."
+        },
+        {
+            "start": 547.04,
+            "end": 550.04,
+            "text": " So, we convert the pseudo code to actual code."
+        },
+        {
+            "start": 550.04,
+            "end": 554.04,
+            "text": " So, in the question of the number, we are going to start with the link list nodes."
+        },
+        {
+            "start": 555.04,
+            "end": 560.04,
+            "text": " In this, we will create our slow, initialize with the head."
+        },
+        {
+            "start": 560.04,
+            "end": 564.04,
+            "text": " Along with that, we will create our first pointer."
+        },
+        {
+            "start": 564.04,
+            "end": 569.04,
+            "text": " We have to run a loop, until my fast is not equal to null."
+        },
+        {
+            "start": 572.04,
+            "end": 577.04,
+            "text": " And my fast, next is also not equal to null."
+        },
+        {
+            "start": 577.04,
+            "end": 582.04,
+            "text": " Because we cannot do fast null, as in this case, fast is not equal to null."
+        },
+        {
+            "start": 582.04,
+            "end": 584.04,
+            "text": " But, we should not even do the next step."
+        },
+        {
+            "start": 584.04,
+            "end": 586.04,
+            "text": " Otherwise, we will move."
+        },
+        {
+            "start": 586.04,
+            "end": 588.04,
+            "text": " Every time, we will update the slow by 1."
+        },
+        {
+            "start": 588.04,
+            "end": 590.04,
+            "text": " That is, slow is equal to slow next."
+        },
+        {
+            "start": 590.04,
+            "end": 592.04,
+            "text": " And we will update the fast by 2."
+        },
+        {
+            "start": 592.04,
+            "end": 596.04,
+            "text": " That is, fast is equal to the next step of fast."
+        },
+        {
+            "start": 596.04,
+            "end": 602.04,
+            "text": " And at the end of the loop, we will return the slow pointer as our final answer."
+        },
+        {
+            "start": 602.04,
+            "end": 605.04,
+            "text": " Because the slow pointer is pointing to our middle of the link list."
+        },
+        {
+            "start": 605.04,
+            "end": 609.04,
+            "text": " Before running the code, let us change this to fast is equal to head."
+        },
+        {
+            "start": 609.04,
+            "end": 611.04,
+            "text": " And now, let us run the code."
+        },
+        {
+            "start": 612.04,
+            "end": 613.04,
+            "text": " And submit it."
+        },
+        {
+            "start": 613.04,
+            "end": 616.04,
+            "text": " So, in this way, our code is submitted successfully."
+        },
+        {
+            "start": 616.04,
+            "end": 619.04,
+            "text": " And this is how we solve the problem of middle of a link list."
+        },
+        {
+            "start": 619.04,
+            "end": 621.04,
+            "text": " So, if we have completed our lecture successfully,"
+        },
+        {
+            "start": 621.04,
+            "end": 623.04,
+            "text": " then we can mark our attendance down in the comments."
+        },
+        {
+            "start": 623.04,
+            "end": 625.04,
+            "text": " And also share your progress with me on Twitter,"
+        },
+        {
+            "start": 625.04,
+            "end": 628.04,
+            "text": " which will be in the description box in the description box."
+        },
+        {
+            "start": 628.04,
+            "end": 631.04,
+            "text": " Today, we will not get any clicks to learn till then, keep learning and keep exploring."
+        }
+    ]
+}

@@ -1,0 +1,2978 @@
+{
+    "video_id": "0KGzfij_SCk",
+    "title": "Recover BST | DSA Series : L.104",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve one more BST problem which is called Recover of BST. Now if we solve any other questions in the DSC then we will get the help of these players. Also there is a link for a company-wise DSC sheet in the description box. So start with your question, this problem is called Recover BST. The BST is given by binary search tree and there are two nodes in the binary search tree. They have swapped the two nodes in the wrong way. Which means that the BST we should have had was exactly two nodes in the same place. If we look at this BST here, originally 4th or originally 8th, but both have swapped and 8th and 4th. So that makes the BST wrong. So what we want to do is fix our BST or recover it from its original form. So first we have to find out which nodes are swapped and which one is the original form. And we have to re-swap them. Re-swap means we should have 4th and 8th. So after re-swaping, our BST will recover and this is exactly what we have to do. Now when we talk about the BST properties, the most important BST property, which we use every question repeatedly, that is the BST in our in order sequence, that is a sorted sequence. And that exact property is which is disturbed by two BST nodes. Like we have already swapped the nodes here. If we take out this BST in order sequence, so that sequence now is 13864 and 9. Now if we look at the sequence, this sequence is not sorted. Which means that now our BST is in the wrong situation. If this was a real BST, then this is the 4th or the 8th in this case, and in that case, the BST sequence is in order sequence, that would have been a sorted sequence. So we basically have to restore this sorted sequence, or recover. Now if we take a normal plane area for example, for example, we have a simple area, which is given. This area should have been a sorted area. But what happened in this area? We swapped the two nodes. So these are the 8 and 4 nodes already swapped. Now what we have to do? We have to find those nodes, which are swapped and they have to be re-swaped. So before re-swaping, we have to find these two nodes. So in some sorted area, which node is in the wrong place? This node is very easy. Basically, we can compare our previous values with each node. If we know that our area should be a sorted area, then the next value will always be greater than the previous value. This is a rule which will follow a sorted area, the area is sorted in ascending order. So this condition, which we can check on the basis, can be recognized that our area has a value of which is in the wrong place. For example, if we compare in this area, then first of all, we can compare one node with the previous value. Then we will compare the three node with the previous one. The eight node will compare with the previous one. So this is the same node. Then we will compare the six node with the previous one. So we will find out that there is no problem in this node. This is the eight and six pair. This is a problematic pair. So we can highlight this pair because the eight and six are coming in the same node. Then we will compare the area ahead. So we will compare the four nodes with the previous one. So the six and four nodes are also the same. This is also a pair, which is the biggest of our sorted sequences. Then we will compare the nine nodes with the four nodes. This is correct. So these two pairs are getting problems due to the problem. And if we know that the area is in the same exact pair, the value of the swap. So we know that the problem is giving us the eight and four. Basically, this is the first value and this is the second value which was originally swapped. Which we will have to re-swap. So what we will do is, we will take the eight nodes, we will take the four nodes and the four nodes, we will take the eight nodes. And then we will be able to restore the sorted sequence. So in this way, we can recover the sorted sequence whenever we have any two nodes in our sequence. This is the same logic, which we applied the sorted sequence. This same logic will apply to our BST. As we have sorted all the values in the sorted sequence. Similarly, if we traverse this order in BST, then we will get all the values sorted in this order. And we will apply the same logic exactly there. Now we will always know that our previous node will be applied to the logic. We will know that the previous node is 8, we will know that the previous node is 6, we will know that the previous node is 8. So in the sorted array, we will have to track the previous node. We will simply go to i-1 index. But in order to track the previous node, we will have to make our own variable, the variable point of the previous, which we will initialize with the null. And we will always store our previous node in this previous node. So that we can check every root node with its previous node. Basically, if there is 3, then the previous node will be 1 for 3. If there is 9, then there will be 9 for the previous node 4. If there is 6, then there will be 6 for the previous node 8. The previous node in in order sequence is basically the last visited node. In order, we will track the recursive function. So we will solve our question in this way. To solve our question, we have to call in order function, which we will pass through our tree root. Now in this order function, we know that in order, we call our left sub-tie first, then we do our root work and then we call our right sub-tie. So in order, in order, first of all, we are going to call our root left sub-tie. Now, as we call our left sub-tie, we know that for 6, if the entire left sub-tie is called, then for that, the previous value will always be track. We can create a variable, which we will initialize with the null. And in this previous node, we will always store our last visited node in this way. So when we have traversed our left sub-tie, then we will be recursively, we know that our previous will already be with us. So for 6, if the previous is already with us, then what we will do is, we will compare each root node with the previous node. So here we will put a condition that if we know that previous is not equal to null, and our root value, if root value becomes less than previous value, if the order is correct, then the root value is greater than the root, but we will normally have a value, which means that no problem is there. Problematic is that the order sequence will be there, which becomes less than previous value, in that case, we can say that we have a pair, which is causing a problem. And what is that pair? That pair basically is previous and root pair. If we compare 6 and 8, then here we know that the value of 6 is not equal to 8. So from 8 to the small value, if we have a pair, that means that these two have no value, which is on their wrong place. So what can we do for that? These two values can store the pair. This is a problematic pair. Now to store the value of problematic pair, we will create two more variables. One is our first variable of our pair, which we will initialize with null, and the second variable of our pair, we will initialize with null. Basically, these two have the swapped values, which we will try to get. So if we visualize the in order sequence of this BST, then we have values in the form of an array, so we have values in 1, 3, 8, 6, 4, 9, this is the in order sequence that we have. Now in this in order sequence, we know that the first pair, is the problem, that is 8 and 6's pair. So as soon as we get our first pair, what we will do? We will store the previous value in the first one. In this case, the first value will be 8, which means the first value, and the second value will be the current value, which means the root is going to be 6. So here, the first value will be the value of our previous one, and the second value will be the root value. So the pair, for us, is causing us a normally, the problem is causing us, we will store the value in the first and second point, in this way. The first value of the pair will be the first and second value, the second value will be stored. But in our logic, we have only one pair, which we will cause normally. So another example of an array, for example, we have an array of 1, 3, 8 and 6, which is the only array that we have, in order sequence. So the first value of the pair, which means that in this case, our BST is 6, our 3, our 1, and our 8. In this BST, what is the problem? In this BST, we have to swap 6 with 8, and swap 8 with 6. In this BST, we have to swap 8 and 6 with 8. So whenever we have single pairs, the entire BST, we will swap both the nodes. But we have, in this BST, we have two pairs, which are causing problems. Our first pair, these two values, the second pair, these two values. So whenever we have two pairs, in that case, we have to take the first value of the pair, and the second value of the pair, and we have to swap those two values. So whenever we have BST, the problem will come. Two cases will exist, which can be sorted in different ways. The first case will be, which will only be a problem, and the second case, which will be a node, we are replacing it with an ancestor. So we are doing swap. The second case, which will be, we will find two pairs, two pairs' value, which will exist in both the nodes, in different subtrees. So whenever nodes exist in different subtrees, we have to first pair, and second pair, we have to second node. Now, in this condition, we can write all the ways in the pseudo code. In the pseudo code, we can write the condition in the pseudo code. Let us resize this. What we are going to do? For our pairs, we will first check that what is the first value for us? If the first value does not exist, then in that case, the first value that is going to be our previous value. So whenever we do not exist, in that case, the first one will be the previous. And in our second value, we will always have our current value, which is going to be the root. So this is the first value of the pair, which we are going to save, and this is the second value of the pair, which is going to be stored. So this condition, which will handle both the cases. Basically, if we take a straight example, then we will only get a straight pair in this tree, when we will get this pair, then the first value will be the first. So we will store the first and the second in the first. We will store the second in the second. And in the last, we will swap both. If we talk about this example, the current example, then how will we handle this condition? First time, when we will get the first pair of 8 and 6, then we will store the first pair in the previous one, or we will store the first pair in the second. But when we get the second pair in the second, and the fourth pair, because the first pair already exists, then we will replace the first pair with the fourth pair. So we will swap the 4 and the fourth pair in the next pair, and replace the first pair in the next pair. So this is how we are going to write the condition. We have placed the left key, we have checked the condition for our root. So we will go to the right of the right of the call. We just have to update the previous one with the root value. Because when we place the right key, then the previous one will be the previous one, the previous one will be the previous one. So then we will place the in order key call, which we are going to pass root's right of the right. And in this way, as our recursive function will end, in our first pair, we have the first pair value, the second value, and finally, we will swap these two values. In the nature values of the tree, swap them. In order to be simple in our base, it is possible that if the root value is null, if root becomes equal to null, in that case, we will return the function simply from our function. So we will return it from here. Now let us also dry run this approach once. To dry the approach, basically, we will start our three variables. 1 is our first variable, which we have not initialized with null, 1 is our second variable, which we have also initialized with null, 1 is our previous variable, which we will also initialize with null. Now, we will start the tree with root nodes. We know that before root nodes, what will we do in order? We will travel the left sub tree completely. So from here, we will go to the left sub tree, from here, we will go to the left sub tree. 1 for the final left sub tree, then we will check this condition. Here, the previous node is written as null. The previous node is already equal to null. That is, we do not execute this if condition. For the next iteration, we will change the root of our previous root. So for the next iteration, we will have the previous place. And we will move on to the right sub tree. Because the right sub tree does not exist, then we will go back and go back and go. We have traversed one, we will go back and go back and go back and go back. 3 for the previous value 1, which is already true. So for the previous one, for the previous one, for the left sub tree, we have already traveled. We will check this condition for the previous one. It is not equal to null. Yes. Does the root value less than the previous value? The root value is 3. The previous value is 1. Is this less? No, this is not less. That is, if condition is not executed twice, we will update our previous one. The previous update will be 3. And we will go to the right root. So we have executed the function for 3. Now we will go to 8. When we go to 8, the left sub tree does not exist. 8 for the previous one is not equal to null. The root value which is 8 is less than the previous one. Which is 3. No, this is not true. Which means that again, if condition is not executed, for the next iteration, we will update the previous one. So the previous update will be 8. So here we have executed the 8 for the next one. Now we will go back and go back and go to 3. Then we will move on to 6. When we go to 6, then for 6, we have traversed the left sub tree. Now we will check that the previous one is not equal to null. Yes, previous one is not equal to null. The root value of the root is 6 is less than the previous one. So here, this condition is also true. Which means now we will execute the if statement. That means we have found our first pair where our sorted sequence is not maintained. Then what we are going to do is we will check that the first value is null equal. Yes, first is equal to null. So first, we will put the first value on the first value. Which is previous. So first, we will store 8 here. And the second value will store within the root value. So the second value will come in root value. Which is equal to 6. So our first pair will come here and store. Then we will update our previous. So for the next iteration, previous will be 6. And we will make the call for root right sub tree. So for 6, we have executed. Now we will go to the right sub tree. We will execute 4. We don't exist for 4. So we need to take any action. For 4, we will not execute the previous one. Yes. What is the value of root value? 4 is less than previous value. Previous value is 6. So yes, 4 is less than 6. Means, a second anomaly exists. Second anomaly exists. So we will check that the first equal to null is null. So first null is not equal. Means, we don't execute this statement. Then we will store the second. Our current root value, which is equal to 4. So here, we will update the 4 value. And for the next iteration, we will update our previous. And for the next iteration, we will execute 4. We will call the right sub tree. We will check for 9. Previous is not equal to null. Is the value of 9 less than previous value? No. So we don't execute this statement. We will update our previous. And we will execute 9. We will execute it again. We will come back and track it. And in this way, we will travel all the BSTs in order. At the end of the in order traversal, if we have correct value of first and second, 8 and 4 are the nodes that we want to swap. So what we will do is, we will take 4 here, we will take 8 here and we will recover our BST. So this is the logic of recovering and restoring our BST. Now we will convert all the logic into C++ code. So the code is the function that we have to complete. Now, the solution we are going to solve is two parts. First of all, we will travel the tree within these order sequence. And we will find out the first and second node. Second step is that we will swap and second node. So we will recover our BST function in order to prevent us from being different. So let us create our helper function. Or let's call it in order itself. In order to get in, we will have our cheeky root. And we will travel in order. Now with these order traversals, we have three variables that we need. So the node in the tree is the first one. First, we will have our previous one, which we will initialize with the null. And in similar way, we will have two more variables. First is the first variable, second is the second variable. In order to get in the sequence, we will check that if the root value is equal to null, then in that case, we will return it here. Otherwise, we will call this order the first root left sub-prehe. Then we will check the current root. If the previous is not equal to null and the previous value of our previous, that becomes greater than our root value. So in that case, we found the anomaly. If the first value is equal to null, then we will initialize our first one with the previous one. And second, we will initialize our current root value. After that, we will update our previous one for next iteration. We will do the weird root. And we are going to call in order for root her right sub-treme. So this is the overall logic for in order sequence traversal. And here we will recover the root in the tree. At the end, we have the first and second values available. Now we have to swap the numbers. So to swap, we will take a temporary variable which will be the first value. We will store the value in the first value. We will store the value in the second and the second value. We are going to store temporary. So this is how we are going to swap both of the values. And this is the overall logic. We will run this code once. And let us submit it. So this is how we solve the problem of recovery our binary search tree. Now if we talk about the time complexity of this problem then this is the constant time complexity code. The time complexity will be because of in order sequence code. In order function, we have not done anything in order traversal on our tree. So the overall time complexity is that is big of it. So in linear time complexity we have restored our binary search tree. So this is how we solve the problem of recovery BST. Now we have talked about time complexity. We will talk about time complexity. Because we are using our recursion in order sequence. So in worst case, our space complexity will be in it. Our recursion can be so deep that our tree height and in worst case, our tree height is big of n. Which means our code is the space complexity of big of n. Now we have a question in the question. Like if we are going to end this question. So here we have given that big of n space complexity and we can get the solution. But how can we get the solution in constant space complexity? Basically we have to think about this in that case that in order, because of our recursion, space complexity is coming. How can we get this recursion in order iteratively? That is, we can do loop. Space complexity is now only because of recursion call stack. In some way, if we get call stack in the order sequence and we get the same logic in the order sequence. So our space complexity will be constant or we will get the big of one. So in order sequence iteratively the way we do it we call it Morris in order traversal. So Morris in order traversal is the way in which our time complexity will be the same in the big of n. But our space complexity is the constant space complexity will be converted. Now what is Morris in order traversal? How it is implemented? In binary tree queue we already covered the series in our DSC. So if we want to understand this in order traversal in detail then for that DSC series we can see Morris in order traversal's binary tree lecture and we can see it again. It has a whole logic covered. So if we talk about this, we will see how we can write this in order traversal by the BST code. So here I have already shown the code to you. In this code, we are also keeping logic the same. That means we will use our first, second and previous three variables. Now in this whole y loop we will use our in order traversal. In order traversal, we first know that we keep traversing the left sub tree until our root is not getting null. If we get anomaly, in that case we follow the same logic that we also follow previous, if not equal to null, then we will compare the previous value with root value and we will initialize our first and second values. Before the next iteration we will update our previous with the root one. Same thing we follow here. In the Moris in order traversal, we first use our in order predecessor. That is, we first use our in order predecessor in previous iteration. So here we first use our in order predecessor. We create threads in the Moris in order traversal. This is all the logic which is already covered in the Moris in order lecture. And here we also use the same logic which we used in our recursion. After the whole y loop, we got our first and second values to come first and second values here. So this is the overall logic which makes time complexity the same. Because we end up in the end in order traversally, which we will traverse every node but in the term space complexity we do not use recursion call stack. So this is how we solve the recover BST problem in constant space complexity. So if we have successfully completed today's lecture then we can mark our renders down the comments. This is happening and also share your progress with me on Twitter. This coming up in each of the description box. So for today we will see the next lecture that is in keep learn and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.48,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve one more"
+        },
+        {
+            "start": 8.48,
+            "end": 11.08,
+            "text": " BST problem which is called Recover of BST."
+        },
+        {
+            "start": 11.08,
+            "end": 16.4,
+            "text": " Now if we solve any other questions in the DSC then we will get the help of these players."
+        },
+        {
+            "start": 16.4,
+            "end": 19.6,
+            "text": " Also there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 19.6,
+            "end": 23.68,
+            "text": " So start with your question, this problem is called Recover BST."
+        },
+        {
+            "start": 23.68,
+            "end": 30.28,
+            "text": " The BST is given by binary search tree and there are two nodes in the binary search tree."
+        },
+        {
+            "start": 30.28,
+            "end": 33.480000000000004,
+            "text": " They have swapped the two nodes in the wrong way."
+        },
+        {
+            "start": 33.480000000000004,
+            "end": 40.8,
+            "text": " Which means that the BST we should have had was exactly two nodes in the same place."
+        },
+        {
+            "start": 40.8,
+            "end": 46.56,
+            "text": " If we look at this BST here, originally 4th or originally 8th,"
+        },
+        {
+            "start": 46.56,
+            "end": 50.84,
+            "text": " but both have swapped and 8th and 4th."
+        },
+        {
+            "start": 50.84,
+            "end": 53.28,
+            "text": " So that makes the BST wrong."
+        },
+        {
+            "start": 53.28,
+            "end": 59.68,
+            "text": " So what we want to do is fix our BST or recover it from its original form."
+        },
+        {
+            "start": 59.68,
+            "end": 65.48,
+            "text": " So first we have to find out which nodes are swapped and which one is the original form."
+        },
+        {
+            "start": 65.48,
+            "end": 68.88,
+            "text": " And we have to re-swap them."
+        },
+        {
+            "start": 68.88,
+            "end": 72.68,
+            "text": " Re-swap means we should have 4th and 8th."
+        },
+        {
+            "start": 72.68,
+            "end": 78.68,
+            "text": " So after re-swaping, our BST will recover and this is exactly what we have to do."
+        },
+        {
+            "start": 78.68,
+            "end": 83.08000000000001,
+            "text": " Now when we talk about the BST properties, the most important BST property,"
+        },
+        {
+            "start": 83.08000000000001,
+            "end": 86.28,
+            "text": " which we use every question repeatedly,"
+        },
+        {
+            "start": 86.28,
+            "end": 93.28,
+            "text": " that is the BST in our in order sequence, that is a sorted sequence."
+        },
+        {
+            "start": 93.28,
+            "end": 99.28,
+            "text": " And that exact property is which is disturbed by two BST nodes."
+        },
+        {
+            "start": 99.28,
+            "end": 102.28,
+            "text": " Like we have already swapped the nodes here."
+        },
+        {
+            "start": 102.28,
+            "end": 105.48,
+            "text": " If we take out this BST in order sequence,"
+        },
+        {
+            "start": 105.48,
+            "end": 111.88000000000001,
+            "text": " so that sequence now is 13864 and 9."
+        },
+        {
+            "start": 111.88000000000001,
+            "end": 115.68,
+            "text": " Now if we look at the sequence, this sequence is not sorted."
+        },
+        {
+            "start": 115.68,
+            "end": 119.68,
+            "text": " Which means that now our BST is in the wrong situation."
+        },
+        {
+            "start": 119.68,
+            "end": 121.88,
+            "text": " If this was a real BST,"
+        },
+        {
+            "start": 121.88,
+            "end": 125.88000000000001,
+            "text": " then this is the 4th or the 8th in this case,"
+        },
+        {
+            "start": 125.88000000000001,
+            "end": 129.28,
+            "text": " and in that case, the BST sequence is in order sequence,"
+        },
+        {
+            "start": 129.28,
+            "end": 131.08,
+            "text": " that would have been a sorted sequence."
+        },
+        {
+            "start": 131.08,
+            "end": 136.88000000000002,
+            "text": " So we basically have to restore this sorted sequence, or recover."
+        },
+        {
+            "start": 136.88000000000002,
+            "end": 141.28,
+            "text": " Now if we take a normal plane area for example,"
+        },
+        {
+            "start": 141.28,
+            "end": 144.88000000000002,
+            "text": " for example, we have a simple area, which is given."
+        },
+        {
+            "start": 144.88000000000002,
+            "end": 148.08,
+            "text": " This area should have been a sorted area."
+        },
+        {
+            "start": 148.08,
+            "end": 149.68,
+            "text": " But what happened in this area?"
+        },
+        {
+            "start": 149.68,
+            "end": 152.08,
+            "text": " We swapped the two nodes."
+        },
+        {
+            "start": 152.08,
+            "end": 156.08,
+            "text": " So these are the 8 and 4 nodes already swapped."
+        },
+        {
+            "start": 156.08,
+            "end": 157.08,
+            "text": " Now what we have to do?"
+        },
+        {
+            "start": 157.08,
+            "end": 160.08,
+            "text": " We have to find those nodes, which are swapped"
+        },
+        {
+            "start": 160.08,
+            "end": 162.48000000000002,
+            "text": " and they have to be re-swaped."
+        },
+        {
+            "start": 162.48000000000002,
+            "end": 165.68,
+            "text": " So before re-swaping, we have to find these two nodes."
+        },
+        {
+            "start": 165.68,
+            "end": 170.08,
+            "text": " So in some sorted area, which node is in the wrong place?"
+        },
+        {
+            "start": 170.08,
+            "end": 172.08,
+            "text": " This node is very easy."
+        },
+        {
+            "start": 172.08,
+            "end": 175.68,
+            "text": " Basically, we can compare our previous values with each node."
+        },
+        {
+            "start": 175.68,
+            "end": 179.48000000000002,
+            "text": " If we know that our area should be a sorted area,"
+        },
+        {
+            "start": 179.48000000000002,
+            "end": 184.28,
+            "text": " then the next value will always be greater than the previous value."
+        },
+        {
+            "start": 184.28,
+            "end": 186.68,
+            "text": " This is a rule which will follow a sorted area,"
+        },
+        {
+            "start": 186.68,
+            "end": 188.68,
+            "text": " the area is sorted in ascending order."
+        },
+        {
+            "start": 188.68,
+            "end": 191.68,
+            "text": " So this condition, which we can check on the basis,"
+        },
+        {
+            "start": 191.68,
+            "end": 195.28,
+            "text": " can be recognized that our area has a value of which is in the wrong place."
+        },
+        {
+            "start": 195.28,
+            "end": 199.48000000000002,
+            "text": " For example, if we compare in this area,"
+        },
+        {
+            "start": 199.48000000000002,
+            "end": 204.28,
+            "text": " then first of all, we can compare one node with the previous value."
+        },
+        {
+            "start": 204.28,
+            "end": 207.88,
+            "text": " Then we will compare the three node with the previous one."
+        },
+        {
+            "start": 207.88,
+            "end": 209.88,
+            "text": " The eight node will compare with the previous one."
+        },
+        {
+            "start": 209.88,
+            "end": 211.48000000000002,
+            "text": " So this is the same node."
+        },
+        {
+            "start": 211.48000000000002,
+            "end": 214.08,
+            "text": " Then we will compare the six node with the previous one."
+        },
+        {
+            "start": 214.08,
+            "end": 218.08,
+            "text": " So we will find out that there is no problem in this node."
+        },
+        {
+            "start": 218.48000000000002,
+            "end": 221.48000000000002,
+            "text": " This is the eight and six pair."
+        },
+        {
+            "start": 221.48000000000002,
+            "end": 224.28,
+            "text": " This is a problematic pair."
+        },
+        {
+            "start": 224.28,
+            "end": 228.48000000000002,
+            "text": " So we can highlight this pair because the eight and six are coming in the same node."
+        },
+        {
+            "start": 228.48000000000002,
+            "end": 230.88000000000002,
+            "text": " Then we will compare the area ahead."
+        },
+        {
+            "start": 230.88000000000002,
+            "end": 233.48000000000002,
+            "text": " So we will compare the four nodes with the previous one."
+        },
+        {
+            "start": 233.48000000000002,
+            "end": 236.48000000000002,
+            "text": " So the six and four nodes are also the same."
+        },
+        {
+            "start": 236.48000000000002,
+            "end": 242.68,
+            "text": " This is also a pair, which is the biggest of our sorted sequences."
+        },
+        {
+            "start": 242.68,
+            "end": 245.08,
+            "text": " Then we will compare the nine nodes with the four nodes."
+        },
+        {
+            "start": 245.08,
+            "end": 246.08,
+            "text": " This is correct."
+        },
+        {
+            "start": 246.28,
+            "end": 248.48000000000002,
+            "text": " So these two pairs are getting problems due to the problem."
+        },
+        {
+            "start": 248.48000000000002,
+            "end": 252.48000000000002,
+            "text": " And if we know that the area is in the same exact pair,"
+        },
+        {
+            "start": 252.48000000000002,
+            "end": 253.88000000000002,
+            "text": " the value of the swap."
+        },
+        {
+            "start": 253.88000000000002,
+            "end": 258.48,
+            "text": " So we know that the problem is giving us the eight and four."
+        },
+        {
+            "start": 258.48,
+            "end": 262.08000000000004,
+            "text": " Basically, this is the first value and this is the second value"
+        },
+        {
+            "start": 262.08000000000004,
+            "end": 264.28000000000003,
+            "text": " which was originally swapped."
+        },
+        {
+            "start": 264.28000000000003,
+            "end": 266.28000000000003,
+            "text": " Which we will have to re-swap."
+        },
+        {
+            "start": 266.28000000000003,
+            "end": 268.28000000000003,
+            "text": " So what we will do is,"
+        },
+        {
+            "start": 268.28000000000003,
+            "end": 269.88,
+            "text": " we will take the eight nodes,"
+        },
+        {
+            "start": 269.88,
+            "end": 272.48,
+            "text": " we will take the four nodes and the four nodes,"
+        },
+        {
+            "start": 272.48,
+            "end": 274.08000000000004,
+            "text": " we will take the eight nodes."
+        },
+        {
+            "start": 274.28,
+            "end": 277.88,
+            "text": " And then we will be able to restore the sorted sequence."
+        },
+        {
+            "start": 277.88,
+            "end": 281.28,
+            "text": " So in this way, we can recover the sorted sequence"
+        },
+        {
+            "start": 281.28,
+            "end": 283.88,
+            "text": " whenever we have any two nodes in our sequence."
+        },
+        {
+            "start": 283.88,
+            "end": 287.68,
+            "text": " This is the same logic, which we applied the sorted sequence."
+        },
+        {
+            "start": 287.68,
+            "end": 290.88,
+            "text": " This same logic will apply to our BST."
+        },
+        {
+            "start": 290.88,
+            "end": 293.88,
+            "text": " As we have sorted all the values in the sorted sequence."
+        },
+        {
+            "start": 293.88,
+            "end": 297.08,
+            "text": " Similarly, if we traverse this order in BST,"
+        },
+        {
+            "start": 297.08,
+            "end": 299.88,
+            "text": " then we will get all the values sorted in this order."
+        },
+        {
+            "start": 299.88,
+            "end": 303.28,
+            "text": " And we will apply the same logic exactly there."
+        },
+        {
+            "start": 303.28,
+            "end": 309.08,
+            "text": " Now we will always know that our previous node will be applied to the logic."
+        },
+        {
+            "start": 309.08,
+            "end": 311.08,
+            "text": " We will know that the previous node is 8,"
+        },
+        {
+            "start": 311.08,
+            "end": 312.88,
+            "text": " we will know that the previous node is 6,"
+        },
+        {
+            "start": 312.88,
+            "end": 314.08,
+            "text": " we will know that the previous node is 8."
+        },
+        {
+            "start": 314.08,
+            "end": 317.08,
+            "text": " So in the sorted array, we will have to track the previous node."
+        },
+        {
+            "start": 317.08,
+            "end": 319.47999999999996,
+            "text": " We will simply go to i-1 index."
+        },
+        {
+            "start": 319.47999999999996,
+            "end": 322.88,
+            "text": " But in order to track the previous node,"
+        },
+        {
+            "start": 322.88,
+            "end": 325.88,
+            "text": " we will have to make our own variable,"
+        },
+        {
+            "start": 325.88,
+            "end": 328.47999999999996,
+            "text": " the variable point of the previous,"
+        },
+        {
+            "start": 328.47999999999996,
+            "end": 330.67999999999995,
+            "text": " which we will initialize with the null."
+        },
+        {
+            "start": 331.08,
+            "end": 334.48,
+            "text": " And we will always store our previous node in this previous node."
+        },
+        {
+            "start": 334.48,
+            "end": 338.48,
+            "text": " So that we can check every root node with its previous node."
+        },
+        {
+            "start": 338.48,
+            "end": 340.48,
+            "text": " Basically, if there is 3,"
+        },
+        {
+            "start": 340.48,
+            "end": 342.48,
+            "text": " then the previous node will be 1 for 3."
+        },
+        {
+            "start": 342.48,
+            "end": 345.88,
+            "text": " If there is 9, then there will be 9 for the previous node 4."
+        },
+        {
+            "start": 345.88,
+            "end": 348.88,
+            "text": " If there is 6, then there will be 6 for the previous node 8."
+        },
+        {
+            "start": 348.88,
+            "end": 354.88,
+            "text": " The previous node in in order sequence is basically the last visited node."
+        },
+        {
+            "start": 355.88,
+            "end": 360.68,
+            "text": " In order, we will track the recursive function."
+        },
+        {
+            "start": 360.68,
+            "end": 363.68,
+            "text": " So we will solve our question in this way."
+        },
+        {
+            "start": 363.68,
+            "end": 368.48,
+            "text": " To solve our question, we have to call in order function,"
+        },
+        {
+            "start": 368.48,
+            "end": 371.08,
+            "text": " which we will pass through our tree root."
+        },
+        {
+            "start": 371.08,
+            "end": 373.08,
+            "text": " Now in this order function,"
+        },
+        {
+            "start": 373.08,
+            "end": 376.48,
+            "text": " we know that in order, we call our left sub-tie first,"
+        },
+        {
+            "start": 376.48,
+            "end": 380.48,
+            "text": " then we do our root work and then we call our right sub-tie."
+        },
+        {
+            "start": 380.48,
+            "end": 382.28,
+            "text": " So in order, in order,"
+        },
+        {
+            "start": 382.28,
+            "end": 388.08,
+            "text": " first of all, we are going to call our root left sub-tie."
+        },
+        {
+            "start": 388.08,
+            "end": 390.88,
+            "text": " Now, as we call our left sub-tie,"
+        },
+        {
+            "start": 390.88,
+            "end": 394.67999999999995,
+            "text": " we know that for 6, if the entire left sub-tie is called,"
+        },
+        {
+            "start": 394.67999999999995,
+            "end": 398.47999999999996,
+            "text": " then for that, the previous value will always be track."
+        },
+        {
+            "start": 398.47999999999996,
+            "end": 401.08,
+            "text": " We can create a variable,"
+        },
+        {
+            "start": 401.08,
+            "end": 403.28,
+            "text": " which we will initialize with the null."
+        },
+        {
+            "start": 403.28,
+            "end": 404.88,
+            "text": " And in this previous node,"
+        },
+        {
+            "start": 404.88,
+            "end": 408.28,
+            "text": " we will always store our last visited node in this way."
+        },
+        {
+            "start": 408.28,
+            "end": 410.88,
+            "text": " So when we have traversed our left sub-tie,"
+        },
+        {
+            "start": 410.88,
+            "end": 411.88,
+            "text": " then we will be recursively,"
+        },
+        {
+            "start": 411.88,
+            "end": 414.48,
+            "text": " we know that our previous will already be with us."
+        },
+        {
+            "start": 414.48,
+            "end": 417.48,
+            "text": " So for 6, if the previous is already with us,"
+        },
+        {
+            "start": 417.48,
+            "end": 419.48,
+            "text": " then what we will do is,"
+        },
+        {
+            "start": 419.48,
+            "end": 423.28,
+            "text": " we will compare each root node with the previous node."
+        },
+        {
+            "start": 423.28,
+            "end": 425.28,
+            "text": " So here we will put a condition that"
+        },
+        {
+            "start": 425.28,
+            "end": 428.48,
+            "text": " if we know that previous is not equal to null,"
+        },
+        {
+            "start": 429.48,
+            "end": 432.28,
+            "text": " and our root value,"
+        },
+        {
+            "start": 432.28,
+            "end": 435.48,
+            "text": " if root value becomes less than previous value,"
+        },
+        {
+            "start": 436.48,
+            "end": 437.68,
+            "text": " if the order is correct,"
+        },
+        {
+            "start": 437.68,
+            "end": 439.48,
+            "text": " then the root value is greater than the root,"
+        },
+        {
+            "start": 439.48,
+            "end": 441.58000000000004,
+            "text": " but we will normally have a value,"
+        },
+        {
+            "start": 441.58000000000004,
+            "end": 444.38,
+            "text": " which means that no problem is there."
+        },
+        {
+            "start": 444.38,
+            "end": 447.18,
+            "text": " Problematic is that the order sequence will be there,"
+        },
+        {
+            "start": 447.18,
+            "end": 450.48,
+            "text": " which becomes less than previous value,"
+        },
+        {
+            "start": 450.48,
+            "end": 453.88,
+            "text": " in that case, we can say that we have a pair,"
+        },
+        {
+            "start": 453.88,
+            "end": 455.38,
+            "text": " which is causing a problem."
+        },
+        {
+            "start": 455.38,
+            "end": 456.88,
+            "text": " And what is that pair?"
+        },
+        {
+            "start": 456.88,
+            "end": 461.18,
+            "text": " That pair basically is previous and root pair."
+        },
+        {
+            "start": 461.18,
+            "end": 463.48,
+            "text": " If we compare 6 and 8,"
+        },
+        {
+            "start": 463.48,
+            "end": 467.28000000000003,
+            "text": " then here we know that the value of 6 is not equal to 8."
+        },
+        {
+            "start": 467.38,
+            "end": 468.88,
+            "text": " So from 8 to the small value,"
+        },
+        {
+            "start": 468.88,
+            "end": 470.08,
+            "text": " if we have a pair,"
+        },
+        {
+            "start": 470.08,
+            "end": 473.08,
+            "text": " that means that these two have no value,"
+        },
+        {
+            "start": 473.08,
+            "end": 474.67999999999995,
+            "text": " which is on their wrong place."
+        },
+        {
+            "start": 474.67999999999995,
+            "end": 475.88,
+            "text": " So what can we do for that?"
+        },
+        {
+            "start": 475.88,
+            "end": 477.67999999999995,
+            "text": " These two values can store the pair."
+        },
+        {
+            "start": 477.67999999999995,
+            "end": 479.67999999999995,
+            "text": " This is a problematic pair."
+        },
+        {
+            "start": 479.67999999999995,
+            "end": 482.67999999999995,
+            "text": " Now to store the value of problematic pair,"
+        },
+        {
+            "start": 482.67999999999995,
+            "end": 485.28,
+            "text": " we will create two more variables."
+        },
+        {
+            "start": 485.28,
+            "end": 487.28,
+            "text": " One is our first variable of our pair,"
+        },
+        {
+            "start": 487.28,
+            "end": 489.38,
+            "text": " which we will initialize with null,"
+        },
+        {
+            "start": 489.38,
+            "end": 491.67999999999995,
+            "text": " and the second variable of our pair,"
+        },
+        {
+            "start": 491.67999999999995,
+            "end": 493.88,
+            "text": " we will initialize with null."
+        },
+        {
+            "start": 493.98,
+            "end": 497.18,
+            "text": " Basically, these two have the swapped values,"
+        },
+        {
+            "start": 497.18,
+            "end": 499.48,
+            "text": " which we will try to get."
+        },
+        {
+            "start": 499.48,
+            "end": 503.98,
+            "text": " So if we visualize the in order sequence of this BST,"
+        },
+        {
+            "start": 503.98,
+            "end": 509.28,
+            "text": " then we have values in the form of an array,"
+        },
+        {
+            "start": 509.28,
+            "end": 512.18,
+            "text": " so we have values in 1, 3,"
+        },
+        {
+            "start": 512.18,
+            "end": 515.38,
+            "text": " 8, 6, 4, 9,"
+        },
+        {
+            "start": 515.38,
+            "end": 518.28,
+            "text": " this is the in order sequence that we have."
+        },
+        {
+            "start": 518.28,
+            "end": 519.78,
+            "text": " Now in this in order sequence,"
+        },
+        {
+            "start": 519.78,
+            "end": 521.48,
+            "text": " we know that the first pair,"
+        },
+        {
+            "start": 521.58,
+            "end": 522.58,
+            "text": " is the problem,"
+        },
+        {
+            "start": 522.58,
+            "end": 524.58,
+            "text": " that is 8 and 6's pair."
+        },
+        {
+            "start": 524.58,
+            "end": 527.28,
+            "text": " So as soon as we get our first pair,"
+        },
+        {
+            "start": 527.28,
+            "end": 528.6800000000001,
+            "text": " what we will do?"
+        },
+        {
+            "start": 528.6800000000001,
+            "end": 531.1800000000001,
+            "text": " We will store the previous value in the first one."
+        },
+        {
+            "start": 531.1800000000001,
+            "end": 533.78,
+            "text": " In this case, the first value will be 8,"
+        },
+        {
+            "start": 533.78,
+            "end": 534.78,
+            "text": " which means the first value,"
+        },
+        {
+            "start": 534.78,
+            "end": 538.08,
+            "text": " and the second value will be the current value,"
+        },
+        {
+            "start": 538.08,
+            "end": 541.58,
+            "text": " which means the root is going to be 6."
+        },
+        {
+            "start": 541.58,
+            "end": 543.08,
+            "text": " So here,"
+        },
+        {
+            "start": 543.08,
+            "end": 545.58,
+            "text": " the first value will be the value of our previous one,"
+        },
+        {
+            "start": 545.58,
+            "end": 547.6800000000001,
+            "text": " and the second value will be the root value."
+        },
+        {
+            "start": 547.6800000000001,
+            "end": 548.88,
+            "text": " So the pair,"
+        },
+        {
+            "start": 548.98,
+            "end": 550.98,
+            "text": " for us, is causing us a normally,"
+        },
+        {
+            "start": 550.98,
+            "end": 552.48,
+            "text": " the problem is causing us,"
+        },
+        {
+            "start": 552.48,
+            "end": 554.98,
+            "text": " we will store the value in the first and second point,"
+        },
+        {
+            "start": 554.98,
+            "end": 556.98,
+            "text": " in this way."
+        },
+        {
+            "start": 556.98,
+            "end": 559.98,
+            "text": " The first value of the pair will be the first and second value,"
+        },
+        {
+            "start": 559.98,
+            "end": 561.48,
+            "text": " the second value will be stored."
+        },
+        {
+            "start": 561.48,
+            "end": 562.78,
+            "text": " But in our logic,"
+        },
+        {
+            "start": 562.78,
+            "end": 565.48,
+            "text": " we have only one pair,"
+        },
+        {
+            "start": 565.48,
+            "end": 567.08,
+            "text": " which we will cause normally."
+        },
+        {
+            "start": 567.08,
+            "end": 569.08,
+            "text": " So another example of an array,"
+        },
+        {
+            "start": 569.08,
+            "end": 571.48,
+            "text": " for example, we have an array of 1,"
+        },
+        {
+            "start": 571.48,
+            "end": 573.38,
+            "text": " 3, 8 and 6,"
+        },
+        {
+            "start": 573.38,
+            "end": 575.38,
+            "text": " which is the only array that we have,"
+        },
+        {
+            "start": 575.38,
+            "end": 576.98,
+            "text": " in order sequence."
+        },
+        {
+            "start": 576.98,
+            "end": 579.08,
+            "text": " So the first value of the pair,"
+        },
+        {
+            "start": 579.08,
+            "end": 581.08,
+            "text": " which means that in this case,"
+        },
+        {
+            "start": 581.08,
+            "end": 583.08,
+            "text": " our BST is 6,"
+        },
+        {
+            "start": 583.08,
+            "end": 585.08,
+            "text": " our 3,"
+        },
+        {
+            "start": 585.08,
+            "end": 587.08,
+            "text": " our 1,"
+        },
+        {
+            "start": 587.08,
+            "end": 589.08,
+            "text": " and our 8."
+        },
+        {
+            "start": 589.08,
+            "end": 591.08,
+            "text": " In this BST, what is the problem?"
+        },
+        {
+            "start": 591.08,
+            "end": 593.08,
+            "text": " In this BST,"
+        },
+        {
+            "start": 593.08,
+            "end": 595.08,
+            "text": " we have to swap 6 with 8,"
+        },
+        {
+            "start": 595.08,
+            "end": 597.08,
+            "text": " and swap 8 with 6."
+        },
+        {
+            "start": 597.08,
+            "end": 599.08,
+            "text": " In this BST,"
+        },
+        {
+            "start": 599.08,
+            "end": 602.08,
+            "text": " we have to swap 8 and 6 with 8."
+        },
+        {
+            "start": 602.08,
+            "end": 604.08,
+            "text": " So whenever we have single pairs,"
+        },
+        {
+            "start": 604.08,
+            "end": 606.08,
+            "text": " the entire BST,"
+        },
+        {
+            "start": 606.1800000000001,
+            "end": 607.6800000000001,
+            "text": " we will swap both the nodes."
+        },
+        {
+            "start": 607.6800000000001,
+            "end": 608.6800000000001,
+            "text": " But we have,"
+        },
+        {
+            "start": 608.6800000000001,
+            "end": 609.6800000000001,
+            "text": " in this BST,"
+        },
+        {
+            "start": 609.6800000000001,
+            "end": 611.98,
+            "text": " we have two pairs,"
+        },
+        {
+            "start": 611.98,
+            "end": 613.48,
+            "text": " which are causing problems."
+        },
+        {
+            "start": 613.48,
+            "end": 614.6800000000001,
+            "text": " Our first pair,"
+        },
+        {
+            "start": 614.6800000000001,
+            "end": 615.98,
+            "text": " these two values,"
+        },
+        {
+            "start": 615.98,
+            "end": 617.98,
+            "text": " the second pair, these two values."
+        },
+        {
+            "start": 617.98,
+            "end": 620.48,
+            "text": " So whenever we have two pairs,"
+        },
+        {
+            "start": 620.48,
+            "end": 621.48,
+            "text": " in that case,"
+        },
+        {
+            "start": 621.48,
+            "end": 623.88,
+            "text": " we have to take the first value of the pair,"
+        },
+        {
+            "start": 623.88,
+            "end": 626.08,
+            "text": " and the second value of the pair,"
+        },
+        {
+            "start": 626.08,
+            "end": 628.88,
+            "text": " and we have to swap those two values."
+        },
+        {
+            "start": 628.88,
+            "end": 630.6800000000001,
+            "text": " So whenever we have BST,"
+        },
+        {
+            "start": 630.6800000000001,
+            "end": 631.58,
+            "text": " the problem will come."
+        },
+        {
+            "start": 631.58,
+            "end": 632.6800000000001,
+            "text": " Two cases will exist,"
+        },
+        {
+            "start": 632.6800000000001,
+            "end": 635.48,
+            "text": " which can be sorted in different ways."
+        },
+        {
+            "start": 635.58,
+            "end": 636.58,
+            "text": " The first case will be,"
+        },
+        {
+            "start": 636.58,
+            "end": 638.58,
+            "text": " which will only be a problem,"
+        },
+        {
+            "start": 638.58,
+            "end": 639.88,
+            "text": " and the second case,"
+        },
+        {
+            "start": 639.88,
+            "end": 640.88,
+            "text": " which will be a node,"
+        },
+        {
+            "start": 640.88,
+            "end": 643.38,
+            "text": " we are replacing it with an ancestor."
+        },
+        {
+            "start": 643.38,
+            "end": 644.38,
+            "text": " So we are doing swap."
+        },
+        {
+            "start": 644.38,
+            "end": 645.38,
+            "text": " The second case,"
+        },
+        {
+            "start": 645.38,
+            "end": 646.38,
+            "text": " which will be,"
+        },
+        {
+            "start": 646.38,
+            "end": 647.38,
+            "text": " we will find two pairs,"
+        },
+        {
+            "start": 647.38,
+            "end": 648.88,
+            "text": " two pairs' value,"
+        },
+        {
+            "start": 648.88,
+            "end": 650.38,
+            "text": " which will exist in both the nodes,"
+        },
+        {
+            "start": 650.38,
+            "end": 652.88,
+            "text": " in different subtrees."
+        },
+        {
+            "start": 652.88,
+            "end": 655.6800000000001,
+            "text": " So whenever nodes exist in different subtrees,"
+        },
+        {
+            "start": 655.6800000000001,
+            "end": 657.88,
+            "text": " we have to first pair,"
+        },
+        {
+            "start": 657.88,
+            "end": 659.08,
+            "text": " and second pair,"
+        },
+        {
+            "start": 659.08,
+            "end": 660.08,
+            "text": " we have to second node."
+        },
+        {
+            "start": 660.08,
+            "end": 661.28,
+            "text": " Now, in this condition,"
+        },
+        {
+            "start": 661.28,
+            "end": 663.58,
+            "text": " we can write all the ways in the pseudo code."
+        },
+        {
+            "start": 663.6800000000001,
+            "end": 664.6800000000001,
+            "text": " In the pseudo code,"
+        },
+        {
+            "start": 664.6800000000001,
+            "end": 665.98,
+            "text": " we can write the condition in the pseudo code."
+        },
+        {
+            "start": 665.98,
+            "end": 667.48,
+            "text": " Let us resize this."
+        },
+        {
+            "start": 669.2800000000001,
+            "end": 670.7800000000001,
+            "text": " What we are going to do?"
+        },
+        {
+            "start": 670.7800000000001,
+            "end": 672.2800000000001,
+            "text": " For our pairs,"
+        },
+        {
+            "start": 672.2800000000001,
+            "end": 674.2800000000001,
+            "text": " we will first check"
+        },
+        {
+            "start": 675.2800000000001,
+            "end": 678.2800000000001,
+            "text": " that what is the first value for us?"
+        },
+        {
+            "start": 678.2800000000001,
+            "end": 680.7800000000001,
+            "text": " If the first value does not exist,"
+        },
+        {
+            "start": 680.7800000000001,
+            "end": 681.7800000000001,
+            "text": " then in that case,"
+        },
+        {
+            "start": 681.7800000000001,
+            "end": 684.7800000000001,
+            "text": " the first value that is going to be"
+        },
+        {
+            "start": 684.7800000000001,
+            "end": 686.38,
+            "text": " our previous value."
+        },
+        {
+            "start": 686.38,
+            "end": 688.08,
+            "text": " So whenever we do not exist,"
+        },
+        {
+            "start": 688.08,
+            "end": 688.6800000000001,
+            "text": " in that case,"
+        },
+        {
+            "start": 688.6800000000001,
+            "end": 689.98,
+            "text": " the first one will be the previous."
+        },
+        {
+            "start": 689.98,
+            "end": 692.48,
+            "text": " And in our second value,"
+        },
+        {
+            "start": 692.58,
+            "end": 694.78,
+            "text": " we will always have our current value,"
+        },
+        {
+            "start": 694.78,
+            "end": 697.1800000000001,
+            "text": " which is going to be the root."
+        },
+        {
+            "start": 697.1800000000001,
+            "end": 699.78,
+            "text": " So this is the first value of the pair,"
+        },
+        {
+            "start": 699.78,
+            "end": 700.98,
+            "text": " which we are going to save,"
+        },
+        {
+            "start": 700.98,
+            "end": 702.28,
+            "text": " and this is the second value of the pair,"
+        },
+        {
+            "start": 702.28,
+            "end": 703.38,
+            "text": " which is going to be stored."
+        },
+        {
+            "start": 703.38,
+            "end": 704.78,
+            "text": " So this condition,"
+        },
+        {
+            "start": 704.78,
+            "end": 707.08,
+            "text": " which will handle both the cases."
+        },
+        {
+            "start": 707.08,
+            "end": 707.78,
+            "text": " Basically,"
+        },
+        {
+            "start": 707.78,
+            "end": 709.28,
+            "text": " if we take a straight example,"
+        },
+        {
+            "start": 709.28,
+            "end": 711.6800000000001,
+            "text": " then we will only get a straight pair in this tree,"
+        },
+        {
+            "start": 711.6800000000001,
+            "end": 713.08,
+            "text": " when we will get this pair,"
+        },
+        {
+            "start": 713.08,
+            "end": 715.58,
+            "text": " then the first value will be the first."
+        },
+        {
+            "start": 715.58,
+            "end": 717.98,
+            "text": " So we will store the first and the second in the first."
+        },
+        {
+            "start": 717.98,
+            "end": 720.08,
+            "text": " We will store the second in the second."
+        },
+        {
+            "start": 720.08,
+            "end": 720.98,
+            "text": " And in the last,"
+        },
+        {
+            "start": 720.98,
+            "end": 722.38,
+            "text": " we will swap both."
+        },
+        {
+            "start": 722.48,
+            "end": 724.18,
+            "text": " If we talk about this example,"
+        },
+        {
+            "start": 724.18,
+            "end": 725.68,
+            "text": " the current example,"
+        },
+        {
+            "start": 726.18,
+            "end": 728.68,
+            "text": " then how will we handle this condition?"
+        },
+        {
+            "start": 728.68,
+            "end": 729.48,
+            "text": " First time,"
+        },
+        {
+            "start": 729.48,
+            "end": 731.48,
+            "text": " when we will get the first pair of 8 and 6,"
+        },
+        {
+            "start": 731.48,
+            "end": 733.78,
+            "text": " then we will store the first pair in the previous one,"
+        },
+        {
+            "start": 733.78,
+            "end": 735.78,
+            "text": " or we will store the first pair in the second."
+        },
+        {
+            "start": 735.78,
+            "end": 737.78,
+            "text": " But when we get the second pair in the second,"
+        },
+        {
+            "start": 737.78,
+            "end": 738.78,
+            "text": " and the fourth pair,"
+        },
+        {
+            "start": 738.78,
+            "end": 740.78,
+            "text": " because the first pair already exists,"
+        },
+        {
+            "start": 740.78,
+            "end": 742.98,
+            "text": " then we will replace the first pair with the fourth pair."
+        },
+        {
+            "start": 742.98,
+            "end": 746.98,
+            "text": " So we will swap the 4 and the fourth pair in the next pair,"
+        },
+        {
+            "start": 746.98,
+            "end": 749.48,
+            "text": " and replace the first pair in the next pair."
+        },
+        {
+            "start": 749.48,
+            "end": 751.98,
+            "text": " So this is how we are going to write the condition."
+        },
+        {
+            "start": 752.08,
+            "end": 753.58,
+            "text": " We have placed the left key,"
+        },
+        {
+            "start": 753.58,
+            "end": 755.78,
+            "text": " we have checked the condition for our root."
+        },
+        {
+            "start": 755.78,
+            "end": 758.78,
+            "text": " So we will go to the right of the right of the call."
+        },
+        {
+            "start": 758.78,
+            "end": 762.78,
+            "text": " We just have to update the previous one with the root value."
+        },
+        {
+            "start": 762.78,
+            "end": 764.28,
+            "text": " Because when we place the right key,"
+        },
+        {
+            "start": 764.28,
+            "end": 766.08,
+            "text": " then the previous one will be the previous one,"
+        },
+        {
+            "start": 766.08,
+            "end": 768.58,
+            "text": " the previous one will be the previous one."
+        },
+        {
+            "start": 768.58,
+            "end": 772.78,
+            "text": " So then we will place the in order key call,"
+        },
+        {
+            "start": 772.78,
+            "end": 777.1800000000001,
+            "text": " which we are going to pass root's right of the right."
+        },
+        {
+            "start": 777.1800000000001,
+            "end": 778.1800000000001,
+            "text": " And in this way,"
+        },
+        {
+            "start": 778.1800000000001,
+            "end": 780.6800000000001,
+            "text": " as our recursive function will end,"
+        },
+        {
+            "start": 780.78,
+            "end": 782.28,
+            "text": " in our first pair,"
+        },
+        {
+            "start": 782.28,
+            "end": 784.0799999999999,
+            "text": " we have the first pair value,"
+        },
+        {
+            "start": 784.0799999999999,
+            "end": 785.5799999999999,
+            "text": " the second value,"
+        },
+        {
+            "start": 785.5799999999999,
+            "end": 788.4799999999999,
+            "text": " and finally, we will swap these two values."
+        },
+        {
+            "start": 788.4799999999999,
+            "end": 790.28,
+            "text": " In the nature values of the tree,"
+        },
+        {
+            "start": 790.28,
+            "end": 791.28,
+            "text": " swap them."
+        },
+        {
+            "start": 791.28,
+            "end": 793.4799999999999,
+            "text": " In order to be simple in our base,"
+        },
+        {
+            "start": 793.4799999999999,
+            "end": 796.28,
+            "text": " it is possible that if the root value is null,"
+        },
+        {
+            "start": 796.28,
+            "end": 798.28,
+            "text": " if root becomes equal to null,"
+        },
+        {
+            "start": 798.28,
+            "end": 799.28,
+            "text": " in that case,"
+        },
+        {
+            "start": 799.28,
+            "end": 802.5799999999999,
+            "text": " we will return the function simply from our function."
+        },
+        {
+            "start": 802.5799999999999,
+            "end": 805.28,
+            "text": " So we will return it from here."
+        },
+        {
+            "start": 805.28,
+            "end": 807.4799999999999,
+            "text": " Now let us also dry run this approach once."
+        },
+        {
+            "start": 807.4799999999999,
+            "end": 809.4799999999999,
+            "text": " To dry the approach,"
+        },
+        {
+            "start": 809.88,
+            "end": 812.88,
+            "text": " basically, we will start our three variables."
+        },
+        {
+            "start": 812.88,
+            "end": 815.28,
+            "text": " 1 is our first variable,"
+        },
+        {
+            "start": 815.28,
+            "end": 817.08,
+            "text": " which we have not initialized with null,"
+        },
+        {
+            "start": 817.08,
+            "end": 818.6800000000001,
+            "text": " 1 is our second variable,"
+        },
+        {
+            "start": 818.6800000000001,
+            "end": 820.28,
+            "text": " which we have also initialized with null,"
+        },
+        {
+            "start": 820.28,
+            "end": 822.08,
+            "text": " 1 is our previous variable,"
+        },
+        {
+            "start": 822.08,
+            "end": 824.08,
+            "text": " which we will also initialize with null."
+        },
+        {
+            "start": 824.08,
+            "end": 827.08,
+            "text": " Now, we will start the tree with root nodes."
+        },
+        {
+            "start": 827.08,
+            "end": 829.08,
+            "text": " We know that before root nodes,"
+        },
+        {
+            "start": 829.08,
+            "end": 830.08,
+            "text": " what will we do in order?"
+        },
+        {
+            "start": 830.08,
+            "end": 832.08,
+            "text": " We will travel the left sub tree completely."
+        },
+        {
+            "start": 832.08,
+            "end": 833.08,
+            "text": " So from here,"
+        },
+        {
+            "start": 833.08,
+            "end": 834.08,
+            "text": " we will go to the left sub tree,"
+        },
+        {
+            "start": 834.08,
+            "end": 834.58,
+            "text": " from here,"
+        },
+        {
+            "start": 834.58,
+            "end": 835.88,
+            "text": " we will go to the left sub tree."
+        },
+        {
+            "start": 835.88,
+            "end": 838.6800000000001,
+            "text": " 1 for the final left sub tree,"
+        },
+        {
+            "start": 838.78,
+            "end": 840.78,
+            "text": " then we will check this condition."
+        },
+        {
+            "start": 840.78,
+            "end": 843.5799999999999,
+            "text": " Here, the previous node is written as null."
+        },
+        {
+            "start": 843.5799999999999,
+            "end": 845.18,
+            "text": " The previous node is already equal to null."
+        },
+        {
+            "start": 845.18,
+            "end": 848.28,
+            "text": " That is, we do not execute this if condition."
+        },
+        {
+            "start": 848.28,
+            "end": 849.9799999999999,
+            "text": " For the next iteration,"
+        },
+        {
+            "start": 849.9799999999999,
+            "end": 852.4799999999999,
+            "text": " we will change the root of our previous root."
+        },
+        {
+            "start": 852.4799999999999,
+            "end": 854.0799999999999,
+            "text": " So for the next iteration,"
+        },
+        {
+            "start": 854.0799999999999,
+            "end": 856.28,
+            "text": " we will have the previous place."
+        },
+        {
+            "start": 856.28,
+            "end": 858.28,
+            "text": " And we will move on to the right sub tree."
+        },
+        {
+            "start": 858.28,
+            "end": 859.5799999999999,
+            "text": " Because the right sub tree does not exist,"
+        },
+        {
+            "start": 859.5799999999999,
+            "end": 862.0799999999999,
+            "text": " then we will go back and go back and go."
+        },
+        {
+            "start": 862.0799999999999,
+            "end": 864.0799999999999,
+            "text": " We have traversed one,"
+        },
+        {
+            "start": 864.0799999999999,
+            "end": 867.0799999999999,
+            "text": " we will go back and go back and go back and go back."
+        },
+        {
+            "start": 867.48,
+            "end": 869.48,
+            "text": " 3 for the previous value 1,"
+        },
+        {
+            "start": 869.48,
+            "end": 870.98,
+            "text": " which is already true."
+        },
+        {
+            "start": 870.98,
+            "end": 872.88,
+            "text": " So for the previous one,"
+        },
+        {
+            "start": 872.88,
+            "end": 873.6800000000001,
+            "text": " for the previous one,"
+        },
+        {
+            "start": 873.6800000000001,
+            "end": 874.6800000000001,
+            "text": " for the left sub tree,"
+        },
+        {
+            "start": 874.6800000000001,
+            "end": 875.6800000000001,
+            "text": " we have already traveled."
+        },
+        {
+            "start": 875.6800000000001,
+            "end": 877.2800000000001,
+            "text": " We will check this condition for the previous one."
+        },
+        {
+            "start": 877.2800000000001,
+            "end": 878.2800000000001,
+            "text": " It is not equal to null."
+        },
+        {
+            "start": 878.2800000000001,
+            "end": 879.2800000000001,
+            "text": " Yes."
+        },
+        {
+            "start": 879.2800000000001,
+            "end": 881.2800000000001,
+            "text": " Does the root value less than the previous value?"
+        },
+        {
+            "start": 881.2800000000001,
+            "end": 883.2800000000001,
+            "text": " The root value is 3."
+        },
+        {
+            "start": 883.2800000000001,
+            "end": 884.7800000000001,
+            "text": " The previous value is 1."
+        },
+        {
+            "start": 884.7800000000001,
+            "end": 885.7800000000001,
+            "text": " Is this less?"
+        },
+        {
+            "start": 885.7800000000001,
+            "end": 886.7800000000001,
+            "text": " No, this is not less."
+        },
+        {
+            "start": 886.7800000000001,
+            "end": 888.88,
+            "text": " That is, if condition is not executed twice,"
+        },
+        {
+            "start": 888.88,
+            "end": 890.6800000000001,
+            "text": " we will update our previous one."
+        },
+        {
+            "start": 890.6800000000001,
+            "end": 892.6800000000001,
+            "text": " The previous update will be 3."
+        },
+        {
+            "start": 892.6800000000001,
+            "end": 894.7800000000001,
+            "text": " And we will go to the right root."
+        },
+        {
+            "start": 894.7800000000001,
+            "end": 896.88,
+            "text": " So we have executed the function for 3."
+        },
+        {
+            "start": 896.98,
+            "end": 898.48,
+            "text": " Now we will go to 8."
+        },
+        {
+            "start": 898.48,
+            "end": 899.48,
+            "text": " When we go to 8,"
+        },
+        {
+            "start": 899.48,
+            "end": 901.28,
+            "text": " the left sub tree does not exist."
+        },
+        {
+            "start": 901.28,
+            "end": 903.28,
+            "text": " 8 for the previous one is not equal to null."
+        },
+        {
+            "start": 903.28,
+            "end": 906.78,
+            "text": " The root value which is 8 is less than the previous one."
+        },
+        {
+            "start": 906.78,
+            "end": 907.58,
+            "text": " Which is 3."
+        },
+        {
+            "start": 907.58,
+            "end": 908.88,
+            "text": " No, this is not true."
+        },
+        {
+            "start": 908.88,
+            "end": 910.08,
+            "text": " Which means that again,"
+        },
+        {
+            "start": 910.08,
+            "end": 911.68,
+            "text": " if condition is not executed,"
+        },
+        {
+            "start": 911.68,
+            "end": 912.78,
+            "text": " for the next iteration,"
+        },
+        {
+            "start": 912.78,
+            "end": 914.08,
+            "text": " we will update the previous one."
+        },
+        {
+            "start": 914.08,
+            "end": 916.38,
+            "text": " So the previous update will be 8."
+        },
+        {
+            "start": 916.38,
+            "end": 918.68,
+            "text": " So here we have executed the 8 for the next one."
+        },
+        {
+            "start": 918.68,
+            "end": 920.28,
+            "text": " Now we will go back and go back and go to 3."
+        },
+        {
+            "start": 920.28,
+            "end": 921.88,
+            "text": " Then we will move on to 6."
+        },
+        {
+            "start": 921.88,
+            "end": 923.28,
+            "text": " When we go to 6,"
+        },
+        {
+            "start": 923.28,
+            "end": 924.28,
+            "text": " then for 6,"
+        },
+        {
+            "start": 924.28,
+            "end": 926.78,
+            "text": " we have traversed the left sub tree."
+        },
+        {
+            "start": 926.88,
+            "end": 928.88,
+            "text": " Now we will check that the previous one is not equal to null."
+        },
+        {
+            "start": 928.88,
+            "end": 930.5799999999999,
+            "text": " Yes, previous one is not equal to null."
+        },
+        {
+            "start": 930.5799999999999,
+            "end": 933.88,
+            "text": " The root value of the root is 6 is less than the previous one."
+        },
+        {
+            "start": 933.88,
+            "end": 935.38,
+            "text": " So here,"
+        },
+        {
+            "start": 935.38,
+            "end": 937.18,
+            "text": " this condition is also true."
+        },
+        {
+            "start": 937.18,
+            "end": 940.38,
+            "text": " Which means now we will execute the if statement."
+        },
+        {
+            "start": 940.38,
+            "end": 942.38,
+            "text": " That means we have found our first pair"
+        },
+        {
+            "start": 942.38,
+            "end": 945.0799999999999,
+            "text": " where our sorted sequence is not maintained."
+        },
+        {
+            "start": 945.0799999999999,
+            "end": 946.68,
+            "text": " Then what we are going to do is"
+        },
+        {
+            "start": 946.68,
+            "end": 948.78,
+            "text": " we will check that the first value is null equal."
+        },
+        {
+            "start": 948.78,
+            "end": 950.38,
+            "text": " Yes, first is equal to null."
+        },
+        {
+            "start": 950.38,
+            "end": 953.18,
+            "text": " So first, we will put the first value on the first value."
+        },
+        {
+            "start": 953.18,
+            "end": 954.18,
+            "text": " Which is previous."
+        },
+        {
+            "start": 954.28,
+            "end": 956.78,
+            "text": " So first, we will store 8 here."
+        },
+        {
+            "start": 956.78,
+            "end": 959.5799999999999,
+            "text": " And the second value will store within the root value."
+        },
+        {
+            "start": 959.5799999999999,
+            "end": 961.38,
+            "text": " So the second value will come in root value."
+        },
+        {
+            "start": 961.38,
+            "end": 962.78,
+            "text": " Which is equal to 6."
+        },
+        {
+            "start": 962.78,
+            "end": 965.78,
+            "text": " So our first pair will come here and store."
+        },
+        {
+            "start": 965.78,
+            "end": 967.78,
+            "text": " Then we will update our previous."
+        },
+        {
+            "start": 967.78,
+            "end": 968.78,
+            "text": " So for the next iteration,"
+        },
+        {
+            "start": 968.78,
+            "end": 969.78,
+            "text": " previous will be 6."
+        },
+        {
+            "start": 969.78,
+            "end": 972.28,
+            "text": " And we will make the call for root right sub tree."
+        },
+        {
+            "start": 972.28,
+            "end": 974.18,
+            "text": " So for 6, we have executed."
+        },
+        {
+            "start": 974.18,
+            "end": 975.9799999999999,
+            "text": " Now we will go to the right sub tree."
+        },
+        {
+            "start": 975.9799999999999,
+            "end": 977.38,
+            "text": " We will execute 4."
+        },
+        {
+            "start": 977.38,
+            "end": 979.28,
+            "text": " We don't exist for 4."
+        },
+        {
+            "start": 979.28,
+            "end": 980.9799999999999,
+            "text": " So we need to take any action."
+        },
+        {
+            "start": 980.9799999999999,
+            "end": 981.5799999999999,
+            "text": " For 4,"
+        },
+        {
+            "start": 981.5799999999999,
+            "end": 982.9799999999999,
+            "text": " we will not execute the previous one."
+        },
+        {
+            "start": 982.9799999999999,
+            "end": 983.5799999999999,
+            "text": " Yes."
+        },
+        {
+            "start": 983.7800000000001,
+            "end": 984.6800000000001,
+            "text": " What is the value of root value?"
+        },
+        {
+            "start": 984.6800000000001,
+            "end": 987.2800000000001,
+            "text": " 4 is less than previous value."
+        },
+        {
+            "start": 987.2800000000001,
+            "end": 988.7800000000001,
+            "text": " Previous value is 6."
+        },
+        {
+            "start": 988.7800000000001,
+            "end": 990.1800000000001,
+            "text": " So yes, 4 is less than 6."
+        },
+        {
+            "start": 990.1800000000001,
+            "end": 992.7800000000001,
+            "text": " Means, a second anomaly exists."
+        },
+        {
+            "start": 992.7800000000001,
+            "end": 994.7800000000001,
+            "text": " Second anomaly exists."
+        },
+        {
+            "start": 994.7800000000001,
+            "end": 997.1800000000001,
+            "text": " So we will check that the first equal to null is null."
+        },
+        {
+            "start": 997.1800000000001,
+            "end": 998.88,
+            "text": " So first null is not equal."
+        },
+        {
+            "start": 998.88,
+            "end": 1001.6800000000001,
+            "text": " Means, we don't execute this statement."
+        },
+        {
+            "start": 1001.6800000000001,
+            "end": 1003.48,
+            "text": " Then we will store the second."
+        },
+        {
+            "start": 1003.48,
+            "end": 1005.98,
+            "text": " Our current root value, which is equal to 4."
+        },
+        {
+            "start": 1005.98,
+            "end": 1008.6800000000001,
+            "text": " So here, we will update the 4 value."
+        },
+        {
+            "start": 1008.6800000000001,
+            "end": 1010.98,
+            "text": " And for the next iteration,"
+        },
+        {
+            "start": 1010.98,
+            "end": 1012.38,
+            "text": " we will update our previous."
+        },
+        {
+            "start": 1012.48,
+            "end": 1014.48,
+            "text": " And for the next iteration,"
+        },
+        {
+            "start": 1014.48,
+            "end": 1016.48,
+            "text": " we will execute 4."
+        },
+        {
+            "start": 1016.48,
+            "end": 1018.48,
+            "text": " We will call the right sub tree."
+        },
+        {
+            "start": 1018.48,
+            "end": 1019.48,
+            "text": " We will check for 9."
+        },
+        {
+            "start": 1019.48,
+            "end": 1020.98,
+            "text": " Previous is not equal to null."
+        },
+        {
+            "start": 1020.98,
+            "end": 1023.98,
+            "text": " Is the value of 9 less than previous value?"
+        },
+        {
+            "start": 1023.98,
+            "end": 1024.98,
+            "text": " No."
+        },
+        {
+            "start": 1024.98,
+            "end": 1026.78,
+            "text": " So we don't execute this statement."
+        },
+        {
+            "start": 1026.78,
+            "end": 1029.28,
+            "text": " We will update our previous."
+        },
+        {
+            "start": 1029.28,
+            "end": 1033.28,
+            "text": " And we will execute 9."
+        },
+        {
+            "start": 1033.28,
+            "end": 1034.28,
+            "text": " We will execute it again."
+        },
+        {
+            "start": 1034.28,
+            "end": 1036.28,
+            "text": " We will come back and track it."
+        },
+        {
+            "start": 1036.28,
+            "end": 1039.78,
+            "text": " And in this way, we will travel all the BSTs in order."
+        },
+        {
+            "start": 1039.78,
+            "end": 1042.28,
+            "text": " At the end of the in order traversal,"
+        },
+        {
+            "start": 1042.28,
+            "end": 1044.8799999999999,
+            "text": " if we have correct value of first and second,"
+        },
+        {
+            "start": 1044.8799999999999,
+            "end": 1048.3799999999999,
+            "text": " 8 and 4 are the nodes that we want to swap."
+        },
+        {
+            "start": 1048.3799999999999,
+            "end": 1049.8799999999999,
+            "text": " So what we will do is,"
+        },
+        {
+            "start": 1049.8799999999999,
+            "end": 1051.3799999999999,
+            "text": " we will take 4 here,"
+        },
+        {
+            "start": 1051.3799999999999,
+            "end": 1052.8799999999999,
+            "text": " we will take 8 here"
+        },
+        {
+            "start": 1052.8799999999999,
+            "end": 1055.3799999999999,
+            "text": " and we will recover our BST."
+        },
+        {
+            "start": 1055.3799999999999,
+            "end": 1059.08,
+            "text": " So this is the logic of recovering and restoring our BST."
+        },
+        {
+            "start": 1059.08,
+            "end": 1062.18,
+            "text": " Now we will convert all the logic into C++ code."
+        },
+        {
+            "start": 1062.18,
+            "end": 1064.68,
+            "text": " So the code is the function that we have to complete."
+        },
+        {
+            "start": 1064.68,
+            "end": 1067.28,
+            "text": " Now, the solution we are going to solve is two parts."
+        },
+        {
+            "start": 1067.28,
+            "end": 1072.08,
+            "text": " First of all, we will travel the tree within these order sequence."
+        },
+        {
+            "start": 1072.1799999999998,
+            "end": 1074.6799999999998,
+            "text": " And we will find out the first and second node."
+        },
+        {
+            "start": 1074.6799999999998,
+            "end": 1079.48,
+            "text": " Second step is that we will swap and second node."
+        },
+        {
+            "start": 1079.48,
+            "end": 1085.98,
+            "text": " So we will recover our BST function in order to prevent us from being different."
+        },
+        {
+            "start": 1085.98,
+            "end": 1089.3799999999999,
+            "text": " So let us create our helper function."
+        },
+        {
+            "start": 1089.3799999999999,
+            "end": 1091.48,
+            "text": " Or let's call it in order itself."
+        },
+        {
+            "start": 1091.48,
+            "end": 1092.78,
+            "text": " In order to get in,"
+        },
+        {
+            "start": 1092.78,
+            "end": 1096.28,
+            "text": " we will have our cheeky root."
+        },
+        {
+            "start": 1096.28,
+            "end": 1098.98,
+            "text": " And we will travel in order."
+        },
+        {
+            "start": 1099.08,
+            "end": 1100.78,
+            "text": " Now with these order traversals,"
+        },
+        {
+            "start": 1100.78,
+            "end": 1103.28,
+            "text": " we have three variables that we need."
+        },
+        {
+            "start": 1104.08,
+            "end": 1106.28,
+            "text": " So the node in the tree is the first one."
+        },
+        {
+            "start": 1106.28,
+            "end": 1108.28,
+            "text": " First, we will have our previous one,"
+        },
+        {
+            "start": 1108.28,
+            "end": 1110.28,
+            "text": " which we will initialize with the null."
+        },
+        {
+            "start": 1110.28,
+            "end": 1111.78,
+            "text": " And in similar way,"
+        },
+        {
+            "start": 1111.78,
+            "end": 1113.38,
+            "text": " we will have two more variables."
+        },
+        {
+            "start": 1113.38,
+            "end": 1114.58,
+            "text": " First is the first variable,"
+        },
+        {
+            "start": 1114.58,
+            "end": 1116.48,
+            "text": " second is the second variable."
+        },
+        {
+            "start": 1117.38,
+            "end": 1118.88,
+            "text": " In order to get in the sequence,"
+        },
+        {
+            "start": 1119.68,
+            "end": 1123.48,
+            "text": " we will check that if the root value is equal to null,"
+        },
+        {
+            "start": 1124.28,
+            "end": 1126.88,
+            "text": " then in that case, we will return it here."
+        },
+        {
+            "start": 1126.98,
+            "end": 1129.18,
+            "text": " Otherwise, we will call this order"
+        },
+        {
+            "start": 1129.18,
+            "end": 1131.48,
+            "text": " the first root left sub-prehe."
+        },
+        {
+            "start": 1131.48,
+            "end": 1133.5800000000002,
+            "text": " Then we will check the current root."
+        },
+        {
+            "start": 1133.5800000000002,
+            "end": 1136.5800000000002,
+            "text": " If the previous is not equal to null"
+        },
+        {
+            "start": 1137.38,
+            "end": 1139.98,
+            "text": " and the previous value of our previous,"
+        },
+        {
+            "start": 1139.98,
+            "end": 1142.98,
+            "text": " that becomes greater than our root value."
+        },
+        {
+            "start": 1144.2800000000002,
+            "end": 1146.48,
+            "text": " So in that case, we found the anomaly."
+        },
+        {
+            "start": 1146.48,
+            "end": 1149.48,
+            "text": " If the first value is equal to null,"
+        },
+        {
+            "start": 1150.88,
+            "end": 1154.18,
+            "text": " then we will initialize our first one with the previous one."
+        },
+        {
+            "start": 1154.28,
+            "end": 1155.5800000000002,
+            "text": " And second,"
+        },
+        {
+            "start": 1155.5800000000002,
+            "end": 1158.5800000000002,
+            "text": " we will initialize our current root value."
+        },
+        {
+            "start": 1159.38,
+            "end": 1160.88,
+            "text": " After that, we will update our previous one"
+        },
+        {
+            "start": 1160.88,
+            "end": 1162.38,
+            "text": " for next iteration."
+        },
+        {
+            "start": 1162.38,
+            "end": 1163.38,
+            "text": " We will do the weird root."
+        },
+        {
+            "start": 1163.38,
+            "end": 1167.78,
+            "text": " And we are going to call in order for root her right sub-treme."
+        },
+        {
+            "start": 1167.78,
+            "end": 1171.28,
+            "text": " So this is the overall logic for in order sequence traversal."
+        },
+        {
+            "start": 1171.28,
+            "end": 1175.28,
+            "text": " And here we will recover the root in the tree."
+        },
+        {
+            "start": 1175.28,
+            "end": 1176.28,
+            "text": " At the end,"
+        },
+        {
+            "start": 1176.28,
+            "end": 1178.48,
+            "text": " we have the first and second values available."
+        },
+        {
+            "start": 1178.48,
+            "end": 1179.98,
+            "text": " Now we have to swap the numbers."
+        },
+        {
+            "start": 1179.98,
+            "end": 1180.98,
+            "text": " So to swap,"
+        },
+        {
+            "start": 1180.98,
+            "end": 1182.5800000000002,
+            "text": " we will take a temporary variable"
+        },
+        {
+            "start": 1182.6799999999998,
+            "end": 1184.6799999999998,
+            "text": " which will be the first value."
+        },
+        {
+            "start": 1184.6799999999998,
+            "end": 1188.1799999999998,
+            "text": " We will store the value in the first value."
+        },
+        {
+            "start": 1188.1799999999998,
+            "end": 1192.1799999999998,
+            "text": " We will store the value in the second and the second value."
+        },
+        {
+            "start": 1192.1799999999998,
+            "end": 1194.1799999999998,
+            "text": " We are going to store temporary."
+        },
+        {
+            "start": 1194.1799999999998,
+            "end": 1197.48,
+            "text": " So this is how we are going to swap both of the values."
+        },
+        {
+            "start": 1197.48,
+            "end": 1199.48,
+            "text": " And this is the overall logic."
+        },
+        {
+            "start": 1199.48,
+            "end": 1201.48,
+            "text": " We will run this code once."
+        },
+        {
+            "start": 1203.08,
+            "end": 1204.48,
+            "text": " And let us submit it."
+        },
+        {
+            "start": 1207.1799999999998,
+            "end": 1210.28,
+            "text": " So this is how we solve the problem of recovery"
+        },
+        {
+            "start": 1210.28,
+            "end": 1211.48,
+            "text": " our binary search tree."
+        },
+        {
+            "start": 1211.88,
+            "end": 1214.38,
+            "text": " Now if we talk about the time complexity of this problem"
+        },
+        {
+            "start": 1214.38,
+            "end": 1216.78,
+            "text": " then this is the constant time complexity code."
+        },
+        {
+            "start": 1216.78,
+            "end": 1220.38,
+            "text": " The time complexity will be because of in order sequence code."
+        },
+        {
+            "start": 1220.38,
+            "end": 1221.98,
+            "text": " In order function,"
+        },
+        {
+            "start": 1221.98,
+            "end": 1225.38,
+            "text": " we have not done anything in order traversal on our tree."
+        },
+        {
+            "start": 1225.38,
+            "end": 1229.38,
+            "text": " So the overall time complexity is that is big of it."
+        },
+        {
+            "start": 1229.38,
+            "end": 1231.08,
+            "text": " So in linear time complexity"
+        },
+        {
+            "start": 1231.08,
+            "end": 1235.38,
+            "text": " we have restored our binary search tree."
+        },
+        {
+            "start": 1235.38,
+            "end": 1238.08,
+            "text": " So this is how we solve the problem of recovery BST."
+        },
+        {
+            "start": 1238.08,
+            "end": 1240.28,
+            "text": " Now we have talked about time complexity."
+        },
+        {
+            "start": 1240.3799999999999,
+            "end": 1242.3799999999999,
+            "text": " We will talk about time complexity."
+        },
+        {
+            "start": 1242.3799999999999,
+            "end": 1246.3799999999999,
+            "text": " Because we are using our recursion in order sequence."
+        },
+        {
+            "start": 1246.3799999999999,
+            "end": 1247.3799999999999,
+            "text": " So in worst case,"
+        },
+        {
+            "start": 1247.3799999999999,
+            "end": 1249.3799999999999,
+            "text": " our space complexity will be in it."
+        },
+        {
+            "start": 1249.3799999999999,
+            "end": 1252.3799999999999,
+            "text": " Our recursion can be so deep that our tree height"
+        },
+        {
+            "start": 1252.3799999999999,
+            "end": 1255.8799999999999,
+            "text": " and in worst case, our tree height is big of n."
+        },
+        {
+            "start": 1255.8799999999999,
+            "end": 1260.3799999999999,
+            "text": " Which means our code is the space complexity of big of n."
+        },
+        {
+            "start": 1260.3799999999999,
+            "end": 1263.18,
+            "text": " Now we have a question in the question."
+        },
+        {
+            "start": 1263.18,
+            "end": 1265.78,
+            "text": " Like if we are going to end this question."
+        },
+        {
+            "start": 1265.78,
+            "end": 1269.3799999999999,
+            "text": " So here we have given that big of n space complexity"
+        },
+        {
+            "start": 1269.48,
+            "end": 1271.48,
+            "text": " and we can get the solution."
+        },
+        {
+            "start": 1271.48,
+            "end": 1274.98,
+            "text": " But how can we get the solution in constant space complexity?"
+        },
+        {
+            "start": 1274.98,
+            "end": 1276.98,
+            "text": " Basically we have to think about this in that case"
+        },
+        {
+            "start": 1276.98,
+            "end": 1278.2800000000002,
+            "text": " that in order,"
+        },
+        {
+            "start": 1278.2800000000002,
+            "end": 1280.48,
+            "text": " because of our recursion,"
+        },
+        {
+            "start": 1280.48,
+            "end": 1282.48,
+            "text": " space complexity is coming."
+        },
+        {
+            "start": 1282.48,
+            "end": 1286.7800000000002,
+            "text": " How can we get this recursion in order iteratively?"
+        },
+        {
+            "start": 1286.7800000000002,
+            "end": 1288.48,
+            "text": " That is, we can do loop."
+        },
+        {
+            "start": 1288.48,
+            "end": 1292.2800000000002,
+            "text": " Space complexity is now only because of recursion call stack."
+        },
+        {
+            "start": 1292.2800000000002,
+            "end": 1295.2800000000002,
+            "text": " In some way, if we get call stack in the order sequence"
+        },
+        {
+            "start": 1295.2800000000002,
+            "end": 1298.48,
+            "text": " and we get the same logic in the order sequence."
+        },
+        {
+            "start": 1298.58,
+            "end": 1301.08,
+            "text": " So our space complexity will be constant"
+        },
+        {
+            "start": 1301.08,
+            "end": 1302.58,
+            "text": " or we will get the big of one."
+        },
+        {
+            "start": 1302.58,
+            "end": 1304.98,
+            "text": " So in order sequence iteratively"
+        },
+        {
+            "start": 1304.98,
+            "end": 1306.28,
+            "text": " the way we do it"
+        },
+        {
+            "start": 1306.28,
+            "end": 1308.78,
+            "text": " we call it Morris in order traversal."
+        },
+        {
+            "start": 1308.78,
+            "end": 1311.28,
+            "text": " So Morris in order traversal is the way"
+        },
+        {
+            "start": 1311.28,
+            "end": 1314.08,
+            "text": " in which our time complexity will be the same in the big of n."
+        },
+        {
+            "start": 1314.08,
+            "end": 1316.18,
+            "text": " But our space complexity is"
+        },
+        {
+            "start": 1316.18,
+            "end": 1318.58,
+            "text": " the constant space complexity will be converted."
+        },
+        {
+            "start": 1318.58,
+            "end": 1320.88,
+            "text": " Now what is Morris in order traversal?"
+        },
+        {
+            "start": 1320.88,
+            "end": 1322.38,
+            "text": " How it is implemented?"
+        },
+        {
+            "start": 1322.38,
+            "end": 1323.78,
+            "text": " In binary tree queue"
+        },
+        {
+            "start": 1323.78,
+            "end": 1326.78,
+            "text": " we already covered the series in our DSC."
+        },
+        {
+            "start": 1326.8799999999999,
+            "end": 1330.08,
+            "text": " So if we want to understand this in order traversal in detail"
+        },
+        {
+            "start": 1330.08,
+            "end": 1331.48,
+            "text": " then for that DSC series"
+        },
+        {
+            "start": 1331.48,
+            "end": 1334.58,
+            "text": " we can see Morris in order traversal's binary tree lecture"
+        },
+        {
+            "start": 1334.58,
+            "end": 1335.98,
+            "text": " and we can see it again."
+        },
+        {
+            "start": 1335.98,
+            "end": 1338.18,
+            "text": " It has a whole logic covered."
+        },
+        {
+            "start": 1338.18,
+            "end": 1339.8799999999999,
+            "text": " So if we talk about this,"
+        },
+        {
+            "start": 1339.8799999999999,
+            "end": 1343.3799999999999,
+            "text": " we will see how we can write this in order traversal by the BST code."
+        },
+        {
+            "start": 1343.3799999999999,
+            "end": 1346.18,
+            "text": " So here I have already shown the code to you."
+        },
+        {
+            "start": 1346.18,
+            "end": 1347.3799999999999,
+            "text": " In this code,"
+        },
+        {
+            "start": 1347.3799999999999,
+            "end": 1348.68,
+            "text": " we are also keeping logic the same."
+        },
+        {
+            "start": 1348.68,
+            "end": 1350.98,
+            "text": " That means we will use our first, second and previous"
+        },
+        {
+            "start": 1350.98,
+            "end": 1352.68,
+            "text": " three variables."
+        },
+        {
+            "start": 1352.68,
+            "end": 1355.08,
+            "text": " Now in this whole y loop"
+        },
+        {
+            "start": 1355.1799999999998,
+            "end": 1358.1799999999998,
+            "text": " we will use our in order traversal."
+        },
+        {
+            "start": 1358.1799999999998,
+            "end": 1359.48,
+            "text": " In order traversal,"
+        },
+        {
+            "start": 1359.48,
+            "end": 1362.8799999999999,
+            "text": " we first know that we keep traversing the left sub tree"
+        },
+        {
+            "start": 1362.8799999999999,
+            "end": 1365.3799999999999,
+            "text": " until our root is not getting null."
+        },
+        {
+            "start": 1365.3799999999999,
+            "end": 1367.3799999999999,
+            "text": " If we get anomaly,"
+        },
+        {
+            "start": 1367.3799999999999,
+            "end": 1369.3799999999999,
+            "text": " in that case we follow the same logic"
+        },
+        {
+            "start": 1369.3799999999999,
+            "end": 1370.3799999999999,
+            "text": " that we also follow previous,"
+        },
+        {
+            "start": 1370.3799999999999,
+            "end": 1371.3799999999999,
+            "text": " if not equal to null,"
+        },
+        {
+            "start": 1371.3799999999999,
+            "end": 1374.08,
+            "text": " then we will compare the previous value with root value"
+        },
+        {
+            "start": 1374.08,
+            "end": 1376.98,
+            "text": " and we will initialize our first and second values."
+        },
+        {
+            "start": 1376.98,
+            "end": 1378.58,
+            "text": " Before the next iteration"
+        },
+        {
+            "start": 1378.58,
+            "end": 1381.58,
+            "text": " we will update our previous with the root one."
+        },
+        {
+            "start": 1381.58,
+            "end": 1383.08,
+            "text": " Same thing we follow here."
+        },
+        {
+            "start": 1383.1799999999998,
+            "end": 1384.58,
+            "text": " In the Moris in order traversal,"
+        },
+        {
+            "start": 1384.58,
+            "end": 1388.48,
+            "text": " we first use our in order predecessor."
+        },
+        {
+            "start": 1388.48,
+            "end": 1391.48,
+            "text": " That is, we first use our in order predecessor"
+        },
+        {
+            "start": 1391.48,
+            "end": 1392.48,
+            "text": " in previous iteration."
+        },
+        {
+            "start": 1392.48,
+            "end": 1395.3799999999999,
+            "text": " So here we first use our in order predecessor."
+        },
+        {
+            "start": 1395.3799999999999,
+            "end": 1398.58,
+            "text": " We create threads in the Moris in order traversal."
+        },
+        {
+            "start": 1398.58,
+            "end": 1400.58,
+            "text": " This is all the logic which is already covered"
+        },
+        {
+            "start": 1400.58,
+            "end": 1402.58,
+            "text": " in the Moris in order lecture."
+        },
+        {
+            "start": 1402.58,
+            "end": 1404.1799999999998,
+            "text": " And here we also use the same logic"
+        },
+        {
+            "start": 1404.1799999999998,
+            "end": 1406.58,
+            "text": " which we used in our recursion."
+        },
+        {
+            "start": 1406.58,
+            "end": 1408.58,
+            "text": " After the whole y loop,"
+        },
+        {
+            "start": 1408.58,
+            "end": 1410.08,
+            "text": " we got our first and second values"
+        },
+        {
+            "start": 1410.08,
+            "end": 1412.58,
+            "text": " to come first and second values here."
+        },
+        {
+            "start": 1412.58,
+            "end": 1415.08,
+            "text": " So this is the overall logic"
+        },
+        {
+            "start": 1415.08,
+            "end": 1417.58,
+            "text": " which makes time complexity the same."
+        },
+        {
+            "start": 1417.58,
+            "end": 1419.08,
+            "text": " Because we end up in the end"
+        },
+        {
+            "start": 1419.08,
+            "end": 1420.58,
+            "text": " in order traversally,"
+        },
+        {
+            "start": 1420.58,
+            "end": 1422.58,
+            "text": " which we will traverse every node"
+        },
+        {
+            "start": 1422.58,
+            "end": 1424.58,
+            "text": " but in the term space complexity"
+        },
+        {
+            "start": 1424.58,
+            "end": 1427.08,
+            "text": " we do not use recursion call stack."
+        },
+        {
+            "start": 1427.08,
+            "end": 1429.58,
+            "text": " So this is how we solve the recover BST problem"
+        },
+        {
+            "start": 1429.58,
+            "end": 1431.08,
+            "text": " in constant space complexity."
+        },
+        {
+            "start": 1431.08,
+            "end": 1433.08,
+            "text": " So if we have successfully completed today's lecture"
+        },
+        {
+            "start": 1433.08,
+            "end": 1435.08,
+            "text": " then we can mark our renders down the comments."
+        },
+        {
+            "start": 1435.08,
+            "end": 1437.08,
+            "text": " This is happening and also share your progress with me on Twitter."
+        },
+        {
+            "start": 1437.08,
+            "end": 1438.58,
+            "text": " This coming up in each of the description box."
+        },
+        {
+            "start": 1438.58,
+            "end": 1440.58,
+            "text": " So for today we will see the next lecture"
+        },
+        {
+            "start": 1440.58,
+            "end": 1442.58,
+            "text": " that is in keep learn and keep exploring."
+        }
+    ]
+}

@@ -1,0 +1,2823 @@
+{
+    "video_id": "01vBuZyMfqk",
+    "title": "Stock Span Problem | Optimal Solution",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve an important and classical DSC problem which is called stock span. Now if we have to learn some other concept about DSC then it will be available in the game. Also there is a link for a company-wise DSC sheet in the description box. So let's start with our question. This problem is called stock span. In this question, we have some ABC stock which is on different different days. We have prices given. These are the different prices. They can be a vector of integer or any area. And if we want we can plot these prices in the form of this graph. For example according to this data, our stock has been paid by Rs.100 per day. So we have plotted it here. First day is equal to 1, price is equal to 80, day 2 is 60, day 3 is 70, day 4 is 60, day 5 is 75 and day 6 is 85. So in this way our particular stock is when it is getting a price or increase and we have plotted it. In the question for this particular stock we have to calculate every day span value. Now span is a very special and interesting value which means we will explain in detail. For any particular day we can calculate the span of stock. For example if we are talking about this day. So for this particular day we should have a span of stock. Basically the span of stock is the maximum number of consecutive days from today. Where there is a price given within that day, that is less than or equal to today's price. This is the technical definition of what the span is going to be. Now we will break down this technical definition and understand it in detail. Basically if we calculate our span for today's day. So we have to take out that today's day is immediately before the end of the day. How many consecutive days are there? It is continuously being spent. When we had less than or equal from today's stock price. That maximum value of the span of today's value should be spent. For example, let's take this example for this day. Before the end of the day, we have to take out that today's price is about 70 to 70. And the span of the span of the span of today's value is about the current day. For example, if we are talking about 70 to 60 days, then we have to take out that today's value. As soon as we get greater than value, we have to stop there. Because we do not consider consecutive days. If we consider greater than value, then we do not need to look at the old days. So for the 70, our stock span value will be equal to the value of the span. That will be equal to the value of the span. Because before the end of the day, we have to take out that today's price is less. Plus, if we include 70, then we have 1 and 2. That is the day we have to take out that today's span. Similarly, we calculate our stock span value for every single day. Let us take an example of the first day. I is equal to 0. If we want to look at the current day, then we do not exist before the end of the day. So less than or equal to value is not exist. So we can only look at the current day. If we include the current day, then our span value will be 1. Similarly, if we take I is equal to 1, then I is equal to 1. We know that before 80, we do not exist less than or equal to equal to equal to 1. Because today's price is 60, 80 and 100. So here, our span value will be equal to I is equal to 2. Our span value will be 1. Because there is no smaller value. Next day, we will come to the next day. For I is equal to 3. If we take I, then we will come to the next day. So, if we take I, then we will come to the next day. Then we will come to the next day. For I is equal to 3, if we want to check. So before 70, we have a less than or equal to 60. So, 1 day is 60. 1 day is 70. We have 2 values to come to our span. Next, for I is equal to 4. If we upgrade the current again. So, 60 is less than or equal to value. 60 is the existing. But this value is not consecutive with today's price. 60 is the first value we have immediately. Starting from today's value is to see. If there is a larger value in the middle, then we ignore all the values. So before 60, there was no smaller consecutive value. So, we have a single day in the span. Which is equal to 1. Then we will consider I is equal to 5. If we increase the current. So, for 75, we have a lesser value. 70 is the value. 60 is the value. There are 3 consecutive days. And in 3 days, we add our current day. So, we have a span of 4. Similarly, for I is equal to 6. If we want to calculate our span. So before 85, we have a less than or equal to values. There is a current day. 2, 3, 4, 5 and definitely 6. So, here our span will be 6. And in this way, we have to return an answer to the form of a vector. Which has all the values. We have to answer the form. So, given stock price is for us to return a span for every single day. Now, to solve our problem, let us first minimize this definition. We have to remember this definition because this is the general definition. Which is the form we will calculate our span. Now, we already know that our answer should be here. 1, 1, 1, 2, 1, 4 and 6. Now, whenever we try to calculate the span of a general day. We will observe a general pattern. For example, if I want to calculate the span of 70. So, in any case, we can calculate the span of a day. We go to where we calculate. We go to the previous high value. If I calculate the span of 70. So, what will be the previous high value? The highest value. Here, the previous high value means that a current that comes from the current day. And immediately, the first one takes a higher value. So, the previous high value of 70 will basically take 80. The values in the middle will definitely decrease from 70. So, for any day, we calculate the previous high. And the given average of this previous high and current day. It is a span of our particular current day. If we take an example of this 70. So, for 70, the previous high is 80. In the middle, we are counting the current day. So, for 70, the span of the span will be equal to 2. So, for every current day. If we calculate the previous high. We also write a definition for the previous high. The previous high for any day is basically the immediate greater value. For any day. For any day, we have taken a previous high for the immediate greater value. And this is our logic. We use the previous high logic. We can also track every day. So, let's look at the previous high value approach. In the beginning, we don't have any previous high. And in the beginning, our current value is 100. If we look at 100, because this is day zero. There will be no previous high. So, for the day zero, the day zero is equal to the span of the span. So, our answer will come here. If we increase our current. So, for 80, what will be the previous high? For 80, the previous high will be 100. Now, between 80 and 100, how many days and how many days. And zero days. But, we include the current day. So, zero plus one. That means, this time, the span of the span will be equal to 1. So, basically, whatever we calculate the value of the span. What we are doing with that is, whatever our current index is. We can call this index as i. Our span value, which is the current index i. Here, we can replace our current with this index i value. We reduce it. We have to get the previous high value between the two. If we get the gap, then this gap is going to be equal to index i minus previous high. Now, if we update the index i value again. So, this time, 60 will be coming. For 60, the value of i is equal to 2. So, what will be the previous high? For 60, the previous high will be 80. Now, 60 is definitely 80, but what is the previous high? The previous high will be immediate greater value. So, the left will be the same as the previous high. If we get the span here, then that will be equal to 2 minus 1. 2 minus 1. We have the same span of the span of the span of the span of the span of the span of the span of the span of the span of the span of the span. Next time, we will upgrade our i. What is the previous high for 70? We will have the previous high 80. The next time, the span will be equal to 3 minus 1. That is, 2, 1, equal. Then, we will again upgrade our i. The screen will be across 60 and the баг is towards the radius of the span, where we will have, the next 4 minus 3. The final step of this看到 2 sets. Next we will have the first standard of your span. 2nd src we will upgrade our i to the previous size for 85 85 to the previous size of 100 So, we will reduce it from 2nd to 6 when we will reduce the value to 6 So, these are the span values which we have initially calculated So, that is why we can verify that we have calculated the approach we have from our previous size to calculate the span value This approach is logically correct because we have to take less than or equal to values where we have to get the same value where we have to get the same value where we have to get the same value and the current value of the value we will always get equal to the value So, we will keep taking the same value so that we will find out the middle value of the value The gap between this i and the index and this previous i is equal to that count of values that count of consecutive days which are equal to values So, this is a basic general logic In this we have not made any trick which is given in definition we have modified the same definition So, in the question of the problem given we have to get the same value of the value which is equal to the value of the value but now we have redefined the problem and redefined it Now, what we have to find now, we have to find out the previous size for each day If we get the previous size we can calculate the span for any day i the span will be i- and this formula will be used to calculate the span for any day So, now, we have a new problem for each i- we calculate the span for each day and this is the problem which we will use to solve the stack data structure So, in the question of we are going to create a stack data structure and in this stack data structure we will store some unique data What does the previous size mean? The previous size means immediate greater values So, in every day we will store the stack greater values for today for today we will store the stack data structure which we want to find and we will work on the stack data structure to find the through Basically, we will place a loop on the entire area of our entire area and we are going to traverse the entire area Let's suppose, we start here in the beginning, our i-value is equal to 0 So, if this is index 0 this is index 1 2 3 4 5 and 6 Now, for each i we will find the previous size and we will look for the stack inside This stack is the work of the previous values and the previous values are particularly the values which are price higher Now, when we start our day we will not exist for day so, for day for day what will our stack be? Our stack is empty so, for day we should have no greater value or we should have the same value where we should have an answer or we should have a second case where we could have a stack which will be this case which is Let's suppose, we are on this day and before that no such value exists where we should have a price where we should have a price less than or equal to E-ribe in the same case our stack must be empty tach ke kaam hai larger greater value sko store karenega. To kui bi greater value exist ini karegi to stack ke andar kui value i ini ui ni ui. Is case mein agar am kisi bi i per khani hai. To is din ke le kyaam kye saktan ki hameisha hameisha hameari span ki value i plus 1 ke ekkulogi. How? Agar ye din zero hai. This is one. This is two. This is three. To total number of consecutive days, Jabamara prais leisden ekkul to rahai is ekkul to four. Agar i ki value three hai, then the span is ekkul to i plus 1. Is same logic i is ekkul to zero per bi applyo tha hai. Because one is ekkul to i plus 1. So here is a corner case logic, which we have derived in the beginning. Basically the corner case is that if our stack is empty, there is no previous high, if no previous high exists, means price is increasing. In that case, span k value hameisha i plus 1 ke ekkulogi. So here is a general logic logic which we have derived. To store all our answers, we can create a vector. Let's call it answer, which we will store all our answers. For day zero, we know that our answer value will be i plus 1 ke ekkul, i.e. 1 ke ekkul. And as we have found our current day for our span, we will push the current day in our stack. Because stack will store all the previous values, as we will update the current i, we will create 100, 100 old values, or previous values. Now when we store our stack in our value, we are not going to store this price of the stock. Instead we are going to store the index of the stock. Why index? Because when we calculate our span, we do not manage to store the previous high index of the stock. So index basically gives us a number of consecutive days. Value is not given us consecutive days. And once we store the index of the stock, we can find out the value. If we have our previous high index, then we can find out the price of the stock in our value. So we will try to store the index values in our stack. So in the beginning we will store zero index. Zero index means that we have stored 100 value in this way. After that we will increase our eye. This time we will increase our eye. For 80, we will try to find our previous high index. We have established the stack. What is the stack? The previous greater value index. So we will find out the previous high index in our stack. For 80, we can analyze the stack's top. What is the higher value that exists? Yes, the higher value that exists for 80. Which means we have found our previous high index. What is the previous high index? Zero index. So what will be the span value? The span value will be the current index, which is equal to 1. Minus our previous high index, which is equal to 0. That is 1k. So here we will store our span, 1k equal. We have used this formula to calculate our span value. After that we will update our eye. We will update our eye and bring it here. And we will store our last value in the stack. What is the stack? The index one has stored it. The index one means value 80. Now for the current value, we will look at its previous high. On the top of the stack, we will see the previous high index. We have found our previous high. We know that span is equal to i minus previous high. In this case, i will get 2k equal. This value and previous high will be equal to 1. So 2 minus 1 is equal to 1. So we will always get the next value span. After that, we will update our eye and store our previous value. The previous value index has stored it. That is 60. We have stored the stack on the top. So we will search the previous high, 70. Now we know that the stack is on the top of the stack. 60 exists. Which is definitely not big of 70. What is the stack? Today, we have to store the previous value in the current value. 60 is not big of 70. Which means that the stack should not exist inside it. So what we will do is, The current values are lesser than the current values. We will pop them from the stack. We will compare the next value again. 80 is 70. Yes, 80 is 70. This is our previous. So the span will be i which is equal to 3 minus our span minus our previous high which is equal to 1. So this time our span will be 2k. Now before updating the eye, We will store our current value in the stack. We will get index 3 with a value of 70. And this time we will update our eye. Next time, for eye, we will try to find its previous high. In the stack, 60 will definitely be 70. So when we calculate the span, i which is equal to 4k. This value and previous high is 3. So 4 minus 3 is equal to 1. So here the answer will be 1. We will store our current day in the stack. So here we will get index 4 with a value of 60. We will update our eye. Next time, i is equal to 75. We will find its previous high. So we will try to find its previous high. We will check the top. 60 is not greater than 75. We will check the top again. 70 is also not greater than 75. So we will pop this too. 80 is greater than 75. So we found our previous high. Current day value is 5k equal. i is equal to 5. The previous high value is 1k equal. So for today, we will get span value with 4k. Before updating the eye, We will store our current value in the stack. So we will get index 5 with a value of 75. So we will update the next one. We will get the time. We will check the top for 85. We will get 75. This is lesser value. We will compare it with 85. This is lesser value. Next value is 100. So here our previous high is. This is our previous high. So our span value will be of the current index. That is, 6 minus the previous high. Which is equal to 0. span will be equal to 6. So in this way, we will calculate the same values. Which we had initially calculated for our stock. And we have calculated these values now in a very logical process. What is the logical process? We will create an initial array. We will use a stack to store these values. To store these values, the logic is that When we exist in our stack, We will pop the stack values up to less than or equal to values. And as we do on top of the stack, A greater value will exist. What will be the greater value? The greater value will become our previous high. As we will always get our previous high. Similarly, we can calculate the value of this formula and then we can update the index i. Before we update the index i, We have to store the current data in our stack. Now, let's write a pseudo code for the logic of this whole. First of all, we are going to create a vector of integer values. We can answer the values of integer values. We are also going to create a stack of integer values. Let's call it s. We will start with a loop. Because we have to go to each index. We will take this i variable, which will calculate every index. And we will calculate the span. Let's create a for loop, where we will start the i value. Let's then n i plus plus. First of all, what do we do for any i? We have to try to find the previous size. Where we will find the stack in the previous size. So, we will have to find the previous size. First of all, we have to pop the smaller values. Because logically, the stack should always contain greater values. So, we can run a while loop in our for loop. We will pop the smaller values in this while loop. So, till our stack size is greater than or equal to zero. And till the stack is greater than or equal to zero. This is the value of the stack. If that value is less than or equal to. Today's price is i. So, we will pop the value from the stack. We will pop the value from the stack. Now, what is the top of the stack? This value is not 100. This is the top of the stack. We have to take this value from the index. We can simply take this value from the index. We can simply take this value from the index. Till the time we have to find the previous size. Till the time we have to pop the stack. So, we are removing the stack from our values. So, we are removing the stack from our values. From our stack. After that, we can exist two cases. Either we will pop the stack. We will pop the entire value. And we will remove the stack. Or we will remove the stack value. We have already discussed the first case. The first case is the first case. Where our stack is removed. When the stack size becomes equal to zero. What will be the answer in this case? The answer will be i plus 1. The second case is the stack value of the stack. The top of the stack will be the previous size. The top of the stack will be the previous size. So, what will be the value of our span? Our span will be equal to i minus stack dot top. What is the stack dot top? This is the previous size. So, we can calculate both the span values. So, these are the formulas to calculate the span values. And finally, we will push the stack inside our current index. And finally, we will return our answer after storing all of the span values. So, this is the general logic we calculate for each day. Now, let us convert the pseudo code into actual code. And then we are going to try to analyze the time complexity. Now, to write our code, we have already created the C++ boilerplate. We want to submit this code to any platform. We have no TLE, because this is the most optimized solution. We are going to write the main function. We have already created this price value in the main function. First of all, we will create a vector. Let us call this answer. And after that, we will create a stack of integer s. We have already included the required hydrophides. We will run a loop from i equal to 0. i less than price dot size i plus plus. First of all, we will remove the values of the list. So, till our stack size is greater than 0. And till the price of stack dot top value is less than equal to price of today. So, till now we will pop up the values from the stack. After that, we can exist two cases. If our stack size is 0, then the stack is empty. In this case, our answer of i, let us initialize answer of i with the size of price dot size and 0. This is the meaning of the vector that we have initialized. The size of n is equal. And all the values are also equal. So, answer at ith position is equal to i plus 1. In the case of else, answer of i is equal to i minus stack top value. Basically, the top of the stack is our previous size. And in the last, we will push the stack inside our ith index. In the last, we are going to print answer values. So, for that, we will run a loop. Value in our answer. So, here we will see out our values with some space. And in the last, let us see out end of line. So, this is the entire logic. We will calculate our entire solution on which we will calculate. Let us run our code. And this is the final solution for the given test case. Now, if we try to analyze the time-cum-luxity. As a beginner, we can see that we have put out a for loop and a inner while loop. So, the time-cum-luxity n-square is below. But that is not the case. Out of for loop, if we analyze it, we will know that we will run this area. So, the time-cum-lux of outer loop is going to be big of n. In our pseudo code, the outer loop, we will know that we will run n times. Now, if we talk about inner loop, what is the value of the while loop? What is the value of the while loop? We will know that logically, every value in our stack can be pushed once and once again. So, we can say that multiple for loops in the while loop is going to be run again. Overall, this while loop constant times will be run. That is, the end times, which we have elements, can be pushed once in our stack and can be pushed once in our stack. So, overall, the time-cum-luxity, our solution is written. Which means, we will run out of for loop, how many times we run. If we calculate all the inner while loop, we will also equal n. So, that is why the time-cum-luxity of this solution is big of n. That is, the loop exists in the nested loop. But this nested loop will have a limited number of times, which is why the time-cum-luxity is leading you. If we talk about space-cum-luxity, we generally ignore the answer vector. So, we have used an additional answer to calculate the stack, which is the complexity of big of n. So, this is how we solve the classical problem of stock span. So, if we have successfully understood the lecture, then we can mark attendance down in the comments. This, we can also share your progress with me on Twitter, which will be available in the description box. Today, we will meet in the next lecture, till then keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.56,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve an important"
+        },
+        {
+            "start": 8.56,
+            "end": 11.120000000000001,
+            "text": " and classical DSC problem which is called stock span."
+        },
+        {
+            "start": 11.120000000000001,
+            "end": 13.96,
+            "text": " Now if we have to learn some other concept about DSC then it will be available in the"
+        },
+        {
+            "start": 13.96,
+            "end": 18.28,
+            "text": " game. Also there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 18.28,
+            "end": 19.88,
+            "text": " So let's start with our question."
+        },
+        {
+            "start": 19.88,
+            "end": 21.72,
+            "text": " This problem is called stock span."
+        },
+        {
+            "start": 21.72,
+            "end": 28.04,
+            "text": " In this question, we have some ABC stock which is on different different days."
+        },
+        {
+            "start": 28.04,
+            "end": 30.04,
+            "text": " We have prices given."
+        },
+        {
+            "start": 30.04,
+            "end": 31.04,
+            "text": " These are the different prices."
+        },
+        {
+            "start": 31.04,
+            "end": 35.04,
+            "text": " They can be a vector of integer or any area."
+        },
+        {
+            "start": 35.04,
+            "end": 39.04,
+            "text": " And if we want we can plot these prices in the form of this graph."
+        },
+        {
+            "start": 39.04,
+            "end": 45.04,
+            "text": " For example according to this data, our stock has been paid by Rs.100 per day."
+        },
+        {
+            "start": 45.04,
+            "end": 46.04,
+            "text": " So we have plotted it here."
+        },
+        {
+            "start": 46.04,
+            "end": 55.04,
+            "text": " First day is equal to 1, price is equal to 80, day 2 is 60, day 3 is 70, day 4 is 60, day 5 is 75 and day 6 is 85."
+        },
+        {
+            "start": 55.04,
+            "end": 61.04,
+            "text": " So in this way our particular stock is when it is getting a price or increase and we have plotted it."
+        },
+        {
+            "start": 61.04,
+            "end": 68.03999999999999,
+            "text": " In the question for this particular stock we have to calculate every day span value."
+        },
+        {
+            "start": 68.03999999999999,
+            "end": 73.03999999999999,
+            "text": " Now span is a very special and interesting value which means we will explain in detail."
+        },
+        {
+            "start": 73.03999999999999,
+            "end": 77.03999999999999,
+            "text": " For any particular day we can calculate the span of stock."
+        },
+        {
+            "start": 77.03999999999999,
+            "end": 80.03999999999999,
+            "text": " For example if we are talking about this day."
+        },
+        {
+            "start": 80.04,
+            "end": 84.04,
+            "text": " So for this particular day we should have a span of stock."
+        },
+        {
+            "start": 84.04,
+            "end": 94.04,
+            "text": " Basically the span of stock is the maximum number of consecutive days from today."
+        },
+        {
+            "start": 94.04,
+            "end": 103.04,
+            "text": " Where there is a price given within that day, that is less than or equal to today's price."
+        },
+        {
+            "start": 103.04,
+            "end": 108.04,
+            "text": " This is the technical definition of what the span is going to be."
+        },
+        {
+            "start": 108.04,
+            "end": 112.04,
+            "text": " Now we will break down this technical definition and understand it in detail."
+        },
+        {
+            "start": 112.04,
+            "end": 116.04,
+            "text": " Basically if we calculate our span for today's day."
+        },
+        {
+            "start": 116.04,
+            "end": 120.04,
+            "text": " So we have to take out that today's day is immediately before the end of the day."
+        },
+        {
+            "start": 120.04,
+            "end": 123.04,
+            "text": " How many consecutive days are there?"
+        },
+        {
+            "start": 123.04,
+            "end": 125.04,
+            "text": " It is continuously being spent."
+        },
+        {
+            "start": 125.04,
+            "end": 129.04000000000002,
+            "text": " When we had less than or equal from today's stock price."
+        },
+        {
+            "start": 129.04000000000002,
+            "end": 132.04000000000002,
+            "text": " That maximum value of the span of today's value should be spent."
+        },
+        {
+            "start": 132.04000000000002,
+            "end": 135.04000000000002,
+            "text": " For example, let's take this example for this day."
+        },
+        {
+            "start": 135.04,
+            "end": 141.04,
+            "text": " Before the end of the day, we have to take out that today's price is about 70 to 70."
+        },
+        {
+            "start": 141.04,
+            "end": 149.04,
+            "text": " And the span of the span of the span of today's value is about the current day."
+        },
+        {
+            "start": 149.04,
+            "end": 155.04,
+            "text": " For example, if we are talking about 70 to 60 days, then we have to take out that today's value."
+        },
+        {
+            "start": 155.04,
+            "end": 158.04,
+            "text": " As soon as we get greater than value, we have to stop there."
+        },
+        {
+            "start": 158.04,
+            "end": 161.04,
+            "text": " Because we do not consider consecutive days."
+        },
+        {
+            "start": 161.04,
+            "end": 165.04,
+            "text": " If we consider greater than value, then we do not need to look at the old days."
+        },
+        {
+            "start": 165.04,
+            "end": 170.04,
+            "text": " So for the 70, our stock span value will be equal to the value of the span."
+        },
+        {
+            "start": 170.04,
+            "end": 173.04,
+            "text": " That will be equal to the value of the span."
+        },
+        {
+            "start": 173.04,
+            "end": 178.04,
+            "text": " Because before the end of the day, we have to take out that today's price is less."
+        },
+        {
+            "start": 178.04,
+            "end": 182.04,
+            "text": " Plus, if we include 70, then we have 1 and 2."
+        },
+        {
+            "start": 182.04,
+            "end": 185.04,
+            "text": " That is the day we have to take out that today's span."
+        },
+        {
+            "start": 185.04,
+            "end": 189.04,
+            "text": " Similarly, we calculate our stock span value for every single day."
+        },
+        {
+            "start": 189.04,
+            "end": 192.04,
+            "text": " Let us take an example of the first day."
+        },
+        {
+            "start": 192.04,
+            "end": 198.04,
+            "text": " I is equal to 0. If we want to look at the current day, then we do not exist before the end of the day."
+        },
+        {
+            "start": 198.04,
+            "end": 201.04,
+            "text": " So less than or equal to value is not exist."
+        },
+        {
+            "start": 201.04,
+            "end": 204.04,
+            "text": " So we can only look at the current day."
+        },
+        {
+            "start": 204.04,
+            "end": 207.04,
+            "text": " If we include the current day, then our span value will be 1."
+        },
+        {
+            "start": 207.04,
+            "end": 211.04,
+            "text": " Similarly, if we take I is equal to 1, then I is equal to 1."
+        },
+        {
+            "start": 211.04,
+            "end": 216.04,
+            "text": " We know that before 80, we do not exist less than or equal to equal to equal to 1."
+        },
+        {
+            "start": 216.04,
+            "end": 219.04,
+            "text": " Because today's price is 60, 80 and 100."
+        },
+        {
+            "start": 219.04,
+            "end": 223.04,
+            "text": " So here, our span value will be equal to I is equal to 2."
+        },
+        {
+            "start": 223.04,
+            "end": 226.04,
+            "text": " Our span value will be 1."
+        },
+        {
+            "start": 226.04,
+            "end": 228.04,
+            "text": " Because there is no smaller value."
+        },
+        {
+            "start": 228.04,
+            "end": 231.04,
+            "text": " Next day, we will come to the next day."
+        },
+        {
+            "start": 231.04,
+            "end": 233.04,
+            "text": " For I is equal to 3."
+        },
+        {
+            "start": 233.04,
+            "end": 237.04,
+            "text": " If we take I, then we will come to the next day."
+        },
+        {
+            "start": 237.04,
+            "end": 241.04,
+            "text": " So, if we take I, then we will come to the next day."
+        },
+        {
+            "start": 242.04,
+            "end": 244.04,
+            "text": " Then we will come to the next day."
+        },
+        {
+            "start": 244.04,
+            "end": 247.04,
+            "text": " For I is equal to 3, if we want to check."
+        },
+        {
+            "start": 247.04,
+            "end": 250.04,
+            "text": " So before 70, we have a less than or equal to 60."
+        },
+        {
+            "start": 250.04,
+            "end": 252.04,
+            "text": " So, 1 day is 60."
+        },
+        {
+            "start": 252.04,
+            "end": 253.04,
+            "text": " 1 day is 70."
+        },
+        {
+            "start": 253.04,
+            "end": 256.03999999999996,
+            "text": " We have 2 values to come to our span."
+        },
+        {
+            "start": 256.03999999999996,
+            "end": 258.03999999999996,
+            "text": " Next, for I is equal to 4."
+        },
+        {
+            "start": 258.03999999999996,
+            "end": 260.03999999999996,
+            "text": " If we upgrade the current again."
+        },
+        {
+            "start": 260.03999999999996,
+            "end": 262.03999999999996,
+            "text": " So, 60 is less than or equal to value."
+        },
+        {
+            "start": 262.03999999999996,
+            "end": 264.03999999999996,
+            "text": " 60 is the existing."
+        },
+        {
+            "start": 264.03999999999996,
+            "end": 267.03999999999996,
+            "text": " But this value is not consecutive with today's price."
+        },
+        {
+            "start": 267.03999999999996,
+            "end": 270.03999999999996,
+            "text": " 60 is the first value we have immediately."
+        },
+        {
+            "start": 270.04,
+            "end": 273.04,
+            "text": " Starting from today's value is to see."
+        },
+        {
+            "start": 273.04,
+            "end": 277.04,
+            "text": " If there is a larger value in the middle, then we ignore all the values."
+        },
+        {
+            "start": 277.04,
+            "end": 281.04,
+            "text": " So before 60, there was no smaller consecutive value."
+        },
+        {
+            "start": 281.04,
+            "end": 284.04,
+            "text": " So, we have a single day in the span."
+        },
+        {
+            "start": 284.04,
+            "end": 286.04,
+            "text": " Which is equal to 1."
+        },
+        {
+            "start": 286.04,
+            "end": 289.04,
+            "text": " Then we will consider I is equal to 5."
+        },
+        {
+            "start": 289.04,
+            "end": 291.04,
+            "text": " If we increase the current."
+        },
+        {
+            "start": 291.04,
+            "end": 293.04,
+            "text": " So, for 75, we have a lesser value."
+        },
+        {
+            "start": 293.04,
+            "end": 295.04,
+            "text": " 70 is the value."
+        },
+        {
+            "start": 295.04,
+            "end": 296.04,
+            "text": " 60 is the value."
+        },
+        {
+            "start": 296.04,
+            "end": 298.04,
+            "text": " There are 3 consecutive days."
+        },
+        {
+            "start": 298.04,
+            "end": 301.04,
+            "text": " And in 3 days, we add our current day."
+        },
+        {
+            "start": 301.04,
+            "end": 303.04,
+            "text": " So, we have a span of 4."
+        },
+        {
+            "start": 303.04,
+            "end": 305.04,
+            "text": " Similarly, for I is equal to 6."
+        },
+        {
+            "start": 305.04,
+            "end": 307.04,
+            "text": " If we want to calculate our span."
+        },
+        {
+            "start": 307.04,
+            "end": 310.04,
+            "text": " So before 85, we have a less than or equal to values."
+        },
+        {
+            "start": 310.04,
+            "end": 312.04,
+            "text": " There is a current day."
+        },
+        {
+            "start": 312.04,
+            "end": 315.04,
+            "text": " 2, 3, 4, 5 and definitely 6."
+        },
+        {
+            "start": 315.04,
+            "end": 318.04,
+            "text": " So, here our span will be 6."
+        },
+        {
+            "start": 318.04,
+            "end": 321.04,
+            "text": " And in this way, we have to return an answer to the form of a vector."
+        },
+        {
+            "start": 321.04,
+            "end": 323.04,
+            "text": " Which has all the values."
+        },
+        {
+            "start": 323.04,
+            "end": 325.04,
+            "text": " We have to answer the form."
+        },
+        {
+            "start": 325.04,
+            "end": 330.04,
+            "text": " So, given stock price is for us to return a span for every single day."
+        },
+        {
+            "start": 330.04,
+            "end": 335.04,
+            "text": " Now, to solve our problem, let us first minimize this definition."
+        },
+        {
+            "start": 335.04,
+            "end": 338.04,
+            "text": " We have to remember this definition because this is the general definition."
+        },
+        {
+            "start": 338.04,
+            "end": 341.04,
+            "text": " Which is the form we will calculate our span."
+        },
+        {
+            "start": 341.04,
+            "end": 344.04,
+            "text": " Now, we already know that our answer should be here."
+        },
+        {
+            "start": 344.04,
+            "end": 349.04,
+            "text": " 1, 1, 1, 2, 1, 4 and 6."
+        },
+        {
+            "start": 349.04,
+            "end": 354.04,
+            "text": " Now, whenever we try to calculate the span of a general day."
+        },
+        {
+            "start": 354.04,
+            "end": 356.04,
+            "text": " We will observe a general pattern."
+        },
+        {
+            "start": 356.04,
+            "end": 359.04,
+            "text": " For example, if I want to calculate the span of 70."
+        },
+        {
+            "start": 359.04,
+            "end": 363.04,
+            "text": " So, in any case, we can calculate the span of a day."
+        },
+        {
+            "start": 363.04,
+            "end": 365.04,
+            "text": " We go to where we calculate."
+        },
+        {
+            "start": 365.04,
+            "end": 369.04,
+            "text": " We go to the previous high value."
+        },
+        {
+            "start": 369.04,
+            "end": 372.04,
+            "text": " If I calculate the span of 70."
+        },
+        {
+            "start": 372.04,
+            "end": 374.04,
+            "text": " So, what will be the previous high value?"
+        },
+        {
+            "start": 374.04,
+            "end": 375.04,
+            "text": " The highest value."
+        },
+        {
+            "start": 375.04,
+            "end": 377.04,
+            "text": " Here, the previous high value means that"
+        },
+        {
+            "start": 377.04,
+            "end": 380.04,
+            "text": " a current that comes from the current day."
+        },
+        {
+            "start": 380.04,
+            "end": 384.04,
+            "text": " And immediately, the first one takes a higher value."
+        },
+        {
+            "start": 384.04,
+            "end": 388.04,
+            "text": " So, the previous high value of 70 will basically take 80."
+        },
+        {
+            "start": 388.04,
+            "end": 392.04,
+            "text": " The values in the middle will definitely decrease from 70."
+        },
+        {
+            "start": 392.04,
+            "end": 397.04,
+            "text": " So, for any day, we calculate the previous high."
+        },
+        {
+            "start": 397.04,
+            "end": 401.04,
+            "text": " And the given average of this previous high and current day."
+        },
+        {
+            "start": 401.04,
+            "end": 405.04,
+            "text": " It is a span of our particular current day."
+        },
+        {
+            "start": 405.04,
+            "end": 407.04,
+            "text": " If we take an example of this 70."
+        },
+        {
+            "start": 407.04,
+            "end": 409.04,
+            "text": " So, for 70, the previous high is 80."
+        },
+        {
+            "start": 409.04,
+            "end": 413.04,
+            "text": " In the middle, we are counting the current day."
+        },
+        {
+            "start": 413.04,
+            "end": 417.04,
+            "text": " So, for 70, the span of the span will be equal to 2."
+        },
+        {
+            "start": 417.04,
+            "end": 419.04,
+            "text": " So, for every current day."
+        },
+        {
+            "start": 419.04,
+            "end": 422.04,
+            "text": " If we calculate the previous high."
+        },
+        {
+            "start": 422.04,
+            "end": 425.04,
+            "text": " We also write a definition for the previous high."
+        },
+        {
+            "start": 425.04,
+            "end": 432.04,
+            "text": " The previous high for any day is basically the immediate greater value."
+        },
+        {
+            "start": 432.04,
+            "end": 434.04,
+            "text": " For any day."
+        },
+        {
+            "start": 435.04,
+            "end": 439.04,
+            "text": " For any day, we have taken a previous high for the immediate greater value."
+        },
+        {
+            "start": 439.04,
+            "end": 441.04,
+            "text": " And this is our logic."
+        },
+        {
+            "start": 441.04,
+            "end": 443.04,
+            "text": " We use the previous high logic."
+        },
+        {
+            "start": 443.04,
+            "end": 445.04,
+            "text": " We can also track every day."
+        },
+        {
+            "start": 445.04,
+            "end": 448.04,
+            "text": " So, let's look at the previous high value approach."
+        },
+        {
+            "start": 448.04,
+            "end": 451.04,
+            "text": " In the beginning, we don't have any previous high."
+        },
+        {
+            "start": 451.04,
+            "end": 453.04,
+            "text": " And in the beginning, our current value is 100."
+        },
+        {
+            "start": 453.04,
+            "end": 456.04,
+            "text": " If we look at 100, because this is day zero."
+        },
+        {
+            "start": 456.04,
+            "end": 458.04,
+            "text": " There will be no previous high."
+        },
+        {
+            "start": 458.04,
+            "end": 463.04,
+            "text": " So, for the day zero, the day zero is equal to the span of the span."
+        },
+        {
+            "start": 464.04,
+            "end": 466.04,
+            "text": " So, our answer will come here."
+        },
+        {
+            "start": 466.04,
+            "end": 469.04,
+            "text": " If we increase our current."
+        },
+        {
+            "start": 469.04,
+            "end": 471.04,
+            "text": " So, for 80, what will be the previous high?"
+        },
+        {
+            "start": 471.04,
+            "end": 474.04,
+            "text": " For 80, the previous high will be 100."
+        },
+        {
+            "start": 474.04,
+            "end": 478.04,
+            "text": " Now, between 80 and 100, how many days and how many days."
+        },
+        {
+            "start": 478.04,
+            "end": 479.04,
+            "text": " And zero days."
+        },
+        {
+            "start": 479.04,
+            "end": 481.04,
+            "text": " But, we include the current day."
+        },
+        {
+            "start": 481.04,
+            "end": 482.04,
+            "text": " So, zero plus one."
+        },
+        {
+            "start": 482.04,
+            "end": 485.04,
+            "text": " That means, this time, the span of the span will be equal to 1."
+        },
+        {
+            "start": 485.04,
+            "end": 488.04,
+            "text": " So, basically, whatever we calculate the value of the span."
+        },
+        {
+            "start": 488.04,
+            "end": 491.04,
+            "text": " What we are doing with that is, whatever our current index is."
+        },
+        {
+            "start": 491.04,
+            "end": 493.04,
+            "text": " We can call this index as i."
+        },
+        {
+            "start": 493.04,
+            "end": 496.04,
+            "text": " Our span value, which is the current index i."
+        },
+        {
+            "start": 496.04,
+            "end": 500.04,
+            "text": " Here, we can replace our current with this index i value."
+        },
+        {
+            "start": 500.04,
+            "end": 502.04,
+            "text": " We reduce it."
+        },
+        {
+            "start": 502.04,
+            "end": 505.04,
+            "text": " We have to get the previous high value between the two."
+        },
+        {
+            "start": 505.04,
+            "end": 509.04,
+            "text": " If we get the gap, then this gap is going to be equal to index i minus previous high."
+        },
+        {
+            "start": 509.04,
+            "end": 512.04,
+            "text": " Now, if we update the index i value again."
+        },
+        {
+            "start": 512.04,
+            "end": 514.04,
+            "text": " So, this time, 60 will be coming."
+        },
+        {
+            "start": 514.04,
+            "end": 516.04,
+            "text": " For 60, the value of i is equal to 2."
+        },
+        {
+            "start": 516.04,
+            "end": 518.04,
+            "text": " So, what will be the previous high?"
+        },
+        {
+            "start": 518.04,
+            "end": 520.04,
+            "text": " For 60, the previous high will be 80."
+        },
+        {
+            "start": 520.04,
+            "end": 524.04,
+            "text": " Now, 60 is definitely 80, but what is the previous high?"
+        },
+        {
+            "start": 524.04,
+            "end": 527.04,
+            "text": " The previous high will be immediate greater value."
+        },
+        {
+            "start": 527.04,
+            "end": 531.04,
+            "text": " So, the left will be the same as the previous high."
+        },
+        {
+            "start": 531.04,
+            "end": 535.04,
+            "text": " If we get the span here, then that will be equal to 2 minus 1."
+        },
+        {
+            "start": 535.04,
+            "end": 536.04,
+            "text": " 2 minus 1."
+        },
+        {
+            "start": 536.04,
+            "end": 540.04,
+            "text": " We have the same span of the span of the span of the span of the span of the span of the span of the span of the span of the span of the span."
+        },
+        {
+            "start": 540.04,
+            "end": 543.04,
+            "text": " Next time, we will upgrade our i."
+        },
+        {
+            "start": 543.04,
+            "end": 545.04,
+            "text": " What is the previous high for 70?"
+        },
+        {
+            "start": 545.04,
+            "end": 547.04,
+            "text": " We will have the previous high 80."
+        },
+        {
+            "start": 547.04,
+            "end": 550.04,
+            "text": " The next time, the span will be equal to 3 minus 1."
+        },
+        {
+            "start": 550.04,
+            "end": 552.04,
+            "text": " That is, 2, 1, equal."
+        },
+        {
+            "start": 552.04,
+            "end": 554.04,
+            "text": " Then, we will again upgrade our i."
+        },
+        {
+            "start": 554.04,
+            "end": 568.04,
+            "text": " The screen will be across 60 and the баг is towards the radius of the span, where we will have, the next 4 minus 3."
+        },
+        {
+            "start": 568.04,
+            "end": 571.04,
+            "text": " The final step of this看到 2 sets."
+        },
+        {
+            "start": 571.04,
+            "end": 574.04,
+            "text": " Next we will have the first standard of your span."
+        },
+        {
+            "start": 574.04,
+            "end": 578.04,
+            "text": " 2nd src we will upgrade our i to the previous size for 85"
+        },
+        {
+            "start": 578.04,
+            "end": 581.04,
+            "text": " 85 to the previous size of 100"
+        },
+        {
+            "start": 581.04,
+            "end": 583.04,
+            "text": " So, we will reduce it from 2nd to 6"
+        },
+        {
+            "start": 583.04,
+            "end": 585.04,
+            "text": " when we will reduce the value to 6"
+        },
+        {
+            "start": 585.04,
+            "end": 587.04,
+            "text": " So, these are the span values"
+        },
+        {
+            "start": 587.04,
+            "end": 589.04,
+            "text": " which we have initially calculated"
+        },
+        {
+            "start": 589.04,
+            "end": 592.04,
+            "text": " So, that is why we can verify that"
+        },
+        {
+            "start": 592.04,
+            "end": 595.04,
+            "text": " we have calculated the approach we have"
+        },
+        {
+            "start": 595.04,
+            "end": 598.04,
+            "text": " from our previous size to calculate the span value"
+        },
+        {
+            "start": 598.04,
+            "end": 600.04,
+            "text": " This approach is logically correct"
+        },
+        {
+            "start": 600.04,
+            "end": 603.04,
+            "text": " because we have to take less than or equal to values"
+        },
+        {
+            "start": 603.04,
+            "end": 605.04,
+            "text": " where we have to get the same value"
+        },
+        {
+            "start": 605.04,
+            "end": 607.04,
+            "text": " where we have to get the same value"
+        },
+        {
+            "start": 607.04,
+            "end": 609.04,
+            "text": " where we have to get the same value"
+        },
+        {
+            "start": 609.04,
+            "end": 611.04,
+            "text": " and the current value of the value"
+        },
+        {
+            "start": 611.04,
+            "end": 613.04,
+            "text": " we will always get equal to the value"
+        },
+        {
+            "start": 613.04,
+            "end": 615.04,
+            "text": " So, we will keep taking the same value"
+        },
+        {
+            "start": 615.04,
+            "end": 617.04,
+            "text": " so that we will find out the middle value of the value"
+        },
+        {
+            "start": 617.04,
+            "end": 620.04,
+            "text": " The gap between this i and the index"
+        },
+        {
+            "start": 620.04,
+            "end": 622.04,
+            "text": " and this previous i is equal to"
+        },
+        {
+            "start": 622.04,
+            "end": 624.04,
+            "text": " that count of values"
+        },
+        {
+            "start": 624.04,
+            "end": 626.04,
+            "text": " that count of consecutive days"
+        },
+        {
+            "start": 626.04,
+            "end": 627.04,
+            "text": " which are equal to values"
+        },
+        {
+            "start": 627.04,
+            "end": 629.04,
+            "text": " So, this is a basic general logic"
+        },
+        {
+            "start": 629.04,
+            "end": 631.04,
+            "text": " In this we have not made any trick"
+        },
+        {
+            "start": 631.04,
+            "end": 633.04,
+            "text": " which is given in definition"
+        },
+        {
+            "start": 633.04,
+            "end": 635.04,
+            "text": " we have modified the same definition"
+        },
+        {
+            "start": 635.04,
+            "end": 638.04,
+            "text": " So, in the question of the problem given"
+        },
+        {
+            "start": 638.04,
+            "end": 640.04,
+            "text": " we have to get the same value of the value"
+        },
+        {
+            "start": 640.04,
+            "end": 642.04,
+            "text": " which is equal to the value of the value"
+        },
+        {
+            "start": 642.04,
+            "end": 644.04,
+            "text": " but now we have redefined the problem"
+        },
+        {
+            "start": 644.04,
+            "end": 645.04,
+            "text": " and redefined it"
+        },
+        {
+            "start": 645.04,
+            "end": 646.04,
+            "text": " Now, what we have to find"
+        },
+        {
+            "start": 646.04,
+            "end": 648.04,
+            "text": " now, we have to find out the previous size"
+        },
+        {
+            "start": 648.04,
+            "end": 650.04,
+            "text": " for each day"
+        },
+        {
+            "start": 650.04,
+            "end": 653.04,
+            "text": " If we get the previous size"
+        },
+        {
+            "start": 653.04,
+            "end": 655.04,
+            "text": " we can calculate the span"
+        },
+        {
+            "start": 655.04,
+            "end": 657.04,
+            "text": " for any day i"
+        },
+        {
+            "start": 657.04,
+            "end": 659.04,
+            "text": " the span will be i-"
+        },
+        {
+            "start": 659.04,
+            "end": 662.04,
+            "text": " and this formula will be used"
+        },
+        {
+            "start": 662.04,
+            "end": 665.04,
+            "text": " to calculate the span for any day"
+        },
+        {
+            "start": 665.04,
+            "end": 667.04,
+            "text": " So, now, we have a new problem"
+        },
+        {
+            "start": 667.04,
+            "end": 668.04,
+            "text": " for each i-"
+        },
+        {
+            "start": 668.04,
+            "end": 671.04,
+            "text": " we calculate the span for each day"
+        },
+        {
+            "start": 671.04,
+            "end": 673.04,
+            "text": " and this is the problem"
+        },
+        {
+            "start": 673.04,
+            "end": 676.04,
+            "text": " which we will use to solve the stack data structure"
+        },
+        {
+            "start": 676.04,
+            "end": 677.04,
+            "text": " So, in the question of"
+        },
+        {
+            "start": 677.04,
+            "end": 679.04,
+            "text": " we are going to create a stack data structure"
+        },
+        {
+            "start": 679.04,
+            "end": 681.04,
+            "text": " and in this stack data structure"
+        },
+        {
+            "start": 681.04,
+            "end": 683.04,
+            "text": " we will store some unique data"
+        },
+        {
+            "start": 683.04,
+            "end": 685.04,
+            "text": " What does the previous size mean?"
+        },
+        {
+            "start": 685.04,
+            "end": 686.04,
+            "text": " The previous size means"
+        },
+        {
+            "start": 686.04,
+            "end": 687.04,
+            "text": " immediate greater values"
+        },
+        {
+            "start": 687.04,
+            "end": 689.04,
+            "text": " So, in every day"
+        },
+        {
+            "start": 689.04,
+            "end": 690.04,
+            "text": " we will store the stack"
+        },
+        {
+            "start": 690.04,
+            "end": 692.04,
+            "text": " greater values"
+        },
+        {
+            "start": 692.04,
+            "end": 694.04,
+            "text": " for today"
+        },
+        {
+            "start": 694.04,
+            "end": 695.04,
+            "text": " for today"
+        },
+        {
+            "start": 695.04,
+            "end": 697.04,
+            "text": " we will store the stack data structure"
+        },
+        {
+            "start": 697.04,
+            "end": 698.04,
+            "text": " which we want to find"
+        },
+        {
+            "start": 698.04,
+            "end": 700.04,
+            "text": " and we will work on the stack data structure"
+        },
+        {
+            "start": 700.04,
+            "end": 702.04,
+            "text": " to find the through"
+        },
+        {
+            "start": 702.04,
+            "end": 704.04,
+            "text": " Basically, we will place a loop"
+        },
+        {
+            "start": 704.04,
+            "end": 706.04,
+            "text": " on the entire area of our entire area"
+        },
+        {
+            "start": 706.04,
+            "end": 709.04,
+            "text": " and we are going to traverse the entire area"
+        },
+        {
+            "start": 709.04,
+            "end": 711.04,
+            "text": " Let's suppose, we start here"
+        },
+        {
+            "start": 711.04,
+            "end": 713.04,
+            "text": " in the beginning, our i-value is equal to 0"
+        },
+        {
+            "start": 713.04,
+            "end": 715.04,
+            "text": " So, if this is index 0"
+        },
+        {
+            "start": 715.04,
+            "end": 716.04,
+            "text": " this is index 1"
+        },
+        {
+            "start": 716.04,
+            "end": 717.04,
+            "text": " 2"
+        },
+        {
+            "start": 717.04,
+            "end": 718.04,
+            "text": " 3"
+        },
+        {
+            "start": 718.04,
+            "end": 719.04,
+            "text": " 4"
+        },
+        {
+            "start": 719.04,
+            "end": 720.04,
+            "text": " 5"
+        },
+        {
+            "start": 720.04,
+            "end": 721.04,
+            "text": " and 6"
+        },
+        {
+            "start": 721.04,
+            "end": 722.04,
+            "text": " Now, for each i"
+        },
+        {
+            "start": 722.04,
+            "end": 724.04,
+            "text": " we will find the previous size"
+        },
+        {
+            "start": 724.04,
+            "end": 726.04,
+            "text": " and we will look for the stack inside"
+        },
+        {
+            "start": 726.04,
+            "end": 727.04,
+            "text": " This stack is"
+        },
+        {
+            "start": 727.04,
+            "end": 729.04,
+            "text": " the work of the previous values"
+        },
+        {
+            "start": 729.04,
+            "end": 731.04,
+            "text": " and the previous values"
+        },
+        {
+            "start": 731.04,
+            "end": 732.04,
+            "text": " are particularly the values"
+        },
+        {
+            "start": 732.04,
+            "end": 734.04,
+            "text": " which are price higher"
+        },
+        {
+            "start": 734.04,
+            "end": 736.04,
+            "text": " Now, when we start our day"
+        },
+        {
+            "start": 736.04,
+            "end": 737.04,
+            "text": " we will not exist for day"
+        },
+        {
+            "start": 737.04,
+            "end": 740.04,
+            "text": " so, for day"
+        },
+        {
+            "start": 740.04,
+            "end": 741.04,
+            "text": " for day"
+        },
+        {
+            "start": 741.04,
+            "end": 742.04,
+            "text": " what will our stack be?"
+        },
+        {
+            "start": 742.04,
+            "end": 744.04,
+            "text": " Our stack is empty"
+        },
+        {
+            "start": 744.04,
+            "end": 747.04,
+            "text": " so, for day"
+        },
+        {
+            "start": 747.04,
+            "end": 749.04,
+            "text": " we should have no greater value"
+        },
+        {
+            "start": 749.04,
+            "end": 751.04,
+            "text": " or we should have"
+        },
+        {
+            "start": 751.04,
+            "end": 752.04,
+            "text": " the same value"
+        },
+        {
+            "start": 752.04,
+            "end": 754.04,
+            "text": " where we should have an answer"
+        },
+        {
+            "start": 754.04,
+            "end": 755.04,
+            "text": " or we should have a second case"
+        },
+        {
+            "start": 755.04,
+            "end": 756.04,
+            "text": " where we could have a stack"
+        },
+        {
+            "start": 756.04,
+            "end": 758.04,
+            "text": " which will be this case"
+        },
+        {
+            "start": 758.04,
+            "end": 759.04,
+            "text": " which is"
+        },
+        {
+            "start": 759.04,
+            "end": 762.04,
+            "text": " Let's suppose, we are on this day"
+        },
+        {
+            "start": 762.04,
+            "end": 763.04,
+            "text": " and before that"
+        },
+        {
+            "start": 763.04,
+            "end": 765.04,
+            "text": " no such value exists"
+        },
+        {
+            "start": 765.04,
+            "end": 767.04,
+            "text": " where we should have a price"
+        },
+        {
+            "start": 767.04,
+            "end": 769.04,
+            "text": " where we should have a price"
+        },
+        {
+            "start": 769.04,
+            "end": 770.04,
+            "text": " less than or equal to E-ribe"
+        },
+        {
+            "start": 770.04,
+            "end": 772.04,
+            "text": " in the same case our stack must be empty"
+        },
+        {
+            "start": 772.04,
+            "end": 775.04,
+            "text": " tach ke kaam hai larger greater value sko store karenega."
+        },
+        {
+            "start": 775.04,
+            "end": 778.04,
+            "text": " To kui bi greater value exist ini karegi to stack ke andar kui value i ini ui ni ui."
+        },
+        {
+            "start": 778.04,
+            "end": 781.04,
+            "text": " Is case mein agar am kisi bi i per khani hai."
+        },
+        {
+            "start": 781.04,
+            "end": 785.04,
+            "text": " To is din ke le kyaam kye saktan ki hameisha hameisha hameari span ki value i plus 1 ke ekkulogi."
+        },
+        {
+            "start": 785.04,
+            "end": 786.04,
+            "text": " How?"
+        },
+        {
+            "start": 786.04,
+            "end": 789.04,
+            "text": " Agar ye din zero hai. This is one. This is two. This is three."
+        },
+        {
+            "start": 789.04,
+            "end": 790.04,
+            "text": " To total number of consecutive days,"
+        },
+        {
+            "start": 790.04,
+            "end": 793.04,
+            "text": " Jabamara prais leisden ekkul to rahai is ekkul to four."
+        },
+        {
+            "start": 793.04,
+            "end": 796.04,
+            "text": " Agar i ki value three hai, then the span is ekkul to i plus 1."
+        },
+        {
+            "start": 796.04,
+            "end": 798.04,
+            "text": " Is same logic i is ekkul to zero per bi applyo tha hai."
+        },
+        {
+            "start": 798.04,
+            "end": 800.04,
+            "text": " Because one is ekkul to i plus 1."
+        },
+        {
+            "start": 800.04,
+            "end": 803.04,
+            "text": " So here is a corner case logic, which we have derived in the beginning."
+        },
+        {
+            "start": 803.04,
+            "end": 808.04,
+            "text": " Basically the corner case is that if our stack is empty,"
+        },
+        {
+            "start": 808.04,
+            "end": 815.04,
+            "text": " there is no previous high, if no previous high exists,"
+        },
+        {
+            "start": 815.04,
+            "end": 817.04,
+            "text": " means price is increasing."
+        },
+        {
+            "start": 817.04,
+            "end": 821.04,
+            "text": " In that case, span k value hameisha i plus 1 ke ekkulogi."
+        },
+        {
+            "start": 821.04,
+            "end": 824.04,
+            "text": " So here is a general logic logic which we have derived."
+        },
+        {
+            "start": 824.04,
+            "end": 828.04,
+            "text": " To store all our answers, we can create a vector."
+        },
+        {
+            "start": 828.04,
+            "end": 831.04,
+            "text": " Let's call it answer, which we will store all our answers."
+        },
+        {
+            "start": 831.04,
+            "end": 835.04,
+            "text": " For day zero, we know that our answer value will be i plus 1 ke ekkul,"
+        },
+        {
+            "start": 835.04,
+            "end": 839.04,
+            "text": " i.e. 1 ke ekkul. And as we have found our current day for our span,"
+        },
+        {
+            "start": 839.04,
+            "end": 843.04,
+            "text": " we will push the current day in our stack."
+        },
+        {
+            "start": 843.04,
+            "end": 846.04,
+            "text": " Because stack will store all the previous values,"
+        },
+        {
+            "start": 846.04,
+            "end": 849.04,
+            "text": " as we will update the current i, we will create 100,"
+        },
+        {
+            "start": 849.04,
+            "end": 851.04,
+            "text": " 100 old values, or previous values."
+        },
+        {
+            "start": 851.04,
+            "end": 854.04,
+            "text": " Now when we store our stack in our value,"
+        },
+        {
+            "start": 854.04,
+            "end": 857.04,
+            "text": " we are not going to store this price of the stock."
+        },
+        {
+            "start": 857.04,
+            "end": 862.04,
+            "text": " Instead we are going to store the index of the stock."
+        },
+        {
+            "start": 862.04,
+            "end": 865.04,
+            "text": " Why index? Because when we calculate our span,"
+        },
+        {
+            "start": 865.04,
+            "end": 870.04,
+            "text": " we do not manage to store the previous high index of the stock."
+        },
+        {
+            "start": 870.04,
+            "end": 873.04,
+            "text": " So index basically gives us a number of consecutive days."
+        },
+        {
+            "start": 873.04,
+            "end": 875.04,
+            "text": " Value is not given us consecutive days."
+        },
+        {
+            "start": 875.04,
+            "end": 878.04,
+            "text": " And once we store the index of the stock,"
+        },
+        {
+            "start": 878.04,
+            "end": 880.04,
+            "text": " we can find out the value."
+        },
+        {
+            "start": 880.04,
+            "end": 884.04,
+            "text": " If we have our previous high index,"
+        },
+        {
+            "start": 884.04,
+            "end": 889.04,
+            "text": " then we can find out the price of the stock in our value."
+        },
+        {
+            "start": 889.04,
+            "end": 892.04,
+            "text": " So we will try to store the index values in our stack."
+        },
+        {
+            "start": 892.04,
+            "end": 894.04,
+            "text": " So in the beginning we will store zero index."
+        },
+        {
+            "start": 894.04,
+            "end": 899.04,
+            "text": " Zero index means that we have stored 100 value in this way."
+        },
+        {
+            "start": 899.04,
+            "end": 901.04,
+            "text": " After that we will increase our eye."
+        },
+        {
+            "start": 901.04,
+            "end": 903.04,
+            "text": " This time we will increase our eye."
+        },
+        {
+            "start": 903.04,
+            "end": 907.04,
+            "text": " For 80, we will try to find our previous high index."
+        },
+        {
+            "start": 907.04,
+            "end": 909.04,
+            "text": " We have established the stack."
+        },
+        {
+            "start": 909.04,
+            "end": 910.04,
+            "text": " What is the stack?"
+        },
+        {
+            "start": 910.04,
+            "end": 912.04,
+            "text": " The previous greater value index."
+        },
+        {
+            "start": 912.04,
+            "end": 915.04,
+            "text": " So we will find out the previous high index in our stack."
+        },
+        {
+            "start": 915.04,
+            "end": 918.04,
+            "text": " For 80, we can analyze the stack's top."
+        },
+        {
+            "start": 918.04,
+            "end": 921.04,
+            "text": " What is the higher value that exists? Yes, the higher value that exists for 80."
+        },
+        {
+            "start": 921.04,
+            "end": 924.04,
+            "text": " Which means we have found our previous high index."
+        },
+        {
+            "start": 924.04,
+            "end": 925.04,
+            "text": " What is the previous high index?"
+        },
+        {
+            "start": 925.04,
+            "end": 926.04,
+            "text": " Zero index."
+        },
+        {
+            "start": 926.04,
+            "end": 927.04,
+            "text": " So what will be the span value?"
+        },
+        {
+            "start": 927.04,
+            "end": 930.04,
+            "text": " The span value will be the current index, which is equal to 1."
+        },
+        {
+            "start": 930.04,
+            "end": 933.04,
+            "text": " Minus our previous high index, which is equal to 0."
+        },
+        {
+            "start": 933.04,
+            "end": 934.04,
+            "text": " That is 1k."
+        },
+        {
+            "start": 934.04,
+            "end": 936.04,
+            "text": " So here we will store our span,"
+        },
+        {
+            "start": 936.04,
+            "end": 937.04,
+            "text": " 1k equal."
+        },
+        {
+            "start": 937.04,
+            "end": 940.04,
+            "text": " We have used this formula to calculate our span value."
+        },
+        {
+            "start": 940.04,
+            "end": 942.04,
+            "text": " After that we will update our eye."
+        },
+        {
+            "start": 942.04,
+            "end": 945.04,
+            "text": " We will update our eye and bring it here."
+        },
+        {
+            "start": 945.04,
+            "end": 948.04,
+            "text": " And we will store our last value in the stack."
+        },
+        {
+            "start": 948.04,
+            "end": 950.04,
+            "text": " What is the stack?"
+        },
+        {
+            "start": 950.04,
+            "end": 952.04,
+            "text": " The index one has stored it."
+        },
+        {
+            "start": 952.04,
+            "end": 953.04,
+            "text": " The index one means value 80."
+        },
+        {
+            "start": 953.04,
+            "end": 956.04,
+            "text": " Now for the current value, we will look at its previous high."
+        },
+        {
+            "start": 956.04,
+            "end": 960.04,
+            "text": " On the top of the stack, we will see the previous high index."
+        },
+        {
+            "start": 960.04,
+            "end": 962.04,
+            "text": " We have found our previous high."
+        },
+        {
+            "start": 962.04,
+            "end": 965.04,
+            "text": " We know that span is equal to i minus previous high."
+        },
+        {
+            "start": 965.04,
+            "end": 967.04,
+            "text": " In this case, i will get 2k equal."
+        },
+        {
+            "start": 967.04,
+            "end": 970.04,
+            "text": " This value and previous high will be equal to 1."
+        },
+        {
+            "start": 970.04,
+            "end": 972.04,
+            "text": " So 2 minus 1 is equal to 1."
+        },
+        {
+            "start": 972.04,
+            "end": 974.04,
+            "text": " So we will always get the next value span."
+        },
+        {
+            "start": 974.04,
+            "end": 977.04,
+            "text": " After that, we will update our eye and store our previous value."
+        },
+        {
+            "start": 977.04,
+            "end": 979.04,
+            "text": " The previous value index has stored it."
+        },
+        {
+            "start": 979.04,
+            "end": 980.04,
+            "text": " That is 60."
+        },
+        {
+            "start": 980.04,
+            "end": 982.04,
+            "text": " We have stored the stack on the top."
+        },
+        {
+            "start": 982.04,
+            "end": 986.04,
+            "text": " So we will search the previous high, 70."
+        },
+        {
+            "start": 986.04,
+            "end": 990.04,
+            "text": " Now we know that the stack is on the top of the stack."
+        },
+        {
+            "start": 990.04,
+            "end": 991.04,
+            "text": " 60 exists."
+        },
+        {
+            "start": 991.04,
+            "end": 993.04,
+            "text": " Which is definitely not big of 70."
+        },
+        {
+            "start": 993.04,
+            "end": 995.04,
+            "text": " What is the stack?"
+        },
+        {
+            "start": 995.04,
+            "end": 998.04,
+            "text": " Today, we have to store the previous value in the current value."
+        },
+        {
+            "start": 998.04,
+            "end": 1001.04,
+            "text": " 60 is not big of 70."
+        },
+        {
+            "start": 1001.04,
+            "end": 1004.04,
+            "text": " Which means that the stack should not exist inside it."
+        },
+        {
+            "start": 1004.04,
+            "end": 1006.04,
+            "text": " So what we will do is,"
+        },
+        {
+            "start": 1006.04,
+            "end": 1008.04,
+            "text": " The current values are lesser than the current values."
+        },
+        {
+            "start": 1008.04,
+            "end": 1010.04,
+            "text": " We will pop them from the stack."
+        },
+        {
+            "start": 1010.04,
+            "end": 1012.04,
+            "text": " We will compare the next value again."
+        },
+        {
+            "start": 1012.04,
+            "end": 1014.04,
+            "text": " 80 is 70."
+        },
+        {
+            "start": 1014.04,
+            "end": 1016.04,
+            "text": " Yes, 80 is 70."
+        },
+        {
+            "start": 1016.04,
+            "end": 1018.04,
+            "text": " This is our previous."
+        },
+        {
+            "start": 1018.04,
+            "end": 1021.04,
+            "text": " So the span will be i which is equal to 3 minus"
+        },
+        {
+            "start": 1021.04,
+            "end": 1026.04,
+            "text": " our span minus our previous high which is equal to 1."
+        },
+        {
+            "start": 1026.04,
+            "end": 1029.04,
+            "text": " So this time our span will be 2k."
+        },
+        {
+            "start": 1029.04,
+            "end": 1031.04,
+            "text": " Now before updating the eye,"
+        },
+        {
+            "start": 1031.04,
+            "end": 1034.04,
+            "text": " We will store our current value in the stack."
+        },
+        {
+            "start": 1034.04,
+            "end": 1037.04,
+            "text": " We will get index 3 with a value of 70."
+        },
+        {
+            "start": 1037.04,
+            "end": 1040.04,
+            "text": " And this time we will update our eye."
+        },
+        {
+            "start": 1040.04,
+            "end": 1044.04,
+            "text": " Next time, for eye, we will try to find its previous high."
+        },
+        {
+            "start": 1044.04,
+            "end": 1047.04,
+            "text": " In the stack, 60 will definitely be 70."
+        },
+        {
+            "start": 1047.04,
+            "end": 1049.04,
+            "text": " So when we calculate the span,"
+        },
+        {
+            "start": 1049.04,
+            "end": 1051.04,
+            "text": " i which is equal to 4k."
+        },
+        {
+            "start": 1051.04,
+            "end": 1054.04,
+            "text": " This value and previous high is 3."
+        },
+        {
+            "start": 1054.04,
+            "end": 1056.04,
+            "text": " So 4 minus 3 is equal to 1."
+        },
+        {
+            "start": 1056.04,
+            "end": 1058.04,
+            "text": " So here the answer will be 1."
+        },
+        {
+            "start": 1058.04,
+            "end": 1061.04,
+            "text": " We will store our current day in the stack."
+        },
+        {
+            "start": 1061.04,
+            "end": 1065.04,
+            "text": " So here we will get index 4 with a value of 60."
+        },
+        {
+            "start": 1065.04,
+            "end": 1067.04,
+            "text": " We will update our eye."
+        },
+        {
+            "start": 1067.04,
+            "end": 1069.04,
+            "text": " Next time, i is equal to 75."
+        },
+        {
+            "start": 1069.04,
+            "end": 1071.04,
+            "text": " We will find its previous high."
+        },
+        {
+            "start": 1071.04,
+            "end": 1073.04,
+            "text": " So we will try to find its previous high."
+        },
+        {
+            "start": 1073.04,
+            "end": 1075.04,
+            "text": " We will check the top."
+        },
+        {
+            "start": 1075.04,
+            "end": 1077.04,
+            "text": " 60 is not greater than 75."
+        },
+        {
+            "start": 1077.04,
+            "end": 1079.04,
+            "text": " We will check the top again."
+        },
+        {
+            "start": 1079.04,
+            "end": 1081.04,
+            "text": " 70 is also not greater than 75."
+        },
+        {
+            "start": 1081.04,
+            "end": 1083.04,
+            "text": " So we will pop this too."
+        },
+        {
+            "start": 1083.04,
+            "end": 1085.04,
+            "text": " 80 is greater than 75."
+        },
+        {
+            "start": 1085.04,
+            "end": 1087.04,
+            "text": " So we found our previous high."
+        },
+        {
+            "start": 1087.04,
+            "end": 1090.04,
+            "text": " Current day value is 5k equal."
+        },
+        {
+            "start": 1090.04,
+            "end": 1091.04,
+            "text": " i is equal to 5."
+        },
+        {
+            "start": 1091.04,
+            "end": 1093.04,
+            "text": " The previous high value is 1k equal."
+        },
+        {
+            "start": 1093.04,
+            "end": 1097.04,
+            "text": " So for today, we will get span value with 4k."
+        },
+        {
+            "start": 1097.04,
+            "end": 1098.04,
+            "text": " Before updating the eye,"
+        },
+        {
+            "start": 1098.04,
+            "end": 1100.04,
+            "text": " We will store our current value in the stack."
+        },
+        {
+            "start": 1100.04,
+            "end": 1104.04,
+            "text": " So we will get index 5 with a value of 75."
+        },
+        {
+            "start": 1104.04,
+            "end": 1106.04,
+            "text": " So we will update the next one."
+        },
+        {
+            "start": 1106.04,
+            "end": 1108.04,
+            "text": " We will get the time."
+        },
+        {
+            "start": 1108.04,
+            "end": 1110.04,
+            "text": " We will check the top for 85."
+        },
+        {
+            "start": 1110.04,
+            "end": 1112.04,
+            "text": " We will get 75."
+        },
+        {
+            "start": 1112.04,
+            "end": 1114.04,
+            "text": " This is lesser value."
+        },
+        {
+            "start": 1114.04,
+            "end": 1116.04,
+            "text": " We will compare it with 85."
+        },
+        {
+            "start": 1116.04,
+            "end": 1118.04,
+            "text": " This is lesser value."
+        },
+        {
+            "start": 1118.04,
+            "end": 1120.04,
+            "text": " Next value is 100."
+        },
+        {
+            "start": 1120.04,
+            "end": 1122.04,
+            "text": " So here our previous high is."
+        },
+        {
+            "start": 1122.04,
+            "end": 1124.04,
+            "text": " This is our previous high."
+        },
+        {
+            "start": 1124.04,
+            "end": 1127.04,
+            "text": " So our span value will be of the current index."
+        },
+        {
+            "start": 1127.04,
+            "end": 1129.04,
+            "text": " That is, 6 minus the previous high."
+        },
+        {
+            "start": 1129.04,
+            "end": 1130.04,
+            "text": " Which is equal to 0."
+        },
+        {
+            "start": 1130.04,
+            "end": 1132.04,
+            "text": " span will be equal to 6."
+        },
+        {
+            "start": 1132.04,
+            "end": 1135.04,
+            "text": " So in this way, we will calculate the same values."
+        },
+        {
+            "start": 1135.04,
+            "end": 1138.04,
+            "text": " Which we had initially calculated for our stock."
+        },
+        {
+            "start": 1138.04,
+            "end": 1142.04,
+            "text": " And we have calculated these values now in a very logical process."
+        },
+        {
+            "start": 1142.04,
+            "end": 1144.04,
+            "text": " What is the logical process?"
+        },
+        {
+            "start": 1144.04,
+            "end": 1146.04,
+            "text": " We will create an initial array."
+        },
+        {
+            "start": 1146.04,
+            "end": 1149.04,
+            "text": " We will use a stack to store these values."
+        },
+        {
+            "start": 1149.04,
+            "end": 1152.04,
+            "text": " To store these values, the logic is that"
+        },
+        {
+            "start": 1152.04,
+            "end": 1154.04,
+            "text": " When we exist in our stack,"
+        },
+        {
+            "start": 1154.04,
+            "end": 1158.04,
+            "text": " We will pop the stack values up to less than or equal to values."
+        },
+        {
+            "start": 1158.04,
+            "end": 1160.04,
+            "text": " And as we do on top of the stack,"
+        },
+        {
+            "start": 1160.04,
+            "end": 1162.04,
+            "text": " A greater value will exist."
+        },
+        {
+            "start": 1162.04,
+            "end": 1164.04,
+            "text": " What will be the greater value?"
+        },
+        {
+            "start": 1164.04,
+            "end": 1166.04,
+            "text": " The greater value will become our previous high."
+        },
+        {
+            "start": 1166.04,
+            "end": 1168.04,
+            "text": " As we will always get our previous high."
+        },
+        {
+            "start": 1168.04,
+            "end": 1170.04,
+            "text": " Similarly, we can calculate the value of this formula"
+        },
+        {
+            "start": 1170.04,
+            "end": 1174.04,
+            "text": " and then we can update the index i."
+        },
+        {
+            "start": 1174.04,
+            "end": 1176.04,
+            "text": " Before we update the index i,"
+        },
+        {
+            "start": 1176.04,
+            "end": 1178.04,
+            "text": " We have to store the current data in our stack."
+        },
+        {
+            "start": 1178.04,
+            "end": 1181.04,
+            "text": " Now, let's write a pseudo code for the logic of this whole."
+        },
+        {
+            "start": 1181.04,
+            "end": 1185.04,
+            "text": " First of all, we are going to create a vector of integer values."
+        },
+        {
+            "start": 1185.04,
+            "end": 1187.04,
+            "text": " We can answer the values of integer values."
+        },
+        {
+            "start": 1187.04,
+            "end": 1191.04,
+            "text": " We are also going to create a stack of integer values."
+        },
+        {
+            "start": 1191.04,
+            "end": 1193.04,
+            "text": " Let's call it s."
+        },
+        {
+            "start": 1193.04,
+            "end": 1195.04,
+            "text": " We will start with a loop."
+        },
+        {
+            "start": 1195.04,
+            "end": 1197.04,
+            "text": " Because we have to go to each index."
+        },
+        {
+            "start": 1197.04,
+            "end": 1199.04,
+            "text": " We will take this i variable,"
+        },
+        {
+            "start": 1199.04,
+            "end": 1201.04,
+            "text": " which will calculate every index."
+        },
+        {
+            "start": 1201.04,
+            "end": 1203.04,
+            "text": " And we will calculate the span."
+        },
+        {
+            "start": 1203.04,
+            "end": 1205.04,
+            "text": " Let's create a for loop,"
+        },
+        {
+            "start": 1205.04,
+            "end": 1207.04,
+            "text": " where we will start the i value."
+        },
+        {
+            "start": 1207.04,
+            "end": 1209.04,
+            "text": " Let's then n i plus plus."
+        },
+        {
+            "start": 1209.04,
+            "end": 1213.04,
+            "text": " First of all, what do we do for any i?"
+        },
+        {
+            "start": 1213.04,
+            "end": 1215.04,
+            "text": " We have to try to find the previous size."
+        },
+        {
+            "start": 1215.04,
+            "end": 1219.04,
+            "text": " Where we will find the stack in the previous size."
+        },
+        {
+            "start": 1219.04,
+            "end": 1221.04,
+            "text": " So, we will have to find the previous size."
+        },
+        {
+            "start": 1221.04,
+            "end": 1223.04,
+            "text": " First of all, we have to pop the smaller values."
+        },
+        {
+            "start": 1223.04,
+            "end": 1227.04,
+            "text": " Because logically, the stack should always contain greater values."
+        },
+        {
+            "start": 1227.04,
+            "end": 1231.04,
+            "text": " So, we can run a while loop in our for loop."
+        },
+        {
+            "start": 1231.04,
+            "end": 1235.04,
+            "text": " We will pop the smaller values in this while loop."
+        },
+        {
+            "start": 1235.04,
+            "end": 1239.04,
+            "text": " So, till our stack size is greater than or equal to zero."
+        },
+        {
+            "start": 1239.04,
+            "end": 1243.04,
+            "text": " And till the stack is greater than or equal to zero."
+        },
+        {
+            "start": 1243.04,
+            "end": 1247.04,
+            "text": " This is the value of the stack."
+        },
+        {
+            "start": 1247.04,
+            "end": 1249.04,
+            "text": " If that value is less than or equal to."
+        },
+        {
+            "start": 1249.04,
+            "end": 1251.04,
+            "text": " Today's price is i."
+        },
+        {
+            "start": 1251.04,
+            "end": 1255.04,
+            "text": " So, we will pop the value from the stack."
+        },
+        {
+            "start": 1255.04,
+            "end": 1257.04,
+            "text": " We will pop the value from the stack."
+        },
+        {
+            "start": 1257.04,
+            "end": 1261.04,
+            "text": " Now, what is the top of the stack?"
+        },
+        {
+            "start": 1261.04,
+            "end": 1263.04,
+            "text": " This value is not 100."
+        },
+        {
+            "start": 1263.04,
+            "end": 1265.04,
+            "text": " This is the top of the stack."
+        },
+        {
+            "start": 1265.04,
+            "end": 1267.04,
+            "text": " We have to take this value from the index."
+        },
+        {
+            "start": 1267.04,
+            "end": 1271.04,
+            "text": " We can simply take this value from the index."
+        },
+        {
+            "start": 1271.04,
+            "end": 1275.04,
+            "text": " We can simply take this value from the index."
+        },
+        {
+            "start": 1275.04,
+            "end": 1279.04,
+            "text": " Till the time we have to find the previous size."
+        },
+        {
+            "start": 1279.04,
+            "end": 1283.04,
+            "text": " Till the time we have to pop the stack."
+        },
+        {
+            "start": 1283.04,
+            "end": 1285.04,
+            "text": " So, we are removing the stack from our values."
+        },
+        {
+            "start": 1285.04,
+            "end": 1291.04,
+            "text": " So, we are removing the stack from our values."
+        },
+        {
+            "start": 1291.04,
+            "end": 1295.04,
+            "text": " From our stack."
+        },
+        {
+            "start": 1295.04,
+            "end": 1297.04,
+            "text": " After that, we can exist two cases."
+        },
+        {
+            "start": 1297.04,
+            "end": 1299.04,
+            "text": " Either we will pop the stack."
+        },
+        {
+            "start": 1299.04,
+            "end": 1301.04,
+            "text": " We will pop the entire value."
+        },
+        {
+            "start": 1301.04,
+            "end": 1303.04,
+            "text": " And we will remove the stack."
+        },
+        {
+            "start": 1303.04,
+            "end": 1305.04,
+            "text": " Or we will remove the stack value."
+        },
+        {
+            "start": 1305.04,
+            "end": 1307.04,
+            "text": " We have already discussed the first case."
+        },
+        {
+            "start": 1307.04,
+            "end": 1309.04,
+            "text": " The first case is the first case."
+        },
+        {
+            "start": 1309.04,
+            "end": 1311.04,
+            "text": " Where our stack is removed."
+        },
+        {
+            "start": 1311.04,
+            "end": 1313.04,
+            "text": " When the stack size becomes equal to zero."
+        },
+        {
+            "start": 1313.04,
+            "end": 1315.04,
+            "text": " What will be the answer in this case?"
+        },
+        {
+            "start": 1315.04,
+            "end": 1317.04,
+            "text": " The answer will be i plus 1."
+        },
+        {
+            "start": 1317.04,
+            "end": 1319.04,
+            "text": " The second case is the stack value of the stack."
+        },
+        {
+            "start": 1319.04,
+            "end": 1323.04,
+            "text": " The top of the stack will be the previous size."
+        },
+        {
+            "start": 1323.04,
+            "end": 1325.04,
+            "text": " The top of the stack will be the previous size."
+        },
+        {
+            "start": 1325.04,
+            "end": 1327.04,
+            "text": " So, what will be the value of our span?"
+        },
+        {
+            "start": 1327.04,
+            "end": 1331.04,
+            "text": " Our span will be equal to i minus stack dot top."
+        },
+        {
+            "start": 1331.04,
+            "end": 1333.04,
+            "text": " What is the stack dot top?"
+        },
+        {
+            "start": 1333.04,
+            "end": 1335.04,
+            "text": " This is the previous size."
+        },
+        {
+            "start": 1335.04,
+            "end": 1339.04,
+            "text": " So, we can calculate both the span values."
+        },
+        {
+            "start": 1339.04,
+            "end": 1343.04,
+            "text": " So, these are the formulas to calculate the span values."
+        },
+        {
+            "start": 1343.04,
+            "end": 1347.04,
+            "text": " And finally, we will push the stack inside our current index."
+        },
+        {
+            "start": 1347.04,
+            "end": 1353.04,
+            "text": " And finally, we will return our answer after storing all of the span values."
+        },
+        {
+            "start": 1353.04,
+            "end": 1359.04,
+            "text": " So, this is the general logic we calculate for each day."
+        },
+        {
+            "start": 1359.04,
+            "end": 1361.04,
+            "text": " Now, let us convert the pseudo code into actual code."
+        },
+        {
+            "start": 1361.04,
+            "end": 1365.04,
+            "text": " And then we are going to try to analyze the time complexity."
+        },
+        {
+            "start": 1365.04,
+            "end": 1369.04,
+            "text": " Now, to write our code, we have already created the C++ boilerplate."
+        },
+        {
+            "start": 1369.04,
+            "end": 1371.04,
+            "text": " We want to submit this code to any platform."
+        },
+        {
+            "start": 1371.04,
+            "end": 1375.04,
+            "text": " We have no TLE, because this is the most optimized solution."
+        },
+        {
+            "start": 1375.04,
+            "end": 1377.04,
+            "text": " We are going to write the main function."
+        },
+        {
+            "start": 1377.04,
+            "end": 1379.04,
+            "text": " We have already created this price value in the main function."
+        },
+        {
+            "start": 1379.04,
+            "end": 1381.04,
+            "text": " First of all, we will create a vector."
+        },
+        {
+            "start": 1381.04,
+            "end": 1383.04,
+            "text": " Let us call this answer."
+        },
+        {
+            "start": 1383.04,
+            "end": 1389.04,
+            "text": " And after that, we will create a stack of integer s."
+        },
+        {
+            "start": 1389.04,
+            "end": 1393.04,
+            "text": " We have already included the required hydrophides."
+        },
+        {
+            "start": 1393.04,
+            "end": 1395.04,
+            "text": " We will run a loop from i equal to 0."
+        },
+        {
+            "start": 1395.04,
+            "end": 1399.04,
+            "text": " i less than price dot size i plus plus."
+        },
+        {
+            "start": 1399.04,
+            "end": 1403.04,
+            "text": " First of all, we will remove the values of the list."
+        },
+        {
+            "start": 1403.04,
+            "end": 1407.04,
+            "text": " So, till our stack size is greater than 0."
+        },
+        {
+            "start": 1407.04,
+            "end": 1413.04,
+            "text": " And till the price of stack dot top value is less than equal to price of today."
+        },
+        {
+            "start": 1413.04,
+            "end": 1417.04,
+            "text": " So, till now we will pop up the values from the stack."
+        },
+        {
+            "start": 1417.04,
+            "end": 1419.04,
+            "text": " After that, we can exist two cases."
+        },
+        {
+            "start": 1419.04,
+            "end": 1423.04,
+            "text": " If our stack size is 0, then the stack is empty."
+        },
+        {
+            "start": 1423.04,
+            "end": 1427.04,
+            "text": " In this case, our answer of i,"
+        },
+        {
+            "start": 1427.04,
+            "end": 1433.04,
+            "text": " let us initialize answer of i with the size of price dot size and 0."
+        },
+        {
+            "start": 1433.04,
+            "end": 1437.04,
+            "text": " This is the meaning of the vector that we have initialized."
+        },
+        {
+            "start": 1437.04,
+            "end": 1439.04,
+            "text": " The size of n is equal."
+        },
+        {
+            "start": 1439.04,
+            "end": 1441.04,
+            "text": " And all the values are also equal."
+        },
+        {
+            "start": 1441.04,
+            "end": 1445.04,
+            "text": " So, answer at ith position is equal to i plus 1."
+        },
+        {
+            "start": 1445.04,
+            "end": 1451.04,
+            "text": " In the case of else, answer of i is equal to i minus stack top value."
+        },
+        {
+            "start": 1451.04,
+            "end": 1455.04,
+            "text": " Basically, the top of the stack is our previous size."
+        },
+        {
+            "start": 1455.04,
+            "end": 1459.04,
+            "text": " And in the last, we will push the stack inside our ith index."
+        },
+        {
+            "start": 1459.04,
+            "end": 1463.04,
+            "text": " In the last, we are going to print answer values."
+        },
+        {
+            "start": 1463.04,
+            "end": 1465.04,
+            "text": " So, for that, we will run a loop."
+        },
+        {
+            "start": 1465.04,
+            "end": 1467.04,
+            "text": " Value in our answer."
+        },
+        {
+            "start": 1467.04,
+            "end": 1472.04,
+            "text": " So, here we will see out our values with some space."
+        },
+        {
+            "start": 1472.04,
+            "end": 1475.04,
+            "text": " And in the last, let us see out end of line."
+        },
+        {
+            "start": 1475.04,
+            "end": 1477.04,
+            "text": " So, this is the entire logic."
+        },
+        {
+            "start": 1477.04,
+            "end": 1480.04,
+            "text": " We will calculate our entire solution on which we will calculate."
+        },
+        {
+            "start": 1480.04,
+            "end": 1482.04,
+            "text": " Let us run our code."
+        },
+        {
+            "start": 1483.04,
+            "end": 1486.04,
+            "text": " And this is the final solution for the given test case."
+        },
+        {
+            "start": 1486.04,
+            "end": 1488.04,
+            "text": " Now, if we try to analyze the time-cum-luxity."
+        },
+        {
+            "start": 1488.04,
+            "end": 1493.04,
+            "text": " As a beginner, we can see that we have put out a for loop and a inner while loop."
+        },
+        {
+            "start": 1493.04,
+            "end": 1495.04,
+            "text": " So, the time-cum-luxity n-square is below."
+        },
+        {
+            "start": 1495.04,
+            "end": 1496.04,
+            "text": " But that is not the case."
+        },
+        {
+            "start": 1496.04,
+            "end": 1500.04,
+            "text": " Out of for loop, if we analyze it, we will know that we will run this area."
+        },
+        {
+            "start": 1500.04,
+            "end": 1504.04,
+            "text": " So, the time-cum-lux of outer loop is going to be big of n."
+        },
+        {
+            "start": 1504.04,
+            "end": 1509.04,
+            "text": " In our pseudo code, the outer loop, we will know that we will run n times."
+        },
+        {
+            "start": 1509.04,
+            "end": 1511.04,
+            "text": " Now, if we talk about inner loop,"
+        },
+        {
+            "start": 1511.04,
+            "end": 1513.04,
+            "text": " what is the value of the while loop?"
+        },
+        {
+            "start": 1513.04,
+            "end": 1515.04,
+            "text": " What is the value of the while loop?"
+        },
+        {
+            "start": 1515.04,
+            "end": 1522.04,
+            "text": " We will know that logically, every value in our stack can be pushed once and once again."
+        },
+        {
+            "start": 1522.04,
+            "end": 1527.04,
+            "text": " So, we can say that multiple for loops in the while loop is going to be run again."
+        },
+        {
+            "start": 1527.04,
+            "end": 1530.04,
+            "text": " Overall, this while loop constant times will be run."
+        },
+        {
+            "start": 1530.04,
+            "end": 1533.04,
+            "text": " That is, the end times, which we have elements,"
+        },
+        {
+            "start": 1533.04,
+            "end": 1538.04,
+            "text": " can be pushed once in our stack and can be pushed once in our stack."
+        },
+        {
+            "start": 1538.04,
+            "end": 1542.04,
+            "text": " So, overall, the time-cum-luxity, our solution is written."
+        },
+        {
+            "start": 1542.04,
+            "end": 1545.04,
+            "text": " Which means, we will run out of for loop, how many times we run."
+        },
+        {
+            "start": 1545.04,
+            "end": 1550.04,
+            "text": " If we calculate all the inner while loop, we will also equal n."
+        },
+        {
+            "start": 1550.04,
+            "end": 1555.04,
+            "text": " So, that is why the time-cum-luxity of this solution is big of n."
+        },
+        {
+            "start": 1555.04,
+            "end": 1557.04,
+            "text": " That is, the loop exists in the nested loop."
+        },
+        {
+            "start": 1557.04,
+            "end": 1560.04,
+            "text": " But this nested loop will have a limited number of times,"
+        },
+        {
+            "start": 1560.04,
+            "end": 1562.04,
+            "text": " which is why the time-cum-luxity is leading you."
+        },
+        {
+            "start": 1562.04,
+            "end": 1566.04,
+            "text": " If we talk about space-cum-luxity, we generally ignore the answer vector."
+        },
+        {
+            "start": 1566.04,
+            "end": 1570.04,
+            "text": " So, we have used an additional answer to calculate the stack,"
+        },
+        {
+            "start": 1570.04,
+            "end": 1573.04,
+            "text": " which is the complexity of big of n."
+        },
+        {
+            "start": 1573.04,
+            "end": 1576.04,
+            "text": " So, this is how we solve the classical problem of stock span."
+        },
+        {
+            "start": 1576.04,
+            "end": 1579.04,
+            "text": " So, if we have successfully understood the lecture,"
+        },
+        {
+            "start": 1579.04,
+            "end": 1581.04,
+            "text": " then we can mark attendance down in the comments."
+        },
+        {
+            "start": 1581.04,
+            "end": 1583.04,
+            "text": " This, we can also share your progress with me on Twitter,"
+        },
+        {
+            "start": 1583.04,
+            "end": 1585.04,
+            "text": " which will be available in the description box."
+        },
+        {
+            "start": 1585.04,
+            "end": 1587.04,
+            "text": " Today, we will meet in the next lecture,"
+        },
+        {
+            "start": 1587.04,
+            "end": 1589.04,
+            "text": " till then keep learning and keep exploring."
+        }
+    ]
+}

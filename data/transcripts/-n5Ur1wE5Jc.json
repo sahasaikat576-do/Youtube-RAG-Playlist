@@ -1,0 +1,1718 @@
+{
+    "video_id": "-n5Ur1wE5Jc",
+    "title": "Construct BST from Preorder | DSA Series : L.102",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve one more important BST problem which is called construct a BST from pre-order sequence. Now if we want to question some other BST problem, then we will get the available in the game. Also there is a link for a company wise DAC sheet in the description box. So start with your question, this problem is called construct BST from pre-order sequence. This is the question in the area given in which a binary search tree pre-order sequence is given. So we can also visualize our area like this. Our numbers are in this way. We have 6, 3, 1, 4, 8 and 9. Now we have to construct our complete BST from our given sequence. This is also a problem 108 on lead code and this is the function we have to complete. Our pre-order sequence is given to us in the form of this vector and we have to finally return the root root. Now to solve this problem, first we know what exactly is the pre-order sequence. We have read the pre-order sequence many times. The first step is to get the root node in the pre-order sequence. Then we have the left sub tree data and then we have the right sub tree data. So this is the area of our guaranteed T. It always has the zero index value. This is going to be the root of the BST. So we can construct the BST root first which is equal to 6. Now the remaining remaining sequence is the root node of our left and right sub tree. Now because in such area there is no clear boundary. Where is our left sub tree going to end and where our right sub tree is going to start? So to solve our problem, we have two different approaches. The first approach is the root force approach. In the root force approach, we know that these are different nodes that exist in our BST. So what we will do is we will insert the one by one in our BST value. Like here if this is the root of the tree, then we will iterate all our pre-order sequence values and insert the node in our BST. As we have already inserted the node in the BST, we have to find the correct position in the BST. So we will insert the node in the BST root. Then we will move on to one. We will compare the position of the node in BST to find the correct position. We should come here, we should compare it from 3 to 1. So we will insert the node in BST root. Then we will compare 4 to 6 to 1. It is smaller than 6, we will compare it from 3 to 3 to 3. So 4 will come here and insert the node. Then we have 8 to 6 to 1. We will insert 8 to 1 in the right sub tree. Then we will compare 9 to 6 to 1. We will compare 8 to 8 to 1. 9 will come here and insert the node. This is the brute force approach. We have to insert the root force in the tree to construct the tree. We have to pick a node and insert it in the tree. This code is already completed in the chapter 1 of BST. We will use time complexity because we are going to iterate over the entire array of size n. We will be going on to each element. But what we are doing for each element is to insert the node in BST. The meaning of this is that in the worst case time complexity will be that is going to be big of n square. The brute force approach to solve this question is very easy and we have discussed the first lecture in BST. Today's lecture is about linear time complexity approach. How can we build all our BST properties in linear time complexity? How exactly are we going to do that? We know that the pre-order sequence is the first node is always going to be the root of the tree. The problem is that we don't have any other node for us. We don't have any modification of where the left sub tree is going to end and where the right sub tree is going to start. So here we will use BST properties. Basically, if we have our root, then the BST property says that all the smaller values should be used in the left and the larger values should be used in the right. The meaning of this is that the tree is in the left and right sub tree. Both of them have a range that can be used in the values of the tree. If we talk about the left sub tree, then the minimum value can be something. So it could be minus infinity. But the largest value is always smaller than 6 because 6 is the root. If we talk about the right sub tree, then the minimum value should be bigger than 6. And the largest value can be something, so it is going to be plus infinity. So whenever we talk about the properties of BST, every sub tree has a range that depends on our root. And we will use this special property. Basically, if we have pre-order sequence given, we are going to recursively build our tree in the pre-order sequence itself. So we will build our root, then the left sub tree, then the right sub tree, recursively. But here, whenever we talk about the sub trees, we will pass a range along with them. The range means that we can pass the upper bound or lower bound, whichever we prefer. So for the sake of simplicity, what we are going to do is, we are going to pass the upper bound for every sub tree. The meaning of the upper bound means that if we are building a left sub tree for 6, then what is the maximum value of the left sub tree? We will bound it. For example, if we look at the dry run, we are going to start with the root. In fact, we will take a variable, let us call this variable i. We will start from i equal to 0. When we start from here, we will go on pre-order sequence. Pre-order sequence says that we first have to build our root. So to build our root, we will take our current node as the root of the tree. And then we will try to build the left sub tree for 6. We already know that the sequence is going to be root, left and right. So after the root, we have to build our left sub tree. So we will build our left sub tree for 6. To build our left sub tree, we have to simply plus the i. Because we are travelling in pre-order sequence. But here, we will build our left sub tree with the upper bound. Now for the left sub tree, which is the maximum possible value, which is always the small value of our left sub tree. Because the question is given, that the BST nodes are going to be unique. That value is going to be equal to 6. That means, all the values in the left sub tree are small. So in the left sub tree, we will pass the 6th bound as upper bound. And we will keep traversing our pre-order sequence until all the values of our entire tree are small. Because we know that in the left sub tree, all values will be less than 6. So we have to iterate until all the values are less than 6. So we basically have to test a way that in the pre-order sequence, which are the values of the left sub tree and which are the values of the left sub tree. So first, we will check for 3. 3 is definitely less than 6. So what we will do is, we will insert 3 here. Now, because we have a tree in our pre-order sequence, we will use the pre-order sequence for the pre-order sequence. That means, we will build the left sub tree. So when we build the left sub tree, then the upper bound will pass, that is going to be 3. Because all the nodes in the left sub tree should be less than 3. So we will iterate until all the nodes are less than 3. Then we are going to update our i. Next node will be build, so this one will be 1. 1 is definitely less than 3. So we will build another new node for 1. Now, after that, we will build the left sub tree for 1. So what will happen here? What will happen here? What will happen here? Our 1 node will be formed. So now what we are going to do? We will place i here. And we will check for this 4. We will check whether our conditions are satisfied or 4. We can insert here. Because the value of 4 is not less than 1. So we cannot insert 4 here. We cannot insert 4 here. This means that for 1, all the nodes in the left sub tree are inserted. And we are going to backtrack. We will come back from 1. Now for 1, we have built the left sub tree. For 1, we will try to build the right sub tree. For 1, when we will build the right sub tree. Now we have to pass an upper bound. Now for the right sub tree, the upper bound is not going to be 1. Because 1 can be inserted into our right sub tree. But the parent of 1 was basically for 1. The same upper bound of 1's right sub tree will be the same. Because the right sub tree can't exist in 3. So here, when we pass the upper bound of the right sub tree, that is also going to be 3. Whatever we have, the upper bound of the parent will be the same. We will be able to pass the upper bound of the right sub tree. So here, we will compare 4 to 3. With this, this is 4 less than 3. 4 is not less than 3. This means that we cannot insert 4 here. So we will go back from here and go back. For 1, we have checked the left sub tree, both the nodes. We will go back and go back to 3. So now we are standing. That is 3 node. We have built the left sub tree of 3 nodes. Now we will build the right sub tree of 3 nodes. To build the right sub tree, we will pass the upper bound of the parent. Now for 3, the upper bound of the parent, we will go back to the right sub tree. That means the upper bound for the right sub tree is going to be 6. We will compare 4 to 6. Definitely, 4 is less than 6. So we can insert 4 here. Similarly, as we have inserted 4 nodes, we will do I. Plus plus plus. Now, I.8 is here. For 4, the left sub tree will be 4. The right sub tree will be 6. We cannot insert 8 in both the nodes. That means we will go back and go back. If we go back and go back, we will go back and go back to 6. For 6, the left sub tree is completely built. Now we will build the right sub tree of 6. Whenever we build the right sub tree of 6, we are going to pass the upper bound. Now for the root node, the upper bound is generally plus infinity. That means, the value of the root node can be something. Similarly, the right sub tree will be there. For that, the value of the root node will be plus infinity. That means, no value can be inserted. In the code, we represent the plus infinity with integer max value. So, here, we can insert 8 in 6 right sub tree. 8 is less than infinity. Here, we can insert 8 in the middle. So, once we insert 8 in the middle, we will do I.C. plus plus. Now, we have to build the left sub tree of 8. So, for 8 left sub tree, the upper bound is going to be 8. Is 9 less than 8? No. 9 is not less than 8. We will go back and create the right sub tree. The upper bound will be the upper bound of 8. Which is plus infinity. So, here, we will compare 9 with infinity. 9 is smaller. So, we will insert 9. And here, we will do I.C. plus plus. As I.C. plus is, we have traveled all our pre-order sequence. We will not insert any other node. That means, we are going to backtrack and backtrack. So, this is how we are going to build our entire BST. We have finally, this is our BST, which will be built. Which we will build recursively in the pre-order sequence. But, with pre-order sequence, we will pass our upper bound value. Which will track the range for the left and the right sub trees. Now, how do we exactly convert this entire logic into pseudo? So, what we are going to do for that? Our function will be, let's call this function build BST. We will return the BST from the build BST. We will return the node. Here, we need a pre-order. And, with that, we need to track all our pre-order values. Also, need an iterator i. Which will be an increment with a function call. So, basically, i value will be equal to i value 1, 2, 3, 4, 5. So, what we will do? We will take an i variable, which we will initialize with the 0. But, we will pass this by reference. And, we will share the same i iterator value in every function call. And, with that, we are also going to have an upper bound value, which we will initialize with plus infinity. So, this is the function that we are going to build. Now, we need to follow the pre-order sequence. We will first build our root node into the pre-order sequence. We are going to create a node star root, which will be built into a new node from pre-order of i. Now, as we have built the root node, we can add i to our next iteration. And, after that, we will add our left sub tree and right sub tree call. First of all, when we will add left sub tree call, let us call this build BST, which will be passed in the same pre-order sequence. This time, we will pass the same i, but i already has been added plus plus. And, with that, we will pass the left sub tree to our root value. We need to remember that we do not have to write pre-order of i in our function call. Because, pre-order of i is stored in our root, but we have added i to our root. So, to access the old value, we will use the root value. So, this is going to be the call for the left sub tree. A similar call will be our tree's right sub tree. So, build BST call will be passed pre-order sequence. Same i, we will not add i plus plus. Because, we will assume that our left sub tree call will be updated. And, we will pass the upper bound to our root. The upper bound is the same in the right sub tree, which is the root for our root. So, here we are going to pass the same bound. And, this is the call for the right sub tree. Now, from here, the left sub tree call will be our root's left. From here, the right sub tree call will be our root's right. So, from here, all the values will be returned. We can store them. We will store the root's left. And, we will store the root's right. And, finally, from this function, we can return the value of our root. So, this is the overall pre-order logic, which we will build on our tree. And, with that, we also have to write the base case. The base case will be our root. First of all, we will have to build no node in the base case. That is the case when our bound condition fails. The condition of the bound means that, if pre-order of i's value becomes greater than the bound value, then we will not return it in any case. And, with that, we will have to base case that the i's value is updated, and we have crossed the complete pre-order sequence. That means, if our i's value becomes greater than or equal to my pre-order, size and pre-order length, then, within these two cases, we will return from our function or return a null value. That no node is built here. So, this is the condition for the case when we are travelling the entire tree, then, when we will try to build the right node on our left and right node, for the last node, for the last node. So, this condition will be our invoke. And, this is the situation when our bound condition fails. So, this is our base case, and this is the entire logic that we will solve on our basis. Now, let us convert this entire pseudo-code into actual c-prices code. So, the code that we have to complete is the function that we have to complete. Now, we have a single parameter given in this function, which is the code that we have a lot of different parameters. So, what we will do is, we will create a helper function, with the return type as this, let us call it helper. Just, in which we have a whole pre-order sequence, and, in addition, we have an integer i, which is going to track the index, and we will have an integer bound value. Now, here, we will call the helper function, which we will pass the pre-order sequence into, we will create an integer i, which we will initialize with the index i, and, in addition, for the bound value, we are initially going to pass integer max. The value of helper functions returns, and returns that, as well as the final answer. So, here, in the helper function, our entire logic will say, that if the value of i becomes greater than equal to, our pre-order dot size, or, if the pre-order of i becomes greater than, and equal to, our bound value, in that case, we will simply do it from here, return. For the equal to case, we do not need to check this, because the question is already given, that the BST nodes are going to be used. So, here, we will follow the pre-order, first of all, we will build our root node, which is going to be three nodes start root, which, in which, we will pass the new node value, which is pre-order of i. As we have passed the pre-order of i, we can do it here plus plus. And, after that, we will build our root node, left sub tree, by calling the helper function, which, in which, we will pass our pre-order, we will pass our i, and the bound is going to be root value, similarly, to build the root node, we will call our helper function, which, in which, we will pass pre-order, i, and here, we will be bound, we will return our root node, so, this is the overall logic, which, on the basis of this, we will build our BST, now, before running the code, here, we will return our new node, now, let us run the code, and submit it. So, this is how we solve the problem of building our BST from pre-order sequence. Now, here, we will talk about this code in the time-vomelixity, so, this is the constant time-vomelixity, this function has the same time-vomelixity as the same time-vomelixity as the overall solution, this function has exactly the same, we have a pre-order sequence given to us, we have to reverse it by 1 and 1 by 1 by 1 by our iterator, and perform its operations. Which means, here, our overall code time complexity is going to be, that is going to be big of a friend, this is a linear time-vomelixity solution, which we solved with our own problem. So, if you have successfully completed today's lecture, then you can market it and is now in the comments. And, you can also share your progress with me on Twitter, which will be in the description box, which will be available in the description box. So, today, we will talk about the next lecture, and keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.74,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve one more"
+        },
+        {
+            "start": 8.74,
+            "end": 12.9,
+            "text": " important BST problem which is called construct a BST from pre-order sequence."
+        },
+        {
+            "start": 12.9,
+            "end": 15.98,
+            "text": " Now if we want to question some other BST problem, then we will get the available in the"
+        },
+        {
+            "start": 15.98,
+            "end": 20.66,
+            "text": " game. Also there is a link for a company wise DAC sheet in the description box."
+        },
+        {
+            "start": 20.66,
+            "end": 25.38,
+            "text": " So start with your question, this problem is called construct BST from pre-order sequence."
+        },
+        {
+            "start": 25.939999999999998,
+            "end": 31.78,
+            "text": " This is the question in the area given in which a binary search tree pre-order sequence is given."
+        },
+        {
+            "start": 31.78,
+            "end": 34.78,
+            "text": " So we can also visualize our area like this."
+        },
+        {
+            "start": 34.78,
+            "end": 42.379999999999995,
+            "text": " Our numbers are in this way. We have 6, 3, 1, 4, 8 and 9."
+        },
+        {
+            "start": 42.379999999999995,
+            "end": 47.78,
+            "text": " Now we have to construct our complete BST from our given sequence."
+        },
+        {
+            "start": 47.78,
+            "end": 53.18,
+            "text": " This is also a problem 108 on lead code and this is the function we have to complete."
+        },
+        {
+            "start": 53.18,
+            "end": 58.38,
+            "text": " Our pre-order sequence is given to us in the form of this vector and we have to finally return"
+        },
+        {
+            "start": 58.38,
+            "end": 64.18,
+            "text": " the root root. Now to solve this problem, first we know what exactly is the pre-order sequence."
+        },
+        {
+            "start": 64.18,
+            "end": 66.18,
+            "text": " We have read the pre-order sequence many times."
+        },
+        {
+            "start": 66.18,
+            "end": 69.68,
+            "text": " The first step is to get the root node in the pre-order sequence."
+        },
+        {
+            "start": 69.68,
+            "end": 74.68,
+            "text": " Then we have the left sub tree data and then we have the right sub tree data."
+        },
+        {
+            "start": 74.68,
+            "end": 80.78,
+            "text": " So this is the area of our guaranteed T. It always has the zero index value."
+        },
+        {
+            "start": 80.78,
+            "end": 84.18,
+            "text": " This is going to be the root of the BST."
+        },
+        {
+            "start": 84.18,
+            "end": 89.18,
+            "text": " So we can construct the BST root first which is equal to 6."
+        },
+        {
+            "start": 89.18,
+            "end": 93.78,
+            "text": " Now the remaining remaining sequence is the root node of our left and right sub tree."
+        },
+        {
+            "start": 93.78,
+            "end": 97.18,
+            "text": " Now because in such area there is no clear boundary."
+        },
+        {
+            "start": 97.18,
+            "end": 100.78,
+            "text": " Where is our left sub tree going to end and where our right sub tree is going to start?"
+        },
+        {
+            "start": 100.78,
+            "end": 104.78,
+            "text": " So to solve our problem, we have two different approaches."
+        },
+        {
+            "start": 105.28,
+            "end": 108.78,
+            "text": " The first approach is the root force approach."
+        },
+        {
+            "start": 108.78,
+            "end": 115.78,
+            "text": " In the root force approach, we know that these are different nodes that exist in our BST."
+        },
+        {
+            "start": 115.78,
+            "end": 123.78,
+            "text": " So what we will do is we will insert the one by one in our BST value."
+        },
+        {
+            "start": 124.28,
+            "end": 127.78,
+            "text": " Like here if this is the root of the tree,"
+        },
+        {
+            "start": 127.78,
+            "end": 135.78,
+            "text": " then we will iterate all our pre-order sequence values and insert the node in our BST."
+        },
+        {
+            "start": 135.78,
+            "end": 141.78,
+            "text": " As we have already inserted the node in the BST, we have to find the correct position in the BST."
+        },
+        {
+            "start": 141.78,
+            "end": 145.78,
+            "text": " So we will insert the node in the BST root."
+        },
+        {
+            "start": 145.78,
+            "end": 147.78,
+            "text": " Then we will move on to one."
+        },
+        {
+            "start": 147.78,
+            "end": 151.78,
+            "text": " We will compare the position of the node in BST to find the correct position."
+        },
+        {
+            "start": 151.78,
+            "end": 154.78,
+            "text": " We should come here, we should compare it from 3 to 1."
+        },
+        {
+            "start": 154.78,
+            "end": 157.78,
+            "text": " So we will insert the node in BST root."
+        },
+        {
+            "start": 157.78,
+            "end": 161.78,
+            "text": " Then we will compare 4 to 6 to 1."
+        },
+        {
+            "start": 161.78,
+            "end": 164.78,
+            "text": " It is smaller than 6, we will compare it from 3 to 3 to 3."
+        },
+        {
+            "start": 164.78,
+            "end": 168.78,
+            "text": " So 4 will come here and insert the node."
+        },
+        {
+            "start": 168.78,
+            "end": 172.78,
+            "text": " Then we have 8 to 6 to 1."
+        },
+        {
+            "start": 172.78,
+            "end": 177.78,
+            "text": " We will insert 8 to 1 in the right sub tree."
+        },
+        {
+            "start": 177.78,
+            "end": 180.78,
+            "text": " Then we will compare 9 to 6 to 1."
+        },
+        {
+            "start": 180.78,
+            "end": 183.78,
+            "text": " We will compare 8 to 8 to 1."
+        },
+        {
+            "start": 183.78,
+            "end": 186.78,
+            "text": " 9 will come here and insert the node."
+        },
+        {
+            "start": 186.78,
+            "end": 189.78,
+            "text": " This is the brute force approach."
+        },
+        {
+            "start": 189.78,
+            "end": 194.78,
+            "text": " We have to insert the root force in the tree to construct the tree."
+        },
+        {
+            "start": 194.78,
+            "end": 197.78,
+            "text": " We have to pick a node and insert it in the tree."
+        },
+        {
+            "start": 197.78,
+            "end": 201.78,
+            "text": " This code is already completed in the chapter 1 of BST."
+        },
+        {
+            "start": 201.78,
+            "end": 208.78,
+            "text": " We will use time complexity because we are going to iterate over the entire array of size n."
+        },
+        {
+            "start": 208.78,
+            "end": 210.78,
+            "text": " We will be going on to each element."
+        },
+        {
+            "start": 210.78,
+            "end": 217.78,
+            "text": " But what we are doing for each element is to insert the node in BST."
+        },
+        {
+            "start": 217.78,
+            "end": 223.78,
+            "text": " The meaning of this is that in the worst case time complexity will be that is going to be big of n square."
+        },
+        {
+            "start": 223.78,
+            "end": 229.78,
+            "text": " The brute force approach to solve this question is very easy and we have discussed the first lecture in BST."
+        },
+        {
+            "start": 229.78,
+            "end": 234.78,
+            "text": " Today's lecture is about linear time complexity approach."
+        },
+        {
+            "start": 234.78,
+            "end": 241.78,
+            "text": " How can we build all our BST properties in linear time complexity?"
+        },
+        {
+            "start": 241.78,
+            "end": 244.78,
+            "text": " How exactly are we going to do that?"
+        },
+        {
+            "start": 244.78,
+            "end": 250.78,
+            "text": " We know that the pre-order sequence is the first node is always going to be the root of the tree."
+        },
+        {
+            "start": 250.78,
+            "end": 254.78,
+            "text": " The problem is that we don't have any other node for us."
+        },
+        {
+            "start": 254.78,
+            "end": 258.78,
+            "text": " We don't have any modification of where the left sub tree is going to end and where the right sub tree is going to start."
+        },
+        {
+            "start": 258.78,
+            "end": 261.78,
+            "text": " So here we will use BST properties."
+        },
+        {
+            "start": 261.78,
+            "end": 271.78,
+            "text": " Basically, if we have our root, then the BST property says that all the smaller values should be used in the left and the larger values should be used in the right."
+        },
+        {
+            "start": 271.78,
+            "end": 275.78,
+            "text": " The meaning of this is that the tree is in the left and right sub tree."
+        },
+        {
+            "start": 275.78,
+            "end": 279.78,
+            "text": " Both of them have a range that can be used in the values of the tree."
+        },
+        {
+            "start": 279.78,
+            "end": 283.78,
+            "text": " If we talk about the left sub tree, then the minimum value can be something."
+        },
+        {
+            "start": 283.78,
+            "end": 285.78,
+            "text": " So it could be minus infinity."
+        },
+        {
+            "start": 285.78,
+            "end": 290.78,
+            "text": " But the largest value is always smaller than 6 because 6 is the root."
+        },
+        {
+            "start": 290.78,
+            "end": 295.78,
+            "text": " If we talk about the right sub tree, then the minimum value should be bigger than 6."
+        },
+        {
+            "start": 295.78,
+            "end": 299.78,
+            "text": " And the largest value can be something, so it is going to be plus infinity."
+        },
+        {
+            "start": 299.78,
+            "end": 307.78,
+            "text": " So whenever we talk about the properties of BST, every sub tree has a range that depends on our root."
+        },
+        {
+            "start": 307.78,
+            "end": 310.78,
+            "text": " And we will use this special property."
+        },
+        {
+            "start": 310.78,
+            "end": 319.78,
+            "text": " Basically, if we have pre-order sequence given, we are going to recursively build our tree in the pre-order sequence itself."
+        },
+        {
+            "start": 319.78,
+            "end": 325.78,
+            "text": " So we will build our root, then the left sub tree, then the right sub tree, recursively."
+        },
+        {
+            "start": 325.78,
+            "end": 331.78,
+            "text": " But here, whenever we talk about the sub trees, we will pass a range along with them."
+        },
+        {
+            "start": 331.78,
+            "end": 337.78,
+            "text": " The range means that we can pass the upper bound or lower bound, whichever we prefer."
+        },
+        {
+            "start": 337.78,
+            "end": 343.78,
+            "text": " So for the sake of simplicity, what we are going to do is, we are going to pass the upper bound for every sub tree."
+        },
+        {
+            "start": 343.78,
+            "end": 350.78,
+            "text": " The meaning of the upper bound means that if we are building a left sub tree for 6, then what is the maximum value of the left sub tree?"
+        },
+        {
+            "start": 350.78,
+            "end": 352.78,
+            "text": " We will bound it."
+        },
+        {
+            "start": 352.78,
+            "end": 356.78,
+            "text": " For example, if we look at the dry run, we are going to start with the root."
+        },
+        {
+            "start": 356.78,
+            "end": 361.78,
+            "text": " In fact, we will take a variable, let us call this variable i."
+        },
+        {
+            "start": 361.78,
+            "end": 363.78,
+            "text": " We will start from i equal to 0."
+        },
+        {
+            "start": 363.78,
+            "end": 366.78,
+            "text": " When we start from here, we will go on pre-order sequence."
+        },
+        {
+            "start": 366.78,
+            "end": 369.78,
+            "text": " Pre-order sequence says that we first have to build our root."
+        },
+        {
+            "start": 369.78,
+            "end": 374.78,
+            "text": " So to build our root, we will take our current node as the root of the tree."
+        },
+        {
+            "start": 374.78,
+            "end": 379.78,
+            "text": " And then we will try to build the left sub tree for 6."
+        },
+        {
+            "start": 379.78,
+            "end": 386.78,
+            "text": " We already know that the sequence is going to be root, left and right."
+        },
+        {
+            "start": 386.78,
+            "end": 389.78,
+            "text": " So after the root, we have to build our left sub tree."
+        },
+        {
+            "start": 389.78,
+            "end": 392.78,
+            "text": " So we will build our left sub tree for 6."
+        },
+        {
+            "start": 392.78,
+            "end": 395.78,
+            "text": " To build our left sub tree, we have to simply plus the i."
+        },
+        {
+            "start": 395.78,
+            "end": 398.78,
+            "text": " Because we are travelling in pre-order sequence."
+        },
+        {
+            "start": 398.78,
+            "end": 405.78,
+            "text": " But here, we will build our left sub tree with the upper bound."
+        },
+        {
+            "start": 405.78,
+            "end": 409.78,
+            "text": " Now for the left sub tree, which is the maximum possible value,"
+        },
+        {
+            "start": 409.78,
+            "end": 412.78,
+            "text": " which is always the small value of our left sub tree."
+        },
+        {
+            "start": 412.78,
+            "end": 415.78,
+            "text": " Because the question is given, that the BST nodes are going to be unique."
+        },
+        {
+            "start": 415.78,
+            "end": 418.78,
+            "text": " That value is going to be equal to 6."
+        },
+        {
+            "start": 418.78,
+            "end": 422.78,
+            "text": " That means, all the values in the left sub tree are small."
+        },
+        {
+            "start": 422.78,
+            "end": 426.78,
+            "text": " So in the left sub tree, we will pass the 6th bound as upper bound."
+        },
+        {
+            "start": 426.78,
+            "end": 433.78,
+            "text": " And we will keep traversing our pre-order sequence until all the values of our entire tree are small."
+        },
+        {
+            "start": 433.78,
+            "end": 437.78,
+            "text": " Because we know that in the left sub tree, all values will be less than 6."
+        },
+        {
+            "start": 437.78,
+            "end": 442.78,
+            "text": " So we have to iterate until all the values are less than 6."
+        },
+        {
+            "start": 442.78,
+            "end": 447.78,
+            "text": " So we basically have to test a way that in the pre-order sequence,"
+        },
+        {
+            "start": 447.78,
+            "end": 453.78,
+            "text": " which are the values of the left sub tree and which are the values of the left sub tree."
+        },
+        {
+            "start": 453.78,
+            "end": 455.78,
+            "text": " So first, we will check for 3."
+        },
+        {
+            "start": 455.78,
+            "end": 457.78,
+            "text": " 3 is definitely less than 6."
+        },
+        {
+            "start": 457.78,
+            "end": 459.78,
+            "text": " So what we will do is, we will insert 3 here."
+        },
+        {
+            "start": 459.78,
+            "end": 462.78,
+            "text": " Now, because we have a tree in our pre-order sequence,"
+        },
+        {
+            "start": 462.78,
+            "end": 466.78,
+            "text": " we will use the pre-order sequence for the pre-order sequence."
+        },
+        {
+            "start": 466.78,
+            "end": 468.78,
+            "text": " That means, we will build the left sub tree."
+        },
+        {
+            "start": 468.78,
+            "end": 471.78,
+            "text": " So when we build the left sub tree,"
+        },
+        {
+            "start": 471.78,
+            "end": 473.78,
+            "text": " then the upper bound will pass, that is going to be 3."
+        },
+        {
+            "start": 473.78,
+            "end": 476.78,
+            "text": " Because all the nodes in the left sub tree should be less than 3."
+        },
+        {
+            "start": 476.78,
+            "end": 481.78,
+            "text": " So we will iterate until all the nodes are less than 3."
+        },
+        {
+            "start": 481.78,
+            "end": 483.78,
+            "text": " Then we are going to update our i."
+        },
+        {
+            "start": 483.78,
+            "end": 486.78,
+            "text": " Next node will be build, so this one will be 1."
+        },
+        {
+            "start": 486.78,
+            "end": 487.78,
+            "text": " 1 is definitely less than 3."
+        },
+        {
+            "start": 487.78,
+            "end": 490.78,
+            "text": " So we will build another new node for 1."
+        },
+        {
+            "start": 490.78,
+            "end": 494.78,
+            "text": " Now, after that, we will build the left sub tree for 1."
+        },
+        {
+            "start": 494.78,
+            "end": 496.78,
+            "text": " So what will happen here?"
+        },
+        {
+            "start": 496.78,
+            "end": 497.78,
+            "text": " What will happen here?"
+        },
+        {
+            "start": 497.78,
+            "end": 498.78,
+            "text": " What will happen here?"
+        },
+        {
+            "start": 498.78,
+            "end": 499.78,
+            "text": " Our 1 node will be formed."
+        },
+        {
+            "start": 499.78,
+            "end": 500.78,
+            "text": " So now what we are going to do?"
+        },
+        {
+            "start": 500.78,
+            "end": 502.78,
+            "text": " We will place i here."
+        },
+        {
+            "start": 502.78,
+            "end": 504.78,
+            "text": " And we will check for this 4."
+        },
+        {
+            "start": 504.78,
+            "end": 507.78,
+            "text": " We will check whether our conditions are satisfied or 4."
+        },
+        {
+            "start": 507.78,
+            "end": 509.78,
+            "text": " We can insert here."
+        },
+        {
+            "start": 509.78,
+            "end": 512.78,
+            "text": " Because the value of 4 is not less than 1."
+        },
+        {
+            "start": 512.78,
+            "end": 514.78,
+            "text": " So we cannot insert 4 here."
+        },
+        {
+            "start": 514.78,
+            "end": 516.78,
+            "text": " We cannot insert 4 here."
+        },
+        {
+            "start": 516.78,
+            "end": 518.78,
+            "text": " This means that for 1,"
+        },
+        {
+            "start": 518.78,
+            "end": 520.78,
+            "text": " all the nodes in the left sub tree are inserted."
+        },
+        {
+            "start": 520.78,
+            "end": 522.78,
+            "text": " And we are going to backtrack."
+        },
+        {
+            "start": 522.78,
+            "end": 524.78,
+            "text": " We will come back from 1."
+        },
+        {
+            "start": 524.78,
+            "end": 527.78,
+            "text": " Now for 1, we have built the left sub tree."
+        },
+        {
+            "start": 527.78,
+            "end": 530.78,
+            "text": " For 1, we will try to build the right sub tree."
+        },
+        {
+            "start": 530.78,
+            "end": 533.78,
+            "text": " For 1, when we will build the right sub tree."
+        },
+        {
+            "start": 533.78,
+            "end": 535.78,
+            "text": " Now we have to pass an upper bound."
+        },
+        {
+            "start": 535.78,
+            "end": 538.78,
+            "text": " Now for the right sub tree, the upper bound is not going to be 1."
+        },
+        {
+            "start": 538.78,
+            "end": 542.78,
+            "text": " Because 1 can be inserted into our right sub tree."
+        },
+        {
+            "start": 542.78,
+            "end": 546.78,
+            "text": " But the parent of 1 was basically for 1."
+        },
+        {
+            "start": 546.78,
+            "end": 549.78,
+            "text": " The same upper bound of 1's right sub tree will be the same."
+        },
+        {
+            "start": 549.78,
+            "end": 553.78,
+            "text": " Because the right sub tree can't exist in 3."
+        },
+        {
+            "start": 553.78,
+            "end": 556.78,
+            "text": " So here, when we pass the upper bound of the right sub tree,"
+        },
+        {
+            "start": 556.78,
+            "end": 558.78,
+            "text": " that is also going to be 3."
+        },
+        {
+            "start": 558.78,
+            "end": 561.78,
+            "text": " Whatever we have, the upper bound of the parent will be the same."
+        },
+        {
+            "start": 561.78,
+            "end": 563.78,
+            "text": " We will be able to pass the upper bound of the right sub tree."
+        },
+        {
+            "start": 563.78,
+            "end": 565.78,
+            "text": " So here, we will compare 4 to 3."
+        },
+        {
+            "start": 565.78,
+            "end": 566.78,
+            "text": " With this,"
+        },
+        {
+            "start": 566.78,
+            "end": 568.78,
+            "text": " this is 4 less than 3."
+        },
+        {
+            "start": 568.78,
+            "end": 569.78,
+            "text": " 4 is not less than 3."
+        },
+        {
+            "start": 569.78,
+            "end": 572.78,
+            "text": " This means that we cannot insert 4 here."
+        },
+        {
+            "start": 572.78,
+            "end": 574.78,
+            "text": " So we will go back from here and go back."
+        },
+        {
+            "start": 574.78,
+            "end": 576.78,
+            "text": " For 1, we have checked the left sub tree,"
+        },
+        {
+            "start": 576.78,
+            "end": 578.78,
+            "text": " both the nodes."
+        },
+        {
+            "start": 578.78,
+            "end": 580.78,
+            "text": " We will go back and go back to 3."
+        },
+        {
+            "start": 580.78,
+            "end": 581.78,
+            "text": " So now we are standing."
+        },
+        {
+            "start": 581.78,
+            "end": 583.78,
+            "text": " That is 3 node."
+        },
+        {
+            "start": 583.78,
+            "end": 585.78,
+            "text": " We have built the left sub tree of 3 nodes."
+        },
+        {
+            "start": 585.78,
+            "end": 587.78,
+            "text": " Now we will build the right sub tree of 3 nodes."
+        },
+        {
+            "start": 587.78,
+            "end": 591.78,
+            "text": " To build the right sub tree, we will pass the upper bound of the parent."
+        },
+        {
+            "start": 591.78,
+            "end": 594.78,
+            "text": " Now for 3, the upper bound of the parent,"
+        },
+        {
+            "start": 594.78,
+            "end": 596.78,
+            "text": " we will go back to the right sub tree."
+        },
+        {
+            "start": 596.78,
+            "end": 599.78,
+            "text": " That means the upper bound for the right sub tree is going to be 6."
+        },
+        {
+            "start": 599.78,
+            "end": 601.78,
+            "text": " We will compare 4 to 6."
+        },
+        {
+            "start": 601.78,
+            "end": 603.78,
+            "text": " Definitely, 4 is less than 6."
+        },
+        {
+            "start": 603.78,
+            "end": 605.78,
+            "text": " So we can insert 4 here."
+        },
+        {
+            "start": 605.78,
+            "end": 608.78,
+            "text": " Similarly, as we have inserted 4 nodes,"
+        },
+        {
+            "start": 608.78,
+            "end": 609.78,
+            "text": " we will do I."
+        },
+        {
+            "start": 609.78,
+            "end": 610.78,
+            "text": " Plus plus plus."
+        },
+        {
+            "start": 610.78,
+            "end": 611.78,
+            "text": " Now, I.8 is here."
+        },
+        {
+            "start": 611.78,
+            "end": 614.78,
+            "text": " For 4, the left sub tree will be 4."
+        },
+        {
+            "start": 614.78,
+            "end": 615.78,
+            "text": " The right sub tree will be 6."
+        },
+        {
+            "start": 615.78,
+            "end": 618.78,
+            "text": " We cannot insert 8 in both the nodes."
+        },
+        {
+            "start": 618.78,
+            "end": 621.78,
+            "text": " That means we will go back and go back."
+        },
+        {
+            "start": 621.78,
+            "end": 623.78,
+            "text": " If we go back and go back,"
+        },
+        {
+            "start": 623.78,
+            "end": 627.78,
+            "text": " we will go back and go back to 6."
+        },
+        {
+            "start": 627.78,
+            "end": 630.78,
+            "text": " For 6, the left sub tree is completely built."
+        },
+        {
+            "start": 630.78,
+            "end": 632.78,
+            "text": " Now we will build the right sub tree of 6."
+        },
+        {
+            "start": 632.78,
+            "end": 634.78,
+            "text": " Whenever we build the right sub tree of 6,"
+        },
+        {
+            "start": 634.78,
+            "end": 636.78,
+            "text": " we are going to pass the upper bound."
+        },
+        {
+            "start": 636.78,
+            "end": 639.78,
+            "text": " Now for the root node, the upper bound is generally plus infinity."
+        },
+        {
+            "start": 639.78,
+            "end": 642.78,
+            "text": " That means, the value of the root node can be something."
+        },
+        {
+            "start": 642.78,
+            "end": 644.78,
+            "text": " Similarly, the right sub tree will be there."
+        },
+        {
+            "start": 644.78,
+            "end": 646.78,
+            "text": " For that, the value of the root node will be plus infinity."
+        },
+        {
+            "start": 646.78,
+            "end": 648.78,
+            "text": " That means, no value can be inserted."
+        },
+        {
+            "start": 648.78,
+            "end": 654.78,
+            "text": " In the code, we represent the plus infinity with integer max value."
+        },
+        {
+            "start": 654.78,
+            "end": 657.78,
+            "text": " So, here, we can insert 8 in 6 right sub tree."
+        },
+        {
+            "start": 657.78,
+            "end": 659.78,
+            "text": " 8 is less than infinity."
+        },
+        {
+            "start": 659.78,
+            "end": 661.78,
+            "text": " Here, we can insert 8 in the middle."
+        },
+        {
+            "start": 661.78,
+            "end": 663.78,
+            "text": " So, once we insert 8 in the middle,"
+        },
+        {
+            "start": 663.78,
+            "end": 665.78,
+            "text": " we will do I.C. plus plus."
+        },
+        {
+            "start": 665.78,
+            "end": 667.78,
+            "text": " Now, we have to build the left sub tree of 8."
+        },
+        {
+            "start": 667.78,
+            "end": 670.78,
+            "text": " So, for 8 left sub tree, the upper bound is going to be 8."
+        },
+        {
+            "start": 670.78,
+            "end": 671.78,
+            "text": " Is 9 less than 8?"
+        },
+        {
+            "start": 671.78,
+            "end": 672.78,
+            "text": " No."
+        },
+        {
+            "start": 672.78,
+            "end": 673.78,
+            "text": " 9 is not less than 8."
+        },
+        {
+            "start": 673.78,
+            "end": 676.78,
+            "text": " We will go back and create the right sub tree."
+        },
+        {
+            "start": 676.78,
+            "end": 678.78,
+            "text": " The upper bound will be the upper bound of 8."
+        },
+        {
+            "start": 678.78,
+            "end": 679.78,
+            "text": " Which is plus infinity."
+        },
+        {
+            "start": 679.78,
+            "end": 682.78,
+            "text": " So, here, we will compare 9 with infinity."
+        },
+        {
+            "start": 682.78,
+            "end": 683.78,
+            "text": " 9 is smaller."
+        },
+        {
+            "start": 683.78,
+            "end": 685.78,
+            "text": " So, we will insert 9."
+        },
+        {
+            "start": 685.78,
+            "end": 687.78,
+            "text": " And here, we will do I.C. plus plus."
+        },
+        {
+            "start": 687.78,
+            "end": 691.78,
+            "text": " As I.C. plus is, we have traveled all our pre-order sequence."
+        },
+        {
+            "start": 691.78,
+            "end": 693.78,
+            "text": " We will not insert any other node."
+        },
+        {
+            "start": 693.78,
+            "end": 696.78,
+            "text": " That means, we are going to backtrack and backtrack."
+        },
+        {
+            "start": 696.78,
+            "end": 700.78,
+            "text": " So, this is how we are going to build our entire BST."
+        },
+        {
+            "start": 700.78,
+            "end": 703.78,
+            "text": " We have finally, this is our BST, which will be built."
+        },
+        {
+            "start": 703.78,
+            "end": 707.78,
+            "text": " Which we will build recursively in the pre-order sequence."
+        },
+        {
+            "start": 707.78,
+            "end": 711.78,
+            "text": " But, with pre-order sequence, we will pass our upper bound value."
+        },
+        {
+            "start": 711.78,
+            "end": 714.78,
+            "text": " Which will track the range for the left and the right sub trees."
+        },
+        {
+            "start": 714.78,
+            "end": 718.78,
+            "text": " Now, how do we exactly convert this entire logic into pseudo?"
+        },
+        {
+            "start": 718.78,
+            "end": 720.78,
+            "text": " So, what we are going to do for that?"
+        },
+        {
+            "start": 720.78,
+            "end": 724.78,
+            "text": " Our function will be, let's call this function build BST."
+        },
+        {
+            "start": 724.78,
+            "end": 727.78,
+            "text": " We will return the BST from the build BST."
+        },
+        {
+            "start": 727.78,
+            "end": 729.78,
+            "text": " We will return the node."
+        },
+        {
+            "start": 729.78,
+            "end": 731.78,
+            "text": " Here, we need a pre-order."
+        },
+        {
+            "start": 731.78,
+            "end": 735.78,
+            "text": " And, with that, we need to track all our pre-order values."
+        },
+        {
+            "start": 735.78,
+            "end": 737.78,
+            "text": " Also, need an iterator i."
+        },
+        {
+            "start": 737.78,
+            "end": 740.78,
+            "text": " Which will be an increment with a function call."
+        },
+        {
+            "start": 740.78,
+            "end": 745.78,
+            "text": " So, basically, i value will be equal to i value 1, 2, 3, 4, 5."
+        },
+        {
+            "start": 745.78,
+            "end": 747.78,
+            "text": " So, what we will do?"
+        },
+        {
+            "start": 747.78,
+            "end": 751.78,
+            "text": " We will take an i variable, which we will initialize with the 0."
+        },
+        {
+            "start": 751.78,
+            "end": 754.78,
+            "text": " But, we will pass this by reference."
+        },
+        {
+            "start": 754.78,
+            "end": 758.78,
+            "text": " And, we will share the same i iterator value in every function call."
+        },
+        {
+            "start": 758.78,
+            "end": 762.78,
+            "text": " And, with that, we are also going to have an upper bound value,"
+        },
+        {
+            "start": 762.78,
+            "end": 766.78,
+            "text": " which we will initialize with plus infinity."
+        },
+        {
+            "start": 766.78,
+            "end": 768.78,
+            "text": " So, this is the function that we are going to build."
+        },
+        {
+            "start": 768.78,
+            "end": 771.78,
+            "text": " Now, we need to follow the pre-order sequence."
+        },
+        {
+            "start": 771.78,
+            "end": 775.78,
+            "text": " We will first build our root node into the pre-order sequence."
+        },
+        {
+            "start": 775.78,
+            "end": 779.78,
+            "text": " We are going to create a node star root,"
+        },
+        {
+            "start": 780.78,
+            "end": 787.78,
+            "text": " which will be built into a new node from pre-order of i."
+        },
+        {
+            "start": 787.78,
+            "end": 793.78,
+            "text": " Now, as we have built the root node, we can add i to our next iteration."
+        },
+        {
+            "start": 793.78,
+            "end": 797.78,
+            "text": " And, after that, we will add our left sub tree and right sub tree call."
+        },
+        {
+            "start": 797.78,
+            "end": 799.78,
+            "text": " First of all, when we will add left sub tree call,"
+        },
+        {
+            "start": 799.78,
+            "end": 802.78,
+            "text": " let us call this build BST,"
+        },
+        {
+            "start": 802.78,
+            "end": 805.78,
+            "text": " which will be passed in the same pre-order sequence."
+        },
+        {
+            "start": 805.78,
+            "end": 808.78,
+            "text": " This time, we will pass the same i, but i already has been added plus plus."
+        },
+        {
+            "start": 808.78,
+            "end": 814.78,
+            "text": " And, with that, we will pass the left sub tree to our root value."
+        },
+        {
+            "start": 814.78,
+            "end": 818.78,
+            "text": " We need to remember that we do not have to write pre-order of i in our function call."
+        },
+        {
+            "start": 818.78,
+            "end": 821.78,
+            "text": " Because, pre-order of i is stored in our root,"
+        },
+        {
+            "start": 821.78,
+            "end": 823.78,
+            "text": " but we have added i to our root."
+        },
+        {
+            "start": 823.78,
+            "end": 827.78,
+            "text": " So, to access the old value, we will use the root value."
+        },
+        {
+            "start": 827.78,
+            "end": 831.78,
+            "text": " So, this is going to be the call for the left sub tree."
+        },
+        {
+            "start": 831.78,
+            "end": 834.78,
+            "text": " A similar call will be our tree's right sub tree."
+        },
+        {
+            "start": 834.78,
+            "end": 838.78,
+            "text": " So, build BST call will be passed pre-order sequence."
+        },
+        {
+            "start": 838.78,
+            "end": 841.78,
+            "text": " Same i, we will not add i plus plus."
+        },
+        {
+            "start": 841.78,
+            "end": 845.78,
+            "text": " Because, we will assume that our left sub tree call will be updated."
+        },
+        {
+            "start": 845.78,
+            "end": 850.78,
+            "text": " And, we will pass the upper bound to our root."
+        },
+        {
+            "start": 850.78,
+            "end": 854.78,
+            "text": " The upper bound is the same in the right sub tree, which is the root for our root."
+        },
+        {
+            "start": 854.78,
+            "end": 857.78,
+            "text": " So, here we are going to pass the same bound."
+        },
+        {
+            "start": 857.78,
+            "end": 861.78,
+            "text": " And, this is the call for the right sub tree."
+        },
+        {
+            "start": 861.78,
+            "end": 864.78,
+            "text": " Now, from here, the left sub tree call will be our root's left."
+        },
+        {
+            "start": 864.78,
+            "end": 867.78,
+            "text": " From here, the right sub tree call will be our root's right."
+        },
+        {
+            "start": 867.78,
+            "end": 869.78,
+            "text": " So, from here, all the values will be returned."
+        },
+        {
+            "start": 869.78,
+            "end": 870.78,
+            "text": " We can store them."
+        },
+        {
+            "start": 870.78,
+            "end": 873.78,
+            "text": " We will store the root's left."
+        },
+        {
+            "start": 873.78,
+            "end": 876.78,
+            "text": " And, we will store the root's right."
+        },
+        {
+            "start": 876.78,
+            "end": 882.78,
+            "text": " And, finally, from this function, we can return the value of our root."
+        },
+        {
+            "start": 882.78,
+            "end": 886.78,
+            "text": " So, this is the overall pre-order logic, which we will build on our tree."
+        },
+        {
+            "start": 886.78,
+            "end": 889.78,
+            "text": " And, with that, we also have to write the base case."
+        },
+        {
+            "start": 889.78,
+            "end": 891.78,
+            "text": " The base case will be our root."
+        },
+        {
+            "start": 891.78,
+            "end": 894.78,
+            "text": " First of all, we will have to build no node in the base case."
+        },
+        {
+            "start": 894.78,
+            "end": 898.78,
+            "text": " That is the case when our bound condition fails."
+        },
+        {
+            "start": 898.78,
+            "end": 907.78,
+            "text": " The condition of the bound means that, if pre-order of i's value becomes greater than the bound value,"
+        },
+        {
+            "start": 907.78,
+            "end": 910.78,
+            "text": " then we will not return it in any case."
+        },
+        {
+            "start": 910.78,
+            "end": 915.78,
+            "text": " And, with that, we will have to base case that the i's value is updated,"
+        },
+        {
+            "start": 915.78,
+            "end": 918.78,
+            "text": " and we have crossed the complete pre-order sequence."
+        },
+        {
+            "start": 918.78,
+            "end": 926.78,
+            "text": " That means, if our i's value becomes greater than or equal to my pre-order, size and pre-order length,"
+        },
+        {
+            "start": 926.78,
+            "end": 933.78,
+            "text": " then, within these two cases, we will return from our function or return a null value."
+        },
+        {
+            "start": 933.78,
+            "end": 936.78,
+            "text": " That no node is built here."
+        },
+        {
+            "start": 936.78,
+            "end": 939.78,
+            "text": " So, this is the condition for the case when we are travelling the entire tree,"
+        },
+        {
+            "start": 939.78,
+            "end": 942.78,
+            "text": " then, when we will try to build the right node on our left and right node,"
+        },
+        {
+            "start": 942.78,
+            "end": 944.78,
+            "text": " for the last node, for the last node."
+        },
+        {
+            "start": 944.78,
+            "end": 946.78,
+            "text": " So, this condition will be our invoke."
+        },
+        {
+            "start": 946.78,
+            "end": 949.78,
+            "text": " And, this is the situation when our bound condition fails."
+        },
+        {
+            "start": 949.78,
+            "end": 955.78,
+            "text": " So, this is our base case, and this is the entire logic that we will solve on our basis."
+        },
+        {
+            "start": 955.78,
+            "end": 959.78,
+            "text": " Now, let us convert this entire pseudo-code into actual c-prices code."
+        },
+        {
+            "start": 959.78,
+            "end": 962.78,
+            "text": " So, the code that we have to complete is the function that we have to complete."
+        },
+        {
+            "start": 962.78,
+            "end": 964.78,
+            "text": " Now, we have a single parameter given in this function,"
+        },
+        {
+            "start": 964.78,
+            "end": 968.78,
+            "text": " which is the code that we have a lot of different parameters."
+        },
+        {
+            "start": 968.78,
+            "end": 972.78,
+            "text": " So, what we will do is, we will create a helper function,"
+        },
+        {
+            "start": 972.78,
+            "end": 977.78,
+            "text": " with the return type as this, let us call it helper."
+        },
+        {
+            "start": 977.78,
+            "end": 981.78,
+            "text": " Just, in which we have a whole pre-order sequence,"
+        },
+        {
+            "start": 981.78,
+            "end": 986.78,
+            "text": " and, in addition, we have an integer i,"
+        },
+        {
+            "start": 986.78,
+            "end": 992.78,
+            "text": " which is going to track the index, and we will have an integer bound value."
+        },
+        {
+            "start": 992.78,
+            "end": 995.78,
+            "text": " Now, here, we will call the helper function,"
+        },
+        {
+            "start": 995.78,
+            "end": 998.78,
+            "text": " which we will pass the pre-order sequence into,"
+        },
+        {
+            "start": 998.78,
+            "end": 1003.78,
+            "text": " we will create an integer i, which we will initialize with the index i,"
+        },
+        {
+            "start": 1003.78,
+            "end": 1006.78,
+            "text": " and, in addition, for the bound value,"
+        },
+        {
+            "start": 1006.78,
+            "end": 1009.78,
+            "text": " we are initially going to pass integer max."
+        },
+        {
+            "start": 1009.78,
+            "end": 1012.78,
+            "text": " The value of helper functions returns, and returns that,"
+        },
+        {
+            "start": 1012.78,
+            "end": 1014.78,
+            "text": " as well as the final answer."
+        },
+        {
+            "start": 1014.78,
+            "end": 1016.78,
+            "text": " So, here, in the helper function, our entire logic will say,"
+        },
+        {
+            "start": 1016.78,
+            "end": 1019.78,
+            "text": " that if the value of i becomes greater than equal to,"
+        },
+        {
+            "start": 1019.78,
+            "end": 1023.78,
+            "text": " our pre-order dot size,"
+        },
+        {
+            "start": 1023.78,
+            "end": 1028.78,
+            "text": " or, if the pre-order of i becomes greater than,"
+        },
+        {
+            "start": 1028.78,
+            "end": 1031.78,
+            "text": " and equal to, our bound value,"
+        },
+        {
+            "start": 1031.78,
+            "end": 1034.78,
+            "text": " in that case, we will simply do it from here, return."
+        },
+        {
+            "start": 1034.78,
+            "end": 1036.78,
+            "text": " For the equal to case, we do not need to check this,"
+        },
+        {
+            "start": 1036.78,
+            "end": 1038.78,
+            "text": " because the question is already given,"
+        },
+        {
+            "start": 1038.78,
+            "end": 1040.78,
+            "text": " that the BST nodes are going to be used."
+        },
+        {
+            "start": 1040.78,
+            "end": 1042.78,
+            "text": " So, here, we will follow the pre-order,"
+        },
+        {
+            "start": 1042.78,
+            "end": 1045.78,
+            "text": " first of all, we will build our root node,"
+        },
+        {
+            "start": 1045.78,
+            "end": 1048.78,
+            "text": " which is going to be three nodes start root,"
+        },
+        {
+            "start": 1048.78,
+            "end": 1052.78,
+            "text": " which, in which, we will pass the new node value,"
+        },
+        {
+            "start": 1052.78,
+            "end": 1055.78,
+            "text": " which is pre-order of i."
+        },
+        {
+            "start": 1055.78,
+            "end": 1057.78,
+            "text": " As we have passed the pre-order of i,"
+        },
+        {
+            "start": 1057.78,
+            "end": 1059.78,
+            "text": " we can do it here plus plus."
+        },
+        {
+            "start": 1059.78,
+            "end": 1061.78,
+            "text": " And, after that, we will build our root node,"
+        },
+        {
+            "start": 1061.78,
+            "end": 1065.78,
+            "text": " left sub tree, by calling the helper function,"
+        },
+        {
+            "start": 1065.78,
+            "end": 1069.78,
+            "text": " which, in which, we will pass our pre-order,"
+        },
+        {
+            "start": 1069.78,
+            "end": 1071.78,
+            "text": " we will pass our i,"
+        },
+        {
+            "start": 1071.78,
+            "end": 1075.78,
+            "text": " and the bound is going to be root value,"
+        },
+        {
+            "start": 1075.78,
+            "end": 1078.78,
+            "text": " similarly, to build the root node,"
+        },
+        {
+            "start": 1078.78,
+            "end": 1080.78,
+            "text": " we will call our helper function,"
+        },
+        {
+            "start": 1080.78,
+            "end": 1083.78,
+            "text": " which, in which, we will pass pre-order,"
+        },
+        {
+            "start": 1083.78,
+            "end": 1086.78,
+            "text": " i, and here, we will be bound,"
+        },
+        {
+            "start": 1086.78,
+            "end": 1089.78,
+            "text": " we will return our root node,"
+        },
+        {
+            "start": 1089.78,
+            "end": 1091.78,
+            "text": " so, this is the overall logic,"
+        },
+        {
+            "start": 1091.78,
+            "end": 1094.78,
+            "text": " which, on the basis of this, we will build our BST,"
+        },
+        {
+            "start": 1094.78,
+            "end": 1096.78,
+            "text": " now, before running the code,"
+        },
+        {
+            "start": 1096.78,
+            "end": 1098.78,
+            "text": " here, we will return our new node,"
+        },
+        {
+            "start": 1098.78,
+            "end": 1100.78,
+            "text": " now, let us run the code,"
+        },
+        {
+            "start": 1100.78,
+            "end": 1101.78,
+            "text": " and submit it."
+        },
+        {
+            "start": 1101.78,
+            "end": 1105.78,
+            "text": " So, this is how we solve the problem of building our BST"
+        },
+        {
+            "start": 1105.78,
+            "end": 1106.78,
+            "text": " from pre-order sequence."
+        },
+        {
+            "start": 1106.78,
+            "end": 1108.78,
+            "text": " Now, here, we will talk about this code in the time-vomelixity,"
+        },
+        {
+            "start": 1108.78,
+            "end": 1110.78,
+            "text": " so, this is the constant time-vomelixity,"
+        },
+        {
+            "start": 1110.78,
+            "end": 1112.78,
+            "text": " this function has the same time-vomelixity as"
+        },
+        {
+            "start": 1112.78,
+            "end": 1114.78,
+            "text": " the same time-vomelixity as the overall solution,"
+        },
+        {
+            "start": 1114.78,
+            "end": 1116.78,
+            "text": " this function has exactly the same,"
+        },
+        {
+            "start": 1116.78,
+            "end": 1119.78,
+            "text": " we have a pre-order sequence given to us,"
+        },
+        {
+            "start": 1119.78,
+            "end": 1123.78,
+            "text": " we have to reverse it by 1 and 1 by 1 by 1 by our iterator,"
+        },
+        {
+            "start": 1123.78,
+            "end": 1125.78,
+            "text": " and perform its operations."
+        },
+        {
+            "start": 1125.78,
+            "end": 1129.78,
+            "text": " Which means, here, our overall code time complexity is going to be,"
+        },
+        {
+            "start": 1129.78,
+            "end": 1131.78,
+            "text": " that is going to be big of a friend,"
+        },
+        {
+            "start": 1131.78,
+            "end": 1134.78,
+            "text": " this is a linear time-vomelixity solution,"
+        },
+        {
+            "start": 1134.78,
+            "end": 1136.78,
+            "text": " which we solved with our own problem."
+        },
+        {
+            "start": 1136.78,
+            "end": 1138.78,
+            "text": " So, if you have successfully completed today's lecture,"
+        },
+        {
+            "start": 1138.78,
+            "end": 1140.78,
+            "text": " then you can market it and is now in the comments."
+        },
+        {
+            "start": 1140.78,
+            "end": 1142.78,
+            "text": " And, you can also share your progress with me on Twitter,"
+        },
+        {
+            "start": 1142.78,
+            "end": 1144.78,
+            "text": " which will be in the description box,"
+        },
+        {
+            "start": 1144.78,
+            "end": 1146.78,
+            "text": " which will be available in the description box."
+        },
+        {
+            "start": 1146.78,
+            "end": 1148.78,
+            "text": " So, today, we will talk about the next lecture,"
+        },
+        {
+            "start": 1148.78,
+            "end": 1149.78,
+            "text": " and keep learning and keep exploring."
+        }
+    ]
+}

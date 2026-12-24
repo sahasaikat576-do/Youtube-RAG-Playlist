@@ -1,0 +1,1078 @@
+{
+    "video_id": "a8VKpW1DsD8",
+    "title": "Populate Next Right Pointers in Each Node | DSA Series : L.106",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve one more DSC problem which is called populate next right pointers. Now if we want to question some of the DSC's if we want to question some of them then we will get the playlist available. Also there is a link for a company-wise DSC sheet in the description box. So if we talk about the question, this is called populate next right pointers. This is also problem 116 or lead hood. So in question, we have a perfect binary tree given. Perfect binary tree means where all the leaves are on the same level. That means this is a full binary tree which we will get on each level. Now the normal tree structure is available. That is, we have node value, left pointer, right pointer. But also there is also an additional pointer which is given to us called the next pointer. We have to point the next pointer to the right node for each node. For example, if we have this binary tree given, then the next right pointer is it should point to null value because there is no node on the same level in one's right. The next right pointer is it should point to 3 and the next right pointer is it should also point to null. 4 next pointer should point to 5, 5 next should be 6, 6 next 7 and 7 next should be equal to null. So in this way, we have to point to each node's next pointer on its level which is right there. Now how do we exactly solve this problem? Now here, this question is still in fact, we have solved many different different questions based on binary trees. So this question will be solved very easily for us. If we look at our diagram carefully, we know that if we traverse the tree in a way, then whenever we traverse the binary tree, we already know that our next right pointer is going to be the next right node. If we have this node within one level, then we already know that the node of 2 is it should point to 3, 3, 3, 3, 3, 3, and it should point to null. Similarly, if we have all the nodes in the level order traversal in the form of a queue which we have already done the code of the level order traversal, then 4 next should be pointing to 5 and in this way, we can point to our next node every time. So we simply have to follow the level order traversal and every time we can store our previous node in a previous pointer. In previous, we will store the previous value, as soon as we reach the next point, the next next point of the previous node. For example, if we do level order traversal, in the level order traversal, we know that we can start the previous value with null and also have a queue within which we will push the root node in the beginning. The meaning of pushing the root node is that we pushed the 1 and with that we are also going to push the null pointer. When we have to track the level order traversal, then we have to finish the level 1 here. So to mark the end of the level, we have to push the null pointer in the queue. This fundamental knowledge that we already completed in the first chapter of our binary tree we completed. Now this is the first level which we have added. First level, first of all, we will pop up our value. So we can take a current pointer which we can store in the current. Now we know that 1 is our current value. As we have popped the 1, we will check, is it a null value? No, it is not a null value. So we will push the 1 left and right child in the queue. So 2 and 3 have pushed the queue in the queue. And we will set the previous to the current value. Basically we want to store the current value in the previous one. So that next time when we have not null previous, when we have 2 in the previous one, then we will point 2 to the 3. So here because we had previous null, we do not have any point of assage. So we have just popped 1. Next we will pop up the null value. So the current value will come in the next time. So 1 which is the previous one, the right child, will point the current to the current value. Then we can reset our previous one from the previous one to the null value. And as we have null, we will mark the next level. Then we are going to start with the next level. For the next level, we will pop up the 2 here. Now we have got the current value in the current. Because there is no null in the previous one, we do not need to point something like this. We can simply update the previous one. And for 2, we will store the left and right pointers. After that we will pop up the 3. Now our current value will come in the current. As we have got the current value in the current, we have to simply do this. If the previous one is not null, whenever we have the previous one, not null, if the previous one is not equal to null, in that case we want the next one to be the previous one. That should point to the current value. This is basically what we want to achieve. Because the previous one is the 2. So the next one is the 2. That will now point to 3. So the next one will now point to 3. And as we go through the 3 children nodes, we will add them in the queue. So the queue will come in 6 and 7. Both the values will come in the queue. And as we go through the previous one, we will update the current value. So next time we will pop up the null, this time our current value is null. So we will point to 3. Null and update our previous one to a null value. And here too we will insert a null value. So now we have popped all the values in the queue. And now we are on the last level in level order traversal. Initially, the previous value is equal to null. Similarly, the current value is null in the current. But that is going to get updated. Next time we will pop up the queue, we will have 4 in our current. Because the left and right child we do not insert anything in the queue. Next iteration, we will update the previous one to 4. And next time we will pop up the 5. This time the current value is 5. Previous is not equal to null. So the next one will be 4. That is going to point to 5. So we will update the previous one to 5. And next time we will pop up the 6. Now for 6, no left and right pointer is not there. We do not insert anything in the queue. We will point the previous one to 2. And then we will update the previous one. So basically, first of all we have to do this. Which is to check if previous is not equal to null. And we will go to this update, which we have to do in our code. Next time we will pop up the queue, we will pop up the 7. So the current is going to be equal to 7. For 7, no left and right pointer is not there. Previous is not equal to null. So the next one of the 6 is that will point to current. And we will go to our previous update. Next time we will pop up, it will be equal to null. Since our queue is empty now, we can break it from here. And lastly, this value, this will automatically get updated and point towards the null pointer. So in this way, all the nodes of our series will be pointed towards our next right pointer. Now, in the level audit reversal code, we have used a lot of questions to solve this. So that is something that we are going to directly write. And in that, there are only two conditions, which we have to extract. So to write the code, this is the function that we have to complete. In the last function, we have to return our updated route value. So what will we do? We will start by creating a queue. Because in it, let us suppose we are storing our node values. Let us call it a queue. Because in it, we will push our route along with the null value. This null is to mark the end of a level. And then, let us make another extra node point. The previous value we will track. We will run a loop. Until our queue size is greater than zero, we will pop every time, which is equal to the front of the queue. So we will pop the queue, we will pop the value. And two conditions can exist. Either we will pop a valid value from our queue, or we will pop a null value. So we will make two cases. One is that the current is equal to null. And the other case is that the current is not equal to null. First of all, we will handle the null case. Whenever we let it suppose, we have popped the four valid values. So in this case, first of all, we will check that for the four, we will exist the left and right point, which we can add in queue. So if the current left is not equal to null, in this case, we will push the current left in queue. And similarly, if the current right is not equal to null, in this case, we will push the current in queue. Right? And we will go to check for our previous, that if the previous value is not equal to null, in this case, the next will be equal to the current value. And we will go to update our previous, to current. This is something that we have to do in both cases. Whether we have the current value of our current, or not null, we will update the previous in both cases to current. Because if our one level is complete, we want the advantage of the previous, the null will be set. In this case, when our current value is null, then here, there are going to be two cases. First of all, the case will be the size of the queue, which becomes equal to zero. This is going to happen when our entire queue is empty. Which means we have to always break here. And this is the other case, which we will insert in queue from the second, the null value or current value, which we can mark for the next level. So this is how we write level order reversal, and we will go back to our root value. Let us also write a base case here. In the base case, we will check that, if our root is, if that becomes equal to null, and if our root is, let us suppose, if a point is equal to null, since this is supposed to be a perfect binary tree. In our case, we have a perfect binary tree, which means that if we don't have the left, then there will be no right point. In this case, there is a root-sific single node. In this case, we don't need to update any next right. So we will simply return our root value here. Let us run our code and submit it. So this is how we solve the problem of populating the next right pointers. We will talk about the time complexity of our question. So we have simply used level order reversal. In the level order reversal, we visit exactly once which means the time complexity of the solution is going to be big of an. If you have successfully completed today's lecture, then you can mark it in the down in the comments. With this, you can also share your progress with me on Twitter, which will be available in the description box. For today, we will meet in the next lecture, till then keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.24,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve one more"
+        },
+        {
+            "start": 8.24,
+            "end": 11.120000000000001,
+            "text": " DSC problem which is called populate next right pointers."
+        },
+        {
+            "start": 11.120000000000001,
+            "end": 13.68,
+            "text": " Now if we want to question some of the DSC's if we want to question some of them then"
+        },
+        {
+            "start": 13.68,
+            "end": 17.72,
+            "text": " we will get the playlist available. Also there is a link for a company-wise DSC sheet in"
+        },
+        {
+            "start": 17.72,
+            "end": 22.12,
+            "text": " the description box. So if we talk about the question, this is called populate next right"
+        },
+        {
+            "start": 22.12,
+            "end": 25.28,
+            "text": " pointers. This is also problem 116 or lead hood."
+        },
+        {
+            "start": 25.52,
+            "end": 28.880000000000003,
+            "text": " So in question, we have a perfect binary tree given."
+        },
+        {
+            "start": 28.880000000000003,
+            "end": 33.0,
+            "text": " Perfect binary tree means where all the leaves are on the same level."
+        },
+        {
+            "start": 33.0,
+            "end": 37.92,
+            "text": " That means this is a full binary tree which we will get on each level."
+        },
+        {
+            "start": 37.92,
+            "end": 42.040000000000006,
+            "text": " Now the normal tree structure is available."
+        },
+        {
+            "start": 42.040000000000006,
+            "end": 45.16,
+            "text": " That is, we have node value, left pointer, right pointer."
+        },
+        {
+            "start": 45.16,
+            "end": 50.480000000000004,
+            "text": " But also there is also an additional pointer which is given to us called the next pointer."
+        },
+        {
+            "start": 50.959999999999994,
+            "end": 59.12,
+            "text": " We have to point the next pointer to the right node for each node."
+        },
+        {
+            "start": 59.12,
+            "end": 65.92,
+            "text": " For example, if we have this binary tree given, then the next right pointer is"
+        },
+        {
+            "start": 65.92,
+            "end": 71.0,
+            "text": " it should point to null value because there is no node on the same level in one's right."
+        },
+        {
+            "start": 71.0,
+            "end": 76.8,
+            "text": " The next right pointer is it should point to 3 and the next right pointer is it should"
+        },
+        {
+            "start": 76.8,
+            "end": 78.36,
+            "text": " also point to null."
+        },
+        {
+            "start": 78.36,
+            "end": 85.32,
+            "text": " 4 next pointer should point to 5, 5 next should be 6, 6 next 7 and 7 next should be equal"
+        },
+        {
+            "start": 85.32,
+            "end": 90.44,
+            "text": " to null. So in this way, we have to point to each node's next pointer on its"
+        },
+        {
+            "start": 90.44,
+            "end": 94.12,
+            "text": " level which is right there."
+        },
+        {
+            "start": 94.12,
+            "end": 96.36,
+            "text": " Now how do we exactly solve this problem?"
+        },
+        {
+            "start": 96.36,
+            "end": 100.36,
+            "text": " Now here, this question is still in fact, we have solved many different different questions"
+        },
+        {
+            "start": 100.36,
+            "end": 102.52,
+            "text": " based on binary trees."
+        },
+        {
+            "start": 102.52,
+            "end": 105.96,
+            "text": " So this question will be solved very easily for us."
+        },
+        {
+            "start": 106.0,
+            "end": 110.52,
+            "text": " If we look at our diagram carefully, we know that if we traverse the tree"
+        },
+        {
+            "start": 110.52,
+            "end": 117.72,
+            "text": " in a way, then whenever we traverse the binary tree, we already know that our next"
+        },
+        {
+            "start": 117.72,
+            "end": 121.0,
+            "text": " right pointer is going to be the next right node."
+        },
+        {
+            "start": 121.0,
+            "end": 126.24,
+            "text": " If we have this node within one level, then we already know that the node of 2 is"
+        },
+        {
+            "start": 126.24,
+            "end": 129.51999999999998,
+            "text": " it should point to 3, 3, 3, 3, 3, 3, and it should point to null."
+        },
+        {
+            "start": 129.51999999999998,
+            "end": 134.24,
+            "text": " Similarly, if we have all the nodes in the level order traversal in the form of a queue"
+        },
+        {
+            "start": 134.24,
+            "end": 137.88,
+            "text": " which we have already done the code of the level order traversal, then 4 next should"
+        },
+        {
+            "start": 137.88,
+            "end": 143.24,
+            "text": " be pointing to 5 and in this way, we can point to our next node every time."
+        },
+        {
+            "start": 143.24,
+            "end": 147.08,
+            "text": " So we simply have to follow the level order traversal and every time we can store our"
+        },
+        {
+            "start": 147.08,
+            "end": 151.20000000000002,
+            "text": " previous node in a previous pointer."
+        },
+        {
+            "start": 151.20000000000002,
+            "end": 155.04000000000002,
+            "text": " In previous, we will store the previous value, as soon as we reach the next point,"
+        },
+        {
+            "start": 155.04000000000002,
+            "end": 158.68,
+            "text": " the next next point of the previous node."
+        },
+        {
+            "start": 158.68,
+            "end": 163.68,
+            "text": " For example, if we do level order traversal, in the level order traversal, we know that"
+        },
+        {
+            "start": 163.68,
+            "end": 170.04000000000002,
+            "text": " we can start the previous value with null and also have a queue within which we will"
+        },
+        {
+            "start": 170.04000000000002,
+            "end": 173.04000000000002,
+            "text": " push the root node in the beginning."
+        },
+        {
+            "start": 173.04000000000002,
+            "end": 176.6,
+            "text": " The meaning of pushing the root node is that we pushed the 1 and with that we are also going"
+        },
+        {
+            "start": 176.6,
+            "end": 178.4,
+            "text": " to push the null pointer."
+        },
+        {
+            "start": 178.4,
+            "end": 182.88,
+            "text": " When we have to track the level order traversal, then we have to finish the level 1 here."
+        },
+        {
+            "start": 182.88,
+            "end": 187.88,
+            "text": " So to mark the end of the level, we have to push the null pointer in the queue."
+        },
+        {
+            "start": 187.88,
+            "end": 191.56,
+            "text": " This fundamental knowledge that we already completed in the first chapter of our binary tree"
+        },
+        {
+            "start": 191.56,
+            "end": 193.04,
+            "text": " we completed."
+        },
+        {
+            "start": 193.04,
+            "end": 195.52,
+            "text": " Now this is the first level which we have added."
+        },
+        {
+            "start": 195.52,
+            "end": 198.48,
+            "text": " First level, first of all, we will pop up our value."
+        },
+        {
+            "start": 198.48,
+            "end": 203.32,
+            "text": " So we can take a current pointer which we can store in the current."
+        },
+        {
+            "start": 203.32,
+            "end": 205.52,
+            "text": " Now we know that 1 is our current value."
+        },
+        {
+            "start": 205.52,
+            "end": 208.56,
+            "text": " As we have popped the 1, we will check, is it a null value?"
+        },
+        {
+            "start": 208.56,
+            "end": 209.68,
+            "text": " No, it is not a null value."
+        },
+        {
+            "start": 209.68,
+            "end": 213.12,
+            "text": " So we will push the 1 left and right child in the queue."
+        },
+        {
+            "start": 213.12,
+            "end": 215.84,
+            "text": " So 2 and 3 have pushed the queue in the queue."
+        },
+        {
+            "start": 215.84,
+            "end": 220.08,
+            "text": " And we will set the previous to the current value."
+        },
+        {
+            "start": 220.08,
+            "end": 225.32000000000002,
+            "text": " Basically we want to store the current value in the previous one."
+        },
+        {
+            "start": 225.32000000000002,
+            "end": 229.64000000000001,
+            "text": " So that next time when we have not null previous,"
+        },
+        {
+            "start": 229.64000000000001,
+            "end": 235.96,
+            "text": " when we have 2 in the previous one, then we will point 2 to the 3."
+        },
+        {
+            "start": 235.96,
+            "end": 239.92000000000002,
+            "text": " So here because we had previous null, we do not have any point of assage."
+        },
+        {
+            "start": 239.92000000000002,
+            "end": 241.44,
+            "text": " So we have just popped 1."
+        },
+        {
+            "start": 241.44,
+            "end": 244.60000000000002,
+            "text": " Next we will pop up the null value."
+        },
+        {
+            "start": 244.60000000000002,
+            "end": 247.24,
+            "text": " So the current value will come in the next time."
+        },
+        {
+            "start": 247.24,
+            "end": 250.4,
+            "text": " So 1 which is the previous one, the right child,"
+        },
+        {
+            "start": 250.4,
+            "end": 253.28,
+            "text": " will point the current to the current value."
+        },
+        {
+            "start": 253.28,
+            "end": 257.44,
+            "text": " Then we can reset our previous one from the previous one to the null value."
+        },
+        {
+            "start": 257.44,
+            "end": 263.48,
+            "text": " And as we have null, we will mark the next level."
+        },
+        {
+            "start": 263.48,
+            "end": 265.40000000000003,
+            "text": " Then we are going to start with the next level."
+        },
+        {
+            "start": 265.40000000000003,
+            "end": 267.84000000000003,
+            "text": " For the next level, we will pop up the 2 here."
+        },
+        {
+            "start": 267.84000000000003,
+            "end": 270.48,
+            "text": " Now we have got the current value in the current."
+        },
+        {
+            "start": 270.48,
+            "end": 272.24,
+            "text": " Because there is no null in the previous one,"
+        },
+        {
+            "start": 272.24,
+            "end": 274.8,
+            "text": " we do not need to point something like this."
+        },
+        {
+            "start": 274.8,
+            "end": 278.64,
+            "text": " We can simply update the previous one."
+        },
+        {
+            "start": 278.64,
+            "end": 282.76,
+            "text": " And for 2, we will store the left and right pointers."
+        },
+        {
+            "start": 282.76,
+            "end": 286.12,
+            "text": " After that we will pop up the 3."
+        },
+        {
+            "start": 286.12,
+            "end": 288.76,
+            "text": " Now our current value will come in the current."
+        },
+        {
+            "start": 288.76,
+            "end": 291.52,
+            "text": " As we have got the current value in the current,"
+        },
+        {
+            "start": 291.52,
+            "end": 292.8,
+            "text": " we have to simply do this."
+        },
+        {
+            "start": 292.8,
+            "end": 295.12,
+            "text": " If the previous one is not null,"
+        },
+        {
+            "start": 295.12,
+            "end": 297.84000000000003,
+            "text": " whenever we have the previous one,"
+        },
+        {
+            "start": 297.84000000000003,
+            "end": 298.84000000000003,
+            "text": " not null,"
+        },
+        {
+            "start": 298.84000000000003,
+            "end": 302.6,
+            "text": " if the previous one is not equal to null,"
+        },
+        {
+            "start": 302.64000000000004,
+            "end": 307.40000000000003,
+            "text": " in that case we want the next one to be the previous one."
+        },
+        {
+            "start": 307.40000000000003,
+            "end": 309.6,
+            "text": " That should point to the current value."
+        },
+        {
+            "start": 309.6,
+            "end": 312.52000000000004,
+            "text": " This is basically what we want to achieve."
+        },
+        {
+            "start": 312.52000000000004,
+            "end": 314.08000000000004,
+            "text": " Because the previous one is the 2."
+        },
+        {
+            "start": 314.08000000000004,
+            "end": 315.24,
+            "text": " So the next one is the 2."
+        },
+        {
+            "start": 315.24,
+            "end": 316.72,
+            "text": " That will now point to 3."
+        },
+        {
+            "start": 316.72,
+            "end": 318.92,
+            "text": " So the next one will now point to 3."
+        },
+        {
+            "start": 318.92,
+            "end": 320.96000000000004,
+            "text": " And as we go through the 3 children nodes,"
+        },
+        {
+            "start": 320.96000000000004,
+            "end": 322.8,
+            "text": " we will add them in the queue."
+        },
+        {
+            "start": 322.8,
+            "end": 324.8,
+            "text": " So the queue will come in 6 and 7."
+        },
+        {
+            "start": 324.8,
+            "end": 326.28000000000003,
+            "text": " Both the values will come in the queue."
+        },
+        {
+            "start": 326.28000000000003,
+            "end": 328.12,
+            "text": " And as we go through the previous one,"
+        },
+        {
+            "start": 328.12,
+            "end": 329.8,
+            "text": " we will update the current value."
+        },
+        {
+            "start": 329.8,
+            "end": 331.96000000000004,
+            "text": " So next time we will pop up the null,"
+        },
+        {
+            "start": 331.96000000000004,
+            "end": 334.0,
+            "text": " this time our current value is null."
+        },
+        {
+            "start": 334.0,
+            "end": 336.16,
+            "text": " So we will point to 3."
+        },
+        {
+            "start": 336.16,
+            "end": 340.36,
+            "text": " Null and update our previous one to a null value."
+        },
+        {
+            "start": 340.36,
+            "end": 343.36,
+            "text": " And here too we will insert a null value."
+        },
+        {
+            "start": 343.36,
+            "end": 347.64,
+            "text": " So now we have popped all the values in the queue."
+        },
+        {
+            "start": 347.64,
+            "end": 351.72,
+            "text": " And now we are on the last level in level order traversal."
+        },
+        {
+            "start": 351.72,
+            "end": 353.52,
+            "text": " Initially,"
+        },
+        {
+            "start": 353.52,
+            "end": 356.76,
+            "text": " the previous value is equal to null."
+        },
+        {
+            "start": 356.76,
+            "end": 359.16,
+            "text": " Similarly, the current value is null in the current."
+        },
+        {
+            "start": 359.20000000000005,
+            "end": 361.08000000000004,
+            "text": " But that is going to get updated."
+        },
+        {
+            "start": 361.08000000000004,
+            "end": 363.52000000000004,
+            "text": " Next time we will pop up the queue,"
+        },
+        {
+            "start": 363.52000000000004,
+            "end": 365.84000000000003,
+            "text": " we will have 4 in our current."
+        },
+        {
+            "start": 365.84000000000003,
+            "end": 367.44,
+            "text": " Because the left and right child"
+        },
+        {
+            "start": 367.44,
+            "end": 369.64000000000004,
+            "text": " we do not insert anything in the queue."
+        },
+        {
+            "start": 369.64000000000004,
+            "end": 373.08000000000004,
+            "text": " Next iteration, we will update the previous one to 4."
+        },
+        {
+            "start": 373.08000000000004,
+            "end": 374.96000000000004,
+            "text": " And next time we will pop up the 5."
+        },
+        {
+            "start": 374.96000000000004,
+            "end": 376.64000000000004,
+            "text": " This time the current value is 5."
+        },
+        {
+            "start": 376.64000000000004,
+            "end": 378.08000000000004,
+            "text": " Previous is not equal to null."
+        },
+        {
+            "start": 378.08000000000004,
+            "end": 379.08000000000004,
+            "text": " So the next one will be 4."
+        },
+        {
+            "start": 379.08000000000004,
+            "end": 380.44000000000005,
+            "text": " That is going to point to 5."
+        },
+        {
+            "start": 380.44000000000005,
+            "end": 383.12,
+            "text": " So we will update the previous one to 5."
+        },
+        {
+            "start": 383.12,
+            "end": 385.72,
+            "text": " And next time we will pop up the 6."
+        },
+        {
+            "start": 385.72,
+            "end": 387.96000000000004,
+            "text": " Now for 6, no left and right pointer is not there."
+        },
+        {
+            "start": 387.96,
+            "end": 390.12,
+            "text": " We do not insert anything in the queue."
+        },
+        {
+            "start": 390.12,
+            "end": 393.44,
+            "text": " We will point the previous one to 2."
+        },
+        {
+            "start": 393.44,
+            "end": 396.28,
+            "text": " And then we will update the previous one."
+        },
+        {
+            "start": 396.28,
+            "end": 398.52,
+            "text": " So basically, first of all we have to do this."
+        },
+        {
+            "start": 398.52,
+            "end": 401.32,
+            "text": " Which is to check if previous is not equal to null."
+        },
+        {
+            "start": 401.32,
+            "end": 405.15999999999997,
+            "text": " And we will go to this update, which we have to do in our code."
+        },
+        {
+            "start": 405.15999999999997,
+            "end": 407.32,
+            "text": " Next time we will pop up the queue,"
+        },
+        {
+            "start": 407.32,
+            "end": 408.47999999999996,
+            "text": " we will pop up the 7."
+        },
+        {
+            "start": 408.47999999999996,
+            "end": 410.24,
+            "text": " So the current is going to be equal to 7."
+        },
+        {
+            "start": 410.24,
+            "end": 412.24,
+            "text": " For 7, no left and right pointer is not there."
+        },
+        {
+            "start": 412.24,
+            "end": 414.03999999999996,
+            "text": " Previous is not equal to null."
+        },
+        {
+            "start": 414.03999999999996,
+            "end": 416.44,
+            "text": " So the next one of the 6 is that will point to current."
+        },
+        {
+            "start": 416.44,
+            "end": 419.12,
+            "text": " And we will go to our previous update."
+        },
+        {
+            "start": 419.12,
+            "end": 421.44,
+            "text": " Next time we will pop up, it will be equal to null."
+        },
+        {
+            "start": 421.44,
+            "end": 424.96,
+            "text": " Since our queue is empty now, we can break it from here."
+        },
+        {
+            "start": 424.96,
+            "end": 428.24,
+            "text": " And lastly, this value, this will automatically get updated"
+        },
+        {
+            "start": 428.24,
+            "end": 430.64,
+            "text": " and point towards the null pointer."
+        },
+        {
+            "start": 430.64,
+            "end": 432.96,
+            "text": " So in this way, all the nodes of our series"
+        },
+        {
+            "start": 432.96,
+            "end": 436.04,
+            "text": " will be pointed towards our next right pointer."
+        },
+        {
+            "start": 436.04,
+            "end": 437.28,
+            "text": " Now, in the level audit reversal code,"
+        },
+        {
+            "start": 437.28,
+            "end": 439.52,
+            "text": " we have used a lot of questions to solve this."
+        },
+        {
+            "start": 439.52,
+            "end": 442.0,
+            "text": " So that is something that we are going to directly write."
+        },
+        {
+            "start": 442.0,
+            "end": 445.64,
+            "text": " And in that, there are only two conditions, which we have to extract."
+        },
+        {
+            "start": 445.68,
+            "end": 449.03999999999996,
+            "text": " So to write the code, this is the function that we have to complete."
+        },
+        {
+            "start": 449.03999999999996,
+            "end": 453.47999999999996,
+            "text": " In the last function, we have to return our updated route value."
+        },
+        {
+            "start": 453.47999999999996,
+            "end": 456.59999999999997,
+            "text": " So what will we do? We will start by creating a queue."
+        },
+        {
+            "start": 456.59999999999997,
+            "end": 460.2,
+            "text": " Because in it, let us suppose we are storing our node values."
+        },
+        {
+            "start": 460.2,
+            "end": 461.68,
+            "text": " Let us call it a queue."
+        },
+        {
+            "start": 461.68,
+            "end": 468.47999999999996,
+            "text": " Because in it, we will push our route along with the null value."
+        },
+        {
+            "start": 468.47999999999996,
+            "end": 472.91999999999996,
+            "text": " This null is to mark the end of a level."
+        },
+        {
+            "start": 472.96000000000004,
+            "end": 475.56,
+            "text": " And then, let us make another extra node point."
+        },
+        {
+            "start": 475.56,
+            "end": 479.32,
+            "text": " The previous value we will track."
+        },
+        {
+            "start": 479.32,
+            "end": 480.32,
+            "text": " We will run a loop."
+        },
+        {
+            "start": 480.32,
+            "end": 485.72,
+            "text": " Until our queue size is greater than zero,"
+        },
+        {
+            "start": 485.72,
+            "end": 490.40000000000003,
+            "text": " we will pop every time, which is equal to the front of the queue."
+        },
+        {
+            "start": 490.40000000000003,
+            "end": 493.84000000000003,
+            "text": " So we will pop the queue, we will pop the value."
+        },
+        {
+            "start": 493.84000000000003,
+            "end": 495.76,
+            "text": " And two conditions can exist."
+        },
+        {
+            "start": 495.76,
+            "end": 498.64,
+            "text": " Either we will pop a valid value from our queue,"
+        },
+        {
+            "start": 498.64,
+            "end": 500.08000000000004,
+            "text": " or we will pop a null value."
+        },
+        {
+            "start": 500.08000000000004,
+            "end": 501.6,
+            "text": " So we will make two cases."
+        },
+        {
+            "start": 501.6,
+            "end": 505.48,
+            "text": " One is that the current is equal to null."
+        },
+        {
+            "start": 505.48,
+            "end": 509.24,
+            "text": " And the other case is that the current is not equal to null."
+        },
+        {
+            "start": 509.24,
+            "end": 511.8,
+            "text": " First of all, we will handle the null case."
+        },
+        {
+            "start": 511.8,
+            "end": 514.96,
+            "text": " Whenever we let it suppose, we have popped the four valid values."
+        },
+        {
+            "start": 514.96,
+            "end": 517.24,
+            "text": " So in this case, first of all, we will check that for the four,"
+        },
+        {
+            "start": 517.24,
+            "end": 519.24,
+            "text": " we will exist the left and right point,"
+        },
+        {
+            "start": 519.24,
+            "end": 521.0,
+            "text": " which we can add in queue."
+        },
+        {
+            "start": 521.0,
+            "end": 526.76,
+            "text": " So if the current left is not equal to null,"
+        },
+        {
+            "start": 526.76,
+            "end": 531.12,
+            "text": " in this case, we will push the current left in queue."
+        },
+        {
+            "start": 531.16,
+            "end": 536.28,
+            "text": " And similarly, if the current right is not equal to null,"
+        },
+        {
+            "start": 536.28,
+            "end": 541.84,
+            "text": " in this case, we will push the current in queue."
+        },
+        {
+            "start": 541.84,
+            "end": 543.16,
+            "text": " Right?"
+        },
+        {
+            "start": 543.16,
+            "end": 546.5600000000001,
+            "text": " And we will go to check for our previous,"
+        },
+        {
+            "start": 546.5600000000001,
+            "end": 551.4,
+            "text": " that if the previous value is not equal to null,"
+        },
+        {
+            "start": 551.4,
+            "end": 556.2,
+            "text": " in this case, the next will be equal to the current value."
+        },
+        {
+            "start": 556.2,
+            "end": 560.28,
+            "text": " And we will go to update our previous, to current."
+        },
+        {
+            "start": 560.3199999999999,
+            "end": 563.0799999999999,
+            "text": " This is something that we have to do in both cases."
+        },
+        {
+            "start": 563.0799999999999,
+            "end": 565.76,
+            "text": " Whether we have the current value of our current, or not null,"
+        },
+        {
+            "start": 565.76,
+            "end": 568.72,
+            "text": " we will update the previous in both cases to current."
+        },
+        {
+            "start": 568.72,
+            "end": 570.56,
+            "text": " Because if our one level is complete,"
+        },
+        {
+            "start": 570.56,
+            "end": 574.24,
+            "text": " we want the advantage of the previous, the null will be set."
+        },
+        {
+            "start": 574.24,
+            "end": 577.0799999999999,
+            "text": " In this case, when our current value is null,"
+        },
+        {
+            "start": 577.0799999999999,
+            "end": 579.9599999999999,
+            "text": " then here, there are going to be two cases."
+        },
+        {
+            "start": 579.9599999999999,
+            "end": 582.04,
+            "text": " First of all, the case will be the size of the queue,"
+        },
+        {
+            "start": 582.04,
+            "end": 583.88,
+            "text": " which becomes equal to zero."
+        },
+        {
+            "start": 583.88,
+            "end": 587.28,
+            "text": " This is going to happen when our entire queue is empty."
+        },
+        {
+            "start": 587.28,
+            "end": 590.0799999999999,
+            "text": " Which means we have to always break here."
+        },
+        {
+            "start": 590.12,
+            "end": 591.8000000000001,
+            "text": " And this is the other case,"
+        },
+        {
+            "start": 591.8000000000001,
+            "end": 596.12,
+            "text": " which we will insert in queue from the second,"
+        },
+        {
+            "start": 596.12,
+            "end": 598.2,
+            "text": " the null value or current value,"
+        },
+        {
+            "start": 598.2,
+            "end": 601.36,
+            "text": " which we can mark for the next level."
+        },
+        {
+            "start": 601.36,
+            "end": 603.6,
+            "text": " So this is how we write level order reversal,"
+        },
+        {
+            "start": 603.6,
+            "end": 607.24,
+            "text": " and we will go back to our root value."
+        },
+        {
+            "start": 607.24,
+            "end": 609.48,
+            "text": " Let us also write a base case here."
+        },
+        {
+            "start": 609.48,
+            "end": 610.96,
+            "text": " In the base case, we will check that,"
+        },
+        {
+            "start": 610.96,
+            "end": 614.5200000000001,
+            "text": " if our root is, if that becomes equal to null,"
+        },
+        {
+            "start": 614.5200000000001,
+            "end": 617.6400000000001,
+            "text": " and if our root is,"
+        },
+        {
+            "start": 617.68,
+            "end": 620.6,
+            "text": " let us suppose, if a point is equal to null,"
+        },
+        {
+            "start": 620.6,
+            "end": 623.1999999999999,
+            "text": " since this is supposed to be a perfect binary tree."
+        },
+        {
+            "start": 623.1999999999999,
+            "end": 625.84,
+            "text": " In our case, we have a perfect binary tree,"
+        },
+        {
+            "start": 625.84,
+            "end": 627.6,
+            "text": " which means that if we don't have the left,"
+        },
+        {
+            "start": 627.6,
+            "end": 629.28,
+            "text": " then there will be no right point."
+        },
+        {
+            "start": 629.28,
+            "end": 631.64,
+            "text": " In this case, there is a root-sific single node."
+        },
+        {
+            "start": 631.64,
+            "end": 634.4399999999999,
+            "text": " In this case, we don't need to update any next right."
+        },
+        {
+            "start": 634.4399999999999,
+            "end": 637.92,
+            "text": " So we will simply return our root value here."
+        },
+        {
+            "start": 637.92,
+            "end": 641.92,
+            "text": " Let us run our code and submit it."
+        },
+        {
+            "start": 643.92,
+            "end": 647.2,
+            "text": " So this is how we solve the problem of populating the next right pointers."
+        },
+        {
+            "start": 647.24,
+            "end": 649.36,
+            "text": " We will talk about the time complexity of our question."
+        },
+        {
+            "start": 649.36,
+            "end": 652.08,
+            "text": " So we have simply used level order reversal."
+        },
+        {
+            "start": 652.08,
+            "end": 655.88,
+            "text": " In the level order reversal, we visit exactly once"
+        },
+        {
+            "start": 655.88,
+            "end": 659.84,
+            "text": " which means the time complexity of the solution is going to be big of an."
+        },
+        {
+            "start": 659.84,
+            "end": 661.6,
+            "text": " If you have successfully completed today's lecture,"
+        },
+        {
+            "start": 661.6,
+            "end": 663.44,
+            "text": " then you can mark it in the down in the comments."
+        },
+        {
+            "start": 663.44,
+            "end": 665.5600000000001,
+            "text": " With this, you can also share your progress with me on Twitter,"
+        },
+        {
+            "start": 665.5600000000001,
+            "end": 668.0400000000001,
+            "text": " which will be available in the description box."
+        },
+        {
+            "start": 668.0400000000001,
+            "end": 669.36,
+            "text": " For today, we will meet in the next lecture,"
+        },
+        {
+            "start": 669.36,
+            "end": 671.2800000000001,
+            "text": " till then keep learning and keep exploring."
+        }
+    ]
+}

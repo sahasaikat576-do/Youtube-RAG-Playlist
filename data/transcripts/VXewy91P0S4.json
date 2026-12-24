@@ -1,0 +1,2753 @@
+{
+    "video_id": "VXewy91P0S4",
+    "title": "Strings - Part 3 | Permutation in String | DSA Placement Series",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series which is going to be today's String's Part 3, we will discuss a more important problem which is called permutation in string. This is an important concept, so we will cover this question in detail. Along with that, I will discuss one more variation of the same question. Now if we have to do some other concept in DSC, then we will get the list in the list. Also there is a link for company-wise DSC sheet in the description box if we practice our DSC questions according to our company. So let's start with the question. This question is called permutation in string and this is problem number 567 on lead code. Now in question, we have two strings given. For example, we have this string S1 and this string S2. We have to tell you in question, what is the string S1? Is there any permutation in S2 or not? Basically it can be said that in S2, we have to do A, B, B and B. Or is there any other permutation? As A, B can be a permutation. We have already studied permutation in our case. Permutations are basically arrangements and different orders of the same characters. For example, we have a string A, B, C. So this will have a permutation, A, B, C, A, C, A, C, A, B and C, B. All these are the same string permutations and arrangements. So we have to check different permutations that we don't exist in S2 string. For example, for this particular string A, B. If we search for S2, we exist in B, A. So in this case, we will turn the true. If there is A, B and string, then there is no permutation in here. So we don't do that where A and B are together. So in that case, we will return false value here. So we have to check that the string of S1, S1, does not exist in any permutation. Now when we have to search for some particular character in some other string, then generally what we can do is basically see what our first string has in it. Because we need to take any permutation. For example, we have taken an example from ABC. We have taken CAB, we have taken B, C, and B, C, and so on. So we can say that all the strings in these numbers of characters and characters are the same. In this string, there is one and there is one and there is one and there are three characters in it. In this string, there is one and there is one and there are three characters in these numbers. So whenever there are permutations in these strings, permutations under the count of characters, that is, the number of characters, plus how many times they exist in the characters, the more appropriate word would be the frequency of characters. So basically we have to check that if we are able to search AB, then what is the length in this string? Because the number of characters is the same. In this string, there are two characters in which AB is the same. So these two characters, plus the frequency of characters in these characters are the same. If there is one and there is one and there is one and there is one and there is one. We have to search for a window in S2. So first step will be this. First step would be that we have to store that which characters are the characters in S1 and how many characters are there. So basically we are going to store the frequency of characters in S1. We will store them from this. Now what is the way to store the frequency of characters in any string? Generally, we are going to discuss a variation in this. The question we have asked is, in the end of this question, there is an important constraint. And the constraint is that S1 and S2 consist of lower case English letters. The question we have asked is very easy. How will it be easy? Basically, we know that whatever string we have will be given. In them, we will always carry small AC and small Z in the middle of the character. And this makes the frequency counting very easy. Now we already know that if my string exists only 26 characters. So what do I have to do? I have to make a frequency area, which is size 2600. And whatever letter is coming from this to this. So we have to do frequency plus plus. Suppose I had AAB in S1. So I would store A's frequency 2, B's frequency 1, so whenever the constraint is constrained, the only difference between the lower case English characters. This is the second point. The only difference between the upper case English characters. So our question is very easy. Because we can use a simple integer area to store the frequency. But the variation is that if we go into this question, the lower case English characters can exist on the upper case. And we can also exist special characters. Or digits can exist. In that case, we don't know exactly how many special characters are there. How many can all the alpha numeric combinations come. In that case, instead of an integer frequency area like this. If we have this question, then we can use an unordered map in that case. To track the count. So we create an unordered map, which we can store for each character. So in the same question, we will do an integer area. But I am telling you the variation for the future. If we have all these different characters, instead of an integer area, we are going to use an unordered map. So this is an optimization. So basically, we are not discussing all the questions. We are discussing the concept of the constraint on the basis of the question. We have to change our solution. So we will discuss this solution or variation again and again. So now, we will have 26-seq characters. We will track them in frequency. So why not make an integer area? Let's call it Int called Frequency. The size of the constraint is 26 and we will initialize all the zero values. Internally, our frequency area will show something like this. In which we will store 1st index in A, B key frequency in 1st index. C key frequency in 2nd index in D key 3rd index. And in this way, in the last, our index number 25 will be the same as the character which will store the Z key frequency. So in this way, internally, we created an area in memory. Now, we will store all the characters' frequency. So we don't have to do anything. We have to run a loop on S1. And as soon as the character A is created, we will do our frequency area in the index in the same way. We will do the frequency and store the frequency. Now, how to access the index? I know that my character A is index 0, B is index 1, C is index 2. So whatever I have, the character S1 of index I will do. Can I say that if I minus the character A? So what is the character? This is a character value. This is also a character value. But if the character is minused by the character, internally, in memory, these are the aspects of the Asuka values. If our character A is A, then A and A are the same as the Asuka values. So both the results will be equal. The Asuka value is equal to 97, this is equal to 98, 99. So if 97 is 97, then it will be zero. If 97 is 97, then it will be zero. If 97 is 97, then it will be zero. So if we do a small letter A, then all the index values will be converted into the same. So the frequency area will be indexed in the area in which we will take out our particular area index. And we will go there and do the frequency plus plus plus. So we have to do a loop to make the inside of the frequency area. Now this first step is done. And after this first step, all the characters of S1 will be frequency. How will the frequency come? Once A comes, then here frequency will be converted. Once B comes, then here frequency will be converted. So we have done the first step. So the characters in S1, we have stored their frequency. Now we have to search the same character with this frequency. So now we have the second step. Which is the most important step? Basically search S1 or more appropriately, S1 permutation in S2. And to search for that, what we will do? We will use a window-based approach. Basically, we know that if A, B, exists in S2, then how many windows will be there? What is the size of the substring, which can exist in A, B? That is the size of the substring. If A exists, then it will exist within two sides of the window. Or let's suppose that A, B, is in A, B, C, D. So within this string, we look at the size of four windows. We first check what A, B, C, D exist here. Then check what A, B, C, D exist here. Then check what A, B, C, D exist here. So basically we will use the window-based searching. So this question that we will approach, that is very similar to a sliding window-based approach, which we will try to find the answer by sliding the window. Exactly what time we meet, let's see it once. Let's suppose we have a string called EIDBA triple O. We know that we have to find A, so to find A, first we will take a window and start with two characters. Let's see what A exists here. How will A exist here? The characters of this window are the same, they are one more window frequency. We will make another array, let's paste it. We will make another array, this is our original frequency array. And this will be our window frequency array. Here the original S1 frequency is the window. We have A and B, we have E, and I exist. We will check the things we are searching for and we have a window. What are the frequencies of both the same? If both the frequencies are matching, the characters of both the characters are matching. So we have found the S1 and S2. But if this is not the case, then we will go ahead and search for it. So first of all, we will compare the characters here with this window. We do not get the characters, we will update the window to the next two characters. Then we will match this window with this window. This would not have been matched, then we will match the two more characters. Then we will match the window with this window. We will not match this either, we will go ahead and match the other two. This time we will match the frequency of the characters. This is the A, and again B is the same here. If we come to B, then we will join the frequency here. اور اس 케이스 میں ہمارے جو ارежنال فیکنسی ایری ہے اور ہمارے جو وندو فیکنسی ایری ہے تووں کی فیکنسی یعنی کاریکٹس کا Countی here per matcho newalai اس کا مطلب ہمیں اپنے S1 کا جو Permutation he وہ یہاں پر مل چکا ہے In this B.A value window یہی سے ہم ریٹان کرنے والے اپنی True value تو اووراول اگر سمرایس کر لے دیہ اپنی اپنی اپنی اپروچ ہو فوراستب کے اندر بیسیگلی ہم اپنے S1 کے لئے اس کی فیکنسی کو stour کریں گے سیکنستب کے اندر ہم اپنی S2 کے اندر S1 size ki یعنی S1 dot length ke size ki windows کو بار با چیک کریں گے اور ان windows ki jo jo frequency ہو گئے یعنی اسے window frequency gaidethen hin window frequency اس کو ماج کریں گے ارежنال frequency کے ساتھ Agar 2,Mathu,Jatis,Taktu,The,Key,Hameya,Pomitation,Bahee,Milkya,Mahee,San,Turu,Dankar,Dakar Key,Hameya,Pomitation,Bahee,San,Turu,Dakar,Dakar,Dakar,Dakar,Dakar Key,Hameya,Pomitation,Bahee,San,Turu,Dakar Key,Hameya,Pomitation,Bahee,San,Turu,Dakar Key,Hameya,Pomitation,Bahee,San ہماری لی جو ہمارے window size ھونے والے جس کو میسوچ کرنا وہ ہے S1 کا ہی size تو یہاں پر لکھلے تھے ہیں S1. LEMTHEK تریکے سے اب ہم second loop چلایں گے and یہ ہمارے جو loopتے یہ S2 پر چھلے گا S2.LEMT تک ہر بھارا ایک کو کرگیں گے plus plus and اسے ہم اپنے window size ھکیو پر search کر کے کرتے چلایں گے ہم ایک vrbl بنالے ہیں let us call it window index window index کو ہم امیشہ zero سے initialize کریں گے and a کو جائے گا ہمارا ارجنل index جاں پر ابھی ہم τرابل کریں اسے ہم اینیشہ لائیس کر دیں گے with value i تو ہم ایک زاکلی کیا کرنے والے کود کے انتر let us suppose this is the current window اس کارنٹ window کے انتر یہ مجھ پتے ہیں یہ میرے window kindex zero نے والے یہ میرے window index one نے والے یہ صرف میری window ہے جس کے انتر I have index zero and index one تم اچھے سب سے پہلی کنتیشن جو لگانی ہے وہ یہ ہی ہوئی کہ کیا میرے جو window کا index hai is this less than my window size کیا ہم نہیں چاہتے ہیں کہ ہم window size سے ایک سیٹ کریں اگر میری window کا size two کے ایک کل ہے تم اچھے دو ہی characters کو ایک ساتھ چیک کرنا دو سے زادہ characters کو چیک نہیں کرنا تو ہم ایک while loop چلائیں گے internally جو چیک کرے گا if my window index is less than my window size سب سے پہلی تو یہ کنتیشن ہمیں چیک کرنی ہے دوسرا یہ تو ہمیں window kaintex لییا مطلب کتنے کارک تو اس کو ہمیں window کن در کامن کریں گے لیکن original جو index hai وہ تو کچھ ہوری ہے original index کو ہم IDX سے دیناٹ کریں تو یہ index zero جائے گا میری string یہ one جائے گا تو IDX کی value ob2 پھر IDX کی value 3 ہوگی پھر 4 پھر 5 پھر 5 دی رہے دی رہے دی رہے ہو سکتا ہے کی میرے window size اگر بڑا ہے لیکن پھوز میرے window size 5K اور میں یہاں سے اگر characters کو count کرنا start کرنا start کرنا up in window تب تو میرا IDX اگر ہم 5 بار چلیں گے تو string سے بہار چلا جائے گا تو اس کے اس میں یہی بیچک کرنا ہے دیناٹ my index i.dx my string index should be less than s2. . length اور جب تک ہماری window چلیں گے یہاں پہر ہم اپنے ایک single window کے او پٹرورس کریں جب تک ہماری window چلیں گے تب تک ہمیں اپنی window frequency store کرنا یہ window frequency ہم بلکولیسی تریقے سے ایک integer array کیاں the store کرنایں گے let us call it window frequency window frequency کیاں the my s2 kea the index co minus a co plus plus یہاں s2 kea index consa he to window k index chal rai string index with IDX value hb hb hb index karsak plus plus IDX plus plus a kwendo frequency kwendo frequency rai kwendo frequency hb hb hb hb hb hb hb hb hb hb hb hb hb hb hb hb hb t phx i x x rai x rai x rai x rai x rai x rai x x q f è t phx x rai x ho t frequency 2 and here per bussamik 26 size call loop run kanaayi less than 26 plus plus kabhi bhi agar aasa otai ki frequency 1 of i is not equal to frequency 2 of i. to this case me to our windows ka mismap chal rai. mismap chal neka madhag hai yeh here per they are not equal to yeh same return karding a apni false value return false aur agar puri ki puri values match okai to yeh same return karding a per bussamik 2 value yeh jo function hai even though this function ke an dar hame k for loop chal rai leke niye jo for loop hai yeh suff 26 operation z perform kartai to this puri function ke jo time complexity hai usay hum constant as view mkarsak naayi for practical cases kki hape amin negligible time lagne walaayi leke naha agar hame ari pas karaktais ki kki ko i limit niyuthi jai sa yeh aapet aamey paad hai ki amaripas suff 26 karektas om ki jo bohend negligible value hai in front of a million aur billi anjin ki terms num time complexity galkaid kaat hai leke nhame patai ni ki amaripas kya kya kya value zoos niye uos caseme hamei substantiall time lagsaktais function ke an dar to yeh aapet check inclusion function ke an dar yeh aamaarah s1 dot length ka loop lagaayi yeh aamaarah s2 dot length ka loop lagaayi jasme haiar bar hameapni window sco different different size k windows ko checkkar hai to worst caseme yeh jo for loop hai hamearah n square ke time complexity leksaktais per kyu ki s1 s2 dot length is less than equal to 10 to the bar for to n square ke jo time complexity hai is sawal ke an dar that is going to be allow and big of n square kod bhi aapet successfully aapet submit to jayi ka to yeh aamaarah pura kod hai let us run it and submit to kod hamaarah aapet successfully aapet submit to jayi ka aapet and is ke saatme variation zahmei yeh thi ki basically yeh aapet haa a karakter ki frequency ko store karane ki leha hamaaripa small as small as small as small as ki limit thi to those caseme hamei hamei hamei aintager frequency aere ko use karlia jaska size 20 is saaksi hai because we have 26 characters but small as small as capital as capital as capital as zero se nain us ke saatme bhohaa saar accountless special characters hai fin hogeha space hogeha kuch bhi karakter to in saare aur karakter sa aammeaarah hamaaripa s kombination aajat hai aur hamaaripa sawal saim hoodhaa ki hamai simbli s1 ko s2 ke under search khana hai to hama us caseme aintager aere ko use nighar aa agar yeh aapet second variation hamaaripa saathe to those caseme hamei hamei aak unordered map ko use karsakta hai jasme hamei hamei hamei karakter aand aintager ko store karane kuch bhi karakter let's suppose we have a character aajat hai aammeaarah to aammeaarah aaya hama uski frequency ko in the form of this table hash table kuhashin ke under ampeaarah usk table ki form me ham store karane in the form of this map aur fir ham frequency window joomne kriyeet kia usk ki jaga ek frequency window map kriyeet karene joomne original frequency aere kriyeet kia usk ki jaga ek original frequency map kriyeet kareneet aur yeh jo ham dono frequency aere kko compare karene fir ham dono maps ko compare kareneet aur dono maps agar mahaaj kkar tha hai usk case me ham toodotorn kareneet to logic to our our our our our our our frequency usko store karane kale in the form of this area kii jaga ek we are going to use an unordered map to this thari kese hamei hamei sawal ko sol kar sakna hamei permutation instring to a hope ki aajke sawal ke andar hamei doting nae concepts hamei jing ko sikha hai sabse bhele to ki kese hamei normal karakter se usko index ke andar panurt kar saknai kese hamei different karakter se usko hamei frequency store karan saknai lower case ja apar case ki agar le me toodi aath hamei indija aere kko prefer karenei nae to we are going to prefer an unordered map par hamear a overall logic ko kasi thari kye kareya hamei home that we have successfully completed to this lecture and this lecture se hamei kku chnaya sikha hae aaj, agar hamei complete kareneet kugu we can mark our attendance down in the comments we can just try it done or completed ais ke saaap me even aasso share your progress with me on twitter, jis ka link up in the description box kender me ala jeaayaka aas ke late nae, mealtan x lecture kender telen keep learning and keep it story",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.48,
+            "text": " Hi everyone and welcome to the complete DSC series which is going to be today's"
+        },
+        {
+            "start": 8.48,
+            "end": 14.280000000000001,
+            "text": " String's Part 3, we will discuss a more important problem which is called permutation"
+        },
+        {
+            "start": 14.280000000000001,
+            "end": 15.280000000000001,
+            "text": " in string."
+        },
+        {
+            "start": 15.280000000000001,
+            "end": 17.88,
+            "text": " This is an important concept, so we will cover this question in detail."
+        },
+        {
+            "start": 17.88,
+            "end": 21.28,
+            "text": " Along with that, I will discuss one more variation of the same question."
+        },
+        {
+            "start": 21.28,
+            "end": 26.28,
+            "text": " Now if we have to do some other concept in DSC, then we will get the list in the list."
+        },
+        {
+            "start": 26.28,
+            "end": 31.400000000000002,
+            "text": " Also there is a link for company-wise DSC sheet in the description box if we practice"
+        },
+        {
+            "start": 31.400000000000002,
+            "end": 34.760000000000005,
+            "text": " our DSC questions according to our company."
+        },
+        {
+            "start": 34.760000000000005,
+            "end": 36.68,
+            "text": " So let's start with the question."
+        },
+        {
+            "start": 36.68,
+            "end": 41.06,
+            "text": " This question is called permutation in string and this is problem number 567 on lead"
+        },
+        {
+            "start": 41.06,
+            "end": 42.06,
+            "text": " code."
+        },
+        {
+            "start": 42.06,
+            "end": 44.08,
+            "text": " Now in question, we have two strings given."
+        },
+        {
+            "start": 44.08,
+            "end": 48.0,
+            "text": " For example, we have this string S1 and this string S2."
+        },
+        {
+            "start": 48.0,
+            "end": 52.32,
+            "text": " We have to tell you in question, what is the string S1?"
+        },
+        {
+            "start": 52.32,
+            "end": 59.04,
+            "text": " Is there any permutation in S2 or not?"
+        },
+        {
+            "start": 59.04,
+            "end": 63.72,
+            "text": " Basically it can be said that in S2, we have to do A, B, B and B."
+        },
+        {
+            "start": 63.72,
+            "end": 65.12,
+            "text": " Or is there any other permutation?"
+        },
+        {
+            "start": 65.12,
+            "end": 68.16,
+            "text": " As A, B can be a permutation."
+        },
+        {
+            "start": 68.16,
+            "end": 71.92,
+            "text": " We have already studied permutation in our case."
+        },
+        {
+            "start": 71.92,
+            "end": 76.88,
+            "text": " Permutations are basically arrangements and different orders of the same characters."
+        },
+        {
+            "start": 76.88,
+            "end": 79.4,
+            "text": " For example, we have a string A, B, C."
+        },
+        {
+            "start": 79.4,
+            "end": 86.52000000000001,
+            "text": " So this will have a permutation, A, B, C, A, C, A, C, A, B and C, B."
+        },
+        {
+            "start": 86.52000000000001,
+            "end": 90.16000000000001,
+            "text": " All these are the same string permutations and arrangements."
+        },
+        {
+            "start": 90.16000000000001,
+            "end": 95.96000000000001,
+            "text": " So we have to check different permutations that we don't exist in S2 string."
+        },
+        {
+            "start": 95.96000000000001,
+            "end": 99.16000000000001,
+            "text": " For example, for this particular string A, B."
+        },
+        {
+            "start": 99.16000000000001,
+            "end": 102.84,
+            "text": " If we search for S2, we exist in B, A."
+        },
+        {
+            "start": 102.84,
+            "end": 104.92,
+            "text": " So in this case, we will turn the true."
+        },
+        {
+            "start": 104.92,
+            "end": 109.16000000000001,
+            "text": " If there is A, B and string, then there is no permutation in here."
+        },
+        {
+            "start": 109.24,
+            "end": 111.92,
+            "text": " So we don't do that where A and B are together."
+        },
+        {
+            "start": 111.92,
+            "end": 115.75999999999999,
+            "text": " So in that case, we will return false value here."
+        },
+        {
+            "start": 115.75999999999999,
+            "end": 118.75999999999999,
+            "text": " So we have to check that the string of S1, S1,"
+        },
+        {
+            "start": 118.75999999999999,
+            "end": 121.8,
+            "text": " does not exist in any permutation."
+        },
+        {
+            "start": 121.8,
+            "end": 128.4,
+            "text": " Now when we have to search for some particular character in some other string,"
+        },
+        {
+            "start": 128.4,
+            "end": 135.24,
+            "text": " then generally what we can do is basically see what our first string has in it."
+        },
+        {
+            "start": 135.32000000000002,
+            "end": 137.20000000000002,
+            "text": " Because we need to take any permutation."
+        },
+        {
+            "start": 137.20000000000002,
+            "end": 139.52,
+            "text": " For example, we have taken an example from ABC."
+        },
+        {
+            "start": 139.52,
+            "end": 143.48000000000002,
+            "text": " We have taken CAB, we have taken B, C, and B, C, and so on."
+        },
+        {
+            "start": 143.48000000000002,
+            "end": 150.44,
+            "text": " So we can say that all the strings in these numbers of characters and characters are the same."
+        },
+        {
+            "start": 150.44,
+            "end": 155.28,
+            "text": " In this string, there is one and there is one and there is one and there are three characters in it."
+        },
+        {
+            "start": 155.28,
+            "end": 159.96,
+            "text": " In this string, there is one and there is one and there are three characters in these numbers."
+        },
+        {
+            "start": 159.96,
+            "end": 162.64000000000001,
+            "text": " So whenever there are permutations in these strings,"
+        },
+        {
+            "start": 162.72,
+            "end": 165.72,
+            "text": " permutations under the count of characters,"
+        },
+        {
+            "start": 165.72,
+            "end": 169.07999999999998,
+            "text": " that is, the number of characters,"
+        },
+        {
+            "start": 169.07999999999998,
+            "end": 172.6,
+            "text": " plus how many times they exist in the characters,"
+        },
+        {
+            "start": 172.6,
+            "end": 177.07999999999998,
+            "text": " the more appropriate word would be the frequency of characters."
+        },
+        {
+            "start": 177.07999999999998,
+            "end": 183.56,
+            "text": " So basically we have to check that if we are able to search AB,"
+        },
+        {
+            "start": 183.56,
+            "end": 187.32,
+            "text": " then what is the length in this string?"
+        },
+        {
+            "start": 187.32,
+            "end": 189.04,
+            "text": " Because the number of characters is the same."
+        },
+        {
+            "start": 189.28,
+            "end": 193.72,
+            "text": " In this string, there are two characters in which AB is the same."
+        },
+        {
+            "start": 193.72,
+            "end": 199.23999999999998,
+            "text": " So these two characters, plus the frequency of characters in these characters are the same."
+        },
+        {
+            "start": 199.23999999999998,
+            "end": 204.0,
+            "text": " If there is one and there is one and there is one and there is one and there is one."
+        },
+        {
+            "start": 204.0,
+            "end": 208.2,
+            "text": " We have to search for a window in S2."
+        },
+        {
+            "start": 208.2,
+            "end": 210.84,
+            "text": " So first step will be this."
+        },
+        {
+            "start": 210.84,
+            "end": 218.28,
+            "text": " First step would be that we have to store that which characters are the characters in S1 and how many characters are there."
+        },
+        {
+            "start": 218.52,
+            "end": 226.32,
+            "text": " So basically we are going to store the frequency of characters in S1."
+        },
+        {
+            "start": 226.32,
+            "end": 228.52,
+            "text": " We will store them from this."
+        },
+        {
+            "start": 228.52,
+            "end": 232.68,
+            "text": " Now what is the way to store the frequency of characters in any string?"
+        },
+        {
+            "start": 232.68,
+            "end": 236.72,
+            "text": " Generally, we are going to discuss a variation in this."
+        },
+        {
+            "start": 236.72,
+            "end": 238.32,
+            "text": " The question we have asked is,"
+        },
+        {
+            "start": 238.32,
+            "end": 241.16,
+            "text": " in the end of this question, there is an important constraint."
+        },
+        {
+            "start": 241.16,
+            "end": 245.92000000000002,
+            "text": " And the constraint is that S1 and S2 consist of lower case English letters."
+        },
+        {
+            "start": 245.92,
+            "end": 249.07999999999998,
+            "text": " The question we have asked is very easy."
+        },
+        {
+            "start": 249.07999999999998,
+            "end": 250.32,
+            "text": " How will it be easy?"
+        },
+        {
+            "start": 250.32,
+            "end": 253.51999999999998,
+            "text": " Basically, we know that whatever string we have will be given."
+        },
+        {
+            "start": 253.51999999999998,
+            "end": 257.68,
+            "text": " In them, we will always carry small AC and small Z in the middle of the character."
+        },
+        {
+            "start": 257.68,
+            "end": 260.64,
+            "text": " And this makes the frequency counting very easy."
+        },
+        {
+            "start": 260.64,
+            "end": 267.2,
+            "text": " Now we already know that if my string exists only 26 characters."
+        },
+        {
+            "start": 267.2,
+            "end": 268.15999999999997,
+            "text": " So what do I have to do?"
+        },
+        {
+            "start": 268.15999999999997,
+            "end": 271.4,
+            "text": " I have to make a frequency area, which is size 2600."
+        },
+        {
+            "start": 271.44,
+            "end": 273.64,
+            "text": " And whatever letter is coming from this to this."
+        },
+        {
+            "start": 273.64,
+            "end": 276.28,
+            "text": " So we have to do frequency plus plus."
+        },
+        {
+            "start": 276.28,
+            "end": 279.52,
+            "text": " Suppose I had AAB in S1."
+        },
+        {
+            "start": 279.52,
+            "end": 283.35999999999996,
+            "text": " So I would store A's frequency 2, B's frequency 1,"
+        },
+        {
+            "start": 283.35999999999996,
+            "end": 286.12,
+            "text": " so whenever the constraint is constrained,"
+        },
+        {
+            "start": 286.12,
+            "end": 288.23999999999995,
+            "text": " the only difference between the lower case English characters."
+        },
+        {
+            "start": 288.23999999999995,
+            "end": 289.23999999999995,
+            "text": " This is the second point."
+        },
+        {
+            "start": 289.23999999999995,
+            "end": 290.88,
+            "text": " The only difference between the upper case English characters."
+        },
+        {
+            "start": 290.88,
+            "end": 292.84,
+            "text": " So our question is very easy."
+        },
+        {
+            "start": 292.84,
+            "end": 296.96,
+            "text": " Because we can use a simple integer area to store the frequency."
+        },
+        {
+            "start": 296.96,
+            "end": 300.79999999999995,
+            "text": " But the variation is that if we go into this question,"
+        },
+        {
+            "start": 300.8,
+            "end": 305.68,
+            "text": " the lower case English characters can exist on the upper case."
+        },
+        {
+            "start": 305.68,
+            "end": 309.2,
+            "text": " And we can also exist special characters."
+        },
+        {
+            "start": 309.2,
+            "end": 310.88,
+            "text": " Or digits can exist."
+        },
+        {
+            "start": 310.88,
+            "end": 314.2,
+            "text": " In that case, we don't know exactly how many special characters are there."
+        },
+        {
+            "start": 314.2,
+            "end": 317.8,
+            "text": " How many can all the alpha numeric combinations come."
+        },
+        {
+            "start": 317.8,
+            "end": 321.56,
+            "text": " In that case, instead of an integer frequency area like this."
+        },
+        {
+            "start": 321.56,
+            "end": 328.04,
+            "text": " If we have this question, then we can use an unordered map in that case."
+        },
+        {
+            "start": 328.04,
+            "end": 329.56,
+            "text": " To track the count."
+        },
+        {
+            "start": 329.56,
+            "end": 335.84,
+            "text": " So we create an unordered map, which we can store for each character."
+        },
+        {
+            "start": 335.84,
+            "end": 339.2,
+            "text": " So in the same question, we will do an integer area."
+        },
+        {
+            "start": 339.2,
+            "end": 341.44,
+            "text": " But I am telling you the variation for the future."
+        },
+        {
+            "start": 341.44,
+            "end": 344.6,
+            "text": " If we have all these different characters,"
+        },
+        {
+            "start": 344.6,
+            "end": 348.2,
+            "text": " instead of an integer area, we are going to use an unordered map."
+        },
+        {
+            "start": 348.2,
+            "end": 349.56,
+            "text": " So this is an optimization."
+        },
+        {
+            "start": 349.56,
+            "end": 351.72,
+            "text": " So basically, we are not discussing all the questions."
+        },
+        {
+            "start": 351.72,
+            "end": 355.44,
+            "text": " We are discussing the concept of the constraint on the basis of the question."
+        },
+        {
+            "start": 355.44,
+            "end": 357.36,
+            "text": " We have to change our solution."
+        },
+        {
+            "start": 357.36,
+            "end": 361.72,
+            "text": " So we will discuss this solution or variation again and again."
+        },
+        {
+            "start": 361.72,
+            "end": 364.6,
+            "text": " So now, we will have 26-seq characters."
+        },
+        {
+            "start": 364.6,
+            "end": 366.2,
+            "text": " We will track them in frequency."
+        },
+        {
+            "start": 366.2,
+            "end": 368.72,
+            "text": " So why not make an integer area?"
+        },
+        {
+            "start": 368.72,
+            "end": 371.68,
+            "text": " Let's call it Int called Frequency."
+        },
+        {
+            "start": 371.68,
+            "end": 376.92,
+            "text": " The size of the constraint is 26 and we will initialize all the zero values."
+        },
+        {
+            "start": 376.92,
+            "end": 380.68,
+            "text": " Internally, our frequency area will show something like this."
+        },
+        {
+            "start": 380.68,
+            "end": 385.88,
+            "text": " In which we will store 1st index in A, B key frequency in 1st index."
+        },
+        {
+            "start": 385.88,
+            "end": 388.96,
+            "text": " C key frequency in 2nd index in D key 3rd index."
+        },
+        {
+            "start": 388.96,
+            "end": 393.2,
+            "text": " And in this way, in the last, our index number 25 will be the same as the character"
+        },
+        {
+            "start": 393.2,
+            "end": 395.12,
+            "text": " which will store the Z key frequency."
+        },
+        {
+            "start": 395.12,
+            "end": 398.92,
+            "text": " So in this way, internally, we created an area in memory."
+        },
+        {
+            "start": 398.92,
+            "end": 401.08,
+            "text": " Now, we will store all the characters' frequency."
+        },
+        {
+            "start": 401.08,
+            "end": 402.08,
+            "text": " So we don't have to do anything."
+        },
+        {
+            "start": 402.08,
+            "end": 403.96,
+            "text": " We have to run a loop on S1."
+        },
+        {
+            "start": 403.96,
+            "end": 407.32,
+            "text": " And as soon as the character A is created,"
+        },
+        {
+            "start": 407.32,
+            "end": 410.0,
+            "text": " we will do our frequency area in the index in the same way."
+        },
+        {
+            "start": 410.0,
+            "end": 412.32,
+            "text": " We will do the frequency and store the frequency."
+        },
+        {
+            "start": 412.32,
+            "end": 414.2,
+            "text": " Now, how to access the index?"
+        },
+        {
+            "start": 414.24,
+            "end": 418.8,
+            "text": " I know that my character A is index 0, B is index 1, C is index 2."
+        },
+        {
+            "start": 418.8,
+            "end": 422.84,
+            "text": " So whatever I have, the character S1 of index I will do."
+        },
+        {
+            "start": 422.84,
+            "end": 426.71999999999997,
+            "text": " Can I say that if I minus the character A?"
+        },
+        {
+            "start": 426.71999999999997,
+            "end": 427.92,
+            "text": " So what is the character?"
+        },
+        {
+            "start": 427.92,
+            "end": 429.56,
+            "text": " This is a character value."
+        },
+        {
+            "start": 429.56,
+            "end": 431.28,
+            "text": " This is also a character value."
+        },
+        {
+            "start": 431.28,
+            "end": 433.24,
+            "text": " But if the character is minused by the character,"
+        },
+        {
+            "start": 433.24,
+            "end": 437.08,
+            "text": " internally, in memory, these are the aspects of the Asuka values."
+        },
+        {
+            "start": 437.08,
+            "end": 441.68,
+            "text": " If our character A is A, then A and A are the same as the Asuka values."
+        },
+        {
+            "start": 441.68,
+            "end": 443.44,
+            "text": " So both the results will be equal."
+        },
+        {
+            "start": 443.48,
+            "end": 448.68,
+            "text": " The Asuka value is equal to 97, this is equal to 98, 99."
+        },
+        {
+            "start": 448.68,
+            "end": 451.48,
+            "text": " So if 97 is 97, then it will be zero."
+        },
+        {
+            "start": 451.48,
+            "end": 454.04,
+            "text": " If 97 is 97, then it will be zero."
+        },
+        {
+            "start": 454.04,
+            "end": 456.72,
+            "text": " If 97 is 97, then it will be zero."
+        },
+        {
+            "start": 456.72,
+            "end": 463.68,
+            "text": " So if we do a small letter A, then all the index values will be converted into the same."
+        },
+        {
+            "start": 463.68,
+            "end": 469.28,
+            "text": " So the frequency area will be indexed in the area in which we will take out our particular area index."
+        },
+        {
+            "start": 469.28,
+            "end": 472.12,
+            "text": " And we will go there and do the frequency plus plus plus."
+        },
+        {
+            "start": 472.12,
+            "end": 476.28000000000003,
+            "text": " So we have to do a loop to make the inside of the frequency area."
+        },
+        {
+            "start": 476.28000000000003,
+            "end": 477.96,
+            "text": " Now this first step is done."
+        },
+        {
+            "start": 477.96,
+            "end": 482.4,
+            "text": " And after this first step, all the characters of S1 will be frequency."
+        },
+        {
+            "start": 482.4,
+            "end": 483.44,
+            "text": " How will the frequency come?"
+        },
+        {
+            "start": 483.44,
+            "end": 485.8,
+            "text": " Once A comes, then here frequency will be converted."
+        },
+        {
+            "start": 485.8,
+            "end": 488.36,
+            "text": " Once B comes, then here frequency will be converted."
+        },
+        {
+            "start": 488.36,
+            "end": 489.6,
+            "text": " So we have done the first step."
+        },
+        {
+            "start": 489.6,
+            "end": 493.44,
+            "text": " So the characters in S1, we have stored their frequency."
+        },
+        {
+            "start": 493.44,
+            "end": 498.76,
+            "text": " Now we have to search the same character with this frequency."
+        },
+        {
+            "start": 498.8,
+            "end": 501.59999999999997,
+            "text": " So now we have the second step."
+        },
+        {
+            "start": 501.59999999999997,
+            "end": 503.56,
+            "text": " Which is the most important step?"
+        },
+        {
+            "start": 503.56,
+            "end": 512.84,
+            "text": " Basically search S1 or more appropriately, S1 permutation in S2."
+        },
+        {
+            "start": 512.84,
+            "end": 514.88,
+            "text": " And to search for that, what we will do?"
+        },
+        {
+            "start": 514.88,
+            "end": 518.52,
+            "text": " We will use a window-based approach."
+        },
+        {
+            "start": 518.52,
+            "end": 522.8,
+            "text": " Basically, we know that if A, B, exists in S2,"
+        },
+        {
+            "start": 522.8,
+            "end": 524.4399999999999,
+            "text": " then how many windows will be there?"
+        },
+        {
+            "start": 524.4399999999999,
+            "end": 527.72,
+            "text": " What is the size of the substring, which can exist in A, B?"
+        },
+        {
+            "start": 527.72,
+            "end": 529.28,
+            "text": " That is the size of the substring."
+        },
+        {
+            "start": 529.28,
+            "end": 534.1600000000001,
+            "text": " If A exists, then it will exist within two sides of the window."
+        },
+        {
+            "start": 534.1600000000001,
+            "end": 538.72,
+            "text": " Or let's suppose that A, B, is in A, B, C, D."
+        },
+        {
+            "start": 538.72,
+            "end": 542.1600000000001,
+            "text": " So within this string, we look at the size of four windows."
+        },
+        {
+            "start": 542.1600000000001,
+            "end": 544.72,
+            "text": " We first check what A, B, C, D exist here."
+        },
+        {
+            "start": 544.72,
+            "end": 547.0,
+            "text": " Then check what A, B, C, D exist here."
+        },
+        {
+            "start": 547.0,
+            "end": 549.5600000000001,
+            "text": " Then check what A, B, C, D exist here."
+        },
+        {
+            "start": 549.5600000000001,
+            "end": 552.48,
+            "text": " So basically we will use the window-based searching."
+        },
+        {
+            "start": 552.52,
+            "end": 559.6,
+            "text": " So this question that we will approach, that is very similar to a sliding window-based approach,"
+        },
+        {
+            "start": 559.6,
+            "end": 563.4,
+            "text": " which we will try to find the answer by sliding the window."
+        },
+        {
+            "start": 563.4,
+            "end": 566.5600000000001,
+            "text": " Exactly what time we meet, let's see it once."
+        },
+        {
+            "start": 566.5600000000001,
+            "end": 571.6800000000001,
+            "text": " Let's suppose we have a string called EIDBA triple O."
+        },
+        {
+            "start": 571.6800000000001,
+            "end": 577.64,
+            "text": " We know that we have to find A, so to find A, first we will take a window and start with two characters."
+        },
+        {
+            "start": 577.68,
+            "end": 580.36,
+            "text": " Let's see what A exists here."
+        },
+        {
+            "start": 580.36,
+            "end": 582.6,
+            "text": " How will A exist here?"
+        },
+        {
+            "start": 582.6,
+            "end": 586.88,
+            "text": " The characters of this window are the same, they are one more window frequency."
+        },
+        {
+            "start": 586.88,
+            "end": 590.48,
+            "text": " We will make another array, let's paste it."
+        },
+        {
+            "start": 590.48,
+            "end": 594.6,
+            "text": " We will make another array, this is our original frequency array."
+        },
+        {
+            "start": 594.6,
+            "end": 598.3199999999999,
+            "text": " And this will be our window frequency array."
+        },
+        {
+            "start": 598.3199999999999,
+            "end": 602.68,
+            "text": " Here the original S1 frequency is the window."
+        },
+        {
+            "start": 602.68,
+            "end": 608.3599999999999,
+            "text": " We have A and B, we have E, and I exist."
+        },
+        {
+            "start": 608.3599999999999,
+            "end": 612.52,
+            "text": " We will check the things we are searching for and we have a window."
+        },
+        {
+            "start": 612.52,
+            "end": 614.76,
+            "text": " What are the frequencies of both the same?"
+        },
+        {
+            "start": 614.76,
+            "end": 620.16,
+            "text": " If both the frequencies are matching, the characters of both the characters are matching."
+        },
+        {
+            "start": 620.16,
+            "end": 622.28,
+            "text": " So we have found the S1 and S2."
+        },
+        {
+            "start": 622.28,
+            "end": 626.4399999999999,
+            "text": " But if this is not the case, then we will go ahead and search for it."
+        },
+        {
+            "start": 626.4399999999999,
+            "end": 630.3599999999999,
+            "text": " So first of all, we will compare the characters here with this window."
+        },
+        {
+            "start": 630.36,
+            "end": 634.88,
+            "text": " We do not get the characters, we will update the window to the next two characters."
+        },
+        {
+            "start": 634.88,
+            "end": 637.48,
+            "text": " Then we will match this window with this window."
+        },
+        {
+            "start": 637.48,
+            "end": 640.72,
+            "text": " This would not have been matched, then we will match the two more characters."
+        },
+        {
+            "start": 640.72,
+            "end": 643.28,
+            "text": " Then we will match the window with this window."
+        },
+        {
+            "start": 643.28,
+            "end": 648.84,
+            "text": " We will not match this either, we will go ahead and match the other two."
+        },
+        {
+            "start": 648.84,
+            "end": 650.72,
+            "text": " This time we will match the frequency of the characters."
+        },
+        {
+            "start": 650.72,
+            "end": 654.6800000000001,
+            "text": " This is the A, and again B is the same here."
+        },
+        {
+            "start": 654.6800000000001,
+            "end": 659.48,
+            "text": " If we come to B, then we will join the frequency here."
+        },
+        {
+            "start": 659.48,
+            "end": 662.28,
+            "text": " اور اس 케이스 میں ہمارے جو ارежنال فیکنسی ایری ہے"
+        },
+        {
+            "start": 662.28,
+            "end": 664.34,
+            "text": " اور ہمارے جو وندو فیکنسی ایری ہے"
+        },
+        {
+            "start": 664.34,
+            "end": 666.62,
+            "text": " تووں کی فیکنسی یعنی کاریکٹس کا"
+        },
+        {
+            "start": 666.62,
+            "end": 668.12,
+            "text": " Countی here per matcho newalai"
+        },
+        {
+            "start": 668.12,
+            "end": 670.08,
+            "text": " اس کا مطلب ہمیں اپنے S1"
+        },
+        {
+            "start": 670.08,
+            "end": 671.36,
+            "text": " کا جو Permutation he"
+        },
+        {
+            "start": 671.36,
+            "end": 673.08,
+            "text": " وہ یہاں پر مل چکا ہے"
+        },
+        {
+            "start": 673.08,
+            "end": 674.78,
+            "text": " In this B.A value window"
+        },
+        {
+            "start": 674.78,
+            "end": 677.5600000000001,
+            "text": " یہی سے ہم ریٹان کرنے والے اپنی True value"
+        },
+        {
+            "start": 677.56,
+            "end": 680.66,
+            "text": " تو اووراول اگر سمرایس کر لے دیہ اپنی اپنی اپنی اپروچ ہو"
+        },
+        {
+            "start": 680.66,
+            "end": 682.2399999999999,
+            "text": " فوراستب کے اندر"
+        },
+        {
+            "start": 682.2399999999999,
+            "end": 684.02,
+            "text": " بیسیگلی ہم اپنے S1 کے لئے"
+        },
+        {
+            "start": 684.02,
+            "end": 686.5,
+            "text": " اس کی فیکنسی کو stour کریں گے"
+        },
+        {
+            "start": 686.5,
+            "end": 687.5799999999999,
+            "text": " سیکنستب کے اندر"
+        },
+        {
+            "start": 687.5799999999999,
+            "end": 689.0799999999999,
+            "text": " ہم اپنی S2 کے اندر"
+        },
+        {
+            "start": 689.0799999999999,
+            "end": 691.14,
+            "text": " S1 size ki"
+        },
+        {
+            "start": 691.14,
+            "end": 694.9399999999999,
+            "text": " یعنی S1 dot length ke size ki"
+        },
+        {
+            "start": 694.9399999999999,
+            "end": 696.5799999999999,
+            "text": " windows کو"
+        },
+        {
+            "start": 696.5799999999999,
+            "end": 698.1199999999999,
+            "text": " بار با چیک کریں گے"
+        },
+        {
+            "start": 698.1199999999999,
+            "end": 700.3599999999999,
+            "text": " اور ان windows ki jo jo frequency"
+        },
+        {
+            "start": 700.3599999999999,
+            "end": 700.8399999999999,
+            "text": " ہو گئے"
+        },
+        {
+            "start": 700.8399999999999,
+            "end": 701.9599999999999,
+            "text": " یعنی اسے window frequency"
+        },
+        {
+            "start": 701.9599999999999,
+            "end": 703.06,
+            "text": " gaidethen"
+        },
+        {
+            "start": 703.06,
+            "end": 704.14,
+            "text": " hin window frequency"
+        },
+        {
+            "start": 704.14,
+            "end": 704.7399999999999,
+            "text": " اس کو ماج کریں گے"
+        },
+        {
+            "start": 704.7399999999999,
+            "end": 706.14,
+            "text": " ارежنال frequency کے ساتھ"
+        },
+        {
+            "start": 706.14,
+            "end": 711.14,
+            "text": " Agar 2,Mathu,Jatis,Taktu,The,Key,Hameya,Pomitation,Bahee,Milkya,Mahee,San,Turu,Dankar,Dakar"
+        },
+        {
+            "start": 711.14,
+            "end": 716.14,
+            "text": " Key,Hameya,Pomitation,Bahee,San,Turu,Dakar,Dakar,Dakar,Dakar,Dakar"
+        },
+        {
+            "start": 741.14,
+            "end": 743.14,
+            "text": " Key,Hameya,Pomitation,Bahee,San,Turu,Dakar"
+        },
+        {
+            "start": 771.14,
+            "end": 773.14,
+            "text": " Key,Hameya,Pomitation,Bahee,San,Turu,Dakar"
+        },
+        {
+            "start": 801.14,
+            "end": 805.14,
+            "text": " Key,Hameya,Pomitation,Bahee,San"
+        },
+        {
+            "start": 861.14,
+            "end": 864.02,
+            "text": " ہماری لی جو ہمارے window size ھونے والے جس کو میسوچ کرنا"
+        },
+        {
+            "start": 864.02,
+            "end": 865.76,
+            "text": " وہ ہے S1 کا ہی size"
+        },
+        {
+            "start": 865.76,
+            "end": 868.1,
+            "text": " تو یہاں پر لکھلے تھے ہیں S1."
+        },
+        {
+            "start": 868.1,
+            "end": 869.96,
+            "text": " LEMTHEK تریکے سے"
+        },
+        {
+            "start": 869.96,
+            "end": 871.96,
+            "text": " اب ہم second loop چلایں گے"
+        },
+        {
+            "start": 871.96,
+            "end": 874.8,
+            "text": " and یہ ہمارے جو loopتے یہ S2 پر چھلے گا"
+        },
+        {
+            "start": 874.8,
+            "end": 876.4399999999999,
+            "text": " S2.LEMT تک"
+        },
+        {
+            "start": 876.4399999999999,
+            "end": 878.1999999999999,
+            "text": " ہر بھارا ایک کو کرگیں گے plus plus"
+        },
+        {
+            "start": 878.1999999999999,
+            "end": 881.6999999999999,
+            "text": " and اسے ہم اپنے window size ھکیو پر search کر کے کرتے چلایں گے"
+        },
+        {
+            "start": 881.6999999999999,
+            "end": 883.4,
+            "text": " ہم ایک vrbl بنالے ہیں"
+        },
+        {
+            "start": 883.4,
+            "end": 885.0,
+            "text": " let us call it window index"
+        },
+        {
+            "start": 885.0,
+            "end": 887.5,
+            "text": " window index کو ہم امیشہ zero سے initialize کریں گے"
+        },
+        {
+            "start": 887.8,
+            "end": 890.56,
+            "text": " and a کو جائے گا ہمارا ارجنل index جاں پر ابھی ہم"
+        },
+        {
+            "start": 890.56,
+            "end": 893.68,
+            "text": " τرابل کریں اسے ہم اینیشہ لائیس کر دیں گے with value i"
+        },
+        {
+            "start": 893.68,
+            "end": 896.2,
+            "text": " تو ہم ایک زاکلی کیا کرنے والے کود کے انتر"
+        },
+        {
+            "start": 896.2,
+            "end": 898.88,
+            "text": " let us suppose this is the current window"
+        },
+        {
+            "start": 898.88,
+            "end": 900.64,
+            "text": " اس کارنٹ window کے انتر"
+        },
+        {
+            "start": 900.64,
+            "end": 902.32,
+            "text": " یہ مجھ پتے ہیں یہ میرے window"
+        },
+        {
+            "start": 902.32,
+            "end": 903.96,
+            "text": " kindex zero نے والے یہ میرے window"
+        },
+        {
+            "start": 903.96,
+            "end": 905.12,
+            "text": " index one نے والے"
+        },
+        {
+            "start": 905.12,
+            "end": 906.36,
+            "text": " یہ صرف میری window ہے"
+        },
+        {
+            "start": 906.36,
+            "end": 909.0,
+            "text": " جس کے انتر I have index zero and index one"
+        },
+        {
+            "start": 909.0,
+            "end": 910.96,
+            "text": " تم اچھے سب سے پہلی کنتیشن جو لگانی ہے"
+        },
+        {
+            "start": 910.96,
+            "end": 913.0,
+            "text": " وہ یہ ہی ہوئی کہ کیا میرے جو window"
+        },
+        {
+            "start": 913.0,
+            "end": 915.88,
+            "text": " کا index hai is this less than my window size"
+        },
+        {
+            "start": 915.88,
+            "end": 918.36,
+            "text": " کیا ہم نہیں چاہتے ہیں کہ ہم window size"
+        },
+        {
+            "start": 918.36,
+            "end": 919.96,
+            "text": " سے ایک سیٹ کریں اگر میری window"
+        },
+        {
+            "start": 919.96,
+            "end": 921.0,
+            "text": " کا size two کے ایک کل ہے"
+        },
+        {
+            "start": 921.0,
+            "end": 922.8,
+            "text": " تم اچھے دو ہی characters کو ایک ساتھ"
+        },
+        {
+            "start": 922.8,
+            "end": 924.4,
+            "text": " چیک کرنا دو سے زادہ characters"
+        },
+        {
+            "start": 924.4,
+            "end": 925.16,
+            "text": " کو چیک نہیں کرنا"
+        },
+        {
+            "start": 925.16,
+            "end": 926.78,
+            "text": " تو ہم ایک while loop"
+        },
+        {
+            "start": 926.78,
+            "end": 927.64,
+            "text": " چلائیں گے internally"
+        },
+        {
+            "start": 927.64,
+            "end": 929.88,
+            "text": " جو چیک کرے گا if my window index"
+        },
+        {
+            "start": 929.88,
+            "end": 934.0,
+            "text": " is less than my window size"
+        },
+        {
+            "start": 934.0,
+            "end": 935.96,
+            "text": " سب سے پہلی تو یہ کنتیشن"
+        },
+        {
+            "start": 935.96,
+            "end": 936.7,
+            "text": " ہمیں چیک کرنی ہے"
+        },
+        {
+            "start": 936.7,
+            "end": 939.6,
+            "text": " دوسرا یہ تو ہمیں window"
+        },
+        {
+            "start": 939.6,
+            "end": 940.42,
+            "text": " kaintex لییا"
+        },
+        {
+            "start": 940.42,
+            "end": 942.42,
+            "text": " مطلب کتنے کارک تو اس کو ہمیں window"
+        },
+        {
+            "start": 942.42,
+            "end": 943.42,
+            "text": " کن در کامن کریں گے"
+        },
+        {
+            "start": 943.42,
+            "end": 944.4399999999999,
+            "text": " لیکن original"
+        },
+        {
+            "start": 944.4399999999999,
+            "end": 945.04,
+            "text": " جو index hai"
+        },
+        {
+            "start": 945.04,
+            "end": 946.04,
+            "text": " وہ تو کچھ ہوری ہے"
+        },
+        {
+            "start": 946.04,
+            "end": 947.1999999999999,
+            "text": " original index"
+        },
+        {
+            "start": 947.1999999999999,
+            "end": 948.76,
+            "text": " کو ہم IDX"
+        },
+        {
+            "start": 948.76,
+            "end": 949.04,
+            "text": " سے"
+        },
+        {
+            "start": 949.04,
+            "end": 950.04,
+            "text": " دیناٹ کریں"
+        },
+        {
+            "start": 950.04,
+            "end": 950.78,
+            "text": " تو یہ index"
+        },
+        {
+            "start": 950.78,
+            "end": 951.52,
+            "text": " zero جائے گا میری"
+        },
+        {
+            "start": 951.52,
+            "end": 951.74,
+            "text": " string"
+        },
+        {
+            "start": 951.74,
+            "end": 952.1999999999999,
+            "text": " یہ one"
+        },
+        {
+            "start": 952.1999999999999,
+            "end": 953.3,
+            "text": " جائے گا تو IDX"
+        },
+        {
+            "start": 953.3,
+            "end": 953.74,
+            "text": " کی value"
+        },
+        {
+            "start": 953.74,
+            "end": 954.24,
+            "text": " ob2"
+        },
+        {
+            "start": 954.24,
+            "end": 955.2199999999999,
+            "text": " پھر IDX"
+        },
+        {
+            "start": 955.2199999999999,
+            "end": 955.9,
+            "text": " کی value 3"
+        },
+        {
+            "start": 955.9,
+            "end": 956.3,
+            "text": " ہوگی"
+        },
+        {
+            "start": 956.3,
+            "end": 957.0,
+            "text": " پھر 4"
+        },
+        {
+            "start": 957.0,
+            "end": 957.76,
+            "text": " پھر 5"
+        },
+        {
+            "start": 957.76,
+            "end": 958.76,
+            "text": " پھر 5"
+        },
+        {
+            "start": 958.76,
+            "end": 959.0799999999999,
+            "text": " دی رہے"
+        },
+        {
+            "start": 959.0799999999999,
+            "end": 959.28,
+            "text": " دی رہے"
+        },
+        {
+            "start": 959.28,
+            "end": 959.5999999999999,
+            "text": " دی رہے"
+        },
+        {
+            "start": 959.5999999999999,
+            "end": 960.28,
+            "text": " ہو سکتا ہے"
+        },
+        {
+            "start": 960.28,
+            "end": 961.36,
+            "text": " کی میرے window size"
+        },
+        {
+            "start": 961.36,
+            "end": 961.9599999999999,
+            "text": " اگر بڑا ہے"
+        },
+        {
+            "start": 961.9599999999999,
+            "end": 963.12,
+            "text": " لیکن پھوز میرے window size"
+        },
+        {
+            "start": 963.12,
+            "end": 963.76,
+            "text": " 5K"
+        },
+        {
+            "start": 963.76,
+            "end": 965.14,
+            "text": " اور میں یہاں سے اگر characters"
+        },
+        {
+            "start": 965.14,
+            "end": 965.56,
+            "text": " کو count"
+        },
+        {
+            "start": 965.56,
+            "end": 966.06,
+            "text": " کرنا start"
+        },
+        {
+            "start": 966.06,
+            "end": 966.08,
+            "text": " کرنا start"
+        },
+        {
+            "start": 966.08,
+            "end": 966.48,
+            "text": " کرنا up"
+        },
+        {
+            "start": 966.48,
+            "end": 966.98,
+            "text": " in window"
+        },
+        {
+            "start": 966.98,
+            "end": 968.14,
+            "text": " تب تو میرا IDX"
+        },
+        {
+            "start": 968.14,
+            "end": 968.88,
+            "text": " اگر ہم 5"
+        },
+        {
+            "start": 968.88,
+            "end": 969.46,
+            "text": " بار چلیں گے"
+        },
+        {
+            "start": 969.46,
+            "end": 969.9399999999999,
+            "text": " تو string"
+        },
+        {
+            "start": 969.9399999999999,
+            "end": 970.9399999999999,
+            "text": " سے بہار چلا جائے گا"
+        },
+        {
+            "start": 970.9399999999999,
+            "end": 971.62,
+            "text": " تو اس کے اس میں"
+        },
+        {
+            "start": 971.62,
+            "end": 972.4,
+            "text": " یہی بیچک کرنا ہے"
+        },
+        {
+            "start": 972.4,
+            "end": 972.54,
+            "text": " دیناٹ"
+        },
+        {
+            "start": 972.54,
+            "end": 973.38,
+            "text": " my index"
+        },
+        {
+            "start": 973.38,
+            "end": 974.26,
+            "text": " i.dx"
+        },
+        {
+            "start": 974.26,
+            "end": 975.38,
+            "text": " my string index"
+        },
+        {
+            "start": 975.38,
+            "end": 976.62,
+            "text": " should be less than"
+        },
+        {
+            "start": 976.62,
+            "end": 977.62,
+            "text": " s2."
+        },
+        {
+            "start": 977.62,
+            "end": 978.62,
+            "text": " ."
+        },
+        {
+            "start": 978.62,
+            "end": 979.62,
+            "text": " length"
+        },
+        {
+            "start": 979.62,
+            "end": 980.02,
+            "text": " اور جب"
+        },
+        {
+            "start": 980.02,
+            "end": 980.88,
+            "text": " تک ہماری window"
+        },
+        {
+            "start": 980.88,
+            "end": 981.38,
+            "text": " چلیں گے"
+        },
+        {
+            "start": 981.38,
+            "end": 981.8199999999999,
+            "text": " یہاں پہر ہم"
+        },
+        {
+            "start": 981.8199999999999,
+            "end": 982.14,
+            "text": " اپنے"
+        },
+        {
+            "start": 982.14,
+            "end": 983.22,
+            "text": " ایک single window"
+        },
+        {
+            "start": 983.22,
+            "end": 984.38,
+            "text": " کے او پٹرورس کریں"
+        },
+        {
+            "start": 984.38,
+            "end": 985.38,
+            "text": " جب تک ہماری window"
+        },
+        {
+            "start": 985.38,
+            "end": 986.02,
+            "text": " چلیں گے"
+        },
+        {
+            "start": 986.02,
+            "end": 986.86,
+            "text": " تب تک ہمیں"
+        },
+        {
+            "start": 986.86,
+            "end": 987.86,
+            "text": " اپنی window"
+        },
+        {
+            "start": 987.86,
+            "end": 988.3000000000001,
+            "text": " frequency"
+        },
+        {
+            "start": 988.3000000000001,
+            "end": 988.5600000000001,
+            "text": " store"
+        },
+        {
+            "start": 988.5600000000001,
+            "end": 989.5600000000001,
+            "text": " کرنا یہ"
+        },
+        {
+            "start": 989.5600000000001,
+            "end": 990.36,
+            "text": " window frequency"
+        },
+        {
+            "start": 990.36,
+            "end": 990.86,
+            "text": " ہم بلکولیسی"
+        },
+        {
+            "start": 990.86,
+            "end": 991.5600000000001,
+            "text": " تریقے سے"
+        },
+        {
+            "start": 991.5600000000001,
+            "end": 992.36,
+            "text": " ایک integer"
+        },
+        {
+            "start": 992.36,
+            "end": 992.8000000000001,
+            "text": " array"
+        },
+        {
+            "start": 992.8000000000001,
+            "end": 993.6,
+            "text": " کیاں"
+        },
+        {
+            "start": 993.6,
+            "end": 994.66,
+            "text": " the store"
+        },
+        {
+            "start": 994.66,
+            "end": 995.66,
+            "text": " کرنایں گے"
+        },
+        {
+            "start": 995.66,
+            "end": 996.66,
+            "text": " let us call it window frequency"
+        },
+        {
+            "start": 996.66,
+            "end": 997.66,
+            "text": " window frequency"
+        },
+        {
+            "start": 997.66,
+            "end": 998.0600000000001,
+            "text": " کیاں"
+        },
+        {
+            "start": 998.0600000000001,
+            "end": 998.16,
+            "text": " the"
+        },
+        {
+            "start": 998.16,
+            "end": 998.66,
+            "text": " my s2"
+        },
+        {
+            "start": 998.66,
+            "end": 999.16,
+            "text": " kea"
+        },
+        {
+            "start": 999.16,
+            "end": 999.66,
+            "text": " the"
+        },
+        {
+            "start": 999.66,
+            "end": 1000.16,
+            "text": " index"
+        },
+        {
+            "start": 1000.16,
+            "end": 1000.66,
+            "text": " co"
+        },
+        {
+            "start": 1000.66,
+            "end": 1001.36,
+            "text": " minus"
+        },
+        {
+            "start": 1001.36,
+            "end": 1001.66,
+            "text": " a"
+        },
+        {
+            "start": 1001.66,
+            "end": 1002.66,
+            "text": " co"
+        },
+        {
+            "start": 1002.66,
+            "end": 1003.16,
+            "text": " plus plus"
+        },
+        {
+            "start": 1003.16,
+            "end": 1004.16,
+            "text": " یہاں"
+        },
+        {
+            "start": 1004.16,
+            "end": 1004.66,
+            "text": " s2 kea index"
+        },
+        {
+            "start": 1004.66,
+            "end": 1005.16,
+            "text": " consa"
+        },
+        {
+            "start": 1005.16,
+            "end": 1005.66,
+            "text": " he"
+        },
+        {
+            "start": 1005.66,
+            "end": 1006.16,
+            "text": " to window"
+        },
+        {
+            "start": 1006.16,
+            "end": 1006.66,
+            "text": " k index"
+        },
+        {
+            "start": 1006.66,
+            "end": 1007.42,
+            "text": " chal"
+        },
+        {
+            "start": 1007.42,
+            "end": 1008.42,
+            "text": " rai"
+        },
+        {
+            "start": 1008.42,
+            "end": 1009.16,
+            "text": " string"
+        },
+        {
+            "start": 1009.16,
+            "end": 1010.16,
+            "text": " index"
+        },
+        {
+            "start": 1010.16,
+            "end": 1011.16,
+            "text": " with IDX"
+        },
+        {
+            "start": 1011.16,
+            "end": 1012.16,
+            "text": " value"
+        },
+        {
+            "start": 1012.16,
+            "end": 1013.66,
+            "text": " hb"
+        },
+        {
+            "start": 1013.66,
+            "end": 1014.66,
+            "text": " hb"
+        },
+        {
+            "start": 1014.66,
+            "end": 1015.66,
+            "text": " hb"
+        },
+        {
+            "start": 1015.66,
+            "end": 1016.66,
+            "text": " index"
+        },
+        {
+            "start": 1016.66,
+            "end": 1017.66,
+            "text": " karsak"
+        },
+        {
+            "start": 1017.66,
+            "end": 1018.66,
+            "text": " plus plus"
+        },
+        {
+            "start": 1018.66,
+            "end": 1019.66,
+            "text": " IDX"
+        },
+        {
+            "start": 1019.66,
+            "end": 1020.66,
+            "text": " plus plus"
+        },
+        {
+            "start": 1020.66,
+            "end": 1021.66,
+            "text": " a"
+        },
+        {
+            "start": 1021.66,
+            "end": 1022.66,
+            "text": " kwendo"
+        },
+        {
+            "start": 1022.66,
+            "end": 1023.66,
+            "text": " frequency"
+        },
+        {
+            "start": 1023.66,
+            "end": 1024.6599999999999,
+            "text": " kwendo"
+        },
+        {
+            "start": 1024.6599999999999,
+            "end": 1025.6599999999999,
+            "text": " frequency"
+        },
+        {
+            "start": 1025.6599999999999,
+            "end": 1026.6599999999999,
+            "text": " rai"
+        },
+        {
+            "start": 1026.6599999999999,
+            "end": 1027.6599999999999,
+            "text": " kwendo"
+        },
+        {
+            "start": 1027.6599999999999,
+            "end": 1028.6599999999999,
+            "text": " frequency"
+        },
+        {
+            "start": 1028.6599999999999,
+            "end": 1029.6599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1029.6599999999999,
+            "end": 1030.6599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1030.6599999999999,
+            "end": 1031.6599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1031.6599999999999,
+            "end": 1032.6599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1032.6599999999999,
+            "end": 1033.6599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1033.6599999999999,
+            "end": 1034.6599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1034.6599999999999,
+            "end": 1035.6599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1035.6599999999999,
+            "end": 1036.6599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1036.6599999999999,
+            "end": 1037.6599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1037.6599999999999,
+            "end": 1038.6599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1038.6599999999999,
+            "end": 1039.6599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1039.6599999999999,
+            "end": 1040.6599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1040.6599999999999,
+            "end": 1041.6599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1041.6599999999999,
+            "end": 1042.6599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1042.6599999999999,
+            "end": 1043.6599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1043.6599999999999,
+            "end": 1044.6599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1044.6599999999999,
+            "end": 1045.1599999999999,
+            "text": " hb"
+        },
+        {
+            "start": 1045.16,
+            "end": 1046.26,
+            "text": " t"
+        },
+        {
+            "start": 1046.26,
+            "end": 1049.0600000000002,
+            "text": " phx"
+        },
+        {
+            "start": 1049.0600000000002,
+            "end": 1050.0600000000002,
+            "text": " i"
+        },
+        {
+            "start": 1050.0600000000002,
+            "end": 1051.3600000000001,
+            "text": " x"
+        },
+        {
+            "start": 1051.3600000000001,
+            "end": 1054.8600000000001,
+            "text": " x"
+        },
+        {
+            "start": 1054.8600000000001,
+            "end": 1056.3600000000001,
+            "text": " rai"
+        },
+        {
+            "start": 1056.3600000000001,
+            "end": 1058.8600000000001,
+            "text": " x"
+        },
+        {
+            "start": 1058.8600000000001,
+            "end": 1059.76,
+            "text": " rai"
+        },
+        {
+            "start": 1059.76,
+            "end": 1060.8600000000001,
+            "text": " x"
+        },
+        {
+            "start": 1060.8600000000001,
+            "end": 1061.76,
+            "text": " rai"
+        },
+        {
+            "start": 1061.76,
+            "end": 1062.5400000000002,
+            "text": " x"
+        },
+        {
+            "start": 1062.5400000000002,
+            "end": 1063.76,
+            "text": " rai"
+        },
+        {
+            "start": 1063.76,
+            "end": 1064.3600000000001,
+            "text": " x"
+        },
+        {
+            "start": 1064.3600000000001,
+            "end": 1065.76,
+            "text": " rai"
+        },
+        {
+            "start": 1065.76,
+            "end": 1066.66,
+            "text": " x"
+        },
+        {
+            "start": 1066.66,
+            "end": 1068.16,
+            "text": " rai"
+        },
+        {
+            "start": 1068.16,
+            "end": 1069.74,
+            "text": " x"
+        },
+        {
+            "start": 1069.74,
+            "end": 1070.16,
+            "text": " x"
+        },
+        {
+            "start": 1070.16,
+            "end": 1071.16,
+            "text": " q"
+        },
+        {
+            "start": 1071.16,
+            "end": 1071.66,
+            "text": " f"
+        },
+        {
+            "start": 1071.66,
+            "end": 1072.66,
+            "text": " è"
+        },
+        {
+            "start": 1072.66,
+            "end": 1073.5600000000002,
+            "text": " t"
+        },
+        {
+            "start": 1073.5600000000002,
+            "end": 1074.16,
+            "text": " phx"
+        },
+        {
+            "start": 1074.16,
+            "end": 1074.3600000000001,
+            "text": " x"
+        },
+        {
+            "start": 1074.3600000000001,
+            "end": 1074.46,
+            "text": " rai"
+        },
+        {
+            "start": 1074.46,
+            "end": 1074.5600000000002,
+            "text": " x"
+        },
+        {
+            "start": 1074.5600000000002,
+            "end": 1075.0600000000002,
+            "text": " ho"
+        },
+        {
+            "start": 1075.06,
+            "end": 1078.54,
+            "text": " t frequency 2 and here per"
+        },
+        {
+            "start": 1078.54,
+            "end": 1081.34,
+            "text": " bussamik 26 size call loop run"
+        },
+        {
+            "start": 1081.34,
+            "end": 1083.54,
+            "text": " kanaayi less than 26 plus plus"
+        },
+        {
+            "start": 1083.54,
+            "end": 1086.94,
+            "text": " kabhi bhi agar aasa otai ki frequency 1 of i"
+        },
+        {
+            "start": 1086.94,
+            "end": 1089.34,
+            "text": " is not equal to frequency 2 of i."
+        },
+        {
+            "start": 1089.34,
+            "end": 1091.44,
+            "text": " to this case me to our windows"
+        },
+        {
+            "start": 1091.44,
+            "end": 1092.48,
+            "text": " ka mismap chal rai."
+        },
+        {
+            "start": 1092.48,
+            "end": 1094.26,
+            "text": " mismap chal neka madhag hai"
+        },
+        {
+            "start": 1094.26,
+            "end": 1095.1,
+            "text": " yeh here per"
+        },
+        {
+            "start": 1095.1,
+            "end": 1096.58,
+            "text": " they are not equal to yeh same"
+        },
+        {
+            "start": 1096.58,
+            "end": 1097.58,
+            "text": " return karding a"
+        },
+        {
+            "start": 1097.58,
+            "end": 1098.8799999999999,
+            "text": " apni false value"
+        },
+        {
+            "start": 1098.8799999999999,
+            "end": 1100.72,
+            "text": " return false"
+        },
+        {
+            "start": 1100.72,
+            "end": 1102.84,
+            "text": " aur agar puri ki puri values match"
+        },
+        {
+            "start": 1102.84,
+            "end": 1104.1799999999998,
+            "text": " okai to yeh same return karding a"
+        },
+        {
+            "start": 1104.18,
+            "end": 1105.18,
+            "text": " per bussamik 2 value"
+        },
+        {
+            "start": 1105.18,
+            "end": 1106.18,
+            "text": " yeh jo function hai"
+        },
+        {
+            "start": 1106.18,
+            "end": 1107.18,
+            "text": " even though this function"
+        },
+        {
+            "start": 1107.18,
+            "end": 1108.18,
+            "text": " ke an dar hame k for loop chal rai"
+        },
+        {
+            "start": 1108.18,
+            "end": 1110.18,
+            "text": " leke niye jo for loop hai"
+        },
+        {
+            "start": 1110.18,
+            "end": 1111.18,
+            "text": " yeh suff 26 operation z"
+        },
+        {
+            "start": 1111.18,
+            "end": 1112.18,
+            "text": " perform kartai"
+        },
+        {
+            "start": 1112.18,
+            "end": 1114.18,
+            "text": " to this puri function ke jo time"
+        },
+        {
+            "start": 1114.18,
+            "end": 1115.18,
+            "text": " complexity hai"
+        },
+        {
+            "start": 1115.18,
+            "end": 1116.18,
+            "text": " usay hum constant as"
+        },
+        {
+            "start": 1116.18,
+            "end": 1118.18,
+            "text": " view mkarsak naayi for practical cases"
+        },
+        {
+            "start": 1118.18,
+            "end": 1119.18,
+            "text": " kki hape amin negligible time"
+        },
+        {
+            "start": 1119.18,
+            "end": 1120.18,
+            "text": " lagne walaayi"
+        },
+        {
+            "start": 1120.18,
+            "end": 1121.18,
+            "text": " leke naha agar hame ari pas"
+        },
+        {
+            "start": 1121.18,
+            "end": 1123.18,
+            "text": " karaktais ki kki ko i limit niyuthi"
+        },
+        {
+            "start": 1123.18,
+            "end": 1124.14,
+            "text": " jai sa yeh aapet aamey"
+        },
+        {
+            "start": 1124.14,
+            "end": 1125.18,
+            "text": " paad hai ki amaripas suff 26"
+        },
+        {
+            "start": 1125.18,
+            "end": 1126.18,
+            "text": " karektas om ki jo bohend negligible"
+        },
+        {
+            "start": 1126.18,
+            "end": 1127.18,
+            "text": " value hai"
+        },
+        {
+            "start": 1127.18,
+            "end": 1128.18,
+            "text": " in front of a million"
+        },
+        {
+            "start": 1128.18,
+            "end": 1129.18,
+            "text": " aur billi anjin ki terms"
+        },
+        {
+            "start": 1129.18,
+            "end": 1130.5,
+            "text": " num time complexity galkaid"
+        },
+        {
+            "start": 1130.5,
+            "end": 1131.18,
+            "text": " kaat hai"
+        },
+        {
+            "start": 1131.18,
+            "end": 1132.18,
+            "text": " leke nhame patai ni ki amaripas"
+        },
+        {
+            "start": 1132.18,
+            "end": 1133.18,
+            "text": " kya kya kya value zoos"
+        },
+        {
+            "start": 1133.18,
+            "end": 1134.18,
+            "text": " niye uos caseme"
+        },
+        {
+            "start": 1134.18,
+            "end": 1135.18,
+            "text": " hamei substantiall time"
+        },
+        {
+            "start": 1135.18,
+            "end": 1136.18,
+            "text": " lagsaktais"
+        },
+        {
+            "start": 1136.18,
+            "end": 1137.18,
+            "text": " function ke an dar"
+        },
+        {
+            "start": 1137.18,
+            "end": 1138.18,
+            "text": " to yeh aapet"
+        },
+        {
+            "start": 1138.18,
+            "end": 1140.18,
+            "text": " check inclusion function ke an dar"
+        },
+        {
+            "start": 1140.18,
+            "end": 1142.18,
+            "text": " yeh aamaarah s1 dot length ka loop lagaayi"
+        },
+        {
+            "start": 1142.18,
+            "end": 1144.18,
+            "text": " yeh aamaarah s2 dot length ka loop lagaayi"
+        },
+        {
+            "start": 1144.18,
+            "end": 1145.18,
+            "text": " jasme haiar bar hameapni window"
+        },
+        {
+            "start": 1145.18,
+            "end": 1148.18,
+            "text": " sco different different size k windows ko checkkar hai"
+        },
+        {
+            "start": 1148.18,
+            "end": 1150.18,
+            "text": " to worst caseme yeh jo for loop hai"
+        },
+        {
+            "start": 1150.18,
+            "end": 1151.18,
+            "text": " hamearah n square ke time complexity"
+        },
+        {
+            "start": 1151.18,
+            "end": 1152.18,
+            "text": " leksaktais"
+        },
+        {
+            "start": 1152.18,
+            "end": 1154.18,
+            "text": " per kyu ki s1 s2 dot length"
+        },
+        {
+            "start": 1154.18,
+            "end": 1156.18,
+            "text": " is less than equal to 10 to the bar for"
+        },
+        {
+            "start": 1156.18,
+            "end": 1158.18,
+            "text": " to n square ke jo time complexity hai"
+        },
+        {
+            "start": 1158.18,
+            "end": 1159.18,
+            "text": " is sawal ke an dar"
+        },
+        {
+            "start": 1159.18,
+            "end": 1160.18,
+            "text": " that is going to be allow"
+        },
+        {
+            "start": 1160.18,
+            "end": 1162.18,
+            "text": " and big of n square kod bhi"
+        },
+        {
+            "start": 1162.18,
+            "end": 1164.18,
+            "text": " aapet successfully aapet submit to jayi ka"
+        },
+        {
+            "start": 1164.18,
+            "end": 1165.18,
+            "text": " to yeh aamaarah pura kod hai"
+        },
+        {
+            "start": 1165.18,
+            "end": 1167.18,
+            "text": " let us run it"
+        },
+        {
+            "start": 1167.18,
+            "end": 1168.18,
+            "text": " and submit"
+        },
+        {
+            "start": 1169.18,
+            "end": 1172.18,
+            "text": " to kod hamaarah aapet successfully aapet submit to jayi ka"
+        },
+        {
+            "start": 1172.18,
+            "end": 1175.18,
+            "text": " aapet and is ke saatme variation zahmei yeh thi"
+        },
+        {
+            "start": 1175.18,
+            "end": 1177.18,
+            "text": " ki basically yeh aapet"
+        },
+        {
+            "start": 1177.18,
+            "end": 1179.18,
+            "text": " haa a karakter ki frequency ko store karane ki leha"
+        },
+        {
+            "start": 1179.18,
+            "end": 1181.18,
+            "text": " hamaaripa small as small as small as small as"
+        },
+        {
+            "start": 1181.18,
+            "end": 1182.18,
+            "text": " ki limit thi"
+        },
+        {
+            "start": 1182.18,
+            "end": 1183.18,
+            "text": " to those caseme hamei hamei hamei"
+        },
+        {
+            "start": 1183.18,
+            "end": 1185.18,
+            "text": " aintager frequency aere ko use karlia"
+        },
+        {
+            "start": 1185.18,
+            "end": 1186.18,
+            "text": " jaska size 20 is saaksi hai"
+        },
+        {
+            "start": 1186.18,
+            "end": 1187.18,
+            "text": " because we have 26 characters"
+        },
+        {
+            "start": 1188.18,
+            "end": 1190.18,
+            "text": " but small as small as capital as capital as"
+        },
+        {
+            "start": 1190.18,
+            "end": 1191.18,
+            "text": " capital as zero se nain"
+        },
+        {
+            "start": 1191.18,
+            "end": 1192.18,
+            "text": " us ke saatme bhohaa saar"
+        },
+        {
+            "start": 1192.18,
+            "end": 1194.18,
+            "text": " accountless special characters hai"
+        },
+        {
+            "start": 1194.18,
+            "end": 1195.18,
+            "text": " fin hogeha space hogeha"
+        },
+        {
+            "start": 1195.18,
+            "end": 1196.18,
+            "text": " kuch bhi karakter"
+        },
+        {
+            "start": 1196.18,
+            "end": 1198.18,
+            "text": " to in saare aur karakter sa aammeaarah"
+        },
+        {
+            "start": 1198.18,
+            "end": 1199.18,
+            "text": " hamaaripa s kombination aajat hai"
+        },
+        {
+            "start": 1199.18,
+            "end": 1201.18,
+            "text": " aur hamaaripa sawal saim hoodhaa"
+        },
+        {
+            "start": 1201.18,
+            "end": 1203.18,
+            "text": " ki hamai simbli s1 ko s2 ke under search khana hai"
+        },
+        {
+            "start": 1203.18,
+            "end": 1205.18,
+            "text": " to hama us caseme"
+        },
+        {
+            "start": 1205.18,
+            "end": 1206.18,
+            "text": " aintager aere ko use nighar aa"
+        },
+        {
+            "start": 1206.18,
+            "end": 1208.18,
+            "text": " agar yeh aapet second variation hamaaripa saathe"
+        },
+        {
+            "start": 1208.18,
+            "end": 1210.18,
+            "text": " to those caseme hamei hamei"
+        },
+        {
+            "start": 1210.18,
+            "end": 1212.18,
+            "text": " aak unordered map ko use karsakta hai"
+        },
+        {
+            "start": 1212.18,
+            "end": 1213.18,
+            "text": " jasme hamei hamei hamei"
+        },
+        {
+            "start": 1213.18,
+            "end": 1214.18,
+            "text": " karakter"
+        },
+        {
+            "start": 1214.18,
+            "end": 1216.18,
+            "text": " aand aintager ko store karane"
+        },
+        {
+            "start": 1217.18,
+            "end": 1218.18,
+            "text": " kuch bhi karakter"
+        },
+        {
+            "start": 1218.18,
+            "end": 1220.18,
+            "text": " let's suppose we have a character"
+        },
+        {
+            "start": 1220.18,
+            "end": 1221.18,
+            "text": " aajat hai aammeaarah"
+        },
+        {
+            "start": 1221.18,
+            "end": 1222.18,
+            "text": " to aammeaarah aaya"
+        },
+        {
+            "start": 1222.18,
+            "end": 1226.18,
+            "text": " hama uski frequency ko in the form of this table"
+        },
+        {
+            "start": 1226.18,
+            "end": 1228.18,
+            "text": " hash table"
+        },
+        {
+            "start": 1228.18,
+            "end": 1229.18,
+            "text": " kuhashin ke under ampeaarah"
+        },
+        {
+            "start": 1229.18,
+            "end": 1231.18,
+            "text": " usk table ki form me ham store karane"
+        },
+        {
+            "start": 1231.18,
+            "end": 1232.18,
+            "text": " in the form of this map"
+        },
+        {
+            "start": 1232.18,
+            "end": 1234.18,
+            "text": " aur fir ham frequency window"
+        },
+        {
+            "start": 1234.18,
+            "end": 1235.18,
+            "text": " joomne kriyeet kia"
+        },
+        {
+            "start": 1235.18,
+            "end": 1237.18,
+            "text": " usk ki jaga ek frequency window map kriyeet karene"
+        },
+        {
+            "start": 1237.18,
+            "end": 1240.18,
+            "text": " joomne original frequency aere kriyeet kia"
+        },
+        {
+            "start": 1240.18,
+            "end": 1243.18,
+            "text": " usk ki jaga ek original frequency map kriyeet kareneet"
+        },
+        {
+            "start": 1243.18,
+            "end": 1246.18,
+            "text": " aur yeh jo ham dono frequency aere kko compare karene"
+        },
+        {
+            "start": 1246.18,
+            "end": 1248.18,
+            "text": " fir ham dono maps ko compare kareneet"
+        },
+        {
+            "start": 1248.18,
+            "end": 1250.18,
+            "text": " aur dono maps agar mahaaj kkar tha hai"
+        },
+        {
+            "start": 1250.18,
+            "end": 1251.18,
+            "text": " usk case me ham toodotorn kareneet"
+        },
+        {
+            "start": 1251.18,
+            "end": 1254.18,
+            "text": " to logic to our our our our our our our"
+        },
+        {
+            "start": 1254.18,
+            "end": 1256.18,
+            "text": " frequency usko store karane kale"
+        },
+        {
+            "start": 1256.18,
+            "end": 1258.18,
+            "text": " in the form of this area kii jaga ek"
+        },
+        {
+            "start": 1258.18,
+            "end": 1260.18,
+            "text": " we are going to use an unordered map"
+        },
+        {
+            "start": 1260.18,
+            "end": 1262.18,
+            "text": " to this thari kese hamei hamei sawal ko"
+        },
+        {
+            "start": 1262.18,
+            "end": 1263.18,
+            "text": " sol kar sakna hamei permutation"
+        },
+        {
+            "start": 1263.18,
+            "end": 1265.18,
+            "text": " instring to a hope ki aajke sawal ke"
+        },
+        {
+            "start": 1265.18,
+            "end": 1267.18,
+            "text": " andar hamei doting nae concepts hamei jing ko"
+        },
+        {
+            "start": 1267.18,
+            "end": 1268.18,
+            "text": " sikha hai"
+        },
+        {
+            "start": 1268.18,
+            "end": 1269.18,
+            "text": " sabse bhele to ki kese hamei normal"
+        },
+        {
+            "start": 1269.18,
+            "end": 1271.18,
+            "text": " karakter se usko index ke andar panurt kar saknai"
+        },
+        {
+            "start": 1271.18,
+            "end": 1273.18,
+            "text": " kese hamei different karakter se usko hamei"
+        },
+        {
+            "start": 1273.18,
+            "end": 1274.18,
+            "text": " frequency store karan saknai"
+        },
+        {
+            "start": 1274.18,
+            "end": 1276.18,
+            "text": " lower case ja apar case ki agar le me toodi"
+        },
+        {
+            "start": 1276.18,
+            "end": 1278.18,
+            "text": " aath hamei indija aere kko prefer karenei"
+        },
+        {
+            "start": 1278.18,
+            "end": 1280.18,
+            "text": " nae to we are going to prefer an unordered map"
+        },
+        {
+            "start": 1280.18,
+            "end": 1282.18,
+            "text": " par hamear a overall logic ko kasi thari kye kareya"
+        },
+        {
+            "start": 1282.18,
+            "end": 1284.18,
+            "text": " hamei home that we have successfully completed"
+        },
+        {
+            "start": 1284.18,
+            "end": 1286.18,
+            "text": " to this lecture and this lecture se hamei kku chnaya"
+        },
+        {
+            "start": 1286.18,
+            "end": 1288.18,
+            "text": " sikha hae aaj, agar hamei complete kareneet"
+        },
+        {
+            "start": 1288.18,
+            "end": 1290.18,
+            "text": " kugu we can mark our attendance down in the comments"
+        },
+        {
+            "start": 1290.18,
+            "end": 1292.18,
+            "text": " we can just try it done or completed"
+        },
+        {
+            "start": 1292.18,
+            "end": 1294.18,
+            "text": " ais ke saaap me even aasso share your progress"
+        },
+        {
+            "start": 1294.18,
+            "end": 1296.18,
+            "text": " with me on twitter, jis ka link up in the description box"
+        },
+        {
+            "start": 1296.18,
+            "end": 1297.18,
+            "text": " kender me ala jeaayaka"
+        },
+        {
+            "start": 1297.18,
+            "end": 1299.18,
+            "text": " aas ke late nae, mealtan x lecture kender telen keep learning"
+        },
+        {
+            "start": 1299.18,
+            "end": 1300.18,
+            "text": " and keep it story"
+        }
+    ]
+}

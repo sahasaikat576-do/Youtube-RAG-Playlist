@@ -1,0 +1,963 @@
+{
+    "video_id": "AME6baBpswY",
+    "title": "Number of Islands | Connected Components in Matrix | Leetcode 200",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve an important DSC problem which is called number of islands. Now if we have to question any other DSC work then we will get the playlist in which we will get available. Also there is a link for a company wise DSC sheet in the description box. So start with this problem which is called number of islands and this is also a problem 200 on lead code. Basically we have this function which is called a complete canine which is given a 2D grid. So 2D array which is given here which is of size n cross m. So here we have 4 cross 5 size grid which is given here and in each cell there are only 2 numbers which can exist. Either we can have 1 in each cell and we can have 1. 1 means 1 basically represents land and 0 represents water. 1 means wherever we have 1 this is the land. This is the land and this is the land and the rest of the all the needs are basically water. And in question we have to find out that the number of islands in our grid exists in the grid. Islands are basically lands which are surrounded by water and we can say that we have no cell one. If we have any boundary with any other one with any boundary then all these ones are the same island. This is the information which is already given in the question. So basically if we look at the first island then in our grid this is the first island which exists because this one is sharing this boundary with us and this boundary with us and this boundary with us and in this way 4 of 4 of 1 is sharing this boundary with us. So this is our island number one. Similarly second island will be with us. The first one between us is both a boundary and a 1 with us. We are not doing any boundary with the other one. We are doing horizontal boundaries. Third island will have this in your grid. In which these are the two ones and this is the third island. So basically the answer we need to return to is equal to 3 means there are 3 islands which are existing in this grid. Now as such, if we only solve this problem like 2D area problem, then we have to solve this problem in intuitive way. But if we solve this problem like graph problem, then we have to solve it in a very good way. Basically, we have to keep the 2D area in question, but this 2D area, we can imagine it to be a graph. We will imagine graph, basically we will imagine that every cell that is connected with any other cell, then that is an edge connection and that is the graph connection. Basically, let's suppose we have this one, we have imagined this one as a mode. This is the second one, we have connected this way, we have connected this one with the other one, and we have connected this one with this one. Now we know that this one is connected with this one, so this one is connected with this one. So this one is connected with this one, so we have a vertical one. And in this way, these 4 nodes are connected with each other, so in this way, our graph is formed. Similarly, if we take the second part of the example, then we have a single one in the second part, so this is our graph. The third part of the example is the second part, so we have 2 ones, this is our second one connected with the other one. So can we say that if we only imagine the nodes as we have imagined, we think that the nodes that are connected with our grid are formed by a graph. So we have some graph that will come out, and if we look at the connected components, or we look at the total components. So if we count the total components, then this is the first component, this is the second component, this is the third component. We have already talked about the old graph lectures, that each graph is not necessary to be connected. There is no graph, it is only so much, which contains 3 nodes. There is no graph, which contains 4 and 5 nodes, but there is no connection between these 2 components, no edge. But we can say that these 2 are formed by a single graph. So we can say that all these islands are formed by a single graph, but there are only 1 single graph in multiple components, and there are no disconnected components. So this is the first component, this is the second component, this is the third component, and can we say that the components in the graph are equal to the number of islands. So basically we have to imagine a graph, which we can only consider as 1 node, which is water, because we will not do water. The island is only made of land components, so we will only make the graph of land. And as much as we have disconnected components, in the graph, that will be the total number of islands. Now how we convert this whole grid into a graph? Basically, we know that whenever we have a node, we can connect 4 atmacs or nodes, if we have a node 1 in the graph. So how can we connect 4 atmacs with nodes? Let us suppose if we have one here, one here, one here, one here, and one here. We also have one here. So atmacs can have 4 boundary of a cell, so one can be connected to the left cell, one can be connected to the top, one can be connected to the bottom. Atmacs can have 4 connections in the grid of a cell, which means that we can also connect 4 atmacs with a node of a cell. This is the first, this is the second, this is the third, this is the fourth, this is the fourth, this is not possible, because it is horizontally or vertically connected. So if we have a node for a cell, we have a cell number, i and g. So one of these will be the top number, the top number of cells, i minus 1 comma g, one of these will be the right number, i and g plus 1. One of these will be the bottom number, the bottom number of cells, i plus 1 and g, and one of these will be the left number, i and g minus 1. So in this way, we can exist 4 different combinations, for some cell's neighbors. So we have to know how to imagine a graph, how to make a graph, just imagine one node, and we have to think in the mind that we have a graph information, which is basically given. Now for the graph, it is important, we have to know about our vertices, where the vertices are connected, where the cell's inner part of the graph is connected. Secondly, we know which edges are connected. So for every node, or you can choose a top, right, bottom, left, and bottom, i.e. we have to figure out our neighbors. Now as we have neighbors, we have to find out about the edges of the vertices, now we can apply any graph algorithm on our grid. We have to apply the neighbors' loop in the BFS and the neighbors' loop means that if we apply these 4 cells, then it will be our neighbors. So whenever we have to apply the neighbors' loop, we have to access these 4 cells. So how we will find out the number of islands, how we have to find out the number of islands, in general, how many components do we have in the graph. So basically, what we will do is, we can use the DFS, we will pass the source node within the DFS, so this time because we don't have single node, we will pass the i and jth column, which is basically our source node. So we will pass the boolean visited area, we have already read the DFS, so I hope that we have complete clarity of the DFS, we will use the graph algorithm, plus we will pass the grid, as we have 2D grid for tracking each cell, so we will also have 2D areas, because we will be able to track each i and jth combination for the DFS. So we will visit all the connected components through DFS and perform different source nodes for DFS. So let us suppose we start with 0,0,7, so we have visited this one, this one is connected to 1, so we will visit this one, then we will visit this one, and we will visit this one. So we have visited all the components once, so this is our island number 1. Next we will visit this one, so this will become our island number 2. Next we will visit this cell, then we will visit this island number 3. So just like we will visit our cells, we will count our islands. So the basic logic of DFS is very simple, basically whenever we come to DFS, first we will mark the visited node, which is i, j, so we have visited this one. Then we will call for 4 neighbors for DFS. So before the call for DFS, we will go to top neighbor, which will be i minus 1, and then we will pass the grid to visited and 7. Similarly this will be our top call, similarly we will call for the right neighbor, DFS, which will be i, j plus 1. And in this way we will call for i plus 1, which will be bottom neighbor, and in DFS, i, j minus 1, which will be our left neighbor's call. So in this way we will visit our current node, then we will call for 4 neighbors. Now because when we are calling this call, we are not checking that DFS is our neighbor, if this neighbor is already visited or not, then we can check this base case. So let us minimize this and we will write a base case, which we can check the value of i and j, that we are not valid nodes. We will check that if i is less than or if j is less than or if i is greater than or equal to n, then we have to return it from here. Which means we do not need to travel anything, because we are going out from the grid. Or if we have a situation like this, that our visited of i, j is already true. So in that case if our node is already visited, then we will return it from here. Or we will find out that grid of i, j is not equal to 1. If we have any value of 1, which is basically water, then we do not need to visit the island part, then we will return it from here. So this is the core logic, which is on the basis of the base, we will visit our connected components. Now when this DFS function is called, then first time i and j is going to be this 0,0 value. Where as the entire DFS is performed, we will increase the count of the island to 1. Then the second time when this function is called, we will call the function from here, when the island will increase the count. The third time when the function is called, then the cell will call, when we call the third DFS, then the island will increase the count. So the DFS function is going to be called. So the logic we will write the code, but this is the main DFS logic, which helps us to imagine the grid from our 2D array. And then we will perform the DFS algorithm. Now let us convert this logic into code. Once we write the code, we will get a lot of clarity, so that we will solve this question. So this is the function, which we want to complete. Now we will take the answer in this function, which is the number of islands, which we initialize with 0. Along with that, we take our n value, which is the grid dot size, plus our m, which is grid of 0 dot size. So these are the basic things that we have written. Now before we click on the rest of the logic, let us create a void DFS function. We know that we have an integer i and j in the function of DFS function. Along with that, we are going to have a vector of the vector of Boolean values, which we will do our own visit. So we will also create this here. We are going to have a vector of the vector of Boolean values, which we call visited. We call visited n and vector of Boolean. m and we will initialize this with false values. So this grid we have initialized to D area, basically this size, we have initialized this grid, and we are storing a false value on each cell. So this will be our visited, which we will mark, which cell we have visited, which cell we have selected. So we will pass this visited, plus we will pass this grid here. Plus for the sake of simplicity, we will pass this grid here and m. So here, first of all, as we will come on our i and jth cell, we will mark this visited. This is a core DFS logic, which we have already covered in lectures. DFS is called, which is also on cell, or which is also on node, we will visit it first. Then we will visit neighbors. So to visit neighbors, we will apply the same DFS call. First of all, we will visit our top neighbor. Top neighbor means i minus 1j. We will pass this visited, we will pass this grid. We will have n and m. So this is the call for the top neighbor. Then our right neighbor will call similarly bottom neighbor and left neighbor. Right neighbor call means i will be the same column j plus 1. So this is the bottom neighbor. i will be i plus 1, left neighbor means it will be j minus 1 and i will remain same. So for base case, we will check that. So we should be valid for our cells. i is less than 0, or j is less than 0. i becomes greater than equal to n, or j becomes greater than equal to m. Or we have already visited it. If we have visited our i and j, or if we have visited our grid, i comma j per, we do not have this one value. This is a character grid. This means we have to check with a character, not with an integer. So if there is any condition in this case, we will simply go from here. So we have to continue the next DFS. This is the core logic, where our DFS is performed. But who will perform the DFS? We have to go to each cell for each loop. For integer i equal to i less than n, i plus plus. And integer j equal to 0, j less than m, j plus plus. If we ever find out that our i comma j value is equal to 1. And this grid is in our cell, this is unvisited. That means, visited of i comma j is false. So in that case, we will visit through the DFS. And there we will pass the i j, we will pass our visited, we will pass the grid, n and m. And as we have put a new DFS call, that means we will visit one DFS call, we will visit one component. As we have visited one component, we will count our i line plus plus. Because what is the DFS? All the neighboring nodes, they all visit. That means if we put a DFS call, we will visit it, we will visit it, we will visit it, so this is one island. Then the second call will be here, so this is one island. The third call will be here, so these two nodes have one island. So as we have a DFS call, we will visit the entire component of our graph. And at the end, we are going to return the total number of islands. So this is the overall logic, which we solve on our basis. This is how we make the call for all the connected components. And this is the same loop, which we have put in the codes of DFS, we have put in all the components to visit. And this is the overall DFS logic. So logic is our same DFS, the same connected components. But the form of our graph, we have a study area form. So let us run this code and submit it. So this is how we solve the problem of number of islands. So I hope that today's lecture will be good for us. If you are successfully completed today's lecture, then you can mark it in the down in the comments. And also share your progress with me on Twitter, which will be in the description box below. Today we will meet in the next lecture, till then keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.4,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve an important"
+        },
+        {
+            "start": 8.4,
+            "end": 10.4,
+            "text": " DSC problem which is called number of islands."
+        },
+        {
+            "start": 10.4,
+            "end": 14.0,
+            "text": " Now if we have to question any other DSC work then we will get the playlist in which"
+        },
+        {
+            "start": 14.0,
+            "end": 15.0,
+            "text": " we will get available."
+        },
+        {
+            "start": 15.0,
+            "end": 18.0,
+            "text": " Also there is a link for a company wise DSC sheet in the description box."
+        },
+        {
+            "start": 18.0,
+            "end": 22.84,
+            "text": " So start with this problem which is called number of islands and this is also a problem"
+        },
+        {
+            "start": 22.84,
+            "end": 24.0,
+            "text": " 200 on lead code."
+        },
+        {
+            "start": 24.0,
+            "end": 29.44,
+            "text": " Basically we have this function which is called a complete canine which is given a 2D grid."
+        },
+        {
+            "start": 29.44,
+            "end": 34.44,
+            "text": " So 2D array which is given here which is of size n cross m."
+        },
+        {
+            "start": 34.44,
+            "end": 40.68,
+            "text": " So here we have 4 cross 5 size grid which is given here and in each cell there are"
+        },
+        {
+            "start": 40.68,
+            "end": 42.68,
+            "text": " only 2 numbers which can exist."
+        },
+        {
+            "start": 42.68,
+            "end": 47.44,
+            "text": " Either we can have 1 in each cell and we can have 1."
+        },
+        {
+            "start": 47.44,
+            "end": 53.44,
+            "text": " 1 means 1 basically represents land and 0 represents water."
+        },
+        {
+            "start": 53.44,
+            "end": 57.44,
+            "text": " 1 means wherever we have 1 this is the land."
+        },
+        {
+            "start": 57.44,
+            "end": 63.44,
+            "text": " This is the land and this is the land and the rest of the all the needs are basically"
+        },
+        {
+            "start": 63.44,
+            "end": 64.44,
+            "text": " water."
+        },
+        {
+            "start": 64.44,
+            "end": 68.44,
+            "text": " And in question we have to find out that the number of islands in our grid exists in the"
+        },
+        {
+            "start": 68.44,
+            "end": 69.44,
+            "text": " grid."
+        },
+        {
+            "start": 69.44,
+            "end": 75.44,
+            "text": " Islands are basically lands which are surrounded by water and we can say that we have"
+        },
+        {
+            "start": 75.44,
+            "end": 76.44,
+            "text": " no cell one."
+        },
+        {
+            "start": 76.44,
+            "end": 83.44,
+            "text": " If we have any boundary with any other one with any boundary then all these ones are the same"
+        },
+        {
+            "start": 83.44,
+            "end": 84.44,
+            "text": " island."
+        },
+        {
+            "start": 84.44,
+            "end": 87.44,
+            "text": " This is the information which is already given in the question."
+        },
+        {
+            "start": 87.44,
+            "end": 93.44,
+            "text": " So basically if we look at the first island then in our grid this is the first island"
+        },
+        {
+            "start": 93.44,
+            "end": 99.44,
+            "text": " which exists because this one is sharing this boundary with us and this boundary with"
+        },
+        {
+            "start": 99.44,
+            "end": 104.44,
+            "text": " us and this boundary with us and in this way 4 of 4 of 1 is sharing this boundary with"
+        },
+        {
+            "start": 104.44,
+            "end": 105.44,
+            "text": " us."
+        },
+        {
+            "start": 105.44,
+            "end": 107.44,
+            "text": " So this is our island number one."
+        },
+        {
+            "start": 107.44,
+            "end": 110.44,
+            "text": " Similarly second island will be with us."
+        },
+        {
+            "start": 111.44,
+            "end": 115.44,
+            "text": " The first one between us is both a boundary and a 1 with us."
+        },
+        {
+            "start": 116.44,
+            "end": 120.44,
+            "text": " We are not doing any boundary with the other one."
+        },
+        {
+            "start": 120.44,
+            "end": 122.44,
+            "text": " We are doing horizontal boundaries."
+        },
+        {
+            "start": 122.44,
+            "end": 125.44,
+            "text": " Third island will have this in your grid."
+        },
+        {
+            "start": 125.44,
+            "end": 129.44,
+            "text": " In which these are the two ones and this is the third island."
+        },
+        {
+            "start": 129.44,
+            "end": 133.44,
+            "text": " So basically the answer we need to return to is equal to 3 means there are 3 islands which"
+        },
+        {
+            "start": 133.44,
+            "end": 135.44,
+            "text": " are existing in this grid."
+        },
+        {
+            "start": 135.44,
+            "end": 144.44,
+            "text": " Now as such, if we only solve this problem like 2D area problem, then we have to solve this problem in intuitive way."
+        },
+        {
+            "start": 144.44,
+            "end": 151.44,
+            "text": " But if we solve this problem like graph problem, then we have to solve it in a very good way."
+        },
+        {
+            "start": 151.44,
+            "end": 160.44,
+            "text": " Basically, we have to keep the 2D area in question, but this 2D area, we can imagine it to be a graph."
+        },
+        {
+            "start": 160.44,
+            "end": 172.44,
+            "text": " We will imagine graph, basically we will imagine that every cell that is connected with any other cell, then that is an edge connection and that is the graph connection."
+        },
+        {
+            "start": 172.44,
+            "end": 177.44,
+            "text": " Basically, let's suppose we have this one, we have imagined this one as a mode."
+        },
+        {
+            "start": 177.44,
+            "end": 185.44,
+            "text": " This is the second one, we have connected this way, we have connected this one with the other one, and we have connected this one with this one."
+        },
+        {
+            "start": 186.44,
+            "end": 191.44,
+            "text": " Now we know that this one is connected with this one, so this one is connected with this one."
+        },
+        {
+            "start": 191.44,
+            "end": 194.44,
+            "text": " So this one is connected with this one, so we have a vertical one."
+        },
+        {
+            "start": 194.44,
+            "end": 201.44,
+            "text": " And in this way, these 4 nodes are connected with each other, so in this way, our graph is formed."
+        },
+        {
+            "start": 201.44,
+            "end": 207.44,
+            "text": " Similarly, if we take the second part of the example, then we have a single one in the second part, so this is our graph."
+        },
+        {
+            "start": 208.44,
+            "end": 214.44,
+            "text": " The third part of the example is the second part, so we have 2 ones, this is our second one connected with the other one."
+        },
+        {
+            "start": 214.44,
+            "end": 226.44,
+            "text": " So can we say that if we only imagine the nodes as we have imagined, we think that the nodes that are connected with our grid are formed by a graph."
+        },
+        {
+            "start": 226.44,
+            "end": 236.44,
+            "text": " So we have some graph that will come out, and if we look at the connected components, or we look at the total components."
+        },
+        {
+            "start": 237.44,
+            "end": 244.44,
+            "text": " So if we count the total components, then this is the first component, this is the second component, this is the third component."
+        },
+        {
+            "start": 244.44,
+            "end": 250.44,
+            "text": " We have already talked about the old graph lectures, that each graph is not necessary to be connected."
+        },
+        {
+            "start": 250.44,
+            "end": 255.44,
+            "text": " There is no graph, it is only so much, which contains 3 nodes."
+        },
+        {
+            "start": 255.44,
+            "end": 262.44,
+            "text": " There is no graph, which contains 4 and 5 nodes, but there is no connection between these 2 components, no edge."
+        },
+        {
+            "start": 263.44,
+            "end": 267.44,
+            "text": " But we can say that these 2 are formed by a single graph."
+        },
+        {
+            "start": 267.44,
+            "end": 275.44,
+            "text": " So we can say that all these islands are formed by a single graph, but there are only 1 single graph in multiple components,"
+        },
+        {
+            "start": 275.44,
+            "end": 277.44,
+            "text": " and there are no disconnected components."
+        },
+        {
+            "start": 277.44,
+            "end": 286.44,
+            "text": " So this is the first component, this is the second component, this is the third component, and can we say that the components in the graph are equal to the number of islands."
+        },
+        {
+            "start": 287.44,
+            "end": 306.44,
+            "text": " So basically we have to imagine a graph, which we can only consider as 1 node, which is water, because we will not do water."
+        },
+        {
+            "start": 307.44,
+            "end": 311.44,
+            "text": " The island is only made of land components, so we will only make the graph of land."
+        },
+        {
+            "start": 311.44,
+            "end": 317.44,
+            "text": " And as much as we have disconnected components, in the graph, that will be the total number of islands."
+        },
+        {
+            "start": 317.44,
+            "end": 320.44,
+            "text": " Now how we convert this whole grid into a graph?"
+        },
+        {
+            "start": 321.44,
+            "end": 332.44,
+            "text": " Basically, we know that whenever we have a node, we can connect 4 atmacs or nodes, if we have a node 1 in the graph."
+        },
+        {
+            "start": 333.44,
+            "end": 335.44,
+            "text": " So how can we connect 4 atmacs with nodes?"
+        },
+        {
+            "start": 335.44,
+            "end": 339.44,
+            "text": " Let us suppose if we have one here, one here, one here, one here, and one here."
+        },
+        {
+            "start": 339.44,
+            "end": 341.44,
+            "text": " We also have one here."
+        },
+        {
+            "start": 341.44,
+            "end": 349.44,
+            "text": " So atmacs can have 4 boundary of a cell, so one can be connected to the left cell, one can be connected to the top, one can be connected to the bottom."
+        },
+        {
+            "start": 349.44,
+            "end": 358.44,
+            "text": " Atmacs can have 4 connections in the grid of a cell, which means that we can also connect 4 atmacs with a node of a cell."
+        },
+        {
+            "start": 359.44,
+            "end": 367.44,
+            "text": " This is the first, this is the second, this is the third, this is the fourth, this is the fourth, this is not possible, because it is horizontally or vertically connected."
+        },
+        {
+            "start": 367.44,
+            "end": 372.44,
+            "text": " So if we have a node for a cell, we have a cell number, i and g."
+        },
+        {
+            "start": 372.44,
+            "end": 384.44,
+            "text": " So one of these will be the top number, the top number of cells, i minus 1 comma g, one of these will be the right number, i and g plus 1."
+        },
+        {
+            "start": 384.44,
+            "end": 395.44,
+            "text": " One of these will be the bottom number, the bottom number of cells, i plus 1 and g, and one of these will be the left number, i and g minus 1."
+        },
+        {
+            "start": 395.44,
+            "end": 402.44,
+            "text": " So in this way, we can exist 4 different combinations, for some cell's neighbors."
+        },
+        {
+            "start": 402.44,
+            "end": 412.44,
+            "text": " So we have to know how to imagine a graph, how to make a graph, just imagine one node, and we have to think in the mind that we have a graph information, which is basically given."
+        },
+        {
+            "start": 413.44,
+            "end": 420.44,
+            "text": " Now for the graph, it is important, we have to know about our vertices, where the vertices are connected, where the cell's inner part of the graph is connected."
+        },
+        {
+            "start": 420.44,
+            "end": 431.44,
+            "text": " Secondly, we know which edges are connected. So for every node, or you can choose a top, right, bottom, left, and bottom, i.e. we have to figure out our neighbors."
+        },
+        {
+            "start": 431.44,
+            "end": 439.44,
+            "text": " Now as we have neighbors, we have to find out about the edges of the vertices, now we can apply any graph algorithm on our grid."
+        },
+        {
+            "start": 439.44,
+            "end": 449.44,
+            "text": " We have to apply the neighbors' loop in the BFS and the neighbors' loop means that if we apply these 4 cells, then it will be our neighbors."
+        },
+        {
+            "start": 449.44,
+            "end": 453.44,
+            "text": " So whenever we have to apply the neighbors' loop, we have to access these 4 cells."
+        },
+        {
+            "start": 453.44,
+            "end": 465.44,
+            "text": " So how we will find out the number of islands, how we have to find out the number of islands, in general, how many components do we have in the graph."
+        },
+        {
+            "start": 466.44,
+            "end": 479.44,
+            "text": " So basically, what we will do is, we can use the DFS, we will pass the source node within the DFS, so this time because we don't have single node, we will pass the i and jth column, which is basically our source node."
+        },
+        {
+            "start": 479.44,
+            "end": 487.44,
+            "text": " So we will pass the boolean visited area, we have already read the DFS, so I hope that we have complete clarity of the DFS,"
+        },
+        {
+            "start": 487.44,
+            "end": 495.44,
+            "text": " we will use the graph algorithm, plus we will pass the grid, as we have 2D grid for tracking each cell,"
+        },
+        {
+            "start": 495.44,
+            "end": 502.44,
+            "text": " so we will also have 2D areas, because we will be able to track each i and jth combination for the DFS."
+        },
+        {
+            "start": 502.44,
+            "end": 509.44,
+            "text": " So we will visit all the connected components through DFS and perform different source nodes for DFS."
+        },
+        {
+            "start": 509.44,
+            "end": 523.44,
+            "text": " So let us suppose we start with 0,0,7, so we have visited this one, this one is connected to 1, so we will visit this one, then we will visit this one, and we will visit this one."
+        },
+        {
+            "start": 523.44,
+            "end": 528.44,
+            "text": " So we have visited all the components once, so this is our island number 1."
+        },
+        {
+            "start": 529.44,
+            "end": 535.44,
+            "text": " Next we will visit this one, so this will become our island number 2."
+        },
+        {
+            "start": 535.44,
+            "end": 543.44,
+            "text": " Next we will visit this cell, then we will visit this island number 3."
+        },
+        {
+            "start": 543.44,
+            "end": 549.44,
+            "text": " So just like we will visit our cells, we will count our islands."
+        },
+        {
+            "start": 549.44,
+            "end": 560.44,
+            "text": " So the basic logic of DFS is very simple, basically whenever we come to DFS, first we will mark the visited node, which is i, j, so we have visited this one."
+        },
+        {
+            "start": 560.44,
+            "end": 564.44,
+            "text": " Then we will call for 4 neighbors for DFS."
+        },
+        {
+            "start": 564.44,
+            "end": 571.44,
+            "text": " So before the call for DFS, we will go to top neighbor, which will be i minus 1, and then we will pass the grid to visited and 7."
+        },
+        {
+            "start": 572.44,
+            "end": 580.44,
+            "text": " Similarly this will be our top call, similarly we will call for the right neighbor, DFS, which will be i, j plus 1."
+        },
+        {
+            "start": 580.44,
+            "end": 592.44,
+            "text": " And in this way we will call for i plus 1, which will be bottom neighbor, and in DFS, i, j minus 1, which will be our left neighbor's call."
+        },
+        {
+            "start": 593.44,
+            "end": 599.44,
+            "text": " So in this way we will visit our current node, then we will call for 4 neighbors."
+        },
+        {
+            "start": 599.44,
+            "end": 611.44,
+            "text": " Now because when we are calling this call, we are not checking that DFS is our neighbor, if this neighbor is already visited or not, then we can check this base case."
+        },
+        {
+            "start": 612.44,
+            "end": 623.44,
+            "text": " So let us minimize this and we will write a base case, which we can check the value of i and j, that we are not valid nodes."
+        },
+        {
+            "start": 623.44,
+            "end": 635.44,
+            "text": " We will check that if i is less than or if j is less than or if i is greater than or equal to n, then we have to return it from here."
+        },
+        {
+            "start": 635.44,
+            "end": 639.44,
+            "text": " Which means we do not need to travel anything, because we are going out from the grid."
+        },
+        {
+            "start": 639.44,
+            "end": 646.44,
+            "text": " Or if we have a situation like this, that our visited of i, j is already true."
+        },
+        {
+            "start": 646.44,
+            "end": 652.44,
+            "text": " So in that case if our node is already visited, then we will return it from here."
+        },
+        {
+            "start": 652.44,
+            "end": 658.44,
+            "text": " Or we will find out that grid of i, j is not equal to 1."
+        },
+        {
+            "start": 659.44,
+            "end": 668.44,
+            "text": " If we have any value of 1, which is basically water, then we do not need to visit the island part, then we will return it from here."
+        },
+        {
+            "start": 668.44,
+            "end": 673.44,
+            "text": " So this is the core logic, which is on the basis of the base, we will visit our connected components."
+        },
+        {
+            "start": 673.44,
+            "end": 678.44,
+            "text": " Now when this DFS function is called, then first time i and j is going to be this 0,0 value."
+        },
+        {
+            "start": 678.44,
+            "end": 683.44,
+            "text": " Where as the entire DFS is performed, we will increase the count of the island to 1."
+        },
+        {
+            "start": 683.44,
+            "end": 688.44,
+            "text": " Then the second time when this function is called, we will call the function from here, when the island will increase the count."
+        },
+        {
+            "start": 688.44,
+            "end": 695.44,
+            "text": " The third time when the function is called, then the cell will call, when we call the third DFS, then the island will increase the count."
+        },
+        {
+            "start": 695.44,
+            "end": 697.44,
+            "text": " So the DFS function is going to be called."
+        },
+        {
+            "start": 697.44,
+            "end": 706.44,
+            "text": " So the logic we will write the code, but this is the main DFS logic, which helps us to imagine the grid from our 2D array."
+        },
+        {
+            "start": 706.44,
+            "end": 709.44,
+            "text": " And then we will perform the DFS algorithm."
+        },
+        {
+            "start": 709.44,
+            "end": 711.44,
+            "text": " Now let us convert this logic into code."
+        },
+        {
+            "start": 711.44,
+            "end": 716.44,
+            "text": " Once we write the code, we will get a lot of clarity, so that we will solve this question."
+        },
+        {
+            "start": 716.44,
+            "end": 718.44,
+            "text": " So this is the function, which we want to complete."
+        },
+        {
+            "start": 718.44,
+            "end": 724.44,
+            "text": " Now we will take the answer in this function, which is the number of islands, which we initialize with 0."
+        },
+        {
+            "start": 724.44,
+            "end": 733.44,
+            "text": " Along with that, we take our n value, which is the grid dot size, plus our m, which is grid of 0 dot size."
+        },
+        {
+            "start": 733.44,
+            "end": 736.44,
+            "text": " So these are the basic things that we have written."
+        },
+        {
+            "start": 736.44,
+            "end": 741.44,
+            "text": " Now before we click on the rest of the logic, let us create a void DFS function."
+        },
+        {
+            "start": 741.44,
+            "end": 744.44,
+            "text": " We know that we have an integer i and j in the function of DFS function."
+        },
+        {
+            "start": 744.44,
+            "end": 753.44,
+            "text": " Along with that, we are going to have a vector of the vector of Boolean values, which we will do our own visit."
+        },
+        {
+            "start": 753.44,
+            "end": 755.44,
+            "text": " So we will also create this here."
+        },
+        {
+            "start": 755.44,
+            "end": 760.44,
+            "text": " We are going to have a vector of the vector of Boolean values, which we call visited."
+        },
+        {
+            "start": 760.44,
+            "end": 763.44,
+            "text": " We call visited n and vector of Boolean."
+        },
+        {
+            "start": 763.44,
+            "end": 767.44,
+            "text": " m and we will initialize this with false values."
+        },
+        {
+            "start": 767.44,
+            "end": 775.44,
+            "text": " So this grid we have initialized to D area, basically this size, we have initialized this grid,"
+        },
+        {
+            "start": 775.44,
+            "end": 779.44,
+            "text": " and we are storing a false value on each cell."
+        },
+        {
+            "start": 779.44,
+            "end": 784.44,
+            "text": " So this will be our visited, which we will mark, which cell we have visited, which cell we have selected."
+        },
+        {
+            "start": 784.44,
+            "end": 789.44,
+            "text": " So we will pass this visited, plus we will pass this grid here."
+        },
+        {
+            "start": 789.44,
+            "end": 794.44,
+            "text": " Plus for the sake of simplicity, we will pass this grid here and m."
+        },
+        {
+            "start": 794.44,
+            "end": 801.44,
+            "text": " So here, first of all, as we will come on our i and jth cell, we will mark this visited."
+        },
+        {
+            "start": 801.44,
+            "end": 804.44,
+            "text": " This is a core DFS logic, which we have already covered in lectures."
+        },
+        {
+            "start": 804.44,
+            "end": 809.44,
+            "text": " DFS is called, which is also on cell, or which is also on node, we will visit it first."
+        },
+        {
+            "start": 809.44,
+            "end": 812.44,
+            "text": " Then we will visit neighbors."
+        },
+        {
+            "start": 812.44,
+            "end": 815.44,
+            "text": " So to visit neighbors, we will apply the same DFS call."
+        },
+        {
+            "start": 815.44,
+            "end": 818.44,
+            "text": " First of all, we will visit our top neighbor."
+        },
+        {
+            "start": 818.44,
+            "end": 821.44,
+            "text": " Top neighbor means i minus 1j."
+        },
+        {
+            "start": 821.44,
+            "end": 824.44,
+            "text": " We will pass this visited, we will pass this grid."
+        },
+        {
+            "start": 824.44,
+            "end": 826.44,
+            "text": " We will have n and m."
+        },
+        {
+            "start": 826.44,
+            "end": 829.44,
+            "text": " So this is the call for the top neighbor."
+        },
+        {
+            "start": 829.44,
+            "end": 838.44,
+            "text": " Then our right neighbor will call similarly bottom neighbor and left neighbor."
+        },
+        {
+            "start": 838.44,
+            "end": 842.44,
+            "text": " Right neighbor call means i will be the same column j plus 1."
+        },
+        {
+            "start": 842.44,
+            "end": 845.44,
+            "text": " So this is the bottom neighbor."
+        },
+        {
+            "start": 845.44,
+            "end": 850.44,
+            "text": " i will be i plus 1, left neighbor means it will be j minus 1 and i will remain same."
+        },
+        {
+            "start": 850.44,
+            "end": 852.44,
+            "text": " So for base case, we will check that."
+        },
+        {
+            "start": 852.44,
+            "end": 854.44,
+            "text": " So we should be valid for our cells."
+        },
+        {
+            "start": 854.44,
+            "end": 858.44,
+            "text": " i is less than 0, or j is less than 0."
+        },
+        {
+            "start": 858.44,
+            "end": 864.44,
+            "text": " i becomes greater than equal to n, or j becomes greater than equal to m."
+        },
+        {
+            "start": 864.44,
+            "end": 866.44,
+            "text": " Or we have already visited it."
+        },
+        {
+            "start": 866.44,
+            "end": 870.44,
+            "text": " If we have visited our i and j, or if we have visited our grid,"
+        },
+        {
+            "start": 870.44,
+            "end": 874.44,
+            "text": " i comma j per, we do not have this one value."
+        },
+        {
+            "start": 874.44,
+            "end": 876.44,
+            "text": " This is a character grid."
+        },
+        {
+            "start": 876.44,
+            "end": 880.44,
+            "text": " This means we have to check with a character, not with an integer."
+        },
+        {
+            "start": 880.44,
+            "end": 885.44,
+            "text": " So if there is any condition in this case, we will simply go from here."
+        },
+        {
+            "start": 885.44,
+            "end": 887.44,
+            "text": " So we have to continue the next DFS."
+        },
+        {
+            "start": 887.44,
+            "end": 890.44,
+            "text": " This is the core logic, where our DFS is performed."
+        },
+        {
+            "start": 890.44,
+            "end": 892.44,
+            "text": " But who will perform the DFS?"
+        },
+        {
+            "start": 892.44,
+            "end": 895.44,
+            "text": " We have to go to each cell for each loop."
+        },
+        {
+            "start": 895.44,
+            "end": 899.44,
+            "text": " For integer i equal to i less than n, i plus plus."
+        },
+        {
+            "start": 900.44,
+            "end": 905.44,
+            "text": " And integer j equal to 0, j less than m, j plus plus."
+        },
+        {
+            "start": 905.44,
+            "end": 912.44,
+            "text": " If we ever find out that our i comma j value is equal to 1."
+        },
+        {
+            "start": 912.44,
+            "end": 917.44,
+            "text": " And this grid is in our cell, this is unvisited."
+        },
+        {
+            "start": 917.44,
+            "end": 920.44,
+            "text": " That means, visited of i comma j is false."
+        },
+        {
+            "start": 920.44,
+            "end": 923.44,
+            "text": " So in that case, we will visit through the DFS."
+        },
+        {
+            "start": 923.44,
+            "end": 926.44,
+            "text": " And there we will pass the i j, we will pass our visited,"
+        },
+        {
+            "start": 926.44,
+            "end": 929.44,
+            "text": " we will pass the grid, n and m."
+        },
+        {
+            "start": 929.44,
+            "end": 932.44,
+            "text": " And as we have put a new DFS call,"
+        },
+        {
+            "start": 932.44,
+            "end": 938.44,
+            "text": " that means we will visit one DFS call,"
+        },
+        {
+            "start": 938.44,
+            "end": 940.44,
+            "text": " we will visit one component."
+        },
+        {
+            "start": 940.44,
+            "end": 944.44,
+            "text": " As we have visited one component, we will count our i line plus plus."
+        },
+        {
+            "start": 944.44,
+            "end": 946.44,
+            "text": " Because what is the DFS?"
+        },
+        {
+            "start": 946.44,
+            "end": 949.44,
+            "text": " All the neighboring nodes, they all visit."
+        },
+        {
+            "start": 949.44,
+            "end": 953.44,
+            "text": " That means if we put a DFS call, we will visit it,"
+        },
+        {
+            "start": 953.44,
+            "end": 956.44,
+            "text": " we will visit it, we will visit it, so this is one island."
+        },
+        {
+            "start": 956.44,
+            "end": 959.44,
+            "text": " Then the second call will be here, so this is one island."
+        },
+        {
+            "start": 959.44,
+            "end": 963.44,
+            "text": " The third call will be here, so these two nodes have one island."
+        },
+        {
+            "start": 963.44,
+            "end": 968.44,
+            "text": " So as we have a DFS call, we will visit the entire component of our graph."
+        },
+        {
+            "start": 968.44,
+            "end": 972.44,
+            "text": " And at the end, we are going to return the total number of islands."
+        },
+        {
+            "start": 972.44,
+            "end": 976.44,
+            "text": " So this is the overall logic, which we solve on our basis."
+        },
+        {
+            "start": 976.44,
+            "end": 979.44,
+            "text": " This is how we make the call for all the connected components."
+        },
+        {
+            "start": 979.44,
+            "end": 983.44,
+            "text": " And this is the same loop, which we have put in the codes of DFS,"
+        },
+        {
+            "start": 983.44,
+            "end": 986.44,
+            "text": " we have put in all the components to visit."
+        },
+        {
+            "start": 986.44,
+            "end": 988.44,
+            "text": " And this is the overall DFS logic."
+        },
+        {
+            "start": 988.44,
+            "end": 991.44,
+            "text": " So logic is our same DFS, the same connected components."
+        },
+        {
+            "start": 991.44,
+            "end": 996.44,
+            "text": " But the form of our graph, we have a study area form."
+        },
+        {
+            "start": 996.44,
+            "end": 1002.44,
+            "text": " So let us run this code and submit it."
+        },
+        {
+            "start": 1003.44,
+            "end": 1008.44,
+            "text": " So this is how we solve the problem of number of islands."
+        },
+        {
+            "start": 1008.44,
+            "end": 1011.44,
+            "text": " So I hope that today's lecture will be good for us."
+        },
+        {
+            "start": 1011.44,
+            "end": 1015.44,
+            "text": " If you are successfully completed today's lecture, then you can mark it in the down in the comments."
+        },
+        {
+            "start": 1015.44,
+            "end": 1017.44,
+            "text": " And also share your progress with me on Twitter,"
+        },
+        {
+            "start": 1017.44,
+            "end": 1020.44,
+            "text": " which will be in the description box below."
+        },
+        {
+            "start": 1020.44,
+            "end": 1023.44,
+            "text": " Today we will meet in the next lecture, till then keep learning and keep exploring."
+        }
+    ]
+}

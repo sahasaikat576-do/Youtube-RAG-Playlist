@@ -1,0 +1,3323 @@
+{
+    "video_id": "_RS78xr2Dc4",
+    "title": "Last Lecture: Master-Slave Architecture || DBMS for Placements",
+    "language": "hi",
+    "text": " Hello GKR, this is Lakshet, I am going to discuss about DBMS Lecture No. 21 Today we are going to discuss a very basic general topic which is very important when you are creating a scale of database From a long time, or from some lectures, we are trying to learn more about how to scale the database and how to write the scale Because this is very important in today's date In the past 10 years or 20 years, you are increasing the database system So mostly we are increasing the number of SQL There is a normal A system, a database, all the requests are required But because the internet has become widespread We are introducing all the devices, and the world devices are very fast And the clients are very fast So in that case, the requests become very fast So what do we have to do? We have to scale the database Because we have to scale up very costly Practical choices are not there We are discussing all these, I have repeated them And your request is good This will be bad Because the interviewer is going to focus on these things If he is going to talk to you about the database scaling Okay Today we are going to discuss the topic In the last lecture, we discussed in the 19th How to discuss it in one way Practical application is going to discuss the topic But we will also discuss this topic in this lecture And by the way, I am very excited for this lecture Because this is our database management system series Placement specific database management system series last lecture Okay Many things we have read Let's discuss the last thing What do we have to do next? Okay Today we are going to study the topic Master Slade Architecture This is a very important general architecture Which is used in computer science Okay, Master Slade Flip Flop also you have heard Okay Which has a little bit of details And it will be a little bit of a detail And Master Slap Flop is something Let's discuss this What is Master Slade Architecture? Okay First let's see what is the need for this When is this used? What is the normal architecture? I know that there is a server Server S1 server S2 server S3 server Okay What is the load balancer here? What is your multiple requests? You have multiple requests Use Billions of requests You have come What does load balancer do? Interface All the requests that are going through load balancer And load balancer Balance this load Which server is the most And will send it to you Okay This is the kind of architecture Suppose You have one DB Now If you have one DB All the requests are going through this DB Right? All the requests are going through this DB What can I say? This DB All the servers As it database Server will serve All the requests are going through this And this could be a single point of failure We have called it a single point of failure What does this mean? If this database server Crashes Or as it is hacked So your entire system will be blocked It will be finished Availability will be zero Okay All the requests You will not be able to do all the requests Like a bad request Or you have an SSD and an idea Like a failure Return will be done Okay So what is the solution? Its solution is simple What do we do? Now if you see lecture number 19 I highly recommend lecture number 19 Look at that The series Very One of the most important Lecture is lecture number 19 Okay? Very good What we will do? We will add one more DB Okay? And I will forget this Copy Let me also call the replica Okay? What will happen now? The request Will be divided Some requests will be redirected Some requests will be redirected So your load will be distributed And if this is dialed Because of that Some requests can be accessed here Some requests can be accessed here So some requests Let me see the series Now In this architecture Master Slave Architecture This is your master This is your slave Okay? Master means Master Slave means slave You know it in India By the way In a computer science Master Slave is very useful But in some European countries Master Slave Models This is the first step Which is called Master And it is a slave Master Slave will say So this architecture Or the name This is not good on humanity So this name is not used In some countries Like in Github Master is called Master So Master's place is also made online Master does not use Word does not use Because Master Slave is reflected Okay? This is a little bit of a thing Next This is the concept of this name It is used in the same name Now what happens? You have removed single point of failure Okay? But Master Slave Master node is Master DB It sees all your right operations This is all right operations Because we believe That Master Master is the original DB Original DB Or you have a latest DB Or you have an owner DB Or I can say It is a primary DB Means All the information That will be the latest information So it has Latest information Because after that There is latest information So what we say is All right operations This will handle Because if you handle this Then it will be the latest Slave has no right operation So we have written pattern 3 We have written the app We are enhancing the app We are scale the app So we have written pattern 3 This is the primary replica And the most right request It goes with the primary name Because it is Latest The most latest Updates It carries And then we replicate The slave's master Read that what is the latest value It is now What will the slave do? It can be called I will also say the replica They will handle only read operations Read operation And from the DB replication From the replication They will Replicate If it will be replication So the new updates from the master They will be available on the slave So this is the architecture So this is the lecture number 19 I will write it again I have written pattern 3 I have read it But at that time I did not have the master slave name So I have to make a new video I will discuss it with the formula Because it goes directly to the master slave model Tell me This is a practical I can say in a diagram What is your master database? All the right requests All the right requests Because the master The latest update All the slave databases Replicate the slave databases And how will the replication be? It will be in a little while Replication I will give them the same read operation Read it Write operations are given to the master It is given to the master Very big Now a small question is made How Replication Happened How will the replication be? Okay You know The master DB And your Slave How will the replication be? The replication can be in two ways The first way is your Orcingronus Okay, let's also call it as a sign The second way is your Synchronus What is the difference? Orcingronus means Write operations will be here Here, we will be here But what is your slave? In some time period Your orcingronus We will get updates Suppose t equal to 0 Here, we have entry I will take x to 10 Okay Now t equal to 10 Here, x is 10 Updated here Suppose t equal to 12 Here, x is 10 But x is 10 t equal to 0 It will be Now, t equal to 0 It will be 10 If a read operation comes On both the nodes So, x is the old value Suppose old value was 20 So, x is the old value But as the signalus is in the work of the unis As we have seen in the cat booking system There is no problem My application is accepted There is no problem in the delay In the read But there is no problem But there is no problem in the delay And after a while, the replica It should be updated This is also required I have updated the delay for a second But after a second, it is reflected I have no problem It has a very general example That you commented on Facebook You commented on very nice DP As you commented on this In every world There will be corresponding Which will be the DBS You will see your friend After that, you will see Your comment will be in your mind Your write operation But the replica will be in the delay It will not be in delay It will be in delay for 2-3 days No, it will be in delay So, if you can do this You can do this There is no problem Facebook, comment, or likes This is the application So, in this case, asynchronous is ok for me Now, asynchronous replication I have no problem But suppose, your banking app What is the asynchronous Write Or asynchronous DP replication It will not be done Because you have done the balance From x Minus Minus Suppose, it was the first balance 10,000 So, it should be 9,000 But if your client is Is reading this replica Suppose, you are reading it Through the UPI To read it So, it has been jaded for 1000 rupees But because it is the delay of 10 seconds It is the old value From here, it is written that I have 1000 rupees Which is wrong Which is not correct So, in this case, what I am doing In this case, I do synchronous replication That is, whenever x equal to x minus 1000 rupees So, I do not do this request When I do not do this return Or I do not do this return Till then, I do not replicate it So, in the first step I will not do x-minus I will do 10th of 10th of Then, I will send the same query x equal to x minus 1000 After sending the same query, I will send the same query x equal to x minus 1000 Then, when I return this success What will I do? After returning this success I will return this success Here, the right operation Ultimately I will return success So, it is simple to understand Because the banking application Is like this, that in this case, the delay is not It should be delayed So, we will not do the delay So, it depends upon the case, how the system is developing So, it is important to understand Again, I remember Lecture number 19 Database scaling patterns Is a very important lecture If you want to understand a real life example The last lecture I am reading the lecture number 21 I will give you the homework Now, you will see lecture number 19 It is a very important lecture Very good Now, you can come to the question If the slave is updated What will happen if the slave is updated What will happen if the slave is updated What will happen if the slave is updated The first option is I will ignore Or, I will say that I will say that I will ignore Never allow Never allow I mean, the slave will not accept the right query The slave is designed for read only But, suppose, you have allowed Then, you have to make a way to propagate If you have allowed You have to propagate it like a master The original architecture of the master slave model This is the word slave It will not handle the right operations It will not handle the master slave model But, what have you done here? Allow, and tell you that I will write I will write it like this I will propagate it on the master But, now, this is not a master slave model This is not a master slave model Now, because master is a master model I have a lecture number 19 pattern It is called pattern 4 It has multi-primary configuration Multi-primary It has many master's What do we do in it? I used to arrange it And, after that, I was propagating it All the Basically, I was propagating it If I wanted to propagate it here I will propagate it here So, you have to figure out The way to master to propagate I also have multi-primary configuration I told you pattern 4 I told you pattern 4 I did not use the master term So, if you do something like this You will see that the slave has the right operation So, in that case That master will be a master model That is no longer a master slave model So, the master slave model is not a master slave model Very big The only thing that the master can only take right operation Okay? The slave will take the right operation So, this is the master slave model The architecture of master slave is very important Let's see the advantages of this The first advantage is that we have a backup How to backup? Suppose you have The primary master That is down for some reason If it is down, then the read request At least read request can be sent on the slave For a short time, you will ignore it But read request will not be done Your system is not fully failing There is no portion of your system fail There is no right operation for time being But read is the one Who wants to read the client They will get less response So, this is an act like backup So, it acts like backup And if you want to make multiple masters So, you can go to the primary pattern port Very big What are you doing? Are you doing scale-out? Scale-out read operations You have read operations So, your application The right operations are less Read operation is much more Because you have read operation Like Facebook Read operation is much more So, read clients You scale-out Your request will be You will get less response You will get less response Very big The third is You increase availability You increase availability You make the site reliable You reduce latency You increase availability For all these things I add parallelism Requests will be executed How will you execute it? All the requests were requested I will give you some other requests So, you will get the required Execute So, this is the concept of master-slave model Which is very basic Read is very important This is the notes In lecture number 19 We were doing CQRS We were doing CQRS Which is very important We were doing pattern 3 We discussed it in that case We discussed it in the form The single server We are not able to handle it We add the applications We have taken the MongoDB We have taken the MongoDB The master database It can be SQL And this can be your MongoDB What I want to say I want to say The primary architecture of the replica Your data model It can be different But, what is the problem? You have to write interfaces So that it can be a proper application Very big What is this? The reliability of the site Reliability of the site Reliability of the site You can route the data You can route the traffic What is your application? You use the database application You want to update the single You want to update the single What is your system? What is your system? We have seen this example From Facebook This lecture is finished here We are going to talk about the DBS Placement series 2022 is over We have seen many lectures We have seen many things How my SQL is big We have seen many things We have seen many things We have seen many things We have seen DBS What is DBS? Data-based architecture Rolof-DBA E-R-model-action-DDR-Features How do we make E-R-model? We have also seen this How do we convert the E-R-model How do we explain the E-R-model How do we convert the E-R-model How do we make E-R-model How do we make E-R-model How do we make E-R-model How do we make E-R-model We have seen many thingsان and are very happy! We have seen all these It is important Why society is important Very important Transaction Individuals دے سکتا تھا ایتی میں نولی میں لندر تیمانے آپ کو سب بدا دیا ہے تیکان اب ان آپ دیکھو کہی لیکچر اس کو بناتے ہوئے بلکل بھی کنجوسی نہیں گیئے تیکان ایک دم سارے لیکچر پیچھا اس مینٹ کی ایک گھنٹے گے تیکان چار گھنٹے گا بھی ایک لیکچر ہے حنہ یہ جو لیکچر ملائنٹی نے ایک گھنٹے گایا تو ٹیجو کو ایک سٹینڈ رکھا گیا ایک دم میں ایک زوستی براکھا گیا کم پر حنسب لندر دینڈ کی ٹرائی کی گیا تو بہتے بڑیا تو میں کہوں گا یہ لیکچر یہی پر ختم ہوتا یہ سیریز یہی پر ختم ہوتی ہے ٹیکان all the best for the placements ٹیکان آپ کو بڑیا بڑیا بڑیا پڑیا پڑیا و دیب بیمس کے جو آپ کا انٹریو ہوز میں بڑیا سے بفعوم کر پاو انٹریو کو ایڈوٹ نہ ہو کی بیئے کھانا سے ٹیبیمس پڑیا ہے بہتی بہتی بہتی اب میں اپسے کیا رکس کروں گا کی اب یہ سیریز کی بھی ساری ختم ہوتی ہے آپ اس کو ریوائز کروں پھر سے ریوائز کروں ٹیکان ٹیکان ریوائز کروں ٹیکان Coaching Saul کروں SQL ٹیکان سکلکے Coaching Saul ٹیکان تو آپ خود سے جاکے گوجلیں کروں ایک ایک مطنٹٹٹک دیتاம کے بعد آپ نے بڑھا نوازکل کے گھنٹے کی بڑھے بڑھے اس کے بعد اگر آپ کے انٹرست آلا ہے نوازکل میں تو ارزالا جا گے آپ اس کو آگے سے پڑھا ٹھیک ہے اس کے ساتھ ختم کرتے ہیں سیریس کو ایک سلیکٹر کوئی جہیم پر اور آپ سے کیکےست آپ جاؤ اور جاکے InstaGrampe Story DALOB his customer short, Leket اور آپ کیا کر ہوگے InstaGrampe Story DALOB اور TAG کر ہوگے TAG کر ہوگے مجھے مجھے TAG کر ہوگے LOWBUBBUR کو TAG کر ہوگے اور CODE HELD our InstaGrampe Story Channel Sorry Page our InstaGrampe Story Page our InstaGrampe Story Page پس کو TAG کر ہوگے تک ہے so you have got a screenshot list of things and this lecture we end this whole journey here we get a new and big series you will help us till then good bye best of luck",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.4,
+            "text": " Hello GKR, this is Lakshet, I am going to discuss about DBMS Lecture No. 21"
+        },
+        {
+            "start": 8.4,
+            "end": 11.4,
+            "text": " Today we are going to discuss a very basic general topic"
+        },
+        {
+            "start": 11.4,
+            "end": 16.7,
+            "text": " which is very important when you are creating a scale of database"
+        },
+        {
+            "start": 16.7,
+            "end": 19.400000000000002,
+            "text": " From a long time, or from some lectures,"
+        },
+        {
+            "start": 19.400000000000002,
+            "end": 23.2,
+            "text": " we are trying to learn more about how to scale the database"
+        },
+        {
+            "start": 23.2,
+            "end": 24.400000000000002,
+            "text": " and how to write the scale"
+        },
+        {
+            "start": 24.400000000000002,
+            "end": 27.400000000000002,
+            "text": " Because this is very important in today's date"
+        },
+        {
+            "start": 27.4,
+            "end": 30.799999999999997,
+            "text": " In the past 10 years or 20 years, you are increasing the database system"
+        },
+        {
+            "start": 30.799999999999997,
+            "end": 32.72,
+            "text": " So mostly we are increasing the number of SQL"
+        },
+        {
+            "start": 32.72,
+            "end": 37.4,
+            "text": " There is a normal A system, a database, all the requests are required"
+        },
+        {
+            "start": 37.4,
+            "end": 40.6,
+            "text": " But because the internet has become widespread"
+        },
+        {
+            "start": 40.6,
+            "end": 43.599999999999994,
+            "text": " We are introducing all the devices, and the world devices are very fast"
+        },
+        {
+            "start": 43.599999999999994,
+            "end": 45.599999999999994,
+            "text": " And the clients are very fast"
+        },
+        {
+            "start": 45.599999999999994,
+            "end": 48.599999999999994,
+            "text": " So in that case, the requests become very fast"
+        },
+        {
+            "start": 48.599999999999994,
+            "end": 49.599999999999994,
+            "text": " So what do we have to do?"
+        },
+        {
+            "start": 49.599999999999994,
+            "end": 51.599999999999994,
+            "text": " We have to scale the database"
+        },
+        {
+            "start": 51.599999999999994,
+            "end": 53.599999999999994,
+            "text": " Because we have to scale up very costly"
+        },
+        {
+            "start": 53.599999999999994,
+            "end": 55.2,
+            "text": " Practical choices are not there"
+        },
+        {
+            "start": 55.400000000000006,
+            "end": 57.800000000000004,
+            "text": " We are discussing all these, I have repeated them"
+        },
+        {
+            "start": 57.800000000000004,
+            "end": 58.800000000000004,
+            "text": " And your request is good"
+        },
+        {
+            "start": 58.800000000000004,
+            "end": 60.800000000000004,
+            "text": " This will be bad"
+        },
+        {
+            "start": 60.800000000000004,
+            "end": 63.800000000000004,
+            "text": " Because the interviewer is going to focus on these things"
+        },
+        {
+            "start": 63.800000000000004,
+            "end": 67.8,
+            "text": " If he is going to talk to you about the database scaling"
+        },
+        {
+            "start": 67.8,
+            "end": 68.8,
+            "text": " Okay"
+        },
+        {
+            "start": 68.8,
+            "end": 70.8,
+            "text": " Today we are going to discuss the topic"
+        },
+        {
+            "start": 70.8,
+            "end": 73.60000000000001,
+            "text": " In the last lecture, we discussed in the 19th"
+        },
+        {
+            "start": 73.60000000000001,
+            "end": 75.60000000000001,
+            "text": " How to discuss it in one way"
+        },
+        {
+            "start": 75.60000000000001,
+            "end": 78.80000000000001,
+            "text": " Practical application is going to discuss the topic"
+        },
+        {
+            "start": 78.80000000000001,
+            "end": 81.80000000000001,
+            "text": " But we will also discuss this topic in this lecture"
+        },
+        {
+            "start": 81.80000000000001,
+            "end": 85.0,
+            "text": " And by the way, I am very excited for this lecture"
+        },
+        {
+            "start": 85.0,
+            "end": 88.8,
+            "text": " Because this is our database management system series"
+        },
+        {
+            "start": 88.8,
+            "end": 93.2,
+            "text": " Placement specific database management system series last lecture"
+        },
+        {
+            "start": 93.2,
+            "end": 94.2,
+            "text": " Okay"
+        },
+        {
+            "start": 94.2,
+            "end": 95.6,
+            "text": " Many things we have read"
+        },
+        {
+            "start": 95.6,
+            "end": 97.6,
+            "text": " Let's discuss the last thing"
+        },
+        {
+            "start": 97.6,
+            "end": 98.6,
+            "text": " What do we have to do next?"
+        },
+        {
+            "start": 98.6,
+            "end": 99.6,
+            "text": " Okay"
+        },
+        {
+            "start": 99.6,
+            "end": 101.4,
+            "text": " Today we are going to study the topic"
+        },
+        {
+            "start": 101.4,
+            "end": 105.6,
+            "text": " Master Slade Architecture"
+        },
+        {
+            "start": 105.6,
+            "end": 108.6,
+            "text": " This is a very important general architecture"
+        },
+        {
+            "start": 108.6,
+            "end": 110.0,
+            "text": " Which is used in computer science"
+        },
+        {
+            "start": 110.0,
+            "end": 112.0,
+            "text": " Okay, Master Slade Flip Flop also you have heard"
+        },
+        {
+            "start": 112.0,
+            "end": 112.8,
+            "text": " Okay"
+        },
+        {
+            "start": 112.8,
+            "end": 115.39999999999999,
+            "text": " Which has a little bit of details"
+        },
+        {
+            "start": 115.39999999999999,
+            "end": 116.39999999999999,
+            "text": " And it will be a little bit of a detail"
+        },
+        {
+            "start": 116.39999999999999,
+            "end": 118.39999999999999,
+            "text": " And Master Slap Flop is something"
+        },
+        {
+            "start": 118.39999999999999,
+            "end": 120.2,
+            "text": " Let's discuss this"
+        },
+        {
+            "start": 120.2,
+            "end": 122.2,
+            "text": " What is Master Slade Architecture?"
+        },
+        {
+            "start": 122.2,
+            "end": 122.8,
+            "text": " Okay"
+        },
+        {
+            "start": 122.8,
+            "end": 124.39999999999999,
+            "text": " First let's see what is the need for this"
+        },
+        {
+            "start": 124.39999999999999,
+            "end": 125.39999999999999,
+            "text": " When is this used?"
+        },
+        {
+            "start": 125.39999999999999,
+            "end": 126.39999999999999,
+            "text": " What is the normal architecture?"
+        },
+        {
+            "start": 126.39999999999999,
+            "end": 127.39999999999999,
+            "text": " I know that there is a server"
+        },
+        {
+            "start": 127.39999999999999,
+            "end": 129.4,
+            "text": " Server S1 server"
+        },
+        {
+            "start": 129.4,
+            "end": 130.4,
+            "text": " S2 server"
+        },
+        {
+            "start": 130.4,
+            "end": 131.4,
+            "text": " S3 server"
+        },
+        {
+            "start": 131.4,
+            "end": 132.4,
+            "text": " Okay"
+        },
+        {
+            "start": 132.4,
+            "end": 135.4,
+            "text": " What is the load balancer here?"
+        },
+        {
+            "start": 135.4,
+            "end": 140.4,
+            "text": " What is your multiple requests?"
+        },
+        {
+            "start": 140.4,
+            "end": 142.20000000000002,
+            "text": " You have multiple requests"
+        },
+        {
+            "start": 142.20000000000002,
+            "end": 143.0,
+            "text": " Use"
+        },
+        {
+            "start": 143.0,
+            "end": 144.20000000000002,
+            "text": " Billions of requests"
+        },
+        {
+            "start": 144.20000000000002,
+            "end": 145.8,
+            "text": " You have come"
+        },
+        {
+            "start": 145.8,
+            "end": 147.0,
+            "text": " What does load balancer do?"
+        },
+        {
+            "start": 147.0,
+            "end": 147.8,
+            "text": " Interface"
+        },
+        {
+            "start": 147.8,
+            "end": 150.8,
+            "text": " All the requests that are going through load balancer"
+        },
+        {
+            "start": 150.8,
+            "end": 152.0,
+            "text": " And load balancer"
+        },
+        {
+            "start": 152.0,
+            "end": 154.0,
+            "text": " Balance this load"
+        },
+        {
+            "start": 154.0,
+            "end": 156.24,
+            "text": " Which server is the most"
+        },
+        {
+            "start": 156.24,
+            "end": 158.0,
+            "text": " And will send it to you"
+        },
+        {
+            "start": 158.0,
+            "end": 158.6,
+            "text": " Okay"
+        },
+        {
+            "start": 158.6,
+            "end": 160.20000000000002,
+            "text": " This is the kind of architecture"
+        },
+        {
+            "start": 160.20000000000002,
+            "end": 161.20000000000002,
+            "text": " Suppose"
+        },
+        {
+            "start": 161.20000000000002,
+            "end": 164.20000000000002,
+            "text": " You have one DB"
+        },
+        {
+            "start": 167.20000000000002,
+            "end": 168.20000000000002,
+            "text": " Now"
+        },
+        {
+            "start": 168.2,
+            "end": 169.39999999999998,
+            "text": " If you have one DB"
+        },
+        {
+            "start": 169.39999999999998,
+            "end": 171.6,
+            "text": " All the requests are going through this DB"
+        },
+        {
+            "start": 171.6,
+            "end": 172.6,
+            "text": " Right?"
+        },
+        {
+            "start": 172.6,
+            "end": 174.6,
+            "text": " All the requests are going through this DB"
+        },
+        {
+            "start": 176.39999999999998,
+            "end": 177.6,
+            "text": " What can I say?"
+        },
+        {
+            "start": 177.6,
+            "end": 178.6,
+            "text": " This DB"
+        },
+        {
+            "start": 178.6,
+            "end": 180.39999999999998,
+            "text": " All the servers"
+        },
+        {
+            "start": 180.39999999999998,
+            "end": 181.6,
+            "text": " As it database"
+        },
+        {
+            "start": 181.6,
+            "end": 183.0,
+            "text": " Server will serve"
+        },
+        {
+            "start": 183.0,
+            "end": 185.23999999999998,
+            "text": " All the requests are going through this"
+        },
+        {
+            "start": 185.23999999999998,
+            "end": 189.39999999999998,
+            "text": " And this could be a single point of failure"
+        },
+        {
+            "start": 189.39999999999998,
+            "end": 195.2,
+            "text": " We have called it a single point of failure"
+        },
+        {
+            "start": 195.2,
+            "end": 196.39999999999998,
+            "text": " What does this mean?"
+        },
+        {
+            "start": 196.6,
+            "end": 200.20000000000002,
+            "text": " If this database server"
+        },
+        {
+            "start": 200.20000000000002,
+            "end": 202.6,
+            "text": " Crashes"
+        },
+        {
+            "start": 202.6,
+            "end": 204.6,
+            "text": " Or as it is hacked"
+        },
+        {
+            "start": 204.6,
+            "end": 209.0,
+            "text": " So your entire system will be blocked"
+        },
+        {
+            "start": 209.0,
+            "end": 210.0,
+            "text": " It will be finished"
+        },
+        {
+            "start": 210.0,
+            "end": 211.20000000000002,
+            "text": " Availability will be zero"
+        },
+        {
+            "start": 211.20000000000002,
+            "end": 211.8,
+            "text": " Okay"
+        },
+        {
+            "start": 211.8,
+            "end": 212.8,
+            "text": " All the requests"
+        },
+        {
+            "start": 212.8,
+            "end": 214.8,
+            "text": " You will not be able to do all the requests"
+        },
+        {
+            "start": 214.8,
+            "end": 215.8,
+            "text": " Like a bad request"
+        },
+        {
+            "start": 215.8,
+            "end": 217.6,
+            "text": " Or you have an SSD and an idea"
+        },
+        {
+            "start": 217.6,
+            "end": 218.6,
+            "text": " Like a failure"
+        },
+        {
+            "start": 218.6,
+            "end": 219.4,
+            "text": " Return will be done"
+        },
+        {
+            "start": 219.4,
+            "end": 220.4,
+            "text": " Okay"
+        },
+        {
+            "start": 220.4,
+            "end": 222.4,
+            "text": " So what is the solution?"
+        },
+        {
+            "start": 222.4,
+            "end": 223.8,
+            "text": " Its solution is simple"
+        },
+        {
+            "start": 223.8,
+            "end": 225.20000000000002,
+            "text": " What do we do?"
+        },
+        {
+            "start": 225.2,
+            "end": 228.0,
+            "text": " Now if you see lecture number 19"
+        },
+        {
+            "start": 228.0,
+            "end": 230.0,
+            "text": " I highly recommend lecture number 19"
+        },
+        {
+            "start": 230.0,
+            "end": 231.0,
+            "text": " Look at that"
+        },
+        {
+            "start": 231.0,
+            "end": 232.2,
+            "text": " The series"
+        },
+        {
+            "start": 232.2,
+            "end": 233.2,
+            "text": " Very"
+        },
+        {
+            "start": 233.2,
+            "end": 235.2,
+            "text": " One of the most important"
+        },
+        {
+            "start": 235.2,
+            "end": 237.2,
+            "text": " Lecture is lecture number 19"
+        },
+        {
+            "start": 237.2,
+            "end": 238.79999999999998,
+            "text": " Okay?"
+        },
+        {
+            "start": 238.79999999999998,
+            "end": 239.6,
+            "text": " Very good"
+        },
+        {
+            "start": 239.6,
+            "end": 240.6,
+            "text": " What we will do?"
+        },
+        {
+            "start": 240.6,
+            "end": 243.79999999999998,
+            "text": " We will add one more DB"
+        },
+        {
+            "start": 243.79999999999998,
+            "end": 244.79999999999998,
+            "text": " Okay?"
+        },
+        {
+            "start": 244.79999999999998,
+            "end": 245.79999999999998,
+            "text": " And I will forget this"
+        },
+        {
+            "start": 245.79999999999998,
+            "end": 246.79999999999998,
+            "text": " Copy"
+        },
+        {
+            "start": 246.79999999999998,
+            "end": 248.79999999999998,
+            "text": " Let me also call the replica"
+        },
+        {
+            "start": 248.79999999999998,
+            "end": 250.79999999999998,
+            "text": " Okay?"
+        },
+        {
+            "start": 250.79999999999998,
+            "end": 252.6,
+            "text": " What will happen now?"
+        },
+        {
+            "start": 252.6,
+            "end": 254.39999999999998,
+            "text": " The request"
+        },
+        {
+            "start": 254.4,
+            "end": 255.8,
+            "text": " Will be divided"
+        },
+        {
+            "start": 255.8,
+            "end": 258.8,
+            "text": " Some requests will be redirected"
+        },
+        {
+            "start": 258.8,
+            "end": 260.8,
+            "text": " Some requests will be redirected"
+        },
+        {
+            "start": 260.8,
+            "end": 264.0,
+            "text": " So your load will be distributed"
+        },
+        {
+            "start": 264.0,
+            "end": 266.8,
+            "text": " And if this is dialed"
+        },
+        {
+            "start": 266.8,
+            "end": 268.2,
+            "text": " Because of that"
+        },
+        {
+            "start": 268.2,
+            "end": 270.6,
+            "text": " Some requests can be accessed here"
+        },
+        {
+            "start": 270.6,
+            "end": 272.4,
+            "text": " Some requests can be accessed here"
+        },
+        {
+            "start": 272.4,
+            "end": 273.4,
+            "text": " So some requests"
+        },
+        {
+            "start": 273.4,
+            "end": 275.2,
+            "text": " Let me see the series"
+        },
+        {
+            "start": 275.2,
+            "end": 276.2,
+            "text": " Now"
+        },
+        {
+            "start": 276.2,
+            "end": 277.4,
+            "text": " In this architecture"
+        },
+        {
+            "start": 277.4,
+            "end": 278.8,
+            "text": " Master Slave Architecture"
+        },
+        {
+            "start": 278.8,
+            "end": 280.6,
+            "text": " This is your master"
+        },
+        {
+            "start": 281.6,
+            "end": 283.6,
+            "text": " This is your slave"
+        },
+        {
+            "start": 285.4,
+            "end": 286.4,
+            "text": " Okay?"
+        },
+        {
+            "start": 286.4,
+            "end": 287.4,
+            "text": " Master means"
+        },
+        {
+            "start": 287.4,
+            "end": 289.4,
+            "text": " Master Slave means slave"
+        },
+        {
+            "start": 289.4,
+            "end": 291.4,
+            "text": " You know it in India"
+        },
+        {
+            "start": 291.4,
+            "end": 292.4,
+            "text": " By the way"
+        },
+        {
+            "start": 292.4,
+            "end": 293.4,
+            "text": " In a computer science"
+        },
+        {
+            "start": 293.4,
+            "end": 295.4,
+            "text": " Master Slave is very useful"
+        },
+        {
+            "start": 295.4,
+            "end": 297.4,
+            "text": " But in some European countries"
+        },
+        {
+            "start": 297.4,
+            "end": 298.4,
+            "text": " Master Slave Models"
+        },
+        {
+            "start": 298.4,
+            "end": 299.4,
+            "text": " This is the first step"
+        },
+        {
+            "start": 299.4,
+            "end": 300.4,
+            "text": " Which is called Master"
+        },
+        {
+            "start": 300.4,
+            "end": 302.4,
+            "text": " And it is a slave"
+        },
+        {
+            "start": 302.4,
+            "end": 304.4,
+            "text": " Master Slave will say"
+        },
+        {
+            "start": 304.4,
+            "end": 305.4,
+            "text": " So this architecture"
+        },
+        {
+            "start": 305.4,
+            "end": 307.4,
+            "text": " Or the name"
+        },
+        {
+            "start": 307.4,
+            "end": 310.4,
+            "text": " This is not good on humanity"
+        },
+        {
+            "start": 310.4,
+            "end": 311.4,
+            "text": " So this name is not used"
+        },
+        {
+            "start": 311.4,
+            "end": 312.4,
+            "text": " In some countries"
+        },
+        {
+            "start": 312.4,
+            "end": 313.79999999999995,
+            "text": " Like in Github"
+        },
+        {
+            "start": 313.79999999999995,
+            "end": 315.79999999999995,
+            "text": " Master is called Master"
+        },
+        {
+            "start": 315.79999999999995,
+            "end": 318.4,
+            "text": " So Master's place is also made online"
+        },
+        {
+            "start": 318.4,
+            "end": 319.4,
+            "text": " Master does not use"
+        },
+        {
+            "start": 319.4,
+            "end": 320.9,
+            "text": " Word does not use"
+        },
+        {
+            "start": 320.9,
+            "end": 323.4,
+            "text": " Because Master Slave is reflected"
+        },
+        {
+            "start": 323.4,
+            "end": 324.4,
+            "text": " Okay?"
+        },
+        {
+            "start": 324.4,
+            "end": 326.4,
+            "text": " This is a little bit of a thing"
+        },
+        {
+            "start": 326.4,
+            "end": 327.4,
+            "text": " Next"
+        },
+        {
+            "start": 327.4,
+            "end": 328.4,
+            "text": " This is the concept of this name"
+        },
+        {
+            "start": 328.4,
+            "end": 330.4,
+            "text": " It is used in the same name"
+        },
+        {
+            "start": 330.4,
+            "end": 332.4,
+            "text": " Now what happens?"
+        },
+        {
+            "start": 332.4,
+            "end": 335.4,
+            "text": " You have removed single point of failure"
+        },
+        {
+            "start": 335.4,
+            "end": 336.4,
+            "text": " Okay?"
+        },
+        {
+            "start": 336.4,
+            "end": 337.4,
+            "text": " But"
+        },
+        {
+            "start": 337.4,
+            "end": 339.4,
+            "text": " Master Slave"
+        },
+        {
+            "start": 339.4,
+            "end": 341.4,
+            "text": " Master node is"
+        },
+        {
+            "start": 341.4,
+            "end": 343.4,
+            "text": " Master DB"
+        },
+        {
+            "start": 343.4,
+            "end": 346.4,
+            "text": " It sees all your right operations"
+        },
+        {
+            "start": 346.4,
+            "end": 349.4,
+            "text": " This is all right operations"
+        },
+        {
+            "start": 349.4,
+            "end": 352.4,
+            "text": " Because we believe"
+        },
+        {
+            "start": 352.4,
+            "end": 354.4,
+            "text": " That Master"
+        },
+        {
+            "start": 354.4,
+            "end": 357.4,
+            "text": " Master is the original DB"
+        },
+        {
+            "start": 357.4,
+            "end": 359.4,
+            "text": " Original DB"
+        },
+        {
+            "start": 359.4,
+            "end": 361.4,
+            "text": " Or you have a latest DB"
+        },
+        {
+            "start": 361.4,
+            "end": 365.4,
+            "text": " Or you have an owner DB"
+        },
+        {
+            "start": 365.4,
+            "end": 368.4,
+            "text": " Or I can say"
+        },
+        {
+            "start": 368.4,
+            "end": 370.4,
+            "text": " It is a primary DB"
+        },
+        {
+            "start": 370.4,
+            "end": 372.4,
+            "text": " Means"
+        },
+        {
+            "start": 372.4,
+            "end": 374.4,
+            "text": " All the information"
+        },
+        {
+            "start": 374.4,
+            "end": 376.4,
+            "text": " That will be the latest information"
+        },
+        {
+            "start": 376.4,
+            "end": 378.4,
+            "text": " So it has"
+        },
+        {
+            "start": 378.4,
+            "end": 380.4,
+            "text": " Latest information"
+        },
+        {
+            "start": 380.4,
+            "end": 382.4,
+            "text": " Because after that"
+        },
+        {
+            "start": 382.4,
+            "end": 384.4,
+            "text": " There is latest information"
+        },
+        {
+            "start": 384.4,
+            "end": 386.4,
+            "text": " So what we say is"
+        },
+        {
+            "start": 386.4,
+            "end": 388.4,
+            "text": " All right operations"
+        },
+        {
+            "start": 388.4,
+            "end": 390.4,
+            "text": " This will handle"
+        },
+        {
+            "start": 390.4,
+            "end": 392.4,
+            "text": " Because if you handle this"
+        },
+        {
+            "start": 392.4,
+            "end": 394.4,
+            "text": " Then it will be the latest"
+        },
+        {
+            "start": 394.4,
+            "end": 396.4,
+            "text": " Slave has no right operation"
+        },
+        {
+            "start": 396.4,
+            "end": 398.4,
+            "text": " So we have written pattern 3"
+        },
+        {
+            "start": 398.4,
+            "end": 400.4,
+            "text": " We have written the app"
+        },
+        {
+            "start": 400.4,
+            "end": 402.4,
+            "text": " We are enhancing the app"
+        },
+        {
+            "start": 402.4,
+            "end": 404.4,
+            "text": " We are scale the app"
+        },
+        {
+            "start": 404.4,
+            "end": 406.4,
+            "text": " So we have written pattern 3"
+        },
+        {
+            "start": 406.4,
+            "end": 408.4,
+            "text": " This is the primary replica"
+        },
+        {
+            "start": 408.4,
+            "end": 410.4,
+            "text": " And the most right request"
+        },
+        {
+            "start": 410.4,
+            "end": 412.4,
+            "text": " It goes with the primary name"
+        },
+        {
+            "start": 412.4,
+            "end": 414.4,
+            "text": " Because it is"
+        },
+        {
+            "start": 414.4,
+            "end": 416.4,
+            "text": " Latest"
+        },
+        {
+            "start": 416.4,
+            "end": 418.4,
+            "text": " The most latest"
+        },
+        {
+            "start": 418.4,
+            "end": 420.4,
+            "text": " Updates"
+        },
+        {
+            "start": 420.4,
+            "end": 422.4,
+            "text": " It carries"
+        },
+        {
+            "start": 422.4,
+            "end": 424.4,
+            "text": " And then we replicate"
+        },
+        {
+            "start": 424.4,
+            "end": 426.4,
+            "text": " The slave's master"
+        },
+        {
+            "start": 426.4,
+            "end": 428.4,
+            "text": " Read that what is the latest value"
+        },
+        {
+            "start": 428.4,
+            "end": 430.4,
+            "text": " It is now"
+        },
+        {
+            "start": 430.4,
+            "end": 432.4,
+            "text": " What will the slave do?"
+        },
+        {
+            "start": 434.4,
+            "end": 435.4,
+            "text": " It can be called"
+        },
+        {
+            "start": 435.4,
+            "end": 437.4,
+            "text": " I will also say the replica"
+        },
+        {
+            "start": 440.4,
+            "end": 442.4,
+            "text": " They will handle only read operations"
+        },
+        {
+            "start": 444.4,
+            "end": 445.4,
+            "text": " Read operation"
+        },
+        {
+            "start": 445.4,
+            "end": 447.4,
+            "text": " And from the DB replication"
+        },
+        {
+            "start": 447.4,
+            "end": 449.4,
+            "text": " From the replication"
+        },
+        {
+            "start": 449.4,
+            "end": 451.4,
+            "text": " They will"
+        },
+        {
+            "start": 451.4,
+            "end": 453.4,
+            "text": " Replicate"
+        },
+        {
+            "start": 453.4,
+            "end": 455.4,
+            "text": " If it will be replication"
+        },
+        {
+            "start": 455.4,
+            "end": 457.4,
+            "text": " So the new updates from the master"
+        },
+        {
+            "start": 457.4,
+            "end": 459.4,
+            "text": " They will be available on the slave"
+        },
+        {
+            "start": 459.4,
+            "end": 461.4,
+            "text": " So this is the architecture"
+        },
+        {
+            "start": 461.4,
+            "end": 463.4,
+            "text": " So this is the lecture number 19"
+        },
+        {
+            "start": 463.4,
+            "end": 465.4,
+            "text": " I will write it again"
+        },
+        {
+            "start": 465.4,
+            "end": 467.4,
+            "text": " I have written pattern 3"
+        },
+        {
+            "start": 467.4,
+            "end": 469.4,
+            "text": " I have read it"
+        },
+        {
+            "start": 469.4,
+            "end": 471.4,
+            "text": " But at that time I did not have the master slave name"
+        },
+        {
+            "start": 471.4,
+            "end": 473.4,
+            "text": " So I have to make a new video"
+        },
+        {
+            "start": 473.4,
+            "end": 475.4,
+            "text": " I will discuss it with the formula"
+        },
+        {
+            "start": 475.4,
+            "end": 477.4,
+            "text": " Because it goes directly to the master slave model"
+        },
+        {
+            "start": 477.4,
+            "end": 479.4,
+            "text": " Tell me"
+        },
+        {
+            "start": 479.4,
+            "end": 482.4,
+            "text": " This is a practical"
+        },
+        {
+            "start": 482.4,
+            "end": 484.4,
+            "text": " I can say in a diagram"
+        },
+        {
+            "start": 484.4,
+            "end": 486.4,
+            "text": " What is your master database?"
+        },
+        {
+            "start": 486.4,
+            "end": 488.4,
+            "text": " All the right requests"
+        },
+        {
+            "start": 488.4,
+            "end": 490.4,
+            "text": " All the right requests"
+        },
+        {
+            "start": 490.4,
+            "end": 492.4,
+            "text": " Because the master"
+        },
+        {
+            "start": 492.4,
+            "end": 494.4,
+            "text": " The latest update"
+        },
+        {
+            "start": 494.4,
+            "end": 496.4,
+            "text": " All the slave databases"
+        },
+        {
+            "start": 496.4,
+            "end": 498.4,
+            "text": " Replicate the slave databases"
+        },
+        {
+            "start": 498.4,
+            "end": 500.4,
+            "text": " And how will the replication be?"
+        },
+        {
+            "start": 500.4,
+            "end": 502.4,
+            "text": " It will be in a little while"
+        },
+        {
+            "start": 502.4,
+            "end": 503.4,
+            "text": " Replication"
+        },
+        {
+            "start": 503.4,
+            "end": 505.4,
+            "text": " I will give them the same read operation"
+        },
+        {
+            "start": 505.4,
+            "end": 506.4,
+            "text": " Read it"
+        },
+        {
+            "start": 506.4,
+            "end": 508.4,
+            "text": " Write operations are given to the master"
+        },
+        {
+            "start": 508.4,
+            "end": 509.4,
+            "text": " It is given to the master"
+        },
+        {
+            "start": 509.4,
+            "end": 511.4,
+            "text": " Very big"
+        },
+        {
+            "start": 511.4,
+            "end": 513.4,
+            "text": " Now a small question is made"
+        },
+        {
+            "start": 513.4,
+            "end": 515.4,
+            "text": " How"
+        },
+        {
+            "start": 515.4,
+            "end": 518.4,
+            "text": " Replication"
+        },
+        {
+            "start": 518.4,
+            "end": 520.4,
+            "text": " Happened"
+        },
+        {
+            "start": 520.4,
+            "end": 522.4,
+            "text": " How will the replication be?"
+        },
+        {
+            "start": 522.4,
+            "end": 523.4,
+            "text": " Okay"
+        },
+        {
+            "start": 523.4,
+            "end": 524.4,
+            "text": " You know"
+        },
+        {
+            "start": 524.4,
+            "end": 526.4,
+            "text": " The master DB"
+        },
+        {
+            "start": 526.4,
+            "end": 528.4,
+            "text": " And your"
+        },
+        {
+            "start": 528.4,
+            "end": 530.4,
+            "text": " Slave"
+        },
+        {
+            "start": 530.4,
+            "end": 534.4,
+            "text": " How will the replication be?"
+        },
+        {
+            "start": 535.4,
+            "end": 537.4,
+            "text": " The replication can be in two ways"
+        },
+        {
+            "start": 537.4,
+            "end": 538.4,
+            "text": " The first way is your"
+        },
+        {
+            "start": 538.4,
+            "end": 540.4,
+            "text": " Orcingronus"
+        },
+        {
+            "start": 543.4,
+            "end": 545.4,
+            "text": " Okay, let's also call it as a sign"
+        },
+        {
+            "start": 545.4,
+            "end": 547.4,
+            "text": " The second way is your"
+        },
+        {
+            "start": 547.4,
+            "end": 548.4,
+            "text": " Synchronus"
+        },
+        {
+            "start": 548.4,
+            "end": 550.4,
+            "text": " What is the difference?"
+        },
+        {
+            "start": 550.4,
+            "end": 552.4,
+            "text": " Orcingronus means"
+        },
+        {
+            "start": 552.4,
+            "end": 554.4,
+            "text": " Write operations will be here"
+        },
+        {
+            "start": 554.4,
+            "end": 556.4,
+            "text": " Here, we will be here"
+        },
+        {
+            "start": 556.4,
+            "end": 558.4,
+            "text": " But what is your slave?"
+        },
+        {
+            "start": 558.4,
+            "end": 560.4,
+            "text": " In some time period"
+        },
+        {
+            "start": 560.4,
+            "end": 562.4,
+            "text": " Your orcingronus"
+        },
+        {
+            "start": 562.4,
+            "end": 564.4,
+            "text": " We will get updates"
+        },
+        {
+            "start": 564.4,
+            "end": 567.4,
+            "text": " Suppose t equal to 0"
+        },
+        {
+            "start": 567.4,
+            "end": 569.4,
+            "text": " Here, we have entry"
+        },
+        {
+            "start": 569.4,
+            "end": 572.4,
+            "text": " I will take x to 10"
+        },
+        {
+            "start": 572.4,
+            "end": 573.4,
+            "text": " Okay"
+        },
+        {
+            "start": 573.4,
+            "end": 574.4,
+            "text": " Now"
+        },
+        {
+            "start": 574.4,
+            "end": 577.4,
+            "text": " t equal to 10"
+        },
+        {
+            "start": 577.4,
+            "end": 579.4,
+            "text": " Here, x is 10"
+        },
+        {
+            "start": 579.4,
+            "end": 580.4,
+            "text": " Updated here"
+        },
+        {
+            "start": 580.4,
+            "end": 582.4,
+            "text": " Suppose t equal to 12"
+        },
+        {
+            "start": 582.4,
+            "end": 584.4,
+            "text": " Here, x is 10"
+        },
+        {
+            "start": 584.4,
+            "end": 586.4,
+            "text": " But x is 10"
+        },
+        {
+            "start": 586.4,
+            "end": 588.4,
+            "text": " t equal to 0"
+        },
+        {
+            "start": 588.4,
+            "end": 589.4,
+            "text": " It will be"
+        },
+        {
+            "start": 589.4,
+            "end": 590.4,
+            "text": " Now, t equal to 0"
+        },
+        {
+            "start": 590.4,
+            "end": 592.4,
+            "text": " It will be 10"
+        },
+        {
+            "start": 592.4,
+            "end": 594.4,
+            "text": " If a read operation comes"
+        },
+        {
+            "start": 594.4,
+            "end": 596.4,
+            "text": " On both the nodes"
+        },
+        {
+            "start": 596.4,
+            "end": 598.4,
+            "text": " So, x is the old value"
+        },
+        {
+            "start": 598.4,
+            "end": 600.4,
+            "text": " Suppose old value was 20"
+        },
+        {
+            "start": 600.4,
+            "end": 602.4,
+            "text": " So, x is the old value"
+        },
+        {
+            "start": 602.4,
+            "end": 604.4,
+            "text": " But as the signalus is in the work of the unis"
+        },
+        {
+            "start": 604.4,
+            "end": 607.4,
+            "text": " As we have seen in the cat booking system"
+        },
+        {
+            "start": 607.4,
+            "end": 609.4,
+            "text": " There is no problem"
+        },
+        {
+            "start": 609.4,
+            "end": 610.4,
+            "text": " My application is accepted"
+        },
+        {
+            "start": 610.4,
+            "end": 612.4,
+            "text": " There is no problem in the delay"
+        },
+        {
+            "start": 612.4,
+            "end": 613.4,
+            "text": " In the read"
+        },
+        {
+            "start": 613.4,
+            "end": 615.4,
+            "text": " But there is no problem"
+        },
+        {
+            "start": 615.4,
+            "end": 617.4,
+            "text": " But there is no problem in the delay"
+        },
+        {
+            "start": 617.4,
+            "end": 619.4,
+            "text": " And after a while, the replica"
+        },
+        {
+            "start": 619.4,
+            "end": 621.4,
+            "text": " It should be updated"
+        },
+        {
+            "start": 621.4,
+            "end": 623.4,
+            "text": " This is also required"
+        },
+        {
+            "start": 623.4,
+            "end": 625.4,
+            "text": " I have updated the delay"
+        },
+        {
+            "start": 625.4,
+            "end": 627.4,
+            "text": " for a second"
+        },
+        {
+            "start": 627.4,
+            "end": 629.4,
+            "text": " But after a second, it is reflected"
+        },
+        {
+            "start": 629.4,
+            "end": 631.4,
+            "text": " I have no problem"
+        },
+        {
+            "start": 631.4,
+            "end": 633.4,
+            "text": " It has a very general example"
+        },
+        {
+            "start": 633.4,
+            "end": 635.4,
+            "text": " That you commented on Facebook"
+        },
+        {
+            "start": 635.4,
+            "end": 637.4,
+            "text": " You commented on very nice DP"
+        },
+        {
+            "start": 637.4,
+            "end": 639.4,
+            "text": " As you commented on this"
+        },
+        {
+            "start": 639.4,
+            "end": 641.4,
+            "text": " In every world"
+        },
+        {
+            "start": 641.4,
+            "end": 643.4,
+            "text": " There will be corresponding"
+        },
+        {
+            "start": 643.4,
+            "end": 645.4,
+            "text": " Which will be the DBS"
+        },
+        {
+            "start": 645.4,
+            "end": 647.4,
+            "text": " You will see your friend"
+        },
+        {
+            "start": 647.4,
+            "end": 649.4,
+            "text": " After that, you will see"
+        },
+        {
+            "start": 649.4,
+            "end": 651.4,
+            "text": " Your comment will be in your mind"
+        },
+        {
+            "start": 651.4,
+            "end": 653.4,
+            "text": " Your write operation"
+        },
+        {
+            "start": 653.4,
+            "end": 655.4,
+            "text": " But the replica will be in the delay"
+        },
+        {
+            "start": 655.4,
+            "end": 657.4,
+            "text": " It will not be in delay"
+        },
+        {
+            "start": 657.4,
+            "end": 659.4,
+            "text": " It will be in delay for 2-3 days"
+        },
+        {
+            "start": 659.4,
+            "end": 661.4,
+            "text": " No, it will be in delay"
+        },
+        {
+            "start": 661.4,
+            "end": 663.4,
+            "text": " So, if you can do this"
+        },
+        {
+            "start": 663.4,
+            "end": 665.4,
+            "text": " You can do this"
+        },
+        {
+            "start": 665.4,
+            "end": 667.4,
+            "text": " There is no problem"
+        },
+        {
+            "start": 667.4,
+            "end": 669.4,
+            "text": " Facebook, comment, or likes"
+        },
+        {
+            "start": 671.4,
+            "end": 673.4,
+            "text": " This is the application"
+        },
+        {
+            "start": 673.4,
+            "end": 675.4,
+            "text": " So, in this case, asynchronous is ok for me"
+        },
+        {
+            "start": 675.4,
+            "end": 677.4,
+            "text": " Now, asynchronous replication"
+        },
+        {
+            "start": 677.4,
+            "end": 679.4,
+            "text": " I have no problem"
+        },
+        {
+            "start": 679.4,
+            "end": 681.4,
+            "text": " But suppose, your banking app"
+        },
+        {
+            "start": 681.4,
+            "end": 683.4,
+            "text": " What is the asynchronous"
+        },
+        {
+            "start": 683.4,
+            "end": 685.4,
+            "text": " Write"
+        },
+        {
+            "start": 685.4,
+            "end": 687.4,
+            "text": " Or asynchronous DP replication"
+        },
+        {
+            "start": 687.4,
+            "end": 689.4,
+            "text": " It will not be done"
+        },
+        {
+            "start": 689.4,
+            "end": 691.4,
+            "text": " Because you have"
+        },
+        {
+            "start": 691.4,
+            "end": 693.4,
+            "text": " done the balance"
+        },
+        {
+            "start": 693.4,
+            "end": 695.4,
+            "text": " From x"
+        },
+        {
+            "start": 695.4,
+            "end": 697.4,
+            "text": " Minus"
+        },
+        {
+            "start": 697.4,
+            "end": 698.4,
+            "text": " Minus"
+        },
+        {
+            "start": 698.4,
+            "end": 700.4,
+            "text": " Suppose, it was the first balance"
+        },
+        {
+            "start": 700.4,
+            "end": 701.4,
+            "text": " 10,000"
+        },
+        {
+            "start": 701.4,
+            "end": 702.4,
+            "text": " So, it should be 9,000"
+        },
+        {
+            "start": 702.4,
+            "end": 705.4,
+            "text": " But if your client is"
+        },
+        {
+            "start": 705.4,
+            "end": 707.4,
+            "text": " Is reading this replica"
+        },
+        {
+            "start": 707.4,
+            "end": 709.4,
+            "text": " Suppose, you are reading it"
+        },
+        {
+            "start": 709.4,
+            "end": 710.4,
+            "text": " Through the UPI"
+        },
+        {
+            "start": 710.4,
+            "end": 712.4,
+            "text": " To read it"
+        },
+        {
+            "start": 712.4,
+            "end": 714.4,
+            "text": " So, it has been jaded for 1000 rupees"
+        },
+        {
+            "start": 714.4,
+            "end": 716.4,
+            "text": " But because it is the delay of 10 seconds"
+        },
+        {
+            "start": 716.4,
+            "end": 718.4,
+            "text": " It is the old value"
+        },
+        {
+            "start": 718.4,
+            "end": 720.4,
+            "text": " From here, it is written that"
+        },
+        {
+            "start": 720.4,
+            "end": 722.4,
+            "text": " I have 1000 rupees"
+        },
+        {
+            "start": 722.4,
+            "end": 724.4,
+            "text": " Which is wrong"
+        },
+        {
+            "start": 724.4,
+            "end": 726.4,
+            "text": " Which is not correct"
+        },
+        {
+            "start": 726.4,
+            "end": 728.4,
+            "text": " So, in this case, what I am doing"
+        },
+        {
+            "start": 728.4,
+            "end": 730.4,
+            "text": " In this case, I do synchronous replication"
+        },
+        {
+            "start": 730.4,
+            "end": 732.4,
+            "text": " That is, whenever"
+        },
+        {
+            "start": 732.4,
+            "end": 734.4,
+            "text": " x equal to x minus"
+        },
+        {
+            "start": 734.4,
+            "end": 736.4,
+            "text": " 1000 rupees"
+        },
+        {
+            "start": 736.4,
+            "end": 738.4,
+            "text": " So, I do not do this request"
+        },
+        {
+            "start": 738.4,
+            "end": 740.4,
+            "text": " When I do not do this return"
+        },
+        {
+            "start": 740.4,
+            "end": 742.4,
+            "text": " Or I do not do this return"
+        },
+        {
+            "start": 742.4,
+            "end": 744.4,
+            "text": " Till then, I do not replicate it"
+        },
+        {
+            "start": 744.4,
+            "end": 746.4,
+            "text": " So, in the first step"
+        },
+        {
+            "start": 746.4,
+            "end": 748.4,
+            "text": " I will not do x-minus"
+        },
+        {
+            "start": 748.4,
+            "end": 750.4,
+            "text": " I will do 10th of"
+        },
+        {
+            "start": 750.4,
+            "end": 751.4,
+            "text": " 10th of"
+        },
+        {
+            "start": 751.4,
+            "end": 753.4,
+            "text": " Then, I will send the same query"
+        },
+        {
+            "start": 753.4,
+            "end": 754.4,
+            "text": " x equal to x minus"
+        },
+        {
+            "start": 754.4,
+            "end": 756.4,
+            "text": " 1000"
+        },
+        {
+            "start": 756.4,
+            "end": 758.4,
+            "text": " After sending the same query, I will send the same query"
+        },
+        {
+            "start": 758.4,
+            "end": 759.4,
+            "text": " x equal to x minus 1000"
+        },
+        {
+            "start": 759.4,
+            "end": 761.4,
+            "text": " Then, when I return this success"
+        },
+        {
+            "start": 761.4,
+            "end": 763.4,
+            "text": " What will I do?"
+        },
+        {
+            "start": 763.4,
+            "end": 765.4,
+            "text": " After returning this success"
+        },
+        {
+            "start": 765.4,
+            "end": 767.4,
+            "text": " I will return this success"
+        },
+        {
+            "start": 767.4,
+            "end": 769.4,
+            "text": " Here, the right operation"
+        },
+        {
+            "start": 769.4,
+            "end": 771.4,
+            "text": " Ultimately"
+        },
+        {
+            "start": 771.4,
+            "end": 773.4,
+            "text": " I will return success"
+        },
+        {
+            "start": 773.4,
+            "end": 777.4,
+            "text": " So, it is simple to understand"
+        },
+        {
+            "start": 777.4,
+            "end": 779.4,
+            "text": " Because the banking application"
+        },
+        {
+            "start": 779.4,
+            "end": 781.4,
+            "text": " Is like this, that in this case, the delay is not"
+        },
+        {
+            "start": 781.4,
+            "end": 783.4,
+            "text": " It should be delayed"
+        },
+        {
+            "start": 783.4,
+            "end": 785.4,
+            "text": " So, we will not do the delay"
+        },
+        {
+            "start": 785.4,
+            "end": 787.4,
+            "text": " So, it depends upon the case, how the system is developing"
+        },
+        {
+            "start": 787.4,
+            "end": 789.4,
+            "text": " So, it is important to understand"
+        },
+        {
+            "start": 789.4,
+            "end": 791.4,
+            "text": " Again, I remember"
+        },
+        {
+            "start": 791.4,
+            "end": 793.4,
+            "text": " Lecture number 19"
+        },
+        {
+            "start": 793.4,
+            "end": 795.4,
+            "text": " Database scaling patterns"
+        },
+        {
+            "start": 795.4,
+            "end": 797.4,
+            "text": " Is a very important lecture"
+        },
+        {
+            "start": 797.4,
+            "end": 801.4,
+            "text": " If you want to understand a real life example"
+        },
+        {
+            "start": 801.4,
+            "end": 803.4,
+            "text": " The last lecture"
+        },
+        {
+            "start": 803.4,
+            "end": 805.4,
+            "text": " I am reading the lecture number 21"
+        },
+        {
+            "start": 805.4,
+            "end": 807.4,
+            "text": " I will give you the homework"
+        },
+        {
+            "start": 807.4,
+            "end": 809.4,
+            "text": " Now, you will see lecture number 19"
+        },
+        {
+            "start": 809.4,
+            "end": 811.4,
+            "text": " It is a very important lecture"
+        },
+        {
+            "start": 811.4,
+            "end": 813.4,
+            "text": " Very good"
+        },
+        {
+            "start": 813.4,
+            "end": 815.4,
+            "text": " Now, you can come to the question"
+        },
+        {
+            "start": 815.4,
+            "end": 817.4,
+            "text": " If the slave is updated"
+        },
+        {
+            "start": 817.4,
+            "end": 819.4,
+            "text": " What will happen if the slave is updated"
+        },
+        {
+            "start": 819.4,
+            "end": 821.4,
+            "text": " What will happen if the slave is updated"
+        },
+        {
+            "start": 821.4,
+            "end": 823.4,
+            "text": " What will happen if the slave is updated"
+        },
+        {
+            "start": 823.4,
+            "end": 825.4,
+            "text": " The first option is"
+        },
+        {
+            "start": 825.4,
+            "end": 827.4,
+            "text": " I will ignore"
+        },
+        {
+            "start": 827.4,
+            "end": 829.4,
+            "text": " Or, I will say that"
+        },
+        {
+            "start": 829.4,
+            "end": 831.4,
+            "text": " I will say that I will ignore"
+        },
+        {
+            "start": 831.4,
+            "end": 833.4,
+            "text": " Never allow"
+        },
+        {
+            "start": 833.4,
+            "end": 835.4,
+            "text": " Never allow"
+        },
+        {
+            "start": 835.4,
+            "end": 837.4,
+            "text": " I mean, the slave will not accept the right query"
+        },
+        {
+            "start": 837.4,
+            "end": 839.4,
+            "text": " The slave is designed for read only"
+        },
+        {
+            "start": 839.4,
+            "end": 841.4,
+            "text": " But, suppose, you have allowed"
+        },
+        {
+            "start": 841.4,
+            "end": 851.4,
+            "text": " Then, you have to make a way to propagate"
+        },
+        {
+            "start": 851.4,
+            "end": 853.4,
+            "text": " If you have allowed"
+        },
+        {
+            "start": 853.4,
+            "end": 857.4,
+            "text": " You have to propagate it like a master"
+        },
+        {
+            "start": 857.4,
+            "end": 859.4,
+            "text": " The original architecture of the master slave model"
+        },
+        {
+            "start": 859.4,
+            "end": 861.4,
+            "text": " This is the word slave"
+        },
+        {
+            "start": 861.4,
+            "end": 863.4,
+            "text": " It will not handle the right operations"
+        },
+        {
+            "start": 863.4,
+            "end": 865.4,
+            "text": " It will not handle the master slave model"
+        },
+        {
+            "start": 865.4,
+            "end": 867.4,
+            "text": " But, what have you done here?"
+        },
+        {
+            "start": 867.4,
+            "end": 869.4,
+            "text": " Allow, and tell you that I will write"
+        },
+        {
+            "start": 869.4,
+            "end": 871.4,
+            "text": " I will write it like this"
+        },
+        {
+            "start": 871.4,
+            "end": 875.4,
+            "text": " I will propagate it on the master"
+        },
+        {
+            "start": 875.4,
+            "end": 879.4,
+            "text": " But, now, this is not a master slave model"
+        },
+        {
+            "start": 879.4,
+            "end": 881.4,
+            "text": " This is not a master slave model"
+        },
+        {
+            "start": 881.4,
+            "end": 883.4,
+            "text": " Now, because master is a master model"
+        },
+        {
+            "start": 883.4,
+            "end": 887.4,
+            "text": " I have a lecture number 19 pattern"
+        },
+        {
+            "start": 887.4,
+            "end": 889.4,
+            "text": " It is called pattern 4"
+        },
+        {
+            "start": 889.4,
+            "end": 891.4,
+            "text": " It has multi-primary configuration"
+        },
+        {
+            "start": 891.4,
+            "end": 893.4,
+            "text": " Multi-primary"
+        },
+        {
+            "start": 893.4,
+            "end": 895.4,
+            "text": " It has many master's"
+        },
+        {
+            "start": 895.4,
+            "end": 897.4,
+            "text": " What do we do in it?"
+        },
+        {
+            "start": 897.4,
+            "end": 899.4,
+            "text": " I used to arrange it"
+        },
+        {
+            "start": 899.4,
+            "end": 901.4,
+            "text": " And, after that, I was propagating it"
+        },
+        {
+            "start": 901.4,
+            "end": 903.4,
+            "text": " All the"
+        },
+        {
+            "start": 903.4,
+            "end": 905.4,
+            "text": " Basically,"
+        },
+        {
+            "start": 905.4,
+            "end": 907.4,
+            "text": " I was propagating it"
+        },
+        {
+            "start": 907.4,
+            "end": 909.4,
+            "text": " If I wanted to propagate it here"
+        },
+        {
+            "start": 909.4,
+            "end": 911.4,
+            "text": " I will propagate it here"
+        },
+        {
+            "start": 911.4,
+            "end": 913.4,
+            "text": " So, you have to figure out"
+        },
+        {
+            "start": 913.4,
+            "end": 915.4,
+            "text": " The way to master to propagate"
+        },
+        {
+            "start": 915.4,
+            "end": 917.4,
+            "text": " I also have multi-primary configuration"
+        },
+        {
+            "start": 917.4,
+            "end": 919.4,
+            "text": " I told you pattern 4"
+        },
+        {
+            "start": 919.4,
+            "end": 921.4,
+            "text": " I told you pattern 4"
+        },
+        {
+            "start": 921.4,
+            "end": 923.4,
+            "text": " I did not use the master term"
+        },
+        {
+            "start": 923.4,
+            "end": 925.4,
+            "text": " So, if you do something like this"
+        },
+        {
+            "start": 925.4,
+            "end": 927.4,
+            "text": " You will see that the slave has the right operation"
+        },
+        {
+            "start": 927.4,
+            "end": 929.4,
+            "text": " So, in that case"
+        },
+        {
+            "start": 929.4,
+            "end": 931.4,
+            "text": " That master will be a master model"
+        },
+        {
+            "start": 931.4,
+            "end": 933.4,
+            "text": " That is no longer a master slave model"
+        },
+        {
+            "start": 933.4,
+            "end": 935.4,
+            "text": " So, the master slave model is not a master slave model"
+        },
+        {
+            "start": 935.4,
+            "end": 937.4,
+            "text": " Very big"
+        },
+        {
+            "start": 937.4,
+            "end": 939.4,
+            "text": " The only thing that the master can only take right operation"
+        },
+        {
+            "start": 939.4,
+            "end": 941.4,
+            "text": " Okay?"
+        },
+        {
+            "start": 941.4,
+            "end": 943.4,
+            "text": " The slave will take the right operation"
+        },
+        {
+            "start": 943.4,
+            "end": 945.4,
+            "text": " So, this is the master slave model"
+        },
+        {
+            "start": 945.4,
+            "end": 947.4,
+            "text": " The architecture of master slave is very important"
+        },
+        {
+            "start": 947.4,
+            "end": 949.4,
+            "text": " Let's see the advantages of this"
+        },
+        {
+            "start": 951.4,
+            "end": 953.4,
+            "text": " The first advantage"
+        },
+        {
+            "start": 953.4,
+            "end": 955.4,
+            "text": " is that we have a backup"
+        },
+        {
+            "start": 955.4,
+            "end": 957.4,
+            "text": " How to backup?"
+        },
+        {
+            "start": 957.4,
+            "end": 959.4,
+            "text": " Suppose you have"
+        },
+        {
+            "start": 959.4,
+            "end": 961.4,
+            "text": " The primary master"
+        },
+        {
+            "start": 961.4,
+            "end": 963.4,
+            "text": " That is down for some reason"
+        },
+        {
+            "start": 963.4,
+            "end": 965.4,
+            "text": " If it is down, then the read request"
+        },
+        {
+            "start": 965.4,
+            "end": 967.4,
+            "text": " At least read request can be sent on the slave"
+        },
+        {
+            "start": 967.4,
+            "end": 969.4,
+            "text": " For a short time, you will ignore it"
+        },
+        {
+            "start": 969.4,
+            "end": 971.4,
+            "text": " But read request will not be done"
+        },
+        {
+            "start": 971.4,
+            "end": 973.4,
+            "text": " Your system is not fully failing"
+        },
+        {
+            "start": 973.4,
+            "end": 977.4,
+            "text": " There is no portion of your system fail"
+        },
+        {
+            "start": 977.4,
+            "end": 979.4,
+            "text": " There is no right operation for time being"
+        },
+        {
+            "start": 979.4,
+            "end": 981.4,
+            "text": " But read is the one"
+        },
+        {
+            "start": 981.4,
+            "end": 983.4,
+            "text": " Who wants to read the client"
+        },
+        {
+            "start": 983.4,
+            "end": 985.4,
+            "text": " They will get less response"
+        },
+        {
+            "start": 985.4,
+            "end": 987.4,
+            "text": " So, this is an act like backup"
+        },
+        {
+            "start": 987.4,
+            "end": 989.4,
+            "text": " So, it acts like backup"
+        },
+        {
+            "start": 989.4,
+            "end": 991.4,
+            "text": " And if you want to make multiple masters"
+        },
+        {
+            "start": 991.4,
+            "end": 995.4,
+            "text": " So, you can go to the primary pattern port"
+        },
+        {
+            "start": 995.4,
+            "end": 997.4,
+            "text": " Very big"
+        },
+        {
+            "start": 997.4,
+            "end": 999.4,
+            "text": " What are you doing?"
+        },
+        {
+            "start": 999.4,
+            "end": 1001.4,
+            "text": " Are you doing scale-out?"
+        },
+        {
+            "start": 1001.4,
+            "end": 1003.4,
+            "text": " Scale-out read operations"
+        },
+        {
+            "start": 1003.4,
+            "end": 1005.4,
+            "text": " You have read operations"
+        },
+        {
+            "start": 1005.4,
+            "end": 1007.4,
+            "text": " So, your application"
+        },
+        {
+            "start": 1007.4,
+            "end": 1009.4,
+            "text": " The right operations are less"
+        },
+        {
+            "start": 1009.4,
+            "end": 1011.4,
+            "text": " Read operation is much more"
+        },
+        {
+            "start": 1011.4,
+            "end": 1013.4,
+            "text": " Because you have read operation"
+        },
+        {
+            "start": 1013.4,
+            "end": 1015.4,
+            "text": " Like Facebook"
+        },
+        {
+            "start": 1015.4,
+            "end": 1017.4,
+            "text": " Read operation is much more"
+        },
+        {
+            "start": 1017.4,
+            "end": 1019.4,
+            "text": " So, read clients"
+        },
+        {
+            "start": 1019.4,
+            "end": 1021.4,
+            "text": " You scale-out"
+        },
+        {
+            "start": 1021.4,
+            "end": 1023.4,
+            "text": " Your request will be"
+        },
+        {
+            "start": 1023.4,
+            "end": 1025.4,
+            "text": " You will get less response"
+        },
+        {
+            "start": 1025.4,
+            "end": 1027.4,
+            "text": " You will get less response"
+        },
+        {
+            "start": 1027.4,
+            "end": 1029.4,
+            "text": " Very big"
+        },
+        {
+            "start": 1029.4,
+            "end": 1031.4,
+            "text": " The third is"
+        },
+        {
+            "start": 1031.4,
+            "end": 1033.4,
+            "text": " You increase availability"
+        },
+        {
+            "start": 1033.4,
+            "end": 1035.4,
+            "text": " You increase availability"
+        },
+        {
+            "start": 1035.4,
+            "end": 1037.4,
+            "text": " You make the site reliable"
+        },
+        {
+            "start": 1037.4,
+            "end": 1039.4,
+            "text": " You reduce latency"
+        },
+        {
+            "start": 1039.4,
+            "end": 1041.4,
+            "text": " You increase availability"
+        },
+        {
+            "start": 1043.4,
+            "end": 1045.4,
+            "text": " For all these things"
+        },
+        {
+            "start": 1045.4,
+            "end": 1047.4,
+            "text": " I add parallelism"
+        },
+        {
+            "start": 1047.4,
+            "end": 1049.4,
+            "text": " Requests will be executed"
+        },
+        {
+            "start": 1049.4,
+            "end": 1051.4,
+            "text": " How will you execute it?"
+        },
+        {
+            "start": 1051.4,
+            "end": 1053.4,
+            "text": " All the requests were requested"
+        },
+        {
+            "start": 1053.4,
+            "end": 1055.4,
+            "text": " I will give you some other requests"
+        },
+        {
+            "start": 1055.4,
+            "end": 1057.4,
+            "text": " So, you will get the required"
+        },
+        {
+            "start": 1057.4,
+            "end": 1059.4,
+            "text": " Execute"
+        },
+        {
+            "start": 1059.4,
+            "end": 1063.4,
+            "text": " So, this is the concept of master-slave model"
+        },
+        {
+            "start": 1063.4,
+            "end": 1065.4,
+            "text": " Which is very basic"
+        },
+        {
+            "start": 1065.4,
+            "end": 1067.4,
+            "text": " Read is very important"
+        },
+        {
+            "start": 1067.4,
+            "end": 1069.4,
+            "text": " This is the notes"
+        },
+        {
+            "start": 1069.4,
+            "end": 1071.4,
+            "text": " In lecture number 19"
+        },
+        {
+            "start": 1071.4,
+            "end": 1073.4,
+            "text": " We were doing CQRS"
+        },
+        {
+            "start": 1073.4,
+            "end": 1075.4,
+            "text": " We were doing CQRS"
+        },
+        {
+            "start": 1075.4,
+            "end": 1077.4,
+            "text": " Which is very important"
+        },
+        {
+            "start": 1077.4,
+            "end": 1079.4,
+            "text": " We were doing pattern 3"
+        },
+        {
+            "start": 1079.4,
+            "end": 1081.4,
+            "text": " We discussed it in that case"
+        },
+        {
+            "start": 1081.4,
+            "end": 1083.4,
+            "text": " We discussed it in the form"
+        },
+        {
+            "start": 1083.4,
+            "end": 1085.4,
+            "text": " The single server"
+        },
+        {
+            "start": 1085.4,
+            "end": 1087.4,
+            "text": " We are not able to handle it"
+        },
+        {
+            "start": 1087.4,
+            "end": 1089.4,
+            "text": " We add the applications"
+        },
+        {
+            "start": 1089.4,
+            "end": 1091.4,
+            "text": " We have taken the MongoDB"
+        },
+        {
+            "start": 1091.4,
+            "end": 1093.4,
+            "text": " We have taken the MongoDB"
+        },
+        {
+            "start": 1093.4,
+            "end": 1095.4,
+            "text": " The master database"
+        },
+        {
+            "start": 1095.4,
+            "end": 1097.4,
+            "text": " It can be SQL"
+        },
+        {
+            "start": 1097.4,
+            "end": 1099.4,
+            "text": " And this can be your MongoDB"
+        },
+        {
+            "start": 1099.4,
+            "end": 1101.4,
+            "text": " What I want to say"
+        },
+        {
+            "start": 1101.4,
+            "end": 1103.4,
+            "text": " I want to say"
+        },
+        {
+            "start": 1103.4,
+            "end": 1105.4,
+            "text": " The primary architecture of the replica"
+        },
+        {
+            "start": 1105.4,
+            "end": 1107.4,
+            "text": " Your data model"
+        },
+        {
+            "start": 1107.4,
+            "end": 1109.4,
+            "text": " It can be different"
+        },
+        {
+            "start": 1109.4,
+            "end": 1111.4,
+            "text": " But, what is the problem?"
+        },
+        {
+            "start": 1111.4,
+            "end": 1113.4,
+            "text": " You have to write interfaces"
+        },
+        {
+            "start": 1113.4,
+            "end": 1115.4,
+            "text": " So that it can be a proper application"
+        },
+        {
+            "start": 1115.4,
+            "end": 1117.4,
+            "text": " Very big"
+        },
+        {
+            "start": 1117.4,
+            "end": 1119.4,
+            "text": " What is this?"
+        },
+        {
+            "start": 1119.4,
+            "end": 1121.4,
+            "text": " The reliability of the site"
+        },
+        {
+            "start": 1121.4,
+            "end": 1123.4,
+            "text": " Reliability of the site"
+        },
+        {
+            "start": 1123.4,
+            "end": 1125.4,
+            "text": " Reliability of the site"
+        },
+        {
+            "start": 1125.4,
+            "end": 1127.4,
+            "text": " You can route the data"
+        },
+        {
+            "start": 1127.4,
+            "end": 1129.4,
+            "text": " You can route the traffic"
+        },
+        {
+            "start": 1129.4,
+            "end": 1133.4,
+            "text": " What is your application?"
+        },
+        {
+            "start": 1133.4,
+            "end": 1135.4,
+            "text": " You use the database application"
+        },
+        {
+            "start": 1135.4,
+            "end": 1137.4,
+            "text": " You want to update the single"
+        },
+        {
+            "start": 1137.4,
+            "end": 1139.4,
+            "text": " You want to update the single"
+        },
+        {
+            "start": 1139.4,
+            "end": 1141.4,
+            "text": " What is your system?"
+        },
+        {
+            "start": 1141.4,
+            "end": 1143.4,
+            "text": " What is your system?"
+        },
+        {
+            "start": 1143.4,
+            "end": 1145.4,
+            "text": " We have seen this example"
+        },
+        {
+            "start": 1145.4,
+            "end": 1147.4,
+            "text": " From Facebook"
+        },
+        {
+            "start": 1147.4,
+            "end": 1149.4,
+            "text": " This lecture is finished here"
+        },
+        {
+            "start": 1149.4,
+            "end": 1153.4,
+            "text": " We are going to talk about the DBS"
+        },
+        {
+            "start": 1153.4,
+            "end": 1157.4,
+            "text": " Placement series"
+        },
+        {
+            "start": 1157.4,
+            "end": 1161.4,
+            "text": " 2022 is over"
+        },
+        {
+            "start": 1161.4,
+            "end": 1165.4,
+            "text": " We have seen many lectures"
+        },
+        {
+            "start": 1165.4,
+            "end": 1167.4,
+            "text": " We have seen many things"
+        },
+        {
+            "start": 1167.4,
+            "end": 1171.4,
+            "text": " How my SQL is big"
+        },
+        {
+            "start": 1171.4,
+            "end": 1173.4,
+            "text": " We have seen many things"
+        },
+        {
+            "start": 1173.4,
+            "end": 1175.4,
+            "text": " We have seen many things"
+        },
+        {
+            "start": 1175.4,
+            "end": 1177.4,
+            "text": " We have seen many things"
+        },
+        {
+            "start": 1177.4,
+            "end": 1179.4,
+            "text": " We have seen DBS"
+        },
+        {
+            "start": 1179.4,
+            "end": 1181.4,
+            "text": " What is DBS?"
+        },
+        {
+            "start": 1181.4,
+            "end": 1183.4,
+            "text": " Data-based architecture"
+        },
+        {
+            "start": 1183.4,
+            "end": 1185.4,
+            "text": " Rolof-DBA"
+        },
+        {
+            "start": 1185.4,
+            "end": 1187.4,
+            "text": " E-R-model-action-DDR-Features"
+        },
+        {
+            "start": 1187.4,
+            "end": 1189.4,
+            "text": " How do we make E-R-model?"
+        },
+        {
+            "start": 1189.4,
+            "end": 1191.4,
+            "text": " We have also seen this"
+        },
+        {
+            "start": 1191.4,
+            "end": 1193.4,
+            "text": " How do we convert the E-R-model"
+        },
+        {
+            "start": 1193.4,
+            "end": 1195.4,
+            "text": " How do we explain the E-R-model"
+        },
+        {
+            "start": 1195.4,
+            "end": 1197.4,
+            "text": " How do we convert the E-R-model"
+        },
+        {
+            "start": 1197.4,
+            "end": 1199.4,
+            "text": " How do we make E-R-model"
+        },
+        {
+            "start": 1199.4,
+            "end": 1201.4,
+            "text": " How do we make E-R-model"
+        },
+        {
+            "start": 1201.4,
+            "end": 1203.4,
+            "text": " How do we make E-R-model"
+        },
+        {
+            "start": 1203.4,
+            "end": 1205.4,
+            "text": " How do we make E-R-model"
+        },
+        {
+            "start": 1205.4,
+            "end": 1207.4,
+            "text": " We have seen many things"
+        },
+        {
+            "start": 1207.4,
+            "end": 1209.4,
+            "text": "ان and are very happy!"
+        },
+        {
+            "start": 1209.4,
+            "end": 1211.4,
+            "text": " We have seen all these"
+        },
+        {
+            "start": 1211.4,
+            "end": 1213.4,
+            "text": " It is important"
+        },
+        {
+            "start": 1214.2,
+            "end": 1219.4,
+            "text": " Why society is important"
+        },
+        {
+            "start": 1219.4,
+            "end": 1223.4,
+            "text": " Very important"
+        },
+        {
+            "start": 1225.4,
+            "end": 1227.4,
+            "text": " Transaction"
+        },
+        {
+            "start": 1229.4,
+            "end": 1233.4,
+            "text": " Individuals"
+        },
+        {
+            "start": 1263.4,
+            "end": 1266.9,
+            "text": " دے سکتا تھا ایتی میں نولی میں لندر تیمانے آپ کو سب بدا دیا ہے"
+        },
+        {
+            "start": 1266.9,
+            "end": 1267.5800000000002,
+            "text": " تیکان"
+        },
+        {
+            "start": 1267.5800000000002,
+            "end": 1268.92,
+            "text": " اب ان آپ دیکھو کہی"
+        },
+        {
+            "start": 1268.92,
+            "end": 1270.18,
+            "text": " لیکچر اس کو بناتے ہوئے"
+        },
+        {
+            "start": 1270.18,
+            "end": 1271.2,
+            "text": " بلکل بھی"
+        },
+        {
+            "start": 1271.2,
+            "end": 1272.52,
+            "text": " کنجوسی نہیں گیئے"
+        },
+        {
+            "start": 1272.52,
+            "end": 1273.16,
+            "text": " تیکان"
+        },
+        {
+            "start": 1273.16,
+            "end": 1273.68,
+            "text": " ایک دم"
+        },
+        {
+            "start": 1273.68,
+            "end": 1274.68,
+            "text": " سارے لیکچر"
+        },
+        {
+            "start": 1274.68,
+            "end": 1276.76,
+            "text": " پیچھا اس مینٹ کی ایک گھنٹے گے"
+        },
+        {
+            "start": 1276.76,
+            "end": 1278.46,
+            "text": " تیکان چار گھنٹے گا بھی ایک لیکچر ہے"
+        },
+        {
+            "start": 1278.46,
+            "end": 1279.0600000000002,
+            "text": " حنہ"
+        },
+        {
+            "start": 1279.0600000000002,
+            "end": 1281.26,
+            "text": " یہ جو لیکچر ملائنٹی نے ایک گھنٹے گایا"
+        },
+        {
+            "start": 1281.26,
+            "end": 1282.0600000000002,
+            "text": " تو"
+        },
+        {
+            "start": 1282.0600000000002,
+            "end": 1283.68,
+            "text": " ٹیجو کو ایک سٹینڈ رکھا گیا"
+        },
+        {
+            "start": 1283.68,
+            "end": 1286.14,
+            "text": " ایک دم میں ایک زوستی براکھا گیا"
+        },
+        {
+            "start": 1286.14,
+            "end": 1288.0600000000002,
+            "text": " کم پر حنسب لندر دینڈ کی"
+        },
+        {
+            "start": 1288.0600000000002,
+            "end": 1289.38,
+            "text": " ٹرائی کی گیا"
+        },
+        {
+            "start": 1289.38,
+            "end": 1290.46,
+            "text": " تو بہتے بڑیا"
+        },
+        {
+            "start": 1290.46,
+            "end": 1291.3,
+            "text": " تو"
+        },
+        {
+            "start": 1291.3,
+            "end": 1293.5600000000002,
+            "text": " میں کہوں گا یہ لیکچر"
+        },
+        {
+            "start": 1293.5600000000002,
+            "end": 1294.6200000000001,
+            "text": " یہی پر ختم ہوتا"
+        },
+        {
+            "start": 1294.6200000000001,
+            "end": 1296.0600000000002,
+            "text": " یہ سیریز یہی پر ختم ہوتی ہے"
+        },
+        {
+            "start": 1296.0600000000002,
+            "end": 1297.8600000000001,
+            "text": " ٹیکان"
+        },
+        {
+            "start": 1297.8600000000001,
+            "end": 1299.8,
+            "text": " all the best"
+        },
+        {
+            "start": 1299.8,
+            "end": 1301.94,
+            "text": " for the placements"
+        },
+        {
+            "start": 1301.94,
+            "end": 1302.5600000000002,
+            "text": " ٹیکان"
+        },
+        {
+            "start": 1302.5600000000002,
+            "end": 1303.54,
+            "text": " آپ کو بڑیا بڑیا"
+        },
+        {
+            "start": 1303.54,
+            "end": 1304.3,
+            "text": " بڑیا پڑیا پڑیا"
+        },
+        {
+            "start": 1304.3,
+            "end": 1308.3,
+            "text": " و دیب بیمس کے جو آپ کا انٹریو ہوز میں بڑیا سے بفعوم کر پاو"
+        },
+        {
+            "start": 1308.3,
+            "end": 1309.5800000000002,
+            "text": " انٹریو کو ایڈوٹ نہ ہو"
+        },
+        {
+            "start": 1309.58,
+            "end": 1311.78,
+            "text": " کی بیئے کھانا سے ٹیبیمس پڑیا ہے"
+        },
+        {
+            "start": 1311.78,
+            "end": 1312.96,
+            "text": " بہتی بہتی بہتی"
+        },
+        {
+            "start": 1312.96,
+            "end": 1314.46,
+            "text": " اب میں اپسے کیا رکس کروں گا"
+        },
+        {
+            "start": 1314.46,
+            "end": 1315.28,
+            "text": " کی"
+        },
+        {
+            "start": 1315.28,
+            "end": 1316.8799999999999,
+            "text": " اب یہ سیریز کی بھی ساری ختم ہوتی ہے"
+        },
+        {
+            "start": 1316.8799999999999,
+            "end": 1318.6799999999998,
+            "text": " آپ اس کو ریوائز کروں پھر سے"
+        },
+        {
+            "start": 1318.6799999999998,
+            "end": 1319.74,
+            "text": " ریوائز کروں"
+        },
+        {
+            "start": 1319.74,
+            "end": 1320.86,
+            "text": " ٹیکان"
+        },
+        {
+            "start": 1320.86,
+            "end": 1321.52,
+            "text": " ٹیکان"
+        },
+        {
+            "start": 1321.52,
+            "end": 1323.04,
+            "text": " ریوائز کروں"
+        },
+        {
+            "start": 1323.04,
+            "end": 1324.0,
+            "text": " ٹیکان"
+        },
+        {
+            "start": 1324.0,
+            "end": 1325.02,
+            "text": " Coaching Saul"
+        },
+        {
+            "start": 1325.02,
+            "end": 1325.84,
+            "text": " کروں"
+        },
+        {
+            "start": 1325.84,
+            "end": 1327.22,
+            "text": " SQL"
+        },
+        {
+            "start": 1327.22,
+            "end": 1328.3799999999999,
+            "text": " ٹیکان سکلکے Coaching Saul"
+        },
+        {
+            "start": 1328.3799999999999,
+            "end": 1329.6,
+            "text": " ٹیکان"
+        },
+        {
+            "start": 1329.6,
+            "end": 1332.24,
+            "text": " تو آپ خود سے جاکے گوجلیں کروں"
+        },
+        {
+            "start": 1332.24,
+            "end": 1334.78,
+            "text": " ایک ایک مطنٹٹٹک دیتاம"
+        },
+        {
+            "start": 1364.78,
+            "end": 1367.48,
+            "text": " کے بعد آپ نے بڑھا نوازکل کے گھنٹے کی بڑھے بڑھے اس کے بعد"
+        },
+        {
+            "start": 1367.48,
+            "end": 1370.6399999999999,
+            "text": " اگر آپ کے انٹرست آلا ہے نوازکل میں تو ارزالا جا گے آپ اس کو آگے سے پڑھا"
+        },
+        {
+            "start": 1370.6399999999999,
+            "end": 1374.48,
+            "text": " ٹھیک ہے اس کے ساتھ ختم کرتے ہیں سیریس کو ایک سلیکٹر کوئی جہیم پر"
+        },
+        {
+            "start": 1374.48,
+            "end": 1379.12,
+            "text": " اور آپ سے کیکےست آپ جاؤ اور جاکے InstaGrampe Story"
+        },
+        {
+            "start": 1379.12,
+            "end": 1381.16,
+            "text": " DALOB his customer short, Leket"
+        },
+        {
+            "start": 1381.16,
+            "end": 1383.96,
+            "text": " اور آپ کیا کر ہوگے InstaGrampe Story DALOB"
+        },
+        {
+            "start": 1383.96,
+            "end": 1385.16,
+            "text": " اور TAG کر ہوگے"
+        },
+        {
+            "start": 1385.16,
+            "end": 1386.8799999999999,
+            "text": " TAG کر ہوگے"
+        },
+        {
+            "start": 1386.88,
+            "end": 1388.88,
+            "text": " مجھے"
+        },
+        {
+            "start": 1388.88,
+            "end": 1392.88,
+            "text": " مجھے TAG کر ہوگے"
+        },
+        {
+            "start": 1392.88,
+            "end": 1394.88,
+            "text": " LOWBUBBUR کو TAG کر ہوگے"
+        },
+        {
+            "start": 1394.88,
+            "end": 1397.88,
+            "text": " اور CODE HELD"
+        },
+        {
+            "start": 1397.88,
+            "end": 1400.88,
+            "text": " our InstaGrampe Story Channel"
+        },
+        {
+            "start": 1400.88,
+            "end": 1402.88,
+            "text": " Sorry Page"
+        },
+        {
+            "start": 1402.88,
+            "end": 1406.88,
+            "text": " our InstaGrampe Story Page"
+        },
+        {
+            "start": 1406.88,
+            "end": 1408.88,
+            "text": " our InstaGrampe Story Page"
+        },
+        {
+            "start": 1408.88,
+            "end": 1411.38,
+            "text": " پس کو TAG کر ہوگے"
+        },
+        {
+            "start": 1411.38,
+            "end": 1411.88,
+            "text": " تک ہے"
+        },
+        {
+            "start": 1411.88,
+            "end": 1413.88,
+            "text": " so you have got a screenshot list of things"
+        },
+        {
+            "start": 1413.88,
+            "end": 1414.88,
+            "text": " and this lecture"
+        },
+        {
+            "start": 1414.88,
+            "end": 1416.88,
+            "text": " we end this whole journey here"
+        },
+        {
+            "start": 1416.88,
+            "end": 1420.88,
+            "text": " we get a new and big series"
+        },
+        {
+            "start": 1420.88,
+            "end": 1422.88,
+            "text": " you will help us"
+        },
+        {
+            "start": 1422.88,
+            "end": 1424.88,
+            "text": " till then good bye"
+        },
+        {
+            "start": 1424.88,
+            "end": 1425.88,
+            "text": " best of luck"
+        }
+    ]
+}

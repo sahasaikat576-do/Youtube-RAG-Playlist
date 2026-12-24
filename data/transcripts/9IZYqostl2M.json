@@ -1,0 +1,2988 @@
+{
+    "video_id": "9IZYqostl2M",
+    "title": "Kadane's Algorithm | Maximum Subarray Sum | DSA Series by Shradha Ma'am",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSSA series and today we are going to solve the question of maximum sub-array sum using Kadhan's algorithm. Now in this DSSA series, these are a different different array questions that we will cover in our series, which I am going to start with today's Kadhan's algorithm. Now data structures and algorithms are going to be very in depth. So if you want to learn more about DSSA, you will get the same channel in this playlist. Now let's start with the question of maximum subarray sum. We will solve this question in three parts. First of all, we will know exactly what is the exact size of the subarray sum. After that we will talk about the brute force approach and then we are going to solve the same question using Kadhan's algorithm, which is the most optimized approach. So if you already know the basics of subarray, if you already know the brute force, then you will get time stamps. We can start with Kadhan's algorithm directly. When we talk about subarray, subarray is the continuous part of a given array. That is, if we take a small part of this array, then it will be subarray. And that part should not be kept in place. For example, this single element is also a subarray. This set of three elements is also a subarray. If we consider the entire array, this is also a valid subarray. So all array is a continuous part. Like if we talk about this array, then the single element will be subarray 1, 1, 2, 3, 4, 5, 2, 2, 2, 2, 2, 3, 4, 4, 5, 4, 5, that means we are talking about the same subarray. In three elements, one, two, three, 4, 3, 4, 5, 4, and 5 will be added. In four elements, in subarrays, two, three, four, five will be added. And five elements will be added in subarray. So all these all possible subarrays are in this particular array. Now, mathematically, if any array size is n, then all the total number of subarrays are n into n plus 1 divided by 2. Which we can also verify. Here, the value of n is 5 k equal. So the total number of subarrays should be 5 into 6 by 2, which is equal to 15. Here, count the number of subarrays, so 5 plus 4 plus 3 plus 2 plus 1, this number is also equal to 15. Now, let's talk about some given array. We can print out the subarrays in this way. Basically, when we talk about the subarray, we know it's a continuous part of the array. So, some of the parts of the array will be starting point, and some of the parts of the array will be ending point. If we get the starting and ending point, then we will get the entire subarray. For example, I know that my start is index is equal to 1. And my end is index is equal to 3. So, I have this given subarray, I will get this. So, I have to get the start and end point, which I can get from my subarray. Now, some subarrays start from zero. One subarray starts from zero, and the end is zero. If the start is zero, then the end is zero, then the end is zero. And the end is zero. There is another element inside it. One subarray is equal to 1. So, zero and 1 will be here, one subarray starts from zero and that becomes zero. So, zero starts from zero and ends on zero. The subarrays are equal to 3 and the end of four. There are three subsets over four subsets over zero. So, if I pick up the starting point once, then I just have to get all the possible endings. So, next time, starting point was equal to 1. تو کوئی Saberi, جو 1 سے start, 1 پریRight, 1 پریRight, کوئی ہے جو 2 پریRight, کوئی 3 پریRight, کوئی 4 پریRight, ایس طریقے سے, ending point, tick 1 آsq, 2 آsq, 3 آsq, 4 آsq, vers start vers start so why not start to start we have a loop where start starts from 0 start is less than our array and start will be plus plus now we have to start at a time we always take n-1 here 2 basically we have to take n-1 to start so our loop is going to start from start to end to end we will do it plus plus so we can travel from this way if we start and end we can start a loop from start to end we can print all the elements so we can convert the loop into code to print all of our sub-aries we are only doing the print we will do a loop where start starts with 0 start is less than n start will be plus plus for integer our end is going to start from start n less than n and we will do a more loop sd i less than equal to end i plus plus and every time we will do a layout we will do a layout which is part of our sub-ary in fact we will not print any space here we will print a space here and we will do a layout end of line all the sub-aries will print in a very good way if we run this code we will have all the possible sub-aries in the first line the first and the second the two start the two start the first and the second start the third and the third start in this way we can print all the sub-aries in three nested loops this is our entire sub-ary concept let's talk about our original question which is maximum sub-ary basically we have given array we have to print the sub-are minus 1 and the sub-are and the sub-are and the sub-are we can do so ھاں ہی ہوں کہ ہمارا جو میکسمم سبری ہے وہ یہی والا سبری بنے والا ہے اور اس کا سمنک لگا 15 کے ایکوال کیوں کی لفٹ میں جو توٹل بن رک تریقی سے نگیٹیب نمر بنےگا minus 1 RIGHT کو بینڈ کریں گے تو minus 8 یہ تو ہمارے سبری سمکوں دکریزی کریں گے تو اس پورٹیکٹیلیر ایری کو دیکھر مجھے پتے چل رہے ہیں یہ میرا میکسمم سبری سمکوں رہے ہیں اب یہاں پر میکسمم سبری سمکنکارنے کی اسے سمپل کا مطلب ہوتا ہے جو سب سے پہلی اپروج آپ کو اہیٹ کرتی ہو سے بروٹ فور سپروچ کہتے پر گرامنگ کے اندر بروٹ فور سپروچ یہ ہو گی کی آپ سارے کی سارے سبری نکھاللو اور سب کا سمکنکارلو اور جس بی سبری کا سمکسمم ہوگا جسے ماری پس بہا چاری نمبرزون میں سے میکسمم نمبر نکھالے ہیں ویسے بہا چاری سبری سکنکارلو ان میں سے میکسمم نکھاللو جو بھی میکسمم ہوگا تو اسے ہم کیسے نکھال سکنکارلو تو اسے نکھاللو لیکنے اپنا جو پرانے والا کورد تھا اس کی بات کرتے ہیں تو ہم نے already ساری کی ساری سبری سکنکارلو پر انٹ کروانے کے لئے اس کورد کو لکھا تھا اس کورد میں ہم کیا کر رہی ہے ہم سب سے پہلے ایک start-ing point جسے فور ایک زمپل شروعات میں ہمارا start-ing point ہو گیا start-ing is equal to zero اس کے بعدم دفرین دفرین دفرین نکھنک پورنٹ سکنکارلو جسے پہلے ending point یہاں پر ہو گیا پھر ہمارا end یہاں پر ہو گیا پھر end یہاں پر ہو گیا and then start-ing point from the end تک جانی کے لئے دفرین دفرین دفرین لوبs شلارے تھے تو کیوں کی یہاں پر 3 لوبs شلرے تو اس کورد کی time complexity ہو جاتی بگو of end cube k equal پر اس کے اندر ہم ایک اور اپتیمیزیشن کرسکتے ہیں تو bring this time complexity from end cube to end square 이 time complexity کا конسبسون students کو سمجھارا ہوگا جنہوں نے already time complexity پڑیوے نگ تو اس کو بعد میں بھی ہم کافر کر رہے گے اب یہاں پر excellent optimization in the brute force approach itself یہ ہوتی ہے کہ اگر ہمیں اگر starting point مل گیا تو اس کے بعد جو ہمیں different ending points مل رہے ہیں جسے 1 end یہاں پر ہو گا next end یہاں پر ہو گا next end یہاں پر ہو گا بسی کلی اگر ہم نے اس sabere کا سمجھا ہم already calculated کر لیا تو next sabere کا جب ہم سمجھا ہم Calculate کریں گے تو اس میں پرانا numbhر مجھ دوبارا آد کرنی کی ضرورت نہیں ہے پرانا سمجھتے میں پرانا میری پس ہی اس میں بسی نایا numbhر آد کر دوبارا اگر ہمیں اس sabere کا سمجھا ہم Calculate کر لیا next time میری پس ایک اور بڑی سائیس کا سبری آگہ تو اس میں 3 اور minus 4 کا سمجھتے میں پرانا سمجھا ہم already پرانا سمجھا ہمیں 5 کا سمجھا ہم ایک سر آد کر دوبارا تو بسی کلی اگر common start اور common start سے کچھ نمبرس کا سمجھے پسا already calculated ہے تو اس میں مجھے بسپنے نائے end کا سمجھا ہم آد کرنا ہے کیوں کی پرانا والا تو میں نے پرانے ستوٹے سبری کے لولڈی Calculate کر لیا گا تو بسی کلی دا اپروچس کی ہمیں کوئی 3rd اس بار loop نہیں چاہئے ہم کیا کر سکتے ہیں ہم simply اپنے ایک start میں کاللیں گے start کے بعد ہم اپنے ایک variable بن آسکتے ہیں called current sum current sum کی value ہم شروع کر دیں گے ضرو کے ساتھ let's suppose ابھی current sum ہے ضرور اب current sum کیا لیکن ایک end آہیگا شروعات میں end 0 یہ یہ یہ basically my end شروعات میں start 0 is end 0 is need تو ہم کیا کریں گے current sum کیا ہم آد کر دیں گے اپنے array of end value ہمیں ہر بار اس end کو اپنے sum کیا ہمیں کر دیں گے اپنے sum کیا ہمیں اپنے sum کیا ہمیں کیا ہمیں کیا ہمیں کیا ہمیں کیا ہمیں کیا ہمیں تو یہ ہماری overall brute force approachtaking , its , its , its , its , its , its . Its , its , its , its . its پر ہم ہر بار کرنٹсام کی value کو کر دے تھی ارے of end k equal and max sum is equal to maximum of current sum and maximum لس میں ہم print کر واتیں گے جو بھی ہمارے maximum sabhere sum ki value equal to max sum safe und run max sum sabhere sum ہماری پاس آجہ گئے گئے 15 k equal and ecco hme nikal kiliit kia tha basically ajo maximum sabhere sum hi یہ اس sabhere ke liye hmearipas nikal karar aayi اب یہ دو ہو گئی ہماری brute force approach جس میں ہمیں بگو فینسکوے time lipte hai پر اس سے بھی ایک ایک او اپتیمائیز اپروچ exist karti hai which is called kadhan zilgordan so next we are going to solve the problem of maximum sabhere sum using kadhan zilgordan تو ہماری پاس وحی سے him given area اور اس area se hme us sabhere ka sam nikal naay جو sabhere sum maximum تو kadhan zilgordan kes logic keu pr kis intuution keu pr vork karti hai u ski baat karti hai تو kadhan zilgordan kes intuution keu pr vork karti hai وہ بیسی کلی دو numbis ka sam calculate karni ka intuution hai اگر ہماری پاس آجہ اولڈی کوئی positive numbere اس میں ہم positive کو add karar aayi تو ہمیں پتا فینن لنسر positive aayi ga اگر ہماری پاس کوئی چھوٹa negative numbere اس میں ہم کوئی بڑا negative numbere کریں گے تو بھی انسر positive aayi ga لیکن اگر ہماری پاس کوئی چھوٹa positive numbere جس کے اندر ہم کوئی بڑا negative numbere کریں گے تو ہمارے انسر negative aayi تو kadhan zilgordan kes logic keu pr vork karti hai بیسی کلی اگر آپ کے پاس آجہ اولڈی کو sabhere sum positive aayi یا لیکن اگر چھوٹa negative biaar hai اس sum میں اپیک بڑا negative aayi ga نہیں کرنا چاہوگے کیا جب بھی کوئی positive value اس کے اندر negative aayi ga تو اس سے ہمیں ساوڑیو دکریز ہوگی اس سے کبھی بھی میکسیمم sabhere sum نہیں آسکتا تو کبھی بھی اگر آپ sabhere sum بیکنم's negative تو kadhan zilgordan kei tha hai اسے ریست کر دو تو zero کیو کی sabhere sum ke anndari ke negative value aayi ga کرنے سے aayi ki aabzir o value ko aayi ga کر دو that is the entire logic of kadhan zilgordan تو اٹ کدhan zilgordan says اس کی ہم دو variables link current sum and aikapna max sum max sum میں ہمارے انسر store hooga current sum میں ہم اپنے current subhere ka sum store ka bhaii گیے اب kadhan zilgordan kethi ki ہم اپنے aayi ki uprich single loop schalei aayi ki کر ke aikikar ke aikikar ke aikikar ke elements ko current sum ke anndari kaar te rengi اور کبھی بھی اگر current sum ki value less than zero جاتی ہے negative o jatia تو اسے ہمیں دو بارa reset kaar de naayi to zero کیو کی sabhere continuous cheese ote hai جیسے for example یہاں پر let's suppose current sum hai suruaat mein zero current sum ke anndari me ne 3 q aad kaar de ya to current sum 3 ogea پھر اس کے بعد ہم next index per gaayi current sum ke anndari me ne minus 4 q aad kaar de ya to current sum minus 1 ogea اب kadhan zilgordan kethi ki اپنے 2 o elements ko kebhi aapne answer ke anndari ne krsak te q aad ne krsak te ki in 2 o numbers ka mila ke jo sumaat hai that is equal to minus 1 and minus 1 aagar am aapne answer ke anndari aad kaar dea تو aagay koi bi agar positive value ogei max sum sabhere sum ki value ko chota i keaar ega تو ہمی کیا کرنا i ndono values ko bhu li jao ki aagzist karti hai aur current sum ko dhubara reset kar do to zero تو جیسے یہ minus 1 aag haam ni kya kia i ndomara reset kar diya dhubara zero aur abhamaar aag jo sabhere hoga wo yehaas start ogea اب hum fresh new sabhere ko yehaasay start karenger purani values ko bhu li jaaenge ki ki purani values hame i ndom bada negative hai yea kontribute kar kare te hai tbhade negatives ko kebhi answer ke anndari ne dea na تو kadaan zilgodim keta hai ki ek loop chalana hai for integer i ekul zero i less than n i plus plus tak hai baar muji kya karni har baar aagzikha karni apne current sum ke anndar hame aagz kar leina hai apna aare of i ko aagzikha karni hai aagzikha karni hai aagzikha karni hai maagzum se karni kaise kareni k jo bhi maagzimha am of current sum and maxim hoga wo maare answer ke anndar jaake store hoo jai ka aagzikha karni hai aagzikha karni hai to dobara se hame current sum ko initialize kareni aazziru yehri initialization ki hooray ki purani value ka bhi answer ke anndar aadhi ni hoosakte jis ka overall answer negative hai to current sum ko am zero se initialize karsakte hame and maxim ko initialize karsakte hame with int min abig baar dry run karkare te kye aaproach exactly kese wak kare te hai shurwaat mein current sum zero hoga shurwaat mein max sum hoga minus infinity se kye sa kye sa kte hai ap shurwaat kare te hai apne zero at indexi shurwaat mein max sum hoga shurwaat mein max sum 3 par gaay 3 par gaay to amne current sum ko aad kardia yaha par uske bad hame ne se max sum se compare kia to max sum ki value oge 3 ke equal fer yeh kandishan to true hui ni uske bad hame ne update kardia jabam minus 4 par aay to minus 4 ko current sum ke anndar aad kardine to current sum ke anndar aad hookar minus 4 total value ojai ki minus 1 ke equal max sum sum se compare karene to max sum oge ready bada hai ab current sum ke aalizden zero hai lezden zero hai to hame pata jalia in dono values ko kabhi karene hai to isko re-initialize kardu to zero to current sum abhoge hame zero ke equal uske bad next index par gaay yeh kandishan to true hui ni yaha par 5 aad hoge hame to current sum me 5 aad hoge hame to value hoge hame 5 ke equal max sum se compare karene max sum me 5 aad hoge hame aad kandishan to true hui ni vei uske bad index bada hai 4 par aay 4 aad hoge hame to value hoge hame 9 ke equal 9 ko compare karene hai max sum se to max sum b hoge hame 9 ke equal abhi kuch bhi value negative nahi fer minus 1 par gaay erika answer hai abhi jo overall logic hame ne liqha hai isko hame pata current sum ke hame hame value ko aad hoge hame hame kese pata ki yeh jo current sum less than zero wali kandishan hai reset karne wala kaam hai yeh maximum sum calculatone se pehle aana ji yeh bad me aana ji yeh besi ka liye aata hai from this edge case let's suppose hame aripas ek ae sa eri hai jiske hame value zee saari negative hai minus 1 minus 2 minus 3 minus 4 minus 5 isk hame kese saari hi values negative hame tapto hame pata hai ki maximum sabhere sum jo hame aripas nikal kar ae ga wo already ae negative value to agar hame maximum sabhere sum calculatone se pehle ae usvalu ko reset karne ke to zero to hame aripas answer me zero ae ga negative value nahi ae ga per sahi answer negative value huna ji yeh isk particular area kile jiske mein saari elements negative to hame aripas wo sahi answer ae wo negative value wala sahi answer ae isk liye reset wala kaam hame last me garte hai jab hame aripas at least ae kbar maximum sabhere sum calculatone se to ae si liye ae jo reset wala kaam hame isk hame na fore loop ke saar i kaam hame me last me garte hai to haar jiske hajo jo order ho dhai wo kese na kese particular situation se related ho dhai to kabhi bhi agar hame isk hake ki ayagodham se mein saar i hame to kansi kandishan pehle liki kaa jaar i hame baad me liki kaa jaar i hame haar jiske haapke paak pak proper reasoning oon haa haar jiske hame sa mein saar i hame ke ko shes karne hai kuch shes ke ae kuch shes karne hai wo hame arie edge cases ja corner cases keaandar chupe ho the isk hari ki ki jo situation ho the jutho da sa normal example se hut kar ho the wo neha hame edge cases ja corner cases kaya te questions keaandar to ae jo puri approach hai isk ho ekbar aapne lead code link paa jaka sabhme atkarte hai hame arie dse sheet keaandar hari question ke saamne hame usk ha link mil jega to link paa jaka this is problem number 53 on lead code called maximum sabhere ae sawal hai given an integer aere nam fine the sabhere with the largest sum and return its sum hame kea karnai yeh hame arie aere ae vector given hai to ke dhan jalgornnam ke li sabhse phe leha hame karnt sum likna ae kultu zero ae and hame max sum likna ae equal to integer min hame ke loop chalasak teha victas par hame ke fore each loop chalaayenge integer value innums loop keaandar sabhse phe leha hame karnant sum ko calculate karenke to current sum is equal to this value hame ke baad hamaak sum ko calculate karenke is equal to maximum of current sum and max sum and uske baad hame reset wala kaam karenke hame喜欢 karen som ko value less than zero hame keu schke case mein karen som ko reinitialise karenke to zero hame keu sa karenke to zero hame keu sa karenke to zero hame karenke last mein ram keum return hame kee hame retern kaame hame keu sa karenke hame karenke hame karenke hame karenke hame karenke hame karenke کутствияm, सارے test cures are aur ay and we can submit our code. So, this is our code submit, We can also analyze time complexity here, which is equal to big off end. So, we use the CADANZELL GORDUM as our maximum sub-error. Also, our CADANZELL GORDUM is a type of dynamic programming algorithm. Dynamic programming is generally like this. In which if we have a big problem, like our big problem was, Area سے, 그 کا maximum sabere saam nikal na. So, this problem, we are talking about small things, first solve small problems, then solve big problems. So, for us, we have only one index, first calculate this sabere, then calculate this sabere, then we tried to calculate these three, so this way, slowly, like our sabere size is increasing, so, our problem is increasing. So, first we calculated this sabere, and then we have the final answer for small sabere, so, we are solving the maximum sabere of the complete area, so, we are not able to understand the dynamic programming in detail, so, we will be able to conduct the end of the session in our entire DSS series, so, when we complete the binary tree, when we complete the graphs, then we will be able to solve the dynamic programming in different different directions. So, for now, if the concept of DP is not exactly clear, because there are many technical things in DP, like, optimal substructure or overlapping problems. So, the concept of this concept is to question a lot of the concepts that are dedicated to this, we will be able to conduct the DP section. Now, let's come back to our sheet. There are some questions in the sheet that are not pre-requisite, but if we only know the concept of the array, then we will solve the questions. But in some questions, we will be able to see pre-requisites. For example, three, we have a four-some-valo question. For this, we will need to have a hashing, we will need to do the next permutation. For this, we need to be able to do sorting, if we want to solve a fine duplicate, then the listed cycle approach, is slow and fast-point. That is our basic logic. So, the questions we have our ofarequisites, instead of valid one, we will be able to do clear concepts, via the individual array of questions. And when we ask them about hashing, we will solve the problems. When we ask them about sorting, then we will solve these problems. When we guess to solve the explanation about the study of today's array, so one time, we will solve the challenges of solving contents. تو اس tary ke se hain our approach rei ki ia ju puri ki puri dhe se sheet hai Iskom time we update kar terein ge ho sakt aa hiska interface ka aafi saari cheese hai change ho jai time ke saat But you can access this sheet Iska link abko niche description box ke anndar mil jai ka aur isi ke anndar aapko saari ki saari problem skejul links hai wo bhi mil jai hain ke Ka hai ho ki aashke lecture ke anndar hain ka dance el gordon machis sa sama ajayogi It is an important el gordon ki ki aki saari interviews ka anndar kaayi saari coding test ka anndar bootshi saat hain Aashke leit naay mil tain ek swedom chilzhan keep learning And keep exploring",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.44,
+            "text": " Hi everyone and welcome to the complete DSSA series and today we are going to solve the"
+        },
+        {
+            "start": 8.44,
+            "end": 12.08,
+            "text": " question of maximum sub-array sum using Kadhan's algorithm."
+        },
+        {
+            "start": 12.08,
+            "end": 16.84,
+            "text": " Now in this DSSA series, these are a different different array questions that we will cover"
+        },
+        {
+            "start": 16.84,
+            "end": 21.56,
+            "text": " in our series, which I am going to start with today's Kadhan's algorithm."
+        },
+        {
+            "start": 21.56,
+            "end": 25.72,
+            "text": " Now data structures and algorithms are going to be very in depth."
+        },
+        {
+            "start": 25.72,
+            "end": 31.72,
+            "text": " So if you want to learn more about DSSA, you will get the same channel in this playlist."
+        },
+        {
+            "start": 35.72,
+            "end": 39.72,
+            "text": " Now let's start with the question of maximum subarray sum."
+        },
+        {
+            "start": 39.72,
+            "end": 41.72,
+            "text": " We will solve this question in three parts."
+        },
+        {
+            "start": 41.72,
+            "end": 45.72,
+            "text": " First of all, we will know exactly what is the exact size of the subarray sum."
+        },
+        {
+            "start": 45.72,
+            "end": 50.72,
+            "text": " After that we will talk about the brute force approach and then we are going to solve the same"
+        },
+        {
+            "start": 50.72,
+            "end": 53.72,
+            "text": " question using Kadhan's algorithm, which is the most optimized approach."
+        },
+        {
+            "start": 53.72,
+            "end": 57.72,
+            "text": " So if you already know the basics of subarray, if you already know the brute force,"
+        },
+        {
+            "start": 57.72,
+            "end": 61.72,
+            "text": " then you will get time stamps. We can start with Kadhan's algorithm directly."
+        },
+        {
+            "start": 61.72,
+            "end": 66.72,
+            "text": " When we talk about subarray, subarray is the continuous part of a given array."
+        },
+        {
+            "start": 66.72,
+            "end": 70.72,
+            "text": " That is, if we take a small part of this array, then it will be subarray."
+        },
+        {
+            "start": 70.72,
+            "end": 73.72,
+            "text": " And that part should not be kept in place."
+        },
+        {
+            "start": 73.72,
+            "end": 76.72,
+            "text": " For example, this single element is also a subarray."
+        },
+        {
+            "start": 76.72,
+            "end": 79.72,
+            "text": " This set of three elements is also a subarray."
+        },
+        {
+            "start": 79.72,
+            "end": 83.72,
+            "text": " If we consider the entire array, this is also a valid subarray."
+        },
+        {
+            "start": 83.72,
+            "end": 86.72,
+            "text": " So all array is a continuous part."
+        },
+        {
+            "start": 86.72,
+            "end": 90.72,
+            "text": " Like if we talk about this array, then the single element will be subarray 1,"
+        },
+        {
+            "start": 90.72,
+            "end": 97.72,
+            "text": " 1, 2, 3, 4, 5, 2, 2, 2, 2, 2, 3, 4, 4, 5, 4, 5,"
+        },
+        {
+            "start": 97.72,
+            "end": 101.72,
+            "text": " that means we are talking about the same subarray."
+        },
+        {
+            "start": 101.72,
+            "end": 106.72,
+            "text": " In three elements, one, two, three, 4, 3, 4, 5, 4,"
+        },
+        {
+            "start": 106.72,
+            "end": 107.72,
+            "text": " and 5 will be added."
+        },
+        {
+            "start": 107.72,
+            "end": 111.72,
+            "text": " In four elements, in subarrays, two, three, four, five will be added."
+        },
+        {
+            "start": 111.72,
+            "end": 115.72,
+            "text": " And five elements will be added in subarray."
+        },
+        {
+            "start": 115.72,
+            "end": 121.72,
+            "text": " So all these all possible subarrays are in this particular array."
+        },
+        {
+            "start": 121.72,
+            "end": 124.72,
+            "text": " Now, mathematically, if any array size is n,"
+        },
+        {
+            "start": 124.72,
+            "end": 130.72,
+            "text": " then all the total number of subarrays are n into n plus 1 divided by 2."
+        },
+        {
+            "start": 130.72,
+            "end": 133.72,
+            "text": " Which we can also verify. Here, the value of n is 5 k equal."
+        },
+        {
+            "start": 133.72,
+            "end": 138.72,
+            "text": " So the total number of subarrays should be 5 into 6 by 2, which is equal to 15."
+        },
+        {
+            "start": 138.72,
+            "end": 140.72,
+            "text": " Here, count the number of subarrays,"
+        },
+        {
+            "start": 140.72,
+            "end": 144.72,
+            "text": " so 5 plus 4 plus 3 plus 2 plus 1, this number is also equal to 15."
+        },
+        {
+            "start": 144.72,
+            "end": 146.72,
+            "text": " Now, let's talk about some given array."
+        },
+        {
+            "start": 146.72,
+            "end": 149.72,
+            "text": " We can print out the subarrays in this way."
+        },
+        {
+            "start": 149.72,
+            "end": 154.72,
+            "text": " Basically, when we talk about the subarray, we know it's a continuous part of the array."
+        },
+        {
+            "start": 154.72,
+            "end": 156.72,
+            "text": " So, some of the parts of the array will be starting point,"
+        },
+        {
+            "start": 156.72,
+            "end": 158.72,
+            "text": " and some of the parts of the array will be ending point."
+        },
+        {
+            "start": 158.72,
+            "end": 162.72,
+            "text": " If we get the starting and ending point, then we will get the entire subarray."
+        },
+        {
+            "start": 162.72,
+            "end": 166.72,
+            "text": " For example, I know that my start is index is equal to 1."
+        },
+        {
+            "start": 166.72,
+            "end": 169.72,
+            "text": " And my end is index is equal to 3."
+        },
+        {
+            "start": 169.72,
+            "end": 173.72,
+            "text": " So, I have this given subarray, I will get this."
+        },
+        {
+            "start": 173.72,
+            "end": 179.72,
+            "text": " So, I have to get the start and end point, which I can get from my subarray."
+        },
+        {
+            "start": 179.72,
+            "end": 181.72,
+            "text": " Now, some subarrays start from zero."
+        },
+        {
+            "start": 181.72,
+            "end": 184.72,
+            "text": " One subarray starts from zero, and the end is zero."
+        },
+        {
+            "start": 184.72,
+            "end": 188.72,
+            "text": " If the start is zero, then the end is zero, then the end is zero."
+        },
+        {
+            "start": 188.72,
+            "end": 189.72,
+            "text": " And the end is zero."
+        },
+        {
+            "start": 189.72,
+            "end": 191.72,
+            "text": " There is another element inside it."
+        },
+        {
+            "start": 191.72,
+            "end": 193.72,
+            "text": " One subarray is equal to 1."
+        },
+        {
+            "start": 193.72,
+            "end": 198.72,
+            "text": " So, zero and 1 will be here, one subarray starts from zero and that becomes zero."
+        },
+        {
+            "start": 198.72,
+            "end": 201.72,
+            "text": " So, zero starts from zero and ends on zero."
+        },
+        {
+            "start": 201.72,
+            "end": 204.72,
+            "text": " The subarrays are equal to 3 and the end of four."
+        },
+        {
+            "start": 204.72,
+            "end": 208.72,
+            "text": " There are three subsets over four subsets over zero."
+        },
+        {
+            "start": 208.72,
+            "end": 211.72,
+            "text": " So, if I pick up the starting point once,"
+        },
+        {
+            "start": 211.72,
+            "end": 214.72,
+            "text": " then I just have to get all the possible endings."
+        },
+        {
+            "start": 214.72,
+            "end": 217.72,
+            "text": " So, next time, starting point was equal to 1."
+        },
+        {
+            "start": 217.72,
+            "end": 220.76,
+            "text": " تو کوئی Saberi, جو 1 سے start, 1 پریRight, 1 پریRight,"
+        },
+        {
+            "start": 220.76,
+            "end": 224.02,
+            "text": " کوئی ہے جو 2 پریRight, کوئی 3 پریRight, کوئی 4 پریRight,"
+        },
+        {
+            "start": 224.02,
+            "end": 228.42,
+            "text": " ایس طریقے سے, ending point, tick 1 آsq, 2 آsq, 3 آsq, 4 آsq,"
+        },
+        {
+            "start": 228.42,
+            "end": 239.94,
+            "text": ""
+        },
+        {
+            "start": 239.94,
+            "end": 241.94,
+            "text": " vers start"
+        },
+        {
+            "start": 241.94,
+            "end": 243.94,
+            "text": " vers start"
+        },
+        {
+            "start": 243.94,
+            "end": 245.94,
+            "text": " so why not start"
+        },
+        {
+            "start": 245.94,
+            "end": 246.94,
+            "text": " to start"
+        },
+        {
+            "start": 246.94,
+            "end": 247.94,
+            "text": " we have a loop"
+        },
+        {
+            "start": 247.94,
+            "end": 249.94,
+            "text": " where start starts from 0"
+        },
+        {
+            "start": 249.94,
+            "end": 251.94,
+            "text": " start is less than"
+        },
+        {
+            "start": 251.94,
+            "end": 253.94,
+            "text": " our array"
+        },
+        {
+            "start": 253.94,
+            "end": 255.94,
+            "text": " and start will be"
+        },
+        {
+            "start": 255.94,
+            "end": 257.94,
+            "text": " plus plus"
+        },
+        {
+            "start": 257.94,
+            "end": 259.94,
+            "text": " now we have to"
+        },
+        {
+            "start": 259.94,
+            "end": 261.94,
+            "text": " start at a time"
+        },
+        {
+            "start": 261.94,
+            "end": 263.94,
+            "text": " we always take"
+        },
+        {
+            "start": 263.94,
+            "end": 265.94,
+            "text": " n-1"
+        },
+        {
+            "start": 265.94,
+            "end": 267.94,
+            "text": " here 2"
+        },
+        {
+            "start": 267.94,
+            "end": 269.94,
+            "text": " basically we have to take n-1"
+        },
+        {
+            "start": 269.94,
+            "end": 271.94,
+            "text": " to start"
+        },
+        {
+            "start": 271.94,
+            "end": 273.94,
+            "text": " so our loop"
+        },
+        {
+            "start": 273.94,
+            "end": 275.94,
+            "text": " is going to start from start"
+        },
+        {
+            "start": 275.94,
+            "end": 277.94,
+            "text": " to end"
+        },
+        {
+            "start": 277.94,
+            "end": 279.94,
+            "text": " to end"
+        },
+        {
+            "start": 279.94,
+            "end": 281.94,
+            "text": " we will do it"
+        },
+        {
+            "start": 281.94,
+            "end": 283.94,
+            "text": " plus plus"
+        },
+        {
+            "start": 283.94,
+            "end": 285.94,
+            "text": " so we can travel"
+        },
+        {
+            "start": 285.94,
+            "end": 287.94,
+            "text": " from this way"
+        },
+        {
+            "start": 287.94,
+            "end": 289.94,
+            "text": " if we start"
+        },
+        {
+            "start": 289.94,
+            "end": 291.94,
+            "text": " and end"
+        },
+        {
+            "start": 291.94,
+            "end": 293.94,
+            "text": " we can start a loop"
+        },
+        {
+            "start": 293.94,
+            "end": 295.94,
+            "text": " from start to end"
+        },
+        {
+            "start": 295.94,
+            "end": 297.94,
+            "text": " we can print all the elements"
+        },
+        {
+            "start": 297.94,
+            "end": 299.94,
+            "text": " so we can convert"
+        },
+        {
+            "start": 299.94,
+            "end": 301.94,
+            "text": " the loop into code"
+        },
+        {
+            "start": 301.94,
+            "end": 303.94,
+            "text": " to print all of our sub-aries"
+        },
+        {
+            "start": 303.94,
+            "end": 305.94,
+            "text": " we are only doing the print"
+        },
+        {
+            "start": 305.94,
+            "end": 307.94,
+            "text": " we will do a loop"
+        },
+        {
+            "start": 307.94,
+            "end": 309.94,
+            "text": " where start starts"
+        },
+        {
+            "start": 309.94,
+            "end": 311.94,
+            "text": " with 0"
+        },
+        {
+            "start": 311.94,
+            "end": 313.94,
+            "text": " start is less than n"
+        },
+        {
+            "start": 313.94,
+            "end": 315.94,
+            "text": " start will be plus plus"
+        },
+        {
+            "start": 315.94,
+            "end": 317.94,
+            "text": " for integer"
+        },
+        {
+            "start": 317.94,
+            "end": 319.94,
+            "text": " our end is going to start from start"
+        },
+        {
+            "start": 319.94,
+            "end": 321.94,
+            "text": " n less than n"
+        },
+        {
+            "start": 321.94,
+            "end": 323.94,
+            "text": " and we will do a more loop"
+        },
+        {
+            "start": 323.94,
+            "end": 325.94,
+            "text": " sd"
+        },
+        {
+            "start": 325.94,
+            "end": 327.94,
+            "text": " i less than equal to"
+        },
+        {
+            "start": 327.94,
+            "end": 329.94,
+            "text": " end i plus plus"
+        },
+        {
+            "start": 329.94,
+            "end": 331.94,
+            "text": " and every time we will do a layout"
+        },
+        {
+            "start": 331.94,
+            "end": 333.94,
+            "text": " we will do a layout"
+        },
+        {
+            "start": 333.94,
+            "end": 335.94,
+            "text": " which is part of our sub-ary"
+        },
+        {
+            "start": 335.94,
+            "end": 337.94,
+            "text": " in fact"
+        },
+        {
+            "start": 337.94,
+            "end": 339.94,
+            "text": " we will not print any space here"
+        },
+        {
+            "start": 339.94,
+            "end": 341.94,
+            "text": " we will print"
+        },
+        {
+            "start": 341.94,
+            "end": 343.94,
+            "text": " a space here"
+        },
+        {
+            "start": 343.94,
+            "end": 345.94,
+            "text": " and we will do a layout"
+        },
+        {
+            "start": 345.94,
+            "end": 347.94,
+            "text": " end of line"
+        },
+        {
+            "start": 347.94,
+            "end": 349.94,
+            "text": " all the sub-aries"
+        },
+        {
+            "start": 349.94,
+            "end": 351.94,
+            "text": " will print in a very good way"
+        },
+        {
+            "start": 351.94,
+            "end": 353.94,
+            "text": " if we run this code"
+        },
+        {
+            "start": 353.94,
+            "end": 355.94,
+            "text": " we will have all the possible sub-aries"
+        },
+        {
+            "start": 355.94,
+            "end": 357.94,
+            "text": " in the first line"
+        },
+        {
+            "start": 357.94,
+            "end": 359.94,
+            "text": " the first and the second"
+        },
+        {
+            "start": 359.94,
+            "end": 361.94,
+            "text": " the two start"
+        },
+        {
+            "start": 361.94,
+            "end": 363.94,
+            "text": " the two start"
+        },
+        {
+            "start": 363.94,
+            "end": 365.94,
+            "text": " the first and the second start"
+        },
+        {
+            "start": 365.94,
+            "end": 367.94,
+            "text": " the third and the third start"
+        },
+        {
+            "start": 367.94,
+            "end": 369.94,
+            "text": " in this way"
+        },
+        {
+            "start": 369.94,
+            "end": 371.94,
+            "text": " we can print all the sub-aries"
+        },
+        {
+            "start": 371.94,
+            "end": 373.94,
+            "text": " in three nested loops"
+        },
+        {
+            "start": 373.94,
+            "end": 375.94,
+            "text": " this is our entire sub-ary concept"
+        },
+        {
+            "start": 375.94,
+            "end": 377.94,
+            "text": " let's talk about our original question"
+        },
+        {
+            "start": 377.94,
+            "end": 379.94,
+            "text": " which is maximum sub-ary"
+        },
+        {
+            "start": 379.94,
+            "end": 381.94,
+            "text": " basically"
+        },
+        {
+            "start": 381.94,
+            "end": 383.94,
+            "text": " we have given array"
+        },
+        {
+            "start": 383.94,
+            "end": 393.94,
+            "text": " we have to print the sub-are"
+        },
+        {
+            "start": 393.94,
+            "end": 395.94,
+            "text": " minus 1"
+        },
+        {
+            "start": 395.94,
+            "end": 399.94,
+            "text": " and the sub-are"
+        },
+        {
+            "start": 399.94,
+            "end": 401.94,
+            "text": " and the sub-are"
+        },
+        {
+            "start": 401.94,
+            "end": 403.94,
+            "text": " and the sub-are"
+        },
+        {
+            "start": 403.94,
+            "end": 405.94,
+            "text": " we can do so"
+        },
+        {
+            "start": 405.94,
+            "end": 409.94,
+            "text": " ھاں ہی ہوں کہ ہمارا جو میکسمم سبری ہے وہ یہی والا سبری بنے والا ہے"
+        },
+        {
+            "start": 409.94,
+            "end": 413.88,
+            "text": " اور اس کا سمنک لگا 15 کے ایکوال کیوں کی لفٹ میں جو توٹل بن رک"
+        },
+        {
+            "start": 413.88,
+            "end": 415.94,
+            "text": " تریقی سے نگیٹیب نمر بنےگا minus 1"
+        },
+        {
+            "start": 415.94,
+            "end": 417.94,
+            "text": " RIGHT کو بینڈ کریں گے تو minus 8"
+        },
+        {
+            "start": 417.94,
+            "end": 419.94,
+            "text": " یہ تو ہمارے سبری سمکوں دکریزی کریں گے"
+        },
+        {
+            "start": 419.94,
+            "end": 421.94,
+            "text": " تو اس پورٹیکٹیلیر ایری کو دیکھر مجھے پتے چل رہے ہیں"
+        },
+        {
+            "start": 421.94,
+            "end": 423.94,
+            "text": " یہ میرا میکسمم سبری سمکوں رہے ہیں"
+        },
+        {
+            "start": 423.94,
+            "end": 427.94,
+            "text": " اب یہاں پر میکسمم سبری سمکنکارنے کی"
+        },
+        {
+            "start": 427.94,
+            "end": 431.94,
+            "text": " اسے سمپل کا مطلب ہوتا ہے جو سب سے پہلی اپروج آپ کو اہیٹ کرتی ہو"
+        },
+        {
+            "start": 431.94,
+            "end": 433.94,
+            "text": " سے بروٹ فور سپروچ کہتے پر گرامنگ کے اندر"
+        },
+        {
+            "start": 433.94,
+            "end": 435.94,
+            "text": " بروٹ فور سپروچ یہ ہو گی"
+        },
+        {
+            "start": 435.94,
+            "end": 437.94,
+            "text": " کی آپ سارے کی سارے سبری نکھاللو"
+        },
+        {
+            "start": 437.94,
+            "end": 439.94,
+            "text": " اور سب کا سمکنکارلو"
+        },
+        {
+            "start": 439.94,
+            "end": 441.94,
+            "text": " اور جس بی سبری کا سمکسمم ہوگا"
+        },
+        {
+            "start": 441.94,
+            "end": 445.94,
+            "text": " جسے ماری پس بہا چاری نمبرزون میں سے میکسمم نمبر نکھالے ہیں"
+        },
+        {
+            "start": 445.94,
+            "end": 447.94,
+            "text": " ویسے بہا چاری سبری سکنکارلو"
+        },
+        {
+            "start": 447.94,
+            "end": 449.94,
+            "text": " ان میں سے میکسمم نکھاللو"
+        },
+        {
+            "start": 449.94,
+            "end": 450.94,
+            "text": " جو بھی میکسمم ہوگا"
+        },
+        {
+            "start": 450.94,
+            "end": 452.94,
+            "text": " تو اسے ہم کیسے نکھال سکنکارلو"
+        },
+        {
+            "start": 452.94,
+            "end": 454.94,
+            "text": " تو اسے نکھاللو لیکنے اپنا جو پرانے والا کورد تھا"
+        },
+        {
+            "start": 454.94,
+            "end": 456.94,
+            "text": " اس کی بات کرتے ہیں"
+        },
+        {
+            "start": 456.94,
+            "end": 457.94,
+            "text": " تو ہم نے already"
+        },
+        {
+            "start": 457.94,
+            "end": 458.94,
+            "text": " ساری کی ساری سبری سکنکارلو"
+        },
+        {
+            "start": 458.94,
+            "end": 460.94,
+            "text": " پر انٹ کروانے کے لئے اس کورد کو لکھا تھا"
+        },
+        {
+            "start": 460.94,
+            "end": 462.94,
+            "text": " اس کورد میں ہم کیا کر رہی ہے"
+        },
+        {
+            "start": 462.94,
+            "end": 464.94,
+            "text": " ہم سب سے پہلے ایک start-ing point"
+        },
+        {
+            "start": 464.94,
+            "end": 466.94,
+            "text": " جسے فور ایک زمپل شروعات میں ہمارا"
+        },
+        {
+            "start": 466.94,
+            "end": 468.94,
+            "text": " start-ing point ہو گیا start-ing is equal to zero"
+        },
+        {
+            "start": 468.94,
+            "end": 469.94,
+            "text": " اس کے بعدم دفرین دفرین دفرین"
+        },
+        {
+            "start": 469.94,
+            "end": 470.94,
+            "text": " نکھنک پورنٹ سکنکارلو"
+        },
+        {
+            "start": 470.94,
+            "end": 472.94,
+            "text": " جسے پہلے ending point یہاں پر ہو گیا"
+        },
+        {
+            "start": 472.94,
+            "end": 474.94,
+            "text": " پھر ہمارا end یہاں پر ہو گیا"
+        },
+        {
+            "start": 474.94,
+            "end": 476.94,
+            "text": " پھر end یہاں پر ہو گیا"
+        },
+        {
+            "start": 476.94,
+            "end": 478.94,
+            "text": " and then start-ing point from the end"
+        },
+        {
+            "start": 478.94,
+            "end": 479.94,
+            "text": " تک جانی کے لئے دفرین دفرین دفرین"
+        },
+        {
+            "start": 479.94,
+            "end": 480.94,
+            "text": " لوبs شلارے تھے"
+        },
+        {
+            "start": 480.94,
+            "end": 482.94,
+            "text": " تو کیوں کی یہاں پر 3 لوبs شلرے"
+        },
+        {
+            "start": 482.94,
+            "end": 484.94,
+            "text": " تو اس کورد کی time complexity ہو جاتی"
+        },
+        {
+            "start": 484.94,
+            "end": 485.94,
+            "text": " بگو of end cube k equal"
+        },
+        {
+            "start": 485.94,
+            "end": 488.94,
+            "text": " پر اس کے اندر ہم ایک اور اپتیمیزیشن کرسکتے ہیں"
+        },
+        {
+            "start": 488.94,
+            "end": 491.94,
+            "text": " تو bring this time complexity from end cube to end square"
+        },
+        {
+            "start": 491.94,
+            "end": 493.94,
+            "text": " 이 time complexity کا конسبسون students"
+        },
+        {
+            "start": 493.94,
+            "end": 494.94,
+            "text": " کو سمجھارا ہوگا"
+        },
+        {
+            "start": 494.94,
+            "end": 495.94,
+            "text": " جنہوں نے already time complexity پڑیوے"
+        },
+        {
+            "start": 495.94,
+            "end": 497.94,
+            "text": " نگ تو اس کو بعد میں بھی ہم کافر کر رہے گے"
+        },
+        {
+            "start": 497.94,
+            "end": 501.94,
+            "text": " اب یہاں پر excellent optimization in the brute force approach itself"
+        },
+        {
+            "start": 501.94,
+            "end": 504.94,
+            "text": " یہ ہوتی ہے کہ اگر ہمیں اگر starting point"
+        },
+        {
+            "start": 504.94,
+            "end": 505.94,
+            "text": " مل گیا"
+        },
+        {
+            "start": 505.94,
+            "end": 507.94,
+            "text": " تو اس کے بعد جو ہمیں different ending points"
+        },
+        {
+            "start": 507.94,
+            "end": 508.94,
+            "text": " مل رہے ہیں"
+        },
+        {
+            "start": 508.94,
+            "end": 510.94,
+            "text": " جسے 1 end یہاں پر ہو گا next end"
+        },
+        {
+            "start": 510.94,
+            "end": 511.94,
+            "text": " یہاں پر ہو گا next end"
+        },
+        {
+            "start": 511.94,
+            "end": 512.94,
+            "text": " یہاں پر ہو گا"
+        },
+        {
+            "start": 512.94,
+            "end": 514.94,
+            "text": " بسی کلی اگر ہم نے اس sabere"
+        },
+        {
+            "start": 514.94,
+            "end": 515.94,
+            "text": " کا سمجھا ہم already calculated"
+        },
+        {
+            "start": 515.94,
+            "end": 517.94,
+            "text": " کر لیا تو next sabere"
+        },
+        {
+            "start": 517.94,
+            "end": 518.94,
+            "text": " کا جب ہم سمجھا ہم Calculate"
+        },
+        {
+            "start": 518.94,
+            "end": 519.94,
+            "text": " کریں گے تو اس میں پرانا"
+        },
+        {
+            "start": 519.94,
+            "end": 521.94,
+            "text": " numbhر مجھ دوبارا آد کرنی کی ضرورت نہیں ہے"
+        },
+        {
+            "start": 522.94,
+            "end": 523.94,
+            "text": " پرانا سمجھتے میں پرانا"
+        },
+        {
+            "start": 523.94,
+            "end": 525.94,
+            "text": " میری پس ہی اس میں بسی نایا numbhر آد کر دوبارا"
+        },
+        {
+            "start": 525.94,
+            "end": 527.94,
+            "text": " اگر ہمیں اس sabere کا سمجھا ہم Calculate"
+        },
+        {
+            "start": 527.94,
+            "end": 528.94,
+            "text": " کر لیا next time"
+        },
+        {
+            "start": 528.94,
+            "end": 530.94,
+            "text": " میری پس ایک اور بڑی سائیس کا سبری آگہ"
+        },
+        {
+            "start": 530.94,
+            "end": 532.94,
+            "text": " تو اس میں 3 اور minus 4 کا سمجھتے میں"
+        },
+        {
+            "start": 532.94,
+            "end": 533.94,
+            "text": " پرانا سمجھا ہم already"
+        },
+        {
+            "start": 533.94,
+            "end": 535.94,
+            "text": " پرانا سمجھا ہمیں 5 کا سمجھا ہم"
+        },
+        {
+            "start": 535.94,
+            "end": 536.94,
+            "text": " ایک سر آد کر دوبارا"
+        },
+        {
+            "start": 536.94,
+            "end": 538.94,
+            "text": " تو بسی کلی اگر common start"
+        },
+        {
+            "start": 538.94,
+            "end": 539.94,
+            "text": " اور common start"
+        },
+        {
+            "start": 539.94,
+            "end": 541.94,
+            "text": " سے کچھ نمبرس کا سمجھے پسا"
+        },
+        {
+            "start": 541.94,
+            "end": 542.94,
+            "text": " already calculated"
+        },
+        {
+            "start": 542.94,
+            "end": 544.94,
+            "text": " ہے تو اس میں مجھے بسپنے"
+        },
+        {
+            "start": 544.94,
+            "end": 545.94,
+            "text": " نائے end"
+        },
+        {
+            "start": 545.94,
+            "end": 546.94,
+            "text": " کا سمجھا ہم آد کرنا ہے"
+        },
+        {
+            "start": 546.94,
+            "end": 547.94,
+            "text": " کیوں کی پرانا والا تو میں نے"
+        },
+        {
+            "start": 547.94,
+            "end": 549.44,
+            "text": " پرانے ستوٹے سبری کے لولڈی"
+        },
+        {
+            "start": 549.44,
+            "end": 550.94,
+            "text": " Calculate"
+        },
+        {
+            "start": 550.94,
+            "end": 551.44,
+            "text": " کر لیا گا تو بسی کلی"
+        },
+        {
+            "start": 551.44,
+            "end": 552.94,
+            "text": " دا اپروچس کی ہمیں کوئی"
+        },
+        {
+            "start": 552.94,
+            "end": 553.94,
+            "text": " 3rd اس بار loop"
+        },
+        {
+            "start": 553.94,
+            "end": 554.94,
+            "text": " نہیں چاہئے"
+        },
+        {
+            "start": 554.94,
+            "end": 555.94,
+            "text": " ہم کیا کر سکتے ہیں"
+        },
+        {
+            "start": 555.94,
+            "end": 556.94,
+            "text": " ہم simply"
+        },
+        {
+            "start": 556.94,
+            "end": 557.94,
+            "text": " اپنے ایک start"
+        },
+        {
+            "start": 557.94,
+            "end": 558.94,
+            "text": " میں کاللیں گے"
+        },
+        {
+            "start": 558.94,
+            "end": 559.94,
+            "text": " start کے بعد ہم اپنے ایک"
+        },
+        {
+            "start": 559.94,
+            "end": 560.94,
+            "text": " variable بن آسکتے ہیں"
+        },
+        {
+            "start": 560.94,
+            "end": 561.94,
+            "text": " called current sum"
+        },
+        {
+            "start": 561.94,
+            "end": 562.94,
+            "text": " current sum"
+        },
+        {
+            "start": 562.94,
+            "end": 563.94,
+            "text": " کی value"
+        },
+        {
+            "start": 563.94,
+            "end": 564.94,
+            "text": " ہم شروع کر دیں گے"
+        },
+        {
+            "start": 564.94,
+            "end": 565.94,
+            "text": " ضرو کے ساتھ"
+        },
+        {
+            "start": 565.94,
+            "end": 566.44,
+            "text": " let's suppose"
+        },
+        {
+            "start": 566.44,
+            "end": 566.94,
+            "text": " ابھی current sum"
+        },
+        {
+            "start": 566.94,
+            "end": 567.94,
+            "text": " ہے ضرور"
+        },
+        {
+            "start": 567.94,
+            "end": 568.94,
+            "text": " اب current sum"
+        },
+        {
+            "start": 568.94,
+            "end": 569.94,
+            "text": " کیا لیکن ایک end"
+        },
+        {
+            "start": 569.94,
+            "end": 570.94,
+            "text": " آہیگا"
+        },
+        {
+            "start": 570.94,
+            "end": 571.94,
+            "text": " شروعات میں end"
+        },
+        {
+            "start": 571.94,
+            "end": 572.94,
+            "text": " 0"
+        },
+        {
+            "start": 572.94,
+            "end": 573.94,
+            "text": " یہ یہ یہ"
+        },
+        {
+            "start": 573.94,
+            "end": 574.94,
+            "text": " basically my end"
+        },
+        {
+            "start": 574.94,
+            "end": 575.94,
+            "text": " شروعات میں start"
+        },
+        {
+            "start": 575.94,
+            "end": 576.94,
+            "text": " 0 is end"
+        },
+        {
+            "start": 576.94,
+            "end": 577.94,
+            "text": " 0 is need"
+        },
+        {
+            "start": 577.94,
+            "end": 578.94,
+            "text": " تو ہم کیا کریں گے"
+        },
+        {
+            "start": 578.94,
+            "end": 579.94,
+            "text": " current sum"
+        },
+        {
+            "start": 579.94,
+            "end": 580.94,
+            "text": " کیا ہم آد کر دیں گے"
+        },
+        {
+            "start": 580.94,
+            "end": 581.94,
+            "text": " اپنے array"
+        },
+        {
+            "start": 581.94,
+            "end": 582.94,
+            "text": " of end"
+        },
+        {
+            "start": 582.94,
+            "end": 583.94,
+            "text": " value"
+        },
+        {
+            "start": 583.94,
+            "end": 584.94,
+            "text": " ہمیں ہر بار اس"
+        },
+        {
+            "start": 584.94,
+            "end": 585.94,
+            "text": " end"
+        },
+        {
+            "start": 585.94,
+            "end": 586.94,
+            "text": " کو اپنے sum"
+        },
+        {
+            "start": 586.94,
+            "end": 587.94,
+            "text": " کیا ہمیں"
+        },
+        {
+            "start": 587.94,
+            "end": 588.94,
+            "text": " کر دیں گے"
+        },
+        {
+            "start": 588.94,
+            "end": 589.94,
+            "text": " اپنے sum"
+        },
+        {
+            "start": 589.94,
+            "end": 590.94,
+            "text": " کیا ہمیں"
+        },
+        {
+            "start": 590.94,
+            "end": 591.94,
+            "text": " اپنے sum"
+        },
+        {
+            "start": 591.94,
+            "end": 592.94,
+            "text": " کیا ہمیں"
+        },
+        {
+            "start": 592.94,
+            "end": 593.94,
+            "text": " کیا ہمیں"
+        },
+        {
+            "start": 593.94,
+            "end": 594.94,
+            "text": " کیا ہمیں"
+        },
+        {
+            "start": 594.94,
+            "end": 595.94,
+            "text": " کیا ہمیں"
+        },
+        {
+            "start": 595.94,
+            "end": 596.94,
+            "text": " کیا ہمیں"
+        },
+        {
+            "start": 596.94,
+            "end": 597.94,
+            "text": " کیا ہمیں"
+        },
+        {
+            "start": 658.94,
+            "end": 659.94,
+            "text": " تو یہ"
+        },
+        {
+            "start": 659.94,
+            "end": 660.94,
+            "text": " ہماری"
+        },
+        {
+            "start": 660.94,
+            "end": 661.94,
+            "text": " overall"
+        },
+        {
+            "start": 661.94,
+            "end": 662.94,
+            "text": " brute force"
+        },
+        {
+            "start": 662.94,
+            "end": 663.94,
+            "text": " approach"
+        },
+        {
+            "start": 663.94,
+            "end": 664.94,
+            "text": "taking"
+        },
+        {
+            "start": 664.94,
+            "end": 665.94,
+            "text": " ,"
+        },
+        {
+            "start": 665.94,
+            "end": 666.94,
+            "text": " its"
+        },
+        {
+            "start": 666.94,
+            "end": 667.94,
+            "text": " ,"
+        },
+        {
+            "start": 667.94,
+            "end": 668.94,
+            "text": " its"
+        },
+        {
+            "start": 668.94,
+            "end": 669.94,
+            "text": " ,"
+        },
+        {
+            "start": 669.94,
+            "end": 670.94,
+            "text": " its"
+        },
+        {
+            "start": 670.94,
+            "end": 671.94,
+            "text": " ,"
+        },
+        {
+            "start": 671.94,
+            "end": 672.94,
+            "text": " its"
+        },
+        {
+            "start": 672.94,
+            "end": 673.94,
+            "text": " ,"
+        },
+        {
+            "start": 673.94,
+            "end": 674.94,
+            "text": " its"
+        },
+        {
+            "start": 674.94,
+            "end": 675.94,
+            "text": " ,"
+        },
+        {
+            "start": 675.94,
+            "end": 676.94,
+            "text": " its"
+        },
+        {
+            "start": 676.94,
+            "end": 677.94,
+            "text": " ."
+        },
+        {
+            "start": 677.94,
+            "end": 678.94,
+            "text": " Its"
+        },
+        {
+            "start": 678.94,
+            "end": 679.94,
+            "text": " ,"
+        },
+        {
+            "start": 679.94,
+            "end": 680.94,
+            "text": " its"
+        },
+        {
+            "start": 680.94,
+            "end": 681.94,
+            "text": " ,"
+        },
+        {
+            "start": 681.94,
+            "end": 682.94,
+            "text": " its"
+        },
+        {
+            "start": 682.94,
+            "end": 683.94,
+            "text": " ,"
+        },
+        {
+            "start": 683.94,
+            "end": 684.94,
+            "text": " its"
+        },
+        {
+            "start": 684.94,
+            "end": 685.94,
+            "text": " ."
+        },
+        {
+            "start": 685.94,
+            "end": 686.94,
+            "text": " its"
+        },
+        {
+            "start": 716.94,
+            "end": 719.62,
+            "text": " پر ہم ہر بار کرنٹсام کی value کو کر دے تھی"
+        },
+        {
+            "start": 719.62,
+            "end": 721.32,
+            "text": " ارے of end k equal"
+        },
+        {
+            "start": 722.1800000000001,
+            "end": 725.86,
+            "text": " and max sum is equal to maximum of current sum"
+        },
+        {
+            "start": 727.4000000000001,
+            "end": 728.8800000000001,
+            "text": " and maximum"
+        },
+        {
+            "start": 729.32,
+            "end": 731.82,
+            "text": " لس میں ہم print کر واتیں گے جو بھی ہمارے"
+        },
+        {
+            "start": 732.84,
+            "end": 735.98,
+            "text": " maximum sabhere sum ki value"
+        },
+        {
+            "start": 737.36,
+            "end": 739.84,
+            "text": " equal to max sum"
+        },
+        {
+            "start": 740.6,
+            "end": 741.5200000000001,
+            "text": " safe und run"
+        },
+        {
+            "start": 742.08,
+            "end": 744.7800000000001,
+            "text": " max sum sabhere sum ہماری پاس آجہ گئے گئے 15 k equal"
+        },
+        {
+            "start": 744.98,
+            "end": 746.74,
+            "text": " and ecco hme nikal kiliit kia tha"
+        },
+        {
+            "start": 746.74,
+            "end": 748.5799999999999,
+            "text": " basically ajo maximum sabhere sum hi"
+        },
+        {
+            "start": 748.5799999999999,
+            "end": 750.92,
+            "text": " یہ اس sabhere ke liye hmearipas nikal karar aayi"
+        },
+        {
+            "start": 750.92,
+            "end": 752.9599999999999,
+            "text": " اب یہ دو ہو گئی ہماری brute force approach"
+        },
+        {
+            "start": 752.9599999999999,
+            "end": 754.74,
+            "text": " جس میں ہمیں بگو فینسکوے time lipte hai"
+        },
+        {
+            "start": 754.74,
+            "end": 757.64,
+            "text": " پر اس سے بھی ایک ایک او اپتیمائیز اپروچ exist karti hai"
+        },
+        {
+            "start": 757.64,
+            "end": 759.42,
+            "text": " which is called kadhan zilgordan"
+        },
+        {
+            "start": 759.42,
+            "end": 763.0799999999999,
+            "text": " so next we are going to solve the problem of maximum sabhere sum"
+        },
+        {
+            "start": 763.0799999999999,
+            "end": 764.4,
+            "text": " using kadhan zilgordan"
+        },
+        {
+            "start": 764.4,
+            "end": 766.8,
+            "text": " تو ہماری پاس وحی سے him given area"
+        },
+        {
+            "start": 766.8,
+            "end": 769.52,
+            "text": " اور اس area se hme us sabhere ka sam nikal naay"
+        },
+        {
+            "start": 769.52,
+            "end": 770.74,
+            "text": " جو sabhere sum maximum"
+        },
+        {
+            "start": 771.3,
+            "end": 774.14,
+            "text": " تو kadhan zilgordan kes logic keu pr kis intuution keu pr"
+        },
+        {
+            "start": 774.14,
+            "end": 775.7,
+            "text": " vork karti hai u ski baat karti hai"
+        },
+        {
+            "start": 775.7,
+            "end": 778.78,
+            "text": " تو kadhan zilgordan kes intuution keu pr"
+        },
+        {
+            "start": 778.78,
+            "end": 779.44,
+            "text": " vork karti hai"
+        },
+        {
+            "start": 779.44,
+            "end": 782.14,
+            "text": " وہ بیسی کلی دو numbis ka sam calculate karni ka intuution hai"
+        },
+        {
+            "start": 782.14,
+            "end": 784.74,
+            "text": " اگر ہماری پاس آجہ اولڈی کوئی positive numbere"
+        },
+        {
+            "start": 784.74,
+            "end": 786.1800000000001,
+            "text": " اس میں ہم positive کو add karar aayi"
+        },
+        {
+            "start": 786.1800000000001,
+            "end": 787.9,
+            "text": " تو ہمیں پتا فینن لنسر positive aayi ga"
+        },
+        {
+            "start": 787.9,
+            "end": 790.38,
+            "text": " اگر ہماری پاس کوئی چھوٹa negative numbere"
+        },
+        {
+            "start": 790.38,
+            "end": 792.26,
+            "text": " اس میں ہم کوئی بڑا negative numbere"
+        },
+        {
+            "start": 792.26,
+            "end": 794.14,
+            "text": " کریں گے تو بھی انسر positive aayi ga"
+        },
+        {
+            "start": 794.62,
+            "end": 797.18,
+            "text": " لیکن اگر ہماری پاس کوئی چھوٹa positive numbere"
+        },
+        {
+            "start": 797.18,
+            "end": 799.42,
+            "text": " جس کے اندر ہم کوئی بڑا negative numbere"
+        },
+        {
+            "start": 799.42,
+            "end": 802.06,
+            "text": " کریں گے تو ہمارے انسر negative aayi"
+        },
+        {
+            "start": 802.06,
+            "end": 805.58,
+            "text": " تو kadhan zilgordan kes logic keu pr vork karti hai"
+        },
+        {
+            "start": 805.58,
+            "end": 808.9,
+            "text": " بیسی کلی اگر آپ کے پاس آجہ اولڈی کو sabhere sum positive aayi"
+        },
+        {
+            "start": 808.9,
+            "end": 811.1,
+            "text": " یا لیکن اگر چھوٹa negative biaar hai"
+        },
+        {
+            "start": 811.1,
+            "end": 812.9,
+            "text": " اس sum میں اپیک بڑا negative aayi ga"
+        },
+        {
+            "start": 812.9,
+            "end": 813.66,
+            "text": " نہیں کرنا چاہوگے"
+        },
+        {
+            "start": 813.66,
+            "end": 815.14,
+            "text": " کیا جب بھی کوئی positive value"
+        },
+        {
+            "start": 815.14,
+            "end": 816.74,
+            "text": " اس کے اندر negative aayi ga"
+        },
+        {
+            "start": 816.74,
+            "end": 818.26,
+            "text": " تو اس سے ہمیں ساوڑیو دکریز ہوگی"
+        },
+        {
+            "start": 818.26,
+            "end": 820.46,
+            "text": " اس سے کبھی بھی میکسیمم sabhere sum"
+        },
+        {
+            "start": 820.46,
+            "end": 821.14,
+            "text": " نہیں آسکتا"
+        },
+        {
+            "start": 821.14,
+            "end": 823.9,
+            "text": " تو کبھی بھی اگر آپ sabhere sum"
+        },
+        {
+            "start": 823.9,
+            "end": 825.38,
+            "text": " بیکنم's negative"
+        },
+        {
+            "start": 825.38,
+            "end": 827.14,
+            "text": " تو kadhan zilgordan kei tha hai"
+        },
+        {
+            "start": 827.14,
+            "end": 828.86,
+            "text": " اسے ریست کر دو تو zero"
+        },
+        {
+            "start": 828.86,
+            "end": 831.7,
+            "text": " کیو کی sabhere sum ke anndari ke negative value aayi ga"
+        },
+        {
+            "start": 831.7,
+            "end": 833.46,
+            "text": " کرنے سے aayi ki aabzir o value ko aayi ga"
+        },
+        {
+            "start": 833.46,
+            "end": 834.14,
+            "text": " کر دو"
+        },
+        {
+            "start": 834.14,
+            "end": 837.3,
+            "text": " that is the entire logic of kadhan zilgordan"
+        },
+        {
+            "start": 837.3,
+            "end": 839.26,
+            "text": " تو اٹ کدhan zilgordan says"
+        },
+        {
+            "start": 839.26,
+            "end": 841.8199999999999,
+            "text": " اس کی ہم دو variables link current sum"
+        },
+        {
+            "start": 841.8199999999999,
+            "end": 844.06,
+            "text": " and aikapna max sum"
+        },
+        {
+            "start": 844.06,
+            "end": 846.02,
+            "text": " max sum میں ہمارے انسر store hooga"
+        },
+        {
+            "start": 846.02,
+            "end": 849.02,
+            "text": " current sum میں ہم اپنے current subhere ka sum store ka bhaii"
+        },
+        {
+            "start": 849.02,
+            "end": 849.86,
+            "text": " گیے"
+        },
+        {
+            "start": 849.86,
+            "end": 851.66,
+            "text": " اب kadhan zilgordan kethi ki"
+        },
+        {
+            "start": 851.66,
+            "end": 854.3,
+            "text": " ہم اپنے aayi ki uprich single loop schalei aayi ki"
+        },
+        {
+            "start": 854.3,
+            "end": 855.8199999999999,
+            "text": " کر ke aikikar ke aikikar ke aikikar ke"
+        },
+        {
+            "start": 855.8199999999999,
+            "end": 858.02,
+            "text": " elements ko current sum ke anndari kaar te rengi"
+        },
+        {
+            "start": 858.02,
+            "end": 860.9,
+            "text": " اور کبھی بھی اگر current sum ki value less than zero"
+        },
+        {
+            "start": 860.9,
+            "end": 861.5,
+            "text": " جاتی ہے"
+        },
+        {
+            "start": 861.5,
+            "end": 862.5,
+            "text": " negative o jatia"
+        },
+        {
+            "start": 862.5,
+            "end": 865.1,
+            "text": " تو اسے ہمیں دو بارa reset kaar de naayi to zero"
+        },
+        {
+            "start": 865.1,
+            "end": 868.3,
+            "text": " کیو کی sabhere continuous cheese ote hai"
+        },
+        {
+            "start": 868.3,
+            "end": 869.6999999999999,
+            "text": " جیسے for example"
+        },
+        {
+            "start": 869.6999999999999,
+            "end": 870.9,
+            "text": " یہاں پر"
+        },
+        {
+            "start": 870.9,
+            "end": 872.54,
+            "text": " let's suppose current sum hai"
+        },
+        {
+            "start": 872.54,
+            "end": 873.3,
+            "text": " suruaat mein zero"
+        },
+        {
+            "start": 873.3,
+            "end": 874.42,
+            "text": " current sum ke anndari me ne"
+        },
+        {
+            "start": 874.42,
+            "end": 876.42,
+            "text": " 3 q aad kaar de ya to current sum 3 ogea"
+        },
+        {
+            "start": 876.42,
+            "end": 878.42,
+            "text": " پھر اس کے بعد ہم next index per gaayi"
+        },
+        {
+            "start": 878.42,
+            "end": 882.42,
+            "text": " current sum ke anndari me ne minus 4 q aad kaar de ya to current sum minus 1 ogea"
+        },
+        {
+            "start": 882.42,
+            "end": 884.2199999999999,
+            "text": " اب kadhan zilgordan kethi ki"
+        },
+        {
+            "start": 884.2199999999999,
+            "end": 886.42,
+            "text": " اپنے 2 o elements ko"
+        },
+        {
+            "start": 886.42,
+            "end": 890.2199999999999,
+            "text": " kebhi aapne answer ke anndari ne krsak te q aad ne krsak te"
+        },
+        {
+            "start": 890.2199999999999,
+            "end": 893.02,
+            "text": " ki in 2 o numbers ka mila ke jo sumaat hai"
+        },
+        {
+            "start": 893.02,
+            "end": 894.42,
+            "text": " that is equal to minus 1"
+        },
+        {
+            "start": 894.42,
+            "end": 897.02,
+            "text": " and minus 1 aagar am aapne answer ke anndari aad kaar dea"
+        },
+        {
+            "start": 897.02,
+            "end": 899.02,
+            "text": " تو aagay koi bi agar positive value ogei"
+        },
+        {
+            "start": 899.02,
+            "end": 901.42,
+            "text": " max sum sabhere sum ki value ko chota i keaar ega"
+        },
+        {
+            "start": 901.42,
+            "end": 904.42,
+            "text": " تو ہمی کیا کرنا i ndono values ko bhu li jao ki aagzist"
+        },
+        {
+            "start": 904.42,
+            "end": 905.42,
+            "text": " karti hai"
+        },
+        {
+            "start": 905.42,
+            "end": 907.42,
+            "text": " aur current sum ko dhubara reset kar do to zero"
+        },
+        {
+            "start": 907.42,
+            "end": 910.42,
+            "text": " تو جیسے یہ minus 1 aag haam ni kya kia"
+        },
+        {
+            "start": 910.42,
+            "end": 913.42,
+            "text": " i ndomara reset kar diya dhubara zero"
+        },
+        {
+            "start": 913.42,
+            "end": 915.42,
+            "text": " aur abhamaar aag jo sabhere hoga"
+        },
+        {
+            "start": 915.42,
+            "end": 916.42,
+            "text": " wo yehaas start ogea"
+        },
+        {
+            "start": 916.42,
+            "end": 919.42,
+            "text": " اب hum fresh new sabhere ko yehaasay start karenger"
+        },
+        {
+            "start": 919.42,
+            "end": 921.42,
+            "text": " purani values ko bhu li jaaenge"
+        },
+        {
+            "start": 921.42,
+            "end": 923.42,
+            "text": " ki ki purani values hame"
+        },
+        {
+            "start": 923.42,
+            "end": 925.42,
+            "text": " i ndom bada negative hai"
+        },
+        {
+            "start": 925.42,
+            "end": 926.42,
+            "text": " yea kontribute kar kare te hai"
+        },
+        {
+            "start": 926.42,
+            "end": 929.42,
+            "text": " tbhade negatives ko kebhi answer ke anndari ne dea na"
+        },
+        {
+            "start": 929.42,
+            "end": 932.42,
+            "text": " تو kadaan zilgodim keta hai ki ek loop chalana hai"
+        },
+        {
+            "start": 932.42,
+            "end": 935.42,
+            "text": " for integer i ekul zero i less than n i plus plus tak"
+        },
+        {
+            "start": 935.42,
+            "end": 937.42,
+            "text": " hai baar muji kya karni"
+        },
+        {
+            "start": 937.42,
+            "end": 938.42,
+            "text": " har baar aagzikha karni"
+        },
+        {
+            "start": 938.42,
+            "end": 940.42,
+            "text": " apne current sum ke anndar"
+        },
+        {
+            "start": 940.42,
+            "end": 943.42,
+            "text": " hame aagz kar leina hai apna aare of i ko"
+        },
+        {
+            "start": 943.42,
+            "end": 944.42,
+            "text": " aagzikha karni hai"
+        },
+        {
+            "start": 944.42,
+            "end": 946.42,
+            "text": " aagzikha karni hai"
+        },
+        {
+            "start": 946.42,
+            "end": 948.42,
+            "text": " aagzikha karni hai"
+        },
+        {
+            "start": 948.42,
+            "end": 950.38,
+            "text": " maagzum se karni kaise kareni k"
+        },
+        {
+            "start": 950.38,
+            "end": 952.42,
+            "text": " jo bhi maagzimha am of current sum and maxim hoga"
+        },
+        {
+            "start": 952.42,
+            "end": 955.42,
+            "text": " wo maare answer ke anndar jaake store hoo jai ka"
+        },
+        {
+            "start": 955.42,
+            "end": 957.42,
+            "text": " aagzikha karni hai"
+        },
+        {
+            "start": 957.42,
+            "end": 958.42,
+            "text": " aagzikha karni hai"
+        },
+        {
+            "start": 958.42,
+            "end": 961.42,
+            "text": " to dobara se hame current sum ko initialize kareni aazziru"
+        },
+        {
+            "start": 961.42,
+            "end": 963.42,
+            "text": " yehri initialization ki hooray"
+        },
+        {
+            "start": 963.42,
+            "end": 965.42,
+            "text": " ki purani value ka bhi answer ke anndar"
+        },
+        {
+            "start": 965.42,
+            "end": 967.42,
+            "text": " aadhi ni hoosakte jis ka overall answer negative hai"
+        },
+        {
+            "start": 967.42,
+            "end": 969.42,
+            "text": " to current sum ko am zero se initialize karsakte"
+        },
+        {
+            "start": 969.42,
+            "end": 971.42,
+            "text": " hame and maxim ko initialize karsakte hame"
+        },
+        {
+            "start": 971.42,
+            "end": 972.42,
+            "text": " with int min"
+        },
+        {
+            "start": 972.42,
+            "end": 976.42,
+            "text": " abig baar dry run karkare te kye aaproach"
+        },
+        {
+            "start": 976.42,
+            "end": 977.42,
+            "text": " exactly kese wak kare te hai"
+        },
+        {
+            "start": 977.42,
+            "end": 979.42,
+            "text": " shurwaat mein current sum zero hoga"
+        },
+        {
+            "start": 979.42,
+            "end": 981.42,
+            "text": " shurwaat mein max sum hoga"
+        },
+        {
+            "start": 981.42,
+            "end": 983.42,
+            "text": " minus infinity se kye sa kye sa kte hai"
+        },
+        {
+            "start": 983.42,
+            "end": 985.42,
+            "text": " ap shurwaat kare te hai apne zero at indexi"
+        },
+        {
+            "start": 985.42,
+            "end": 986.42,
+            "text": " shurwaat mein max sum hoga"
+        },
+        {
+            "start": 986.42,
+            "end": 987.42,
+            "text": " shurwaat mein max sum 3 par gaay"
+        },
+        {
+            "start": 987.42,
+            "end": 989.42,
+            "text": " 3 par gaay to amne current sum ko aad kardia"
+        },
+        {
+            "start": 989.42,
+            "end": 990.42,
+            "text": " yaha par"
+        },
+        {
+            "start": 990.42,
+            "end": 992.42,
+            "text": " uske bad hame ne se max sum se compare kia"
+        },
+        {
+            "start": 992.42,
+            "end": 994.42,
+            "text": " to max sum ki value oge 3 ke equal"
+        },
+        {
+            "start": 994.42,
+            "end": 996.42,
+            "text": " fer yeh kandishan to true hui ni"
+        },
+        {
+            "start": 996.42,
+            "end": 998.42,
+            "text": " uske bad hame ne update kardia"
+        },
+        {
+            "start": 998.42,
+            "end": 999.42,
+            "text": " jabam minus 4 par aay"
+        },
+        {
+            "start": 999.42,
+            "end": 1001.42,
+            "text": " to minus 4 ko current sum ke anndar aad kardine"
+        },
+        {
+            "start": 1001.42,
+            "end": 1003.42,
+            "text": " to current sum ke anndar aad hookar"
+        },
+        {
+            "start": 1003.42,
+            "end": 1005.42,
+            "text": " minus 4 total value ojai ki minus 1 ke equal"
+        },
+        {
+            "start": 1005.42,
+            "end": 1007.42,
+            "text": " max sum sum se compare karene"
+        },
+        {
+            "start": 1007.42,
+            "end": 1009.42,
+            "text": " to max sum oge ready bada hai"
+        },
+        {
+            "start": 1009.42,
+            "end": 1011.42,
+            "text": " ab current sum ke aalizden zero hai"
+        },
+        {
+            "start": 1011.42,
+            "end": 1012.42,
+            "text": " lezden zero hai"
+        },
+        {
+            "start": 1012.42,
+            "end": 1014.42,
+            "text": " to hame pata jalia in dono values ko kabhi"
+        },
+        {
+            "start": 1014.42,
+            "end": 1017.42,
+            "text": " karene hai to isko re-initialize kardu to zero"
+        },
+        {
+            "start": 1017.42,
+            "end": 1019.42,
+            "text": " to current sum abhoge hame zero ke equal"
+        },
+        {
+            "start": 1019.42,
+            "end": 1020.42,
+            "text": " uske bad next index par gaay"
+        },
+        {
+            "start": 1020.42,
+            "end": 1021.42,
+            "text": " yeh kandishan to true hui ni"
+        },
+        {
+            "start": 1021.42,
+            "end": 1022.42,
+            "text": " yaha par 5 aad hoge hame"
+        },
+        {
+            "start": 1022.42,
+            "end": 1024.42,
+            "text": " to current sum me 5 aad hoge hame"
+        },
+        {
+            "start": 1024.42,
+            "end": 1025.42,
+            "text": " to value hoge hame 5 ke equal"
+        },
+        {
+            "start": 1025.42,
+            "end": 1027.42,
+            "text": " max sum se compare karene"
+        },
+        {
+            "start": 1027.42,
+            "end": 1028.42,
+            "text": " max sum me 5 aad hoge hame"
+        },
+        {
+            "start": 1028.42,
+            "end": 1030.42,
+            "text": " aad kandishan to true hui ni"
+        },
+        {
+            "start": 1030.42,
+            "end": 1031.42,
+            "text": " vei"
+        },
+        {
+            "start": 1031.42,
+            "end": 1032.42,
+            "text": " uske bad index bada hai"
+        },
+        {
+            "start": 1032.42,
+            "end": 1034.02,
+            "text": " 4 par aay"
+        },
+        {
+            "start": 1034.02,
+            "end": 1034.42,
+            "text": " 4 aad hoge hame"
+        },
+        {
+            "start": 1034.42,
+            "end": 1035.42,
+            "text": " to value hoge hame 9 ke equal"
+        },
+        {
+            "start": 1035.42,
+            "end": 1037.42,
+            "text": " 9 ko compare karene hai"
+        },
+        {
+            "start": 1037.42,
+            "end": 1038.42,
+            "text": " max sum se"
+        },
+        {
+            "start": 1038.42,
+            "end": 1039.42,
+            "text": " to max sum b hoge hame 9 ke equal"
+        },
+        {
+            "start": 1039.42,
+            "end": 1040.42,
+            "text": " abhi kuch bhi value negative"
+        },
+        {
+            "start": 1040.42,
+            "end": 1041.42,
+            "text": " nahi fer minus 1 par gaay"
+        },
+        {
+            "start": 1071.42,
+            "end": 1072.42,
+            "text": " erika answer hai"
+        },
+        {
+            "start": 1072.42,
+            "end": 1074.42,
+            "text": " abhi jo overall logic hame ne liqha hai"
+        },
+        {
+            "start": 1074.42,
+            "end": 1076.42,
+            "text": " isko hame pata current sum ke hame"
+        },
+        {
+            "start": 1076.42,
+            "end": 1077.42,
+            "text": " hame value ko aad hoge hame"
+        },
+        {
+            "start": 1077.42,
+            "end": 1079.42,
+            "text": " hame kese pata ki yeh"
+        },
+        {
+            "start": 1079.42,
+            "end": 1081.42,
+            "text": " jo current sum less than zero wali kandishan hai"
+        },
+        {
+            "start": 1081.42,
+            "end": 1082.42,
+            "text": " reset karne wala kaam hai"
+        },
+        {
+            "start": 1082.42,
+            "end": 1084.42,
+            "text": " yeh maximum sum calculatone se"
+        },
+        {
+            "start": 1084.42,
+            "end": 1086.42,
+            "text": " pehle aana ji yeh bad me aana ji yeh"
+        },
+        {
+            "start": 1086.42,
+            "end": 1088.42,
+            "text": " besi ka liye aata hai"
+        },
+        {
+            "start": 1088.42,
+            "end": 1089.42,
+            "text": " from this edge case"
+        },
+        {
+            "start": 1089.42,
+            "end": 1091.42,
+            "text": " let's suppose hame aripas ek ae sa eri hai"
+        },
+        {
+            "start": 1091.42,
+            "end": 1092.42,
+            "text": " jiske hame value zee saari negative"
+        },
+        {
+            "start": 1092.42,
+            "end": 1095.42,
+            "text": " hai minus 1 minus 2 minus 3 minus 4 minus 5"
+        },
+        {
+            "start": 1095.42,
+            "end": 1097.42,
+            "text": " isk hame kese saari hi values negative"
+        },
+        {
+            "start": 1097.42,
+            "end": 1098.42,
+            "text": " hame"
+        },
+        {
+            "start": 1098.42,
+            "end": 1100.42,
+            "text": " tapto hame pata hai ki maximum"
+        },
+        {
+            "start": 1100.42,
+            "end": 1102.42,
+            "text": " sabhere sum jo hame aripas nikal kar ae ga"
+        },
+        {
+            "start": 1102.42,
+            "end": 1104.42,
+            "text": " wo already ae negative value"
+        },
+        {
+            "start": 1104.42,
+            "end": 1106.42,
+            "text": " to agar hame maximum sabhere sum calculatone se"
+        },
+        {
+            "start": 1106.42,
+            "end": 1109.42,
+            "text": " pehle ae usvalu ko reset karne ke to zero"
+        },
+        {
+            "start": 1109.42,
+            "end": 1112.42,
+            "text": " to hame aripas answer me zero ae ga negative value"
+        },
+        {
+            "start": 1112.42,
+            "end": 1113.42,
+            "text": " nahi ae ga"
+        },
+        {
+            "start": 1113.42,
+            "end": 1115.42,
+            "text": " per sahi answer negative value huna ji yeh"
+        },
+        {
+            "start": 1115.42,
+            "end": 1117.42,
+            "text": " isk particular area kile jiske mein saari elements negative"
+        },
+        {
+            "start": 1117.42,
+            "end": 1119.42,
+            "text": " to hame aripas wo sahi answer ae"
+        },
+        {
+            "start": 1119.42,
+            "end": 1121.42,
+            "text": " wo negative value wala sahi answer ae"
+        },
+        {
+            "start": 1121.42,
+            "end": 1124.42,
+            "text": " isk liye reset wala kaam hame last me garte hai"
+        },
+        {
+            "start": 1124.42,
+            "end": 1125.42,
+            "text": " jab hame aripas at least"
+        },
+        {
+            "start": 1125.42,
+            "end": 1128.42,
+            "text": " ae kbar maximum sabhere sum calculatone se"
+        },
+        {
+            "start": 1128.42,
+            "end": 1130.42,
+            "text": " to ae si liye ae jo reset wala kaam hame"
+        },
+        {
+            "start": 1130.42,
+            "end": 1133.42,
+            "text": " isk hame na fore loop ke saar i kaam hame me last me garte hai"
+        },
+        {
+            "start": 1133.42,
+            "end": 1135.42,
+            "text": " to haar jiske hajo jo order ho dhai"
+        },
+        {
+            "start": 1135.42,
+            "end": 1137.42,
+            "text": " wo kese na kese particular situation se related ho dhai"
+        },
+        {
+            "start": 1137.42,
+            "end": 1139.42,
+            "text": " to kabhi bhi agar hame isk hake ki ayagodham se mein saar i hame"
+        },
+        {
+            "start": 1139.42,
+            "end": 1142.42,
+            "text": " to kansi kandishan pehle liki kaa jaar i hame"
+        },
+        {
+            "start": 1142.42,
+            "end": 1143.42,
+            "text": " baad me liki kaa jaar i hame"
+        },
+        {
+            "start": 1143.42,
+            "end": 1145.42,
+            "text": " haar jiske haapke paak pak proper reasoning oon haa"
+        },
+        {
+            "start": 1145.42,
+            "end": 1147.42,
+            "text": " haar jiske hame sa mein saar i hame ke ko shes karne hai"
+        },
+        {
+            "start": 1147.42,
+            "end": 1149.42,
+            "text": " kuch shes ke ae kuch shes karne hai"
+        },
+        {
+            "start": 1149.42,
+            "end": 1151.42,
+            "text": " wo hame arie edge cases"
+        },
+        {
+            "start": 1151.42,
+            "end": 1153.42,
+            "text": " ja corner cases keaandar chupe ho the"
+        },
+        {
+            "start": 1153.42,
+            "end": 1155.42,
+            "text": " isk hari ki ki jo situation ho the"
+        },
+        {
+            "start": 1155.42,
+            "end": 1157.42,
+            "text": " jutho da sa normal example se hut kar ho the"
+        },
+        {
+            "start": 1157.42,
+            "end": 1159.42,
+            "text": " wo neha hame edge cases ja corner cases"
+        },
+        {
+            "start": 1159.42,
+            "end": 1160.42,
+            "text": " kaya te questions keaandar"
+        },
+        {
+            "start": 1160.42,
+            "end": 1161.42,
+            "text": " to ae jo puri approach hai"
+        },
+        {
+            "start": 1161.42,
+            "end": 1164.42,
+            "text": " isk ho ekbar aapne lead code link paa jaka"
+        },
+        {
+            "start": 1164.42,
+            "end": 1165.42,
+            "text": " sabhme atkarte hai"
+        },
+        {
+            "start": 1165.42,
+            "end": 1167.42,
+            "text": " hame arie dse sheet keaandar hari question ke saamne"
+        },
+        {
+            "start": 1167.42,
+            "end": 1168.42,
+            "text": " hame usk ha link mil jega"
+        },
+        {
+            "start": 1168.42,
+            "end": 1170.42,
+            "text": " to link paa jaka this is problem number 53"
+        },
+        {
+            "start": 1170.42,
+            "end": 1172.42,
+            "text": " on lead code called maximum sabhere"
+        },
+        {
+            "start": 1172.42,
+            "end": 1175.42,
+            "text": " ae sawal hai given an integer aere nam"
+        },
+        {
+            "start": 1175.42,
+            "end": 1178.42,
+            "text": " fine the sabhere with the largest sum and return its sum"
+        },
+        {
+            "start": 1178.42,
+            "end": 1180.42,
+            "text": " hame kea karnai yeh hame arie aere"
+        },
+        {
+            "start": 1180.42,
+            "end": 1181.42,
+            "text": " ae vector given hai"
+        },
+        {
+            "start": 1181.42,
+            "end": 1183.42,
+            "text": " to ke dhan jalgornnam ke li sabhse phe leha hame"
+        },
+        {
+            "start": 1183.42,
+            "end": 1185.42,
+            "text": " karnt sum likna ae kultu zero"
+        },
+        {
+            "start": 1185.42,
+            "end": 1188.42,
+            "text": " ae and hame max sum likna ae equal to integer"
+        },
+        {
+            "start": 1188.42,
+            "end": 1189.42,
+            "text": " min"
+        },
+        {
+            "start": 1189.42,
+            "end": 1191.42,
+            "text": " hame ke loop chalasak teha"
+        },
+        {
+            "start": 1191.42,
+            "end": 1194.42,
+            "text": " victas par hame ke fore each loop chalaayenge"
+        },
+        {
+            "start": 1194.42,
+            "end": 1196.42,
+            "text": " integer value"
+        },
+        {
+            "start": 1196.42,
+            "end": 1198.42,
+            "text": " innums"
+        },
+        {
+            "start": 1198.42,
+            "end": 1200.42,
+            "text": " loop keaandar sabhse phe leha hame karnant sum ko"
+        },
+        {
+            "start": 1200.42,
+            "end": 1201.42,
+            "text": " calculate karenke"
+        },
+        {
+            "start": 1201.42,
+            "end": 1203.42,
+            "text": " to current sum is equal to"
+        },
+        {
+            "start": 1203.42,
+            "end": 1205.42,
+            "text": " this value"
+        },
+        {
+            "start": 1205.42,
+            "end": 1207.42,
+            "text": " hame ke baad hamaak sum ko calculate karenke"
+        },
+        {
+            "start": 1207.42,
+            "end": 1210.42,
+            "text": " is equal to maximum of current sum"
+        },
+        {
+            "start": 1210.42,
+            "end": 1211.42,
+            "text": " and max sum"
+        },
+        {
+            "start": 1211.42,
+            "end": 1215.42,
+            "text": " and uske baad hame reset wala kaam karenke"
+        },
+        {
+            "start": 1215.42,
+            "end": 1217.42,
+            "text": " hame喜欢 karen som ko value less than zero"
+        },
+        {
+            "start": 1217.42,
+            "end": 1220.42,
+            "text": " hame keu schke case mein karen som ko reinitialise karenke to zero"
+        },
+        {
+            "start": 1220.42,
+            "end": 1222.42,
+            "text": " hame keu sa karenke to zero"
+        },
+        {
+            "start": 1222.42,
+            "end": 1224.42,
+            "text": " hame keu sa karenke to zero"
+        },
+        {
+            "start": 1224.42,
+            "end": 1225.42,
+            "text": " hame karenke"
+        },
+        {
+            "start": 1225.42,
+            "end": 1226.42,
+            "text": " last mein ram keum return"
+        },
+        {
+            "start": 1226.42,
+            "end": 1227.42,
+            "text": " hame kee hame retern kaame"
+        },
+        {
+            "start": 1227.42,
+            "end": 1228.42,
+            "text": " hame keu sa karenke"
+        },
+        {
+            "start": 1228.42,
+            "end": 1229.42,
+            "text": " hame karenke"
+        },
+        {
+            "start": 1229.42,
+            "end": 1230.42,
+            "text": " hame karenke"
+        },
+        {
+            "start": 1230.42,
+            "end": 1232.42,
+            "text": " hame karenke"
+        },
+        {
+            "start": 1234.42,
+            "end": 1235.42,
+            "text": " hame karenke"
+        },
+        {
+            "start": 1235.42,
+            "end": 1236.42,
+            "text": " hame karenke"
+        },
+        {
+            "start": 1236.42,
+            "end": 1237.42,
+            "text": " کутствияm,"
+        },
+        {
+            "start": 1239.42,
+            "end": 1242.42,
+            "text": " सارے test cures are aur ay and we can submit our code."
+        },
+        {
+            "start": 1242.42,
+            "end": 1246.42,
+            "text": " So, this is our code submit, We can also analyze time complexity here,"
+        },
+        {
+            "start": 1246.42,
+            "end": 1247.42,
+            "text": " which is equal to big off end."
+        },
+        {
+            "start": 1247.42,
+            "end": 1251.42,
+            "text": " So, we use the CADANZELL GORDUM as our maximum sub-error."
+        },
+        {
+            "start": 1251.42,
+            "end": 1256.42,
+            "text": " Also, our CADANZELL GORDUM is a type of dynamic programming algorithm."
+        },
+        {
+            "start": 1256.42,
+            "end": 1259.42,
+            "text": " Dynamic programming is generally like this."
+        },
+        {
+            "start": 1259.42,
+            "end": 1261.42,
+            "text": " In which if we have a big problem,"
+        },
+        {
+            "start": 1261.42,
+            "end": 1263.42,
+            "text": " like our big problem was,"
+        },
+        {
+            "start": 1263.42,
+            "end": 1266.02,
+            "text": " Area سے, 그 کا maximum sabere saam nikal na."
+        },
+        {
+            "start": 1266.02,
+            "end": 1271.6200000000001,
+            "text": " So, this problem, we are talking about small things, first solve small problems, then solve big problems."
+        },
+        {
+            "start": 1271.6200000000001,
+            "end": 1279.1200000000001,
+            "text": " So, for us, we have only one index, first calculate this sabere, then calculate this sabere,"
+        },
+        {
+            "start": 1279.1200000000001,
+            "end": 1285.1200000000001,
+            "text": " then we tried to calculate these three, so this way, slowly, like our sabere size is increasing,"
+        },
+        {
+            "start": 1285.1200000000001,
+            "end": 1287.1200000000001,
+            "text": " so, our problem is increasing."
+        },
+        {
+            "start": 1287.1200000000001,
+            "end": 1292.72,
+            "text": " So, first we calculated this sabere, and then we have the final answer for small sabere,"
+        },
+        {
+            "start": 1292.72,
+            "end": 1297.52,
+            "text": " so, we are solving the maximum sabere of the complete area,"
+        },
+        {
+            "start": 1297.52,
+            "end": 1300.72,
+            "text": " so, we are not able to understand the dynamic programming in detail,"
+        },
+        {
+            "start": 1300.72,
+            "end": 1304.52,
+            "text": " so, we will be able to conduct the end of the session in our entire DSS series,"
+        },
+        {
+            "start": 1304.52,
+            "end": 1307.72,
+            "text": " so, when we complete the binary tree, when we complete the graphs,"
+        },
+        {
+            "start": 1307.72,
+            "end": 1311.1200000000001,
+            "text": " then we will be able to solve the dynamic programming in different different directions."
+        },
+        {
+            "start": 1311.1200000000001,
+            "end": 1314.22,
+            "text": " So, for now, if the concept of DP is not exactly clear,"
+        },
+        {
+            "start": 1314.22,
+            "end": 1317.22,
+            "text": " because there are many technical things in DP,"
+        },
+        {
+            "start": 1317.22,
+            "end": 1319.72,
+            "text": " like, optimal substructure or overlapping problems."
+        },
+        {
+            "start": 1319.82,
+            "end": 1324.52,
+            "text": " So, the concept of this concept is to question a lot of the concepts that are dedicated to this,"
+        },
+        {
+            "start": 1324.52,
+            "end": 1326.72,
+            "text": " we will be able to conduct the DP section."
+        },
+        {
+            "start": 1326.72,
+            "end": 1328.22,
+            "text": " Now, let's come back to our sheet."
+        },
+        {
+            "start": 1328.22,
+            "end": 1331.92,
+            "text": " There are some questions in the sheet that are not pre-requisite,"
+        },
+        {
+            "start": 1331.92,
+            "end": 1335.32,
+            "text": " but if we only know the concept of the array, then we will solve the questions."
+        },
+        {
+            "start": 1335.32,
+            "end": 1338.1200000000001,
+            "text": " But in some questions, we will be able to see pre-requisites."
+        },
+        {
+            "start": 1338.1200000000001,
+            "end": 1340.92,
+            "text": " For example, three, we have a four-some-valo question."
+        },
+        {
+            "start": 1340.92,
+            "end": 1344.92,
+            "text": " For this, we will need to have a hashing, we will need to do the next permutation."
+        },
+        {
+            "start": 1344.92,
+            "end": 1349.42,
+            "text": " For this, we need to be able to do sorting, if we want to solve a fine duplicate,"
+        },
+        {
+            "start": 1349.52,
+            "end": 1352.3200000000002,
+            "text": " then the listed cycle approach, is slow and fast-point."
+        },
+        {
+            "start": 1352.3200000000002,
+            "end": 1354.22,
+            "text": " That is our basic logic."
+        },
+        {
+            "start": 1354.22,
+            "end": 1356.02,
+            "text": " So, the questions we have our ofarequisites,"
+        },
+        {
+            "start": 1356.02,
+            "end": 1359.92,
+            "text": " instead of valid one, we will be able to do clear concepts,"
+        },
+        {
+            "start": 1359.92,
+            "end": 1362.72,
+            "text": " via the individual array of questions."
+        },
+        {
+            "start": 1362.72,
+            "end": 1366.92,
+            "text": " And when we ask them about hashing, we will solve the problems."
+        },
+        {
+            "start": 1366.92,
+            "end": 1370.72,
+            "text": " When we ask them about sorting, then we will solve these problems."
+        },
+        {
+            "start": 1370.72,
+            "end": 1375.1200000000001,
+            "text": " When we guess to solve the explanation about the study of today's array,"
+        },
+        {
+            "start": 1375.1200000000001,
+            "end": 1379.02,
+            "text": " so one time, we will solve the challenges of solving contents."
+        },
+        {
+            "start": 1379.02,
+            "end": 1381.12,
+            "text": " تو اس tary ke se hain our approach rei ki"
+        },
+        {
+            "start": 1381.12,
+            "end": 1383.12,
+            "text": " ia ju puri ki puri dhe se sheet hai"
+        },
+        {
+            "start": 1383.12,
+            "end": 1385.42,
+            "text": " Iskom time we update kar terein ge ho sakt aa hiska interface ka"
+        },
+        {
+            "start": 1385.42,
+            "end": 1387.42,
+            "text": " aafi saari cheese hai change ho jai time ke saat"
+        },
+        {
+            "start": 1387.42,
+            "end": 1389.22,
+            "text": " But you can access this sheet"
+        },
+        {
+            "start": 1389.22,
+            "end": 1391.82,
+            "text": " Iska link abko niche description box ke anndar mil jai ka"
+        },
+        {
+            "start": 1391.82,
+            "end": 1394.92,
+            "text": " aur isi ke anndar aapko saari ki saari problem skejul links hai"
+        },
+        {
+            "start": 1394.92,
+            "end": 1395.92,
+            "text": " wo bhi mil jai hain ke"
+        },
+        {
+            "start": 1395.92,
+            "end": 1397.92,
+            "text": " Ka hai ho ki aashke lecture ke anndar hain ka dance el gordon"
+        },
+        {
+            "start": 1397.92,
+            "end": 1399.42,
+            "text": " machis sa sama ajayogi"
+        },
+        {
+            "start": 1399.42,
+            "end": 1400.92,
+            "text": " It is an important el gordon"
+        },
+        {
+            "start": 1400.92,
+            "end": 1404.42,
+            "text": " ki ki aki saari interviews ka anndar kaayi saari coding test ka anndar bootshi saat hain"
+        },
+        {
+            "start": 1404.42,
+            "end": 1406.92,
+            "text": " Aashke leit naay mil tain ek swedom chilzhan keep learning"
+        },
+        {
+            "start": 1406.92,
+            "end": 1407.92,
+            "text": " And keep exploring"
+        }
+    ]
+}

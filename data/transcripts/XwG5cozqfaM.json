@@ -1,0 +1,3018 @@
+{
+    "video_id": "XwG5cozqfaM",
+    "title": "L81. Sliding Window Maximum | Queue",
+    "language": "hi",
+    "text": " Hi everyone and today we are going to solve an important classical DSP problem which is called sliding window maximum. Now if we want to question any DSP problem, then we will get a well-known solution in the playlist. Also there is a link for a company-wise DSP sheet in the description box. So let's start with this problem called sliding window maximum and this is also question number 239 on lead code. So if we want we can also visualize the area like this which is different elements. And there is a K value given which is basically the window size. So we need to return all the windows maximum of this size. For example, K value is 3K which means we need to have a window size. We will analyze all the elements at a time and we need to analyze their value K. So for now this is going to be the first window which we know maximum element is equal to 3. So our answer will be 3. Then we will traverse all the windows and then we will go to the next 3 elements. So we have 3 more. Then we will traverse all the windows and we will go to the next 3 elements. Here we will go to the maximum of these 3 elements equal to 5. Then we will traverse all the windows and then we will go to the next 3 elements. Maximum will still be equal to 5 and we will have another 5. We will go to the next 3 elements. So this time we have 6 in these 3 elements. So our answer will be 6 in 6. And finally when we analyze the last 3 elements in the window, so maximum will be 7 in 7. So this is the final answer that we have to return. Basically an array which stores all the windows maximum value. We need to return the same array. We can redefine this problem and also say that we have to return the maximum of all sub-arrays of size K. So this is the basic problem that we have to solve. Now the question is to solve this. First we will discuss the 9 approach in a very short time. And then we are going to move to the optimal solution. In the 9 approach we know that we all have to analyze all the arrays of size K. Which means if we pick this as our starting point, if we pick the 0th index as the starting point, then we can analyze the next elements. We can put the loop of the elements and the maximum of the 3 will be stored in the answer. Then we will move on to the next index. 1. Where we will put the loop of the K from the 2nd to the 3rd. And the maximum of the 3 will be stored in the answer. Then we will update the index from the 2nd. So from the 2nd we will analyze the 3 elements of the K. Which is the maximum value in the answer. So in this way what we can do is we can reverse all the indexes of the array. And we can put the loop of the K on each index. So we know that we have to put an outer loop from i equal to n. Basically we will pick the starting point of the same window. So for that our outer loop will be stored. And we have to put an inner loop of the K which is equal to i from the start. And i plus K is the same. In which we will reverse all the K size windows. And we will find out all the K elements of the array and store the answer. So this is basically the brute force method or the naive method to solve the problem. Which we will put into the K time complexity of the loop of the K. And this is the time complexity which we can solve in our question. Now we are going to talk about an optimal solution which we can optimize in the same time complexity. And in this optimal solution we will use the DQ data structure. Now DQ is our data structure which we already used in our first lecture. DQ basically stands for a double ended queue. We will use a double ended queue to find out our sliding window maximum. And we can visualize DQ in this way. Basically our DQ is a normal queue function which has a front end and back end. And we can just perform all the push, pop or other operations. And we can perform the DQ in our second lecture. So in this queue we can push the front and back end. And we can do the back end and back end. We can also analyze the back end and back end. So this is a DQ that we are going to use. Now the logic is that we will try to store our answer in DQ. What we should do in answer? In answer we should use our particular window maximum element. So we will try to store our current window maximum elements in this DQ. So basically this DQ is going to represent our viable solution and our viable answers. So whatever possible answers we will store in this DQ. So here we will take DQ that means the meaning of the viable answer is that First of all we should only analyze the elements within our current window. If we analyze this particular window, then we will store our DQ. If someone is doing an old element queue, then they will pop up. So the first rule is to do the viable answer. The second rule is that we will try to do whatever is our current element. For example, if this is the window that we are trying to analyze. So these three elements that can exist within DQ. If we store the current element in DQ, then we will know that we cannot do our work. Why not? Because our window exists before 1.3. The reason is that the future window will come. Because after the minus 3, it can be a big value. So basically the small value exists within the current window. This is a big value, it is not a small value because in the future, we always want to have a maximum value. Plus the maximum value exists in the future window. When the minus 3 window will not be used within the future window. And this current window will not be a maximum. The meaning of which is that whenever we talk about the viable answer, we ignore the smaller values. Especially those smaller values that are used to be used in our window. So whenever our current element has any value, such a value is less than or equal to. If we exist within DQ, then we will pop this value from DQ. This is a value which is not useful to us. Why is it not useful? Because the viable answer means we find the maximum value. And this value is the minimum or smaller. So we don't need the smaller values for the answer. So we follow these two rules and we will store all the viable answers in our DQ. For all the possible windows. And in this way, we will find the answer for every possible window. So let's try and see how exactly we will get the solution. First of all, we will analyze our first window. First we will analyze the first three elements in our first start. And we will try to push the DQ inside our Q. Now we will push the elements in DQ. Like a normal Q. First of all, we will start with the first element. We will analyze one window once in a while. So we will start with the loop of our K size. And we will store all the elements in the first window in DQ. Given that the elements form the viable answer. How do we do the viable answer? Let's talk about the next one. First of all, we will start with our needs index. That means, we will push the one in DQ. Then we will move on to the next element, which is three. Now we will push the DQ inside the Q. What we are going to do? The non viable answer. That means, we cannot remove the answer. That means, if anyone in DQ is an element. If they are not satisfying the properties. That means, we will remove the answer. Now we know that we have started with the K size loop. So all the elements are part of the current window. But does all the elements of the current elements are big? If anyone in DQ is an element that is smaller than current elements. Or if someone is equal to them, then they will pop the element. That means, we will compare this one to three. Now we know that we are doing this order in our area. If three exists here, one has already come from it. Now the value of three is greater than this one. That means, one cannot be a viable answer. One can never answer. Because if three of these windows are wonced by this one. So the future windows will exist in the next window. We will not consider one in which we will not do one. So we are not ever going to require this one as our answer. So what we will do is pop this one here. And we will insert three here. Then we are going to move on to the next value. Now we have minus one. For minus one, we will do the same thing. We will compare this three from minus one. We will know that three is greater than minus one. That means, three is a possible answer. So we have to push the simple minus one in our DQ. And in this way, the solution of our current window will be answered in our DQ. Now, the DQ will also answer our final answer. That is going to be available at the front of the DQ. The front element is more important than the front element. In this DQ, we will keep the front element more important. Which means, the current window is the largest element of the DQ. Which we have equal to three. So this is the first part of the solution. We have analyzed our first window. We are analyzing the first window. We have created a loop from i equal to k. And we will analyze the first k elements. First, we will analyze the first k elements. First, we will compare the elements that we have. We will compare them with the old QK elements. So, we are going to run a loop. The size of the DQ is greater than zero. So, we are going to analyze the element of the DQ. What is the difference between the current elements? The current element is basically the numbers of the element. If the element is equal to the L, then we will remove the element. Next big question is, Is this the element of the DQ? We will check it from the front or back. Basically, when we have DQ, We can access the front element. But we will check the elements to pop up. We will do the back element, not the front element. And why is that? Because we want to maintain the DQ in the sorted order of elements. The value of the sorted order of elements is the value of the DQ. The largest value is the second largest, third largest. And this is how our values move. So, in a way, our DQ is always going to store the values in descending order. And why is that? Because we already decided that the DQ in the front element should be the answer. What will be the answer? The answer will be the maximum value. So, we will always try to make the values of the beginning. The maximum and the next values will be the minimum. Which means, we have to maintain a descending order among the elements. So, for example, in the future, let us suppose we have an element. We have 5. We will not compare 5 with 3 in the beginning. We will compare 5 first with this minus 1. We will compare it with 3. Then we will do it again. So, we will start checking the elements in the reverse order. Which means, whenever we compare the elements to pop them. We always have to check the back element. We will compare the back element with the current element. So, this is basically the current element. And this is the back element. If our element value is small, then we will do the pop back from DQ. And finally, we are going to push our current element. DQ.Push operation, we will do the back. Current element, which is equal to NAMS of I. And in this way, our first step will complete. Which will have the first answer on the end of our DQ. Then, subsequently, we will analyze our next Windows. Which means, let us minimize this. And we will calculate the second part in the sliding window. For other windows. For that, we will start a loop from I equals K to N. So, this time, our first index will be that is going to be this index. And from this index, we will start our loop. Now, when we start from here, for other windows, Now, we already know that we will have the first window answer. The first window answer is on the front of our DQ. So, we want to get the result in the area that we can store. So, basically, first of all, we will do the push back. The front of our DQ is also our answer. We always know that on the front of DQ, our only window answer will be here. So, we have stored this answer first. So, if we want, then here we can also create an answer area. Which means, we are going to store all of the answers. First of all, if we want to store the answer for us, then we have stored the answer for us. Now, we will analyze our next Windows. Which we will visualize. Now, we will show our next Windows. Now, within the next Windows, we know that all the elements already have been added. Because the size of the old Windows was K. Now, we just have to shift this window. So, the old K minus 1 elements we have to keep. The beginning of this element, we have to remove one element. And the next element, we have to add. Which means, as soon as we increase the loop, we will add the new element within our window. So, first of all, we are going to think about adding this element. This is our second window, which we are analyzing. Now, we have to ensure that we have stored these elements before adding them. That we have stored the answer in DQ. Vival answer means that in DQ, we have to exist all the elements already. First of all, we should have the part of the current Windows. How the current Windows should be part of them. We can check the front of the DQ. On the front of your DQ, we have three exists. And three has index 1, which is a part of this current Windows. Which means, we need to remove some of the assets. But the thing is that we always have to check that that all the elements that we have to remove in DQ are the elements that we have to remove. For this, we will write in the comment column in our pseudo code, that we have to remove elements from DQ, which are not part of current Windows. This is an important step, which we are going to complete later. After that, we will check the second step, that we have stored the DQ. We have ensure all the current elements. But what are all the elements that are satisfying this condition. Basically, the DQ's possible answer is that the value of the DQ is less than the DQ. We will have to remove them. So, we already know that we will start checking back. We have checked the first Windows, so we have to check here. We will compare the minus 3 with minus 1, minus 1 is the biggest minus 3. Which means, we do not remove any element. All the answers will be like this. And lastly, we are simply going to push minus 3 in the DQ. So, we have to ensure these two conditions. We have analyzed our next Windows. And the next Windows answer is stored on our start. Which means, for the next Windows, the answer is going to be 3. So, the second step, we have performed. First, we have to check the current elements of the Windows. And second, we have to remove all the smaller elements of the Windows. So, let us copy this entire code. This is our value. This is the same value, which we have to run here to remove all of the elements. And at the end, as we have processed all the elements, then we will push the current element in the DQ. So, we are going to push back the current element, which is equal to NUMZFI. This is the pseudo code part, which we have already removed from the data, which we are going to discuss in detail. And we will repeat the same process from the second. The answer we will get, which we have already got, which is 3, which is the maximum of this Windows. Then we will repeat the next Windows. When we talk about the next Windows, we will analyze this Windows here. And the next element that we have, that will be equal to 5. Now, for this 5, first of all, we will remove the elements in the current Windows, which are not the elements, in DQ. On the front of the DQ, 3 is not part of the current Windows. So, what we will do is remove these 3 from here. Now, we will do the DQ in such an element. Then we will check for minus 1. This minus 1 part of the current Windows, yes minus 1 is part of the current Windows. So, we can stop here. Then we will remove our smaller elements. So, we will compare 5 to 5. We will compare 5 and minus 3 to minus 3. So, we have to pop this. Then we will compare 5 to minus 1. This is also smaller. We will pop this. We will push the end DQ and then we will push the end DQ. So, we have analyzed all the elements in this Windows. We have pushed the end DQ. Next time, we will check the next time. So, our 5 will be on the front of our DQ. Which is going to be the answer. So, 5 will be on the front of us. Next time, we will analyze the next Windows. Which is minus 3, 5 and 3. Next, we will have 3 elements. First of all, we will remove the current Windows of DQ. Only 5 is part of the current Windows. So, we will not remove anything. Then, we will pop all the smaller elements. So, we will compare 3 to 5. Definitely, 5 is greater. We will push the end DQ in the last three. Next, we will analyze the next Windows. So, the answer is on the front of the previous Windows. That means, the answer will be here. The next Windows will be the new element. The next Windows will be 6. The next Windows will be the current Windows. The current Windows will be 5, 3 and 6. So, we will not pop anything. We will compare 6 to 3. We will pop this smaller. We will compare 6 to 5. 5 is also smaller. So, we will pop this. And we will push 6 to our DQ. Then, we will move on to the next Windows. Next Windows will move on the previous Windows answer. That is equal to 6. We can store the answer in the next Windows. Now, we will analyze the new Windows in this Windows. The first one is the new Windows. First, we will check all the current Windows. These are all the current Windows. Then, we will compare the smaller elements. 6 to 7 is smaller. We will pop this. In the last, we will push 7 inside the DQ. And we will leave the DQ. We will analyze the next Windows. That means, we will leave the loop. We will leave the loop. Like we will reverse the entire loop. The last Windows that is the maximum element is on the front of the DQ. Which is equal to 7. When the entire loop is complete, The last element is, let us minimize this. The last element is, the last answer will exist on the front of the DQ. We will push the result inside the DQ. This is the entire loop, which is going to work on our entire logic. Now, we will solve the important things inside this loop. Basically, the whole element of the figuring out is not the current Windows. So, we are going to track the index of all of the elements. This DQ that we were still installing all the elements. We will not install the elements inside this. We will install all the index values inside this DQ. Because if we have the index, we can track our Windows. How we can track it? Let us see the example. Let us remove this. Basically, let us suppose that our current Windows is showing something like this. In which we have all of these three elements. What we have done is, First of all, we have installed this one. So, we will install this one element. This will be the index of the one. So, this is index 0, 1, 2, 3, 4, 5 and so on. So, we have done the index 0 store. In fact, we have done the store 1 to show it better. But, the index 0 store is the same. Next, when we go to 3, we will delete the old element from here. And this time, we are installing the store 3. But, in the form of its index. We will go to the next element. So, when we compare it with minus 1, we will install the minus 1 here. But, we will not directly install the index here. So, in this way, we will install all the DQs. Because, in the index values, we will store the actual number. Then, next time, when we will come here. So, as soon as we update the window to these three elements. So, we will have to store the minus 3 here. So, we will have to store the minus 3 here. We will store the index. Then, when we will update the window again. In this way, we will check that we only exist the current window elements. So, we will know how this three elements that exist on the DQ front are now removed from the current window. So, we are going to use this index value. We have two index accesses. We have the first index, which we know. That is this index i, where we are standing right now. That means, we always have the current index value, which is this value i. Along with that, we have the elements stored on the front of our DQ. We have the index. So, we have two values available. One is that, the index stored on the front of our DQ is the index value of this index. So, basically, this index value is the current index i. And we also have the value of the current index i. So, this is the index of the current element. Can we say that if we have the k size window and the end index of that window is the ending window? So, we can remove its starting index. If there is a window of k size, then i minus k plus 1 is the starting index. For example, if i value is 4k equal to 4 minus 3 plus 1, this value is going to be equal to 2. That means, this window is the starting point. That is equal to 2. Which means, if there is any index in this window, then the index value is always greater than or equal to this value. Which means, this is also that if there is a index value less than i minus k plus 1, that means, that element is not part of the current window. So, to track the current window, we can use the index of the elements. So, if we have the ending point of the window, its size, then we can find out its starting index. We can identify the index conditions inside it. And we can identify the index condition as well, which are not part of the current window. So, we can use this condition to identify if this element is part of the current window or not. If we want the same condition, then we can write it in some way that this index value should basically be less than equal to i minus k. If this is less than equal to i minus k, then we have to pop up our element. And here we are talking about the concept index. Here we are talking about the answer index. Basically, our dq is on the front. The element is on the front of the dq. If the index is less than or equal to this, then we have to pop up its element. If we analyze the index of the three, then the index of the three is equal to i minus k. The value of i minus k is 4 minus 3. This is less than equal to yes. Which means, we have to pop up this three from here. And all our values will be taken to the next level. The way our answer will be changed. We can analyze the next value here. Here, the index is 2k equal. We can check the two. This is 2 less than or equal to 4 minus 3. No. Which means, this is minus 1. This is part of the current window. So, we have to analyze the current window. So, we will use this formula. So, here when we have to remove all the elements that are part of the current window. So, basically, we can run a while loop. We can create a while loop here. Until we have any element in our dq. And until we have the index of the front of our dq. That is less than or equal to i minus k. Till then, we will pop up the elements of the front of dq. Why do we pop up the front? We have popped up from the back. Because we have to maintain our descending order. Whenever we want to push the new element. But here, we want to remove our old elements. Because we are maintaining an order. If we are going to go to ascending order, because we are storing the data inside, then we are going to go to fee for order. So, to remove the old elements, we will check the front. To add new elements, we will add them back. So, in this way, we are going to remove the non-vival values from the dq. Now, we have to change each other in the pseudo code. Each other, where we were storing the first element inside the dq. Now, we will store the index of the element. Which means, when we were trying to push back numbers of i, we are going to push only this time. We are going to push our i-th index here. Here, we are comparing the dq.back page. This time, we are going to add the index inside the numbers. We have to remove our values from the index. The same thing we are going to do here. Basically, we are going to calculate the dq.front. We have to calculate the front of the dq.front. The same change we will have to do here. Now, we have the index inside the dq. So, we have to remove the actual values before the dq. Here, when we push the dq, we will push the index value. And here, we have to remove the index value before the dq. Then, we will compare the numbers of i. This is a change that we can do in the pseudo code. But this is how we are going to try to find the answer. So, we will find the answer in two steps. First, we will analyze the first window. Then, we will analyze the other windows. One thing we always remember is that our dq is symbolizing our current window. The elements we need to know are the current window parts. In this element, we need to try to store the elements that are viable. The greater the values that we can actually use. So, this is how we solve the sliding window maximum problem. And this is the pseudo code for it. Now, let us convert the pseudo code into actual CPS code. The hard level problem that we have to solve is that we create a dq in the first step. So, in the dq, we are going to store the integer values. And, we are creating a vector of integer values, which we will store the answer in which we will analyze the first window. We will analyze the first window for a loop from i equals to i less than k i plus plus. First of all, we need to remove the non-vival values. So, until our dq size is greater than zero and until our names of dq are in the back, we will do smaller values as compared to the names of i. We will do smaller values in the back. That is, we will pop back our smaller values. And, in the last dq, we will do push back. Our current value index. So, this is the first window. We have not stored the answer in the result. Then, we will analyze our next window. So, integer i equals to i less than n, which is basically numbs.size i plus plus. First of all, we are going to store the answer. So, we will do push back the result. Numbs of the dq in the front of the front. So, every time we will start the new window, we will do the previous window answer. Then, remove elements which are not part of current window. That means, we will do a loop. Till our dq size is greater than zero, then, our dq front is the element. The index of the index is equal to i minus k. So, in this case, we will pop back our front. Then, we are going to remove the smaller values. From the end. So, we will do similar loop. In fact, this is the same loop. We can copy it. And we will paste it. So, the smaller values will remove the end. And, in the end, we will push the dq in the end. Current element index. So, this is how we will find out all of our answers. And, we will do the same result. Now, the last window will be, we will have to push back from the other end. So, we are going to push back. Whatever our numbers of dq dot front value is. And, in the end, we will return our result value. So, this is the first step. And, this is the second step, which helps us to figure out the entire answer. Let's change the push before we run. Because, we will always push back from the dq. We will try to maintain the order of all of the elements. And, now, let us run the code. And, submit it. In this way, we solve the problem of sliding window maximum. If we try to analyze the time complexity here. Then, we know that our first for loop is the k times run. Even though, it exists within a while loop. But, the work of while loop is basically the work of while loop. The elements in our dq can be pushed back. If we have k elements, which we will try to push in the dq. Even if we pop them together. So, while loop at max k times run. The respective of our for loop is so much. So, for loop and while loop, we will get both. The whole loop is the first part. The first loop will be the time complexity of the time. The second loop will also be the same logic. The for loop in the outside will run. The n-k times run. Because, it starts from k ends with n. And, the while loop in the inside will also add max. We can pop the elements in the same way. So, even if we run the for loop outside, the while loop will run by n-k times. So, if we get both the time complexity. Overall, the time complexity of the code is equal to the big of n. This is the whole solution. This is a linear time complexity solution. The time complexity of the solution is going to be big of n. The space complexity of the solution. Because, we have used a dq here, which can push all the elements in our array. So, even our space complexity will be equal to the big of n. So, this is how we solve the sliding window maximum question with linear time complexity. Now, the question is, this is a hard level problem in the first time. And, the solution is the same. The first time we think is really difficult. But, once we get the logic of the solution, then, the same way, the same question is the same. The same question is the variation. We have to solve them very easily. So, if we have successfully completed today's lecture, we can mark our attendance down in the comments. Along with that, we share your progress with me on Twitter, which will be available in the description box. For today, we will meet in a section of the telomcast and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 10.5,
+            "text": " Hi everyone and today we are going to solve an important classical DSP problem which is called sliding window maximum."
+        },
+        {
+            "start": 10.5,
+            "end": 15.0,
+            "text": " Now if we want to question any DSP problem, then we will get a well-known solution in the playlist."
+        },
+        {
+            "start": 15.0,
+            "end": 18.0,
+            "text": " Also there is a link for a company-wise DSP sheet in the description box."
+        },
+        {
+            "start": 18.0,
+            "end": 24.0,
+            "text": " So let's start with this problem called sliding window maximum and this is also question number 239 on lead code."
+        },
+        {
+            "start": 24.0,
+            "end": 32.0,
+            "text": " So if we want we can also visualize the area like this which is different elements."
+        },
+        {
+            "start": 34.0,
+            "end": 39.0,
+            "text": " And there is a K value given which is basically the window size."
+        },
+        {
+            "start": 40.0,
+            "end": 47.0,
+            "text": " So we need to return all the windows maximum of this size."
+        },
+        {
+            "start": 47.0,
+            "end": 52.0,
+            "text": " For example, K value is 3K which means we need to have a window size."
+        },
+        {
+            "start": 52.0,
+            "end": 58.0,
+            "text": " We will analyze all the elements at a time and we need to analyze their value K."
+        },
+        {
+            "start": 58.0,
+            "end": 64.0,
+            "text": " So for now this is going to be the first window which we know maximum element is equal to 3."
+        },
+        {
+            "start": 64.0,
+            "end": 66.0,
+            "text": " So our answer will be 3."
+        },
+        {
+            "start": 66.0,
+            "end": 71.0,
+            "text": " Then we will traverse all the windows and then we will go to the next 3 elements."
+        },
+        {
+            "start": 71.0,
+            "end": 73.0,
+            "text": " So we have 3 more."
+        },
+        {
+            "start": 73.0,
+            "end": 77.0,
+            "text": " Then we will traverse all the windows and we will go to the next 3 elements."
+        },
+        {
+            "start": 77.0,
+            "end": 81.0,
+            "text": " Here we will go to the maximum of these 3 elements equal to 5."
+        },
+        {
+            "start": 81.0,
+            "end": 85.0,
+            "text": " Then we will traverse all the windows and then we will go to the next 3 elements."
+        },
+        {
+            "start": 85.0,
+            "end": 88.0,
+            "text": " Maximum will still be equal to 5 and we will have another 5."
+        },
+        {
+            "start": 88.0,
+            "end": 90.0,
+            "text": " We will go to the next 3 elements."
+        },
+        {
+            "start": 90.0,
+            "end": 93.0,
+            "text": " So this time we have 6 in these 3 elements."
+        },
+        {
+            "start": 93.0,
+            "end": 95.0,
+            "text": " So our answer will be 6 in 6."
+        },
+        {
+            "start": 95.0,
+            "end": 99.0,
+            "text": " And finally when we analyze the last 3 elements in the window,"
+        },
+        {
+            "start": 99.0,
+            "end": 102.0,
+            "text": " so maximum will be 7 in 7."
+        },
+        {
+            "start": 102.0,
+            "end": 105.0,
+            "text": " So this is the final answer that we have to return."
+        },
+        {
+            "start": 105.0,
+            "end": 109.0,
+            "text": " Basically an array which stores all the windows maximum value."
+        },
+        {
+            "start": 109.0,
+            "end": 111.0,
+            "text": " We need to return the same array."
+        },
+        {
+            "start": 111.0,
+            "end": 121.0,
+            "text": " We can redefine this problem and also say that we have to return the maximum of all sub-arrays of size K."
+        },
+        {
+            "start": 121.0,
+            "end": 124.0,
+            "text": " So this is the basic problem that we have to solve."
+        },
+        {
+            "start": 124.0,
+            "end": 126.0,
+            "text": " Now the question is to solve this."
+        },
+        {
+            "start": 126.0,
+            "end": 128.0,
+            "text": " First we will discuss the 9 approach in a very short time."
+        },
+        {
+            "start": 128.0,
+            "end": 131.0,
+            "text": " And then we are going to move to the optimal solution."
+        },
+        {
+            "start": 131.0,
+            "end": 136.0,
+            "text": " In the 9 approach we know that we all have to analyze all the arrays of size K."
+        },
+        {
+            "start": 136.0,
+            "end": 141.0,
+            "text": " Which means if we pick this as our starting point,"
+        },
+        {
+            "start": 141.0,
+            "end": 144.0,
+            "text": " if we pick the 0th index as the starting point,"
+        },
+        {
+            "start": 144.0,
+            "end": 147.0,
+            "text": " then we can analyze the next elements."
+        },
+        {
+            "start": 147.0,
+            "end": 152.0,
+            "text": " We can put the loop of the elements and the maximum of the 3 will be stored in the answer."
+        },
+        {
+            "start": 153.0,
+            "end": 155.0,
+            "text": " Then we will move on to the next index."
+        },
+        {
+            "start": 155.0,
+            "end": 156.0,
+            "text": " 1."
+        },
+        {
+            "start": 156.0,
+            "end": 159.0,
+            "text": " Where we will put the loop of the K from the 2nd to the 3rd."
+        },
+        {
+            "start": 159.0,
+            "end": 162.0,
+            "text": " And the maximum of the 3 will be stored in the answer."
+        },
+        {
+            "start": 162.0,
+            "end": 164.0,
+            "text": " Then we will update the index from the 2nd."
+        },
+        {
+            "start": 164.0,
+            "end": 167.0,
+            "text": " So from the 2nd we will analyze the 3 elements of the K."
+        },
+        {
+            "start": 167.0,
+            "end": 170.0,
+            "text": " Which is the maximum value in the answer."
+        },
+        {
+            "start": 170.0,
+            "end": 175.0,
+            "text": " So in this way what we can do is we can reverse all the indexes of the array."
+        },
+        {
+            "start": 175.0,
+            "end": 179.0,
+            "text": " And we can put the loop of the K on each index."
+        },
+        {
+            "start": 179.0,
+            "end": 184.0,
+            "text": " So we know that we have to put an outer loop from i equal to n."
+        },
+        {
+            "start": 184.0,
+            "end": 188.0,
+            "text": " Basically we will pick the starting point of the same window."
+        },
+        {
+            "start": 188.0,
+            "end": 192.0,
+            "text": " So for that our outer loop will be stored."
+        },
+        {
+            "start": 192.0,
+            "end": 197.0,
+            "text": " And we have to put an inner loop of the K which is equal to i from the start."
+        },
+        {
+            "start": 197.0,
+            "end": 199.0,
+            "text": " And i plus K is the same."
+        },
+        {
+            "start": 199.0,
+            "end": 203.0,
+            "text": " In which we will reverse all the K size windows."
+        },
+        {
+            "start": 203.0,
+            "end": 209.0,
+            "text": " And we will find out all the K elements of the array and store the answer."
+        },
+        {
+            "start": 209.0,
+            "end": 213.0,
+            "text": " So this is basically the brute force method or the naive method to solve the problem."
+        },
+        {
+            "start": 213.0,
+            "end": 218.0,
+            "text": " Which we will put into the K time complexity of the loop of the K."
+        },
+        {
+            "start": 218.0,
+            "end": 222.0,
+            "text": " And this is the time complexity which we can solve in our question."
+        },
+        {
+            "start": 222.0,
+            "end": 230.0,
+            "text": " Now we are going to talk about an optimal solution which we can optimize in the same time complexity."
+        },
+        {
+            "start": 230.0,
+            "end": 235.0,
+            "text": " And in this optimal solution we will use the DQ data structure."
+        },
+        {
+            "start": 235.0,
+            "end": 240.0,
+            "text": " Now DQ is our data structure which we already used in our first lecture."
+        },
+        {
+            "start": 240.0,
+            "end": 244.0,
+            "text": " DQ basically stands for a double ended queue."
+        },
+        {
+            "start": 244.0,
+            "end": 248.0,
+            "text": " We will use a double ended queue to find out our sliding window maximum."
+        },
+        {
+            "start": 248.0,
+            "end": 252.0,
+            "text": " And we can visualize DQ in this way."
+        },
+        {
+            "start": 252.0,
+            "end": 258.0,
+            "text": " Basically our DQ is a normal queue function which has a front end and back end."
+        },
+        {
+            "start": 258.0,
+            "end": 263.0,
+            "text": " And we can just perform all the push, pop or other operations."
+        },
+        {
+            "start": 263.0,
+            "end": 266.0,
+            "text": " And we can perform the DQ in our second lecture."
+        },
+        {
+            "start": 266.0,
+            "end": 269.0,
+            "text": " So in this queue we can push the front and back end."
+        },
+        {
+            "start": 269.0,
+            "end": 272.0,
+            "text": " And we can do the back end and back end."
+        },
+        {
+            "start": 272.0,
+            "end": 276.0,
+            "text": " We can also analyze the back end and back end."
+        },
+        {
+            "start": 276.0,
+            "end": 279.0,
+            "text": " So this is a DQ that we are going to use."
+        },
+        {
+            "start": 279.0,
+            "end": 283.0,
+            "text": " Now the logic is that we will try to store our answer in DQ."
+        },
+        {
+            "start": 283.0,
+            "end": 285.0,
+            "text": " What we should do in answer?"
+        },
+        {
+            "start": 285.0,
+            "end": 290.0,
+            "text": " In answer we should use our particular window maximum element."
+        },
+        {
+            "start": 290.0,
+            "end": 296.0,
+            "text": " So we will try to store our current window maximum elements in this DQ."
+        },
+        {
+            "start": 296.0,
+            "end": 304.0,
+            "text": " So basically this DQ is going to represent our viable solution and our viable answers."
+        },
+        {
+            "start": 304.0,
+            "end": 309.0,
+            "text": " So whatever possible answers we will store in this DQ."
+        },
+        {
+            "start": 309.0,
+            "end": 313.0,
+            "text": " So here we will take DQ that means the meaning of the viable answer is that"
+        },
+        {
+            "start": 313.0,
+            "end": 319.0,
+            "text": " First of all we should only analyze the elements within our current window."
+        },
+        {
+            "start": 319.0,
+            "end": 323.0,
+            "text": " If we analyze this particular window, then we will store our DQ."
+        },
+        {
+            "start": 323.0,
+            "end": 327.0,
+            "text": " If someone is doing an old element queue, then they will pop up."
+        },
+        {
+            "start": 327.0,
+            "end": 330.0,
+            "text": " So the first rule is to do the viable answer."
+        },
+        {
+            "start": 330.0,
+            "end": 335.0,
+            "text": " The second rule is that we will try to do whatever is our current element."
+        },
+        {
+            "start": 335.0,
+            "end": 339.0,
+            "text": " For example, if this is the window that we are trying to analyze."
+        },
+        {
+            "start": 339.0,
+            "end": 342.0,
+            "text": " So these three elements that can exist within DQ."
+        },
+        {
+            "start": 342.0,
+            "end": 351.0,
+            "text": " If we store the current element in DQ, then we will know that we cannot do our work."
+        },
+        {
+            "start": 351.0,
+            "end": 356.0,
+            "text": " Why not? Because our window exists before 1.3."
+        },
+        {
+            "start": 356.0,
+            "end": 359.0,
+            "text": " The reason is that the future window will come."
+        },
+        {
+            "start": 359.0,
+            "end": 365.0,
+            "text": " Because after the minus 3, it can be a big value."
+        },
+        {
+            "start": 365.0,
+            "end": 369.0,
+            "text": " So basically the small value exists within the current window."
+        },
+        {
+            "start": 369.0,
+            "end": 376.0,
+            "text": " This is a big value, it is not a small value because in the future, we always want to have a maximum value."
+        },
+        {
+            "start": 376.0,
+            "end": 381.0,
+            "text": " Plus the maximum value exists in the future window."
+        },
+        {
+            "start": 381.0,
+            "end": 384.0,
+            "text": " When the minus 3 window will not be used within the future window."
+        },
+        {
+            "start": 384.0,
+            "end": 386.0,
+            "text": " And this current window will not be a maximum."
+        },
+        {
+            "start": 386.0,
+            "end": 390.0,
+            "text": " The meaning of which is that whenever we talk about the viable answer,"
+        },
+        {
+            "start": 390.0,
+            "end": 392.0,
+            "text": " we ignore the smaller values."
+        },
+        {
+            "start": 392.0,
+            "end": 396.0,
+            "text": " Especially those smaller values that are used to be used in our window."
+        },
+        {
+            "start": 397.0,
+            "end": 402.0,
+            "text": " So whenever our current element has any value, such a value is less than or equal to."
+        },
+        {
+            "start": 402.0,
+            "end": 408.0,
+            "text": " If we exist within DQ, then we will pop this value from DQ."
+        },
+        {
+            "start": 408.0,
+            "end": 410.0,
+            "text": " This is a value which is not useful to us."
+        },
+        {
+            "start": 410.0,
+            "end": 415.0,
+            "text": " Why is it not useful? Because the viable answer means we find the maximum value."
+        },
+        {
+            "start": 415.0,
+            "end": 419.0,
+            "text": " And this value is the minimum or smaller."
+        },
+        {
+            "start": 419.0,
+            "end": 422.0,
+            "text": " So we don't need the smaller values for the answer."
+        },
+        {
+            "start": 422.0,
+            "end": 427.0,
+            "text": " So we follow these two rules and we will store all the viable answers in our DQ."
+        },
+        {
+            "start": 427.0,
+            "end": 429.0,
+            "text": " For all the possible windows."
+        },
+        {
+            "start": 429.0,
+            "end": 432.0,
+            "text": " And in this way, we will find the answer for every possible window."
+        },
+        {
+            "start": 432.0,
+            "end": 436.0,
+            "text": " So let's try and see how exactly we will get the solution."
+        },
+        {
+            "start": 436.0,
+            "end": 440.0,
+            "text": " First of all, we will analyze our first window."
+        },
+        {
+            "start": 440.0,
+            "end": 445.0,
+            "text": " First we will analyze the first three elements in our first start."
+        },
+        {
+            "start": 445.0,
+            "end": 449.0,
+            "text": " And we will try to push the DQ inside our Q."
+        },
+        {
+            "start": 449.0,
+            "end": 452.0,
+            "text": " Now we will push the elements in DQ."
+        },
+        {
+            "start": 452.0,
+            "end": 453.0,
+            "text": " Like a normal Q."
+        },
+        {
+            "start": 453.0,
+            "end": 455.0,
+            "text": " First of all, we will start with the first element."
+        },
+        {
+            "start": 455.0,
+            "end": 458.0,
+            "text": " We will analyze one window once in a while."
+        },
+        {
+            "start": 458.0,
+            "end": 461.0,
+            "text": " So we will start with the loop of our K size."
+        },
+        {
+            "start": 461.0,
+            "end": 464.0,
+            "text": " And we will store all the elements in the first window in DQ."
+        },
+        {
+            "start": 464.0,
+            "end": 468.0,
+            "text": " Given that the elements form the viable answer."
+        },
+        {
+            "start": 468.0,
+            "end": 470.0,
+            "text": " How do we do the viable answer?"
+        },
+        {
+            "start": 470.0,
+            "end": 471.0,
+            "text": " Let's talk about the next one."
+        },
+        {
+            "start": 471.0,
+            "end": 474.0,
+            "text": " First of all, we will start with our needs index."
+        },
+        {
+            "start": 474.0,
+            "end": 477.0,
+            "text": " That means, we will push the one in DQ."
+        },
+        {
+            "start": 477.0,
+            "end": 481.0,
+            "text": " Then we will move on to the next element, which is three."
+        },
+        {
+            "start": 481.0,
+            "end": 484.0,
+            "text": " Now we will push the DQ inside the Q."
+        },
+        {
+            "start": 484.0,
+            "end": 486.0,
+            "text": " What we are going to do?"
+        },
+        {
+            "start": 486.0,
+            "end": 488.0,
+            "text": " The non viable answer."
+        },
+        {
+            "start": 488.0,
+            "end": 490.0,
+            "text": " That means, we cannot remove the answer."
+        },
+        {
+            "start": 490.0,
+            "end": 493.0,
+            "text": " That means, if anyone in DQ is an element."
+        },
+        {
+            "start": 493.0,
+            "end": 496.0,
+            "text": " If they are not satisfying the properties."
+        },
+        {
+            "start": 496.0,
+            "end": 498.0,
+            "text": " That means, we will remove the answer."
+        },
+        {
+            "start": 498.0,
+            "end": 500.0,
+            "text": " Now we know that we have started with the K size loop."
+        },
+        {
+            "start": 500.0,
+            "end": 503.0,
+            "text": " So all the elements are part of the current window."
+        },
+        {
+            "start": 503.0,
+            "end": 506.0,
+            "text": " But does all the elements of the current elements are big?"
+        },
+        {
+            "start": 506.0,
+            "end": 509.0,
+            "text": " If anyone in DQ is an element that is smaller than current elements."
+        },
+        {
+            "start": 509.0,
+            "end": 512.0,
+            "text": " Or if someone is equal to them, then they will pop the element."
+        },
+        {
+            "start": 512.0,
+            "end": 515.0,
+            "text": " That means, we will compare this one to three."
+        },
+        {
+            "start": 515.0,
+            "end": 518.0,
+            "text": " Now we know that we are doing this order in our area."
+        },
+        {
+            "start": 518.0,
+            "end": 521.0,
+            "text": " If three exists here, one has already come from it."
+        },
+        {
+            "start": 521.0,
+            "end": 523.0,
+            "text": " Now the value of three is greater than this one."
+        },
+        {
+            "start": 523.0,
+            "end": 526.0,
+            "text": " That means, one cannot be a viable answer."
+        },
+        {
+            "start": 526.0,
+            "end": 528.0,
+            "text": " One can never answer."
+        },
+        {
+            "start": 528.0,
+            "end": 531.0,
+            "text": " Because if three of these windows are wonced by this one."
+        },
+        {
+            "start": 531.0,
+            "end": 535.0,
+            "text": " So the future windows will exist in the next window."
+        },
+        {
+            "start": 535.0,
+            "end": 537.0,
+            "text": " We will not consider one in which we will not do one."
+        },
+        {
+            "start": 537.0,
+            "end": 541.0,
+            "text": " So we are not ever going to require this one as our answer."
+        },
+        {
+            "start": 541.0,
+            "end": 544.0,
+            "text": " So what we will do is pop this one here."
+        },
+        {
+            "start": 544.0,
+            "end": 546.0,
+            "text": " And we will insert three here."
+        },
+        {
+            "start": 546.0,
+            "end": 549.0,
+            "text": " Then we are going to move on to the next value."
+        },
+        {
+            "start": 549.0,
+            "end": 551.0,
+            "text": " Now we have minus one."
+        },
+        {
+            "start": 551.0,
+            "end": 553.0,
+            "text": " For minus one, we will do the same thing."
+        },
+        {
+            "start": 553.0,
+            "end": 555.0,
+            "text": " We will compare this three from minus one."
+        },
+        {
+            "start": 555.0,
+            "end": 557.0,
+            "text": " We will know that three is greater than minus one."
+        },
+        {
+            "start": 557.0,
+            "end": 560.0,
+            "text": " That means, three is a possible answer."
+        },
+        {
+            "start": 560.0,
+            "end": 564.0,
+            "text": " So we have to push the simple minus one in our DQ."
+        },
+        {
+            "start": 564.0,
+            "end": 571.0,
+            "text": " And in this way, the solution of our current window will be answered in our DQ."
+        },
+        {
+            "start": 571.0,
+            "end": 574.0,
+            "text": " Now, the DQ will also answer our final answer."
+        },
+        {
+            "start": 574.0,
+            "end": 578.0,
+            "text": " That is going to be available at the front of the DQ."
+        },
+        {
+            "start": 578.0,
+            "end": 581.0,
+            "text": " The front element is more important than the front element."
+        },
+        {
+            "start": 581.0,
+            "end": 585.0,
+            "text": " In this DQ, we will keep the front element more important."
+        },
+        {
+            "start": 585.0,
+            "end": 592.0,
+            "text": " Which means, the current window is the largest element of the DQ."
+        },
+        {
+            "start": 592.0,
+            "end": 595.0,
+            "text": " Which we have equal to three."
+        },
+        {
+            "start": 595.0,
+            "end": 598.0,
+            "text": " So this is the first part of the solution."
+        },
+        {
+            "start": 598.0,
+            "end": 602.0,
+            "text": " We have analyzed our first window."
+        },
+        {
+            "start": 602.0,
+            "end": 605.0,
+            "text": " We are analyzing the first window."
+        },
+        {
+            "start": 605.0,
+            "end": 609.0,
+            "text": " We have created a loop from i equal to k."
+        },
+        {
+            "start": 609.0,
+            "end": 612.0,
+            "text": " And we will analyze the first k elements."
+        },
+        {
+            "start": 612.0,
+            "end": 614.0,
+            "text": " First, we will analyze the first k elements."
+        },
+        {
+            "start": 614.0,
+            "end": 616.0,
+            "text": " First, we will compare the elements that we have."
+        },
+        {
+            "start": 616.0,
+            "end": 619.0,
+            "text": " We will compare them with the old QK elements."
+        },
+        {
+            "start": 619.0,
+            "end": 625.0,
+            "text": " So, we are going to run a loop."
+        },
+        {
+            "start": 625.0,
+            "end": 629.0,
+            "text": " The size of the DQ is greater than zero."
+        },
+        {
+            "start": 629.0,
+            "end": 633.0,
+            "text": " So, we are going to analyze the element of the DQ."
+        },
+        {
+            "start": 633.0,
+            "end": 637.0,
+            "text": " What is the difference between the current elements?"
+        },
+        {
+            "start": 637.0,
+            "end": 641.0,
+            "text": " The current element is basically the numbers of the element."
+        },
+        {
+            "start": 641.0,
+            "end": 644.0,
+            "text": " If the element is equal to the L, then we will remove the element."
+        },
+        {
+            "start": 644.0,
+            "end": 646.0,
+            "text": " Next big question is,"
+        },
+        {
+            "start": 646.0,
+            "end": 648.0,
+            "text": " Is this the element of the DQ?"
+        },
+        {
+            "start": 648.0,
+            "end": 650.0,
+            "text": " We will check it from the front or back."
+        },
+        {
+            "start": 650.0,
+            "end": 653.0,
+            "text": " Basically, when we have DQ,"
+        },
+        {
+            "start": 653.0,
+            "end": 656.0,
+            "text": " We can access the front element."
+        },
+        {
+            "start": 656.0,
+            "end": 660.0,
+            "text": " But we will check the elements to pop up."
+        },
+        {
+            "start": 660.0,
+            "end": 663.0,
+            "text": " We will do the back element, not the front element."
+        },
+        {
+            "start": 663.0,
+            "end": 664.0,
+            "text": " And why is that?"
+        },
+        {
+            "start": 664.0,
+            "end": 670.0,
+            "text": " Because we want to maintain the DQ in the sorted order of elements."
+        },
+        {
+            "start": 670.0,
+            "end": 674.0,
+            "text": " The value of the sorted order of elements is the value of the DQ."
+        },
+        {
+            "start": 674.0,
+            "end": 678.0,
+            "text": " The largest value is the second largest, third largest."
+        },
+        {
+            "start": 678.0,
+            "end": 680.0,
+            "text": " And this is how our values move."
+        },
+        {
+            "start": 680.0,
+            "end": 684.0,
+            "text": " So, in a way, our DQ is always going to store the values in descending order."
+        },
+        {
+            "start": 684.0,
+            "end": 685.0,
+            "text": " And why is that?"
+        },
+        {
+            "start": 685.0,
+            "end": 689.0,
+            "text": " Because we already decided that the DQ in the front element should be the answer."
+        },
+        {
+            "start": 689.0,
+            "end": 691.0,
+            "text": " What will be the answer? The answer will be the maximum value."
+        },
+        {
+            "start": 691.0,
+            "end": 694.0,
+            "text": " So, we will always try to make the values of the beginning."
+        },
+        {
+            "start": 694.0,
+            "end": 698.0,
+            "text": " The maximum and the next values will be the minimum."
+        },
+        {
+            "start": 698.0,
+            "end": 703.0,
+            "text": " Which means, we have to maintain a descending order among the elements."
+        },
+        {
+            "start": 703.0,
+            "end": 706.0,
+            "text": " So, for example, in the future, let us suppose we have an element."
+        },
+        {
+            "start": 706.0,
+            "end": 707.0,
+            "text": " We have 5."
+        },
+        {
+            "start": 707.0,
+            "end": 710.0,
+            "text": " We will not compare 5 with 3 in the beginning."
+        },
+        {
+            "start": 710.0,
+            "end": 713.0,
+            "text": " We will compare 5 first with this minus 1."
+        },
+        {
+            "start": 713.0,
+            "end": 715.0,
+            "text": " We will compare it with 3."
+        },
+        {
+            "start": 715.0,
+            "end": 716.0,
+            "text": " Then we will do it again."
+        },
+        {
+            "start": 716.0,
+            "end": 718.0,
+            "text": " So, we will start checking the elements in the reverse order."
+        },
+        {
+            "start": 718.0,
+            "end": 722.0,
+            "text": " Which means, whenever we compare the elements to pop them."
+        },
+        {
+            "start": 722.0,
+            "end": 725.0,
+            "text": " We always have to check the back element."
+        },
+        {
+            "start": 725.0,
+            "end": 728.0,
+            "text": " We will compare the back element with the current element."
+        },
+        {
+            "start": 728.0,
+            "end": 731.0,
+            "text": " So, this is basically the current element."
+        },
+        {
+            "start": 731.0,
+            "end": 733.0,
+            "text": " And this is the back element."
+        },
+        {
+            "start": 733.0,
+            "end": 740.0,
+            "text": " If our element value is small, then we will do the pop back from DQ."
+        },
+        {
+            "start": 740.0,
+            "end": 745.0,
+            "text": " And finally, we are going to push our current element."
+        },
+        {
+            "start": 745.0,
+            "end": 748.0,
+            "text": " DQ.Push operation, we will do the back."
+        },
+        {
+            "start": 748.0,
+            "end": 752.0,
+            "text": " Current element, which is equal to NAMS of I."
+        },
+        {
+            "start": 752.0,
+            "end": 755.0,
+            "text": " And in this way, our first step will complete."
+        },
+        {
+            "start": 755.0,
+            "end": 759.0,
+            "text": " Which will have the first answer on the end of our DQ."
+        },
+        {
+            "start": 759.0,
+            "end": 765.0,
+            "text": " Then, subsequently, we will analyze our next Windows."
+        },
+        {
+            "start": 765.0,
+            "end": 769.0,
+            "text": " Which means, let us minimize this."
+        },
+        {
+            "start": 769.0,
+            "end": 774.0,
+            "text": " And we will calculate the second part in the sliding window."
+        },
+        {
+            "start": 774.0,
+            "end": 777.0,
+            "text": " For other windows."
+        },
+        {
+            "start": 777.0,
+            "end": 781.0,
+            "text": " For that, we will start a loop from I equals K to N."
+        },
+        {
+            "start": 781.0,
+            "end": 786.0,
+            "text": " So, this time, our first index will be that is going to be this index."
+        },
+        {
+            "start": 786.0,
+            "end": 789.0,
+            "text": " And from this index, we will start our loop."
+        },
+        {
+            "start": 789.0,
+            "end": 792.0,
+            "text": " Now, when we start from here, for other windows,"
+        },
+        {
+            "start": 792.0,
+            "end": 795.0,
+            "text": " Now, we already know that we will have the first window answer."
+        },
+        {
+            "start": 795.0,
+            "end": 798.0,
+            "text": " The first window answer is on the front of our DQ."
+        },
+        {
+            "start": 798.0,
+            "end": 801.0,
+            "text": " So, we want to get the result in the area that we can store."
+        },
+        {
+            "start": 801.0,
+            "end": 804.0,
+            "text": " So, basically, first of all, we will do the push back."
+        },
+        {
+            "start": 804.0,
+            "end": 808.0,
+            "text": " The front of our DQ is also our answer."
+        },
+        {
+            "start": 808.0,
+            "end": 812.0,
+            "text": " We always know that on the front of DQ, our only window answer will be here."
+        },
+        {
+            "start": 812.0,
+            "end": 814.0,
+            "text": " So, we have stored this answer first."
+        },
+        {
+            "start": 814.0,
+            "end": 817.0,
+            "text": " So, if we want, then here we can also create an answer area."
+        },
+        {
+            "start": 817.0,
+            "end": 820.0,
+            "text": " Which means, we are going to store all of the answers."
+        },
+        {
+            "start": 820.0,
+            "end": 823.0,
+            "text": " First of all, if we want to store the answer for us, then we have stored the answer for us."
+        },
+        {
+            "start": 823.0,
+            "end": 825.0,
+            "text": " Now, we will analyze our next Windows."
+        },
+        {
+            "start": 825.0,
+            "end": 827.0,
+            "text": " Which we will visualize."
+        },
+        {
+            "start": 827.0,
+            "end": 829.0,
+            "text": " Now, we will show our next Windows."
+        },
+        {
+            "start": 829.0,
+            "end": 833.0,
+            "text": " Now, within the next Windows, we know that all the elements already have been added."
+        },
+        {
+            "start": 833.0,
+            "end": 835.0,
+            "text": " Because the size of the old Windows was K."
+        },
+        {
+            "start": 835.0,
+            "end": 837.0,
+            "text": " Now, we just have to shift this window."
+        },
+        {
+            "start": 837.0,
+            "end": 840.0,
+            "text": " So, the old K minus 1 elements we have to keep."
+        },
+        {
+            "start": 841.0,
+            "end": 844.0,
+            "text": " The beginning of this element, we have to remove one element."
+        },
+        {
+            "start": 844.0,
+            "end": 847.0,
+            "text": " And the next element, we have to add."
+        },
+        {
+            "start": 847.0,
+            "end": 850.0,
+            "text": " Which means, as soon as we increase the loop,"
+        },
+        {
+            "start": 850.0,
+            "end": 854.0,
+            "text": " we will add the new element within our window."
+        },
+        {
+            "start": 854.0,
+            "end": 857.0,
+            "text": " So, first of all, we are going to think about adding this element."
+        },
+        {
+            "start": 857.0,
+            "end": 859.0,
+            "text": " This is our second window, which we are analyzing."
+        },
+        {
+            "start": 859.0,
+            "end": 863.0,
+            "text": " Now, we have to ensure that we have stored these elements before adding them."
+        },
+        {
+            "start": 863.0,
+            "end": 866.0,
+            "text": " That we have stored the answer in DQ."
+        },
+        {
+            "start": 866.0,
+            "end": 870.0,
+            "text": " Vival answer means that in DQ, we have to exist all the elements already."
+        },
+        {
+            "start": 870.0,
+            "end": 873.0,
+            "text": " First of all, we should have the part of the current Windows."
+        },
+        {
+            "start": 873.0,
+            "end": 875.0,
+            "text": " How the current Windows should be part of them."
+        },
+        {
+            "start": 875.0,
+            "end": 877.0,
+            "text": " We can check the front of the DQ."
+        },
+        {
+            "start": 877.0,
+            "end": 879.0,
+            "text": " On the front of your DQ, we have three exists."
+        },
+        {
+            "start": 879.0,
+            "end": 882.0,
+            "text": " And three has index 1, which is a part of this current Windows."
+        },
+        {
+            "start": 882.0,
+            "end": 884.0,
+            "text": " Which means, we need to remove some of the assets."
+        },
+        {
+            "start": 884.0,
+            "end": 887.0,
+            "text": " But the thing is that we always have to check that"
+        },
+        {
+            "start": 887.0,
+            "end": 892.0,
+            "text": " that all the elements that we have to remove in DQ are the elements that we have to remove."
+        },
+        {
+            "start": 892.0,
+            "end": 896.0,
+            "text": " For this, we will write in the comment column in our pseudo code,"
+        },
+        {
+            "start": 896.0,
+            "end": 906.0,
+            "text": " that we have to remove elements from DQ, which are not part of current Windows."
+        },
+        {
+            "start": 906.0,
+            "end": 910.0,
+            "text": " This is an important step, which we are going to complete later."
+        },
+        {
+            "start": 910.0,
+            "end": 913.0,
+            "text": " After that, we will check the second step, that we have stored the DQ."
+        },
+        {
+            "start": 913.0,
+            "end": 916.0,
+            "text": " We have ensure all the current elements."
+        },
+        {
+            "start": 916.0,
+            "end": 919.0,
+            "text": " But what are all the elements that are satisfying this condition."
+        },
+        {
+            "start": 919.0,
+            "end": 923.0,
+            "text": " Basically, the DQ's possible answer is that the value of the DQ is less than the DQ."
+        },
+        {
+            "start": 923.0,
+            "end": 925.0,
+            "text": " We will have to remove them."
+        },
+        {
+            "start": 925.0,
+            "end": 928.0,
+            "text": " So, we already know that we will start checking back."
+        },
+        {
+            "start": 928.0,
+            "end": 932.0,
+            "text": " We have checked the first Windows, so we have to check here."
+        },
+        {
+            "start": 932.0,
+            "end": 936.0,
+            "text": " We will compare the minus 3 with minus 1, minus 1 is the biggest minus 3."
+        },
+        {
+            "start": 936.0,
+            "end": 939.0,
+            "text": " Which means, we do not remove any element."
+        },
+        {
+            "start": 939.0,
+            "end": 940.0,
+            "text": " All the answers will be like this."
+        },
+        {
+            "start": 940.0,
+            "end": 943.0,
+            "text": " And lastly, we are simply going to push minus 3 in the DQ."
+        },
+        {
+            "start": 943.0,
+            "end": 946.0,
+            "text": " So, we have to ensure these two conditions."
+        },
+        {
+            "start": 946.0,
+            "end": 948.0,
+            "text": " We have analyzed our next Windows."
+        },
+        {
+            "start": 948.0,
+            "end": 952.0,
+            "text": " And the next Windows answer is stored on our start."
+        },
+        {
+            "start": 952.0,
+            "end": 955.0,
+            "text": " Which means, for the next Windows, the answer is going to be 3."
+        },
+        {
+            "start": 955.0,
+            "end": 957.0,
+            "text": " So, the second step, we have performed."
+        },
+        {
+            "start": 957.0,
+            "end": 960.0,
+            "text": " First, we have to check the current elements of the Windows."
+        },
+        {
+            "start": 960.0,
+            "end": 964.0,
+            "text": " And second, we have to remove all the smaller elements of the Windows."
+        },
+        {
+            "start": 964.0,
+            "end": 967.0,
+            "text": " So, let us copy this entire code."
+        },
+        {
+            "start": 967.0,
+            "end": 969.0,
+            "text": " This is our value."
+        },
+        {
+            "start": 969.0,
+            "end": 973.0,
+            "text": " This is the same value, which we have to run here to remove all of the elements."
+        },
+        {
+            "start": 973.0,
+            "end": 976.0,
+            "text": " And at the end, as we have processed all the elements,"
+        },
+        {
+            "start": 976.0,
+            "end": 981.0,
+            "text": " then we will push the current element in the DQ."
+        },
+        {
+            "start": 981.0,
+            "end": 986.0,
+            "text": " So, we are going to push back the current element, which is equal to NUMZFI."
+        },
+        {
+            "start": 986.0,
+            "end": 989.0,
+            "text": " This is the pseudo code part, which we have already removed from the data,"
+        },
+        {
+            "start": 989.0,
+            "end": 991.0,
+            "text": " which we are going to discuss in detail."
+        },
+        {
+            "start": 991.0,
+            "end": 994.0,
+            "text": " And we will repeat the same process from the second."
+        },
+        {
+            "start": 994.0,
+            "end": 998.0,
+            "text": " The answer we will get, which we have already got, which is 3, which is the maximum of this Windows."
+        },
+        {
+            "start": 998.0,
+            "end": 1001.0,
+            "text": " Then we will repeat the next Windows."
+        },
+        {
+            "start": 1001.0,
+            "end": 1005.0,
+            "text": " When we talk about the next Windows, we will analyze this Windows here."
+        },
+        {
+            "start": 1005.0,
+            "end": 1008.0,
+            "text": " And the next element that we have, that will be equal to 5."
+        },
+        {
+            "start": 1008.0,
+            "end": 1012.0,
+            "text": " Now, for this 5, first of all, we will remove the elements in the current Windows,"
+        },
+        {
+            "start": 1012.0,
+            "end": 1014.0,
+            "text": " which are not the elements, in DQ."
+        },
+        {
+            "start": 1014.0,
+            "end": 1017.0,
+            "text": " On the front of the DQ, 3 is not part of the current Windows."
+        },
+        {
+            "start": 1017.0,
+            "end": 1020.0,
+            "text": " So, what we will do is remove these 3 from here."
+        },
+        {
+            "start": 1020.0,
+            "end": 1022.0,
+            "text": " Now, we will do the DQ in such an element."
+        },
+        {
+            "start": 1022.0,
+            "end": 1024.0,
+            "text": " Then we will check for minus 1."
+        },
+        {
+            "start": 1024.0,
+            "end": 1027.0,
+            "text": " This minus 1 part of the current Windows, yes minus 1 is part of the current Windows."
+        },
+        {
+            "start": 1027.0,
+            "end": 1028.0,
+            "text": " So, we can stop here."
+        },
+        {
+            "start": 1029.0,
+            "end": 1031.0,
+            "text": " Then we will remove our smaller elements."
+        },
+        {
+            "start": 1031.0,
+            "end": 1033.0,
+            "text": " So, we will compare 5 to 5."
+        },
+        {
+            "start": 1033.0,
+            "end": 1036.0,
+            "text": " We will compare 5 and minus 3 to minus 3."
+        },
+        {
+            "start": 1036.0,
+            "end": 1038.0,
+            "text": " So, we have to pop this."
+        },
+        {
+            "start": 1038.0,
+            "end": 1040.0,
+            "text": " Then we will compare 5 to minus 1."
+        },
+        {
+            "start": 1040.0,
+            "end": 1042.0,
+            "text": " This is also smaller."
+        },
+        {
+            "start": 1042.0,
+            "end": 1043.0,
+            "text": " We will pop this."
+        },
+        {
+            "start": 1043.0,
+            "end": 1047.0,
+            "text": " We will push the end DQ and then we will push the end DQ."
+        },
+        {
+            "start": 1047.0,
+            "end": 1051.0,
+            "text": " So, we have analyzed all the elements in this Windows."
+        },
+        {
+            "start": 1051.0,
+            "end": 1052.0,
+            "text": " We have pushed the end DQ."
+        },
+        {
+            "start": 1052.0,
+            "end": 1054.0,
+            "text": " Next time, we will check the next time."
+        },
+        {
+            "start": 1054.0,
+            "end": 1056.0,
+            "text": " So, our 5 will be on the front of our DQ."
+        },
+        {
+            "start": 1056.0,
+            "end": 1058.0,
+            "text": " Which is going to be the answer."
+        },
+        {
+            "start": 1058.0,
+            "end": 1059.0,
+            "text": " So, 5 will be on the front of us."
+        },
+        {
+            "start": 1059.0,
+            "end": 1062.0,
+            "text": " Next time, we will analyze the next Windows."
+        },
+        {
+            "start": 1062.0,
+            "end": 1064.0,
+            "text": " Which is minus 3, 5 and 3."
+        },
+        {
+            "start": 1064.0,
+            "end": 1066.0,
+            "text": " Next, we will have 3 elements."
+        },
+        {
+            "start": 1066.0,
+            "end": 1069.0,
+            "text": " First of all, we will remove the current Windows of DQ."
+        },
+        {
+            "start": 1069.0,
+            "end": 1072.0,
+            "text": " Only 5 is part of the current Windows."
+        },
+        {
+            "start": 1072.0,
+            "end": 1074.0,
+            "text": " So, we will not remove anything."
+        },
+        {
+            "start": 1074.0,
+            "end": 1077.0,
+            "text": " Then, we will pop all the smaller elements."
+        },
+        {
+            "start": 1077.0,
+            "end": 1079.0,
+            "text": " So, we will compare 3 to 5."
+        },
+        {
+            "start": 1079.0,
+            "end": 1080.0,
+            "text": " Definitely, 5 is greater."
+        },
+        {
+            "start": 1080.0,
+            "end": 1084.0,
+            "text": " We will push the end DQ in the last three."
+        },
+        {
+            "start": 1085.0,
+            "end": 1087.0,
+            "text": " Next, we will analyze the next Windows."
+        },
+        {
+            "start": 1087.0,
+            "end": 1090.0,
+            "text": " So, the answer is on the front of the previous Windows."
+        },
+        {
+            "start": 1090.0,
+            "end": 1092.0,
+            "text": " That means, the answer will be here."
+        },
+        {
+            "start": 1092.0,
+            "end": 1095.0,
+            "text": " The next Windows will be the new element."
+        },
+        {
+            "start": 1095.0,
+            "end": 1096.0,
+            "text": " The next Windows will be 6."
+        },
+        {
+            "start": 1096.0,
+            "end": 1098.0,
+            "text": " The next Windows will be the current Windows."
+        },
+        {
+            "start": 1098.0,
+            "end": 1100.0,
+            "text": " The current Windows will be 5, 3 and 6."
+        },
+        {
+            "start": 1100.0,
+            "end": 1102.0,
+            "text": " So, we will not pop anything."
+        },
+        {
+            "start": 1102.0,
+            "end": 1103.0,
+            "text": " We will compare 6 to 3."
+        },
+        {
+            "start": 1103.0,
+            "end": 1105.0,
+            "text": " We will pop this smaller."
+        },
+        {
+            "start": 1105.0,
+            "end": 1107.0,
+            "text": " We will compare 6 to 5."
+        },
+        {
+            "start": 1107.0,
+            "end": 1108.0,
+            "text": " 5 is also smaller."
+        },
+        {
+            "start": 1108.0,
+            "end": 1109.0,
+            "text": " So, we will pop this."
+        },
+        {
+            "start": 1109.0,
+            "end": 1112.0,
+            "text": " And we will push 6 to our DQ."
+        },
+        {
+            "start": 1112.0,
+            "end": 1114.0,
+            "text": " Then, we will move on to the next Windows."
+        },
+        {
+            "start": 1114.0,
+            "end": 1118.0,
+            "text": " Next Windows will move on the previous Windows answer."
+        },
+        {
+            "start": 1118.0,
+            "end": 1119.0,
+            "text": " That is equal to 6."
+        },
+        {
+            "start": 1119.0,
+            "end": 1121.0,
+            "text": " We can store the answer in the next Windows."
+        },
+        {
+            "start": 1121.0,
+            "end": 1123.0,
+            "text": " Now, we will analyze the new Windows in this Windows."
+        },
+        {
+            "start": 1123.0,
+            "end": 1125.0,
+            "text": " The first one is the new Windows."
+        },
+        {
+            "start": 1125.0,
+            "end": 1128.0,
+            "text": " First, we will check all the current Windows."
+        },
+        {
+            "start": 1128.0,
+            "end": 1130.0,
+            "text": " These are all the current Windows."
+        },
+        {
+            "start": 1130.0,
+            "end": 1132.0,
+            "text": " Then, we will compare the smaller elements."
+        },
+        {
+            "start": 1132.0,
+            "end": 1134.0,
+            "text": " 6 to 7 is smaller."
+        },
+        {
+            "start": 1134.0,
+            "end": 1135.0,
+            "text": " We will pop this."
+        },
+        {
+            "start": 1135.0,
+            "end": 1138.0,
+            "text": " In the last, we will push 7 inside the DQ."
+        },
+        {
+            "start": 1138.0,
+            "end": 1140.0,
+            "text": " And we will leave the DQ."
+        },
+        {
+            "start": 1140.0,
+            "end": 1142.0,
+            "text": " We will analyze the next Windows."
+        },
+        {
+            "start": 1142.0,
+            "end": 1144.0,
+            "text": " That means, we will leave the loop."
+        },
+        {
+            "start": 1144.0,
+            "end": 1146.0,
+            "text": " We will leave the loop."
+        },
+        {
+            "start": 1146.0,
+            "end": 1148.0,
+            "text": " Like we will reverse the entire loop."
+        },
+        {
+            "start": 1148.0,
+            "end": 1152.0,
+            "text": " The last Windows that is the maximum element is on the front of the DQ."
+        },
+        {
+            "start": 1152.0,
+            "end": 1154.0,
+            "text": " Which is equal to 7."
+        },
+        {
+            "start": 1154.0,
+            "end": 1157.0,
+            "text": " When the entire loop is complete,"
+        },
+        {
+            "start": 1157.0,
+            "end": 1161.0,
+            "text": " The last element is, let us minimize this."
+        },
+        {
+            "start": 1161.0,
+            "end": 1165.0,
+            "text": " The last element is, the last answer will exist on the front of the DQ."
+        },
+        {
+            "start": 1166.0,
+            "end": 1170.0,
+            "text": " We will push the result inside the DQ."
+        },
+        {
+            "start": 1170.0,
+            "end": 1174.0,
+            "text": " This is the entire loop, which is going to work on our entire logic."
+        },
+        {
+            "start": 1174.0,
+            "end": 1177.0,
+            "text": " Now, we will solve the important things inside this loop."
+        },
+        {
+            "start": 1177.0,
+            "end": 1182.0,
+            "text": " Basically, the whole element of the figuring out is not the current Windows."
+        },
+        {
+            "start": 1182.0,
+            "end": 1186.0,
+            "text": " So, we are going to track the index of all of the elements."
+        },
+        {
+            "start": 1186.0,
+            "end": 1191.0,
+            "text": " This DQ that we were still installing all the elements."
+        },
+        {
+            "start": 1191.0,
+            "end": 1193.0,
+            "text": " We will not install the elements inside this."
+        },
+        {
+            "start": 1193.0,
+            "end": 1197.0,
+            "text": " We will install all the index values inside this DQ."
+        },
+        {
+            "start": 1197.0,
+            "end": 1201.0,
+            "text": " Because if we have the index, we can track our Windows."
+        },
+        {
+            "start": 1201.0,
+            "end": 1204.0,
+            "text": " How we can track it? Let us see the example."
+        },
+        {
+            "start": 1204.0,
+            "end": 1206.0,
+            "text": " Let us remove this."
+        },
+        {
+            "start": 1206.0,
+            "end": 1209.0,
+            "text": " Basically, let us suppose that our current Windows is showing something like this."
+        },
+        {
+            "start": 1209.0,
+            "end": 1211.0,
+            "text": " In which we have all of these three elements."
+        },
+        {
+            "start": 1211.0,
+            "end": 1213.0,
+            "text": " What we have done is,"
+        },
+        {
+            "start": 1213.0,
+            "end": 1215.0,
+            "text": " First of all, we have installed this one."
+        },
+        {
+            "start": 1215.0,
+            "end": 1217.0,
+            "text": " So, we will install this one element."
+        },
+        {
+            "start": 1217.0,
+            "end": 1219.0,
+            "text": " This will be the index of the one."
+        },
+        {
+            "start": 1219.0,
+            "end": 1222.0,
+            "text": " So, this is index 0, 1, 2, 3, 4, 5 and so on."
+        },
+        {
+            "start": 1222.0,
+            "end": 1225.0,
+            "text": " So, we have done the index 0 store."
+        },
+        {
+            "start": 1225.0,
+            "end": 1228.0,
+            "text": " In fact, we have done the store 1 to show it better."
+        },
+        {
+            "start": 1228.0,
+            "end": 1230.0,
+            "text": " But, the index 0 store is the same."
+        },
+        {
+            "start": 1230.0,
+            "end": 1232.0,
+            "text": " Next, when we go to 3,"
+        },
+        {
+            "start": 1232.0,
+            "end": 1234.0,
+            "text": " we will delete the old element from here."
+        },
+        {
+            "start": 1234.0,
+            "end": 1237.0,
+            "text": " And this time, we are installing the store 3."
+        },
+        {
+            "start": 1237.0,
+            "end": 1239.0,
+            "text": " But, in the form of its index."
+        },
+        {
+            "start": 1239.0,
+            "end": 1241.0,
+            "text": " We will go to the next element."
+        },
+        {
+            "start": 1241.0,
+            "end": 1243.0,
+            "text": " So, when we compare it with minus 1,"
+        },
+        {
+            "start": 1243.0,
+            "end": 1245.0,
+            "text": " we will install the minus 1 here."
+        },
+        {
+            "start": 1245.0,
+            "end": 1247.0,
+            "text": " But, we will not directly install the index here."
+        },
+        {
+            "start": 1247.0,
+            "end": 1249.0,
+            "text": " So, in this way, we will install all the DQs."
+        },
+        {
+            "start": 1249.0,
+            "end": 1252.0,
+            "text": " Because, in the index values, we will store the actual number."
+        },
+        {
+            "start": 1252.0,
+            "end": 1255.0,
+            "text": " Then, next time, when we will come here."
+        },
+        {
+            "start": 1255.0,
+            "end": 1258.0,
+            "text": " So, as soon as we update the window to these three elements."
+        },
+        {
+            "start": 1258.0,
+            "end": 1260.0,
+            "text": " So, we will have to store the minus 3 here."
+        },
+        {
+            "start": 1260.0,
+            "end": 1263.0,
+            "text": " So, we will have to store the minus 3 here."
+        },
+        {
+            "start": 1263.0,
+            "end": 1264.0,
+            "text": " We will store the index."
+        },
+        {
+            "start": 1264.0,
+            "end": 1266.0,
+            "text": " Then, when we will update the window again."
+        },
+        {
+            "start": 1266.0,
+            "end": 1268.0,
+            "text": " In this way, we will check that"
+        },
+        {
+            "start": 1268.0,
+            "end": 1271.0,
+            "text": " we only exist the current window elements."
+        },
+        {
+            "start": 1271.0,
+            "end": 1273.0,
+            "text": " So, we will know how this three elements"
+        },
+        {
+            "start": 1273.0,
+            "end": 1275.0,
+            "text": " that exist on the DQ front"
+        },
+        {
+            "start": 1275.0,
+            "end": 1278.0,
+            "text": " are now removed from the current window."
+        },
+        {
+            "start": 1278.0,
+            "end": 1281.0,
+            "text": " So, we are going to use this index value."
+        },
+        {
+            "start": 1281.0,
+            "end": 1283.0,
+            "text": " We have two index accesses."
+        },
+        {
+            "start": 1283.0,
+            "end": 1285.0,
+            "text": " We have the first index, which we know."
+        },
+        {
+            "start": 1285.0,
+            "end": 1287.0,
+            "text": " That is this index i,"
+        },
+        {
+            "start": 1287.0,
+            "end": 1289.0,
+            "text": " where we are standing right now."
+        },
+        {
+            "start": 1289.0,
+            "end": 1291.0,
+            "text": " That means, we always have the current index value,"
+        },
+        {
+            "start": 1291.0,
+            "end": 1293.0,
+            "text": " which is this value i."
+        },
+        {
+            "start": 1293.0,
+            "end": 1296.0,
+            "text": " Along with that, we have the elements stored on the front of our DQ."
+        },
+        {
+            "start": 1296.0,
+            "end": 1297.0,
+            "text": " We have the index."
+        },
+        {
+            "start": 1297.0,
+            "end": 1299.0,
+            "text": " So, we have two values available."
+        },
+        {
+            "start": 1299.0,
+            "end": 1301.0,
+            "text": " One is that,"
+        },
+        {
+            "start": 1301.0,
+            "end": 1304.0,
+            "text": " the index stored on the front of our DQ"
+        },
+        {
+            "start": 1304.0,
+            "end": 1306.0,
+            "text": " is the index value of this index."
+        },
+        {
+            "start": 1306.0,
+            "end": 1309.0,
+            "text": " So, basically, this index value is the current index i."
+        },
+        {
+            "start": 1309.0,
+            "end": 1312.0,
+            "text": " And we also have the value of the current index i."
+        },
+        {
+            "start": 1312.0,
+            "end": 1315.0,
+            "text": " So, this is the index of the current element."
+        },
+        {
+            "start": 1315.0,
+            "end": 1318.0,
+            "text": " Can we say that if we have the k size window"
+        },
+        {
+            "start": 1318.0,
+            "end": 1321.0,
+            "text": " and the end index of that window is the ending window?"
+        },
+        {
+            "start": 1321.0,
+            "end": 1323.0,
+            "text": " So, we can remove its starting index."
+        },
+        {
+            "start": 1323.0,
+            "end": 1325.0,
+            "text": " If there is a window of k size,"
+        },
+        {
+            "start": 1325.0,
+            "end": 1328.0,
+            "text": " then i minus k plus 1 is the starting index."
+        },
+        {
+            "start": 1328.0,
+            "end": 1332.0,
+            "text": " For example, if i value is 4k equal to 4 minus 3 plus 1,"
+        },
+        {
+            "start": 1332.0,
+            "end": 1334.0,
+            "text": " this value is going to be equal to 2."
+        },
+        {
+            "start": 1334.0,
+            "end": 1337.0,
+            "text": " That means, this window is the starting point."
+        },
+        {
+            "start": 1337.0,
+            "end": 1338.0,
+            "text": " That is equal to 2."
+        },
+        {
+            "start": 1338.0,
+            "end": 1341.0,
+            "text": " Which means, if there is any index in this window,"
+        },
+        {
+            "start": 1341.0,
+            "end": 1346.0,
+            "text": " then the index value is always greater than or equal to this value."
+        },
+        {
+            "start": 1346.0,
+            "end": 1347.0,
+            "text": " Which means,"
+        },
+        {
+            "start": 1347.0,
+            "end": 1352.0,
+            "text": " this is also that if there is a index value less than i minus k plus 1,"
+        },
+        {
+            "start": 1352.0,
+            "end": 1358.0,
+            "text": " that means, that element is not part of the current window."
+        },
+        {
+            "start": 1358.0,
+            "end": 1361.0,
+            "text": " So, to track the current window,"
+        },
+        {
+            "start": 1361.0,
+            "end": 1363.0,
+            "text": " we can use the index of the elements."
+        },
+        {
+            "start": 1363.0,
+            "end": 1366.0,
+            "text": " So, if we have the ending point of the window,"
+        },
+        {
+            "start": 1366.0,
+            "end": 1369.0,
+            "text": " its size, then we can find out its starting index."
+        },
+        {
+            "start": 1369.0,
+            "end": 1371.0,
+            "text": " We can identify the index conditions inside it."
+        },
+        {
+            "start": 1371.0,
+            "end": 1374.0,
+            "text": " And we can identify the index condition as well,"
+        },
+        {
+            "start": 1374.0,
+            "end": 1376.0,
+            "text": " which are not part of the current window."
+        },
+        {
+            "start": 1376.0,
+            "end": 1380.0,
+            "text": " So, we can use this condition to identify if this element is part of the current window or not."
+        },
+        {
+            "start": 1380.0,
+            "end": 1382.0,
+            "text": " If we want the same condition,"
+        },
+        {
+            "start": 1382.0,
+            "end": 1389.0,
+            "text": " then we can write it in some way that this index value should basically be less than equal to i minus k."
+        },
+        {
+            "start": 1389.0,
+            "end": 1391.0,
+            "text": " If this is less than equal to i minus k,"
+        },
+        {
+            "start": 1391.0,
+            "end": 1394.0,
+            "text": " then we have to pop up our element."
+        },
+        {
+            "start": 1394.0,
+            "end": 1396.0,
+            "text": " And here we are talking about the concept index."
+        },
+        {
+            "start": 1396.0,
+            "end": 1398.0,
+            "text": " Here we are talking about the answer index."
+        },
+        {
+            "start": 1398.0,
+            "end": 1402.0,
+            "text": " Basically, our dq is on the front."
+        },
+        {
+            "start": 1402.0,
+            "end": 1404.0,
+            "text": " The element is on the front of the dq."
+        },
+        {
+            "start": 1404.0,
+            "end": 1407.0,
+            "text": " If the index is less than or equal to this,"
+        },
+        {
+            "start": 1407.0,
+            "end": 1409.0,
+            "text": " then we have to pop up its element."
+        },
+        {
+            "start": 1409.0,
+            "end": 1413.0,
+            "text": " If we analyze the index of the three, then the index of the three is equal to i minus k."
+        },
+        {
+            "start": 1413.0,
+            "end": 1415.0,
+            "text": " The value of i minus k is 4 minus 3."
+        },
+        {
+            "start": 1415.0,
+            "end": 1417.0,
+            "text": " This is less than equal to yes."
+        },
+        {
+            "start": 1417.0,
+            "end": 1420.0,
+            "text": " Which means, we have to pop up this three from here."
+        },
+        {
+            "start": 1420.0,
+            "end": 1423.0,
+            "text": " And all our values will be taken to the next level."
+        },
+        {
+            "start": 1423.0,
+            "end": 1425.0,
+            "text": " The way our answer will be changed."
+        },
+        {
+            "start": 1425.0,
+            "end": 1427.0,
+            "text": " We can analyze the next value here."
+        },
+        {
+            "start": 1427.0,
+            "end": 1428.0,
+            "text": " Here, the index is 2k equal."
+        },
+        {
+            "start": 1428.0,
+            "end": 1430.0,
+            "text": " We can check the two."
+        },
+        {
+            "start": 1430.0,
+            "end": 1432.0,
+            "text": " This is 2 less than or equal to 4 minus 3."
+        },
+        {
+            "start": 1432.0,
+            "end": 1433.0,
+            "text": " No."
+        },
+        {
+            "start": 1433.0,
+            "end": 1434.0,
+            "text": " Which means, this is minus 1."
+        },
+        {
+            "start": 1434.0,
+            "end": 1436.0,
+            "text": " This is part of the current window."
+        },
+        {
+            "start": 1436.0,
+            "end": 1439.0,
+            "text": " So, we have to analyze the current window."
+        },
+        {
+            "start": 1439.0,
+            "end": 1442.0,
+            "text": " So, we will use this formula."
+        },
+        {
+            "start": 1442.0,
+            "end": 1446.0,
+            "text": " So, here when we have to remove all the elements that are part of the current window."
+        },
+        {
+            "start": 1446.0,
+            "end": 1449.0,
+            "text": " So, basically, we can run a while loop."
+        },
+        {
+            "start": 1449.0,
+            "end": 1451.0,
+            "text": " We can create a while loop here."
+        },
+        {
+            "start": 1451.0,
+            "end": 1455.0,
+            "text": " Until we have any element in our dq."
+        },
+        {
+            "start": 1455.0,
+            "end": 1461.0,
+            "text": " And until we have the index of the front of our dq."
+        },
+        {
+            "start": 1461.0,
+            "end": 1463.0,
+            "text": " That is less than or equal to i minus k."
+        },
+        {
+            "start": 1463.0,
+            "end": 1467.0,
+            "text": " Till then, we will pop up the elements of the front of dq."
+        },
+        {
+            "start": 1467.0,
+            "end": 1469.0,
+            "text": " Why do we pop up the front?"
+        },
+        {
+            "start": 1469.0,
+            "end": 1471.0,
+            "text": " We have popped up from the back."
+        },
+        {
+            "start": 1471.0,
+            "end": 1474.0,
+            "text": " Because we have to maintain our descending order."
+        },
+        {
+            "start": 1474.0,
+            "end": 1476.0,
+            "text": " Whenever we want to push the new element."
+        },
+        {
+            "start": 1476.0,
+            "end": 1479.0,
+            "text": " But here, we want to remove our old elements."
+        },
+        {
+            "start": 1479.0,
+            "end": 1482.0,
+            "text": " Because we are maintaining an order."
+        },
+        {
+            "start": 1482.0,
+            "end": 1484.0,
+            "text": " If we are going to go to ascending order,"
+        },
+        {
+            "start": 1484.0,
+            "end": 1486.0,
+            "text": " because we are storing the data inside,"
+        },
+        {
+            "start": 1486.0,
+            "end": 1488.0,
+            "text": " then we are going to go to fee for order."
+        },
+        {
+            "start": 1488.0,
+            "end": 1491.0,
+            "text": " So, to remove the old elements, we will check the front."
+        },
+        {
+            "start": 1491.0,
+            "end": 1493.0,
+            "text": " To add new elements, we will add them back."
+        },
+        {
+            "start": 1493.0,
+            "end": 1497.0,
+            "text": " So, in this way, we are going to remove the non-vival values from the dq."
+        },
+        {
+            "start": 1497.0,
+            "end": 1500.0,
+            "text": " Now, we have to change each other in the pseudo code."
+        },
+        {
+            "start": 1500.0,
+            "end": 1503.0,
+            "text": " Each other, where we were storing the first element inside the dq."
+        },
+        {
+            "start": 1503.0,
+            "end": 1506.0,
+            "text": " Now, we will store the index of the element."
+        },
+        {
+            "start": 1506.0,
+            "end": 1510.0,
+            "text": " Which means, when we were trying to push back numbers of i,"
+        },
+        {
+            "start": 1510.0,
+            "end": 1513.0,
+            "text": " we are going to push only this time."
+        },
+        {
+            "start": 1513.0,
+            "end": 1515.0,
+            "text": " We are going to push our i-th index here."
+        },
+        {
+            "start": 1515.0,
+            "end": 1519.0,
+            "text": " Here, we are comparing the dq.back page."
+        },
+        {
+            "start": 1519.0,
+            "end": 1524.0,
+            "text": " This time, we are going to add the index inside the numbers."
+        },
+        {
+            "start": 1524.0,
+            "end": 1526.0,
+            "text": " We have to remove our values from the index."
+        },
+        {
+            "start": 1526.0,
+            "end": 1528.0,
+            "text": " The same thing we are going to do here."
+        },
+        {
+            "start": 1528.0,
+            "end": 1532.0,
+            "text": " Basically, we are going to calculate the dq.front."
+        },
+        {
+            "start": 1532.0,
+            "end": 1536.0,
+            "text": " We have to calculate the front of the dq.front."
+        },
+        {
+            "start": 1536.0,
+            "end": 1539.0,
+            "text": " The same change we will have to do here."
+        },
+        {
+            "start": 1539.0,
+            "end": 1541.0,
+            "text": " Now, we have the index inside the dq."
+        },
+        {
+            "start": 1541.0,
+            "end": 1544.0,
+            "text": " So, we have to remove the actual values before the dq."
+        },
+        {
+            "start": 1544.0,
+            "end": 1548.0,
+            "text": " Here, when we push the dq, we will push the index value."
+        },
+        {
+            "start": 1548.0,
+            "end": 1552.0,
+            "text": " And here, we have to remove the index value before the dq."
+        },
+        {
+            "start": 1552.0,
+            "end": 1554.0,
+            "text": " Then, we will compare the numbers of i."
+        },
+        {
+            "start": 1554.0,
+            "end": 1557.0,
+            "text": " This is a change that we can do in the pseudo code."
+        },
+        {
+            "start": 1557.0,
+            "end": 1560.0,
+            "text": " But this is how we are going to try to find the answer."
+        },
+        {
+            "start": 1560.0,
+            "end": 1562.0,
+            "text": " So, we will find the answer in two steps."
+        },
+        {
+            "start": 1562.0,
+            "end": 1564.0,
+            "text": " First, we will analyze the first window."
+        },
+        {
+            "start": 1564.0,
+            "end": 1567.0,
+            "text": " Then, we will analyze the other windows."
+        },
+        {
+            "start": 1567.0,
+            "end": 1571.0,
+            "text": " One thing we always remember is that our dq is symbolizing our current window."
+        },
+        {
+            "start": 1571.0,
+            "end": 1574.0,
+            "text": " The elements we need to know are the current window parts."
+        },
+        {
+            "start": 1574.0,
+            "end": 1578.0,
+            "text": " In this element, we need to try to store the elements that are viable."
+        },
+        {
+            "start": 1578.0,
+            "end": 1581.0,
+            "text": " The greater the values that we can actually use."
+        },
+        {
+            "start": 1581.0,
+            "end": 1584.0,
+            "text": " So, this is how we solve the sliding window maximum problem."
+        },
+        {
+            "start": 1584.0,
+            "end": 1586.0,
+            "text": " And this is the pseudo code for it."
+        },
+        {
+            "start": 1586.0,
+            "end": 1589.0,
+            "text": " Now, let us convert the pseudo code into actual CPS code."
+        },
+        {
+            "start": 1589.0,
+            "end": 1596.0,
+            "text": " The hard level problem that we have to solve is that we create a dq in the first step."
+        },
+        {
+            "start": 1596.0,
+            "end": 1599.0,
+            "text": " So, in the dq, we are going to store the integer values."
+        },
+        {
+            "start": 1599.0,
+            "end": 1602.0,
+            "text": " And, we are creating a vector of integer values,"
+        },
+        {
+            "start": 1602.0,
+            "end": 1608.0,
+            "text": " which we will store the answer in which we will analyze the first window."
+        },
+        {
+            "start": 1608.0,
+            "end": 1614.0,
+            "text": " We will analyze the first window for a loop from i equals to i less than k i plus plus."
+        },
+        {
+            "start": 1614.0,
+            "end": 1617.0,
+            "text": " First of all, we need to remove the non-vival values."
+        },
+        {
+            "start": 1617.0,
+            "end": 1621.0,
+            "text": " So, until our dq size is greater than zero"
+        },
+        {
+            "start": 1621.0,
+            "end": 1626.0,
+            "text": " and until our names of dq are in the back,"
+        },
+        {
+            "start": 1626.0,
+            "end": 1629.0,
+            "text": " we will do smaller values as compared to the names of i."
+        },
+        {
+            "start": 1629.0,
+            "end": 1631.0,
+            "text": " We will do smaller values in the back."
+        },
+        {
+            "start": 1631.0,
+            "end": 1635.0,
+            "text": " That is, we will pop back our smaller values."
+        },
+        {
+            "start": 1635.0,
+            "end": 1640.0,
+            "text": " And, in the last dq, we will do push back."
+        },
+        {
+            "start": 1640.0,
+            "end": 1643.0,
+            "text": " Our current value index."
+        },
+        {
+            "start": 1643.0,
+            "end": 1645.0,
+            "text": " So, this is the first window."
+        },
+        {
+            "start": 1645.0,
+            "end": 1648.0,
+            "text": " We have not stored the answer in the result."
+        },
+        {
+            "start": 1648.0,
+            "end": 1650.0,
+            "text": " Then, we will analyze our next window."
+        },
+        {
+            "start": 1650.0,
+            "end": 1653.0,
+            "text": " So, integer i equals to i less than n,"
+        },
+        {
+            "start": 1653.0,
+            "end": 1656.0,
+            "text": " which is basically numbs.size i plus plus."
+        },
+        {
+            "start": 1656.0,
+            "end": 1659.0,
+            "text": " First of all, we are going to store the answer."
+        },
+        {
+            "start": 1659.0,
+            "end": 1661.0,
+            "text": " So, we will do push back the result."
+        },
+        {
+            "start": 1661.0,
+            "end": 1665.0,
+            "text": " Numbs of the dq in the front of the front."
+        },
+        {
+            "start": 1665.0,
+            "end": 1668.0,
+            "text": " So, every time we will start the new window,"
+        },
+        {
+            "start": 1668.0,
+            "end": 1670.0,
+            "text": " we will do the previous window answer."
+        },
+        {
+            "start": 1670.0,
+            "end": 1677.0,
+            "text": " Then, remove elements which are not part of current window."
+        },
+        {
+            "start": 1677.0,
+            "end": 1679.0,
+            "text": " That means, we will do a loop."
+        },
+        {
+            "start": 1679.0,
+            "end": 1682.0,
+            "text": " Till our dq size is greater than zero,"
+        },
+        {
+            "start": 1682.0,
+            "end": 1686.0,
+            "text": " then, our dq front is the element."
+        },
+        {
+            "start": 1686.0,
+            "end": 1690.0,
+            "text": " The index of the index is equal to i minus k."
+        },
+        {
+            "start": 1690.0,
+            "end": 1694.0,
+            "text": " So, in this case, we will pop back our front."
+        },
+        {
+            "start": 1694.0,
+            "end": 1699.0,
+            "text": " Then, we are going to remove the smaller values."
+        },
+        {
+            "start": 1699.0,
+            "end": 1701.0,
+            "text": " From the end."
+        },
+        {
+            "start": 1701.0,
+            "end": 1703.0,
+            "text": " So, we will do similar loop."
+        },
+        {
+            "start": 1703.0,
+            "end": 1705.0,
+            "text": " In fact, this is the same loop."
+        },
+        {
+            "start": 1705.0,
+            "end": 1707.0,
+            "text": " We can copy it."
+        },
+        {
+            "start": 1707.0,
+            "end": 1709.0,
+            "text": " And we will paste it."
+        },
+        {
+            "start": 1709.0,
+            "end": 1711.0,
+            "text": " So, the smaller values will remove the end."
+        },
+        {
+            "start": 1711.0,
+            "end": 1713.0,
+            "text": " And, in the end, we will push the dq in the end."
+        },
+        {
+            "start": 1713.0,
+            "end": 1714.0,
+            "text": " Current element index."
+        },
+        {
+            "start": 1714.0,
+            "end": 1716.0,
+            "text": " So, this is how we will find out all of our answers."
+        },
+        {
+            "start": 1716.0,
+            "end": 1718.0,
+            "text": " And, we will do the same result."
+        },
+        {
+            "start": 1718.0,
+            "end": 1720.0,
+            "text": " Now, the last window will be,"
+        },
+        {
+            "start": 1720.0,
+            "end": 1723.0,
+            "text": " we will have to push back from the other end."
+        },
+        {
+            "start": 1723.0,
+            "end": 1725.0,
+            "text": " So, we are going to push back."
+        },
+        {
+            "start": 1725.0,
+            "end": 1729.0,
+            "text": " Whatever our numbers of dq dot front value is."
+        },
+        {
+            "start": 1729.0,
+            "end": 1732.0,
+            "text": " And, in the end, we will return our result value."
+        },
+        {
+            "start": 1732.0,
+            "end": 1734.0,
+            "text": " So, this is the first step."
+        },
+        {
+            "start": 1734.0,
+            "end": 1736.0,
+            "text": " And, this is the second step,"
+        },
+        {
+            "start": 1736.0,
+            "end": 1738.0,
+            "text": " which helps us to figure out the entire answer."
+        },
+        {
+            "start": 1738.0,
+            "end": 1741.0,
+            "text": " Let's change the push before we run."
+        },
+        {
+            "start": 1741.0,
+            "end": 1744.0,
+            "text": " Because, we will always push back from the dq."
+        },
+        {
+            "start": 1744.0,
+            "end": 1747.0,
+            "text": " We will try to maintain the order of all of the elements."
+        },
+        {
+            "start": 1747.0,
+            "end": 1749.0,
+            "text": " And, now, let us run the code."
+        },
+        {
+            "start": 1749.0,
+            "end": 1751.0,
+            "text": " And, submit it."
+        },
+        {
+            "start": 1751.0,
+            "end": 1754.0,
+            "text": " In this way, we solve the problem of sliding window maximum."
+        },
+        {
+            "start": 1754.0,
+            "end": 1757.0,
+            "text": " If we try to analyze the time complexity here."
+        },
+        {
+            "start": 1757.0,
+            "end": 1761.0,
+            "text": " Then, we know that our first for loop is the k times run."
+        },
+        {
+            "start": 1761.0,
+            "end": 1764.0,
+            "text": " Even though, it exists within a while loop."
+        },
+        {
+            "start": 1764.0,
+            "end": 1767.0,
+            "text": " But, the work of while loop is basically the work of while loop."
+        },
+        {
+            "start": 1767.0,
+            "end": 1772.0,
+            "text": " The elements in our dq can be pushed back."
+        },
+        {
+            "start": 1772.0,
+            "end": 1774.0,
+            "text": " If we have k elements,"
+        },
+        {
+            "start": 1774.0,
+            "end": 1776.0,
+            "text": " which we will try to push in the dq."
+        },
+        {
+            "start": 1776.0,
+            "end": 1779.0,
+            "text": " Even if we pop them together."
+        },
+        {
+            "start": 1779.0,
+            "end": 1782.0,
+            "text": " So, while loop at max k times run."
+        },
+        {
+            "start": 1782.0,
+            "end": 1785.0,
+            "text": " The respective of our for loop is so much."
+        },
+        {
+            "start": 1785.0,
+            "end": 1788.0,
+            "text": " So, for loop and while loop, we will get both."
+        },
+        {
+            "start": 1788.0,
+            "end": 1791.0,
+            "text": " The whole loop is the first part."
+        },
+        {
+            "start": 1791.0,
+            "end": 1794.0,
+            "text": " The first loop will be the time complexity of the time."
+        },
+        {
+            "start": 1794.0,
+            "end": 1797.0,
+            "text": " The second loop will also be the same logic."
+        },
+        {
+            "start": 1797.0,
+            "end": 1800.0,
+            "text": " The for loop in the outside will run."
+        },
+        {
+            "start": 1800.0,
+            "end": 1803.0,
+            "text": " The n-k times run."
+        },
+        {
+            "start": 1803.0,
+            "end": 1805.0,
+            "text": " Because, it starts from k ends with n."
+        },
+        {
+            "start": 1805.0,
+            "end": 1808.0,
+            "text": " And, the while loop in the inside will also add max."
+        },
+        {
+            "start": 1808.0,
+            "end": 1811.0,
+            "text": " We can pop the elements in the same way."
+        },
+        {
+            "start": 1811.0,
+            "end": 1814.0,
+            "text": " So, even if we run the for loop outside,"
+        },
+        {
+            "start": 1814.0,
+            "end": 1817.0,
+            "text": " the while loop will run by n-k times."
+        },
+        {
+            "start": 1817.0,
+            "end": 1820.0,
+            "text": " So, if we get both the time complexity."
+        },
+        {
+            "start": 1820.0,
+            "end": 1825.0,
+            "text": " Overall, the time complexity of the code is equal to the big of n."
+        },
+        {
+            "start": 1825.0,
+            "end": 1828.0,
+            "text": " This is the whole solution."
+        },
+        {
+            "start": 1828.0,
+            "end": 1831.0,
+            "text": " This is a linear time complexity solution."
+        },
+        {
+            "start": 1831.0,
+            "end": 1836.0,
+            "text": " The time complexity of the solution is going to be big of n."
+        },
+        {
+            "start": 1836.0,
+            "end": 1838.0,
+            "text": " The space complexity of the solution."
+        },
+        {
+            "start": 1838.0,
+            "end": 1841.0,
+            "text": " Because, we have used a dq here,"
+        },
+        {
+            "start": 1841.0,
+            "end": 1844.0,
+            "text": " which can push all the elements in our array."
+        },
+        {
+            "start": 1844.0,
+            "end": 1847.0,
+            "text": " So, even our space complexity will be equal to the big of n."
+        },
+        {
+            "start": 1847.0,
+            "end": 1852.0,
+            "text": " So, this is how we solve the sliding window maximum question with linear time complexity."
+        },
+        {
+            "start": 1852.0,
+            "end": 1856.0,
+            "text": " Now, the question is, this is a hard level problem in the first time."
+        },
+        {
+            "start": 1856.0,
+            "end": 1858.0,
+            "text": " And, the solution is the same."
+        },
+        {
+            "start": 1858.0,
+            "end": 1861.0,
+            "text": " The first time we think is really difficult."
+        },
+        {
+            "start": 1861.0,
+            "end": 1864.0,
+            "text": " But, once we get the logic of the solution,"
+        },
+        {
+            "start": 1864.0,
+            "end": 1867.0,
+            "text": " then, the same way, the same question is the same."
+        },
+        {
+            "start": 1867.0,
+            "end": 1869.0,
+            "text": " The same question is the variation."
+        },
+        {
+            "start": 1869.0,
+            "end": 1871.0,
+            "text": " We have to solve them very easily."
+        },
+        {
+            "start": 1871.0,
+            "end": 1873.0,
+            "text": " So, if we have successfully completed today's lecture,"
+        },
+        {
+            "start": 1873.0,
+            "end": 1875.0,
+            "text": " we can mark our attendance down in the comments."
+        },
+        {
+            "start": 1875.0,
+            "end": 1878.0,
+            "text": " Along with that, we share your progress with me on Twitter,"
+        },
+        {
+            "start": 1878.0,
+            "end": 1880.0,
+            "text": " which will be available in the description box."
+        },
+        {
+            "start": 1880.0,
+            "end": 1883.0,
+            "text": " For today, we will meet in a section of the telomcast and keep exploring."
+        }
+    ]
+}

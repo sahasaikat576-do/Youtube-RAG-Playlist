@@ -1,0 +1,898 @@
+{
+    "video_id": "dSBcCynP1nA",
+    "title": "Validate Binary Search Tree | DSA Series : L.98",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve an important DAC problem which is called validating a BST. Now if I ask you any other question about DAC then you will get available in this playlist also there is a link for a company wise DSC sheet in the description box. To start with the question of the DAC and this is called validate BST and this is also a problem 98 on lead code. Just can then we are given the root of a tree and we have to tell you that this given tree is this a valid BST or not. What are the binary search tree properties? We already know that. The binary search tree has a parent node in it. All the smaller nodes should be in the left sub tree and all the larger nodes should be in the right sub tree. Plus all of the nodes have to be unique. So we have to check this property for a given binary tree and we have to tell you that it is a valid BST or not. If the tree is a valid BST then we are going to return a true value. Otherwise we are going to return a false value. If we talk about this binary tree, we can see that the smaller nodes from 5 are 1. They are on the left side. But in the right child of 5, the node is 4 which is less than 5. And this is violating the conditions for being a BST. So for this binary tree we will return a false value because this is not a valid BST. Now here we can see a common case here. For example, here we had 6th place of 4th place and here we had 7th place of 6th. Now a common mistake which is done here is that we compare a valid BST in the right child of 1 node with a left child and the right child. Like this given tree which we have a 6th here, we have a 7th here. So if we compare 5 to the left and right child, these 3 nodes are following the conditions of a BST. If we compare 6 to 3 and 7, this is also following the properties of a BST. But this is still not a binary search tree because in the right child of 5, the node which is 3 exists. Even though it is not the immediate right child, we will return a false value for this tree. So only in the left child and left tree we do not have to compare it with the right child. What we have to do is to compare our node to the left and the right sub tree of the whole node with the right. Which means that logically in a binary tree, we will have to check every node's value of the node. That should be always greater than the maximum value of our left sub tree and should be less than the minimum value of our right sub tree. For example, for 5 here, the maximum value of the left sub tree is 1. So 5 should be greater than 1. The minimum value of 5 is 3 in the right sub tree because 5 is increasing from 3. So that means that we do not satisfy the conditions of the BST and that is why we have to return false. For any binary search tree, we always have a range of nodes in which we should like the nodes. For example, if we talk about the left child, then the minimum value can also be something. Minimum value can be minus infinity. But for maximum value, for the left child, we always have root value. That means the maximum value of the left child is always less than 5. If not equal to 5, then this will not be a valid BST. So we can also check for some BST that our node is not liking the valid range. So basically for every node, for every node, we have a minimum allowed value and a maximum allowed value. This allowed value of the range is not valid in our node. So that means the BST property is violated. For example, if we talk about 4, because the right child is existing in the right child. So the minimum value of this should be 5 and the maximum value can be anything. It could be plus infinity. So whatever node will come here, we should lie in this range. A 4 does not lie in this range, that is why this is not a valid BST. So let's suppose we have 5.5 and 3 has 5.2. So in this case, this becomes a valid BST. Now let's talk about the ranges. So the range here should be 5 to plus infinity. So 5.5 is the range that lies in it. Now when we take the range of the left sub-tree, then the left sub-tree range will be the root node. Whenever we talk about the left node, the maximum value of the left node is driven by this root node. So the range will be up to 5.5 and the lower cap will be the one that was given to our parent. So the left sub-tree is given to this node. The range is from 5 to 5.5. And 5.2 is given to that range. This is also a valid node. Similarly, if we take the right sub-tree range, the minimum value of the right sub-tree is given to our parent. So the largest value is whatever is the allowed value for the parent. That means here plus infinity will be the one that lies in the range of the right sub-tree range. That means we are doing this as well as doing this as well as doing all the BST properties. So whenever we want to validate something, for a BST, we do this for every single node. We pass the minimum allowed value and maximum allowed value. And for that node, we check what is the minimum and maximum value of the right sub-tree range. If it is coming in the range, then it is a valid BST node. Then we can simply check our left sub-tree and right sub-tree. Otherwise, we will return the false from there. That means if we are writing the pseudo code for this, then we can write a function. Let's call this function as BST. Basically, we have our root node in the BST node. Along with that, we pass a minimum allowed value, minimum node value. And we pass a maximum allowed node value. This is a Boolean function. Now, we will always compare the root with minimum and maximum. Now, because we have actual root for the actual root, we have the minimum allowed value minus infinity and plus infinity. So we will represent it with null. So we will start with null values. So for this tree, if we start with the root of the double root, then we have the minimum as well as maximum. So we always check that if the minimum value is if it is not equal to null, then we will check it. If the root of the root is not equal to null, then if that becomes greater than the minimum value, then we will return the false from here. So first, we will compare our root with the minimum allowed value. If it becomes greater than the minimum allowed value, then we are going to return a false value. We will check the same thing with our maximum. If the maximum is not equal to null, and the root value becomes less than the maximum value, then we will return the false value from here. So these are the two cases that we return in the false. For example, here we will start with null and null. When we will check for 5, then we will check for 1 node. If we don't get false on this node, then we will also check for left and right. So when we will go for left, then we will have to pass the allowed value for the left subtree. Our minimum value is that remains same as the parent node and maximum value changes to the parent node's value. So if we apply left subtree, then we will apply this BST for root's left. So the minimum value will be for us. The maximum value of our parent's minimum value will be for us. The root value of our value, which is the maximum value for the left subtree, will be the upper cap. But if we apply the right subtree, then we will apply this BST for root's right. In that case, the minimum value will be the root's value. Because for the right subtree, this will be the lower cap. So here we will pass the root and the maximum will be the same as the parent node. And if we apply left and right to any root, then we will return the BST for this. Otherwise, we will have to return the false value. So here we will add a logical and answer from here. So basically, we will call for 5. So we will check that if one is in the range, then we will answer yes. 1 minus infinity and 5 range. Then one will apply left child to the range. One's left child is equal to 0. So if we encounter 0, that can become our base case. If the root value is not in the case, then we will return it through. Because a 0 node always satisfies the condition of a valid BST. So one will return the level above the root value. So if we have 5, then we will have left subtree. So we will call our right subtree. If we have 5, then we will have range from 5 to 0. Now we will check that we will have to take 4 in this range. So for 4, we will have to check that minimum is not equal to 0. And the value of the root should be opposite. So if the root value is less than or equal to minimum, then in that case, the invalid BST is. Or if the maximum is greater than or equal to, then it is an invalid BST. So here less than or equal to condition, because root value should ideally be greater than minimum. But if the less than or equal to minimum, then it is an invalid BST. Like here minimum is equal to 5. So the root value of the root is 4. Minimum is 5. 4 is less than or equal to 5. Yes, this means it is an invalid BST. And here we will return the false value. So we will return the upper value to the false level. Here, if the false is true from left to 5, then it is false from the right. But if the valid BST is here, then it is 8. 7. 9. So in that case, every single node returns the upper value to the root. So this is the entire logic for checking for a binary tree if it is a valid BST or not. Let us convert the pseudo code into C++ code. Code is the function that we have to complete. But because the function does not have a minimum maximum allowed node. So what we will do is create a helper function. Let us call this Boolean helper. Boolean helper will have a tree node root in it. And we will have a tree node minimum and a tree node maximum. Now if the root value is null, then we will always return the true value to the null node. Now we will check if minimum is not equal to null. And the root data of the root value is root. If that becomes less than or equal to minimum value, then we will return false in that case. So the parallel case will be if maximum is not equal to null. And the root data of the root value is greater than maximum value. So that is also an invalid BST. So let us return false value from here. So we have to check the right and right subterranean value. So we will call here helper for root left. In the root left, minimum value is going to remain the same. Maximum will be the root data of our root. And helper will call for root right. Minimum will be the root value and maximum will be the same as what we have called for parent. So this is the entire logic we will check on the basis of which we will do for the tree. Now we will call here the main function helper. By passing root, minimum will be the root of the root. Maximum will be the root of the root of the root. Now the whole line of the function is easy. We are going to go to the node of the helper function once every time. So the time complexity of this code is going to be linear. Let us run the code and submit it. So this is how we solve the problem of validating for a BST. And we have solved this problem with the time complexity of big O of N. So if you have successfully completed today's lecture, you can mark it in the down in the comments. This is a very important problem by binary search trees which we have solved today. And this logic is that we have to remember this because this is an important interview problem. And also share your DSS series progress with me on Twitter, which will be available in the description box in the description box. Today we will meet again in a lecture with a long term learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.44,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve an important"
+        },
+        {
+            "start": 8.44,
+            "end": 10.92,
+            "text": " DAC problem which is called validating a BST."
+        },
+        {
+            "start": 10.92,
+            "end": 15.08,
+            "text": " Now if I ask you any other question about DAC then you will get available in this playlist"
+        },
+        {
+            "start": 15.08,
+            "end": 18.28,
+            "text": " also there is a link for a company wise DSC sheet in the description box."
+        },
+        {
+            "start": 18.28,
+            "end": 21.72,
+            "text": " To start with the question of the DAC and this is called validate BST and this is also"
+        },
+        {
+            "start": 21.72,
+            "end": 23.52,
+            "text": " a problem 98 on lead code."
+        },
+        {
+            "start": 23.52,
+            "end": 27.22,
+            "text": " Just can then we are given the root of a tree and we have to tell you that this given tree"
+        },
+        {
+            "start": 27.22,
+            "end": 29.68,
+            "text": " is this a valid BST or not."
+        },
+        {
+            "start": 29.68,
+            "end": 31.68,
+            "text": " What are the binary search tree properties?"
+        },
+        {
+            "start": 31.68,
+            "end": 32.68,
+            "text": " We already know that."
+        },
+        {
+            "start": 32.68,
+            "end": 36.68,
+            "text": " The binary search tree has a parent node in it."
+        },
+        {
+            "start": 36.68,
+            "end": 43.18,
+            "text": " All the smaller nodes should be in the left sub tree and all the larger nodes should be in the right sub tree."
+        },
+        {
+            "start": 43.18,
+            "end": 45.18,
+            "text": " Plus all of the nodes have to be unique."
+        },
+        {
+            "start": 45.18,
+            "end": 48.68,
+            "text": " So we have to check this property for a given binary tree and we have to tell you that"
+        },
+        {
+            "start": 48.68,
+            "end": 50.68,
+            "text": " it is a valid BST or not."
+        },
+        {
+            "start": 50.68,
+            "end": 53.68,
+            "text": " If the tree is a valid BST then we are going to return a true value."
+        },
+        {
+            "start": 53.68,
+            "end": 55.68,
+            "text": " Otherwise we are going to return a false value."
+        },
+        {
+            "start": 55.68,
+            "end": 61.68,
+            "text": " If we talk about this binary tree, we can see that the smaller nodes from 5 are 1."
+        },
+        {
+            "start": 61.68,
+            "end": 63.68,
+            "text": " They are on the left side."
+        },
+        {
+            "start": 63.68,
+            "end": 67.68,
+            "text": " But in the right child of 5, the node is 4 which is less than 5."
+        },
+        {
+            "start": 67.68,
+            "end": 70.68,
+            "text": " And this is violating the conditions for being a BST."
+        },
+        {
+            "start": 70.68,
+            "end": 76.68,
+            "text": " So for this binary tree we will return a false value because this is not a valid BST."
+        },
+        {
+            "start": 76.68,
+            "end": 78.68,
+            "text": " Now here we can see a common case here."
+        },
+        {
+            "start": 78.68,
+            "end": 83.68,
+            "text": " For example, here we had 6th place of 4th place and here we had 7th place of 6th."
+        },
+        {
+            "start": 83.68,
+            "end": 94.68,
+            "text": " Now a common mistake which is done here is that we compare a valid BST in the right child of 1 node with a left child and the right child."
+        },
+        {
+            "start": 94.68,
+            "end": 98.68,
+            "text": " Like this given tree which we have a 6th here, we have a 7th here."
+        },
+        {
+            "start": 98.68,
+            "end": 106.68,
+            "text": " So if we compare 5 to the left and right child, these 3 nodes are following the conditions of a BST."
+        },
+        {
+            "start": 106.68,
+            "end": 112.68,
+            "text": " If we compare 6 to 3 and 7, this is also following the properties of a BST."
+        },
+        {
+            "start": 112.68,
+            "end": 120.68,
+            "text": " But this is still not a binary search tree because in the right child of 5, the node which is 3 exists."
+        },
+        {
+            "start": 120.68,
+            "end": 126.68,
+            "text": " Even though it is not the immediate right child, we will return a false value for this tree."
+        },
+        {
+            "start": 126.68,
+            "end": 131.68,
+            "text": " So only in the left child and left tree we do not have to compare it with the right child."
+        },
+        {
+            "start": 131.68,
+            "end": 141.68,
+            "text": " What we have to do is to compare our node to the left and the right sub tree of the whole node with the right."
+        },
+        {
+            "start": 141.68,
+            "end": 150.68,
+            "text": " Which means that logically in a binary tree, we will have to check every node's value of the node."
+        },
+        {
+            "start": 150.68,
+            "end": 160.68,
+            "text": " That should be always greater than the maximum value of our left sub tree and should be less than the minimum value of our right sub tree."
+        },
+        {
+            "start": 160.68,
+            "end": 164.68,
+            "text": " For example, for 5 here, the maximum value of the left sub tree is 1."
+        },
+        {
+            "start": 164.68,
+            "end": 166.68,
+            "text": " So 5 should be greater than 1."
+        },
+        {
+            "start": 166.68,
+            "end": 171.68,
+            "text": " The minimum value of 5 is 3 in the right sub tree because 5 is increasing from 3."
+        },
+        {
+            "start": 171.68,
+            "end": 177.68,
+            "text": " So that means that we do not satisfy the conditions of the BST and that is why we have to return false."
+        },
+        {
+            "start": 177.68,
+            "end": 184.68,
+            "text": " For any binary search tree, we always have a range of nodes in which we should like the nodes."
+        },
+        {
+            "start": 184.68,
+            "end": 190.68,
+            "text": " For example, if we talk about the left child, then the minimum value can also be something."
+        },
+        {
+            "start": 190.68,
+            "end": 192.68,
+            "text": " Minimum value can be minus infinity."
+        },
+        {
+            "start": 192.68,
+            "end": 196.68,
+            "text": " But for maximum value, for the left child, we always have root value."
+        },
+        {
+            "start": 196.68,
+            "end": 200.68,
+            "text": " That means the maximum value of the left child is always less than 5."
+        },
+        {
+            "start": 200.68,
+            "end": 205.68,
+            "text": " If not equal to 5, then this will not be a valid BST."
+        },
+        {
+            "start": 205.68,
+            "end": 211.68,
+            "text": " So we can also check for some BST that our node is not liking the valid range."
+        },
+        {
+            "start": 211.68,
+            "end": 219.68,
+            "text": " So basically for every node, for every node, we have a minimum allowed value and a maximum allowed value."
+        },
+        {
+            "start": 219.68,
+            "end": 223.68,
+            "text": " This allowed value of the range is not valid in our node."
+        },
+        {
+            "start": 223.68,
+            "end": 226.68,
+            "text": " So that means the BST property is violated."
+        },
+        {
+            "start": 226.68,
+            "end": 232.68,
+            "text": " For example, if we talk about 4, because the right child is existing in the right child."
+        },
+        {
+            "start": 232.68,
+            "end": 237.68,
+            "text": " So the minimum value of this should be 5 and the maximum value can be anything."
+        },
+        {
+            "start": 237.68,
+            "end": 238.68,
+            "text": " It could be plus infinity."
+        },
+        {
+            "start": 238.68,
+            "end": 242.68,
+            "text": " So whatever node will come here, we should lie in this range."
+        },
+        {
+            "start": 242.68,
+            "end": 247.68,
+            "text": " A 4 does not lie in this range, that is why this is not a valid BST."
+        },
+        {
+            "start": 247.68,
+            "end": 252.68,
+            "text": " So let's suppose we have 5.5 and 3 has 5.2."
+        },
+        {
+            "start": 252.68,
+            "end": 255.68,
+            "text": " So in this case, this becomes a valid BST."
+        },
+        {
+            "start": 255.68,
+            "end": 257.68,
+            "text": " Now let's talk about the ranges."
+        },
+        {
+            "start": 257.68,
+            "end": 260.68,
+            "text": " So the range here should be 5 to plus infinity."
+        },
+        {
+            "start": 260.68,
+            "end": 262.68,
+            "text": " So 5.5 is the range that lies in it."
+        },
+        {
+            "start": 262.68,
+            "end": 269.68,
+            "text": " Now when we take the range of the left sub-tree, then the left sub-tree range will be the root node."
+        },
+        {
+            "start": 269.68,
+            "end": 275.68,
+            "text": " Whenever we talk about the left node, the maximum value of the left node is driven by this root node."
+        },
+        {
+            "start": 275.68,
+            "end": 282.68,
+            "text": " So the range will be up to 5.5 and the lower cap will be the one that was given to our parent."
+        },
+        {
+            "start": 282.68,
+            "end": 284.68,
+            "text": " So the left sub-tree is given to this node."
+        },
+        {
+            "start": 284.68,
+            "end": 287.68,
+            "text": " The range is from 5 to 5.5."
+        },
+        {
+            "start": 287.68,
+            "end": 289.68,
+            "text": " And 5.2 is given to that range."
+        },
+        {
+            "start": 289.68,
+            "end": 291.68,
+            "text": " This is also a valid node."
+        },
+        {
+            "start": 291.68,
+            "end": 298.68,
+            "text": " Similarly, if we take the right sub-tree range, the minimum value of the right sub-tree is given to our parent."
+        },
+        {
+            "start": 298.68,
+            "end": 303.68,
+            "text": " So the largest value is whatever is the allowed value for the parent."
+        },
+        {
+            "start": 303.68,
+            "end": 309.68,
+            "text": " That means here plus infinity will be the one that lies in the range of the right sub-tree range."
+        },
+        {
+            "start": 309.68,
+            "end": 316.68,
+            "text": " That means we are doing this as well as doing this as well as doing all the BST properties."
+        },
+        {
+            "start": 316.68,
+            "end": 321.68,
+            "text": " So whenever we want to validate something, for a BST, we do this for every single node."
+        },
+        {
+            "start": 321.68,
+            "end": 325.68,
+            "text": " We pass the minimum allowed value and maximum allowed value."
+        },
+        {
+            "start": 325.68,
+            "end": 330.68,
+            "text": " And for that node, we check what is the minimum and maximum value of the right sub-tree range."
+        },
+        {
+            "start": 330.68,
+            "end": 333.68,
+            "text": " If it is coming in the range, then it is a valid BST node."
+        },
+        {
+            "start": 333.68,
+            "end": 336.68,
+            "text": " Then we can simply check our left sub-tree and right sub-tree."
+        },
+        {
+            "start": 336.68,
+            "end": 339.68,
+            "text": " Otherwise, we will return the false from there."
+        },
+        {
+            "start": 339.68,
+            "end": 344.68,
+            "text": " That means if we are writing the pseudo code for this, then we can write a function."
+        },
+        {
+            "start": 344.68,
+            "end": 346.68,
+            "text": " Let's call this function as BST."
+        },
+        {
+            "start": 346.68,
+            "end": 349.68,
+            "text": " Basically, we have our root node in the BST node."
+        },
+        {
+            "start": 349.68,
+            "end": 354.68,
+            "text": " Along with that, we pass a minimum allowed value, minimum node value."
+        },
+        {
+            "start": 354.68,
+            "end": 357.68,
+            "text": " And we pass a maximum allowed node value."
+        },
+        {
+            "start": 357.68,
+            "end": 359.68,
+            "text": " This is a Boolean function."
+        },
+        {
+            "start": 359.68,
+            "end": 364.68,
+            "text": " Now, we will always compare the root with minimum and maximum."
+        },
+        {
+            "start": 364.68,
+            "end": 369.68,
+            "text": " Now, because we have actual root for the actual root, we have the minimum allowed value minus infinity and plus infinity."
+        },
+        {
+            "start": 369.68,
+            "end": 372.68,
+            "text": " So we will represent it with null."
+        },
+        {
+            "start": 372.68,
+            "end": 375.68,
+            "text": " So we will start with null values."
+        },
+        {
+            "start": 375.68,
+            "end": 381.68,
+            "text": " So for this tree, if we start with the root of the double root, then we have the minimum as well as maximum."
+        },
+        {
+            "start": 381.68,
+            "end": 388.68,
+            "text": " So we always check that if the minimum value is if it is not equal to null, then we will check it."
+        },
+        {
+            "start": 388.68,
+            "end": 403.68,
+            "text": " If the root of the root is not equal to null, then if that becomes greater than the minimum value, then we will return the false from here."
+        },
+        {
+            "start": 403.68,
+            "end": 407.68,
+            "text": " So first, we will compare our root with the minimum allowed value."
+        },
+        {
+            "start": 407.68,
+            "end": 412.68,
+            "text": " If it becomes greater than the minimum allowed value, then we are going to return a false value."
+        },
+        {
+            "start": 412.68,
+            "end": 415.68,
+            "text": " We will check the same thing with our maximum."
+        },
+        {
+            "start": 415.68,
+            "end": 427.68,
+            "text": " If the maximum is not equal to null, and the root value becomes less than the maximum value, then we will return the false value from here."
+        },
+        {
+            "start": 427.68,
+            "end": 430.68,
+            "text": " So these are the two cases that we return in the false."
+        },
+        {
+            "start": 430.68,
+            "end": 433.68,
+            "text": " For example, here we will start with null and null."
+        },
+        {
+            "start": 433.68,
+            "end": 437.68,
+            "text": " When we will check for 5, then we will check for 1 node."
+        },
+        {
+            "start": 437.68,
+            "end": 443.68,
+            "text": " If we don't get false on this node, then we will also check for left and right."
+        },
+        {
+            "start": 443.68,
+            "end": 449.68,
+            "text": " So when we will go for left, then we will have to pass the allowed value for the left subtree."
+        },
+        {
+            "start": 449.68,
+            "end": 456.68,
+            "text": " Our minimum value is that remains same as the parent node and maximum value changes to the parent node's value."
+        },
+        {
+            "start": 456.68,
+            "end": 464.68,
+            "text": " So if we apply left subtree, then we will apply this BST for root's left."
+        },
+        {
+            "start": 464.68,
+            "end": 467.68,
+            "text": " So the minimum value will be for us."
+        },
+        {
+            "start": 467.68,
+            "end": 472.68,
+            "text": " The maximum value of our parent's minimum value will be for us."
+        },
+        {
+            "start": 472.68,
+            "end": 479.68,
+            "text": " The root value of our value, which is the maximum value for the left subtree, will be the upper cap."
+        },
+        {
+            "start": 479.68,
+            "end": 485.68,
+            "text": " But if we apply the right subtree, then we will apply this BST for root's right."
+        },
+        {
+            "start": 485.68,
+            "end": 488.68,
+            "text": " In that case, the minimum value will be the root's value."
+        },
+        {
+            "start": 488.68,
+            "end": 491.68,
+            "text": " Because for the right subtree, this will be the lower cap."
+        },
+        {
+            "start": 491.68,
+            "end": 495.68,
+            "text": " So here we will pass the root and the maximum will be the same as the parent node."
+        },
+        {
+            "start": 495.68,
+            "end": 502.68,
+            "text": " And if we apply left and right to any root, then we will return the BST for this."
+        },
+        {
+            "start": 502.68,
+            "end": 505.68,
+            "text": " Otherwise, we will have to return the false value."
+        },
+        {
+            "start": 505.68,
+            "end": 510.68,
+            "text": " So here we will add a logical and answer from here."
+        },
+        {
+            "start": 510.68,
+            "end": 512.6800000000001,
+            "text": " So basically, we will call for 5."
+        },
+        {
+            "start": 512.68,
+            "end": 517.68,
+            "text": " So we will check that if one is in the range, then we will answer yes."
+        },
+        {
+            "start": 517.68,
+            "end": 521.68,
+            "text": " 1 minus infinity and 5 range."
+        },
+        {
+            "start": 521.68,
+            "end": 523.68,
+            "text": " Then one will apply left child to the range."
+        },
+        {
+            "start": 523.68,
+            "end": 525.68,
+            "text": " One's left child is equal to 0."
+        },
+        {
+            "start": 525.68,
+            "end": 528.68,
+            "text": " So if we encounter 0, that can become our base case."
+        },
+        {
+            "start": 528.68,
+            "end": 533.68,
+            "text": " If the root value is not in the case, then we will return it through."
+        },
+        {
+            "start": 533.68,
+            "end": 537.68,
+            "text": " Because a 0 node always satisfies the condition of a valid BST."
+        },
+        {
+            "start": 537.68,
+            "end": 541.68,
+            "text": " So one will return the level above the root value."
+        },
+        {
+            "start": 541.68,
+            "end": 544.68,
+            "text": " So if we have 5, then we will have left subtree."
+        },
+        {
+            "start": 544.68,
+            "end": 546.68,
+            "text": " So we will call our right subtree."
+        },
+        {
+            "start": 546.68,
+            "end": 551.68,
+            "text": " If we have 5, then we will have range from 5 to 0."
+        },
+        {
+            "start": 551.68,
+            "end": 554.68,
+            "text": " Now we will check that we will have to take 4 in this range."
+        },
+        {
+            "start": 554.68,
+            "end": 558.68,
+            "text": " So for 4, we will have to check that minimum is not equal to 0."
+        },
+        {
+            "start": 558.68,
+            "end": 562.68,
+            "text": " And the value of the root should be opposite."
+        },
+        {
+            "start": 562.68,
+            "end": 568.68,
+            "text": " So if the root value is less than or equal to minimum, then in that case, the invalid BST is."
+        },
+        {
+            "start": 568.68,
+            "end": 573.68,
+            "text": " Or if the maximum is greater than or equal to, then it is an invalid BST."
+        },
+        {
+            "start": 573.68,
+            "end": 579.68,
+            "text": " So here less than or equal to condition, because root value should ideally be greater than minimum."
+        },
+        {
+            "start": 579.68,
+            "end": 582.68,
+            "text": " But if the less than or equal to minimum, then it is an invalid BST."
+        },
+        {
+            "start": 582.68,
+            "end": 584.68,
+            "text": " Like here minimum is equal to 5."
+        },
+        {
+            "start": 584.68,
+            "end": 586.68,
+            "text": " So the root value of the root is 4."
+        },
+        {
+            "start": 586.68,
+            "end": 587.68,
+            "text": " Minimum is 5."
+        },
+        {
+            "start": 587.68,
+            "end": 589.68,
+            "text": " 4 is less than or equal to 5."
+        },
+        {
+            "start": 589.68,
+            "end": 591.68,
+            "text": " Yes, this means it is an invalid BST."
+        },
+        {
+            "start": 591.68,
+            "end": 593.68,
+            "text": " And here we will return the false value."
+        },
+        {
+            "start": 593.68,
+            "end": 596.68,
+            "text": " So we will return the upper value to the false level."
+        },
+        {
+            "start": 596.68,
+            "end": 601.68,
+            "text": " Here, if the false is true from left to 5, then it is false from the right."
+        },
+        {
+            "start": 601.68,
+            "end": 605.68,
+            "text": " But if the valid BST is here, then it is 8."
+        },
+        {
+            "start": 605.68,
+            "end": 606.68,
+            "text": " 7."
+        },
+        {
+            "start": 606.68,
+            "end": 607.68,
+            "text": " 9."
+        },
+        {
+            "start": 607.68,
+            "end": 611.68,
+            "text": " So in that case, every single node returns the upper value to the root."
+        },
+        {
+            "start": 611.68,
+            "end": 616.68,
+            "text": " So this is the entire logic for checking for a binary tree if it is a valid BST or not."
+        },
+        {
+            "start": 616.68,
+            "end": 618.68,
+            "text": " Let us convert the pseudo code into C++ code."
+        },
+        {
+            "start": 618.68,
+            "end": 621.68,
+            "text": " Code is the function that we have to complete."
+        },
+        {
+            "start": 621.68,
+            "end": 624.68,
+            "text": " But because the function does not have a minimum maximum allowed node."
+        },
+        {
+            "start": 624.68,
+            "end": 627.68,
+            "text": " So what we will do is create a helper function."
+        },
+        {
+            "start": 627.68,
+            "end": 629.68,
+            "text": " Let us call this Boolean helper."
+        },
+        {
+            "start": 629.68,
+            "end": 633.68,
+            "text": " Boolean helper will have a tree node root in it."
+        },
+        {
+            "start": 633.68,
+            "end": 637.68,
+            "text": " And we will have a tree node minimum and a tree node maximum."
+        },
+        {
+            "start": 637.68,
+            "end": 646.68,
+            "text": " Now if the root value is null, then we will always return the true value to the null node."
+        },
+        {
+            "start": 646.68,
+            "end": 649.68,
+            "text": " Now we will check if minimum is not equal to null."
+        },
+        {
+            "start": 649.68,
+            "end": 653.68,
+            "text": " And the root data of the root value is root."
+        },
+        {
+            "start": 653.68,
+            "end": 661.68,
+            "text": " If that becomes less than or equal to minimum value, then we will return false in that case."
+        },
+        {
+            "start": 661.68,
+            "end": 665.68,
+            "text": " So the parallel case will be if maximum is not equal to null."
+        },
+        {
+            "start": 665.68,
+            "end": 671.68,
+            "text": " And the root data of the root value is greater than maximum value."
+        },
+        {
+            "start": 671.68,
+            "end": 674.68,
+            "text": " So that is also an invalid BST."
+        },
+        {
+            "start": 674.68,
+            "end": 676.68,
+            "text": " So let us return false value from here."
+        },
+        {
+            "start": 676.68,
+            "end": 679.68,
+            "text": " So we have to check the right and right subterranean value."
+        },
+        {
+            "start": 679.68,
+            "end": 685.68,
+            "text": " So we will call here helper for root left."
+        },
+        {
+            "start": 685.68,
+            "end": 689.68,
+            "text": " In the root left, minimum value is going to remain the same."
+        },
+        {
+            "start": 689.68,
+            "end": 692.68,
+            "text": " Maximum will be the root data of our root."
+        },
+        {
+            "start": 692.68,
+            "end": 697.68,
+            "text": " And helper will call for root right."
+        },
+        {
+            "start": 697.68,
+            "end": 703.68,
+            "text": " Minimum will be the root value and maximum will be the same as what we have called for parent."
+        },
+        {
+            "start": 703.68,
+            "end": 707.68,
+            "text": " So this is the entire logic we will check on the basis of which we will do for the tree."
+        },
+        {
+            "start": 707.68,
+            "end": 711.68,
+            "text": " Now we will call here the main function helper."
+        },
+        {
+            "start": 711.68,
+            "end": 715.68,
+            "text": " By passing root, minimum will be the root of the root."
+        },
+        {
+            "start": 715.68,
+            "end": 719.68,
+            "text": " Maximum will be the root of the root of the root."
+        },
+        {
+            "start": 719.68,
+            "end": 722.68,
+            "text": " Now the whole line of the function is easy."
+        },
+        {
+            "start": 722.68,
+            "end": 725.68,
+            "text": " We are going to go to the node of the helper function once every time."
+        },
+        {
+            "start": 725.68,
+            "end": 728.68,
+            "text": " So the time complexity of this code is going to be linear."
+        },
+        {
+            "start": 728.68,
+            "end": 731.68,
+            "text": " Let us run the code and submit it."
+        },
+        {
+            "start": 731.68,
+            "end": 735.68,
+            "text": " So this is how we solve the problem of validating for a BST."
+        },
+        {
+            "start": 735.68,
+            "end": 739.68,
+            "text": " And we have solved this problem with the time complexity of big O of N."
+        },
+        {
+            "start": 739.68,
+            "end": 743.68,
+            "text": " So if you have successfully completed today's lecture, you can mark it in the down in the comments."
+        },
+        {
+            "start": 743.68,
+            "end": 746.68,
+            "text": " This is a very important problem by binary search trees which we have solved today."
+        },
+        {
+            "start": 746.68,
+            "end": 750.68,
+            "text": " And this logic is that we have to remember this because this is an important interview problem."
+        },
+        {
+            "start": 750.68,
+            "end": 754.68,
+            "text": " And also share your DSS series progress with me on Twitter,"
+        },
+        {
+            "start": 754.68,
+            "end": 756.68,
+            "text": " which will be available in the description box in the description box."
+        },
+        {
+            "start": 756.68,
+            "end": 759.68,
+            "text": " Today we will meet again in a lecture with a long term learning and keep exploring."
+        }
+    ]
+}

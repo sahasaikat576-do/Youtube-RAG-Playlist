@@ -1,0 +1,2548 @@
+{
+    "video_id": "mEx8JJQJUs8",
+    "title": "Min Cost to Connect All Points | Graph Problem",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve a new graph problem which is called minimum cost to connect all points. Now if we want to question any other DCC then we will get those HMS players in the development. Also there is a link for a company-wise DSC sheet and the description box. So let's start with the question. This problem is called minimum cost to connect all points. And this is also a problem 1584 Unlead code. Now in the question of the question we have a lot of points information given in an area form. And these points can be plotted on 2D plane. So each point has an x coordinate given and y coordinate given. So let's suppose for example we have this information given. Now this is point 0. This is point 1. point 2. point 3. And point 4. Each point has an x coordinate and we have y coordinate information. And these points are already plotted on a 2D plane. This point is 0.1 and this point is 0.2 and this point is 0.4. Now every point can be connected with other points. So each point has a certain distance. So this distance is given in the question for calculating the distance. This distance is in terms of man-hatten distance. Generally if we learn machine learning or we talk about the distance of the math, we have two different points. So we have two different points in the distance. First is we have a Euclidean distance and second is we have a man-hatten distance. So in the question of the distance we have to calculate the distance of man-hatten distance. But this is something additional. Now let's calculate the distance of man-hatten distance. Let's suppose we have point 1, x1, y1. And we have point 2, x2, y2. So the value of man-hatten distance is that is mod of x1 minus x2 plus y1 minus y2. The meaning of mod is we talk about absolute values. So let's suppose if we have to calculate the distance between these two points. So this point is p1, which is 2,2. This point is p2, which is 3,10. So here we have 3,10. Here we have 2,2. So between these two points, the distance will be 2 minus 3, plus 2 minus 10, which is equal to 9. So these two points, which are between these points, that is equal to 9. So in this way we can calculate each set of points between these points. So you can calculate all the points of p0, p1, p1, all the points of all points. And this is a calculation that I have already done. I mean all the points that are between these points, are already calculating the distance between these points. So you don't need to re-calculate it again. We will refer to this table as a little bit of a misunderstanding. Now we know that the question is in the question of the points between these points, the way we calculate the distance between these points is the way to calculate. Now in the question, we have to return the minimum cost to make all the points connected. I mean, all the points connected with each other, we have to return the minimum cost. And the distance between these points is basically the cost of connecting those two points. So we want to connect all these points with the minimum distance, or with the minimum cost with the minimum cost. Now we have to connect these points to exist in a very different way. One way is that we connect all the points with one particular point, so one is the way to connect one possible. The other is the way to connect the other possible. We have taken some connections in this way. We connect these two points, then we connect these two points, then we connect these two points, then we connect these two points. Basically, all the possible ways we have to find out, which are the lines, the distances we have, the minimum cost of these points. And for this particular example, the answer is actually this connection. Here, in this connection, our cost of this connection is 9, this connection cost is 3, this connection cost is 4, and this connection cost is 4. So our minimum cost is for this particular example, that is going to be 20, that means, all these connections are in the same way. Now, how will we get the minimum cost? Basically, if we look at this problem carefully, then we have the problem, we have the point in the problem, can I say that we have the point, and every single point, we can make possible connections with the n-1 points. So if this point is zero, then we can connect with each possible point. So this is the same situation, which exists in a graph. If we have n vertices in the graph, then every vertex in the n-1, we can make the connection with the n-1 vertices, and what are the connections we call them? We call them as our edges. And in every single edge, we have associated the value of its weight, its cost associated with it, and that is the same situation that we have in the question. So this is basically a graph problem that we have to solve. We have n vertices given in the form of points, each vertex can be connected with each other, which is going to be the distance, and the distance value is, that is the cost of that particular edge. Now, we have to figure out the problem, minimum cost to connect all points. To calculate all the points in the graph, we compute our minimum spanning tree in any graph. So this is our MST. If we find out the MST cost, then we will find out the minimum cost, because the MST cost is the minimum cost. Now, the concept of the spanning tree is already done. In the graph, we have two popular algorithms to find out the minimum spanning tree. First is called Prims algorithm, and second is called Cruscles algorithm. We have done both the end-epth lectures, and I hope we have covered both the algorithms. We can solve both the questions using anyone and solve the problem in this particular way. So, when we discussed the lecture about the cross-cals, then we discussed the small difference between these points, even though we solve the problems of MST, we solve them both. But for dense graphs, we prefer the generally prims, and for the past graphs, we prefer the cross-cals. Now, the graph we have given, this is a dense graph. Why dense? Because each possible edge exists. If we talk about one point, then each point is connected to the n-1 point, because of which there are a lot of possible edges that can exist in the graph. So, it will be better to solve this problem for the prims algorithm to be used. So, the logic of the prims algorithm is already discussed. How do we work with the prims algorithm? The prims algorithm has a priority queue in which we initialize. And in this priority queue, we store our pairs, which we have a weight and a node. Basically, if we have any edge, then which node is it going to be? And what is the value of the edge? We store these two information in our priority queue, and this priority queue is going to be a min heap. That means, we will always return the minimum weight. In the MST, we find the minimum spanning tree. Spanning tree is basically a collection of all of the vertices. So, where all the vertices are connected, we store the spanning tree. And, which is also the minimum spanning tree, we store the minimum cost of the minimum spanning tree. So, here we have to find the minimum cost. So, every time we have the minimum cost, the minimum weight of the minimum, that is why we will use min heap priority. So, the prims algorithm's core logic has already discussed the already lectures. So, I hope that the lectures are looking at us. Here, we will discuss the implementation of the implementation, and we will discuss the dry run process for this particular problem. So, the prims algorithm's first of all, we create a visited or a MST set, which is basically a Boolean area. If we have five points here, this is 0, this is 1, this is 2, this is 3 and this is 4. So, for all the five points, initially, we will store a false value that we have not included the point in the MST yet. Along with that, we will take another variable, which we are going to call MST cost. So, we will initialize the MST cost with value 0. This is the MST cost of our final answer, which basically will be our minimum cost to connect all the points. So, let us start with random points. Let us suppose we have started with 0, 0. So, this is our vertex, 0, which we have started with. So, for this 0 and 0. Because, the cost of reaching 0 is 0, the cost of reaching 0 is 0. So, we have added priority because we have added priority. And after that, we start popping the elements from priority. So, we will pop the 0, and if 0 is not already visited, what we do is, we mark the first step of the primsel Gordon. Then, we will increase the cost of reaching 0. Which is our weight rise particular age. We will include the MST cost in it, because we will include the cost of reaching 0. So, we have to include something here. We will include 0. And we will also add all the unvisited neighbours, the ages that are the ages, which we will add here. Now, which neighbours are the number of the 0? P0.0. All the other points are connected with the 0. Now, the connection with 0 has already been visited. The other points are unvisited, these four points are now unvisited. So, the number of the 1, 2, 3, 4 are unvisited neighbours. So, we will store these 4 ages in our priority. This is to store this age. Basically, we will reach 1 to the cost of reaching 4. So, we will add priority because we will reach 1 to the cost of reaching 4. Similarly, we will reach 13 to the cost of reaching 0.2. 7 cost with which we will reach 3. And 7 cost with which we will reach 4. Because this is a priority queue internally, our elements will be sorted. Because of which the minimum cost will be the most. So, minimum cost is already 4.1. We will come to the next level. Then we will have 7 to 3. And then we have 7 to 4. So, this is how we will sorted the priority queue internally. After that, as we have completed all the neighbours. We will pop the next element. What is the next element? One pop. So, what we have done is which age was this? This was 0 and 1. Which was 4 connected through. Which age was this? 0 to 1.1 to the cost of reaching 4. So, we have popped this age. And because 1 was not already visited. So, we have included it in the MST. It means we will add the cost to it. And with that, our 1 is the true. So that we can count the age as the number of the numbers. After that, we will process all the neighbours. So, we will talk about all the neighbours. So, we will always process the unvisited neighbours. So, for one, we have already been visited. One has already been visited. And for the rest, these 3 neighbours are the children. Which are 2, 3 and 4. That means, for these 3 neighbours, we will store their information. First, this neighbour. Which is 0.2 with a cost of 9. Second neighbour is this neighbour. Which is 0.3 with a cost of 3. So, 3.3 will come to us. And fourth is this point. Which is 0.4 with a cost of 7. So, we always add the cost to the first one. Because once again, this priority is internally which will add the elements. The smallest one will come to us. And then, we will get sorting. So, in some ways, we can assume our elements. So, we will have 3.3. And the sorting is the most important. So, we will have 3.3 which we will pop next. Let's see 3. Is it un-visited? Yes, 3 is un-visited. So, we will mark this as visited. We will mark 3 as visited. And the 3 of which is the edge, we will include. The 3 of which is the edge, we have also included the edge. We included the edge here. For one. So, with one, we will add 3-kick connections. So, this will come to us as a cost of 3. And with that, we will add the MST cost of 3. Now, the next thing we will do is, that is to process all the neighbours of 3. All the un-visited neighbours. For 3, we have 1-visited, 3-visited, 2 neighbours are left. 2 and 4. So, we will add 2 to the cost of 10. Here we will add 2 to the cost of 10. And 4 to the cost of 10. Not this, but this and this. And 4 to the cost of 4. So, we will have 4 and 4 here. So, we will pop this. The priority is to sort out the sorting. So, this 4.4 will come to us as a cost. Then, we are going to have 10.2 and 13.2. So, the next thing we will pop up is, that is going to be this 4. If we pop up the 4, we will check that 4 is already visited. If we don't have a visited, we will visit the 1st time in the Gordam. We will have 2 here. We will include the cost. Plus, the edge here is 4.4. Where was the 4? The 4.4 was the edge. The edge was 3. So, the connection of 3 is with 4. We will include it with the cost of 4. So, we will process all the neighbors of 4. So, which of the 4 is the unvisited neighbors? This is the one that is visited for 4. 3 is already visited. 4 is already visited. So, the single neighbor is, which is 2 with the cost of 14. So, 14 with 2, this is coming to us. And, in this way, we have the priority queue. All these elements are saved. Now, in the priority queue, the next thing we will pop up is, that will be 3. But, 3 because it has already been visited, so we don't have any action. After that, we have 4. 4 already visited. We don't have any action for this. Then, we have 4. 4 already visited. We don't have any action. Then, we have 2. So, finally, we will pop up the element. That will be 2, which is not visited. First of all, we will visit it and then, so, we have visited it and then, we will include 2 costs in the MST set. The cost is equal to 9. And, we have added 2 through which we had added through. Means, which cost is 9? 9 costs is 1. So, 1 or 2 is the connection. That is with cost 9. So, 1 or 2 is the connection of the connection. The cost will be 9. And, after that, we will process all the unvisited neighbors. But, because all the elements are already visited. So, 2 costs will not be unvisited. After that, we will pop it. We will pop it. All of them are already visited. Priority queue will finally be empty. And, this will be our MST set. And, for this particular problem, all of our connected points. And, if the MST set is set, which is the minimum cost, this value is going to be equal to 20. 8 plus 9 will be 17 to us. Plus 3 equals 20. So, in this way, we have the final answer. For this particular example, that is going to be equal to 20. Here, we have talked about the dry run of the Prinsel God. Now, let's convert this entire logic into code. And, to write this code, we have already written the Prinsel God run code in our last lectures. Because, we have to modify the code to actually fit it to this particular problem. So, let's write the code. Code, this is the function that we have to complete. Before completing this function, we will calculate the Manhattan distance. So, we will create another function, which will simplify our code and the code. So, we will calculate the Manhattan distance. We will make a function, which we will pass all the points. And, with this, we will calculate the distance between two points P1 and P2. We will return the absolute value of points. Where will the x value exist? P1, 0. This is basically our x1. We will minus this in this. We will get x2. Where will x2 come from? For point 2, x2 value. x2 value will come from here. Plus, we have to do the same thing for y1 and y2. So, for y1, P1, 1 and P2, 1. So, this is mod of x1 minus x2 plus mod of y1 minus y2. This is our Manhattan distance, which will be calculated directly. Now, we will go to our Prinsil Gordom code. Prinsil Gordom code, first of all, we need a priority queue, which is going to be a main heap. By default, C++ is the priority queue. They are max heaps. So, we have to pass a different comparator. So, let's create a priority queue. Just that we are going to store pair of integer and integer values. So, for this, greater of or vector of pair of int and int value. And, along with that, we have the comparator. We have the pair of int comma int values. And, let's call this PQ. The priority queue has defined. Along with that, let's also define our MST set. So, this will be the vector of Boolean values. Boolean MST set. So, we will initialize the n values. So, let's get our n value. n is basically the total number of points that we have. So, points dot size is the n value. And, n comma false is going to initialize. And, a is the answer. Which is basically the MST cost. Which is going to be the final answer. Which is going to be the final answer. As the minimum cost. For the prim gel, we have to write a loop. And, this loop will go up till the end. Till the priority queue is in. We have some valid elements. And, initialize the priority queue. Basically, priority queue is initially in. We can push any element. We can push any node. With the cost of zero. So, here in the priority queue, we basically add elements with weight and the node value. So, let's get the point, which we have already pushed in. The top is, we will extract our weight value. Which is this point dot first value. So, the first value in the pair is the weight value. And, the actual node value is the second value. First, we will check the node already. We have not visited it. If this is visited, means, if this is already a MST set, if this is part of the MST set. So, MST set of node. If this is true. So, in this case, we have to do something. In this case, we have to continue. Because, we don't want to process a node again and again. One node till the end, one edge, MST set, and one time, it includes. If it is not there, what do we want to do in this case? We want to include it in the MST set. So, we want to mark the MST set of node. And, in this case, we want to include the cost in MST. So, in the MST cost, we will include our weight value. We will process all the neighbor values. We will do all the un-visited neighbors. So, for neighbors, I equal 0 to I less than N I plus plus. If there is a neighbor, which is not visited. Which is not part of the MST set. So, MST set of I value, if it is false, in this case, we are going to add it in the priority queue. So, in the priority queue, we will push our pair. What is the pair? For the pair, we will need a distance. Whatever point is the distance, we will need the distance value. And, with that, our node value, which is going to be equal to I. Where will this distance come from? This distance will come from Manhattan distance. In Manhattan distance, we will pass our points. Point 1, what will happen? Point 1 is basically this node. So, from node, we will compute some I to the distance. And, we will add that distance here. Let's take it as int-dist. In fact, the distance value, we can also name our edge weight. Because this is literally the weight of the edge of the graph that we are talking about. And finally, whatever my MST cost, I will return it to last. We defined the MST cost. So, this is our entire code. This function is to calculate the Manhattan distance. For the primsel, we create the priority queue. MST set, MST cost, we can initialize the priority queue with some element. And, we will pop the elements together by making the priority queue. If they don't have the MST set, we will include them in the MST cost. We will include the weight in them. Then, we will go on all the unvisited neighbors. And, all the unvisited neighbors, all the edges, we will push priority queue. Finally, we return the MST cost. Now, before we run this code, we need to make a new code that we need to pop our element. So, pq.pop. And now, let's run this. Our sample test cases are accepted. Let's submit the entire code. And finally, the solution is submitted. So, in this way, we solve our problem by converting this into a graph problem. And, after that, we use the concept of graph and solve all the problems of our minimum cost. So, I hope that we will understand clearly in today's lecture that we solve this particular problem. And, if we look at the final answer, the final answer is the MST set in the answer. Or, the MST set is created. And, in all the edges, we will see that these are the same edges that exist in this particular diagram. If we talk about the time complexity of the code, time complexity will be the big of n square into log nk equal. The log in value is because we are using a priority queue. So, if we have successfully completed today's lecture, then we can mark our attendance down in the comments. Along with that, we can also share your progress with me on Twitter, which will be in the description box in the description box. Today, we will be exploring the till and keep learning and keep practicing.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 1.8,
+            "text": " Hi everyone and welcome to the complete DSC series"
+        },
+        {
+            "start": 1.8,
+            "end": 3.56,
+            "text": " and today we are going to solve a new graph problem"
+        },
+        {
+            "start": 3.56,
+            "end": 5.84,
+            "text": " which is called minimum cost to connect all points."
+        },
+        {
+            "start": 5.84,
+            "end": 8.2,
+            "text": " Now if we want to question any other DCC"
+        },
+        {
+            "start": 8.2,
+            "end": 10.040000000000001,
+            "text": " then we will get those HMS players in the development."
+        },
+        {
+            "start": 10.040000000000001,
+            "end": 12.120000000000001,
+            "text": " Also there is a link for a company-wise DSC sheet"
+        },
+        {
+            "start": 12.120000000000001,
+            "end": 13.120000000000001,
+            "text": " and the description box."
+        },
+        {
+            "start": 13.120000000000001,
+            "end": 14.64,
+            "text": " So let's start with the question."
+        },
+        {
+            "start": 14.64,
+            "end": 17.68,
+            "text": " This problem is called minimum cost to connect all points."
+        },
+        {
+            "start": 17.68,
+            "end": 20.64,
+            "text": " And this is also a problem 1584 Unlead code."
+        },
+        {
+            "start": 20.64,
+            "end": 21.76,
+            "text": " Now in the question of the question"
+        },
+        {
+            "start": 21.76,
+            "end": 24.44,
+            "text": " we have a lot of points information given"
+        },
+        {
+            "start": 24.44,
+            "end": 25.6,
+            "text": " in an area form."
+        },
+        {
+            "start": 25.6,
+            "end": 29.2,
+            "text": " And these points can be plotted on 2D plane."
+        },
+        {
+            "start": 29.56,
+            "end": 32.36,
+            "text": " So each point has an x coordinate given"
+        },
+        {
+            "start": 32.36,
+            "end": 34.16,
+            "text": " and y coordinate given."
+        },
+        {
+            "start": 34.16,
+            "end": 35.8,
+            "text": " So let's suppose for example"
+        },
+        {
+            "start": 35.8,
+            "end": 37.8,
+            "text": " we have this information given."
+        },
+        {
+            "start": 37.8,
+            "end": 39.08,
+            "text": " Now this is point 0."
+        },
+        {
+            "start": 39.08,
+            "end": 40.32,
+            "text": " This is point 1."
+        },
+        {
+            "start": 40.32,
+            "end": 41.32,
+            "text": " point 2."
+        },
+        {
+            "start": 41.32,
+            "end": 41.84,
+            "text": " point 3."
+        },
+        {
+            "start": 41.84,
+            "end": 43.08,
+            "text": " And point 4."
+        },
+        {
+            "start": 43.08,
+            "end": 46.64,
+            "text": " Each point has an x coordinate"
+        },
+        {
+            "start": 46.64,
+            "end": 49.08,
+            "text": " and we have y coordinate information."
+        },
+        {
+            "start": 49.08,
+            "end": 52.519999999999996,
+            "text": " And these points are already plotted on a 2D plane."
+        },
+        {
+            "start": 52.519999999999996,
+            "end": 54.16,
+            "text": " This point is 0.1"
+        },
+        {
+            "start": 54.16,
+            "end": 55.56,
+            "text": " and this point is 0.2"
+        },
+        {
+            "start": 55.56,
+            "end": 56.92,
+            "text": " and this point is 0.4."
+        },
+        {
+            "start": 56.96,
+            "end": 60.96,
+            "text": " Now every point can be connected with other points."
+        },
+        {
+            "start": 60.96,
+            "end": 65.28,
+            "text": " So each point has a certain distance."
+        },
+        {
+            "start": 65.28,
+            "end": 66.88,
+            "text": " So this distance is given in the question"
+        },
+        {
+            "start": 66.88,
+            "end": 68.24000000000001,
+            "text": " for calculating the distance."
+        },
+        {
+            "start": 68.24000000000001,
+            "end": 70.92,
+            "text": " This distance is in terms of man-hatten distance."
+        },
+        {
+            "start": 70.92,
+            "end": 72.68,
+            "text": " Generally if we learn machine learning"
+        },
+        {
+            "start": 72.68,
+            "end": 74.52000000000001,
+            "text": " or we talk about the distance of the math,"
+        },
+        {
+            "start": 74.52000000000001,
+            "end": 75.6,
+            "text": " we have two different points."
+        },
+        {
+            "start": 75.6,
+            "end": 79.0,
+            "text": " So we have two different points in the distance."
+        },
+        {
+            "start": 79.0,
+            "end": 81.48,
+            "text": " First is we have a Euclidean distance"
+        },
+        {
+            "start": 81.48,
+            "end": 84.24000000000001,
+            "text": " and second is we have a man-hatten distance."
+        },
+        {
+            "start": 84.24000000000001,
+            "end": 86.8,
+            "text": " So in the question of the distance we have to calculate"
+        },
+        {
+            "start": 86.8,
+            "end": 88.96,
+            "text": " the distance of man-hatten distance."
+        },
+        {
+            "start": 88.96,
+            "end": 90.64,
+            "text": " But this is something additional."
+        },
+        {
+            "start": 90.64,
+            "end": 93.36,
+            "text": " Now let's calculate the distance of man-hatten distance."
+        },
+        {
+            "start": 93.36,
+            "end": 97.0,
+            "text": " Let's suppose we have point 1, x1, y1."
+        },
+        {
+            "start": 97.0,
+            "end": 100.24,
+            "text": " And we have point 2, x2, y2."
+        },
+        {
+            "start": 100.24,
+            "end": 102.12,
+            "text": " So the value of man-hatten distance is"
+        },
+        {
+            "start": 102.12,
+            "end": 105.24,
+            "text": " that is mod of x1 minus x2"
+        },
+        {
+            "start": 105.24,
+            "end": 107.56,
+            "text": " plus y1 minus y2."
+        },
+        {
+            "start": 107.56,
+            "end": 110.36,
+            "text": " The meaning of mod is we talk about absolute values."
+        },
+        {
+            "start": 110.36,
+            "end": 114.44,
+            "text": " So let's suppose if we have to calculate the distance between these two points."
+        },
+        {
+            "start": 114.44,
+            "end": 117.36,
+            "text": " So this point is p1, which is 2,2."
+        },
+        {
+            "start": 117.36,
+            "end": 120.52,
+            "text": " This point is p2, which is 3,10."
+        },
+        {
+            "start": 120.52,
+            "end": 122.56,
+            "text": " So here we have 3,10."
+        },
+        {
+            "start": 122.56,
+            "end": 124.52,
+            "text": " Here we have 2,2."
+        },
+        {
+            "start": 124.52,
+            "end": 128.32,
+            "text": " So between these two points, the distance will be 2 minus 3,"
+        },
+        {
+            "start": 128.32,
+            "end": 133.0,
+            "text": " plus 2 minus 10, which is equal to 9."
+        },
+        {
+            "start": 133.0,
+            "end": 135.0,
+            "text": " So these two points, which are between these points,"
+        },
+        {
+            "start": 135.0,
+            "end": 136.52,
+            "text": " that is equal to 9."
+        },
+        {
+            "start": 136.52,
+            "end": 140.92,
+            "text": " So in this way we can calculate each set of points between these points."
+        },
+        {
+            "start": 140.92,
+            "end": 147.39999999999998,
+            "text": " So you can calculate all the points of p0, p1, p1, all the points of all points."
+        },
+        {
+            "start": 147.39999999999998,
+            "end": 149.6,
+            "text": " And this is a calculation that I have already done."
+        },
+        {
+            "start": 149.6,
+            "end": 152.92,
+            "text": " I mean all the points that are between these points,"
+        },
+        {
+            "start": 152.92,
+            "end": 154.95999999999998,
+            "text": " are already calculating the distance between these points."
+        },
+        {
+            "start": 154.95999999999998,
+            "end": 156.67999999999998,
+            "text": " So you don't need to re-calculate it again."
+        },
+        {
+            "start": 156.67999999999998,
+            "end": 159.6,
+            "text": " We will refer to this table as a little bit of a misunderstanding."
+        },
+        {
+            "start": 159.6,
+            "end": 162.95999999999998,
+            "text": " Now we know that the question is in the question of the points between these points,"
+        },
+        {
+            "start": 162.95999999999998,
+            "end": 165.44,
+            "text": " the way we calculate the distance between these points is the way to calculate."
+        },
+        {
+            "start": 165.44,
+            "end": 168.56,
+            "text": " Now in the question, we have to return the minimum cost"
+        },
+        {
+            "start": 168.56,
+            "end": 171.08,
+            "text": " to make all the points connected."
+        },
+        {
+            "start": 171.08,
+            "end": 174.48,
+            "text": " I mean, all the points connected with each other,"
+        },
+        {
+            "start": 174.48,
+            "end": 176.84,
+            "text": " we have to return the minimum cost."
+        },
+        {
+            "start": 176.84,
+            "end": 182.04,
+            "text": " And the distance between these points is basically the cost of connecting those two points."
+        },
+        {
+            "start": 182.04,
+            "end": 184.44,
+            "text": " So we want to connect all these points with the minimum distance,"
+        },
+        {
+            "start": 184.44,
+            "end": 187.84,
+            "text": " or with the minimum cost with the minimum cost."
+        },
+        {
+            "start": 187.84,
+            "end": 191.52,
+            "text": " Now we have to connect these points to exist in a very different way."
+        },
+        {
+            "start": 191.52,
+            "end": 196.44,
+            "text": " One way is that we connect all the points with one particular point,"
+        },
+        {
+            "start": 196.48,
+            "end": 199.2,
+            "text": " so one is the way to connect one possible."
+        },
+        {
+            "start": 199.2,
+            "end": 201.48,
+            "text": " The other is the way to connect the other possible."
+        },
+        {
+            "start": 201.48,
+            "end": 203.07999999999998,
+            "text": " We have taken some connections in this way."
+        },
+        {
+            "start": 203.07999999999998,
+            "end": 206.4,
+            "text": " We connect these two points, then we connect these two points,"
+        },
+        {
+            "start": 206.4,
+            "end": 209.44,
+            "text": " then we connect these two points, then we connect these two points."
+        },
+        {
+            "start": 209.44,
+            "end": 213.24,
+            "text": " Basically, all the possible ways we have to find out,"
+        },
+        {
+            "start": 213.24,
+            "end": 216.4,
+            "text": " which are the lines, the distances we have,"
+        },
+        {
+            "start": 216.4,
+            "end": 217.96,
+            "text": " the minimum cost of these points."
+        },
+        {
+            "start": 217.96,
+            "end": 222.04,
+            "text": " And for this particular example, the answer is actually this connection."
+        },
+        {
+            "start": 222.07999999999998,
+            "end": 226.56,
+            "text": " Here, in this connection, our cost of this connection is 9,"
+        },
+        {
+            "start": 226.56,
+            "end": 229.72,
+            "text": " this connection cost is 3, this connection cost is 4,"
+        },
+        {
+            "start": 229.72,
+            "end": 231.64,
+            "text": " and this connection cost is 4."
+        },
+        {
+            "start": 231.64,
+            "end": 234.56,
+            "text": " So our minimum cost is for this particular example,"
+        },
+        {
+            "start": 234.56,
+            "end": 236.04,
+            "text": " that is going to be 20,"
+        },
+        {
+            "start": 236.04,
+            "end": 238.04,
+            "text": " that means, all these connections are in the same way."
+        },
+        {
+            "start": 238.04,
+            "end": 240.76,
+            "text": " Now, how will we get the minimum cost?"
+        },
+        {
+            "start": 240.76,
+            "end": 242.95999999999998,
+            "text": " Basically, if we look at this problem carefully,"
+        },
+        {
+            "start": 242.95999999999998,
+            "end": 244.28,
+            "text": " then we have the problem,"
+        },
+        {
+            "start": 244.28,
+            "end": 246.95999999999998,
+            "text": " we have the point in the problem,"
+        },
+        {
+            "start": 246.95999999999998,
+            "end": 249.88,
+            "text": " can I say that we have the point,"
+        },
+        {
+            "start": 249.88,
+            "end": 251.56,
+            "text": " and every single point,"
+        },
+        {
+            "start": 251.56,
+            "end": 255.76,
+            "text": " we can make possible connections with the n-1 points."
+        },
+        {
+            "start": 255.76,
+            "end": 257.48,
+            "text": " So if this point is zero,"
+        },
+        {
+            "start": 257.48,
+            "end": 261.24,
+            "text": " then we can connect with each possible point."
+        },
+        {
+            "start": 261.24,
+            "end": 262.96,
+            "text": " So this is the same situation,"
+        },
+        {
+            "start": 262.96,
+            "end": 264.92,
+            "text": " which exists in a graph."
+        },
+        {
+            "start": 264.92,
+            "end": 268.28,
+            "text": " If we have n vertices in the graph,"
+        },
+        {
+            "start": 268.28,
+            "end": 270.68,
+            "text": " then every vertex in the n-1,"
+        },
+        {
+            "start": 270.68,
+            "end": 274.15999999999997,
+            "text": " we can make the connection with the n-1 vertices,"
+        },
+        {
+            "start": 274.15999999999997,
+            "end": 276.0,
+            "text": " and what are the connections we call them?"
+        },
+        {
+            "start": 276.0,
+            "end": 278.04,
+            "text": " We call them as our edges."
+        },
+        {
+            "start": 278.04,
+            "end": 279.84000000000003,
+            "text": " And in every single edge,"
+        },
+        {
+            "start": 279.84000000000003,
+            "end": 281.68,
+            "text": " we have associated the value of its weight,"
+        },
+        {
+            "start": 281.68,
+            "end": 283.52000000000004,
+            "text": " its cost associated with it,"
+        },
+        {
+            "start": 283.52000000000004,
+            "end": 285.20000000000005,
+            "text": " and that is the same situation"
+        },
+        {
+            "start": 285.20000000000005,
+            "end": 287.04,
+            "text": " that we have in the question."
+        },
+        {
+            "start": 287.04,
+            "end": 289.24,
+            "text": " So this is basically a graph problem"
+        },
+        {
+            "start": 289.24,
+            "end": 290.28000000000003,
+            "text": " that we have to solve."
+        },
+        {
+            "start": 290.28000000000003,
+            "end": 293.16,
+            "text": " We have n vertices given in the form of points,"
+        },
+        {
+            "start": 293.16,
+            "end": 296.24,
+            "text": " each vertex can be connected with each other,"
+        },
+        {
+            "start": 296.24,
+            "end": 297.8,
+            "text": " which is going to be the distance,"
+        },
+        {
+            "start": 297.8,
+            "end": 299.12,
+            "text": " and the distance value is,"
+        },
+        {
+            "start": 299.12,
+            "end": 301.8,
+            "text": " that is the cost of that particular edge."
+        },
+        {
+            "start": 301.8,
+            "end": 303.96000000000004,
+            "text": " Now, we have to figure out the problem,"
+        },
+        {
+            "start": 303.96000000000004,
+            "end": 306.08000000000004,
+            "text": " minimum cost to connect all points."
+        },
+        {
+            "start": 306.08,
+            "end": 311.08,
+            "text": " To calculate all the points in the graph,"
+        },
+        {
+            "start": 311.08,
+            "end": 316.03999999999996,
+            "text": " we compute our minimum spanning tree"
+        },
+        {
+            "start": 316.03999999999996,
+            "end": 317.28,
+            "text": " in any graph."
+        },
+        {
+            "start": 317.28,
+            "end": 318.91999999999996,
+            "text": " So this is our MST."
+        },
+        {
+            "start": 318.91999999999996,
+            "end": 321.03999999999996,
+            "text": " If we find out the MST cost,"
+        },
+        {
+            "start": 321.03999999999996,
+            "end": 322.68,
+            "text": " then we will find out the minimum cost,"
+        },
+        {
+            "start": 322.68,
+            "end": 324.79999999999995,
+            "text": " because the MST cost is the minimum cost."
+        },
+        {
+            "start": 324.79999999999995,
+            "end": 328.44,
+            "text": " Now, the concept of the spanning tree is already done."
+        },
+        {
+            "start": 328.44,
+            "end": 331.08,
+            "text": " In the graph, we have two popular algorithms"
+        },
+        {
+            "start": 331.08,
+            "end": 333.2,
+            "text": " to find out the minimum spanning tree."
+        },
+        {
+            "start": 333.2,
+            "end": 335.64,
+            "text": " First is called Prims algorithm,"
+        },
+        {
+            "start": 335.64,
+            "end": 338.4,
+            "text": " and second is called Cruscles algorithm."
+        },
+        {
+            "start": 338.4,
+            "end": 341.4,
+            "text": " We have done both the end-epth lectures,"
+        },
+        {
+            "start": 341.4,
+            "end": 344.52,
+            "text": " and I hope we have covered both the algorithms."
+        },
+        {
+            "start": 344.52,
+            "end": 346.24,
+            "text": " We can solve both the questions using anyone"
+        },
+        {
+            "start": 346.24,
+            "end": 348.28,
+            "text": " and solve the problem in this particular way."
+        },
+        {
+            "start": 348.28,
+            "end": 350.44,
+            "text": " So, when we discussed the lecture about the cross-cals,"
+        },
+        {
+            "start": 350.44,
+            "end": 353.47999999999996,
+            "text": " then we discussed the small difference between these points,"
+        },
+        {
+            "start": 353.47999999999996,
+            "end": 355.76,
+            "text": " even though we solve the problems of MST,"
+        },
+        {
+            "start": 355.76,
+            "end": 356.76,
+            "text": " we solve them both."
+        },
+        {
+            "start": 356.76,
+            "end": 359.44,
+            "text": " But for dense graphs, we prefer the generally prims,"
+        },
+        {
+            "start": 359.44,
+            "end": 362.08,
+            "text": " and for the past graphs, we prefer the cross-cals."
+        },
+        {
+            "start": 362.08,
+            "end": 363.76,
+            "text": " Now, the graph we have given,"
+        },
+        {
+            "start": 363.76,
+            "end": 364.76,
+            "text": " this is a dense graph."
+        },
+        {
+            "start": 364.76,
+            "end": 368.4,
+            "text": " Why dense? Because each possible edge exists."
+        },
+        {
+            "start": 368.4,
+            "end": 369.8,
+            "text": " If we talk about one point,"
+        },
+        {
+            "start": 369.8,
+            "end": 372.84,
+            "text": " then each point is connected to the n-1 point,"
+        },
+        {
+            "start": 372.84,
+            "end": 375.4,
+            "text": " because of which there are a lot of possible edges"
+        },
+        {
+            "start": 375.4,
+            "end": 377.0,
+            "text": " that can exist in the graph."
+        },
+        {
+            "start": 377.0,
+            "end": 379.32,
+            "text": " So, it will be better to solve this problem"
+        },
+        {
+            "start": 379.32,
+            "end": 381.03999999999996,
+            "text": " for the prims algorithm to be used."
+        },
+        {
+            "start": 381.03999999999996,
+            "end": 383.4,
+            "text": " So, the logic of the prims algorithm is already discussed."
+        },
+        {
+            "start": 383.4,
+            "end": 384.8,
+            "text": " How do we work with the prims algorithm?"
+        },
+        {
+            "start": 384.8,
+            "end": 388.76,
+            "text": " The prims algorithm has a priority queue in which we initialize."
+        },
+        {
+            "start": 388.76,
+            "end": 390.52,
+            "text": " And in this priority queue,"
+        },
+        {
+            "start": 390.52,
+            "end": 392.36,
+            "text": " we store our pairs,"
+        },
+        {
+            "start": 392.36,
+            "end": 396.6,
+            "text": " which we have a weight and a node."
+        },
+        {
+            "start": 396.6,
+            "end": 399.16,
+            "text": " Basically, if we have any edge,"
+        },
+        {
+            "start": 399.16,
+            "end": 401.0,
+            "text": " then which node is it going to be?"
+        },
+        {
+            "start": 401.0,
+            "end": 402.6,
+            "text": " And what is the value of the edge?"
+        },
+        {
+            "start": 402.6,
+            "end": 405.64,
+            "text": " We store these two information in our priority queue,"
+        },
+        {
+            "start": 405.64,
+            "end": 409.68,
+            "text": " and this priority queue is going to be a min heap."
+        },
+        {
+            "start": 409.68,
+            "end": 413.6,
+            "text": " That means, we will always return the minimum weight."
+        },
+        {
+            "start": 413.6,
+            "end": 416.56,
+            "text": " In the MST, we find the minimum spanning tree."
+        },
+        {
+            "start": 416.56,
+            "end": 419.68,
+            "text": " Spanning tree is basically a collection of all of the vertices."
+        },
+        {
+            "start": 419.68,
+            "end": 421.40000000000003,
+            "text": " So, where all the vertices are connected,"
+        },
+        {
+            "start": 421.44,
+            "end": 422.84,
+            "text": " we store the spanning tree."
+        },
+        {
+            "start": 422.84,
+            "end": 424.84,
+            "text": " And, which is also the minimum spanning tree,"
+        },
+        {
+            "start": 424.84,
+            "end": 426.96,
+            "text": " we store the minimum cost of the minimum spanning tree."
+        },
+        {
+            "start": 426.96,
+            "end": 429.12,
+            "text": " So, here we have to find the minimum cost."
+        },
+        {
+            "start": 429.12,
+            "end": 430.96,
+            "text": " So, every time we have the minimum cost,"
+        },
+        {
+            "start": 430.96,
+            "end": 432.12,
+            "text": " the minimum weight of the minimum,"
+        },
+        {
+            "start": 432.12,
+            "end": 434.44,
+            "text": " that is why we will use min heap priority."
+        },
+        {
+            "start": 434.44,
+            "end": 436.2,
+            "text": " So, the prims algorithm's core logic"
+        },
+        {
+            "start": 436.2,
+            "end": 438.2,
+            "text": " has already discussed the already lectures."
+        },
+        {
+            "start": 438.2,
+            "end": 440.35999999999996,
+            "text": " So, I hope that the lectures are looking at us."
+        },
+        {
+            "start": 440.35999999999996,
+            "end": 442.88,
+            "text": " Here, we will discuss the implementation of the implementation,"
+        },
+        {
+            "start": 442.88,
+            "end": 446.23999999999995,
+            "text": " and we will discuss the dry run process for this particular problem."
+        },
+        {
+            "start": 446.23999999999995,
+            "end": 448.64,
+            "text": " So, the prims algorithm's first of all,"
+        },
+        {
+            "start": 448.68,
+            "end": 452.84,
+            "text": " we create a visited or a MST set,"
+        },
+        {
+            "start": 452.84,
+            "end": 454.47999999999996,
+            "text": " which is basically a Boolean area."
+        },
+        {
+            "start": 454.47999999999996,
+            "end": 457.0,
+            "text": " If we have five points here,"
+        },
+        {
+            "start": 457.0,
+            "end": 460.8,
+            "text": " this is 0, this is 1, this is 2, this is 3 and this is 4."
+        },
+        {
+            "start": 460.8,
+            "end": 464.88,
+            "text": " So, for all the five points,"
+        },
+        {
+            "start": 464.88,
+            "end": 468.03999999999996,
+            "text": " initially, we will store a false value"
+        },
+        {
+            "start": 468.03999999999996,
+            "end": 471.32,
+            "text": " that we have not included the point in the MST yet."
+        },
+        {
+            "start": 471.32,
+            "end": 473.28,
+            "text": " Along with that, we will take another variable,"
+        },
+        {
+            "start": 473.28,
+            "end": 475.84,
+            "text": " which we are going to call MST cost."
+        },
+        {
+            "start": 475.84,
+            "end": 478.56,
+            "text": " So, we will initialize the MST cost with value 0."
+        },
+        {
+            "start": 478.6,
+            "end": 480.88,
+            "text": " This is the MST cost of our final answer,"
+        },
+        {
+            "start": 480.88,
+            "end": 483.96,
+            "text": " which basically will be our minimum cost to connect all the points."
+        },
+        {
+            "start": 483.96,
+            "end": 486.48,
+            "text": " So, let us start with random points."
+        },
+        {
+            "start": 486.48,
+            "end": 488.52,
+            "text": " Let us suppose we have started with 0, 0."
+        },
+        {
+            "start": 488.52,
+            "end": 491.64,
+            "text": " So, this is our vertex, 0, which we have started with."
+        },
+        {
+            "start": 491.64,
+            "end": 494.08,
+            "text": " So, for this 0 and 0."
+        },
+        {
+            "start": 494.08,
+            "end": 495.92,
+            "text": " Because, the cost of reaching 0 is 0,"
+        },
+        {
+            "start": 495.92,
+            "end": 497.88,
+            "text": " the cost of reaching 0 is 0."
+        },
+        {
+            "start": 497.88,
+            "end": 500.0,
+            "text": " So, we have added priority because we have added priority."
+        },
+        {
+            "start": 500.0,
+            "end": 503.44,
+            "text": " And after that, we start popping the elements from priority."
+        },
+        {
+            "start": 503.44,
+            "end": 504.68,
+            "text": " So, we will pop the 0,"
+        },
+        {
+            "start": 504.68,
+            "end": 506.72,
+            "text": " and if 0 is not already visited,"
+        },
+        {
+            "start": 506.72,
+            "end": 511.28000000000003,
+            "text": " what we do is, we mark the first step of the primsel Gordon."
+        },
+        {
+            "start": 511.28000000000003,
+            "end": 513.84,
+            "text": " Then, we will increase the cost of reaching 0."
+        },
+        {
+            "start": 513.84,
+            "end": 515.6800000000001,
+            "text": " Which is our weight rise particular age."
+        },
+        {
+            "start": 515.6800000000001,
+            "end": 517.48,
+            "text": " We will include the MST cost in it,"
+        },
+        {
+            "start": 517.48,
+            "end": 519.32,
+            "text": " because we will include the cost of reaching 0."
+        },
+        {
+            "start": 519.32,
+            "end": 521.24,
+            "text": " So, we have to include something here."
+        },
+        {
+            "start": 521.24,
+            "end": 522.28,
+            "text": " We will include 0."
+        },
+        {
+            "start": 522.28,
+            "end": 524.9200000000001,
+            "text": " And we will also add all the unvisited neighbours,"
+        },
+        {
+            "start": 524.9200000000001,
+            "end": 525.76,
+            "text": " the ages that are the ages,"
+        },
+        {
+            "start": 525.76,
+            "end": 527.6800000000001,
+            "text": " which we will add here."
+        },
+        {
+            "start": 527.6800000000001,
+            "end": 529.48,
+            "text": " Now, which neighbours are the number of the 0?"
+        },
+        {
+            "start": 529.48,
+            "end": 530.76,
+            "text": " P0.0."
+        },
+        {
+            "start": 530.76,
+            "end": 532.88,
+            "text": " All the other points are connected with the 0."
+        },
+        {
+            "start": 532.88,
+            "end": 535.84,
+            "text": " Now, the connection with 0 has already been visited."
+        },
+        {
+            "start": 535.88,
+            "end": 537.76,
+            "text": " The other points are unvisited,"
+        },
+        {
+            "start": 537.76,
+            "end": 540.2800000000001,
+            "text": " these four points are now unvisited."
+        },
+        {
+            "start": 540.2800000000001,
+            "end": 542.84,
+            "text": " So, the number of the 1, 2, 3, 4"
+        },
+        {
+            "start": 542.84,
+            "end": 544.72,
+            "text": " are unvisited neighbours."
+        },
+        {
+            "start": 544.72,
+            "end": 548.4,
+            "text": " So, we will store these 4 ages in our priority."
+        },
+        {
+            "start": 548.4,
+            "end": 550.0400000000001,
+            "text": " This is to store this age."
+        },
+        {
+            "start": 550.0400000000001,
+            "end": 554.0400000000001,
+            "text": " Basically, we will reach 1 to the cost of reaching 4."
+        },
+        {
+            "start": 554.0400000000001,
+            "end": 555.88,
+            "text": " So, we will add priority because"
+        },
+        {
+            "start": 555.88,
+            "end": 558.52,
+            "text": " we will reach 1 to the cost of reaching 4."
+        },
+        {
+            "start": 558.52,
+            "end": 563.24,
+            "text": " Similarly, we will reach 13 to the cost of reaching 0.2."
+        },
+        {
+            "start": 563.28,
+            "end": 567.52,
+            "text": " 7 cost with which we will reach 3."
+        },
+        {
+            "start": 567.52,
+            "end": 571.28,
+            "text": " And 7 cost with which we will reach 4."
+        },
+        {
+            "start": 571.28,
+            "end": 573.24,
+            "text": " Because this is a priority queue internally,"
+        },
+        {
+            "start": 573.24,
+            "end": 574.6800000000001,
+            "text": " our elements will be sorted."
+        },
+        {
+            "start": 574.6800000000001,
+            "end": 577.96,
+            "text": " Because of which the minimum cost will be the most."
+        },
+        {
+            "start": 577.96,
+            "end": 579.6,
+            "text": " So, minimum cost is already 4.1."
+        },
+        {
+            "start": 579.6,
+            "end": 581.16,
+            "text": " We will come to the next level."
+        },
+        {
+            "start": 581.16,
+            "end": 582.72,
+            "text": " Then we will have 7 to 3."
+        },
+        {
+            "start": 582.72,
+            "end": 584.6800000000001,
+            "text": " And then we have 7 to 4."
+        },
+        {
+            "start": 584.6800000000001,
+            "end": 587.92,
+            "text": " So, this is how we will sorted the priority queue internally."
+        },
+        {
+            "start": 587.92,
+            "end": 590.16,
+            "text": " After that, as we have completed all the neighbours."
+        },
+        {
+            "start": 590.16,
+            "end": 591.6800000000001,
+            "text": " We will pop the next element."
+        },
+        {
+            "start": 591.7199999999999,
+            "end": 593.28,
+            "text": " What is the next element?"
+        },
+        {
+            "start": 593.28,
+            "end": 594.4399999999999,
+            "text": " One pop."
+        },
+        {
+            "start": 594.4399999999999,
+            "end": 597.2399999999999,
+            "text": " So, what we have done is"
+        },
+        {
+            "start": 597.2399999999999,
+            "end": 598.2399999999999,
+            "text": " which age was this?"
+        },
+        {
+            "start": 598.2399999999999,
+            "end": 599.8399999999999,
+            "text": " This was 0 and 1."
+        },
+        {
+            "start": 599.8399999999999,
+            "end": 601.64,
+            "text": " Which was 4 connected through."
+        },
+        {
+            "start": 601.64,
+            "end": 603.2399999999999,
+            "text": " Which age was this?"
+        },
+        {
+            "start": 603.2399999999999,
+            "end": 607.64,
+            "text": " 0 to 1.1 to the cost of reaching 4."
+        },
+        {
+            "start": 607.64,
+            "end": 609.2399999999999,
+            "text": " So, we have popped this age."
+        },
+        {
+            "start": 609.2399999999999,
+            "end": 611.4799999999999,
+            "text": " And because 1 was not already visited."
+        },
+        {
+            "start": 611.4799999999999,
+            "end": 613.4799999999999,
+            "text": " So, we have included it in the MST."
+        },
+        {
+            "start": 613.4799999999999,
+            "end": 616.12,
+            "text": " It means we will add the cost to it."
+        },
+        {
+            "start": 616.12,
+            "end": 620.24,
+            "text": " And with that, our 1 is the true."
+        },
+        {
+            "start": 620.24,
+            "end": 624.04,
+            "text": " So that we can count the age as the number of the numbers."
+        },
+        {
+            "start": 624.04,
+            "end": 627.44,
+            "text": " After that, we will process all the neighbours."
+        },
+        {
+            "start": 627.44,
+            "end": 629.04,
+            "text": " So, we will talk about all the neighbours."
+        },
+        {
+            "start": 629.04,
+            "end": 632.08,
+            "text": " So, we will always process the unvisited neighbours."
+        },
+        {
+            "start": 632.08,
+            "end": 633.88,
+            "text": " So, for one, we have already been visited."
+        },
+        {
+            "start": 633.88,
+            "end": 635.08,
+            "text": " One has already been visited."
+        },
+        {
+            "start": 635.08,
+            "end": 636.96,
+            "text": " And for the rest, these 3 neighbours are the children."
+        },
+        {
+            "start": 636.96,
+            "end": 638.04,
+            "text": " Which are 2, 3 and 4."
+        },
+        {
+            "start": 638.04,
+            "end": 641.96,
+            "text": " That means, for these 3 neighbours, we will store their information."
+        },
+        {
+            "start": 641.96,
+            "end": 643.92,
+            "text": " First, this neighbour."
+        },
+        {
+            "start": 643.92,
+            "end": 648.4,
+            "text": " Which is 0.2 with a cost of 9."
+        },
+        {
+            "start": 648.4,
+            "end": 650.0799999999999,
+            "text": " Second neighbour is this neighbour."
+        },
+        {
+            "start": 650.0799999999999,
+            "end": 652.56,
+            "text": " Which is 0.3 with a cost of 3."
+        },
+        {
+            "start": 652.56,
+            "end": 654.6,
+            "text": " So, 3.3 will come to us."
+        },
+        {
+            "start": 654.6,
+            "end": 655.8,
+            "text": " And fourth is this point."
+        },
+        {
+            "start": 655.8,
+            "end": 658.0,
+            "text": " Which is 0.4 with a cost of 7."
+        },
+        {
+            "start": 658.0,
+            "end": 660.4399999999999,
+            "text": " So, we always add the cost to the first one."
+        },
+        {
+            "start": 660.4399999999999,
+            "end": 663.28,
+            "text": " Because once again, this priority is internally"
+        },
+        {
+            "start": 663.28,
+            "end": 664.48,
+            "text": " which will add the elements."
+        },
+        {
+            "start": 664.48,
+            "end": 667.88,
+            "text": " The smallest one will come to us."
+        },
+        {
+            "start": 667.88,
+            "end": 671.9599999999999,
+            "text": " And then, we will get sorting."
+        },
+        {
+            "start": 671.9599999999999,
+            "end": 674.48,
+            "text": " So, in some ways, we can assume our elements."
+        },
+        {
+            "start": 674.48,
+            "end": 675.96,
+            "text": " So, we will have 3.3."
+        },
+        {
+            "start": 675.96,
+            "end": 678.04,
+            "text": " And the sorting is the most important."
+        },
+        {
+            "start": 678.04,
+            "end": 680.9599999999999,
+            "text": " So, we will have 3.3 which we will pop next."
+        },
+        {
+            "start": 680.9599999999999,
+            "end": 681.92,
+            "text": " Let's see 3."
+        },
+        {
+            "start": 681.92,
+            "end": 682.8,
+            "text": " Is it un-visited?"
+        },
+        {
+            "start": 682.8,
+            "end": 684.24,
+            "text": " Yes, 3 is un-visited."
+        },
+        {
+            "start": 684.24,
+            "end": 686.04,
+            "text": " So, we will mark this as visited."
+        },
+        {
+            "start": 686.04,
+            "end": 688.0799999999999,
+            "text": " We will mark 3 as visited."
+        },
+        {
+            "start": 688.0799999999999,
+            "end": 690.3199999999999,
+            "text": " And the 3 of which is the edge, we will include."
+        },
+        {
+            "start": 690.3199999999999,
+            "end": 692.68,
+            "text": " The 3 of which is the edge, we have also included the edge."
+        },
+        {
+            "start": 692.68,
+            "end": 693.68,
+            "text": " We included the edge here."
+        },
+        {
+            "start": 693.68,
+            "end": 694.5999999999999,
+            "text": " For one."
+        },
+        {
+            "start": 694.5999999999999,
+            "end": 697.56,
+            "text": " So, with one, we will add 3-kick connections."
+        },
+        {
+            "start": 697.56,
+            "end": 699.1999999999999,
+            "text": " So, this will come to us as a cost of 3."
+        },
+        {
+            "start": 699.1999999999999,
+            "end": 702.24,
+            "text": " And with that, we will add the MST cost of 3."
+        },
+        {
+            "start": 702.24,
+            "end": 703.4399999999999,
+            "text": " Now, the next thing we will do is,"
+        },
+        {
+            "start": 703.4399999999999,
+            "end": 705.8,
+            "text": " that is to process all the neighbours of 3."
+        },
+        {
+            "start": 705.8,
+            "end": 707.48,
+            "text": " All the un-visited neighbours."
+        },
+        {
+            "start": 707.52,
+            "end": 712.08,
+            "text": " For 3, we have 1-visited, 3-visited, 2 neighbours are left."
+        },
+        {
+            "start": 712.08,
+            "end": 713.8000000000001,
+            "text": " 2 and 4."
+        },
+        {
+            "start": 713.8000000000001,
+            "end": 716.96,
+            "text": " So, we will add 2 to the cost of 10."
+        },
+        {
+            "start": 716.96,
+            "end": 720.88,
+            "text": " Here we will add 2 to the cost of 10."
+        },
+        {
+            "start": 720.88,
+            "end": 722.96,
+            "text": " And 4 to the cost of 10."
+        },
+        {
+            "start": 722.96,
+            "end": 725.6,
+            "text": " Not this, but this and this."
+        },
+        {
+            "start": 725.6,
+            "end": 728.12,
+            "text": " And 4 to the cost of 4."
+        },
+        {
+            "start": 728.12,
+            "end": 731.4,
+            "text": " So, we will have 4 and 4 here."
+        },
+        {
+            "start": 731.4,
+            "end": 733.12,
+            "text": " So, we will pop this."
+        },
+        {
+            "start": 733.12,
+            "end": 734.88,
+            "text": " The priority is to sort out the sorting."
+        },
+        {
+            "start": 734.88,
+            "end": 737.64,
+            "text": " So, this 4.4 will come to us as a cost."
+        },
+        {
+            "start": 737.64,
+            "end": 742.76,
+            "text": " Then, we are going to have 10.2 and 13.2."
+        },
+        {
+            "start": 742.76,
+            "end": 744.28,
+            "text": " So, the next thing we will pop up is,"
+        },
+        {
+            "start": 744.28,
+            "end": 745.92,
+            "text": " that is going to be this 4."
+        },
+        {
+            "start": 745.92,
+            "end": 748.88,
+            "text": " If we pop up the 4, we will check that 4 is already visited."
+        },
+        {
+            "start": 748.88,
+            "end": 751.88,
+            "text": " If we don't have a visited, we will visit the 1st time in the Gordam."
+        },
+        {
+            "start": 751.88,
+            "end": 753.4399999999999,
+            "text": " We will have 2 here."
+        },
+        {
+            "start": 753.4399999999999,
+            "end": 754.76,
+            "text": " We will include the cost."
+        },
+        {
+            "start": 754.76,
+            "end": 756.88,
+            "text": " Plus, the edge here is 4.4."
+        },
+        {
+            "start": 756.88,
+            "end": 757.88,
+            "text": " Where was the 4?"
+        },
+        {
+            "start": 757.88,
+            "end": 759.04,
+            "text": " The 4.4 was the edge."
+        },
+        {
+            "start": 759.04,
+            "end": 760.52,
+            "text": " The edge was 3."
+        },
+        {
+            "start": 760.52,
+            "end": 762.96,
+            "text": " So, the connection of 3 is with 4."
+        },
+        {
+            "start": 762.96,
+            "end": 764.96,
+            "text": " We will include it with the cost of 4."
+        },
+        {
+            "start": 764.96,
+            "end": 768.6800000000001,
+            "text": " So, we will process all the neighbors of 4."
+        },
+        {
+            "start": 768.6800000000001,
+            "end": 770.6800000000001,
+            "text": " So, which of the 4 is the unvisited neighbors?"
+        },
+        {
+            "start": 770.6800000000001,
+            "end": 773.2,
+            "text": " This is the one that is visited for 4."
+        },
+        {
+            "start": 773.2,
+            "end": 775.2,
+            "text": " 3 is already visited."
+        },
+        {
+            "start": 775.2,
+            "end": 776.2,
+            "text": " 4 is already visited."
+        },
+        {
+            "start": 776.2,
+            "end": 779.72,
+            "text": " So, the single neighbor is, which is 2 with the cost of 14."
+        },
+        {
+            "start": 779.72,
+            "end": 783.36,
+            "text": " So, 14 with 2, this is coming to us."
+        },
+        {
+            "start": 783.36,
+            "end": 785.96,
+            "text": " And, in this way, we have the priority queue."
+        },
+        {
+            "start": 785.96,
+            "end": 787.96,
+            "text": " All these elements are saved."
+        },
+        {
+            "start": 787.96,
+            "end": 790.64,
+            "text": " Now, in the priority queue, the next thing we will pop up is,"
+        },
+        {
+            "start": 790.64,
+            "end": 792.36,
+            "text": " that will be 3."
+        },
+        {
+            "start": 792.36,
+            "end": 796.1999999999999,
+            "text": " But, 3 because it has already been visited, so we don't have any action."
+        },
+        {
+            "start": 796.1999999999999,
+            "end": 797.1999999999999,
+            "text": " After that, we have 4."
+        },
+        {
+            "start": 797.1999999999999,
+            "end": 798.4399999999999,
+            "text": " 4 already visited."
+        },
+        {
+            "start": 798.4399999999999,
+            "end": 800.08,
+            "text": " We don't have any action for this."
+        },
+        {
+            "start": 800.08,
+            "end": 801.0,
+            "text": " Then, we have 4."
+        },
+        {
+            "start": 801.0,
+            "end": 802.12,
+            "text": " 4 already visited."
+        },
+        {
+            "start": 802.12,
+            "end": 803.36,
+            "text": " We don't have any action."
+        },
+        {
+            "start": 803.36,
+            "end": 805.0,
+            "text": " Then, we have 2."
+        },
+        {
+            "start": 805.0,
+            "end": 807.12,
+            "text": " So, finally, we will pop up the element."
+        },
+        {
+            "start": 807.12,
+            "end": 809.56,
+            "text": " That will be 2, which is not visited."
+        },
+        {
+            "start": 809.56,
+            "end": 812.68,
+            "text": " First of all, we will visit it and then,"
+        },
+        {
+            "start": 812.68,
+            "end": 815.08,
+            "text": " so, we have visited it and then,"
+        },
+        {
+            "start": 815.08,
+            "end": 817.36,
+            "text": " we will include 2 costs in the MST set."
+        },
+        {
+            "start": 817.36,
+            "end": 818.76,
+            "text": " The cost is equal to 9."
+        },
+        {
+            "start": 818.76,
+            "end": 820.92,
+            "text": " And, we have added 2 through which we had added through."
+        },
+        {
+            "start": 820.92,
+            "end": 822.4,
+            "text": " Means, which cost is 9?"
+        },
+        {
+            "start": 822.4,
+            "end": 824.0,
+            "text": " 9 costs is 1."
+        },
+        {
+            "start": 824.0,
+            "end": 826.28,
+            "text": " So, 1 or 2 is the connection."
+        },
+        {
+            "start": 826.28,
+            "end": 827.4399999999999,
+            "text": " That is with cost 9."
+        },
+        {
+            "start": 827.4399999999999,
+            "end": 829.4,
+            "text": " So, 1 or 2 is the connection of the connection."
+        },
+        {
+            "start": 829.4,
+            "end": 831.24,
+            "text": " The cost will be 9."
+        },
+        {
+            "start": 831.24,
+            "end": 834.2,
+            "text": " And, after that, we will process all the unvisited neighbors."
+        },
+        {
+            "start": 834.2,
+            "end": 836.4,
+            "text": " But, because all the elements are already visited."
+        },
+        {
+            "start": 836.4,
+            "end": 838.64,
+            "text": " So, 2 costs will not be unvisited."
+        },
+        {
+            "start": 838.64,
+            "end": 839.92,
+            "text": " After that, we will pop it."
+        },
+        {
+            "start": 839.92,
+            "end": 841.24,
+            "text": " We will pop it."
+        },
+        {
+            "start": 841.24,
+            "end": 842.72,
+            "text": " All of them are already visited."
+        },
+        {
+            "start": 842.72,
+            "end": 844.8,
+            "text": " Priority queue will finally be empty."
+        },
+        {
+            "start": 844.8,
+            "end": 847.08,
+            "text": " And, this will be our MST set."
+        },
+        {
+            "start": 847.08,
+            "end": 849.0,
+            "text": " And, for this particular problem,"
+        },
+        {
+            "start": 849.0,
+            "end": 850.72,
+            "text": " all of our connected points."
+        },
+        {
+            "start": 850.72,
+            "end": 852.64,
+            "text": " And, if the MST set is set,"
+        },
+        {
+            "start": 852.64,
+            "end": 853.6800000000001,
+            "text": " which is the minimum cost,"
+        },
+        {
+            "start": 853.6800000000001,
+            "end": 856.08,
+            "text": " this value is going to be equal to 20."
+        },
+        {
+            "start": 856.08,
+            "end": 858.44,
+            "text": " 8 plus 9 will be 17 to us."
+        },
+        {
+            "start": 858.44,
+            "end": 860.2,
+            "text": " Plus 3 equals 20."
+        },
+        {
+            "start": 860.2,
+            "end": 862.36,
+            "text": " So, in this way, we have the final answer."
+        },
+        {
+            "start": 862.36,
+            "end": 863.6800000000001,
+            "text": " For this particular example,"
+        },
+        {
+            "start": 863.6800000000001,
+            "end": 866.1600000000001,
+            "text": " that is going to be equal to 20."
+        },
+        {
+            "start": 866.1600000000001,
+            "end": 868.72,
+            "text": " Here, we have talked about the dry run of the Prinsel God."
+        },
+        {
+            "start": 868.72,
+            "end": 871.4000000000001,
+            "text": " Now, let's convert this entire logic into code."
+        },
+        {
+            "start": 871.4000000000001,
+            "end": 872.48,
+            "text": " And, to write this code,"
+        },
+        {
+            "start": 872.48,
+            "end": 875.48,
+            "text": " we have already written the Prinsel God run code in our last lectures."
+        },
+        {
+            "start": 875.48,
+            "end": 878.24,
+            "text": " Because, we have to modify the code"
+        },
+        {
+            "start": 878.24,
+            "end": 880.72,
+            "text": " to actually fit it to this particular problem."
+        },
+        {
+            "start": 880.72,
+            "end": 882.48,
+            "text": " So, let's write the code."
+        },
+        {
+            "start": 882.48,
+            "end": 886.08,
+            "text": " Code, this is the function that we have to complete."
+        },
+        {
+            "start": 886.08,
+            "end": 887.72,
+            "text": " Before completing this function,"
+        },
+        {
+            "start": 887.72,
+            "end": 889.84,
+            "text": " we will calculate the Manhattan distance."
+        },
+        {
+            "start": 889.84,
+            "end": 891.84,
+            "text": " So, we will create another function,"
+        },
+        {
+            "start": 891.84,
+            "end": 894.48,
+            "text": " which will simplify our code and the code."
+        },
+        {
+            "start": 894.48,
+            "end": 897.88,
+            "text": " So, we will calculate the Manhattan distance."
+        },
+        {
+            "start": 897.88,
+            "end": 898.9200000000001,
+            "text": " We will make a function,"
+        },
+        {
+            "start": 898.9200000000001,
+            "end": 901.2,
+            "text": " which we will pass all the points."
+        },
+        {
+            "start": 901.24,
+            "end": 905.9200000000001,
+            "text": " And, with this, we will calculate the distance between two points P1 and P2."
+        },
+        {
+            "start": 905.9200000000001,
+            "end": 910.2,
+            "text": " We will return the absolute value of points."
+        },
+        {
+            "start": 910.2,
+            "end": 912.48,
+            "text": " Where will the x value exist?"
+        },
+        {
+            "start": 912.48,
+            "end": 916.4000000000001,
+            "text": " P1, 0."
+        },
+        {
+            "start": 916.4000000000001,
+            "end": 918.4000000000001,
+            "text": " This is basically our x1."
+        },
+        {
+            "start": 918.4000000000001,
+            "end": 920.2800000000001,
+            "text": " We will minus this in this."
+        },
+        {
+            "start": 920.2800000000001,
+            "end": 921.12,
+            "text": " We will get x2."
+        },
+        {
+            "start": 921.12,
+            "end": 922.08,
+            "text": " Where will x2 come from?"
+        },
+        {
+            "start": 922.08,
+            "end": 924.6,
+            "text": " For point 2, x2 value."
+        },
+        {
+            "start": 924.6,
+            "end": 927.6,
+            "text": " x2 value will come from here."
+        },
+        {
+            "start": 928.2,
+            "end": 933.6,
+            "text": " Plus, we have to do the same thing for y1 and y2."
+        },
+        {
+            "start": 933.6,
+            "end": 938.08,
+            "text": " So, for y1, P1, 1 and P2, 1."
+        },
+        {
+            "start": 938.08,
+            "end": 942.6800000000001,
+            "text": " So, this is mod of x1 minus x2 plus mod of y1 minus y2."
+        },
+        {
+            "start": 942.6800000000001,
+            "end": 946.52,
+            "text": " This is our Manhattan distance, which will be calculated directly."
+        },
+        {
+            "start": 946.52,
+            "end": 948.4,
+            "text": " Now, we will go to our Prinsil Gordom code."
+        },
+        {
+            "start": 948.4,
+            "end": 951.36,
+            "text": " Prinsil Gordom code, first of all, we need a priority queue,"
+        },
+        {
+            "start": 951.36,
+            "end": 953.1600000000001,
+            "text": " which is going to be a main heap."
+        },
+        {
+            "start": 953.1600000000001,
+            "end": 955.88,
+            "text": " By default, C++ is the priority queue."
+        },
+        {
+            "start": 955.88,
+            "end": 956.72,
+            "text": " They are max heaps."
+        },
+        {
+            "start": 956.72,
+            "end": 959.52,
+            "text": " So, we have to pass a different comparator."
+        },
+        {
+            "start": 959.52,
+            "end": 963.6800000000001,
+            "text": " So, let's create a priority queue."
+        },
+        {
+            "start": 963.6800000000001,
+            "end": 968.88,
+            "text": " Just that we are going to store pair of integer and integer values."
+        },
+        {
+            "start": 968.88,
+            "end": 979.08,
+            "text": " So, for this, greater of or vector of pair of int and int value."
+        },
+        {
+            "start": 979.08,
+            "end": 981.72,
+            "text": " And, along with that, we have the comparator."
+        },
+        {
+            "start": 981.72,
+            "end": 986.6800000000001,
+            "text": " We have the pair of int comma int values."
+        },
+        {
+            "start": 987.3199999999999,
+            "end": 989.5999999999999,
+            "text": " And, let's call this PQ."
+        },
+        {
+            "start": 989.5999999999999,
+            "end": 991.3599999999999,
+            "text": " The priority queue has defined."
+        },
+        {
+            "start": 991.3599999999999,
+            "end": 995.52,
+            "text": " Along with that, let's also define our MST set."
+        },
+        {
+            "start": 995.52,
+            "end": 999.0,
+            "text": " So, this will be the vector of Boolean values."
+        },
+        {
+            "start": 1000.0,
+            "end": 1003.0,
+            "text": " Boolean MST set."
+        },
+        {
+            "start": 1003.0,
+            "end": 1004.88,
+            "text": " So, we will initialize the n values."
+        },
+        {
+            "start": 1004.88,
+            "end": 1006.4399999999999,
+            "text": " So, let's get our n value."
+        },
+        {
+            "start": 1006.4399999999999,
+            "end": 1009.16,
+            "text": " n is basically the total number of points that we have."
+        },
+        {
+            "start": 1009.16,
+            "end": 1012.9599999999999,
+            "text": " So, points dot size is the n value."
+        },
+        {
+            "start": 1012.9599999999999,
+            "end": 1016.28,
+            "text": " And, n comma false is going to initialize."
+        },
+        {
+            "start": 1016.28,
+            "end": 1018.4399999999999,
+            "text": " And, a is the answer."
+        },
+        {
+            "start": 1018.4399999999999,
+            "end": 1020.4399999999999,
+            "text": " Which is basically the MST cost."
+        },
+        {
+            "start": 1020.4399999999999,
+            "end": 1021.8,
+            "text": " Which is going to be the final answer."
+        },
+        {
+            "start": 1021.8,
+            "end": 1023.48,
+            "text": " Which is going to be the final answer."
+        },
+        {
+            "start": 1023.48,
+            "end": 1026.24,
+            "text": " As the minimum cost."
+        },
+        {
+            "start": 1028.68,
+            "end": 1032.68,
+            "text": " For the prim gel, we have to write a loop."
+        },
+        {
+            "start": 1032.68,
+            "end": 1033.76,
+            "text": " And, this loop will go up till the end."
+        },
+        {
+            "start": 1033.76,
+            "end": 1035.52,
+            "text": " Till the priority queue is in."
+        },
+        {
+            "start": 1035.52,
+            "end": 1038.6,
+            "text": " We have some valid elements."
+        },
+        {
+            "start": 1038.6,
+            "end": 1040.6,
+            "text": " And, initialize the priority queue."
+        },
+        {
+            "start": 1040.6,
+            "end": 1042.8799999999999,
+            "text": " Basically, priority queue is initially in."
+        },
+        {
+            "start": 1042.8799999999999,
+            "end": 1045.04,
+            "text": " We can push any element."
+        },
+        {
+            "start": 1045.04,
+            "end": 1046.6399999999999,
+            "text": " We can push any node."
+        },
+        {
+            "start": 1046.6399999999999,
+            "end": 1048.24,
+            "text": " With the cost of zero."
+        },
+        {
+            "start": 1048.24,
+            "end": 1052.6,
+            "text": " So, here in the priority queue, we basically add elements"
+        },
+        {
+            "start": 1052.6,
+            "end": 1055.48,
+            "text": " with weight and the node value."
+        },
+        {
+            "start": 1055.48,
+            "end": 1059.0,
+            "text": " So, let's get the point, which we have already pushed in."
+        },
+        {
+            "start": 1059.0,
+            "end": 1062.6,
+            "text": " The top is, we will extract our weight value."
+        },
+        {
+            "start": 1062.6,
+            "end": 1065.6,
+            "text": " Which is this point dot first value."
+        },
+        {
+            "start": 1065.6,
+            "end": 1068.36,
+            "text": " So, the first value in the pair is the weight value."
+        },
+        {
+            "start": 1068.36,
+            "end": 1071.12,
+            "text": " And, the actual node value is the second value."
+        },
+        {
+            "start": 1072.32,
+            "end": 1074.48,
+            "text": " First, we will check the node already."
+        },
+        {
+            "start": 1074.48,
+            "end": 1075.68,
+            "text": " We have not visited it."
+        },
+        {
+            "start": 1075.68,
+            "end": 1076.68,
+            "text": " If this is visited,"
+        },
+        {
+            "start": 1076.68,
+            "end": 1079.8,
+            "text": " means, if this is already a MST set,"
+        },
+        {
+            "start": 1079.8,
+            "end": 1083.4,
+            "text": " if this is part of the MST set."
+        },
+        {
+            "start": 1083.4,
+            "end": 1085.2,
+            "text": " So, MST set of node."
+        },
+        {
+            "start": 1085.2,
+            "end": 1086.56,
+            "text": " If this is true."
+        },
+        {
+            "start": 1086.56,
+            "end": 1087.64,
+            "text": " So, in this case, we have to do something."
+        },
+        {
+            "start": 1087.64,
+            "end": 1089.2,
+            "text": " In this case, we have to continue."
+        },
+        {
+            "start": 1089.2,
+            "end": 1092.2,
+            "text": " Because, we don't want to process a node again and again."
+        },
+        {
+            "start": 1092.2,
+            "end": 1094.96,
+            "text": " One node till the end, one edge, MST set,"
+        },
+        {
+            "start": 1094.96,
+            "end": 1096.84,
+            "text": " and one time, it includes."
+        },
+        {
+            "start": 1096.84,
+            "end": 1099.3600000000001,
+            "text": " If it is not there, what do we want to do in this case?"
+        },
+        {
+            "start": 1099.3600000000001,
+            "end": 1102.4,
+            "text": " We want to include it in the MST set."
+        },
+        {
+            "start": 1102.44,
+            "end": 1105.5600000000002,
+            "text": " So, we want to mark the MST set of node."
+        },
+        {
+            "start": 1105.5600000000002,
+            "end": 1110.16,
+            "text": " And, in this case, we want to include the cost in MST."
+        },
+        {
+            "start": 1110.16,
+            "end": 1112.48,
+            "text": " So, in the MST cost, we will include our weight value."
+        },
+        {
+            "start": 1112.48,
+            "end": 1114.5600000000002,
+            "text": " We will process all the neighbor values."
+        },
+        {
+            "start": 1114.5600000000002,
+            "end": 1116.3600000000001,
+            "text": " We will do all the un-visited neighbors."
+        },
+        {
+            "start": 1116.3600000000001,
+            "end": 1121.3200000000002,
+            "text": " So, for neighbors, I equal 0 to I less than N I plus plus."
+        },
+        {
+            "start": 1121.3200000000002,
+            "end": 1123.64,
+            "text": " If there is a neighbor, which is not visited."
+        },
+        {
+            "start": 1123.64,
+            "end": 1126.2,
+            "text": " Which is not part of the MST set."
+        },
+        {
+            "start": 1126.2,
+            "end": 1129.3200000000002,
+            "text": " So, MST set of I value, if it is false,"
+        },
+        {
+            "start": 1129.3200000000002,
+            "end": 1132.0,
+            "text": " in this case, we are going to add it in the priority queue."
+        },
+        {
+            "start": 1132.04,
+            "end": 1136.8,
+            "text": " So, in the priority queue, we will push our pair."
+        },
+        {
+            "start": 1136.8,
+            "end": 1137.8,
+            "text": " What is the pair?"
+        },
+        {
+            "start": 1137.8,
+            "end": 1140.28,
+            "text": " For the pair, we will need a distance."
+        },
+        {
+            "start": 1140.28,
+            "end": 1143.52,
+            "text": " Whatever point is the distance, we will need the distance value."
+        },
+        {
+            "start": 1143.52,
+            "end": 1146.52,
+            "text": " And, with that, our node value, which is going to be equal to I."
+        },
+        {
+            "start": 1146.52,
+            "end": 1147.72,
+            "text": " Where will this distance come from?"
+        },
+        {
+            "start": 1147.72,
+            "end": 1149.84,
+            "text": " This distance will come from Manhattan distance."
+        },
+        {
+            "start": 1149.84,
+            "end": 1153.24,
+            "text": " In Manhattan distance, we will pass our points."
+        },
+        {
+            "start": 1153.24,
+            "end": 1154.2,
+            "text": " Point 1, what will happen?"
+        },
+        {
+            "start": 1154.2,
+            "end": 1156.36,
+            "text": " Point 1 is basically this node."
+        },
+        {
+            "start": 1156.36,
+            "end": 1161.04,
+            "text": " So, from node, we will compute some I to the distance."
+        },
+        {
+            "start": 1161.08,
+            "end": 1163.72,
+            "text": " And, we will add that distance here."
+        },
+        {
+            "start": 1163.72,
+            "end": 1165.6,
+            "text": " Let's take it as int-dist."
+        },
+        {
+            "start": 1165.6,
+            "end": 1169.04,
+            "text": " In fact, the distance value, we can also name our edge weight."
+        },
+        {
+            "start": 1169.04,
+            "end": 1173.76,
+            "text": " Because this is literally the weight of the edge of the graph that we are talking about."
+        },
+        {
+            "start": 1173.76,
+            "end": 1177.6399999999999,
+            "text": " And finally, whatever my MST cost, I will return it to last."
+        },
+        {
+            "start": 1177.6399999999999,
+            "end": 1179.8799999999999,
+            "text": " We defined the MST cost."
+        },
+        {
+            "start": 1179.8799999999999,
+            "end": 1181.12,
+            "text": " So, this is our entire code."
+        },
+        {
+            "start": 1181.12,
+            "end": 1183.32,
+            "text": " This function is to calculate the Manhattan distance."
+        },
+        {
+            "start": 1183.32,
+            "end": 1185.72,
+            "text": " For the primsel, we create the priority queue."
+        },
+        {
+            "start": 1185.72,
+            "end": 1190.12,
+            "text": " MST set, MST cost, we can initialize the priority queue with some element."
+        },
+        {
+            "start": 1190.1599999999999,
+            "end": 1192.9599999999998,
+            "text": " And, we will pop the elements together by making the priority queue."
+        },
+        {
+            "start": 1192.9599999999998,
+            "end": 1196.6,
+            "text": " If they don't have the MST set, we will include them in the MST cost."
+        },
+        {
+            "start": 1196.6,
+            "end": 1197.8,
+            "text": " We will include the weight in them."
+        },
+        {
+            "start": 1197.8,
+            "end": 1200.04,
+            "text": " Then, we will go on all the unvisited neighbors."
+        },
+        {
+            "start": 1200.04,
+            "end": 1204.52,
+            "text": " And, all the unvisited neighbors, all the edges, we will push priority queue."
+        },
+        {
+            "start": 1204.52,
+            "end": 1206.52,
+            "text": " Finally, we return the MST cost."
+        },
+        {
+            "start": 1206.52,
+            "end": 1211.2399999999998,
+            "text": " Now, before we run this code, we need to make a new code that we need to pop our element."
+        },
+        {
+            "start": 1211.2399999999998,
+            "end": 1213.08,
+            "text": " So, pq.pop."
+        },
+        {
+            "start": 1213.08,
+            "end": 1214.8,
+            "text": " And now, let's run this."
+        },
+        {
+            "start": 1215.8,
+            "end": 1220.28,
+            "text": " Our sample test cases are accepted."
+        },
+        {
+            "start": 1220.28,
+            "end": 1222.28,
+            "text": " Let's submit the entire code."
+        },
+        {
+            "start": 1222.28,
+            "end": 1226.28,
+            "text": " And finally, the solution is submitted."
+        },
+        {
+            "start": 1226.28,
+            "end": 1231.28,
+            "text": " So, in this way, we solve our problem by converting this into a graph problem."
+        },
+        {
+            "start": 1231.28,
+            "end": 1236.28,
+            "text": " And, after that, we use the concept of graph and solve all the problems of our minimum cost."
+        },
+        {
+            "start": 1236.28,
+            "end": 1241.28,
+            "text": " So, I hope that we will understand clearly in today's lecture that we solve this particular problem."
+        },
+        {
+            "start": 1241.28,
+            "end": 1243.28,
+            "text": " And, if we look at the final answer,"
+        },
+        {
+            "start": 1243.28,
+            "end": 1246.76,
+            "text": " the final answer is the MST set in the answer."
+        },
+        {
+            "start": 1246.76,
+            "end": 1249.76,
+            "text": " Or, the MST set is created."
+        },
+        {
+            "start": 1249.76,
+            "end": 1254.76,
+            "text": " And, in all the edges, we will see that these are the same edges that exist in this particular diagram."
+        },
+        {
+            "start": 1254.76,
+            "end": 1256.76,
+            "text": " If we talk about the time complexity of the code,"
+        },
+        {
+            "start": 1256.76,
+            "end": 1261.24,
+            "text": " time complexity will be the big of n square into log nk equal."
+        },
+        {
+            "start": 1261.24,
+            "end": 1263.76,
+            "text": " The log in value is because we are using a priority queue."
+        },
+        {
+            "start": 1263.76,
+            "end": 1267.76,
+            "text": " So, if we have successfully completed today's lecture, then we can mark our attendance down in the comments."
+        },
+        {
+            "start": 1267.76,
+            "end": 1270.08,
+            "text": " Along with that, we can also share your progress with me on Twitter,"
+        },
+        {
+            "start": 1270.08,
+            "end": 1272.28,
+            "text": " which will be in the description box in the description box."
+        },
+        {
+            "start": 1272.28,
+            "end": 1275.76,
+            "text": " Today, we will be exploring the till and keep learning and keep practicing."
+        }
+    ]
+}

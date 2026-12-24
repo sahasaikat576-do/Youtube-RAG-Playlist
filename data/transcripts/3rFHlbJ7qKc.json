@@ -1,0 +1,2148 @@
+{
+    "video_id": "3rFHlbJ7qKc",
+    "title": "Bellman Ford Algorithm - Single Source Shortest Path - Dynamic Programming",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to learn about one more interesting graph algorithm which is called Bellman Fordilgurtham. Now if we want to ask DCK about this, then the Vomis playlist will be available in the world. Also there is a link for a new company wise DSC sheet in the description box. So start with Bellman Fordilgurtham. Bellman Fordilgurtham, we have given graph that it is a weighted graph. We find out the shortest path from source node to all vertices. And we did one more algorithm before Bellman Fordilgurtham which was Dijkstraz. Dijkstraz is covered in the last lecture. We did the same calculation in Dijkstraz. But we did not use this algorithm for negative weighted graphs. So where graph has a weight, its negative value is not used here. But here we prefer Bellman Fordilgurtham. So Bellman Ford's advantage is that it works for negative weighted graphs and negative weighted edges. So for example we have taken this graph example. Here we have a lot of edges. We exist in graph and each edge has a weight value associated with it. For example, we take our source node 0 and we have to calculate all the nodes from this source node to the shortest distance. So what is that path going to be? Before Bellman Fordilgurtham, we have to calculate the path normally from 0, 1, 2, 3 and 4. So we know that 0 to 0 is the same distance which is going to be 0. 0 to 1 is the shortest distance. So that distance is going to be 2. 0 to 2 is the same distance from 2 to 2. This is the distance from 4 which is the distance from 4. Now we can see that this distance value can also be negative in terms of our data structure graphs. So in this case, this particular path, we will add 2 to 4. So we have an eventual distance to 2 which is going to be the shortest distance. If we talk about 3, then we will add 2 to 2 to 3. So here we will have a distance of 4 to 0. So this distance will be equal to 1. Here the distance will be equal to 0. But this distance will be 4 to this point. So this path distance is 4 and this path distance is 1. So definitely 1 is going to be the answer. So these are our shortest distances from a single source node which we have to calculate with the help of Bellman Fordilgurtham. Now Bellman Fordilgurtham is a dynamic programming algorithm. Last we talked about the Dykstra Zalgorithm. Dykstra Zalgorithm was a greedy algorithm. When Bellman Ford dynamic programming is based on dynamic programming is a problem solving tick tick. Which we will discuss in detail after the graphs. But Bellman Ford is a dynamic programming type of problem. Now what is the dynamic programming? There will be a lot of details in it. But basically, if you remember the last lecture in Dykstra, we had to take a greedy decision on every step that we want to take. If we want to take a shortest distance, then we will give each step the shortest distance. But DPL algorithms are not like this. Here we have to give each step the shortest distance to priority. This is the basic difference between the two which we can remember. With that, the Dykstra Zalgorithm is a time complexity better compared to Bellman Fordilgurtham. If we consider the Dykstra Zalgorithm as the time complexity, then Bellman Ford will be the time complexity of Nsquare. So definitely this is a better algorithm. So if we have any graph in it, which we do not know, the negative edges are not the weight of the edges. In that case, we have to prefer Dykstra Zalgorithm. But if we have negative weighted edges, then we will use Bellman Ford. So Bellman Fordilgurtham is going to be very simple as compared to Dykstra Zalgorithm. Bellman Fordilgurtham is a simple logic that we have the edge relaxation step. Which we discussed in the last lecture. Edge relaxation is something that we do V-1 times. Now what exactly is this edge relaxation? Edge relaxation was discussed in the last lecture. Edge relaxation means that we compare multiple paths for any particular vertex. For example, let's look at the graph only with this much risk. Let's only look at these three nodes. We know in these nodes that one's direct path is the one's direct path 2. The two's direct path is the two's direct path, which means the distance is going to be 4. So here, if we write something in this way, let's suppose we create a distance vector which is 0, 1 and 2 k. If we store paths, we know that 0 to 0 is going to be 0. We are talking about the direct path. 0 to 1 is going to be the direct path 2, 0 to 2 is going to be the direct path 4. So this is our distance. So here, distance of i is basically source from the source, i is the node's distance. We have seen this edge once. When we look at this edge, we see 1 to 2 values of edge, which is 4 k. So can we say that we are going to see a edge with u, which is associated with weight. When we look at this edge, we check a particular condition, that if the distance of v becomes greater than the distance of u, plus the weight of the edge from u to v. The edge of u is the value of v. If the weight of the edge of the edge of the edge of the edge, the distance of v is the distance of v. In this case, we update the distance of v to the distance of u, plus the edge weight. What does it mean? It means that if we have already a distance of v, we have already a node for v, which means we have already a node for v, which means we have already a node for v, but we have found out that we have found out some other short path. This is the short path of value, this is less value. If we find out some short path, we will update our v distance. This is going to be a shorter path, which is definitely minus 2. So what we will do? We will update this value to minus 2. What we have done? We have relaxed the edge of the edge. So for any particular edge, we have u, v and weight available. And on that basis, we check this condition. So this condition is called edge relaxation. This step we have done in the diextras, this is the core logic of our Bellman-Fodel-Gordon. So Bellman-Fodel-Gordon says that it is fine. We have found out what is the edge relaxation. Bellman-Fodel-Gordon logic says that we have to take all the edges of the edge of the edge of the edge for all the edges. So for all the edges, we have all the edges within the graph. So for all the graph edges, we have to perform the same edge relaxation step. And how many times we have to perform v minus 1 times? We can say that we have to perform this particular operation v minus 1 times. Q v minus 1 times, we will discuss the logic of v minus 1 times. But this is the simple algorithm. Elgordam is that v minus 1 times, you have to take one edge of the graph and perform each edge for each edge. So let's look at its dry run. What does the logic mean? Then we will write the code. And then we will discuss the logic behind this v minus 1. Why v minus 1? Why not v times? Why not v plus 5 times? What is the significance of v minus 1? So Elgordam, let's talk about the pseudo code. In pseudo code, we have to create a loop, which will run v minus 1 times, i is equal to 0. i less than equal to i less than v minus 1, i plus plus. What we will do every time, we will perform all the edges of the edges for our edge relaxation. Now we have created the graph in the code. We have created the edge through edge through edge. This is the class, which we have created for any particular node, which is v information and the weight store. So this is how we are creating all of the edges. And here we have created the same graph, which we have here. Here is an example. So in our graph, total number of vertices is equal to 5. We have created a vector of edges, where we can say that in our graph, we can say that in our index, we have created all the edges information. We are pushing all the edges information. So we have created the edge, here we have created the neighbor, here we have created the weight. Basically, there are two neighbors of 0. 0 is the first neighbor, 1 with weight 2. So this is 1 with weight 2. 0 is the second neighbor, here we have 2 with weight 4. So we have 2 with weight 4. And in this way, we have created our total graph. Now, what we have to do is, first we will go on a node. We will run a loop for u equals 0, u less than v, u plus plus. So we have taken the iterator to our node u, so that we can talk all the edges with u to v to the whole. We can talk the same variable name. Now, for every u, all the edges information is stored, all the edges information is stored. In edge e of g of u, here we have all the edges information. And then we are going to perform edge relaxation. So this will be our edge relaxation step. Basically, we have to write v to v, because in edge class, we have to write v to v to the information stored. We have to write e dot v to the weight, here we have to write e dot v and e dot weight. So this is a small change, which we are doing in the code. But this is the basic logic, which we will run on our algorithm. So this is the entire Bellman-Ford algorithm. So, we minimize this once and let's look at the dry run. Let's talk about the dry run. So, first of all, we have to create a distance vector, which we can store all the answers inside. So, this is our distance vector. We have to calculate all the values of 0, 1, 2, 3 and 4. Now, the distance is, because we start with source nodes. This is the source node, which we start with. So, we initialize the distance from source to source. And in the rest of the distances, we initialize the infinity. That infinity, because we are saying that we do not know yet. We can only take one thing's guarantee that the distance from source to source is zero. But we did not see any other edges, except the graph. So, we are using the shortest distance, if any value exists, then the infinity will be small. So, we will update the edge relaxation. And what do we do? We repeat this step, V-1 times. So, all the distance values, in fact, we write them here. These are all the nodes, which we are writing. 0, 1, 2, 3 and 4. And this is our first iteration, this second iteration, the third iteration, the fourth iteration. This is, what is, we will do the same thing at V-1 times. So, we have to pick one edge and perform edge relaxation. So, initially, what are our values? Initially, this is our values. What we did before, we picked this edge. Now, from zero to source, the distance from source to source is zero. First of all, we pick this edge. We will pick this edge, as we will know. What is the distance for one? In fact, we are writing this distance here. By the way, we have already given this information here. So, if we want, we can also remove this. What is the current distance? This is zero, infinity, infinity, infinity, infinity. Similarly, these are our distances. We will see, from zero to one, the distance from this edge is 2, but already, it is infinity. So, definitely, it is a small 2 from infinity, so we have a shorter distance. So, here, we are going to update this value. So, here, for one, we have value of 2k equal. Similarly, if we look at this edge, what is the distance? Here, distance is 2x, we have infinity, so we will update it to 4. So, here, for two, we have value of 4. Now, we will see this edge. We have seen this edge. We have seen the difference in the market. We have seen this edge. Now, we will see this edge. Here, we will see the distance. So, for one, what is the current distance? It is equal to 2. If we take this path and take the path of 2, then this distance is going to be minus 2. If we talk about the distance, for one, we have already taken distance from 2. So, for two, if we add minus 4, this is 2. If we add minus 4 inside this, this is going to be minus 2. Minus 2 is a small 4 from this edge. This is 4. So, 4 is greater than minus 2. So, what we will do is, we will update this 4. And this will now become minus 2. So, basically, this is 2. Now, we have value of minus 2k equal. So, we have also seen this edge. Next, we can see this edge. So, we have found that here, there is an infinity here. But, there is a shorter path. 2 minus 1. So, here, the path will come to us. 1k equal. You will update the same value. Next, we can observe our edge. We will observe this edge. So, here, the shorter path will be minus 2 plus 2, which is going to be 0. So, we will update this to 0. Then, we will observe this edge. Here, 0 is 0 plus 4. So, this 4 distance will be 4 is not lesser or less than 1. So, in this case, we do not have any edge relaxation. We have tried all edges and we have got this final value. Now, what we have to do is, repeat the same process twice. Repeat the same process. Now, we have some final distance values. So, here, now, we have distance 2. Here, 1 here, 0 here, minus 2. Now, we have to repeat the same process twice. So, here, we will observe this edge. So, this distance will be 2k equal. You already have a available here. So, here, we already have this 2 value. If we look at this particular edge, here, the distance will be 4. But, here, the smaller value is already which is minus 2. So, this value will be the same as we have, which is equal to minus 2. If we look at this edge, here, the distance will be 2nd minus 2. Minus 2 is already. So, we do not have to change anything in this. Next, we will observe this edge. So, we already have distance 1. We do not have to change anything. So, we will update the distance here. This is equal to 1. Next, we will have this edge. We already have a distance 0. We do not have to change anything in this. And, next, we will have this edge. So, this is the 4th edge. But, we already have a smaller value. So, we do not have to change anything here. So, we will have the same values in the iteration. In fact, if we repeat it for the third time or fourth time. Then, we will have the same values for this particular graph. So, these are the final distances we have calculated. And, this is the answer we have calculated. 0, 2, minus 2, 0 and 1. These are the same values, which we have calculated logically. So, this is how the Bellman 4th algorithm works. We have also done a dry run. Now, let's convert this pseudo code into code. And, then, we will talk about time complexity and basic logic. So, here, we have already created a graph. We are going to create a new function. Let's call it void Bellman 4th. And, we are going to pass three pieces of information. First of all, we will have our source node. Which we will have to be zero. After that, we will pass our graph. And, we will pass total number of vertices. So, from here, we will call our Bellman 4th function. With source node 0, our graph G and total number of vertices. All the shortest distances are printed in this function. First of all, let's create a vector to store our distance values. Let's take this size in V and initialize it with int max. But, distance of source is always initialized with zero value. We have to write our logic. Which is, we will run our loop for V minus 1. I less than V minus 1. And, after that, we will start traversing the graph. To traverse the graph, we have to go to a vertex. I equal 0, I less than V. Or, in the I of I, we have taken the U in the iterator. So that the symbols we need to create should be the same. Because, for this U, we will talk about V at the neighbor. So, when we imagine the edges in the edge of the graph, we imagine some edges from this way, where we have a direction of V from U. We have already selected V for this. We have the edge of E. This logic is written because, in the edge of the edge of the graph, we have stored the graph information. So, for the graph of U, we have all the edges. Now, we have to perform the edge relaxation, the distance of E.V becomes greater than distance of U plus E.V. So, in this case, we have to update E.V to the distance of U plus E.V. So, this is how we have performed edge relaxation. This is the edge relaxation step. And, this is the entire logic of the Bellman-Fodil Corridor. Now, we have to run a loop for all the smallest distances. For the interval, I less than V, I plus plus, we are going to see out distance of I with some space. And, we are going to see out the end of line. Let's say this is the entire logic and we are going to run a loop again. And, these are the values that we are going to get. So, we have values of the line. We have values of 0, 2, minus 2, 0 and 1. So, we have the same values, which we have calculated and calculated in the algorithm. Now, the core of this algorithm is the logic of the core. Let's try to understand it once. Basically, what we are doing with dynamic programming is V minus 1 times. Why are we running a loop? Because, if we look carefully, if we have a connected, directed graph, then, within that, we have to reach a V node from a particular source node. And, in the middle, we also insert the nodes in the Atmax. So, we are going to consider the length of the loop. We are going to reach a V node from any source to any V node. At most, for the shortest part, we have V minus 1 edges, which we will go through. If we have to reach from 0 to 4, then, 1, 2, 3, 4. If we have a V value of 5, then, how many edges are we going to reach? V minus 1, which is 4 edges, which we can reach from any node from any node in the graph. So, the Bellman-Fodell algorithm works in this way. If we are traversing the first iteration, then, in the first iteration, we consider all the paths in each single node, which we can reach at most 1 edge. Similarly, in the second iteration, we consider all the paths, where we can reach at most 2 edges. And, in the third iteration, we consider all the paths. Where we can reach at most 3 edges, then, how many edges are we going to reach? How many maximum V minus 1 edges are we going to reach? So, we have to be able to reach at least 1 iteration. So, the core logic is that, to reach a node, the maximum edge is required to reach at most. What will happen to all the maximum edges? We are going to reach the final answer to all the paths, with the help of Bellman-Fodell algorithm. That is why, our iteration is V minus 1 iteration, because we are trying to consider the longest path possible, to any particular node in the graph. This was our V minus 1 logic, plus, there is one more interesting thing about Bellman-Fodell-Fodell algorithm. That, Bellman-Fodell algorithm works in negative weight cycles. In fact, in the negative weight cycles, our shortest distance, the thing that is in the logic, is not even the logic. For example, how we have a graph, where we have a cycle. Now, there is no problem in the cycle, we can get a cycle inside our graph. So, if we do this graph, we can reverse this edge. So, what will happen to this cycle? If we say, this is our edge, if this is the edge, and we just opposite its direction. So, this graph will get a cycle inside the cycle. But, what will happen to this cycle? What will happen to all the edges of the cycle? Minus 4 plus 4 will be cancelled, 2 and minus 1 total will be total. The weight will be completely cycle, that will be positive. So, in this case, we will work in Bellman-Fodell algorithm. In fact, you can take it as a homework problem, to pause the lecture here, if we had a graph, then, in Bellman-Fodell, we could calculate the answer to this. So, in this case, we will work in Bellman-Fodell. But, if this cycle exists, in which this is the direction basically, but, the edge of the edge of the cycle, let's suppose, minus 1 minus 2 minus 3 is something like this. In this case, we can't work in Bellman-Fodell algorithm. Because, in the case of this weight, this value is equal to minus 6. Whenever, the value of negative, the value of the total is negative, in that case, we can't make the shortest distance distance. Why not make the distance distance? Because, what will we do? If we take it as source, then, let's suppose, here, we have written distance, we have written 0, here, we have taken infinity here. What we will do is, we will update the distance here, this distance will be shorter, minus 1. Similarly, we will update this distance, if we see this edge, then, this distance will be minus 3. Similarly, what will be the distance of our source? The update will be, this will be minus 6. What is minus 6? If we have less than 0, then minus 6 will be. Now, when we iterate, then, we will go here. Now, what we are doing? If we add minus 6 to minus 1, then, this value will be minus 7. Similarly, minus 7 to minus 2, we will add this value to minus 9 to equal. Minus 9 to minus 3, we will add this value to minus 12 to equal. And, we will traverse all the times, all the times, the values will be smaller, smaller, smaller. So, the one, in which the graph, the negative weights exist. There is no limit there. This is not the V minus 1 iteration, then, we will have the shortest value. Because, wherever we have negative weights, we will traverse all the times, the cycle will be smaller, the path will be smaller. So, there is no limit, how much can be smaller? The path is minus infinity, so much can be smaller. So, in such cases, we don't calculate the shortest distance. So, if the cycle is in our negative weighted graph, then, in that case, the Bellman-Fodil is not going to work. Now, let's talk about the time-gumlicity of the algorithm. This is our logic, which works in our Bellman-Fodil. We know how many times we run the code, we have to run the V times, and we are doing the code in all the edges. That is, we are doing the same thing, considering the same edge, and performing the edge relaxation. So, in our code, V iterations, and E, we are doing the edges, so, big of V into E is going to be the time-gumlicity of Bellman-Fodil. So, this is how we perform Bellman-Fodil to calculate the shortest distance. So, if you have successfully completed today's lecture, then you can market and is down in the comments. Also, share your progress with me on Twitter, which will be in the description box in the description box. I hope that our DSS series is going very well, and there are a lot of things in which we are looking at the series. I will see you in the next lecture, till then keep learning and keep practicing.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 6.74,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to learn about"
+        },
+        {
+            "start": 6.74,
+            "end": 9.94,
+            "text": " one more interesting graph algorithm which is called Bellman Fordilgurtham."
+        },
+        {
+            "start": 9.94,
+            "end": 13.620000000000001,
+            "text": " Now if we want to ask DCK about this, then the Vomis playlist will be available in"
+        },
+        {
+            "start": 13.620000000000001,
+            "end": 17.740000000000002,
+            "text": " the world. Also there is a link for a new company wise DSC sheet in the description box."
+        },
+        {
+            "start": 17.740000000000002,
+            "end": 22.0,
+            "text": " So start with Bellman Fordilgurtham."
+        },
+        {
+            "start": 22.0,
+            "end": 27.32,
+            "text": " Bellman Fordilgurtham, we have given graph that it is a weighted graph."
+        },
+        {
+            "start": 27.32,
+            "end": 32.32,
+            "text": " We find out the shortest path from source node to all vertices."
+        },
+        {
+            "start": 32.32,
+            "end": 37.32,
+            "text": " And we did one more algorithm before Bellman Fordilgurtham which was Dijkstraz."
+        },
+        {
+            "start": 37.32,
+            "end": 42.32,
+            "text": " Dijkstraz is covered in the last lecture. We did the same calculation in Dijkstraz."
+        },
+        {
+            "start": 42.32,
+            "end": 48.32,
+            "text": " But we did not use this algorithm for negative weighted graphs."
+        },
+        {
+            "start": 48.32,
+            "end": 54.32,
+            "text": " So where graph has a weight, its negative value is not used here."
+        },
+        {
+            "start": 54.32,
+            "end": 59.32,
+            "text": " But here we prefer Bellman Fordilgurtham. So Bellman Ford's advantage is that it works"
+        },
+        {
+            "start": 59.32,
+            "end": 63.32,
+            "text": " for negative weighted graphs and negative weighted edges."
+        },
+        {
+            "start": 63.32,
+            "end": 67.32,
+            "text": " So for example we have taken this graph example. Here we have a lot of edges."
+        },
+        {
+            "start": 67.32,
+            "end": 71.32,
+            "text": " We exist in graph and each edge has a weight value associated with it."
+        },
+        {
+            "start": 71.32,
+            "end": 77.32,
+            "text": " For example, we take our source node 0 and we have to calculate all the nodes"
+        },
+        {
+            "start": 77.32,
+            "end": 80.32,
+            "text": " from this source node to the shortest distance."
+        },
+        {
+            "start": 80.32,
+            "end": 84.32,
+            "text": " So what is that path going to be?"
+        },
+        {
+            "start": 84.32,
+            "end": 90.32,
+            "text": " Before Bellman Fordilgurtham, we have to calculate the path normally from 0, 1, 2, 3 and 4."
+        },
+        {
+            "start": 90.32,
+            "end": 95.32,
+            "text": " So we know that 0 to 0 is the same distance which is going to be 0."
+        },
+        {
+            "start": 95.32,
+            "end": 98.32,
+            "text": " 0 to 1 is the shortest distance."
+        },
+        {
+            "start": 98.32,
+            "end": 100.32,
+            "text": " So that distance is going to be 2."
+        },
+        {
+            "start": 100.32,
+            "end": 103.32,
+            "text": " 0 to 2 is the same distance from 2 to 2."
+        },
+        {
+            "start": 103.32,
+            "end": 107.32,
+            "text": " This is the distance from 4 which is the distance from 4."
+        },
+        {
+            "start": 107.32,
+            "end": 113.32,
+            "text": " Now we can see that this distance value can also be negative in terms of our data structure graphs."
+        },
+        {
+            "start": 113.32,
+            "end": 118.32,
+            "text": " So in this case, this particular path, we will add 2 to 4."
+        },
+        {
+            "start": 118.32,
+            "end": 123.32,
+            "text": " So we have an eventual distance to 2 which is going to be the shortest distance."
+        },
+        {
+            "start": 123.32,
+            "end": 128.32,
+            "text": " If we talk about 3, then we will add 2 to 2 to 3."
+        },
+        {
+            "start": 128.32,
+            "end": 131.32,
+            "text": " So here we will have a distance of 4 to 0."
+        },
+        {
+            "start": 132.32,
+            "end": 135.32,
+            "text": " So this distance will be equal to 1."
+        },
+        {
+            "start": 135.32,
+            "end": 138.32,
+            "text": " Here the distance will be equal to 0."
+        },
+        {
+            "start": 138.32,
+            "end": 141.32,
+            "text": " But this distance will be 4 to this point."
+        },
+        {
+            "start": 141.32,
+            "end": 144.32,
+            "text": " So this path distance is 4 and this path distance is 1."
+        },
+        {
+            "start": 144.32,
+            "end": 146.32,
+            "text": " So definitely 1 is going to be the answer."
+        },
+        {
+            "start": 146.32,
+            "end": 153.32,
+            "text": " So these are our shortest distances from a single source node which we have to calculate with the help of Bellman Fordilgurtham."
+        },
+        {
+            "start": 153.32,
+            "end": 157.32,
+            "text": " Now Bellman Fordilgurtham is a dynamic programming algorithm."
+        },
+        {
+            "start": 158.32,
+            "end": 161.32,
+            "text": " Last we talked about the Dykstra Zalgorithm."
+        },
+        {
+            "start": 161.32,
+            "end": 163.32,
+            "text": " Dykstra Zalgorithm was a greedy algorithm."
+        },
+        {
+            "start": 163.32,
+            "end": 167.32,
+            "text": " When Bellman Ford dynamic programming is based on dynamic programming is a problem solving tick tick."
+        },
+        {
+            "start": 167.32,
+            "end": 169.32,
+            "text": " Which we will discuss in detail after the graphs."
+        },
+        {
+            "start": 169.32,
+            "end": 172.32,
+            "text": " But Bellman Ford is a dynamic programming type of problem."
+        },
+        {
+            "start": 172.32,
+            "end": 174.32,
+            "text": " Now what is the dynamic programming?"
+        },
+        {
+            "start": 174.32,
+            "end": 176.32,
+            "text": " There will be a lot of details in it."
+        },
+        {
+            "start": 176.32,
+            "end": 178.32,
+            "text": " But basically, if you remember the last lecture in Dykstra,"
+        },
+        {
+            "start": 178.32,
+            "end": 181.32,
+            "text": " we had to take a greedy decision on every step that we want to take."
+        },
+        {
+            "start": 181.32,
+            "end": 185.32,
+            "text": " If we want to take a shortest distance, then we will give each step the shortest distance."
+        },
+        {
+            "start": 185.32,
+            "end": 187.32,
+            "text": " But DPL algorithms are not like this."
+        },
+        {
+            "start": 187.32,
+            "end": 190.32,
+            "text": " Here we have to give each step the shortest distance to priority."
+        },
+        {
+            "start": 190.32,
+            "end": 194.32,
+            "text": " This is the basic difference between the two which we can remember."
+        },
+        {
+            "start": 194.32,
+            "end": 200.32,
+            "text": " With that, the Dykstra Zalgorithm is a time complexity better compared to Bellman Fordilgurtham."
+        },
+        {
+            "start": 200.32,
+            "end": 207.32,
+            "text": " If we consider the Dykstra Zalgorithm as the time complexity, then Bellman Ford will be the time complexity of Nsquare."
+        },
+        {
+            "start": 207.32,
+            "end": 210.32,
+            "text": " So definitely this is a better algorithm."
+        },
+        {
+            "start": 210.32,
+            "end": 215.32,
+            "text": " So if we have any graph in it, which we do not know, the negative edges are not the weight of the edges."
+        },
+        {
+            "start": 215.32,
+            "end": 218.32,
+            "text": " In that case, we have to prefer Dykstra Zalgorithm."
+        },
+        {
+            "start": 218.32,
+            "end": 222.32,
+            "text": " But if we have negative weighted edges, then we will use Bellman Ford."
+        },
+        {
+            "start": 222.32,
+            "end": 226.32,
+            "text": " So Bellman Fordilgurtham is going to be very simple as compared to Dykstra Zalgorithm."
+        },
+        {
+            "start": 226.32,
+            "end": 231.32,
+            "text": " Bellman Fordilgurtham is a simple logic that we have the edge relaxation step."
+        },
+        {
+            "start": 231.32,
+            "end": 234.32,
+            "text": " Which we discussed in the last lecture."
+        },
+        {
+            "start": 234.32,
+            "end": 238.32,
+            "text": " Edge relaxation is something that we do V-1 times."
+        },
+        {
+            "start": 238.32,
+            "end": 241.32,
+            "text": " Now what exactly is this edge relaxation?"
+        },
+        {
+            "start": 241.32,
+            "end": 244.32,
+            "text": " Edge relaxation was discussed in the last lecture."
+        },
+        {
+            "start": 244.32,
+            "end": 249.32,
+            "text": " Edge relaxation means that we compare multiple paths for any particular vertex."
+        },
+        {
+            "start": 249.32,
+            "end": 253.32,
+            "text": " For example, let's look at the graph only with this much risk."
+        },
+        {
+            "start": 253.32,
+            "end": 256.32,
+            "text": " Let's only look at these three nodes."
+        },
+        {
+            "start": 256.32,
+            "end": 260.32,
+            "text": " We know in these nodes that one's direct path is the one's direct path 2."
+        },
+        {
+            "start": 260.32,
+            "end": 265.32,
+            "text": " The two's direct path is the two's direct path, which means the distance is going to be 4."
+        },
+        {
+            "start": 265.32,
+            "end": 271.32,
+            "text": " So here, if we write something in this way, let's suppose we create a distance vector"
+        },
+        {
+            "start": 271.32,
+            "end": 273.32,
+            "text": " which is 0, 1 and 2 k."
+        },
+        {
+            "start": 273.32,
+            "end": 277.32,
+            "text": " If we store paths, we know that 0 to 0 is going to be 0."
+        },
+        {
+            "start": 277.32,
+            "end": 279.32,
+            "text": " We are talking about the direct path."
+        },
+        {
+            "start": 279.32,
+            "end": 284.32,
+            "text": " 0 to 1 is going to be the direct path 2, 0 to 2 is going to be the direct path 4."
+        },
+        {
+            "start": 284.32,
+            "end": 286.32,
+            "text": " So this is our distance."
+        },
+        {
+            "start": 286.32,
+            "end": 293.32,
+            "text": " So here, distance of i is basically source from the source, i is the node's distance."
+        },
+        {
+            "start": 293.32,
+            "end": 296.32,
+            "text": " We have seen this edge once."
+        },
+        {
+            "start": 296.32,
+            "end": 305.32,
+            "text": " When we look at this edge, we see 1 to 2 values of edge, which is 4 k."
+        },
+        {
+            "start": 305.32,
+            "end": 311.32,
+            "text": " So can we say that we are going to see a edge with u, which is associated with weight."
+        },
+        {
+            "start": 311.32,
+            "end": 317.32,
+            "text": " When we look at this edge, we check a particular condition,"
+        },
+        {
+            "start": 318.32,
+            "end": 323.32,
+            "text": " that if the distance of v becomes greater than the distance of u,"
+        },
+        {
+            "start": 323.32,
+            "end": 327.32,
+            "text": " plus the weight of the edge from u to v."
+        },
+        {
+            "start": 328.32,
+            "end": 330.32,
+            "text": " The edge of u is the value of v."
+        },
+        {
+            "start": 330.32,
+            "end": 334.32,
+            "text": " If the weight of the edge of the edge of the edge of the edge,"
+        },
+        {
+            "start": 334.32,
+            "end": 336.32,
+            "text": " the distance of v is the distance of v."
+        },
+        {
+            "start": 336.32,
+            "end": 345.32,
+            "text": " In this case, we update the distance of v to the distance of u, plus the edge weight."
+        },
+        {
+            "start": 345.32,
+            "end": 346.32,
+            "text": " What does it mean?"
+        },
+        {
+            "start": 346.32,
+            "end": 350.32,
+            "text": " It means that if we have already a distance of v, we have already a node for v,"
+        },
+        {
+            "start": 350.32,
+            "end": 353.32,
+            "text": " which means we have already a node for v, which means we have already a node for v,"
+        },
+        {
+            "start": 353.32,
+            "end": 359.32,
+            "text": " but we have found out that we have found out some other short path."
+        },
+        {
+            "start": 359.32,
+            "end": 363.32,
+            "text": " This is the short path of value, this is less value."
+        },
+        {
+            "start": 363.32,
+            "end": 368.32,
+            "text": " If we find out some short path, we will update our v distance."
+        },
+        {
+            "start": 368.32,
+            "end": 371.32,
+            "text": " This is going to be a shorter path, which is definitely minus 2."
+        },
+        {
+            "start": 371.32,
+            "end": 372.32,
+            "text": " So what we will do?"
+        },
+        {
+            "start": 372.32,
+            "end": 374.32,
+            "text": " We will update this value to minus 2."
+        },
+        {
+            "start": 374.32,
+            "end": 375.32,
+            "text": " What we have done?"
+        },
+        {
+            "start": 375.32,
+            "end": 377.32,
+            "text": " We have relaxed the edge of the edge."
+        },
+        {
+            "start": 377.32,
+            "end": 381.32,
+            "text": " So for any particular edge, we have u, v and weight available."
+        },
+        {
+            "start": 381.32,
+            "end": 383.32,
+            "text": " And on that basis, we check this condition."
+        },
+        {
+            "start": 383.32,
+            "end": 386.32,
+            "text": " So this condition is called edge relaxation."
+        },
+        {
+            "start": 386.32,
+            "end": 391.32,
+            "text": " This step we have done in the diextras, this is the core logic of our Bellman-Fodel-Gordon."
+        },
+        {
+            "start": 391.32,
+            "end": 393.32,
+            "text": " So Bellman-Fodel-Gordon says that it is fine."
+        },
+        {
+            "start": 393.32,
+            "end": 396.32,
+            "text": " We have found out what is the edge relaxation."
+        },
+        {
+            "start": 397.32,
+            "end": 402.32,
+            "text": " Bellman-Fodel-Gordon logic says that we have to take all the edges of the edge of the edge of the edge"
+        },
+        {
+            "start": 402.32,
+            "end": 404.32,
+            "text": " for all the edges."
+        },
+        {
+            "start": 404.32,
+            "end": 409.32,
+            "text": " So for all the edges, we have all the edges within the graph."
+        },
+        {
+            "start": 409.32,
+            "end": 417.32,
+            "text": " So for all the graph edges, we have to perform the same edge relaxation step."
+        },
+        {
+            "start": 417.32,
+            "end": 421.32,
+            "text": " And how many times we have to perform v minus 1 times?"
+        },
+        {
+            "start": 421.32,
+            "end": 427.32,
+            "text": " We can say that we have to perform this particular operation v minus 1 times."
+        },
+        {
+            "start": 428.32,
+            "end": 431.32,
+            "text": " Q v minus 1 times, we will discuss the logic of v minus 1 times."
+        },
+        {
+            "start": 431.32,
+            "end": 433.32,
+            "text": " But this is the simple algorithm."
+        },
+        {
+            "start": 433.32,
+            "end": 441.32,
+            "text": " Elgordam is that v minus 1 times, you have to take one edge of the graph and perform each edge for each edge."
+        },
+        {
+            "start": 441.32,
+            "end": 443.32,
+            "text": " So let's look at its dry run."
+        },
+        {
+            "start": 443.32,
+            "end": 445.32,
+            "text": " What does the logic mean?"
+        },
+        {
+            "start": 445.32,
+            "end": 446.32,
+            "text": " Then we will write the code."
+        },
+        {
+            "start": 446.32,
+            "end": 449.32,
+            "text": " And then we will discuss the logic behind this v minus 1."
+        },
+        {
+            "start": 449.32,
+            "end": 450.32,
+            "text": " Why v minus 1?"
+        },
+        {
+            "start": 450.32,
+            "end": 451.32,
+            "text": " Why not v times?"
+        },
+        {
+            "start": 451.32,
+            "end": 453.32,
+            "text": " Why not v plus 5 times?"
+        },
+        {
+            "start": 453.32,
+            "end": 455.32,
+            "text": " What is the significance of v minus 1?"
+        },
+        {
+            "start": 455.32,
+            "end": 457.32,
+            "text": " So Elgordam, let's talk about the pseudo code."
+        },
+        {
+            "start": 457.32,
+            "end": 464.32,
+            "text": " In pseudo code, we have to create a loop, which will run v minus 1 times, i is equal to 0."
+        },
+        {
+            "start": 464.32,
+            "end": 470.32,
+            "text": " i less than equal to i less than v minus 1, i plus plus."
+        },
+        {
+            "start": 470.32,
+            "end": 476.32,
+            "text": " What we will do every time, we will perform all the edges of the edges for our edge relaxation."
+        },
+        {
+            "start": 476.32,
+            "end": 478.32,
+            "text": " Now we have created the graph in the code."
+        },
+        {
+            "start": 478.32,
+            "end": 480.32,
+            "text": " We have created the edge through edge through edge."
+        },
+        {
+            "start": 480.32,
+            "end": 485.32,
+            "text": " This is the class, which we have created for any particular node,"
+        },
+        {
+            "start": 485.32,
+            "end": 489.32,
+            "text": " which is v information and the weight store."
+        },
+        {
+            "start": 489.32,
+            "end": 491.32,
+            "text": " So this is how we are creating all of the edges."
+        },
+        {
+            "start": 491.32,
+            "end": 495.32,
+            "text": " And here we have created the same graph, which we have here."
+        },
+        {
+            "start": 495.32,
+            "end": 496.32,
+            "text": " Here is an example."
+        },
+        {
+            "start": 496.32,
+            "end": 499.32,
+            "text": " So in our graph, total number of vertices is equal to 5."
+        },
+        {
+            "start": 499.32,
+            "end": 504.32,
+            "text": " We have created a vector of edges, where we can say that in our graph,"
+        },
+        {
+            "start": 504.32,
+            "end": 511.32,
+            "text": " we can say that in our index, we have created all the edges information."
+        },
+        {
+            "start": 511.32,
+            "end": 514.3199999999999,
+            "text": " We are pushing all the edges information."
+        },
+        {
+            "start": 514.3199999999999,
+            "end": 519.3199999999999,
+            "text": " So we have created the edge, here we have created the neighbor, here we have created the weight."
+        },
+        {
+            "start": 519.3199999999999,
+            "end": 521.3199999999999,
+            "text": " Basically, there are two neighbors of 0."
+        },
+        {
+            "start": 521.3199999999999,
+            "end": 523.3199999999999,
+            "text": " 0 is the first neighbor, 1 with weight 2."
+        },
+        {
+            "start": 523.3199999999999,
+            "end": 525.3199999999999,
+            "text": " So this is 1 with weight 2."
+        },
+        {
+            "start": 525.3199999999999,
+            "end": 528.3199999999999,
+            "text": " 0 is the second neighbor, here we have 2 with weight 4."
+        },
+        {
+            "start": 528.3199999999999,
+            "end": 530.3199999999999,
+            "text": " So we have 2 with weight 4."
+        },
+        {
+            "start": 530.3199999999999,
+            "end": 532.3199999999999,
+            "text": " And in this way, we have created our total graph."
+        },
+        {
+            "start": 532.32,
+            "end": 537.32,
+            "text": " Now, what we have to do is, first we will go on a node."
+        },
+        {
+            "start": 537.32,
+            "end": 545.32,
+            "text": " We will run a loop for u equals 0, u less than v, u plus plus."
+        },
+        {
+            "start": 545.32,
+            "end": 552.32,
+            "text": " So we have taken the iterator to our node u, so that we can talk all the edges with u to v to the whole."
+        },
+        {
+            "start": 552.32,
+            "end": 555.32,
+            "text": " We can talk the same variable name."
+        },
+        {
+            "start": 555.32,
+            "end": 561.32,
+            "text": " Now, for every u, all the edges information is stored, all the edges information is stored."
+        },
+        {
+            "start": 561.32,
+            "end": 566.32,
+            "text": " In edge e of g of u, here we have all the edges information."
+        },
+        {
+            "start": 566.32,
+            "end": 570.32,
+            "text": " And then we are going to perform edge relaxation."
+        },
+        {
+            "start": 570.32,
+            "end": 573.32,
+            "text": " So this will be our edge relaxation step."
+        },
+        {
+            "start": 573.32,
+            "end": 580.32,
+            "text": " Basically, we have to write v to v, because in edge class, we have to write v to v to the information stored."
+        },
+        {
+            "start": 580.32,
+            "end": 585.32,
+            "text": " We have to write e dot v to the weight, here we have to write e dot v and e dot weight."
+        },
+        {
+            "start": 585.32,
+            "end": 588.32,
+            "text": " So this is a small change, which we are doing in the code."
+        },
+        {
+            "start": 588.32,
+            "end": 593.32,
+            "text": " But this is the basic logic, which we will run on our algorithm."
+        },
+        {
+            "start": 593.32,
+            "end": 595.32,
+            "text": " So this is the entire Bellman-Ford algorithm."
+        },
+        {
+            "start": 595.32,
+            "end": 599.32,
+            "text": " So, we minimize this once and let's look at the dry run."
+        },
+        {
+            "start": 599.32,
+            "end": 602.32,
+            "text": " Let's talk about the dry run."
+        },
+        {
+            "start": 602.32,
+            "end": 609.32,
+            "text": " So, first of all, we have to create a distance vector, which we can store all the answers inside."
+        },
+        {
+            "start": 609.32,
+            "end": 611.32,
+            "text": " So, this is our distance vector."
+        },
+        {
+            "start": 611.32,
+            "end": 617.32,
+            "text": " We have to calculate all the values of 0, 1, 2, 3 and 4."
+        },
+        {
+            "start": 617.32,
+            "end": 620.32,
+            "text": " Now, the distance is, because we start with source nodes."
+        },
+        {
+            "start": 620.32,
+            "end": 622.32,
+            "text": " This is the source node, which we start with."
+        },
+        {
+            "start": 622.32,
+            "end": 625.32,
+            "text": " So, we initialize the distance from source to source."
+        },
+        {
+            "start": 625.32,
+            "end": 629.32,
+            "text": " And in the rest of the distances, we initialize the infinity."
+        },
+        {
+            "start": 629.32,
+            "end": 632.32,
+            "text": " That infinity, because we are saying that we do not know yet."
+        },
+        {
+            "start": 632.32,
+            "end": 636.32,
+            "text": " We can only take one thing's guarantee that the distance from source to source is zero."
+        },
+        {
+            "start": 636.32,
+            "end": 639.32,
+            "text": " But we did not see any other edges, except the graph."
+        },
+        {
+            "start": 639.32,
+            "end": 646.32,
+            "text": " So, we are using the shortest distance, if any value exists, then the infinity will be small."
+        },
+        {
+            "start": 646.32,
+            "end": 649.32,
+            "text": " So, we will update the edge relaxation."
+        },
+        {
+            "start": 649.32,
+            "end": 651.32,
+            "text": " And what do we do?"
+        },
+        {
+            "start": 651.32,
+            "end": 655.32,
+            "text": " We repeat this step, V-1 times."
+        },
+        {
+            "start": 655.32,
+            "end": 659.32,
+            "text": " So, all the distance values, in fact, we write them here."
+        },
+        {
+            "start": 659.32,
+            "end": 662.32,
+            "text": " These are all the nodes, which we are writing."
+        },
+        {
+            "start": 662.32,
+            "end": 665.32,
+            "text": " 0, 1, 2, 3 and 4."
+        },
+        {
+            "start": 665.32,
+            "end": 671.32,
+            "text": " And this is our first iteration, this second iteration, the third iteration, the fourth iteration."
+        },
+        {
+            "start": 671.32,
+            "end": 674.32,
+            "text": " This is, what is, we will do the same thing at V-1 times."
+        },
+        {
+            "start": 674.32,
+            "end": 678.32,
+            "text": " So, we have to pick one edge and perform edge relaxation."
+        },
+        {
+            "start": 678.32,
+            "end": 682.32,
+            "text": " So, initially, what are our values? Initially, this is our values."
+        },
+        {
+            "start": 682.32,
+            "end": 685.32,
+            "text": " What we did before, we picked this edge."
+        },
+        {
+            "start": 685.32,
+            "end": 688.32,
+            "text": " Now, from zero to source, the distance from source to source is zero."
+        },
+        {
+            "start": 688.32,
+            "end": 690.32,
+            "text": " First of all, we pick this edge."
+        },
+        {
+            "start": 690.32,
+            "end": 693.32,
+            "text": " We will pick this edge, as we will know."
+        },
+        {
+            "start": 693.32,
+            "end": 695.32,
+            "text": " What is the distance for one?"
+        },
+        {
+            "start": 695.32,
+            "end": 697.32,
+            "text": " In fact, we are writing this distance here."
+        },
+        {
+            "start": 697.32,
+            "end": 700.32,
+            "text": " By the way, we have already given this information here."
+        },
+        {
+            "start": 701.32,
+            "end": 703.32,
+            "text": " So, if we want, we can also remove this."
+        },
+        {
+            "start": 703.32,
+            "end": 705.32,
+            "text": " What is the current distance?"
+        },
+        {
+            "start": 705.32,
+            "end": 708.32,
+            "text": " This is zero, infinity, infinity, infinity, infinity."
+        },
+        {
+            "start": 708.32,
+            "end": 710.32,
+            "text": " Similarly, these are our distances."
+        },
+        {
+            "start": 710.32,
+            "end": 716.32,
+            "text": " We will see, from zero to one, the distance from this edge is 2, but already, it is infinity."
+        },
+        {
+            "start": 716.32,
+            "end": 720.32,
+            "text": " So, definitely, it is a small 2 from infinity, so we have a shorter distance."
+        },
+        {
+            "start": 720.32,
+            "end": 722.32,
+            "text": " So, here, we are going to update this value."
+        },
+        {
+            "start": 722.32,
+            "end": 725.32,
+            "text": " So, here, for one, we have value of 2k equal."
+        },
+        {
+            "start": 725.32,
+            "end": 728.32,
+            "text": " Similarly, if we look at this edge, what is the distance?"
+        },
+        {
+            "start": 728.32,
+            "end": 732.32,
+            "text": " Here, distance is 2x, we have infinity, so we will update it to 4."
+        },
+        {
+            "start": 732.32,
+            "end": 735.32,
+            "text": " So, here, for two, we have value of 4."
+        },
+        {
+            "start": 735.32,
+            "end": 737.32,
+            "text": " Now, we will see this edge."
+        },
+        {
+            "start": 737.32,
+            "end": 739.32,
+            "text": " We have seen this edge."
+        },
+        {
+            "start": 739.32,
+            "end": 741.32,
+            "text": " We have seen the difference in the market."
+        },
+        {
+            "start": 741.32,
+            "end": 742.32,
+            "text": " We have seen this edge."
+        },
+        {
+            "start": 742.32,
+            "end": 744.32,
+            "text": " Now, we will see this edge."
+        },
+        {
+            "start": 744.32,
+            "end": 746.32,
+            "text": " Here, we will see the distance."
+        },
+        {
+            "start": 746.32,
+            "end": 748.32,
+            "text": " So, for one, what is the current distance?"
+        },
+        {
+            "start": 748.32,
+            "end": 750.32,
+            "text": " It is equal to 2."
+        },
+        {
+            "start": 750.32,
+            "end": 757.32,
+            "text": " If we take this path and take the path of 2, then this distance is going to be minus 2."
+        },
+        {
+            "start": 757.32,
+            "end": 760.32,
+            "text": " If we talk about the distance, for one, we have already taken distance from 2."
+        },
+        {
+            "start": 760.32,
+            "end": 764.32,
+            "text": " So, for two, if we add minus 4, this is 2."
+        },
+        {
+            "start": 764.32,
+            "end": 767.32,
+            "text": " If we add minus 4 inside this, this is going to be minus 2."
+        },
+        {
+            "start": 767.32,
+            "end": 770.32,
+            "text": " Minus 2 is a small 4 from this edge."
+        },
+        {
+            "start": 770.32,
+            "end": 771.32,
+            "text": " This is 4."
+        },
+        {
+            "start": 771.32,
+            "end": 773.32,
+            "text": " So, 4 is greater than minus 2."
+        },
+        {
+            "start": 773.32,
+            "end": 775.32,
+            "text": " So, what we will do is, we will update this 4."
+        },
+        {
+            "start": 775.32,
+            "end": 778.32,
+            "text": " And this will now become minus 2."
+        },
+        {
+            "start": 778.32,
+            "end": 779.32,
+            "text": " So, basically, this is 2."
+        },
+        {
+            "start": 779.32,
+            "end": 782.32,
+            "text": " Now, we have value of minus 2k equal."
+        },
+        {
+            "start": 782.32,
+            "end": 784.32,
+            "text": " So, we have also seen this edge."
+        },
+        {
+            "start": 784.32,
+            "end": 786.32,
+            "text": " Next, we can see this edge."
+        },
+        {
+            "start": 786.32,
+            "end": 789.32,
+            "text": " So, we have found that here, there is an infinity here."
+        },
+        {
+            "start": 789.32,
+            "end": 791.32,
+            "text": " But, there is a shorter path."
+        },
+        {
+            "start": 791.32,
+            "end": 792.32,
+            "text": " 2 minus 1."
+        },
+        {
+            "start": 792.32,
+            "end": 793.32,
+            "text": " So, here, the path will come to us."
+        },
+        {
+            "start": 793.32,
+            "end": 794.32,
+            "text": " 1k equal."
+        },
+        {
+            "start": 794.32,
+            "end": 796.32,
+            "text": " You will update the same value."
+        },
+        {
+            "start": 796.32,
+            "end": 799.32,
+            "text": " Next, we can observe our edge."
+        },
+        {
+            "start": 799.32,
+            "end": 801.32,
+            "text": " We will observe this edge."
+        },
+        {
+            "start": 801.32,
+            "end": 805.32,
+            "text": " So, here, the shorter path will be minus 2 plus 2, which is going to be 0."
+        },
+        {
+            "start": 805.32,
+            "end": 807.32,
+            "text": " So, we will update this to 0."
+        },
+        {
+            "start": 807.32,
+            "end": 809.32,
+            "text": " Then, we will observe this edge."
+        },
+        {
+            "start": 809.32,
+            "end": 812.32,
+            "text": " Here, 0 is 0 plus 4."
+        },
+        {
+            "start": 812.32,
+            "end": 815.32,
+            "text": " So, this 4 distance will be 4 is not lesser or less than 1."
+        },
+        {
+            "start": 815.32,
+            "end": 818.32,
+            "text": " So, in this case, we do not have any edge relaxation."
+        },
+        {
+            "start": 818.32,
+            "end": 822.32,
+            "text": " We have tried all edges and we have got this final value."
+        },
+        {
+            "start": 822.32,
+            "end": 826.32,
+            "text": " Now, what we have to do is, repeat the same process twice."
+        },
+        {
+            "start": 826.32,
+            "end": 828.32,
+            "text": " Repeat the same process."
+        },
+        {
+            "start": 828.32,
+            "end": 830.32,
+            "text": " Now, we have some final distance values."
+        },
+        {
+            "start": 830.32,
+            "end": 833.32,
+            "text": " So, here, now, we have distance 2."
+        },
+        {
+            "start": 833.32,
+            "end": 835.32,
+            "text": " Here, 1 here, 0 here, minus 2."
+        },
+        {
+            "start": 835.32,
+            "end": 837.32,
+            "text": " Now, we have to repeat the same process twice."
+        },
+        {
+            "start": 837.32,
+            "end": 839.32,
+            "text": " So, here, we will observe this edge."
+        },
+        {
+            "start": 839.32,
+            "end": 841.32,
+            "text": " So, this distance will be 2k equal."
+        },
+        {
+            "start": 841.32,
+            "end": 843.32,
+            "text": " You already have a available here."
+        },
+        {
+            "start": 843.32,
+            "end": 846.32,
+            "text": " So, here, we already have this 2 value."
+        },
+        {
+            "start": 846.32,
+            "end": 848.32,
+            "text": " If we look at this particular edge,"
+        },
+        {
+            "start": 848.32,
+            "end": 850.32,
+            "text": " here, the distance will be 4."
+        },
+        {
+            "start": 850.32,
+            "end": 853.32,
+            "text": " But, here, the smaller value is already which is minus 2."
+        },
+        {
+            "start": 853.32,
+            "end": 856.32,
+            "text": " So, this value will be the same as we have, which is equal to minus 2."
+        },
+        {
+            "start": 856.32,
+            "end": 859.32,
+            "text": " If we look at this edge, here, the distance will be 2nd minus 2."
+        },
+        {
+            "start": 859.32,
+            "end": 860.32,
+            "text": " Minus 2 is already."
+        },
+        {
+            "start": 860.32,
+            "end": 862.32,
+            "text": " So, we do not have to change anything in this."
+        },
+        {
+            "start": 862.32,
+            "end": 864.32,
+            "text": " Next, we will observe this edge."
+        },
+        {
+            "start": 864.32,
+            "end": 866.32,
+            "text": " So, we already have distance 1."
+        },
+        {
+            "start": 866.32,
+            "end": 867.32,
+            "text": " We do not have to change anything."
+        },
+        {
+            "start": 867.32,
+            "end": 869.32,
+            "text": " So, we will update the distance here."
+        },
+        {
+            "start": 869.32,
+            "end": 870.32,
+            "text": " This is equal to 1."
+        },
+        {
+            "start": 870.32,
+            "end": 872.32,
+            "text": " Next, we will have this edge."
+        },
+        {
+            "start": 872.32,
+            "end": 873.32,
+            "text": " We already have a distance 0."
+        },
+        {
+            "start": 873.32,
+            "end": 875.32,
+            "text": " We do not have to change anything in this."
+        },
+        {
+            "start": 875.32,
+            "end": 877.32,
+            "text": " And, next, we will have this edge."
+        },
+        {
+            "start": 877.32,
+            "end": 879.32,
+            "text": " So, this is the 4th edge."
+        },
+        {
+            "start": 879.32,
+            "end": 881.32,
+            "text": " But, we already have a smaller value."
+        },
+        {
+            "start": 881.32,
+            "end": 883.32,
+            "text": " So, we do not have to change anything here."
+        },
+        {
+            "start": 883.32,
+            "end": 885.32,
+            "text": " So, we will have the same values in the iteration."
+        },
+        {
+            "start": 885.32,
+            "end": 888.32,
+            "text": " In fact, if we repeat it for the third time or fourth time."
+        },
+        {
+            "start": 888.32,
+            "end": 892.32,
+            "text": " Then, we will have the same values for this particular graph."
+        },
+        {
+            "start": 892.32,
+            "end": 895.32,
+            "text": " So, these are the final distances we have calculated."
+        },
+        {
+            "start": 895.32,
+            "end": 897.32,
+            "text": " And, this is the answer we have calculated."
+        },
+        {
+            "start": 897.32,
+            "end": 899.32,
+            "text": " 0, 2, minus 2, 0 and 1."
+        },
+        {
+            "start": 899.32,
+            "end": 901.32,
+            "text": " These are the same values, which we have calculated logically."
+        },
+        {
+            "start": 901.32,
+            "end": 905.32,
+            "text": " So, this is how the Bellman 4th algorithm works."
+        },
+        {
+            "start": 905.32,
+            "end": 907.32,
+            "text": " We have also done a dry run."
+        },
+        {
+            "start": 907.32,
+            "end": 909.32,
+            "text": " Now, let's convert this pseudo code into code."
+        },
+        {
+            "start": 909.32,
+            "end": 912.32,
+            "text": " And, then, we will talk about time complexity and basic logic."
+        },
+        {
+            "start": 912.32,
+            "end": 914.32,
+            "text": " So, here, we have already created a graph."
+        },
+        {
+            "start": 914.32,
+            "end": 916.32,
+            "text": " We are going to create a new function."
+        },
+        {
+            "start": 916.32,
+            "end": 919.32,
+            "text": " Let's call it void Bellman 4th."
+        },
+        {
+            "start": 919.32,
+            "end": 922.32,
+            "text": " And, we are going to pass three pieces of information."
+        },
+        {
+            "start": 922.32,
+            "end": 924.32,
+            "text": " First of all, we will have our source node."
+        },
+        {
+            "start": 924.32,
+            "end": 925.32,
+            "text": " Which we will have to be zero."
+        },
+        {
+            "start": 925.32,
+            "end": 928.32,
+            "text": " After that, we will pass our graph."
+        },
+        {
+            "start": 928.32,
+            "end": 931.32,
+            "text": " And, we will pass total number of vertices."
+        },
+        {
+            "start": 931.32,
+            "end": 936.32,
+            "text": " So, from here, we will call our Bellman 4th function."
+        },
+        {
+            "start": 936.32,
+            "end": 940.32,
+            "text": " With source node 0, our graph G and total number of vertices."
+        },
+        {
+            "start": 940.32,
+            "end": 943.32,
+            "text": " All the shortest distances are printed in this function."
+        },
+        {
+            "start": 943.32,
+            "end": 947.32,
+            "text": " First of all, let's create a vector to store our distance values."
+        },
+        {
+            "start": 947.32,
+            "end": 953.32,
+            "text": " Let's take this size in V and initialize it with int max."
+        },
+        {
+            "start": 953.32,
+            "end": 956.32,
+            "text": " But, distance of source is always initialized with zero value."
+        },
+        {
+            "start": 957.32,
+            "end": 959.32,
+            "text": " We have to write our logic."
+        },
+        {
+            "start": 959.32,
+            "end": 962.32,
+            "text": " Which is, we will run our loop for V minus 1."
+        },
+        {
+            "start": 962.32,
+            "end": 965.32,
+            "text": " I less than V minus 1."
+        },
+        {
+            "start": 965.32,
+            "end": 968.32,
+            "text": " And, after that, we will start traversing the graph."
+        },
+        {
+            "start": 968.32,
+            "end": 971.32,
+            "text": " To traverse the graph, we have to go to a vertex."
+        },
+        {
+            "start": 971.32,
+            "end": 974.32,
+            "text": " I equal 0, I less than V."
+        },
+        {
+            "start": 974.32,
+            "end": 977.32,
+            "text": " Or, in the I of I, we have taken the U in the iterator."
+        },
+        {
+            "start": 977.32,
+            "end": 980.32,
+            "text": " So that the symbols we need to create should be the same."
+        },
+        {
+            "start": 980.32,
+            "end": 983.32,
+            "text": " Because, for this U, we will talk about V at the neighbor."
+        },
+        {
+            "start": 983.32,
+            "end": 987.32,
+            "text": " So, when we imagine the edges in the edge of the graph,"
+        },
+        {
+            "start": 987.32,
+            "end": 990.32,
+            "text": " we imagine some edges from this way,"
+        },
+        {
+            "start": 990.32,
+            "end": 992.32,
+            "text": " where we have a direction of V from U."
+        },
+        {
+            "start": 992.32,
+            "end": 995.32,
+            "text": " We have already selected V for this."
+        },
+        {
+            "start": 995.32,
+            "end": 997.32,
+            "text": " We have the edge of E."
+        },
+        {
+            "start": 997.32,
+            "end": 1001.32,
+            "text": " This logic is written because, in the edge of the edge of the graph,"
+        },
+        {
+            "start": 1001.32,
+            "end": 1004.32,
+            "text": " we have stored the graph information."
+        },
+        {
+            "start": 1004.32,
+            "end": 1007.32,
+            "text": " So, for the graph of U, we have all the edges."
+        },
+        {
+            "start": 1007.32,
+            "end": 1010.32,
+            "text": " Now, we have to perform the edge relaxation,"
+        },
+        {
+            "start": 1010.32,
+            "end": 1017.32,
+            "text": " the distance of E.V becomes greater than distance of U plus E.V."
+        },
+        {
+            "start": 1017.32,
+            "end": 1026.3200000000002,
+            "text": " So, in this case, we have to update E.V to the distance of U plus E.V."
+        },
+        {
+            "start": 1026.3200000000002,
+            "end": 1029.3200000000002,
+            "text": " So, this is how we have performed edge relaxation."
+        },
+        {
+            "start": 1029.3200000000002,
+            "end": 1031.3200000000002,
+            "text": " This is the edge relaxation step."
+        },
+        {
+            "start": 1031.3200000000002,
+            "end": 1034.3200000000002,
+            "text": " And, this is the entire logic of the Bellman-Fodil Corridor."
+        },
+        {
+            "start": 1034.3200000000002,
+            "end": 1037.3200000000002,
+            "text": " Now, we have to run a loop for all the smallest distances."
+        },
+        {
+            "start": 1037.32,
+            "end": 1041.32,
+            "text": " For the interval, I less than V, I plus plus,"
+        },
+        {
+            "start": 1041.32,
+            "end": 1046.32,
+            "text": " we are going to see out distance of I with some space."
+        },
+        {
+            "start": 1046.32,
+            "end": 1050.32,
+            "text": " And, we are going to see out the end of line."
+        },
+        {
+            "start": 1050.32,
+            "end": 1056.32,
+            "text": " Let's say this is the entire logic and we are going to run a loop again."
+        },
+        {
+            "start": 1056.32,
+            "end": 1058.32,
+            "text": " And, these are the values that we are going to get."
+        },
+        {
+            "start": 1058.32,
+            "end": 1059.32,
+            "text": " So, we have values of the line."
+        },
+        {
+            "start": 1059.32,
+            "end": 1063.32,
+            "text": " We have values of 0, 2, minus 2, 0 and 1."
+        },
+        {
+            "start": 1063.32,
+            "end": 1065.32,
+            "text": " So, we have the same values,"
+        },
+        {
+            "start": 1065.32,
+            "end": 1068.32,
+            "text": " which we have calculated and calculated in the algorithm."
+        },
+        {
+            "start": 1068.32,
+            "end": 1071.32,
+            "text": " Now, the core of this algorithm is the logic of the core."
+        },
+        {
+            "start": 1071.32,
+            "end": 1073.32,
+            "text": " Let's try to understand it once."
+        },
+        {
+            "start": 1073.32,
+            "end": 1077.32,
+            "text": " Basically, what we are doing with dynamic programming is V minus 1 times."
+        },
+        {
+            "start": 1077.32,
+            "end": 1078.32,
+            "text": " Why are we running a loop?"
+        },
+        {
+            "start": 1078.32,
+            "end": 1083.32,
+            "text": " Because, if we look carefully, if we have a connected, directed graph,"
+        },
+        {
+            "start": 1083.32,
+            "end": 1088.32,
+            "text": " then, within that, we have to reach a V node from a particular source node."
+        },
+        {
+            "start": 1088.32,
+            "end": 1092.32,
+            "text": " And, in the middle, we also insert the nodes in the Atmax."
+        },
+        {
+            "start": 1092.32,
+            "end": 1095.32,
+            "text": " So, we are going to consider the length of the loop."
+        },
+        {
+            "start": 1095.32,
+            "end": 1098.32,
+            "text": " We are going to reach a V node from any source to any V node."
+        },
+        {
+            "start": 1098.32,
+            "end": 1101.32,
+            "text": " At most, for the shortest part,"
+        },
+        {
+            "start": 1101.32,
+            "end": 1106.32,
+            "text": " we have V minus 1 edges, which we will go through."
+        },
+        {
+            "start": 1106.32,
+            "end": 1111.32,
+            "text": " If we have to reach from 0 to 4, then, 1, 2, 3, 4."
+        },
+        {
+            "start": 1111.32,
+            "end": 1114.32,
+            "text": " If we have a V value of 5, then, how many edges are we going to reach?"
+        },
+        {
+            "start": 1114.32,
+            "end": 1119.32,
+            "text": " V minus 1, which is 4 edges, which we can reach from any node from any node in the graph."
+        },
+        {
+            "start": 1119.32,
+            "end": 1121.32,
+            "text": " So, the Bellman-Fodell algorithm works in this way."
+        },
+        {
+            "start": 1121.32,
+            "end": 1125.32,
+            "text": " If we are traversing the first iteration, then, in the first iteration,"
+        },
+        {
+            "start": 1125.32,
+            "end": 1129.32,
+            "text": " we consider all the paths in each single node,"
+        },
+        {
+            "start": 1129.32,
+            "end": 1134.32,
+            "text": " which we can reach at most 1 edge."
+        },
+        {
+            "start": 1134.32,
+            "end": 1138.32,
+            "text": " Similarly, in the second iteration, we consider all the paths,"
+        },
+        {
+            "start": 1138.32,
+            "end": 1142.32,
+            "text": " where we can reach at most 2 edges."
+        },
+        {
+            "start": 1142.32,
+            "end": 1146.32,
+            "text": " And, in the third iteration, we consider all the paths."
+        },
+        {
+            "start": 1147.32,
+            "end": 1151.32,
+            "text": " Where we can reach at most 3 edges, then, how many edges are we going to reach?"
+        },
+        {
+            "start": 1151.32,
+            "end": 1154.32,
+            "text": " How many maximum V minus 1 edges are we going to reach?"
+        },
+        {
+            "start": 1154.32,
+            "end": 1158.32,
+            "text": " So, we have to be able to reach at least 1 iteration."
+        },
+        {
+            "start": 1158.32,
+            "end": 1162.32,
+            "text": " So, the core logic is that, to reach a node,"
+        },
+        {
+            "start": 1162.32,
+            "end": 1165.32,
+            "text": " the maximum edge is required to reach at most."
+        },
+        {
+            "start": 1165.32,
+            "end": 1169.32,
+            "text": " What will happen to all the maximum edges?"
+        },
+        {
+            "start": 1169.32,
+            "end": 1173.32,
+            "text": " We are going to reach the final answer to all the paths,"
+        },
+        {
+            "start": 1173.32,
+            "end": 1175.32,
+            "text": " with the help of Bellman-Fodell algorithm."
+        },
+        {
+            "start": 1175.32,
+            "end": 1178.32,
+            "text": " That is why, our iteration is V minus 1 iteration,"
+        },
+        {
+            "start": 1178.32,
+            "end": 1181.32,
+            "text": " because we are trying to consider the longest path possible,"
+        },
+        {
+            "start": 1181.32,
+            "end": 1184.32,
+            "text": " to any particular node in the graph."
+        },
+        {
+            "start": 1184.32,
+            "end": 1189.32,
+            "text": " This was our V minus 1 logic, plus, there is one more interesting thing about Bellman-Fodell-Fodell algorithm."
+        },
+        {
+            "start": 1189.32,
+            "end": 1195.32,
+            "text": " That, Bellman-Fodell algorithm works in negative weight cycles."
+        },
+        {
+            "start": 1195.32,
+            "end": 1198.32,
+            "text": " In fact, in the negative weight cycles,"
+        },
+        {
+            "start": 1198.32,
+            "end": 1202.32,
+            "text": " our shortest distance, the thing that is in the logic, is not even the logic."
+        },
+        {
+            "start": 1202.32,
+            "end": 1207.32,
+            "text": " For example, how we have a graph, where we have a cycle."
+        },
+        {
+            "start": 1207.32,
+            "end": 1211.32,
+            "text": " Now, there is no problem in the cycle, we can get a cycle inside our graph."
+        },
+        {
+            "start": 1211.32,
+            "end": 1216.32,
+            "text": " So, if we do this graph, we can reverse this edge."
+        },
+        {
+            "start": 1216.32,
+            "end": 1218.32,
+            "text": " So, what will happen to this cycle?"
+        },
+        {
+            "start": 1218.32,
+            "end": 1222.32,
+            "text": " If we say, this is our edge, if this is the edge,"
+        },
+        {
+            "start": 1222.32,
+            "end": 1224.32,
+            "text": " and we just opposite its direction."
+        },
+        {
+            "start": 1224.32,
+            "end": 1227.32,
+            "text": " So, this graph will get a cycle inside the cycle."
+        },
+        {
+            "start": 1227.32,
+            "end": 1229.32,
+            "text": " But, what will happen to this cycle?"
+        },
+        {
+            "start": 1229.32,
+            "end": 1232.32,
+            "text": " What will happen to all the edges of the cycle?"
+        },
+        {
+            "start": 1232.32,
+            "end": 1236.32,
+            "text": " Minus 4 plus 4 will be cancelled, 2 and minus 1 total will be total."
+        },
+        {
+            "start": 1236.32,
+            "end": 1240.32,
+            "text": " The weight will be completely cycle, that will be positive."
+        },
+        {
+            "start": 1240.32,
+            "end": 1243.32,
+            "text": " So, in this case, we will work in Bellman-Fodell algorithm."
+        },
+        {
+            "start": 1243.32,
+            "end": 1245.32,
+            "text": " In fact, you can take it as a homework problem,"
+        },
+        {
+            "start": 1245.32,
+            "end": 1248.32,
+            "text": " to pause the lecture here, if we had a graph,"
+        },
+        {
+            "start": 1248.32,
+            "end": 1252.32,
+            "text": " then, in Bellman-Fodell, we could calculate the answer to this."
+        },
+        {
+            "start": 1252.32,
+            "end": 1255.32,
+            "text": " So, in this case, we will work in Bellman-Fodell."
+        },
+        {
+            "start": 1255.32,
+            "end": 1261.32,
+            "text": " But, if this cycle exists, in which this is the direction basically,"
+        },
+        {
+            "start": 1261.32,
+            "end": 1264.32,
+            "text": " but, the edge of the edge of the cycle,"
+        },
+        {
+            "start": 1264.32,
+            "end": 1267.32,
+            "text": " let's suppose, minus 1 minus 2 minus 3 is something like this."
+        },
+        {
+            "start": 1267.32,
+            "end": 1271.32,
+            "text": " In this case, we can't work in Bellman-Fodell algorithm."
+        },
+        {
+            "start": 1271.32,
+            "end": 1274.32,
+            "text": " Because, in the case of this weight, this value is equal to minus 6."
+        },
+        {
+            "start": 1274.32,
+            "end": 1277.32,
+            "text": " Whenever, the value of negative, the value of the total is negative,"
+        },
+        {
+            "start": 1277.32,
+            "end": 1280.32,
+            "text": " in that case, we can't make the shortest distance distance."
+        },
+        {
+            "start": 1280.32,
+            "end": 1281.32,
+            "text": " Why not make the distance distance?"
+        },
+        {
+            "start": 1281.32,
+            "end": 1282.32,
+            "text": " Because, what will we do?"
+        },
+        {
+            "start": 1282.32,
+            "end": 1285.32,
+            "text": " If we take it as source, then, let's suppose,"
+        },
+        {
+            "start": 1285.32,
+            "end": 1287.32,
+            "text": " here, we have written distance, we have written 0,"
+        },
+        {
+            "start": 1287.32,
+            "end": 1289.32,
+            "text": " here, we have taken infinity here."
+        },
+        {
+            "start": 1289.32,
+            "end": 1293.32,
+            "text": " What we will do is, we will update the distance here,"
+        },
+        {
+            "start": 1293.32,
+            "end": 1295.32,
+            "text": " this distance will be shorter, minus 1."
+        },
+        {
+            "start": 1295.32,
+            "end": 1298.32,
+            "text": " Similarly, we will update this distance,"
+        },
+        {
+            "start": 1298.32,
+            "end": 1301.32,
+            "text": " if we see this edge, then, this distance will be minus 3."
+        },
+        {
+            "start": 1301.32,
+            "end": 1304.32,
+            "text": " Similarly, what will be the distance of our source?"
+        },
+        {
+            "start": 1304.32,
+            "end": 1306.32,
+            "text": " The update will be, this will be minus 6."
+        },
+        {
+            "start": 1306.32,
+            "end": 1307.32,
+            "text": " What is minus 6?"
+        },
+        {
+            "start": 1307.32,
+            "end": 1309.32,
+            "text": " If we have less than 0, then minus 6 will be."
+        },
+        {
+            "start": 1309.32,
+            "end": 1312.32,
+            "text": " Now, when we iterate, then, we will go here."
+        },
+        {
+            "start": 1312.32,
+            "end": 1313.32,
+            "text": " Now, what we are doing?"
+        },
+        {
+            "start": 1313.32,
+            "end": 1316.32,
+            "text": " If we add minus 6 to minus 1, then, this value will be"
+        },
+        {
+            "start": 1316.32,
+            "end": 1318.32,
+            "text": " minus 7."
+        },
+        {
+            "start": 1318.32,
+            "end": 1322.32,
+            "text": " Similarly, minus 7 to minus 2, we will add this value to minus 9 to equal."
+        },
+        {
+            "start": 1322.32,
+            "end": 1326.32,
+            "text": " Minus 9 to minus 3, we will add this value to minus 12 to equal."
+        },
+        {
+            "start": 1326.32,
+            "end": 1329.32,
+            "text": " And, we will traverse all the times,"
+        },
+        {
+            "start": 1329.32,
+            "end": 1332.32,
+            "text": " all the times, the values will be smaller, smaller, smaller."
+        },
+        {
+            "start": 1332.32,
+            "end": 1334.32,
+            "text": " So, the one, in which the graph,"
+        },
+        {
+            "start": 1334.32,
+            "end": 1336.32,
+            "text": " the negative weights exist."
+        },
+        {
+            "start": 1336.32,
+            "end": 1338.32,
+            "text": " There is no limit there."
+        },
+        {
+            "start": 1338.32,
+            "end": 1342.32,
+            "text": " This is not the V minus 1 iteration, then, we will have the shortest value."
+        },
+        {
+            "start": 1342.32,
+            "end": 1344.32,
+            "text": " Because, wherever we have negative weights,"
+        },
+        {
+            "start": 1344.32,
+            "end": 1346.32,
+            "text": " we will traverse all the times,"
+        },
+        {
+            "start": 1346.32,
+            "end": 1348.32,
+            "text": " the cycle will be smaller,"
+        },
+        {
+            "start": 1348.32,
+            "end": 1350.32,
+            "text": " the path will be smaller."
+        },
+        {
+            "start": 1350.32,
+            "end": 1352.32,
+            "text": " So, there is no limit, how much can be smaller?"
+        },
+        {
+            "start": 1352.32,
+            "end": 1354.32,
+            "text": " The path is minus infinity, so much can be smaller."
+        },
+        {
+            "start": 1354.32,
+            "end": 1358.32,
+            "text": " So, in such cases, we don't calculate the shortest distance."
+        },
+        {
+            "start": 1358.32,
+            "end": 1362.32,
+            "text": " So, if the cycle is in our negative weighted graph,"
+        },
+        {
+            "start": 1362.32,
+            "end": 1365.32,
+            "text": " then, in that case, the Bellman-Fodil is not going to work."
+        },
+        {
+            "start": 1365.32,
+            "end": 1368.32,
+            "text": " Now, let's talk about the time-gumlicity of the algorithm."
+        },
+        {
+            "start": 1368.32,
+            "end": 1372.32,
+            "text": " This is our logic, which works in our Bellman-Fodil."
+        },
+        {
+            "start": 1372.32,
+            "end": 1374.32,
+            "text": " We know how many times we run the code,"
+        },
+        {
+            "start": 1374.32,
+            "end": 1375.32,
+            "text": " we have to run the V times,"
+        },
+        {
+            "start": 1375.32,
+            "end": 1378.32,
+            "text": " and we are doing the code in all the edges."
+        },
+        {
+            "start": 1378.32,
+            "end": 1380.32,
+            "text": " That is, we are doing the same thing,"
+        },
+        {
+            "start": 1380.32,
+            "end": 1382.32,
+            "text": " considering the same edge,"
+        },
+        {
+            "start": 1382.32,
+            "end": 1384.32,
+            "text": " and performing the edge relaxation."
+        },
+        {
+            "start": 1384.32,
+            "end": 1387.32,
+            "text": " So, in our code, V iterations,"
+        },
+        {
+            "start": 1387.32,
+            "end": 1389.32,
+            "text": " and E, we are doing the edges,"
+        },
+        {
+            "start": 1389.32,
+            "end": 1394.32,
+            "text": " so, big of V into E is going to be the time-gumlicity of Bellman-Fodil."
+        },
+        {
+            "start": 1394.32,
+            "end": 1398.32,
+            "text": " So, this is how we perform Bellman-Fodil to calculate the shortest distance."
+        },
+        {
+            "start": 1398.32,
+            "end": 1400.32,
+            "text": " So, if you have successfully completed today's lecture,"
+        },
+        {
+            "start": 1400.32,
+            "end": 1402.32,
+            "text": " then you can market and is down in the comments."
+        },
+        {
+            "start": 1402.32,
+            "end": 1404.32,
+            "text": " Also, share your progress with me on Twitter,"
+        },
+        {
+            "start": 1404.32,
+            "end": 1407.32,
+            "text": " which will be in the description box in the description box."
+        },
+        {
+            "start": 1407.32,
+            "end": 1410.32,
+            "text": " I hope that our DSS series is going very well,"
+        },
+        {
+            "start": 1410.32,
+            "end": 1413.32,
+            "text": " and there are a lot of things in which we are looking at the series."
+        },
+        {
+            "start": 1413.32,
+            "end": 1416.32,
+            "text": " I will see you in the next lecture, till then keep learning and keep practicing."
+        }
+    ]
+}

@@ -1,0 +1,1128 @@
+{
+    "video_id": "sqyCBvEQN9c",
+    "title": "L80. First Unique Character in String | Easy - Leetcode387",
+    "language": "hi",
+    "text": " Hi everyone, today we are going to solve an interesting DS equation which is called first uni character in a string. Now if we want to solve DSC, then we will get the available in the list and there is a link for a company wise DSC sheet in the description box. So start with your question, this is called first uni character in a string and this is also problem number 387 on lead code. Now the same question is a different form and also in a different name. And the second form of the problem is called first non-repeating character in a string. So both these questions are the same, their solutions and approaches are the same. So let us ask this question or this question, we have to device the same solution. Now we have a string given in question, which we have a lot of characters. For example, for our string we have to visualize a little bit for our visualization purpose. So we have different characters in which we have different characters. When we will do the traverses and we will do the solution, then we will keep this string and we will create a different area. So this is our string in which we have different characters. We have to return the non-repeating character to our first uni character. For example, if we have different characters in our different form, if these are the indexes, then the L that is repeating, the E that is repeating, then basically first non-repeating character is V and its index is 2k equal, so 2 should be our final answer. If there is no first non-repeating character in this case, for example, we have a string, A, A, B, B. So there is no non-repeating character in this case, so we will return it in answer, minus 1 value. And this is a question which we want to solve. Now to solve the question, there are a lot of different approaches that exist. We will use the approach we will use in our Q-based approach. First of all, let's think logically that if we have to remove non-repeating character or uni character, then we have to track it in a way that we have to exist in the string until which characters we have. For example, if we stand on this E, then we should know how many characters have we already reached the E in these characters? So we have to store our characters' frequency in their count in some way. And to store them, we generally use sets or maps. So what we are going to do is to use an unordered map. Because we have to store it from one side only to the other. We don't need an order, so we are going to use an unordered map, which will store each character for its frequency. We are using this data structure to track all the elements that we have already done. We can visualize the unordered map in some way, which will have all our characters and frequency in their count in each way. And when we want to remove non-repeating, we want to remove the first unique. So if we traverse the forward fashion string, then we will give the elements to the beginning as compared to the other elements. For example, if we have a string, then we have a Cd. So all the characters are unique in this. It means that the answer can be a, b, b, c, b, c, d, b, c, d, b, c, if we only want non-repeating. But because we are talking about first unique, So it means that the first string exists in the higher priority. Which exists in the end, it has a little less priority. If we have two answers, then we will pick the first one. So the priority order is the answer, we call it the fee for type of processing. That is, the answer will exist first in our priority. Now we know that the queue data structure is also a fee for type of structure. So if we have the answers, which are possible to exist, If we have to store and process them in fee for fashion, then we can use the queue data structure. So the second data structure that we are going to use in this question is going to be a queue. Which we will store all possible answers in which we will store the index of our string. And we can visualize this way. We already know that our queue data structure has a front, a back, And in fee for fashion, we will store all possible answers. Now what we want to store in our queue is all the viable answers. We will try to find out the answer in which we will always keep unique elements. If we try to repeat the elements in queue, then we will try to pop them. Because the most important element in queue is the front of the queue. And we will assume that the answer is the front of the queue. So this is the basic fund that is based on which our entire logic is formed. Now in approach, we will traverse our string characters. First of all, we will go to L. If L already doesn't exist in our map, it means that L is a character that is currently doing the first time. Now we are checking the string at L only once. That means that the unique element is created in queue. So what we will do is we will store the element in queue. And we will store it in the map with the frequency of 1. Now we will check that there is no repeating element in queue. For us, the answer to our queue is L on the front. L's frequency is now equal to 1. That means it is not repeating. So now we are going to move on to the next element. For the same work, we will do E. For E, we will check first that map doesn't exist. It means E is unique. Till now, we have seen the characters in E. So we will store E in R queue. And then we will store E in R map with the frequency of 1. Then why we will check that there is no repeating character in queue? For us, the answer is L. So first of all, we will start checking the front. If L's frequency is more than 1, then it is repeating. But L's frequency is 1. So we have to check the frequency of the queue. That is equal to 1. That means all the elements are unique. Then we are going to move on to the next character. We will check that the map doesn't exist. That means it is unique. So we will do the queue in queue. And we will store the map with the frequency of 1. Then we will check that again. Because the element in the queue is unique. So yes, it has a frequency of 1. It is a unique character. That means till now, we have analyzed all the strings in the unit. Then we are going to move on to the next character, which is E. We will check E. Does the map already exist? E in the map already exists. So we don't want to store it in queue. Because only in queue, unique elements will be stored in the answers. So we are not going to store this character in the queue. But if we want to increase the frequency in the map, then we can increase it. The map in this E will now exist with the frequency of 2. We are increasing the frequency queue so that if we already exist in queue, then we will check the same frequency to remove it from the queue. That is an element unique element or repeating element. So it is very important to store this frequency in order to make the answer to the future. This is decided to make the answer. Who will not be able to make it? Then we are going to move on to the next character, which is L. Now for L, we will check the map in the queue. Yes, we will not add the queue in the map. But we will increase the frequency in the map and do 2. Now we will check the queue in the map. Does this repeating character exist? So we will start with the front. There is L on the front. There is L on the front. That is, L is a repeating character, non-unique. So what we will do now? We will pop it. And now the queue will have a new front element, which is E. Now for E, we will also work on the same thing for E. Is this repeating or not? E is the frequency since 2, so it is a non-unique repeating character. So E can't be our answer. So we have to pop this too. And here we will be able to understand that what importance was E to store the frequency? Even before L existed, then E was there. But we have also stored this frequency as we don't know what character the future will be. Then we are going to pop E. And now we will have V. Because we will check the frequency in V. This frequency is 1. So we can leave this as it is. And finally we will go out of our loop. At the end, we have traversed the whole string. If we exist on our queue front, then that is going to be our unique element, our answer. And why is it empty? That means no element exists. For example, if we had one more V here, then in that case, the frequency would have gone to 2. And we would have popped this way. So in that case, the answer would have been minus 1. But because we have an element exists. So this is going to be the final answer. Now here, because we have stored the characters here, we have shown them visually. But because we want to return the index value, which is 2 and not the character itself. So we will store the integer index in our queue, the character. So this is a small change that will be different in our logic and code. Now the pseudo code is going to be very easy for this problem. What we want to do basically is use two data structures we have used. In our pseudo code, we basically have to run a loop from i equals 0 to n. In the loop, first we will check our unique character. If he is unique, then we will push him into the queue. So basically, we will check the string in our character. If the map doesn't exist, then we will use the map.fin function. If he doesn't exist, that means this is equal to map.n. So in that case, we will push the queue in the queue, or in fact, not the character itself, and in the map, the character's frequency will be plus plus. Then we will write a loop to remove all of the repeating characters from the queue, which till the queue size is greater than 0. And till the queue in our queue is at the front, the queue in the front will have only index value in the queue. First of all, we have to take out the character from the index, and then we have to check the character in the map, the frequency of this is greater than 1. So in that case, we will pop up this character from the queue. So this is the loop to actually pop all of the repeating elements from the queue. So as soon as this loop is over, or our queue will be empty, or our queue will be in a character. So if our queue is empty, then our answer will be minus 1. And in this case, our answer will be our queue front element. So in this way, this is going to be the pseudo code of the solution. Now let us convert the pseudo code into actual C++ code. The code inside us has this function, which we have to complete. First of all, we are going to create an unordered map with character and integer values. And with that, we will create a queue of integers. First of all, we are going to remove a loop from i equal 0, i less than s dot size i plus plus. If our character is not in the current character, then the map doesn't exist. So s dot i becomes equal to map dot end. So in that case, we are going to push the index of our character into queue. And also, we will do the same for the character to make the frequency in the map. If the character already exists, then whatever frequency is there, for example 1 is 2, then it will not exist. So initialize will be equal to 0. And then we are going to remove all of the repeating values. So until our queue size is greater than 0, and our queue is the element in front, which is index, first of all, we will create a character for it. And then we will create a frequency within the map. If this frequency becomes greater than 1, then we will pop the value from the queue. At the end, we will return if the queue is empty. So in that case, minus 1, L will return the queue on the front of the queue. So this is what the code is going to look like. In this line, we will find the m dot here, and this should be n. So this is what the code is going to look like. Let us run it and submit it. So this is how we solve the problem of finding unique character in a string. If we talk about time complexity, then in time complexity terms, our outer loop is, we know that we run it for a long time. Now in this outer loop, we have used a Y loop. But what are we doing in this Y loop? We are basically working on a character once. So on average, if we think about it, if we push all the characters of the string in our queue, then once we are popping them, we will pop them again. We will pop them again, then we will pop them again, then we will pop them again. So on average, our inner Y loop is irrespective of our outer loop. How many times we run this big of n times, we will run this. So overall, our time complexity is going to be big of n, and we will be leaning on time complexity. If we talk about the space complexity, because we have used an unordered map and queue extra, so here our space complexity is also going to be linear. So this is how we solve the problem of finding the non repeating or the unique character in a string or a string. So if we have successfully completed today's lecture, then you can mark it and down the comments. You can also share your progress with me on today's scaling, how many different books will be found in the description box. For today, we will learn how to learn and keep exploring the mechanics of the lecture.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.56,
+            "text": " Hi everyone, today we are going to solve an interesting DS equation which is called first"
+        },
+        {
+            "start": 8.56,
+            "end": 9.96,
+            "text": " uni character in a string."
+        },
+        {
+            "start": 9.96,
+            "end": 14.4,
+            "text": " Now if we want to solve DSC, then we will get the available in the list and there"
+        },
+        {
+            "start": 14.4,
+            "end": 17.32,
+            "text": " is a link for a company wise DSC sheet in the description box."
+        },
+        {
+            "start": 17.32,
+            "end": 21.68,
+            "text": " So start with your question, this is called first uni character in a string and this"
+        },
+        {
+            "start": 21.68,
+            "end": 24.52,
+            "text": " is also problem number 387 on lead code."
+        },
+        {
+            "start": 24.52,
+            "end": 29.48,
+            "text": " Now the same question is a different form and also in a different name."
+        },
+        {
+            "start": 29.48,
+            "end": 38.44,
+            "text": " And the second form of the problem is called first non-repeating character in a string."
+        },
+        {
+            "start": 38.44,
+            "end": 43.8,
+            "text": " So both these questions are the same, their solutions and approaches are the same."
+        },
+        {
+            "start": 43.8,
+            "end": 48.120000000000005,
+            "text": " So let us ask this question or this question, we have to device the same solution."
+        },
+        {
+            "start": 48.120000000000005,
+            "end": 52.8,
+            "text": " Now we have a string given in question, which we have a lot of characters."
+        },
+        {
+            "start": 52.8,
+            "end": 58.72,
+            "text": " For example, for our string we have to visualize a little bit for our visualization purpose."
+        },
+        {
+            "start": 58.72,
+            "end": 61.0,
+            "text": " So we have different characters in which we have different characters."
+        },
+        {
+            "start": 61.0,
+            "end": 64.03999999999999,
+            "text": " When we will do the traverses and we will do the solution, then we will keep this string"
+        },
+        {
+            "start": 64.03999999999999,
+            "end": 66.32,
+            "text": " and we will create a different area."
+        },
+        {
+            "start": 66.32,
+            "end": 69.44,
+            "text": " So this is our string in which we have different characters."
+        },
+        {
+            "start": 69.44,
+            "end": 76.44,
+            "text": " We have to return the non-repeating character to our first uni character."
+        },
+        {
+            "start": 76.44,
+            "end": 80.88,
+            "text": " For example, if we have different characters in our different form, if these are the indexes,"
+        },
+        {
+            "start": 80.88,
+            "end": 85.11999999999999,
+            "text": " then the L that is repeating, the E that is repeating,"
+        },
+        {
+            "start": 85.11999999999999,
+            "end": 89.19999999999999,
+            "text": " then basically first non-repeating character is V and its index is 2k equal,"
+        },
+        {
+            "start": 89.19999999999999,
+            "end": 91.32,
+            "text": " so 2 should be our final answer."
+        },
+        {
+            "start": 91.32,
+            "end": 97.28,
+            "text": " If there is no first non-repeating character in this case, for example, we have a string, A, A, B, B."
+        },
+        {
+            "start": 97.28,
+            "end": 101.72,
+            "text": " So there is no non-repeating character in this case, so we will return it in answer, minus 1 value."
+        },
+        {
+            "start": 101.72,
+            "end": 104.12,
+            "text": " And this is a question which we want to solve."
+        },
+        {
+            "start": 104.12,
+            "end": 108.19999999999999,
+            "text": " Now to solve the question, there are a lot of different approaches that exist."
+        },
+        {
+            "start": 108.24000000000001,
+            "end": 111.44,
+            "text": " We will use the approach we will use in our Q-based approach."
+        },
+        {
+            "start": 111.44,
+            "end": 116.56,
+            "text": " First of all, let's think logically that if we have to remove non-repeating character"
+        },
+        {
+            "start": 116.56,
+            "end": 123.68,
+            "text": " or uni character, then we have to track it in a way that we have to exist in the string until which characters we have."
+        },
+        {
+            "start": 123.68,
+            "end": 131.2,
+            "text": " For example, if we stand on this E, then we should know how many characters have we already reached the E in these characters?"
+        },
+        {
+            "start": 131.2,
+            "end": 136.48000000000002,
+            "text": " So we have to store our characters' frequency in their count in some way."
+        },
+        {
+            "start": 136.51999999999998,
+            "end": 140.67999999999998,
+            "text": " And to store them, we generally use sets or maps."
+        },
+        {
+            "start": 140.67999999999998,
+            "end": 145.04,
+            "text": " So what we are going to do is to use an unordered map."
+        },
+        {
+            "start": 145.04,
+            "end": 147.48,
+            "text": " Because we have to store it from one side only to the other."
+        },
+        {
+            "start": 147.48,
+            "end": 154.39999999999998,
+            "text": " We don't need an order, so we are going to use an unordered map, which will store each character for its frequency."
+        },
+        {
+            "start": 154.39999999999998,
+            "end": 160.2,
+            "text": " We are using this data structure to track all the elements that we have already done."
+        },
+        {
+            "start": 160.23999999999998,
+            "end": 170.23999999999998,
+            "text": " We can visualize the unordered map in some way, which will have all our characters and frequency in their count in each way."
+        },
+        {
+            "start": 170.23999999999998,
+            "end": 175.76,
+            "text": " And when we want to remove non-repeating, we want to remove the first unique."
+        },
+        {
+            "start": 175.76,
+            "end": 186.39999999999998,
+            "text": " So if we traverse the forward fashion string, then we will give the elements to the beginning as compared to the other elements."
+        },
+        {
+            "start": 186.44,
+            "end": 189.96,
+            "text": " For example, if we have a string, then we have a Cd."
+        },
+        {
+            "start": 189.96,
+            "end": 192.44,
+            "text": " So all the characters are unique in this."
+        },
+        {
+            "start": 192.44,
+            "end": 197.96,
+            "text": " It means that the answer can be a, b, b, c, b, c, d, b, c, d, b, c, if we only want non-repeating."
+        },
+        {
+            "start": 197.96,
+            "end": 200.76,
+            "text": " But because we are talking about first unique,"
+        },
+        {
+            "start": 200.76,
+            "end": 205.96,
+            "text": " So it means that the first string exists in the higher priority."
+        },
+        {
+            "start": 205.96,
+            "end": 208.76,
+            "text": " Which exists in the end, it has a little less priority."
+        },
+        {
+            "start": 208.76,
+            "end": 212.24,
+            "text": " If we have two answers, then we will pick the first one."
+        },
+        {
+            "start": 212.28,
+            "end": 216.8,
+            "text": " So the priority order is the answer, we call it the fee for type of processing."
+        },
+        {
+            "start": 216.8,
+            "end": 220.48000000000002,
+            "text": " That is, the answer will exist first in our priority."
+        },
+        {
+            "start": 220.48000000000002,
+            "end": 225.20000000000002,
+            "text": " Now we know that the queue data structure is also a fee for type of structure."
+        },
+        {
+            "start": 225.20000000000002,
+            "end": 229.36,
+            "text": " So if we have the answers, which are possible to exist,"
+        },
+        {
+            "start": 229.36,
+            "end": 234.0,
+            "text": " If we have to store and process them in fee for fashion,"
+        },
+        {
+            "start": 234.0,
+            "end": 236.8,
+            "text": " then we can use the queue data structure."
+        },
+        {
+            "start": 236.8,
+            "end": 241.32000000000002,
+            "text": " So the second data structure that we are going to use in this question is going to be a queue."
+        },
+        {
+            "start": 241.4,
+            "end": 249.23999999999998,
+            "text": " Which we will store all possible answers in which we will store the index of our string."
+        },
+        {
+            "start": 249.23999999999998,
+            "end": 252.68,
+            "text": " And we can visualize this way."
+        },
+        {
+            "start": 252.68,
+            "end": 256.56,
+            "text": " We already know that our queue data structure has a front, a back,"
+        },
+        {
+            "start": 256.56,
+            "end": 260.4,
+            "text": " And in fee for fashion, we will store all possible answers."
+        },
+        {
+            "start": 260.4,
+            "end": 265.71999999999997,
+            "text": " Now what we want to store in our queue is all the viable answers."
+        },
+        {
+            "start": 265.71999999999997,
+            "end": 270.24,
+            "text": " We will try to find out the answer in which we will always"
+        },
+        {
+            "start": 270.28000000000003,
+            "end": 272.04,
+            "text": " keep unique elements."
+        },
+        {
+            "start": 272.04,
+            "end": 275.12,
+            "text": " If we try to repeat the elements in queue,"
+        },
+        {
+            "start": 275.12,
+            "end": 277.92,
+            "text": " then we will try to pop them."
+        },
+        {
+            "start": 277.92,
+            "end": 282.40000000000003,
+            "text": " Because the most important element in queue is the front of the queue."
+        },
+        {
+            "start": 282.40000000000003,
+            "end": 288.36,
+            "text": " And we will assume that the answer is the front of the queue."
+        },
+        {
+            "start": 288.36,
+            "end": 291.96000000000004,
+            "text": " So this is the basic fund that is based on which our entire logic is formed."
+        },
+        {
+            "start": 291.96000000000004,
+            "end": 296.12,
+            "text": " Now in approach, we will traverse our string characters."
+        },
+        {
+            "start": 296.12,
+            "end": 297.72,
+            "text": " First of all, we will go to L."
+        },
+        {
+            "start": 297.72,
+            "end": 300.4,
+            "text": " If L already doesn't exist in our map,"
+        },
+        {
+            "start": 300.4,
+            "end": 304.32,
+            "text": " it means that L is a character that is currently doing the first time."
+        },
+        {
+            "start": 304.32,
+            "end": 307.0,
+            "text": " Now we are checking the string at L only once."
+        },
+        {
+            "start": 307.0,
+            "end": 311.68,
+            "text": " That means that the unique element is created in queue."
+        },
+        {
+            "start": 311.68,
+            "end": 314.72,
+            "text": " So what we will do is we will store the element in queue."
+        },
+        {
+            "start": 314.72,
+            "end": 317.76,
+            "text": " And we will store it in the map with the frequency of 1."
+        },
+        {
+            "start": 317.76,
+            "end": 321.04,
+            "text": " Now we will check that there is no repeating element in queue."
+        },
+        {
+            "start": 321.04,
+            "end": 325.32,
+            "text": " For us, the answer to our queue is L on the front."
+        },
+        {
+            "start": 325.36,
+            "end": 327.12,
+            "text": " L's frequency is now equal to 1."
+        },
+        {
+            "start": 327.12,
+            "end": 328.76,
+            "text": " That means it is not repeating."
+        },
+        {
+            "start": 328.76,
+            "end": 331.4,
+            "text": " So now we are going to move on to the next element."
+        },
+        {
+            "start": 331.4,
+            "end": 332.92,
+            "text": " For the same work, we will do E."
+        },
+        {
+            "start": 332.92,
+            "end": 335.59999999999997,
+            "text": " For E, we will check first that map doesn't exist."
+        },
+        {
+            "start": 335.59999999999997,
+            "end": 337.64,
+            "text": " It means E is unique."
+        },
+        {
+            "start": 337.64,
+            "end": 340.96,
+            "text": " Till now, we have seen the characters in E."
+        },
+        {
+            "start": 340.96,
+            "end": 343.6,
+            "text": " So we will store E in R queue."
+        },
+        {
+            "start": 343.6,
+            "end": 347.92,
+            "text": " And then we will store E in R map with the frequency of 1."
+        },
+        {
+            "start": 347.92,
+            "end": 351.56,
+            "text": " Then why we will check that there is no repeating character in queue?"
+        },
+        {
+            "start": 351.6,
+            "end": 353.0,
+            "text": " For us, the answer is L."
+        },
+        {
+            "start": 353.0,
+            "end": 355.84,
+            "text": " So first of all, we will start checking the front."
+        },
+        {
+            "start": 355.84,
+            "end": 358.92,
+            "text": " If L's frequency is more than 1, then it is repeating."
+        },
+        {
+            "start": 358.92,
+            "end": 360.32,
+            "text": " But L's frequency is 1."
+        },
+        {
+            "start": 360.32,
+            "end": 362.6,
+            "text": " So we have to check the frequency of the queue."
+        },
+        {
+            "start": 362.6,
+            "end": 363.56,
+            "text": " That is equal to 1."
+        },
+        {
+            "start": 363.56,
+            "end": 365.72,
+            "text": " That means all the elements are unique."
+        },
+        {
+            "start": 365.72,
+            "end": 368.84000000000003,
+            "text": " Then we are going to move on to the next character."
+        },
+        {
+            "start": 368.84000000000003,
+            "end": 370.84000000000003,
+            "text": " We will check that the map doesn't exist."
+        },
+        {
+            "start": 370.84000000000003,
+            "end": 371.64,
+            "text": " That means it is unique."
+        },
+        {
+            "start": 371.64,
+            "end": 373.24,
+            "text": " So we will do the queue in queue."
+        },
+        {
+            "start": 373.24,
+            "end": 376.36,
+            "text": " And we will store the map with the frequency of 1."
+        },
+        {
+            "start": 376.36,
+            "end": 377.56,
+            "text": " Then we will check that again."
+        },
+        {
+            "start": 377.56,
+            "end": 380.44,
+            "text": " Because the element in the queue is unique."
+        },
+        {
+            "start": 380.44,
+            "end": 381.92,
+            "text": " So yes, it has a frequency of 1."
+        },
+        {
+            "start": 381.92,
+            "end": 383.24,
+            "text": " It is a unique character."
+        },
+        {
+            "start": 383.24,
+            "end": 386.92,
+            "text": " That means till now, we have analyzed all the strings in the unit."
+        },
+        {
+            "start": 386.92,
+            "end": 390.0,
+            "text": " Then we are going to move on to the next character, which is E."
+        },
+        {
+            "start": 390.0,
+            "end": 391.0,
+            "text": " We will check E."
+        },
+        {
+            "start": 391.0,
+            "end": 392.76,
+            "text": " Does the map already exist?"
+        },
+        {
+            "start": 392.76,
+            "end": 395.52,
+            "text": " E in the map already exists."
+        },
+        {
+            "start": 395.52,
+            "end": 397.52,
+            "text": " So we don't want to store it in queue."
+        },
+        {
+            "start": 397.52,
+            "end": 401.64,
+            "text": " Because only in queue, unique elements will be stored in the answers."
+        },
+        {
+            "start": 401.64,
+            "end": 404.24,
+            "text": " So we are not going to store this character in the queue."
+        },
+        {
+            "start": 404.24,
+            "end": 408.2,
+            "text": " But if we want to increase the frequency in the map, then we can increase it."
+        },
+        {
+            "start": 408.2,
+            "end": 413.08,
+            "text": " The map in this E will now exist with the frequency of 2."
+        },
+        {
+            "start": 413.08,
+            "end": 418.76,
+            "text": " We are increasing the frequency queue so that if we already exist in queue,"
+        },
+        {
+            "start": 418.76,
+            "end": 422.76,
+            "text": " then we will check the same frequency to remove it from the queue."
+        },
+        {
+            "start": 422.76,
+            "end": 425.0,
+            "text": " That is an element unique element or repeating element."
+        },
+        {
+            "start": 425.0,
+            "end": 429.03999999999996,
+            "text": " So it is very important to store this frequency in order to make the answer to the future."
+        },
+        {
+            "start": 429.03999999999996,
+            "end": 431.03999999999996,
+            "text": " This is decided to make the answer."
+        },
+        {
+            "start": 431.03999999999996,
+            "end": 432.28,
+            "text": " Who will not be able to make it?"
+        },
+        {
+            "start": 432.28,
+            "end": 435.15999999999997,
+            "text": " Then we are going to move on to the next character, which is L."
+        },
+        {
+            "start": 435.15999999999997,
+            "end": 437.84,
+            "text": " Now for L, we will check the map in the queue."
+        },
+        {
+            "start": 437.88,
+            "end": 441.47999999999996,
+            "text": " Yes, we will not add the queue in the map."
+        },
+        {
+            "start": 441.47999999999996,
+            "end": 445.52,
+            "text": " But we will increase the frequency in the map and do 2."
+        },
+        {
+            "start": 445.52,
+            "end": 446.79999999999995,
+            "text": " Now we will check the queue in the map."
+        },
+        {
+            "start": 446.79999999999995,
+            "end": 448.84,
+            "text": " Does this repeating character exist?"
+        },
+        {
+            "start": 448.84,
+            "end": 450.2,
+            "text": " So we will start with the front."
+        },
+        {
+            "start": 450.2,
+            "end": 451.28,
+            "text": " There is L on the front."
+        },
+        {
+            "start": 451.28,
+            "end": 452.79999999999995,
+            "text": " There is L on the front."
+        },
+        {
+            "start": 452.79999999999995,
+            "end": 455.47999999999996,
+            "text": " That is, L is a repeating character, non-unique."
+        },
+        {
+            "start": 455.47999999999996,
+            "end": 456.32,
+            "text": " So what we will do now?"
+        },
+        {
+            "start": 456.32,
+            "end": 458.0,
+            "text": " We will pop it."
+        },
+        {
+            "start": 458.0,
+            "end": 462.44,
+            "text": " And now the queue will have a new front element, which is E."
+        },
+        {
+            "start": 462.44,
+            "end": 464.47999999999996,
+            "text": " Now for E, we will also work on the same thing for E."
+        },
+        {
+            "start": 464.47999999999996,
+            "end": 466.35999999999996,
+            "text": " Is this repeating or not?"
+        },
+        {
+            "start": 466.36,
+            "end": 470.44,
+            "text": " E is the frequency since 2, so it is a non-unique repeating character."
+        },
+        {
+            "start": 470.44,
+            "end": 472.12,
+            "text": " So E can't be our answer."
+        },
+        {
+            "start": 472.12,
+            "end": 473.6,
+            "text": " So we have to pop this too."
+        },
+        {
+            "start": 473.6,
+            "end": 478.08000000000004,
+            "text": " And here we will be able to understand that what importance was E to store the frequency?"
+        },
+        {
+            "start": 478.08000000000004,
+            "end": 480.96000000000004,
+            "text": " Even before L existed, then E was there."
+        },
+        {
+            "start": 480.96000000000004,
+            "end": 487.2,
+            "text": " But we have also stored this frequency as we don't know what character the future will be."
+        },
+        {
+            "start": 487.2,
+            "end": 488.88,
+            "text": " Then we are going to pop E."
+        },
+        {
+            "start": 488.88,
+            "end": 491.0,
+            "text": " And now we will have V."
+        },
+        {
+            "start": 491.0,
+            "end": 493.36,
+            "text": " Because we will check the frequency in V."
+        },
+        {
+            "start": 493.36,
+            "end": 494.36,
+            "text": " This frequency is 1."
+        },
+        {
+            "start": 494.36,
+            "end": 496.48,
+            "text": " So we can leave this as it is."
+        },
+        {
+            "start": 496.48,
+            "end": 498.88,
+            "text": " And finally we will go out of our loop."
+        },
+        {
+            "start": 498.88,
+            "end": 502.40000000000003,
+            "text": " At the end, we have traversed the whole string."
+        },
+        {
+            "start": 502.40000000000003,
+            "end": 508.72,
+            "text": " If we exist on our queue front, then that is going to be our unique element, our answer."
+        },
+        {
+            "start": 508.72,
+            "end": 509.8,
+            "text": " And why is it empty?"
+        },
+        {
+            "start": 509.8,
+            "end": 511.40000000000003,
+            "text": " That means no element exists."
+        },
+        {
+            "start": 511.40000000000003,
+            "end": 514.24,
+            "text": " For example, if we had one more V here,"
+        },
+        {
+            "start": 514.24,
+            "end": 516.04,
+            "text": " then in that case, the frequency would have gone to 2."
+        },
+        {
+            "start": 516.04,
+            "end": 517.76,
+            "text": " And we would have popped this way."
+        },
+        {
+            "start": 517.76,
+            "end": 519.64,
+            "text": " So in that case, the answer would have been minus 1."
+        },
+        {
+            "start": 519.64,
+            "end": 522.52,
+            "text": " But because we have an element exists."
+        },
+        {
+            "start": 522.52,
+            "end": 524.48,
+            "text": " So this is going to be the final answer."
+        },
+        {
+            "start": 524.48,
+            "end": 528.68,
+            "text": " Now here, because we have stored the characters here, we have shown them visually."
+        },
+        {
+            "start": 528.68,
+            "end": 533.12,
+            "text": " But because we want to return the index value, which is 2 and not the character itself."
+        },
+        {
+            "start": 533.12,
+            "end": 537.04,
+            "text": " So we will store the integer index in our queue, the character."
+        },
+        {
+            "start": 537.04,
+            "end": 540.3199999999999,
+            "text": " So this is a small change that will be different in our logic and code."
+        },
+        {
+            "start": 540.3199999999999,
+            "end": 543.4,
+            "text": " Now the pseudo code is going to be very easy for this problem."
+        },
+        {
+            "start": 543.4,
+            "end": 548.0799999999999,
+            "text": " What we want to do basically is use two data structures we have used."
+        },
+        {
+            "start": 548.12,
+            "end": 553.2800000000001,
+            "text": " In our pseudo code, we basically have to run a loop from i equals 0 to n."
+        },
+        {
+            "start": 553.2800000000001,
+            "end": 556.5600000000001,
+            "text": " In the loop, first we will check our unique character."
+        },
+        {
+            "start": 556.5600000000001,
+            "end": 558.76,
+            "text": " If he is unique, then we will push him into the queue."
+        },
+        {
+            "start": 558.76,
+            "end": 562.1600000000001,
+            "text": " So basically, we will check the string in our character."
+        },
+        {
+            "start": 562.1600000000001,
+            "end": 567.64,
+            "text": " If the map doesn't exist, then we will use the map.fin function."
+        },
+        {
+            "start": 567.64,
+            "end": 570.96,
+            "text": " If he doesn't exist, that means this is equal to map.n."
+        },
+        {
+            "start": 570.96,
+            "end": 575.24,
+            "text": " So in that case, we will push the queue in the queue, or in fact,"
+        },
+        {
+            "start": 575.24,
+            "end": 582.44,
+            "text": " not the character itself, and in the map, the character's frequency will be plus plus."
+        },
+        {
+            "start": 582.44,
+            "end": 587.52,
+            "text": " Then we will write a loop to remove all of the repeating characters from the queue,"
+        },
+        {
+            "start": 587.52,
+            "end": 591.52,
+            "text": " which till the queue size is greater than 0."
+        },
+        {
+            "start": 591.52,
+            "end": 596.12,
+            "text": " And till the queue in our queue is at the front,"
+        },
+        {
+            "start": 596.12,
+            "end": 600.24,
+            "text": " the queue in the front will have only index value in the queue."
+        },
+        {
+            "start": 600.24,
+            "end": 603.64,
+            "text": " First of all, we have to take out the character from the index,"
+        },
+        {
+            "start": 603.64,
+            "end": 607.48,
+            "text": " and then we have to check the character in the map,"
+        },
+        {
+            "start": 607.48,
+            "end": 611.36,
+            "text": " the frequency of this is greater than 1."
+        },
+        {
+            "start": 611.36,
+            "end": 614.92,
+            "text": " So in that case, we will pop up this character from the queue."
+        },
+        {
+            "start": 614.92,
+            "end": 619.36,
+            "text": " So this is the loop to actually pop all of the repeating elements from the queue."
+        },
+        {
+            "start": 619.36,
+            "end": 623.96,
+            "text": " So as soon as this loop is over, or our queue will be empty, or our queue will be in a character."
+        },
+        {
+            "start": 623.96,
+            "end": 628.96,
+            "text": " So if our queue is empty, then our answer will be minus 1."
+        },
+        {
+            "start": 629.0,
+            "end": 633.8000000000001,
+            "text": " And in this case, our answer will be our queue front element."
+        },
+        {
+            "start": 633.8000000000001,
+            "end": 636.24,
+            "text": " So in this way, this is going to be the pseudo code of the solution."
+        },
+        {
+            "start": 636.24,
+            "end": 639.12,
+            "text": " Now let us convert the pseudo code into actual C++ code."
+        },
+        {
+            "start": 639.12,
+            "end": 642.0,
+            "text": " The code inside us has this function, which we have to complete."
+        },
+        {
+            "start": 642.0,
+            "end": 648.5600000000001,
+            "text": " First of all, we are going to create an unordered map with character and integer values."
+        },
+        {
+            "start": 648.5600000000001,
+            "end": 652.0,
+            "text": " And with that, we will create a queue of integers."
+        },
+        {
+            "start": 652.0,
+            "end": 655.24,
+            "text": " First of all, we are going to remove a loop from i equal 0,"
+        },
+        {
+            "start": 655.24,
+            "end": 658.48,
+            "text": " i less than s dot size i plus plus."
+        },
+        {
+            "start": 658.52,
+            "end": 663.28,
+            "text": " If our character is not in the current character, then the map doesn't exist."
+        },
+        {
+            "start": 663.28,
+            "end": 668.44,
+            "text": " So s dot i becomes equal to map dot end."
+        },
+        {
+            "start": 668.44,
+            "end": 672.96,
+            "text": " So in that case, we are going to push the index of our character into queue."
+        },
+        {
+            "start": 672.96,
+            "end": 676.72,
+            "text": " And also, we will do the same for the character to make the frequency in the map."
+        },
+        {
+            "start": 676.72,
+            "end": 682.12,
+            "text": " If the character already exists, then whatever frequency is there, for example 1 is 2, then it will not exist."
+        },
+        {
+            "start": 682.12,
+            "end": 685.04,
+            "text": " So initialize will be equal to 0."
+        },
+        {
+            "start": 685.0799999999999,
+            "end": 687.68,
+            "text": " And then we are going to remove all of the repeating values."
+        },
+        {
+            "start": 687.68,
+            "end": 695.36,
+            "text": " So until our queue size is greater than 0, and our queue is the element in front,"
+        },
+        {
+            "start": 695.36,
+            "end": 699.1999999999999,
+            "text": " which is index, first of all, we will create a character for it."
+        },
+        {
+            "start": 699.1999999999999,
+            "end": 702.7199999999999,
+            "text": " And then we will create a frequency within the map."
+        },
+        {
+            "start": 702.7199999999999,
+            "end": 708.1999999999999,
+            "text": " If this frequency becomes greater than 1, then we will pop the value from the queue."
+        },
+        {
+            "start": 708.1999999999999,
+            "end": 712.36,
+            "text": " At the end, we will return if the queue is empty."
+        },
+        {
+            "start": 712.4,
+            "end": 716.96,
+            "text": " So in that case, minus 1, L will return the queue on the front of the queue."
+        },
+        {
+            "start": 716.96,
+            "end": 718.92,
+            "text": " So this is what the code is going to look like."
+        },
+        {
+            "start": 718.92,
+            "end": 723.48,
+            "text": " In this line, we will find the m dot here, and this should be n."
+        },
+        {
+            "start": 723.48,
+            "end": 725.84,
+            "text": " So this is what the code is going to look like."
+        },
+        {
+            "start": 725.84,
+            "end": 729.04,
+            "text": " Let us run it and submit it."
+        },
+        {
+            "start": 729.04,
+            "end": 732.76,
+            "text": " So this is how we solve the problem of finding unique character in a string."
+        },
+        {
+            "start": 732.76,
+            "end": 737.08,
+            "text": " If we talk about time complexity, then in time complexity terms, our outer loop is,"
+        },
+        {
+            "start": 737.08,
+            "end": 739.24,
+            "text": " we know that we run it for a long time."
+        },
+        {
+            "start": 739.24,
+            "end": 742.32,
+            "text": " Now in this outer loop, we have used a Y loop."
+        },
+        {
+            "start": 742.36,
+            "end": 745.6400000000001,
+            "text": " But what are we doing in this Y loop?"
+        },
+        {
+            "start": 745.6400000000001,
+            "end": 749.5600000000001,
+            "text": " We are basically working on a character once."
+        },
+        {
+            "start": 749.5600000000001,
+            "end": 756.84,
+            "text": " So on average, if we think about it, if we push all the characters of the string in our queue,"
+        },
+        {
+            "start": 756.84,
+            "end": 759.0,
+            "text": " then once we are popping them, we will pop them again."
+        },
+        {
+            "start": 759.0,
+            "end": 761.5600000000001,
+            "text": " We will pop them again, then we will pop them again, then we will pop them again."
+        },
+        {
+            "start": 761.5600000000001,
+            "end": 766.08,
+            "text": " So on average, our inner Y loop is irrespective of our outer loop."
+        },
+        {
+            "start": 766.08,
+            "end": 769.12,
+            "text": " How many times we run this big of n times, we will run this."
+        },
+        {
+            "start": 769.16,
+            "end": 776.8,
+            "text": " So overall, our time complexity is going to be big of n, and we will be leaning on time complexity."
+        },
+        {
+            "start": 776.8,
+            "end": 781.08,
+            "text": " If we talk about the space complexity, because we have used an unordered map and queue"
+        },
+        {
+            "start": 781.08,
+            "end": 785.96,
+            "text": " extra, so here our space complexity is also going to be linear."
+        },
+        {
+            "start": 785.96,
+            "end": 790.08,
+            "text": " So this is how we solve the problem of finding the non repeating or the unique character"
+        },
+        {
+            "start": 790.08,
+            "end": 791.48,
+            "text": " in a string or a string."
+        },
+        {
+            "start": 791.48,
+            "end": 794.44,
+            "text": " So if we have successfully completed today's lecture, then you can mark it and down the"
+        },
+        {
+            "start": 794.44,
+            "end": 795.44,
+            "text": " comments."
+        },
+        {
+            "start": 795.44,
+            "end": 797.44,
+            "text": " You can also share your progress with me on today's scaling,"
+        },
+        {
+            "start": 797.44,
+            "end": 799.44,
+            "text": " how many different books will be found in the description box."
+        },
+        {
+            "start": 799.44,
+            "end": 802.44,
+            "text": " For today, we will learn how to learn and keep exploring the mechanics of the lecture."
+        }
+    ]
+}

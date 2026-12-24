@@ -1,0 +1,3498 @@
+{
+    "video_id": "aZ0B1eWkSVU",
+    "title": "Palindrome Partitioning Problem | Recursion & Backtracking",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve one more important recursion problem called pellendromic partitioning. Abhi, this question is based on the backtracking. If we have to learn some of the other concepts of DSC then we will get the same channel's playlists and also there is a link for a company-wise DSC sheet in the description box. So, let's start with the question of this problem. It is called pellendrom partitioning which is given in our string. We are going to take all the possible partitioning of this particular string that is in the individual pellendrom. Pellendrom is basically a string that is forward and backward the same read. For example, if we have taken a double A, then this is a pellendromic string. Because this is a forward B, A, A and back was also a B, A. So, in this way, all the possible pellendroming partitions are going to take some particular string. This is also problem number 131 on lead code which we have to complete as a function. We are given this string S and we have to return a vector of string. Basically, we will store one possible partition of a string which is in all pellendromic nature and we will return all the answers to that. So, first of all, to solve this question, we have to find out how we can do some partitions of any string. If we forget about pellendrom, the major problem is that we can take all the possible partitions of any particular string and store them in the same partitions which are in pellendromic nature. Now, how can we take all the possible partitions of any string? For example, let us talk about a string ABCDE. If we take all the possible partitions of this string, that means we have taken all the partitions. So, first we can put the first part here. So, this is one partitions of string, this is the second partitions. Next partitions we can put here. So, this is one partitions of string, next part we can put here. In this way, we can put each particular index on a particular string. If our string size is equal to n, if our n value is 5, then how many possible partitions can we put here. 1 cut here can be put here. 2nd, 3rd and 4th. So, basically, in the end size string, we can put in total n minus 1 cuts. So, for any end size string, we can put in all the possible partitions that we can take. Now, let us analyze the given string once. So, we have a string ABK. Now, for the AAB, we can take all the possible partitions and try to remove them. First, we will do the partition here. This is our first cut, which we will put here. The point is to put the first cut here, because we have empty string here. And we don't need an empty string. So, first cut, we will put here. So, we have the first partition AK. 2nd partition AABK. Now, A can't divide the A further. But, A can divide the A further. Now, we will put here another partition. So, this string will split between 2 parts A and B. So, here, individual string, what is it? It is in individual perlindrum. So, we have the first answer, which is A, A and B. So, we can put another one in partition. Suppose, this is ABK, we don't divide it. So, in this case, we have AK, AK, AK, AK, ABK. But, because ABK is not a perlindrum, then we won't store it in the answer. This could be another second reason, that we put here. First cut, we have AK, A, and 2nd string. These two strings are individual perlindrums. So, we have another answer, which is A, A and B. So, these two possible answers, which we will exist for this particular string, which we have to return to the vector of string. Now, this is the particular string. Now, let's discuss the general way, which we can remove all the parts of the string, So, basically, what we are going to do? Let's take an example of this string. Now, if we remove the partitions within the string, then we will know that we will put a cut on each index in the middle. Now, when we are putting this cut, then we can analyze the parts of the string, which are also made of our partition. Is it not a perlindrum partition? For example, let's suppose we have put a cut here. Now, how we will analyze this cut? We have a partition of the perlindrum. Basically, we can pick or analyze the left part or the right part. For the sake of simplicity, whenever we will cut, we will analyze the left part for the left string, which is the perlindrum? If this string is perlindrum, then we have put a right cut. If it is not, then we will have to change our cut. For example, if we put a cut here, and we analyze this perlindrum for AB, then we have the answer, no, this is not a perlindrum. So, there is no point in putting a cut here, because we cannot take any final answer in it. So, we will not be able to remove the perlindrum for the rest of the string. So, we will have to change our cut and take it here. When we put a cut here, then we will analyze this part for the first round. So, we will have this, yes, this is a perlindrum. As we have found a perlindrum part, now our problem will be small for us. First, the problem was that we have to remove all the perlindrum parts in the whole string. We have cut here, we know that this is the perlindrum. Now, our problem will be small in the sense that our string will be small. Now, we have to remove all the perlindrum parts for the left string. That is, the left string will be ABC, ABA. That is, we have added this ABA into the answer. Now, we have to apply this cut for the left string for the right string. We will apply it here to the right string. Then, we will apply it here, we will apply it here. So that we can get the partitions from this way. So, let's suppose, we have applied a to this first cut. So, we saw that A is a perlindrum. So, A is a perlindrum, so we have to include the answer in the answer. And for us, we have to leave the left string for the left string. In the left string, we have the characters BCA, BA. So, we can apply this cut here, we can apply this cut here. تو معرپس answer میں b be a جاہے گا c be a جاہے گا and finally, اسی طریقے سے cut ڈیوے last میں extreme ڈیوے which is a be a a be a ki case میں here a be a teen cut ڈیوے لگا سکتے یہیک single cut ڈیوے پر لگایں گے تو پوری ki puri string a be a کو بھی ہمان سر کیا انڈر انڈر کر سکتے ہیں تو basically recursively ہمیں کیا کرنا ہے کوئی بھی string ہمارے پاس ہو گی اس میں her ek possible index پر ہمیں اپنے cut ڈیوے دیکھنے انڈروم ہے تو اچھی بات ہے اسے انسر کیا انڈر انڈر انڈر کر لیں گے اور بچیوی string پر recursively دبارہ سے vahy process repet ڈ کریں گے اور اگر پہل انڈروم نہیں ہوتا تو میں طلب انسر ہمیں یہاں پر انڈروم کر لیں گے ضرط نہیں اب ہمیں next جگے پر قتلگانے گی ضرط نہیں تو let's suppose اپنی string کے اوپر اگر ہم نے کسی بھی index i پر کوئی بھی قتلگایا let's suppose this is my last character i for this part یہ جو string کا first part ہے جو ایک sub string ہے اب 이 string کم کے ستریکے سے repräsend کریں اگر ہماری over all string s ہے اور اس میں یہ جو last character ہے ہماری part کا یہ index i پر ہے تو کیا ہم کہ سکتے ہماری جو part ہے string کا part this is equal to s.sub string جو index 0 سے start وتی اور جس کی lent ہے i plus 1 کی equal اگر last character i index ہے تو اس کی total length i plus 1 ہو جائے گی اور یہ start کن سے over our part یہ ہمیں always 0 index start وتی اگر кisi بی string کے لئے تو اس تاری کسی بھی string s کے لئے کسی بھی index i کے لئے ہم اس کا part نکال سکتے اور اسی part کے لئے ہمیں checked کرنا if this part نکال سکتے void get all parts جسے ہم recursion کے لئے use اس function کی اگ تو ہماری ہماری string i ge s. اس کے ساتھ میں ہم ایک vector of string لے سکتے جس کے اندر ہم اپنی sari part tians کو store کرانے والے ہیں. And part tians کے ساتھ میں ہمیں vector of string لے گے جو ہمارا answer بنگا جسے finally اپنی functions سے ہمیں return so vector of vector of string this is going to be answer partitions and answer both of us by reference pass because we want in k changes persist our our our if we have any string in index string partitions so this whole string for every index i we loop so basically we loop for integer i equal zero i less than my n which is equal to my string dot size just string s h bar partition partition our left part which is not a substring form so my string is going to be equal to s dot substring which starts with zero index and it ends with a length of i plus 1. this is part which is a function which is string and it is very simple and it is very simple so we assume this in which we can send our string if my string is and it is not we need to do when our string if my part is the case move in this case we need to do two first our problem is the problem is the problem is the problem is the problem is the problem is the problem second fine fine fine fine fine fine fine fine fine fine fine fine fine fine fine fine fine fine dhot sub string of i plus 1 ko hampas karenghe ye basically bhaja hua tukra hai hain our string ka and this ca under upne partitions ko and upne answer ko hain saing karte ghe. To is sari ke se future calls ke andar hain ouri ju stringhe wo pelindromic partitions ke andar divide ootichali chale jaaayi. Upja bhaag track ka ke wapas hain ke to hain we next-jage partition kare nao haga. Yani example ke le agar upne string ke andar. Upne is given string ke andar agar hain we first partition kia tha hi hain aayin aayin tu wahapahтов aayin aayin onna la na njih. U agar sisi kate. Upcapha hal율i aaa sa hai naayin aayin ait u agam Backtrack کر کییں ہاں سے واپس آرے ہیں تو نکسٹ کٹ்லگانے سے پہلے ہمیں اس پورانی چیسکوب پرانے Partition کو جسے انسر کی اندرストور کیا تھا اسے یہ ریموف کرنا پڑے گا پپ پڑے گا so that we can create a fresh set of new Partitions تو جب ہم واپس سے backtrack کر کیاں گی جو ہماری Recursion call ہوتی ہے اُس کا نکسٹپ ہمارے backtracking step ہوتے ہے تو جب backtrack کر کیاں گے تو جس partition کیاں در ایڈ کیا ہے اسی partition سے ہم پپ backtrack کریں گا لے ہیں for this particular Part so that we can add next time یہاں پر یہ ہماری if statement ختم ہو جائے گی اف statement کے ختم ہوگیگا میری سارے کام یہ سارا جو Recursion کا کام ہے یہ صرف تبھی ہوگا جب ہمارپس کوئی پیلے درومیک partition آئے گا so this for loop contains the entire logic for our Recursion اب جب بھی ہم partition کرتے جائیں گے کرتے جائیں گے کسی string ke تو ایک Particular Point Aگا جو ہماری جو string ہے وہ reduce focus size میں ضرور ہو جائیں گی and we'll hit the base case بسی کلی Recursion کام کیسے کرے گا اس کے لیک بر دیکھتے ہیں let suppose we started with this string AAB AAB کے ساتھ ہم نے start کیا سب سے بیلا قتھ ہم نے یہاں پر لگایا جب ہم نے سب سے بیلا قتی ہم پر لگایا تو ہم نے دیکھ A ہمارے ایک Particular Point A تو اس کام نے answer کے اندراد کر لیا تو answer کے اندرہ ابھی A ہے and but she used string ke lai hme nikol lai qadhi which is AB تو next jo call gai e AB ke lai اب یہاں پر AB ke lai hme nikol lai ہم نے first cut یہاں پر لگایا ہم نے دیکھا یہاں پاٹھ ہے اس کے اندر ہم نے اس A کو بھی آڈ کر دیا اب ہمارے پس answer میں آڈا دو string A & A and next jo bachiwi string reggae dad is equal to B اب بی پر ہم ایک cut صرف یہاں پر لگا سکتے ہیں جس میں پوری کی پوری string آڈا جائیں گی پوری جا ہماری string goti a dad is also a valid cut یہ cut جب آئے گا پرٹیشنز کے اندر ہمارے پس A & B آ جائیں گے اور finally بچیوی string کیا رہے جائیں گی یہاں cut لگا تو بچیوی string کیا رہے گی جب بی string mt رہے گی یہاں بر جب بی string کا size 0 جب بیٹھے سوگہ بیٹھشنز کے اندر میرے پس سارے پوصبل باتیشنز جو اینڈوی جو لی پلینڈرومیک ان نیچر ہے تو انہیں ہم اپنے answer کے اندر بیس کے جیسے ہی توگا آڈ کر دیں گے آیاں سے backtrack کر کے جائیں گے اور possible cuts تو یہاں لگنی سکتے یہاں سے بی backtrack کر کے جائیں گے تو یہاں this is backtracking یہاں is also backtracking اب backtrack کر کے ہم یہاں پر آیاں یہاں پر ایک اور possible cuts ایک اور possible cuts لگنے کا مطلب ہے کہ نکس time cut پورہ کا پورہ A & B پر لگے گا اوالریڈی پاتیشنز میں A آ جو گا ہے نکس cut ہم سرف AB پر لگا گا اور AB کے لے چیک کریں گے ایک یہاں بیٹھنڈرومیک اور اب branch ہے اس کے لیکن کبھی کالی نہیں جائیں گے کیوکی AB پر لگنے نہیں ہے تو ہمیں بتا ہے اس سے انسر کلکلے نہیں ہوں سکتا یہاں پر ایک ہی ویلڈ کرت ہے جو یہاں پر لگے گا یہاں سے بی ہم backtrack کر کے اوپر کی طرف آ جائیں گے ہمیں بتا ہے ایک قتھ ہم نہیں ہاں لگا دیا اب ہم اپنا نکسٹ کرتے ہیں یہاں پر جا کر جیسیں یہاں قتھ لگا گایں گے چیک کریں گے کیا AA پر لگنرومیک ہے تو بچیوی string کے لیکن کال جائیں گے تو نیکس رکھرشن کی جو کال جائیں گے اس میں AA کو ہم storkelengے اور بچیوی string B kele call lgangے B kele if we try to partition let's suppose our partition is here تو ہمیں ہمیں AA kele call lgangے بچیوی string is empty string empty string is empty string جیسیں ہوں گے مطلبی ہمیں بیس کے سٹ کر دیا بیس کے سٹ کر لیکنے کا مطلب ہے اور یہاں سے کر جائیں گے return so this part is my base case and this part is my rest of recursive logic تو یہ پورا فنگشن ہے ایک طریقے سے ہیلپر فنگشن ہے رکھرزی فنگشن جس کی ہم ہمیں سارے پر لیکن کال جائیں گے پر لیکن کال جائیں گے تو یہاں سے نورت this into a code تو یہاں بر ہمیں ہمیں ہمیں ہمیں کم دیٹ کرنایں ویکن کال نگشن Then we will create such a way جو ہم سینن کرنے والے یہاں سینن کرنے والے ویکن کال نگشن Then we will create such a way ویکن کال نگشن Let's create a vector of string جو ہم گھیں گے اپنے partitions و let's call this function get all parts جو ہم بائیں رکھرزی فنگشن ہو گیا تو اپنے رکھرزی فنگشن کویاں لکھلے void get all parts جو ہمیں ہمیں STring s پاس کریں گے اس کے ساتھ میں we are going to pass this vector of string partition and vector of vector of string answer. Answer could be with reference pass karenga partitions could be with reference pass karenga. So, the function is s ko bhejega, apne partitions ko bhejega and answer ko bhejega and last me answer kohm return galdinga asi. Abhis function ke anthar, jo bhe merepa string aati hai, sabse pale we are going to make cuts on the string and try to calculate our partitions. So, integer i equals 0, i less than my string dot size i plus plus. First jo our part aega, let's call it string part. This is going to be equal to s dot str, 0s start hooker i plus 1. Haryk part ke le check karenga is this pale in romik. Assume karenga function already exist karenga is pale in romik. This kender part ko aad karenga. Aga string pale in romik hai, part pale in romik hai. To that case, me hum upne partitions ke anthar push back karenga nale hai, upne part ko. And let's make another recursive call for the rest of the string. Rest of the string, matlab s dot sub string starting with index i plus 1. Us ke anthar upne partitions ko om send karenga and answer ko send karenga. And wapas aake back tracking ke time per hume ine pop back karenga. Beseekali jebhum jaa se wapas jaharayin tu yeh bhili𝇿 jahar how matlab ti hu ru, babas jaharayin tu yeh bhili𝇿 jaharayin tu yeh bhi yaa hai, bhi yogi bhi yogi na Thaioting ko aad sa halok glad immas rakie na ki ji thi dihihin karenga. Ghi tracked mein heng them mu stukaste na radike dadi chat battu poa- moonsakui na tows case may answer ke under hum push back karene wale hai hum upna partition partition and yehase kare jaayin ke ham return abhis is spelling rohm function kubi komplit kare le te pelin rohm ek logic nike baat te rik hai this will be a boolean function your true or false return kare ka jis ke under kubi string a re hi hai s to kizi bi string ko pelin rohm ek check karene ke le yeh to forward and backward hum uske saare karaktas ko kum pair kare sakinin yeh afer we can create a second string let's call it s2 which is a copy of the original string or s2 ko ham kya karene ke s2 ko ham reverse karsakne s2 dot begin and s2 dot end afer kum pair karene ke kya hamari original string apne reverse string ke equal hai agar original and reverse equal hai to this is a pelin rohm nike to this is not a pelin rohm yeh afer parts kare ke this code ko ikbar ran karte hai and let us submit it vis pere ke se hama ra jo solution hai wo successfully submit to kya if we talk about the time complexity of this particular code to hama pata hai ki kisi bi n size ki string ke le total hama n minus 1 karts lagane baadige saare possible partitions find out karene ke le jis ka mad labhe hai hama re past total 2-3 bar n partitions hoge analise karene ke le aur iske an dar bi ki ki her step ke an dar vi are also checking for each partitions if this is a pelin rohm or not to this will be multiplied by n and this is the overall time complexity of our code to this the way we have analysed our time complexity our recursion tree we have seen pseudo code is discussed and actual code kohi run kare ke re ke so this is how the entire logic for pelin rohm partitioning works abhi jo saval hai yeh individual question nahi aap ne hapne k concept hai tukki ishi saval ki ek aur variation uti jis hai hama kne dynamic programming chapter ke underpadne male hai to haye hoop ki aaj ka jo saval hai wo hamei detail mein saam ajme hai aayoga aand iska logic hame yaad raknain notes ke underliknain because we are also going to discuss a similar logic when we will study dynamic programming later so if we are successfully completed today's lecture you can mark your attendance down in the comments iska saapne ka na also let me know about your entire ds s series experience with me in the comments aaj ke le itnain milten x lecture ke under till then keep learning and keep explaining",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 9.0,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve one more important"
+        },
+        {
+            "start": 9.0,
+            "end": 11.0,
+            "text": " recursion problem called pellendromic partitioning."
+        },
+        {
+            "start": 11.0,
+            "end": 14.0,
+            "text": " Abhi, this question is based on the backtracking."
+        },
+        {
+            "start": 14.0,
+            "end": 18.0,
+            "text": " If we have to learn some of the other concepts of DSC then we will get the same channel's playlists"
+        },
+        {
+            "start": 18.0,
+            "end": 21.0,
+            "text": " and also there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 21.0,
+            "end": 23.0,
+            "text": " So, let's start with the question of this problem."
+        },
+        {
+            "start": 23.0,
+            "end": 27.0,
+            "text": " It is called pellendrom partitioning which is given in our string."
+        },
+        {
+            "start": 27.0,
+            "end": 34.0,
+            "text": " We are going to take all the possible partitioning of this particular string that is in the individual pellendrom."
+        },
+        {
+            "start": 34.0,
+            "end": 39.0,
+            "text": " Pellendrom is basically a string that is forward and backward the same read."
+        },
+        {
+            "start": 39.0,
+            "end": 45.0,
+            "text": " For example, if we have taken a double A, then this is a pellendromic string."
+        },
+        {
+            "start": 45.0,
+            "end": 48.0,
+            "text": " Because this is a forward B, A, A and back was also a B, A."
+        },
+        {
+            "start": 48.0,
+            "end": 53.0,
+            "text": " So, in this way, all the possible pellendroming partitions are going to take some particular string."
+        },
+        {
+            "start": 53.0,
+            "end": 58.0,
+            "text": " This is also problem number 131 on lead code which we have to complete as a function."
+        },
+        {
+            "start": 58.0,
+            "end": 62.0,
+            "text": " We are given this string S and we have to return a vector of string."
+        },
+        {
+            "start": 62.0,
+            "end": 68.0,
+            "text": " Basically, we will store one possible partition of a string which is in all pellendromic nature"
+        },
+        {
+            "start": 68.0,
+            "end": 71.0,
+            "text": " and we will return all the answers to that."
+        },
+        {
+            "start": 71.0,
+            "end": 78.0,
+            "text": " So, first of all, to solve this question, we have to find out how we can do some partitions of any string."
+        },
+        {
+            "start": 79.0,
+            "end": 86.0,
+            "text": " If we forget about pellendrom, the major problem is that we can take all the possible partitions of any particular string"
+        },
+        {
+            "start": 86.0,
+            "end": 90.0,
+            "text": " and store them in the same partitions which are in pellendromic nature."
+        },
+        {
+            "start": 90.0,
+            "end": 94.0,
+            "text": " Now, how can we take all the possible partitions of any string?"
+        },
+        {
+            "start": 94.0,
+            "end": 98.0,
+            "text": " For example, let us talk about a string ABCDE."
+        },
+        {
+            "start": 98.0,
+            "end": 103.0,
+            "text": " If we take all the possible partitions of this string, that means we have taken all the partitions."
+        },
+        {
+            "start": 103.0,
+            "end": 106.0,
+            "text": " So, first we can put the first part here."
+        },
+        {
+            "start": 106.0,
+            "end": 110.0,
+            "text": " So, this is one partitions of string, this is the second partitions."
+        },
+        {
+            "start": 110.0,
+            "end": 113.0,
+            "text": " Next partitions we can put here."
+        },
+        {
+            "start": 113.0,
+            "end": 118.0,
+            "text": " So, this is one partitions of string, next part we can put here."
+        },
+        {
+            "start": 118.0,
+            "end": 123.0,
+            "text": " In this way, we can put each particular index on a particular string."
+        },
+        {
+            "start": 123.0,
+            "end": 126.0,
+            "text": " If our string size is equal to n,"
+        },
+        {
+            "start": 126.0,
+            "end": 131.0,
+            "text": " if our n value is 5, then how many possible partitions can we put here."
+        },
+        {
+            "start": 131.0,
+            "end": 133.0,
+            "text": " 1 cut here can be put here."
+        },
+        {
+            "start": 133.0,
+            "end": 135.0,
+            "text": " 2nd, 3rd and 4th."
+        },
+        {
+            "start": 135.0,
+            "end": 140.0,
+            "text": " So, basically, in the end size string, we can put in total n minus 1 cuts."
+        },
+        {
+            "start": 140.0,
+            "end": 146.0,
+            "text": " So, for any end size string, we can put in all the possible partitions that we can take."
+        },
+        {
+            "start": 146.0,
+            "end": 149.0,
+            "text": " Now, let us analyze the given string once."
+        },
+        {
+            "start": 149.0,
+            "end": 151.0,
+            "text": " So, we have a string ABK."
+        },
+        {
+            "start": 151.0,
+            "end": 156.0,
+            "text": " Now, for the AAB, we can take all the possible partitions and try to remove them."
+        },
+        {
+            "start": 156.0,
+            "end": 158.0,
+            "text": " First, we will do the partition here."
+        },
+        {
+            "start": 158.0,
+            "end": 160.0,
+            "text": " This is our first cut, which we will put here."
+        },
+        {
+            "start": 160.0,
+            "end": 163.0,
+            "text": " The point is to put the first cut here, because we have empty string here."
+        },
+        {
+            "start": 163.0,
+            "end": 166.0,
+            "text": " And we don't need an empty string."
+        },
+        {
+            "start": 166.0,
+            "end": 168.0,
+            "text": " So, first cut, we will put here."
+        },
+        {
+            "start": 168.0,
+            "end": 170.0,
+            "text": " So, we have the first partition AK."
+        },
+        {
+            "start": 170.0,
+            "end": 172.0,
+            "text": " 2nd partition AABK."
+        },
+        {
+            "start": 172.0,
+            "end": 175.0,
+            "text": " Now, A can't divide the A further."
+        },
+        {
+            "start": 175.0,
+            "end": 177.0,
+            "text": " But, A can divide the A further."
+        },
+        {
+            "start": 178.0,
+            "end": 180.0,
+            "text": " Now, we will put here another partition."
+        },
+        {
+            "start": 180.0,
+            "end": 184.0,
+            "text": " So, this string will split between 2 parts A and B."
+        },
+        {
+            "start": 184.0,
+            "end": 187.0,
+            "text": " So, here, individual string, what is it?"
+        },
+        {
+            "start": 187.0,
+            "end": 189.0,
+            "text": " It is in individual perlindrum."
+        },
+        {
+            "start": 189.0,
+            "end": 193.0,
+            "text": " So, we have the first answer, which is A, A and B."
+        },
+        {
+            "start": 193.0,
+            "end": 196.0,
+            "text": " So, we can put another one in partition."
+        },
+        {
+            "start": 196.0,
+            "end": 199.0,
+            "text": " Suppose, this is ABK, we don't divide it."
+        },
+        {
+            "start": 199.0,
+            "end": 204.0,
+            "text": " So, in this case, we have AK, AK, AK, AK, ABK."
+        },
+        {
+            "start": 204.0,
+            "end": 207.0,
+            "text": " But, because ABK is not a perlindrum,"
+        },
+        {
+            "start": 207.0,
+            "end": 209.0,
+            "text": " then we won't store it in the answer."
+        },
+        {
+            "start": 209.0,
+            "end": 214.0,
+            "text": " This could be another second reason, that we put here."
+        },
+        {
+            "start": 214.0,
+            "end": 219.0,
+            "text": " First cut, we have AK, A, and 2nd string."
+        },
+        {
+            "start": 219.0,
+            "end": 222.0,
+            "text": " These two strings are individual perlindrums."
+        },
+        {
+            "start": 222.0,
+            "end": 225.0,
+            "text": " So, we have another answer, which is A, A and B."
+        },
+        {
+            "start": 225.0,
+            "end": 229.0,
+            "text": " So, these two possible answers, which we will exist for this particular string,"
+        },
+        {
+            "start": 229.0,
+            "end": 232.0,
+            "text": " which we have to return to the vector of string."
+        },
+        {
+            "start": 232.0,
+            "end": 234.0,
+            "text": " Now, this is the particular string."
+        },
+        {
+            "start": 234.0,
+            "end": 240.0,
+            "text": " Now, let's discuss the general way, which we can remove all the parts of the string,"
+        },
+        {
+            "start": 240.0,
+            "end": 242.0,
+            "text": " So, basically, what we are going to do?"
+        },
+        {
+            "start": 242.0,
+            "end": 244.0,
+            "text": " Let's take an example of this string."
+        },
+        {
+            "start": 244.0,
+            "end": 246.0,
+            "text": " Now, if we remove the partitions within the string,"
+        },
+        {
+            "start": 246.0,
+            "end": 250.0,
+            "text": " then we will know that we will put a cut on each index in the middle."
+        },
+        {
+            "start": 250.0,
+            "end": 254.0,
+            "text": " Now, when we are putting this cut, then we can analyze the parts of the string,"
+        },
+        {
+            "start": 254.0,
+            "end": 256.0,
+            "text": " which are also made of our partition."
+        },
+        {
+            "start": 256.0,
+            "end": 259.0,
+            "text": " Is it not a perlindrum partition?"
+        },
+        {
+            "start": 259.0,
+            "end": 263.0,
+            "text": " For example, let's suppose we have put a cut here."
+        },
+        {
+            "start": 263.0,
+            "end": 265.0,
+            "text": " Now, how we will analyze this cut?"
+        },
+        {
+            "start": 265.0,
+            "end": 267.0,
+            "text": " We have a partition of the perlindrum."
+        },
+        {
+            "start": 267.0,
+            "end": 272.0,
+            "text": " Basically, we can pick or analyze the left part or the right part."
+        },
+        {
+            "start": 272.0,
+            "end": 275.0,
+            "text": " For the sake of simplicity, whenever we will cut,"
+        },
+        {
+            "start": 275.0,
+            "end": 279.0,
+            "text": " we will analyze the left part for the left string,"
+        },
+        {
+            "start": 279.0,
+            "end": 281.0,
+            "text": " which is the perlindrum?"
+        },
+        {
+            "start": 281.0,
+            "end": 284.0,
+            "text": " If this string is perlindrum, then we have put a right cut."
+        },
+        {
+            "start": 284.0,
+            "end": 286.0,
+            "text": " If it is not, then we will have to change our cut."
+        },
+        {
+            "start": 287.0,
+            "end": 289.0,
+            "text": " For example, if we put a cut here,"
+        },
+        {
+            "start": 289.0,
+            "end": 292.0,
+            "text": " and we analyze this perlindrum for AB,"
+        },
+        {
+            "start": 292.0,
+            "end": 295.0,
+            "text": " then we have the answer, no, this is not a perlindrum."
+        },
+        {
+            "start": 295.0,
+            "end": 297.0,
+            "text": " So, there is no point in putting a cut here,"
+        },
+        {
+            "start": 297.0,
+            "end": 300.0,
+            "text": " because we cannot take any final answer in it."
+        },
+        {
+            "start": 300.0,
+            "end": 303.0,
+            "text": " So, we will not be able to remove the perlindrum for the rest of the string."
+        },
+        {
+            "start": 303.0,
+            "end": 306.0,
+            "text": " So, we will have to change our cut and take it here."
+        },
+        {
+            "start": 306.0,
+            "end": 310.0,
+            "text": " When we put a cut here, then we will analyze this part for the first round."
+        },
+        {
+            "start": 310.0,
+            "end": 313.0,
+            "text": " So, we will have this, yes, this is a perlindrum."
+        },
+        {
+            "start": 313.0,
+            "end": 317.0,
+            "text": " As we have found a perlindrum part, now our problem will be small for us."
+        },
+        {
+            "start": 317.0,
+            "end": 322.0,
+            "text": " First, the problem was that we have to remove all the perlindrum parts in the whole string."
+        },
+        {
+            "start": 322.0,
+            "end": 325.0,
+            "text": " We have cut here, we know that this is the perlindrum."
+        },
+        {
+            "start": 325.0,
+            "end": 329.0,
+            "text": " Now, our problem will be small in the sense that our string will be small."
+        },
+        {
+            "start": 329.0,
+            "end": 333.0,
+            "text": " Now, we have to remove all the perlindrum parts for the left string."
+        },
+        {
+            "start": 333.0,
+            "end": 337.0,
+            "text": " That is, the left string will be ABC, ABA."
+        },
+        {
+            "start": 337.0,
+            "end": 340.0,
+            "text": " That is, we have added this ABA into the answer."
+        },
+        {
+            "start": 340.0,
+            "end": 343.0,
+            "text": " Now, we have to apply this cut for the left string for the right string."
+        },
+        {
+            "start": 343.0,
+            "end": 346.0,
+            "text": " We will apply it here to the right string."
+        },
+        {
+            "start": 346.0,
+            "end": 348.0,
+            "text": " Then, we will apply it here, we will apply it here."
+        },
+        {
+            "start": 348.0,
+            "end": 350.0,
+            "text": " So that we can get the partitions from this way."
+        },
+        {
+            "start": 350.0,
+            "end": 352.0,
+            "text": " So, let's suppose, we have applied a to this first cut."
+        },
+        {
+            "start": 352.0,
+            "end": 354.0,
+            "text": " So, we saw that A is a perlindrum."
+        },
+        {
+            "start": 354.0,
+            "end": 357.0,
+            "text": " So, A is a perlindrum, so we have to include the answer in the answer."
+        },
+        {
+            "start": 357.0,
+            "end": 360.0,
+            "text": " And for us, we have to leave the left string for the left string."
+        },
+        {
+            "start": 360.0,
+            "end": 364.0,
+            "text": " In the left string, we have the characters BCA, BA."
+        },
+        {
+            "start": 364.0,
+            "end": 367.0,
+            "text": " So, we can apply this cut here, we can apply this cut here."
+        },
+        {
+            "start": 367.0,
+            "end": 369.8,
+            "text": " تو معرپس answer میں b be a جاہے گا c be a جاہے گا"
+        },
+        {
+            "start": 369.8,
+            "end": 371.0,
+            "text": " and finally,"
+        },
+        {
+            "start": 371.0,
+            "end": 372.9,
+            "text": " اسی طریقے سے cut ڈیوے last میں"
+        },
+        {
+            "start": 372.9,
+            "end": 374.6,
+            "text": " extreme ڈیوے which is a be a"
+        },
+        {
+            "start": 374.6,
+            "end": 376.1,
+            "text": " a be a ki case میں here"
+        },
+        {
+            "start": 376.1,
+            "end": 377.7,
+            "text": " a be a"
+        },
+        {
+            "start": 377.7,
+            "end": 378.78,
+            "text": " teen cut ڈیوے"
+        },
+        {
+            "start": 378.78,
+            "end": 379.3,
+            "text": " لگا سکتے"
+        },
+        {
+            "start": 379.3,
+            "end": 380.9,
+            "text": " یہیک single cut ڈیوے پر لگایں گے تو"
+        },
+        {
+            "start": 380.9,
+            "end": 382.8,
+            "text": " پوری ki puri string a be a"
+        },
+        {
+            "start": 382.8,
+            "end": 384.9,
+            "text": " کو بھی ہمان سر کیا انڈر انڈر کر سکتے ہیں"
+        },
+        {
+            "start": 384.9,
+            "end": 386.6,
+            "text": " تو basically recursively"
+        },
+        {
+            "start": 386.6,
+            "end": 387.6,
+            "text": " ہمیں کیا کرنا ہے"
+        },
+        {
+            "start": 387.6,
+            "end": 389.1,
+            "text": " کوئی بھی string ہمارے پاس ہو گی"
+        },
+        {
+            "start": 389.1,
+            "end": 389.9,
+            "text": " اس میں her"
+        },
+        {
+            "start": 389.9,
+            "end": 390.9,
+            "text": " ek possible index"
+        },
+        {
+            "start": 390.9,
+            "end": 392.3,
+            "text": " پر ہمیں اپنے cut ڈیوے"
+        },
+        {
+            "start": 392.3,
+            "end": 392.8,
+            "text": " دیکھنے"
+        },
+        {
+            "start": 397.1,
+            "end": 398.2,
+            "text": " انڈروم ہے تو اچھی بات ہے"
+        },
+        {
+            "start": 398.2,
+            "end": 399.1,
+            "text": " اسے انسر کیا انڈر انڈر"
+        },
+        {
+            "start": 399.1,
+            "end": 400.1,
+            "text": " انڈر کر لیں گے"
+        },
+        {
+            "start": 400.1,
+            "end": 401.1,
+            "text": " اور بچیوی string"
+        },
+        {
+            "start": 401.1,
+            "end": 401.7,
+            "text": " پر recursively"
+        },
+        {
+            "start": 401.7,
+            "end": 402.04,
+            "text": " دبارہ سے"
+        },
+        {
+            "start": 402.04,
+            "end": 402.6,
+            "text": " vahy process"
+        },
+        {
+            "start": 402.6,
+            "end": 403.3,
+            "text": " repet ڈ کریں گے"
+        },
+        {
+            "start": 403.3,
+            "end": 403.9,
+            "text": " اور اگر"
+        },
+        {
+            "start": 403.9,
+            "end": 404.9,
+            "text": " پہل انڈروم نہیں ہوتا"
+        },
+        {
+            "start": 404.9,
+            "end": 405.0,
+            "text": " تو"
+        },
+        {
+            "start": 405.0,
+            "end": 405.4,
+            "text": " میں طلب"
+        },
+        {
+            "start": 405.4,
+            "end": 406.2,
+            "text": " انسر ہمیں یہاں پر"
+        },
+        {
+            "start": 406.2,
+            "end": 406.8,
+            "text": " انڈروم کر لیں گے"
+        },
+        {
+            "start": 406.8,
+            "end": 407.1,
+            "text": " ضرط نہیں"
+        },
+        {
+            "start": 407.1,
+            "end": 407.6,
+            "text": " اب ہمیں"
+        },
+        {
+            "start": 407.6,
+            "end": 407.8,
+            "text": " next"
+        },
+        {
+            "start": 407.8,
+            "end": 408.0,
+            "text": " جگے پر"
+        },
+        {
+            "start": 408.0,
+            "end": 408.72,
+            "text": " قتلگانے گی"
+        },
+        {
+            "start": 408.72,
+            "end": 409.0,
+            "text": " ضرط نہیں"
+        },
+        {
+            "start": 409.0,
+            "end": 409.1,
+            "text": " تو"
+        },
+        {
+            "start": 409.1,
+            "end": 409.8,
+            "text": " let's suppose"
+        },
+        {
+            "start": 409.8,
+            "end": 410.3,
+            "text": " اپنی string"
+        },
+        {
+            "start": 410.3,
+            "end": 410.9,
+            "text": " کے اوپر"
+        },
+        {
+            "start": 410.9,
+            "end": 411.6,
+            "text": " اگر"
+        },
+        {
+            "start": 411.6,
+            "end": 411.8,
+            "text": " ہم نے"
+        },
+        {
+            "start": 411.8,
+            "end": 412.7,
+            "text": " کسی بھی index"
+        },
+        {
+            "start": 412.7,
+            "end": 412.9,
+            "text": " i"
+        },
+        {
+            "start": 412.9,
+            "end": 413.9,
+            "text": " پر کوئی بھی قتلگایا"
+        },
+        {
+            "start": 413.9,
+            "end": 415.5,
+            "text": " let's suppose"
+        },
+        {
+            "start": 415.5,
+            "end": 418.2,
+            "text": " this is my last"
+        },
+        {
+            "start": 418.2,
+            "end": 419.79999999999995,
+            "text": " character i"
+        },
+        {
+            "start": 419.79999999999995,
+            "end": 420.9,
+            "text": " for this part"
+        },
+        {
+            "start": 420.9,
+            "end": 421.9,
+            "text": " یہ جو string"
+        },
+        {
+            "start": 421.9,
+            "end": 422.9,
+            "text": " کا first part"
+        },
+        {
+            "start": 422.9,
+            "end": 423.0,
+            "text": " ہے"
+        },
+        {
+            "start": 423.0,
+            "end": 424.09999999999997,
+            "text": " جو ایک"
+        },
+        {
+            "start": 424.09999999999997,
+            "end": 424.7,
+            "text": " sub string"
+        },
+        {
+            "start": 424.7,
+            "end": 424.9,
+            "text": " ہے"
+        },
+        {
+            "start": 424.9,
+            "end": 425.5,
+            "text": " اب"
+        },
+        {
+            "start": 425.5,
+            "end": 426.0,
+            "text": " 이 string"
+        },
+        {
+            "start": 426.0,
+            "end": 426.59999999999997,
+            "text": " کم کے ستریکے سے"
+        },
+        {
+            "start": 426.59999999999997,
+            "end": 427.5,
+            "text": " repräsend کریں"
+        },
+        {
+            "start": 427.5,
+            "end": 428.0,
+            "text": " اگر"
+        },
+        {
+            "start": 428.0,
+            "end": 428.4,
+            "text": " ہماری"
+        },
+        {
+            "start": 428.4,
+            "end": 429.2,
+            "text": " over all string"
+        },
+        {
+            "start": 429.2,
+            "end": 429.5,
+            "text": " s"
+        },
+        {
+            "start": 429.5,
+            "end": 429.7,
+            "text": " ہے"
+        },
+        {
+            "start": 429.7,
+            "end": 430.7,
+            "text": " اور اس میں"
+        },
+        {
+            "start": 430.7,
+            "end": 431.4,
+            "text": " یہ جو last"
+        },
+        {
+            "start": 431.4,
+            "end": 431.79999999999995,
+            "text": " character"
+        },
+        {
+            "start": 431.79999999999995,
+            "end": 431.9,
+            "text": " ہے"
+        },
+        {
+            "start": 431.9,
+            "end": 432.5,
+            "text": " ہماری part"
+        },
+        {
+            "start": 432.5,
+            "end": 432.59999999999997,
+            "text": " کا"
+        },
+        {
+            "start": 432.59999999999997,
+            "end": 433.4,
+            "text": " یہ index i"
+        },
+        {
+            "start": 433.4,
+            "end": 433.59999999999997,
+            "text": " پر ہے"
+        },
+        {
+            "start": 433.59999999999997,
+            "end": 434.09999999999997,
+            "text": " تو"
+        },
+        {
+            "start": 434.09999999999997,
+            "end": 434.29999999999995,
+            "text": " کیا"
+        },
+        {
+            "start": 434.29999999999995,
+            "end": 434.5,
+            "text": " ہم"
+        },
+        {
+            "start": 434.5,
+            "end": 434.9,
+            "text": " کہ سکتے"
+        },
+        {
+            "start": 434.9,
+            "end": 435.5,
+            "text": " ہماری"
+        },
+        {
+            "start": 435.5,
+            "end": 435.9,
+            "text": " جو part"
+        },
+        {
+            "start": 435.9,
+            "end": 436.2,
+            "text": " ہے"
+        },
+        {
+            "start": 436.2,
+            "end": 437.29999999999995,
+            "text": " string"
+        },
+        {
+            "start": 437.29999999999995,
+            "end": 437.7,
+            "text": " کا part"
+        },
+        {
+            "start": 437.7,
+            "end": 438.5,
+            "text": " this is equal to"
+        },
+        {
+            "start": 438.5,
+            "end": 440.7,
+            "text": " s.sub string"
+        },
+        {
+            "start": 440.7,
+            "end": 442.6,
+            "text": " جو index 0 سے"
+        },
+        {
+            "start": 442.6,
+            "end": 443.3,
+            "text": " start وتی"
+        },
+        {
+            "start": 443.3,
+            "end": 443.7,
+            "text": " اور جس کی"
+        },
+        {
+            "start": 443.7,
+            "end": 444.2,
+            "text": " lent ہے"
+        },
+        {
+            "start": 444.2,
+            "end": 444.7,
+            "text": " i plus 1"
+        },
+        {
+            "start": 444.7,
+            "end": 445.0,
+            "text": " کی"
+        },
+        {
+            "start": 445.0,
+            "end": 445.7,
+            "text": " equal"
+        },
+        {
+            "start": 445.7,
+            "end": 446.2,
+            "text": " اگر"
+        },
+        {
+            "start": 446.2,
+            "end": 446.5,
+            "text": " last"
+        },
+        {
+            "start": 446.5,
+            "end": 447.9,
+            "text": " character i index"
+        },
+        {
+            "start": 447.9,
+            "end": 448.1,
+            "text": " ہے"
+        },
+        {
+            "start": 448.1,
+            "end": 448.5,
+            "text": " تو اس کی"
+        },
+        {
+            "start": 448.5,
+            "end": 449.5,
+            "text": " total length i plus 1"
+        },
+        {
+            "start": 449.5,
+            "end": 450.0,
+            "text": " ہو جائے گی"
+        },
+        {
+            "start": 450.0,
+            "end": 450.6,
+            "text": " اور یہ start"
+        },
+        {
+            "start": 450.6,
+            "end": 451.0,
+            "text": " کن سے"
+        },
+        {
+            "start": 451.0,
+            "end": 451.4,
+            "text": " over our part"
+        },
+        {
+            "start": 451.4,
+            "end": 451.6,
+            "text": " یہ"
+        },
+        {
+            "start": 451.6,
+            "end": 451.8,
+            "text": " ہمیں"
+        },
+        {
+            "start": 451.8,
+            "end": 452.1,
+            "text": " always"
+        },
+        {
+            "start": 452.1,
+            "end": 452.8,
+            "text": " 0 index start وتی"
+        },
+        {
+            "start": 452.8,
+            "end": 453.0,
+            "text": " اگر"
+        },
+        {
+            "start": 453.0,
+            "end": 453.3,
+            "text": " кisi بی"
+        },
+        {
+            "start": 453.3,
+            "end": 453.5,
+            "text": " string"
+        },
+        {
+            "start": 453.5,
+            "end": 454.1,
+            "text": " کے لئے"
+        },
+        {
+            "start": 454.1,
+            "end": 454.4,
+            "text": " تو اس"
+        },
+        {
+            "start": 454.4,
+            "end": 454.8,
+            "text": " تاری"
+        },
+        {
+            "start": 454.8,
+            "end": 455.1,
+            "text": " کسی بھی"
+        },
+        {
+            "start": 455.1,
+            "end": 455.5,
+            "text": " string"
+        },
+        {
+            "start": 455.5,
+            "end": 455.7,
+            "text": " s"
+        },
+        {
+            "start": 455.7,
+            "end": 456.0,
+            "text": " کے لئے"
+        },
+        {
+            "start": 456.0,
+            "end": 456.9,
+            "text": " کسی بھی index i"
+        },
+        {
+            "start": 456.9,
+            "end": 457.1,
+            "text": " کے لئے"
+        },
+        {
+            "start": 457.1,
+            "end": 457.4,
+            "text": " ہم"
+        },
+        {
+            "start": 457.4,
+            "end": 457.8,
+            "text": " اس کا part"
+        },
+        {
+            "start": 457.8,
+            "end": 458.6,
+            "text": " نکال سکتے"
+        },
+        {
+            "start": 458.6,
+            "end": 459.0,
+            "text": " اور"
+        },
+        {
+            "start": 459.0,
+            "end": 459.5,
+            "text": " اسی part"
+        },
+        {
+            "start": 459.5,
+            "end": 459.7,
+            "text": " کے لئے"
+        },
+        {
+            "start": 459.7,
+            "end": 459.8,
+            "text": " ہمیں"
+        },
+        {
+            "start": 459.8,
+            "end": 460.1,
+            "text": " checked"
+        },
+        {
+            "start": 460.1,
+            "end": 460.4,
+            "text": " کرنا"
+        },
+        {
+            "start": 460.4,
+            "end": 461.2,
+            "text": " if this part"
+        },
+        {
+            "start": 468.5,
+            "end": 469.5,
+            "text": " نکال سکتے"
+        },
+        {
+            "start": 469.5,
+            "end": 470.02,
+            "text": " void"
+        },
+        {
+            "start": 470.02,
+            "end": 470.8,
+            "text": " get all parts"
+        },
+        {
+            "start": 470.8,
+            "end": 471.8,
+            "text": " جسے ہم"
+        },
+        {
+            "start": 471.8,
+            "end": 472.5,
+            "text": " recursion"
+        },
+        {
+            "start": 472.5,
+            "end": 473.3,
+            "text": " کے لئے"
+        },
+        {
+            "start": 473.3,
+            "end": 473.8,
+            "text": " use"
+        },
+        {
+            "start": 473.8,
+            "end": 474.3,
+            "text": " اس function"
+        },
+        {
+            "start": 474.3,
+            "end": 474.6,
+            "text": " کی"
+        },
+        {
+            "start": 474.6,
+            "end": 475.3,
+            "text": " اگ"
+        },
+        {
+            "start": 475.3,
+            "end": 475.7,
+            "text": " تو ہماری"
+        },
+        {
+            "start": 475.7,
+            "end": 475.9,
+            "text": " ہماری"
+        },
+        {
+            "start": 475.9,
+            "end": 476.3,
+            "text": " string"
+        },
+        {
+            "start": 476.3,
+            "end": 476.6,
+            "text": " i"
+        },
+        {
+            "start": 476.6,
+            "end": 476.8,
+            "text": " ge"
+        },
+        {
+            "start": 476.8,
+            "end": 477.1,
+            "text": " s."
+        },
+        {
+            "start": 477.1,
+            "end": 478.1,
+            "text": " اس کے ساتھ میں"
+        },
+        {
+            "start": 478.1,
+            "end": 478.66,
+            "text": " ہم ایک"
+        },
+        {
+            "start": 478.66,
+            "end": 479.3,
+            "text": " vector"
+        },
+        {
+            "start": 479.3,
+            "end": 479.6,
+            "text": " of"
+        },
+        {
+            "start": 479.6,
+            "end": 480.0,
+            "text": " string"
+        },
+        {
+            "start": 480.0,
+            "end": 480.5,
+            "text": " لے سکتے"
+        },
+        {
+            "start": 480.5,
+            "end": 480.8,
+            "text": " جس کے"
+        },
+        {
+            "start": 480.8,
+            "end": 481.1,
+            "text": " اندر"
+        },
+        {
+            "start": 481.1,
+            "end": 481.7,
+            "text": " ہم اپنی"
+        },
+        {
+            "start": 481.7,
+            "end": 482.1,
+            "text": " sari part"
+        },
+        {
+            "start": 482.1,
+            "end": 482.4,
+            "text": " tians"
+        },
+        {
+            "start": 482.4,
+            "end": 482.7,
+            "text": " کو"
+        },
+        {
+            "start": 482.7,
+            "end": 482.9,
+            "text": " store"
+        },
+        {
+            "start": 482.9,
+            "end": 483.8,
+            "text": " کرانے والے"
+        },
+        {
+            "start": 483.8,
+            "end": 484.3,
+            "text": " ہیں."
+        },
+        {
+            "start": 484.3,
+            "end": 484.7,
+            "text": " And part"
+        },
+        {
+            "start": 484.7,
+            "end": 485.1,
+            "text": " tians"
+        },
+        {
+            "start": 485.1,
+            "end": 485.6,
+            "text": " کے ساتھ میں"
+        },
+        {
+            "start": 485.6,
+            "end": 485.9,
+            "text": " ہمیں"
+        },
+        {
+            "start": 485.9,
+            "end": 486.3,
+            "text": " vector"
+        },
+        {
+            "start": 486.3,
+            "end": 486.8,
+            "text": " of"
+        },
+        {
+            "start": 486.8,
+            "end": 487.1,
+            "text": " string"
+        },
+        {
+            "start": 487.1,
+            "end": 487.3,
+            "text": " لے گے"
+        },
+        {
+            "start": 487.3,
+            "end": 487.7,
+            "text": " جو ہمارا"
+        },
+        {
+            "start": 487.7,
+            "end": 488.1,
+            "text": " answer"
+        },
+        {
+            "start": 488.1,
+            "end": 488.6,
+            "text": " بنگا"
+        },
+        {
+            "start": 488.6,
+            "end": 488.8,
+            "text": " جسے"
+        },
+        {
+            "start": 488.8,
+            "end": 489.2,
+            "text": " finally"
+        },
+        {
+            "start": 489.2,
+            "end": 489.4,
+            "text": " اپنی"
+        },
+        {
+            "start": 489.4,
+            "end": 489.8,
+            "text": " functions"
+        },
+        {
+            "start": 489.8,
+            "end": 490.8,
+            "text": " سے ہمیں"
+        },
+        {
+            "start": 490.8,
+            "end": 491.1,
+            "text": " return"
+        },
+        {
+            "start": 491.1,
+            "end": 491.7,
+            "text": " so vector"
+        },
+        {
+            "start": 491.7,
+            "end": 492.0,
+            "text": " of"
+        },
+        {
+            "start": 492.0,
+            "end": 492.5,
+            "text": " vector of"
+        },
+        {
+            "start": 492.5,
+            "end": 492.8,
+            "text": " string"
+        },
+        {
+            "start": 492.8,
+            "end": 493.7,
+            "text": " this is going to be"
+        },
+        {
+            "start": 493.7,
+            "end": 494.3,
+            "text": " answer"
+        },
+        {
+            "start": 494.3,
+            "end": 494.90000000000003,
+            "text": " partitions"
+        },
+        {
+            "start": 494.90000000000003,
+            "end": 495.5,
+            "text": " and answer"
+        },
+        {
+            "start": 495.5,
+            "end": 496.0,
+            "text": " both of"
+        },
+        {
+            "start": 496.0,
+            "end": 496.40000000000003,
+            "text": " us by"
+        },
+        {
+            "start": 496.40000000000003,
+            "end": 496.90000000000003,
+            "text": " reference"
+        },
+        {
+            "start": 496.90000000000003,
+            "end": 497.6,
+            "text": " pass"
+        },
+        {
+            "start": 497.6,
+            "end": 498.1,
+            "text": " because we"
+        },
+        {
+            "start": 498.1,
+            "end": 498.6,
+            "text": " want"
+        },
+        {
+            "start": 498.6,
+            "end": 498.8,
+            "text": " in"
+        },
+        {
+            "start": 498.8,
+            "end": 499.6,
+            "text": " k"
+        },
+        {
+            "start": 499.6,
+            "end": 499.90000000000003,
+            "text": " changes"
+        },
+        {
+            "start": 499.90000000000003,
+            "end": 500.6,
+            "text": " persist"
+        },
+        {
+            "start": 500.6,
+            "end": 501.6,
+            "text": " our"
+        },
+        {
+            "start": 501.6,
+            "end": 502.1,
+            "text": " our"
+        },
+        {
+            "start": 502.1,
+            "end": 503.1,
+            "text": " our"
+        },
+        {
+            "start": 503.1,
+            "end": 504.1,
+            "text": " if we have"
+        },
+        {
+            "start": 504.1,
+            "end": 505.1,
+            "text": " any string"
+        },
+        {
+            "start": 505.1,
+            "end": 505.8,
+            "text": " in"
+        },
+        {
+            "start": 505.8,
+            "end": 506.40000000000003,
+            "text": " index"
+        },
+        {
+            "start": 506.40000000000003,
+            "end": 506.6,
+            "text": " string"
+        },
+        {
+            "start": 506.6,
+            "end": 507.6,
+            "text": " partitions"
+        },
+        {
+            "start": 507.6,
+            "end": 508.0,
+            "text": " so"
+        },
+        {
+            "start": 508.0,
+            "end": 508.1,
+            "text": " this"
+        },
+        {
+            "start": 508.1,
+            "end": 509.1,
+            "text": " whole string"
+        },
+        {
+            "start": 509.1,
+            "end": 509.6,
+            "text": " for every index"
+        },
+        {
+            "start": 509.6,
+            "end": 509.90000000000003,
+            "text": " i"
+        },
+        {
+            "start": 509.90000000000003,
+            "end": 510.40000000000003,
+            "text": " we"
+        },
+        {
+            "start": 510.40000000000003,
+            "end": 511.1,
+            "text": " loop"
+        },
+        {
+            "start": 511.1,
+            "end": 511.90000000000003,
+            "text": " so"
+        },
+        {
+            "start": 511.90000000000003,
+            "end": 512.4,
+            "text": " basically"
+        },
+        {
+            "start": 512.4,
+            "end": 512.9,
+            "text": " we"
+        },
+        {
+            "start": 512.9,
+            "end": 513.9,
+            "text": " loop"
+        },
+        {
+            "start": 513.9,
+            "end": 514.4,
+            "text": " for"
+        },
+        {
+            "start": 514.4,
+            "end": 515.2,
+            "text": " integer i"
+        },
+        {
+            "start": 515.2,
+            "end": 515.6,
+            "text": " equal"
+        },
+        {
+            "start": 515.6,
+            "end": 516.2,
+            "text": " zero i"
+        },
+        {
+            "start": 516.2,
+            "end": 516.8,
+            "text": " less than"
+        },
+        {
+            "start": 516.8,
+            "end": 517.4,
+            "text": " my"
+        },
+        {
+            "start": 517.4,
+            "end": 518.3,
+            "text": " n which is equal to"
+        },
+        {
+            "start": 518.3,
+            "end": 518.4,
+            "text": " my"
+        },
+        {
+            "start": 518.4,
+            "end": 519.1,
+            "text": " string dot"
+        },
+        {
+            "start": 519.1,
+            "end": 519.6,
+            "text": " size"
+        },
+        {
+            "start": 519.7,
+            "end": 521.8000000000001,
+            "text": " just"
+        },
+        {
+            "start": 521.8000000000001,
+            "end": 522.2,
+            "text": " string"
+        },
+        {
+            "start": 522.2,
+            "end": 523.0,
+            "text": " s"
+        },
+        {
+            "start": 523.0,
+            "end": 523.5,
+            "text": " h"
+        },
+        {
+            "start": 523.5,
+            "end": 524.5,
+            "text": " bar"
+        },
+        {
+            "start": 524.5,
+            "end": 525.7,
+            "text": " partition"
+        },
+        {
+            "start": 525.7,
+            "end": 526.7,
+            "text": " partition"
+        },
+        {
+            "start": 526.7,
+            "end": 527.7,
+            "text": " our"
+        },
+        {
+            "start": 527.7,
+            "end": 528.5,
+            "text": " left part"
+        },
+        {
+            "start": 528.5,
+            "end": 529.3000000000001,
+            "text": " which is"
+        },
+        {
+            "start": 529.3000000000001,
+            "end": 530.2,
+            "text": " not"
+        },
+        {
+            "start": 530.2,
+            "end": 531.7,
+            "text": " a"
+        },
+        {
+            "start": 531.7,
+            "end": 532.7,
+            "text": " substring"
+        },
+        {
+            "start": 532.7,
+            "end": 533.7,
+            "text": " form"
+        },
+        {
+            "start": 533.7,
+            "end": 534.7,
+            "text": " so my"
+        },
+        {
+            "start": 534.7,
+            "end": 536.2,
+            "text": " string"
+        },
+        {
+            "start": 536.2,
+            "end": 537.7,
+            "text": " is going to be"
+        },
+        {
+            "start": 537.7,
+            "end": 538.7,
+            "text": " equal to"
+        },
+        {
+            "start": 538.7,
+            "end": 539.7,
+            "text": " s dot"
+        },
+        {
+            "start": 539.7,
+            "end": 540.7,
+            "text": " substring"
+        },
+        {
+            "start": 540.7,
+            "end": 541.7,
+            "text": " which starts"
+        },
+        {
+            "start": 541.7,
+            "end": 542.5,
+            "text": " with zero"
+        },
+        {
+            "start": 542.5,
+            "end": 543.2,
+            "text": " index"
+        },
+        {
+            "start": 543.2,
+            "end": 544.2,
+            "text": " and it ends"
+        },
+        {
+            "start": 544.2,
+            "end": 545.7,
+            "text": " with a length of i plus 1."
+        },
+        {
+            "start": 545.7,
+            "end": 546.7,
+            "text": " this is"
+        },
+        {
+            "start": 546.7,
+            "end": 548.2,
+            "text": " part"
+        },
+        {
+            "start": 548.2,
+            "end": 549.2,
+            "text": " which"
+        },
+        {
+            "start": 549.2,
+            "end": 550.2,
+            "text": " is"
+        },
+        {
+            "start": 550.2,
+            "end": 551.2,
+            "text": " a"
+        },
+        {
+            "start": 551.2,
+            "end": 552.2,
+            "text": " function"
+        },
+        {
+            "start": 552.2,
+            "end": 553.2,
+            "text": " which"
+        },
+        {
+            "start": 553.2,
+            "end": 554.0,
+            "text": " is"
+        },
+        {
+            "start": 554.0,
+            "end": 554.8000000000001,
+            "text": " string"
+        },
+        {
+            "start": 554.8000000000001,
+            "end": 555.8000000000001,
+            "text": " and it is"
+        },
+        {
+            "start": 555.8000000000001,
+            "end": 556.8000000000001,
+            "text": " very simple"
+        },
+        {
+            "start": 556.8000000000001,
+            "end": 557.8000000000001,
+            "text": " and it is"
+        },
+        {
+            "start": 557.8000000000001,
+            "end": 558.8000000000001,
+            "text": " very simple"
+        },
+        {
+            "start": 558.8000000000001,
+            "end": 559.8000000000001,
+            "text": " so we"
+        },
+        {
+            "start": 559.8000000000001,
+            "end": 560.8000000000001,
+            "text": " assume"
+        },
+        {
+            "start": 560.8000000000001,
+            "end": 561.8000000000001,
+            "text": " this"
+        },
+        {
+            "start": 561.8000000000001,
+            "end": 562.8000000000001,
+            "text": " in which"
+        },
+        {
+            "start": 562.8000000000001,
+            "end": 563.8000000000001,
+            "text": " we can"
+        },
+        {
+            "start": 563.8000000000001,
+            "end": 564.8000000000001,
+            "text": " send"
+        },
+        {
+            "start": 564.8000000000001,
+            "end": 565.8000000000001,
+            "text": " our"
+        },
+        {
+            "start": 565.8000000000001,
+            "end": 566.8000000000001,
+            "text": " string"
+        },
+        {
+            "start": 566.8000000000001,
+            "end": 567.8000000000001,
+            "text": " if"
+        },
+        {
+            "start": 567.8000000000001,
+            "end": 568.8000000000001,
+            "text": " my"
+        },
+        {
+            "start": 568.8000000000001,
+            "end": 569.8000000000001,
+            "text": " string"
+        },
+        {
+            "start": 569.8000000000001,
+            "end": 570.8000000000001,
+            "text": " is"
+        },
+        {
+            "start": 570.8000000000001,
+            "end": 571.8000000000001,
+            "text": " and it"
+        },
+        {
+            "start": 571.8000000000001,
+            "end": 572.8000000000001,
+            "text": " is"
+        },
+        {
+            "start": 572.8000000000001,
+            "end": 573.8000000000001,
+            "text": " not"
+        },
+        {
+            "start": 573.8000000000001,
+            "end": 574.8000000000001,
+            "text": " we"
+        },
+        {
+            "start": 574.8000000000001,
+            "end": 575.8000000000001,
+            "text": " need to do"
+        },
+        {
+            "start": 575.8000000000001,
+            "end": 576.8000000000001,
+            "text": " when"
+        },
+        {
+            "start": 576.8000000000001,
+            "end": 578.0,
+            "text": " our"
+        },
+        {
+            "start": 578.0,
+            "end": 579.0,
+            "text": " string"
+        },
+        {
+            "start": 579.0,
+            "end": 579.8,
+            "text": " if my part"
+        },
+        {
+            "start": 579.8,
+            "end": 580.8,
+            "text": " is"
+        },
+        {
+            "start": 580.8,
+            "end": 581.8,
+            "text": " the"
+        },
+        {
+            "start": 581.8,
+            "end": 582.8,
+            "text": " case"
+        },
+        {
+            "start": 582.8,
+            "end": 583.8,
+            "text": " move"
+        },
+        {
+            "start": 583.8,
+            "end": 584.8,
+            "text": " in this case"
+        },
+        {
+            "start": 584.8,
+            "end": 585.8,
+            "text": " we need to do"
+        },
+        {
+            "start": 585.8,
+            "end": 586.8,
+            "text": " two"
+        },
+        {
+            "start": 586.8,
+            "end": 587.8,
+            "text": " first"
+        },
+        {
+            "start": 587.8,
+            "end": 588.8,
+            "text": " our"
+        },
+        {
+            "start": 588.8,
+            "end": 589.8,
+            "text": " problem"
+        },
+        {
+            "start": 589.8,
+            "end": 590.8,
+            "text": " is"
+        },
+        {
+            "start": 590.8,
+            "end": 591.8,
+            "text": " the"
+        },
+        {
+            "start": 591.8,
+            "end": 592.8,
+            "text": " problem"
+        },
+        {
+            "start": 592.8,
+            "end": 593.8,
+            "text": " is"
+        },
+        {
+            "start": 593.8,
+            "end": 594.8,
+            "text": " the"
+        },
+        {
+            "start": 594.8,
+            "end": 595.8,
+            "text": " problem"
+        },
+        {
+            "start": 595.8,
+            "end": 596.8,
+            "text": " is"
+        },
+        {
+            "start": 596.8,
+            "end": 597.8,
+            "text": " the"
+        },
+        {
+            "start": 597.8,
+            "end": 598.8,
+            "text": " problem"
+        },
+        {
+            "start": 598.8,
+            "end": 599.8,
+            "text": " is"
+        },
+        {
+            "start": 599.8,
+            "end": 600.8,
+            "text": " the"
+        },
+        {
+            "start": 600.8,
+            "end": 601.8,
+            "text": " problem"
+        },
+        {
+            "start": 601.8,
+            "end": 602.8,
+            "text": " is"
+        },
+        {
+            "start": 602.8,
+            "end": 603.8,
+            "text": " the"
+        },
+        {
+            "start": 603.8,
+            "end": 604.8,
+            "text": " problem"
+        },
+        {
+            "start": 604.8,
+            "end": 605.8,
+            "text": " is"
+        },
+        {
+            "start": 605.8,
+            "end": 606.8,
+            "text": " the"
+        },
+        {
+            "start": 606.8,
+            "end": 607.8,
+            "text": " problem"
+        },
+        {
+            "start": 608.4,
+            "end": 609.4,
+            "text": " second"
+        },
+        {
+            "start": 609.4,
+            "end": 610.4,
+            "text": " fine"
+        },
+        {
+            "start": 610.4,
+            "end": 611.0,
+            "text": " fine"
+        },
+        {
+            "start": 614.0,
+            "end": 615.0,
+            "text": " fine"
+        },
+        {
+            "start": 615.0,
+            "end": 616.0,
+            "text": " fine"
+        },
+        {
+            "start": 616.0,
+            "end": 617.5,
+            "text": " fine"
+        },
+        {
+            "start": 617.5,
+            "end": 618.0,
+            "text": " fine"
+        },
+        {
+            "start": 618.0,
+            "end": 619.0,
+            "text": " fine"
+        },
+        {
+            "start": 619.0,
+            "end": 620.0,
+            "text": " fine"
+        },
+        {
+            "start": 620.0,
+            "end": 620.8,
+            "text": " fine"
+        },
+        {
+            "start": 627.1999999999999,
+            "end": 628.5999999999999,
+            "text": " fine"
+        },
+        {
+            "start": 628.5999999999999,
+            "end": 631.0999999999999,
+            "text": " fine"
+        },
+        {
+            "start": 631.0999999999999,
+            "end": 631.5999999999999,
+            "text": " fine"
+        },
+        {
+            "start": 631.5999999999999,
+            "end": 632.5999999999999,
+            "text": " fine"
+        },
+        {
+            "start": 632.5999999999999,
+            "end": 634.8,
+            "text": " fine"
+        },
+        {
+            "start": 634.8,
+            "end": 635.5999999999999,
+            "text": " fine"
+        },
+        {
+            "start": 635.5999999999999,
+            "end": 636.5999999999999,
+            "text": " fine"
+        },
+        {
+            "start": 636.5999999999999,
+            "end": 637.5999999999999,
+            "text": " fine"
+        },
+        {
+            "start": 637.5999999999999,
+            "end": 637.64,
+            "text": " fine"
+        },
+        {
+            "start": 637.64,
+            "end": 640.64,
+            "text": " dhot sub string of i plus 1"
+        },
+        {
+            "start": 640.64,
+            "end": 641.64,
+            "text": " ko hampas karenghe"
+        },
+        {
+            "start": 641.64,
+            "end": 642.64,
+            "text": " ye basically"
+        },
+        {
+            "start": 642.64,
+            "end": 644.64,
+            "text": " bhaja hua tukra hai hain our string"
+        },
+        {
+            "start": 644.64,
+            "end": 645.64,
+            "text": " ka and this ca under"
+        },
+        {
+            "start": 645.64,
+            "end": 646.64,
+            "text": " upne partitions ko"
+        },
+        {
+            "start": 646.64,
+            "end": 649.64,
+            "text": " and upne answer ko hain saing karte ghe."
+        },
+        {
+            "start": 649.64,
+            "end": 652.24,
+            "text": " To is sari ke se future calls ke"
+        },
+        {
+            "start": 652.24,
+            "end": 653.24,
+            "text": " andar hain ouri ju stringhe"
+        },
+        {
+            "start": 653.24,
+            "end": 654.64,
+            "text": " wo pelindromic partitions ke"
+        },
+        {
+            "start": 654.64,
+            "end": 656.24,
+            "text": " andar divide ootichali chale jaaayi."
+        },
+        {
+            "start": 656.24,
+            "end": 658.24,
+            "text": " Upja bhaag track ka ke wapas hain"
+        },
+        {
+            "start": 658.24,
+            "end": 659.4399999999999,
+            "text": " ke to hain we next-jage partition"
+        },
+        {
+            "start": 659.4399999999999,
+            "end": 660.24,
+            "text": " kare nao haga."
+        },
+        {
+            "start": 660.24,
+            "end": 661.74,
+            "text": " Yani example ke le"
+        },
+        {
+            "start": 661.74,
+            "end": 663.24,
+            "text": " agar upne string ke andar."
+        },
+        {
+            "start": 663.24,
+            "end": 664.74,
+            "text": " Upne is given string ke andar"
+        },
+        {
+            "start": 664.74,
+            "end": 666.4399999999999,
+            "text": " agar hain we first partition"
+        },
+        {
+            "start": 666.4399999999999,
+            "end": 667.34,
+            "text": " kia tha hi hain aayin aayin"
+        },
+        {
+            "start": 667.74,
+            "end": 669.14,
+            "text": " tu wahapahтов"
+        },
+        {
+            "start": 669.14,
+            "end": 671.38,
+            "text": " aayin aayin onna la"
+        },
+        {
+            "start": 671.38,
+            "end": 673.34,
+            "text": " na njih."
+        },
+        {
+            "start": 673.34,
+            "end": 674.94,
+            "text": " U agar sisi kate."
+        },
+        {
+            "start": 674.94,
+            "end": 684.64,
+            "text": " Upcapha hal율i"
+        },
+        {
+            "start": 684.64,
+            "end": 687.84,
+            "text": " aaa sa hai naayin aayin ait"
+        },
+        {
+            "start": 687.84,
+            "end": 696.4000000000001,
+            "text": " u agam"
+        },
+        {
+            "start": 696.4,
+            "end": 698.4,
+            "text": " Backtrack کر کییں ہاں سے واپس آرے ہیں"
+        },
+        {
+            "start": 698.4,
+            "end": 700.4,
+            "text": " تو نکسٹ کٹ்லگانے سے پہلے"
+        },
+        {
+            "start": 700.4,
+            "end": 702.4,
+            "text": " ہمیں اس پورانی چیسکوب پرانے"
+        },
+        {
+            "start": 702.4,
+            "end": 704.4,
+            "text": " Partition کو جسے انسر کی اندرストور کیا تھا"
+        },
+        {
+            "start": 704.4,
+            "end": 706.4,
+            "text": " اسے یہ ریموف کرنا پڑے گا پپ پڑے گا"
+        },
+        {
+            "start": 706.4,
+            "end": 710.4,
+            "text": " so that we can create a fresh set of new Partitions"
+        },
+        {
+            "start": 710.4,
+            "end": 712.4,
+            "text": " تو جب ہم واپس سے backtrack کر کیاں گی"
+        },
+        {
+            "start": 712.4,
+            "end": 714.4,
+            "text": " جو ہماری Recursion call ہوتی ہے"
+        },
+        {
+            "start": 714.4,
+            "end": 716.4,
+            "text": " اُس کا نکسٹپ ہمارے backtracking step ہوتے ہے"
+        },
+        {
+            "start": 716.4,
+            "end": 718.4,
+            "text": " تو جب backtrack کر کیاں گے"
+        },
+        {
+            "start": 718.4,
+            "end": 720.4,
+            "text": " تو جس partition کیاں در ایڈ کیا ہے"
+        },
+        {
+            "start": 720.4,
+            "end": 722.4,
+            "text": " اسی partition سے"
+        },
+        {
+            "start": 722.4,
+            "end": 724.4,
+            "text": " ہم پپ backtrack کریں گا لے ہیں"
+        },
+        {
+            "start": 724.4,
+            "end": 727.4,
+            "text": " for this particular Part"
+        },
+        {
+            "start": 727.4,
+            "end": 729.4,
+            "text": " so that we can add next time"
+        },
+        {
+            "start": 729.4,
+            "end": 731.4,
+            "text": " یہاں پر یہ ہماری if statement"
+        },
+        {
+            "start": 731.4,
+            "end": 732.4,
+            "text": " ختم ہو جائے گی"
+        },
+        {
+            "start": 732.4,
+            "end": 733.4,
+            "text": " اف statement کے ختم ہوگیگا"
+        },
+        {
+            "start": 733.4,
+            "end": 735.4,
+            "text": " میری سارے کام یہ سارا جو Recursion کا کام ہے"
+        },
+        {
+            "start": 735.4,
+            "end": 737.4,
+            "text": " یہ صرف تبھی ہوگا جب ہمارپس کوئی"
+        },
+        {
+            "start": 737.4,
+            "end": 739.4,
+            "text": " پیلے درومیک partition آئے گا"
+        },
+        {
+            "start": 739.4,
+            "end": 743.4,
+            "text": " so this for loop contains the entire logic for our Recursion"
+        },
+        {
+            "start": 743.4,
+            "end": 745.4,
+            "text": " اب جب بھی ہم partition کرتے جائیں گے"
+        },
+        {
+            "start": 745.4,
+            "end": 746.4,
+            "text": " کرتے جائیں گے کسی string ke"
+        },
+        {
+            "start": 746.4,
+            "end": 748.4,
+            "text": " تو ایک Particular Point Aگا"
+        },
+        {
+            "start": 748.4,
+            "end": 750.4,
+            "text": " جو ہماری جو string ہے"
+        },
+        {
+            "start": 750.4,
+            "end": 752.4,
+            "text": " وہ reduce focus size میں ضرور ہو جائیں گی"
+        },
+        {
+            "start": 752.4,
+            "end": 754.4,
+            "text": " and we'll hit the base case"
+        },
+        {
+            "start": 754.4,
+            "end": 756.4,
+            "text": " بسی کلی Recursion کام کیسے کرے گا"
+        },
+        {
+            "start": 756.4,
+            "end": 758.4,
+            "text": " اس کے لیک بر دیکھتے ہیں"
+        },
+        {
+            "start": 758.4,
+            "end": 760.4,
+            "text": " let suppose we started with this string AAB"
+        },
+        {
+            "start": 760.4,
+            "end": 762.4,
+            "text": " AAB کے ساتھ ہم نے start کیا"
+        },
+        {
+            "start": 762.4,
+            "end": 764.4,
+            "text": " سب سے بیلا قتھ ہم نے یہاں پر لگایا"
+        },
+        {
+            "start": 764.4,
+            "end": 766.4,
+            "text": " جب ہم نے سب سے بیلا قتی ہم پر لگایا"
+        },
+        {
+            "start": 766.4,
+            "end": 768.4,
+            "text": " تو ہم نے دیکھ A ہمارے ایک Particular Point A"
+        },
+        {
+            "start": 768.4,
+            "end": 770.4,
+            "text": " تو اس کام نے answer کے اندراد کر لیا تو answer کے اندرہ"
+        },
+        {
+            "start": 770.4,
+            "end": 771.4,
+            "text": " ابھی A ہے"
+        },
+        {
+            "start": 771.4,
+            "end": 773.4,
+            "text": " and but she used string ke lai hme nikol lai qadhi"
+        },
+        {
+            "start": 773.4,
+            "end": 774.4,
+            "text": " which is AB"
+        },
+        {
+            "start": 774.4,
+            "end": 776.4,
+            "text": " تو next jo call gai e AB ke lai"
+        },
+        {
+            "start": 776.4,
+            "end": 778.4,
+            "text": " اب یہاں پر AB ke lai hme nikol lai"
+        },
+        {
+            "start": 778.4,
+            "end": 780.4,
+            "text": " ہم نے first cut یہاں پر لگایا"
+        },
+        {
+            "start": 780.4,
+            "end": 782.4,
+            "text": " ہم نے دیکھا یہاں پاٹھ ہے"
+        },
+        {
+            "start": 782.4,
+            "end": 784.4,
+            "text": " اس کے اندر ہم نے اس A کو بھی آڈ کر دیا"
+        },
+        {
+            "start": 784.4,
+            "end": 786.56,
+            "text": " اب ہمارے پس answer میں آڈا دو"
+        },
+        {
+            "start": 786.56,
+            "end": 788.56,
+            "text": " string A & A"
+        },
+        {
+            "start": 788.56,
+            "end": 790.4,
+            "text": " and next jo bachiwi string reggae"
+        },
+        {
+            "start": 790.4,
+            "end": 792.4,
+            "text": " dad is equal to B"
+        },
+        {
+            "start": 792.4,
+            "end": 794.4,
+            "text": " اب بی پر ہم ایک cut صرف یہاں پر لگا سکتے ہیں"
+        },
+        {
+            "start": 794.4,
+            "end": 796.4,
+            "text": " جس میں پوری کی پوری string آڈا جائیں گی"
+        },
+        {
+            "start": 796.4,
+            "end": 798.4,
+            "text": " پوری جا ہماری string goti a dad is also a valid cut"
+        },
+        {
+            "start": 798.4,
+            "end": 800.4,
+            "text": " یہ cut جب آئے گا"
+        },
+        {
+            "start": 800.4,
+            "end": 802.4,
+            "text": " پرٹیشنز کے اندر ہمارے پس A & B"
+        },
+        {
+            "start": 802.4,
+            "end": 804.4,
+            "text": " آ جائیں گے اور finally"
+        },
+        {
+            "start": 804.4,
+            "end": 806.4,
+            "text": " بچیوی string کیا رہے جائیں گی"
+        },
+        {
+            "start": 806.4,
+            "end": 808.4,
+            "text": " یہاں cut لگا تو بچیوی string"
+        },
+        {
+            "start": 808.4,
+            "end": 810.4,
+            "text": " کیا رہے گی"
+        },
+        {
+            "start": 810.4,
+            "end": 812.4,
+            "text": " جب بی string mt رہے گی"
+        },
+        {
+            "start": 812.4,
+            "end": 814.4,
+            "text": " یہاں بر جب بی string کا size 0"
+        },
+        {
+            "start": 814.4,
+            "end": 816.4,
+            "text": " جب بیٹھے سوگہ بیٹھشنز کے"
+        },
+        {
+            "start": 816.4,
+            "end": 818.4,
+            "text": " اندر میرے پس سارے پوصبل باتیشنز"
+        },
+        {
+            "start": 818.4,
+            "end": 820.4,
+            "text": " جو اینڈوی جو لی پلینڈرومیک"
+        },
+        {
+            "start": 820.4,
+            "end": 822.4,
+            "text": " ان نیچر ہے"
+        },
+        {
+            "start": 822.4,
+            "end": 824.4,
+            "text": " تو انہیں ہم اپنے answer کے اندر بیس کے"
+        },
+        {
+            "start": 824.4,
+            "end": 826.4,
+            "text": " جیسے ہی توگا آڈ کر دیں گے"
+        },
+        {
+            "start": 826.4,
+            "end": 828.4,
+            "text": " آیاں سے backtrack کر کے جائیں گے"
+        },
+        {
+            "start": 828.4,
+            "end": 830.4,
+            "text": " اور possible cuts تو یہاں لگنی سکتے"
+        },
+        {
+            "start": 830.4,
+            "end": 832.4,
+            "text": " یہاں سے بی backtrack کر کے جائیں گے"
+        },
+        {
+            "start": 832.4,
+            "end": 834.4,
+            "text": " تو یہاں this is backtracking"
+        },
+        {
+            "start": 834.4,
+            "end": 836.4,
+            "text": " یہاں is also backtracking"
+        },
+        {
+            "start": 836.4,
+            "end": 838.4,
+            "text": " اب backtrack کر کے ہم یہاں پر آیاں"
+        },
+        {
+            "start": 838.4,
+            "end": 840.4,
+            "text": " یہاں پر ایک اور possible cuts"
+        },
+        {
+            "start": 840.4,
+            "end": 842.4,
+            "text": " ایک اور possible cuts لگنے کا مطلب ہے"
+        },
+        {
+            "start": 842.4,
+            "end": 844.4,
+            "text": " کہ نکس time cut پورہ کا پورہ"
+        },
+        {
+            "start": 844.4,
+            "end": 846.4,
+            "text": " A & B پر لگے گا"
+        },
+        {
+            "start": 846.4,
+            "end": 848.4,
+            "text": " اوالریڈی پاتیشنز میں A آ جو گا ہے"
+        },
+        {
+            "start": 848.4,
+            "end": 850.4,
+            "text": " نکس cut ہم سرف AB پر لگا گا"
+        },
+        {
+            "start": 850.4,
+            "end": 852.4,
+            "text": " اور AB کے لے چیک کریں گے"
+        },
+        {
+            "start": 852.4,
+            "end": 854.4,
+            "text": " ایک یہاں بیٹھنڈرومیک"
+        },
+        {
+            "start": 854.4,
+            "end": 856.4,
+            "text": " اور اب branch ہے اس کے لیکن کبھی کالی نہیں جائیں گے"
+        },
+        {
+            "start": 856.4,
+            "end": 858.4,
+            "text": " کیوکی AB پر لگنے نہیں ہے تو ہمیں بتا ہے"
+        },
+        {
+            "start": 858.4,
+            "end": 860.4,
+            "text": " اس سے انسر کلکلے نہیں ہوں سکتا"
+        },
+        {
+            "start": 860.4,
+            "end": 862.4,
+            "text": " یہاں پر ایک ہی ویلڈ کرت ہے"
+        },
+        {
+            "start": 862.4,
+            "end": 864.4,
+            "text": " جو یہاں پر لگے گا"
+        },
+        {
+            "start": 864.4,
+            "end": 866.4,
+            "text": " یہاں سے بی ہم backtrack کر کے اوپر کی طرف آ جائیں گے"
+        },
+        {
+            "start": 866.4,
+            "end": 868.4,
+            "text": " ہمیں بتا ہے ایک قتھ ہم نہیں ہاں لگا دیا"
+        },
+        {
+            "start": 868.4,
+            "end": 870.4,
+            "text": " اب ہم اپنا نکسٹ کرتے ہیں یہاں پر جا کر"
+        },
+        {
+            "start": 870.4,
+            "end": 872.4,
+            "text": " جیسیں یہاں قتھ لگا گایں گے"
+        },
+        {
+            "start": 872.4,
+            "end": 874.4,
+            "text": " چیک کریں گے کیا AA پر لگنرومیک ہے"
+        },
+        {
+            "start": 874.4,
+            "end": 876.4,
+            "text": " تو بچیوی string کے لیکن کال جائیں گے"
+        },
+        {
+            "start": 876.4,
+            "end": 878.4,
+            "text": " تو نیکس رکھرشن کی جو کال جائیں گے"
+        },
+        {
+            "start": 878.4,
+            "end": 880.4,
+            "text": " اس میں AA کو ہم storkelengے"
+        },
+        {
+            "start": 880.4,
+            "end": 882.4,
+            "text": " اور بچیوی string B kele call lgangے"
+        },
+        {
+            "start": 882.4,
+            "end": 884.4,
+            "text": " B kele if we try to partition"
+        },
+        {
+            "start": 884.4,
+            "end": 886.4,
+            "text": " let's suppose our partition is here"
+        },
+        {
+            "start": 886.4,
+            "end": 888.4,
+            "text": " تو ہمیں ہمیں AA kele call lgangے"
+        },
+        {
+            "start": 888.4,
+            "end": 890.4,
+            "text": " بچیوی string is empty string"
+        },
+        {
+            "start": 890.4,
+            "end": 892.4,
+            "text": " empty string is empty string"
+        },
+        {
+            "start": 892.4,
+            "end": 894.4,
+            "text": " جیسیں ہوں گے مطلبی ہمیں بیس کے سٹ کر دیا"
+        },
+        {
+            "start": 894.4,
+            "end": 896.4,
+            "text": " بیس کے سٹ کر لیکنے کا مطلب ہے"
+        },
+        {
+            "start": 956.4,
+            "end": 958.4,
+            "text": " اور یہاں سے کر جائیں گے"
+        },
+        {
+            "start": 958.4,
+            "end": 960.4,
+            "text": " return"
+        },
+        {
+            "start": 960.4,
+            "end": 962.4,
+            "text": " so this part is my base case"
+        },
+        {
+            "start": 962.4,
+            "end": 964.4,
+            "text": " and this part is my rest of recursive logic"
+        },
+        {
+            "start": 964.4,
+            "end": 966.4,
+            "text": " تو یہ پورا فنگشن ہے"
+        },
+        {
+            "start": 966.4,
+            "end": 968.4,
+            "text": " ایک طریقے سے ہیلپر فنگشن ہے"
+        },
+        {
+            "start": 968.4,
+            "end": 969.4,
+            "text": " رکھرزی فنگشن"
+        },
+        {
+            "start": 969.4,
+            "end": 970.4,
+            "text": " جس کی ہم ہمیں سارے پر لیکن کال جائیں گے"
+        },
+        {
+            "start": 970.4,
+            "end": 972.4,
+            "text": " پر لیکن کال جائیں گے"
+        },
+        {
+            "start": 972.4,
+            "end": 974.4,
+            "text": " تو یہاں سے نورت this into a code"
+        },
+        {
+            "start": 974.4,
+            "end": 976.4,
+            "text": " تو یہاں بر ہمیں ہمیں ہمیں ہمیں"
+        },
+        {
+            "start": 976.4,
+            "end": 978.4,
+            "text": " کم دیٹ کرنایں"
+        },
+        {
+            "start": 978.4,
+            "end": 980.4,
+            "text": " ویکن کال نگشن Then we will create such a way"
+        },
+        {
+            "start": 980.4,
+            "end": 984.4,
+            "text": " جو ہم سینن کرنے والے یہاں سینن کرنے والے"
+        },
+        {
+            "start": 984.4,
+            "end": 986.4,
+            "text": " ویکن کال نگشن Then we will create such a way"
+        },
+        {
+            "start": 986.4,
+            "end": 988.4,
+            "text": " ویکن کال نگشن Let's create a vector of string"
+        },
+        {
+            "start": 988.4,
+            "end": 990.4,
+            "text": " جو ہم گھیں گے اپنے partitions"
+        },
+        {
+            "start": 990.4,
+            "end": 992.4,
+            "text": " و let's call this function"
+        },
+        {
+            "start": 992.4,
+            "end": 994.4,
+            "text": " get all parts"
+        },
+        {
+            "start": 994.4,
+            "end": 996.4,
+            "text": " جو ہم بائیں رکھرزی فنگشن ہو گیا"
+        },
+        {
+            "start": 996.4,
+            "end": 998.4,
+            "text": " تو اپنے رکھرزی فنگشن کویاں لکھلے"
+        },
+        {
+            "start": 998.4,
+            "end": 1000.4,
+            "text": " void get all parts"
+        },
+        {
+            "start": 1000.4,
+            "end": 1003.4,
+            "text": " جو ہمیں ہمیں STring s"
+        },
+        {
+            "start": 1003.4,
+            "end": 1004.4,
+            "text": " پاس کریں گے"
+        },
+        {
+            "start": 1004.4,
+            "end": 1008.4,
+            "text": " اس کے ساتھ میں we are going to pass this vector of string partition"
+        },
+        {
+            "start": 1008.4,
+            "end": 1011.4,
+            "text": " and vector of vector of string answer."
+        },
+        {
+            "start": 1011.4,
+            "end": 1013.4,
+            "text": " Answer could be with reference pass"
+        },
+        {
+            "start": 1013.4,
+            "end": 1015.4,
+            "text": " karenga partitions could be with reference pass karenga."
+        },
+        {
+            "start": 1015.4,
+            "end": 1017.4,
+            "text": " So, the function is s ko bhejega,"
+        },
+        {
+            "start": 1017.4,
+            "end": 1020.4,
+            "text": " apne partitions ko bhejega and answer ko bhejega"
+        },
+        {
+            "start": 1020.4,
+            "end": 1024.4,
+            "text": " and last me answer kohm return galdinga asi."
+        },
+        {
+            "start": 1024.4,
+            "end": 1025.4,
+            "text": " Abhis function ke anthar,"
+        },
+        {
+            "start": 1025.4,
+            "end": 1026.4,
+            "text": " jo bhe merepa string aati hai,"
+        },
+        {
+            "start": 1026.4,
+            "end": 1028.4,
+            "text": " sabse pale we are going to make cuts on the string"
+        },
+        {
+            "start": 1028.4,
+            "end": 1030.4,
+            "text": " and try to calculate our partitions."
+        },
+        {
+            "start": 1031.4,
+            "end": 1033.4,
+            "text": " So, integer i equals 0,"
+        },
+        {
+            "start": 1033.4,
+            "end": 1037.4,
+            "text": " i less than my string dot size i plus plus."
+        },
+        {
+            "start": 1037.4,
+            "end": 1039.4,
+            "text": " First jo our part aega,"
+        },
+        {
+            "start": 1039.4,
+            "end": 1041.4,
+            "text": " let's call it string part."
+        },
+        {
+            "start": 1041.4,
+            "end": 1044.4,
+            "text": " This is going to be equal to s dot str,"
+        },
+        {
+            "start": 1044.4,
+            "end": 1046.4,
+            "text": " 0s start hooker i plus 1."
+        },
+        {
+            "start": 1046.4,
+            "end": 1048.4,
+            "text": " Haryk part ke le check karenga"
+        },
+        {
+            "start": 1048.4,
+            "end": 1050.4,
+            "text": " is this pale in romik."
+        },
+        {
+            "start": 1050.4,
+            "end": 1051.4,
+            "text": " Assume karenga function already exist karenga"
+        },
+        {
+            "start": 1051.4,
+            "end": 1052.4,
+            "text": " is pale in romik."
+        },
+        {
+            "start": 1052.4,
+            "end": 1054.4,
+            "text": " This kender part ko aad karenga."
+        },
+        {
+            "start": 1054.4,
+            "end": 1055.4,
+            "text": " Aga string pale in romik hai,"
+        },
+        {
+            "start": 1055.4,
+            "end": 1057.4,
+            "text": " part pale in romik hai."
+        },
+        {
+            "start": 1057.4,
+            "end": 1058.4,
+            "text": " To that case,"
+        },
+        {
+            "start": 1058.4,
+            "end": 1062.4,
+            "text": " me hum upne partitions ke anthar push back karenga"
+        },
+        {
+            "start": 1062.4,
+            "end": 1063.4,
+            "text": " nale hai,"
+        },
+        {
+            "start": 1064.4,
+            "end": 1066.4,
+            "text": " upne part ko."
+        },
+        {
+            "start": 1066.4,
+            "end": 1068.4,
+            "text": " And let's make another recursive call"
+        },
+        {
+            "start": 1068.4,
+            "end": 1070.4,
+            "text": " for the rest of the string."
+        },
+        {
+            "start": 1070.4,
+            "end": 1071.4,
+            "text": " Rest of the string,"
+        },
+        {
+            "start": 1071.4,
+            "end": 1074.4,
+            "text": " matlab s dot sub string starting"
+        },
+        {
+            "start": 1074.4,
+            "end": 1075.4,
+            "text": " with index i plus 1."
+        },
+        {
+            "start": 1075.4,
+            "end": 1078.4,
+            "text": " Us ke anthar upne partitions ko om send karenga"
+        },
+        {
+            "start": 1078.4,
+            "end": 1079.4,
+            "text": " and answer ko send karenga."
+        },
+        {
+            "start": 1079.4,
+            "end": 1081.4,
+            "text": " And wapas aake back tracking ke time per"
+        },
+        {
+            "start": 1081.4,
+            "end": 1084.4,
+            "text": " hume ine pop back karenga."
+        },
+        {
+            "start": 1084.4,
+            "end": 1086.4,
+            "text": " Beseekali jebhum jaa se wapas jaharayin"
+        },
+        {
+            "start": 1086.4,
+            "end": 1088.4,
+            "text": " tu yeh bhili𝇿 jahar how"
+        },
+        {
+            "start": 1088.4,
+            "end": 1090.4,
+            "text": " matlab ti hu ru,"
+        },
+        {
+            "start": 1090.4,
+            "end": 1092.4,
+            "text": " babas jaharayin tu yeh bhili𝇿 jaharayin tu yeh bhi"
+        },
+        {
+            "start": 1092.4,
+            "end": 1093.4,
+            "text": " yaa hai,"
+        },
+        {
+            "start": 1093.4,
+            "end": 1094.4,
+            "text": " bhi yogi bhi yogi na Thai"
+        },
+        {
+            "start": 1094.4,
+            "end": 1095.98,
+            "text": "oting ko aad sa halok"
+        },
+        {
+            "start": 1095.98,
+            "end": 1098.16,
+            "text": " glad immas rakie na ki"
+        },
+        {
+            "start": 1098.16,
+            "end": 1099.4,
+            "text": " ji thi dihihin karenga."
+        },
+        {
+            "start": 1099.4,
+            "end": 1101.3200000000002,
+            "text": " Ghi tracked mein heng them"
+        },
+        {
+            "start": 1101.3200000000002,
+            "end": 1103.4,
+            "text": " mu stukaste na radike da"
+        },
+        {
+            "start": 1103.4,
+            "end": 1111.4,
+            "text": "di chat battu poa-"
+        },
+        {
+            "start": 1111.4,
+            "end": 1116.22,
+            "text": " moonsakui na"
+        },
+        {
+            "start": 1116.22,
+            "end": 1117.82,
+            "text": " tows case may answer ke under"
+        },
+        {
+            "start": 1117.82,
+            "end": 1119.74,
+            "text": " hum push back karene wale hai"
+        },
+        {
+            "start": 1119.74,
+            "end": 1120.6000000000001,
+            "text": " hum upna"
+        },
+        {
+            "start": 1120.6000000000001,
+            "end": 1121.8600000000001,
+            "text": " partition"
+        },
+        {
+            "start": 1121.8600000000001,
+            "end": 1123.66,
+            "text": " partition"
+        },
+        {
+            "start": 1123.66,
+            "end": 1126.02,
+            "text": " and yehase kare jaayin ke ham return"
+        },
+        {
+            "start": 1126.02,
+            "end": 1127.22,
+            "text": " abhis is spelling"
+        },
+        {
+            "start": 1127.22,
+            "end": 1128.78,
+            "text": " rohm function kubi komplit kare le te"
+        },
+        {
+            "start": 1128.78,
+            "end": 1130.8600000000001,
+            "text": " pelin rohm ek logic nike baat te rik hai"
+        },
+        {
+            "start": 1130.8600000000001,
+            "end": 1132.18,
+            "text": " this will be a boolean function"
+        },
+        {
+            "start": 1132.18,
+            "end": 1133.5,
+            "text": " your true or false return kare ka"
+        },
+        {
+            "start": 1133.5,
+            "end": 1135.34,
+            "text": " jis ke under kubi string a re hi hai s"
+        },
+        {
+            "start": 1135.34,
+            "end": 1137.14,
+            "text": " to kizi bi string ko pelin rohm ek check karene ke le"
+        },
+        {
+            "start": 1137.14,
+            "end": 1139.6200000000001,
+            "text": " yeh to forward and backward hum uske saare karaktas"
+        },
+        {
+            "start": 1139.6200000000001,
+            "end": 1140.54,
+            "text": " ko kum pair kare sakinin"
+        },
+        {
+            "start": 1140.54,
+            "end": 1142.82,
+            "text": " yeh afer we can create a second string"
+        },
+        {
+            "start": 1142.82,
+            "end": 1143.94,
+            "text": " let's call it s2"
+        },
+        {
+            "start": 1144.5,
+            "end": 1147.5,
+            "text": " which is a copy of the original string"
+        },
+        {
+            "start": 1147.5,
+            "end": 1150.7,
+            "text": " or s2 ko ham kya karene ke s2 ko ham reverse karsakne"
+        },
+        {
+            "start": 1150.7,
+            "end": 1152.9,
+            "text": " s2 dot begin"
+        },
+        {
+            "start": 1152.9,
+            "end": 1155.18,
+            "text": " and s2 dot end"
+        },
+        {
+            "start": 1155.18,
+            "end": 1158.22,
+            "text": " afer kum pair karene ke kya hamari original string"
+        },
+        {
+            "start": 1158.22,
+            "end": 1159.94,
+            "text": " apne reverse string ke equal hai"
+        },
+        {
+            "start": 1159.94,
+            "end": 1161.66,
+            "text": " agar original and reverse equal hai"
+        },
+        {
+            "start": 1161.66,
+            "end": 1164.22,
+            "text": " to this is a pelin rohm nike to this is not a pelin rohm"
+        },
+        {
+            "start": 1164.22,
+            "end": 1166.02,
+            "text": " yeh afer parts kare ke"
+        },
+        {
+            "start": 1166.02,
+            "end": 1168.38,
+            "text": " this code ko ikbar ran karte hai"
+        },
+        {
+            "start": 1168.38,
+            "end": 1170.8200000000002,
+            "text": " and let us submit it"
+        },
+        {
+            "start": 1170.82,
+            "end": 1172.3799999999999,
+            "text": " vis pere ke se hama ra jo solution hai"
+        },
+        {
+            "start": 1172.3799999999999,
+            "end": 1173.86,
+            "text": " wo successfully submit to kya"
+        },
+        {
+            "start": 1173.86,
+            "end": 1176.86,
+            "text": " if we talk about the time complexity of this particular code"
+        },
+        {
+            "start": 1176.86,
+            "end": 1179.62,
+            "text": " to hama pata hai ki kisi bi n size ki string ke le"
+        },
+        {
+            "start": 1179.62,
+            "end": 1182.1,
+            "text": " total hama n minus 1 karts lagane"
+        },
+        {
+            "start": 1182.1,
+            "end": 1184.3799999999999,
+            "text": " baadige saare possible partitions find out karene ke le"
+        },
+        {
+            "start": 1184.3799999999999,
+            "end": 1187.46,
+            "text": " jis ka mad labhe hai hama re past total 2-3 bar n partitions"
+        },
+        {
+            "start": 1187.46,
+            "end": 1188.78,
+            "text": " hoge analise karene ke le"
+        },
+        {
+            "start": 1188.78,
+            "end": 1192.7,
+            "text": " aur iske an dar bi ki ki her step ke an dar vi are also checking for each partitions"
+        },
+        {
+            "start": 1192.7,
+            "end": 1194.5,
+            "text": " if this is a pelin rohm or not"
+        },
+        {
+            "start": 1194.5,
+            "end": 1196.5,
+            "text": " to this will be multiplied by n"
+        },
+        {
+            "start": 1196.5,
+            "end": 1200.22,
+            "text": " and this is the overall time complexity of our code"
+        },
+        {
+            "start": 1200.26,
+            "end": 1203.1000000000001,
+            "text": " to this the way we have analysed our time complexity"
+        },
+        {
+            "start": 1203.1000000000001,
+            "end": 1205.1000000000001,
+            "text": " our recursion tree we have seen"
+        },
+        {
+            "start": 1205.1000000000001,
+            "end": 1207.34,
+            "text": " pseudo code is discussed and actual code"
+        },
+        {
+            "start": 1207.34,
+            "end": 1208.66,
+            "text": " kohi run kare ke re ke"
+        },
+        {
+            "start": 1208.66,
+            "end": 1211.22,
+            "text": " so this is how the entire logic for pelin rohm"
+        },
+        {
+            "start": 1211.22,
+            "end": 1212.22,
+            "text": " partitioning works"
+        },
+        {
+            "start": 1212.22,
+            "end": 1214.3,
+            "text": " abhi jo saval hai yeh individual question nahi"
+        },
+        {
+            "start": 1214.3,
+            "end": 1215.54,
+            "text": " aap ne hapne k concept hai"
+        },
+        {
+            "start": 1215.54,
+            "end": 1217.5,
+            "text": " tukki ishi saval ki ek aur variation uti"
+        },
+        {
+            "start": 1217.5,
+            "end": 1220.06,
+            "text": " jis hai hama kne dynamic programming chapter ke underpadne male"
+        },
+        {
+            "start": 1220.06,
+            "end": 1220.54,
+            "text": " hai"
+        },
+        {
+            "start": 1220.54,
+            "end": 1222.06,
+            "text": " to haye hoop ki aaj ka jo saval hai"
+        },
+        {
+            "start": 1222.06,
+            "end": 1223.78,
+            "text": " wo hamei detail mein saam ajme hai aayoga"
+        },
+        {
+            "start": 1223.78,
+            "end": 1226.14,
+            "text": " aand iska logic hame yaad raknain notes ke underliknain"
+        },
+        {
+            "start": 1226.14,
+            "end": 1228.94,
+            "text": " because we are also going to discuss a similar logic"
+        },
+        {
+            "start": 1228.98,
+            "end": 1230.8200000000002,
+            "text": " when we will study dynamic programming later"
+        },
+        {
+            "start": 1230.8200000000002,
+            "end": 1232.78,
+            "text": " so if we are successfully completed today's lecture"
+        },
+        {
+            "start": 1232.78,
+            "end": 1234.46,
+            "text": " you can mark your attendance down in the comments"
+        },
+        {
+            "start": 1234.46,
+            "end": 1236.78,
+            "text": " iska saapne ka na also let me know about your entire"
+        },
+        {
+            "start": 1236.78,
+            "end": 1239.18,
+            "text": " ds s series experience with me in the comments"
+        },
+        {
+            "start": 1239.18,
+            "end": 1240.1000000000001,
+            "text": " aaj ke le itnain"
+        },
+        {
+            "start": 1240.1000000000001,
+            "end": 1241.8600000000001,
+            "text": " milten x lecture ke under till then keep learning"
+        },
+        {
+            "start": 1241.8600000000001,
+            "end": 1242.8600000000001,
+            "text": " and keep explaining"
+        }
+    ]
+}

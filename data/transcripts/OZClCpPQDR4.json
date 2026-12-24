@@ -1,0 +1,2418 @@
+{
+    "video_id": "OZClCpPQDR4",
+    "title": "Detect a Cycle in Undirected Graph using DFS | Data Structure & Algorithms",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to learn about cycle detection in undirected graphs using DFS. Abhiskeh Lava, Gharami, DSHK, Koyours, Saval, Kanayat, Vomis, Playlist, Kender, Available will be available. Also, there is a link for a company-wise DSHK in the description box. To start, first of all, let's talk about the general phenomena of cycle detection. We have seen the graphs in the graphs. First, there are no direct graphs in the graphs. Generally, the cycles in the undirected graphs exist in this way. Second, there are directed graphs in which there is a direction in the edges. So, the cycles in the directed graphs exist in this way. So, the graphs are undirected and directed. Both the cycles in the graphs exist in the graphs. The loops are generally generated in the graphs. The graphs are generally generated in the graphs. So, generally, we see graphs in the graphs. In fact, we have used two graphs in the graph traversal algorithms. DFS and BFS. We use a visited Boolean area within these two. In the two algorithms, we used a visited Boolean area to track the node in the conconcee and then we used a visited Boolean area within the traversal. This Boolean area is very important to us, because the graphs in the cycle exist. When we are using this visited, we want to check that we are not travelling one single node or any loop in the cycle. So, using a visited area within the DFS and BFS, we use the visited area within the DFS and BFS. So, whenever we talk about cycle detection, we can detect the cycles in the undirected graphs and also detect the cycles. So, we can use a DFS algorithm using this. We can use a BFS and there is also something called disjoint set union, which is basically a data structure, which we can use in the undirected graph. Similarly, we can use a DFS in the graphs and BFS in the graph. Plus, there is an algorithm called Kahn's algorithm, which is normally topological sort. Topological sort is a thing in graphs, which we will be studying in the series, disjoint set union, and then we will be studying in the series. So, we will be using a Kahn's algorithm in the directed graphs, which is used for the topological sort, but we can use a variety of the same in the directed graphs in the cycle detection. So, in this way, we have multiple ways of the cycle detection. We have multiple ways of the cycle detection in the directed graphs. But generally, DFS is something that we have observed with a lot of students, which is a good understanding of the recursion, they find the DFS algorithm to be simpler. So, the major focus we will be using is on the DFS, which we will use in the first search and recursion in the first time, to detect the cycles in the graphs. But, next lectures, we will be using a DFS algorithm disjoint set union, and all the algorithms that we will be covering. But, if we have an in-coding test, we have a simple cycle detection question. So, it will be a more intuitive, more simpler approach to directly use DFS. Now, generally, when we talk about the cycles in the graphs, then DFS is generally more intuitive, and this is something that has been written in all the articles. So, I will also give you a link of a stack over flow articles, where we can read about this in detail. So, first of all, today we will learn how to detect the cycles in the directed graphs. For that, let us take a simple example of our graph. We see that this is a graph, for this we can start with source point, this could be our source point. We see that in our undirected graph, this cycle is a loop that exists, and we also have to find out that in our graph, the cycle exists, in which we will return true or not, in which we will return false. Now, for this, we will use the DFS algorithm. Now, when we talk about the DFS algorithm, the plane simple logic that is already in the lecture, we have covered in the details of the lecture, is our tips on the logic. Similarly, the graph algorithm that uses the DFS, we will understand it very well. So, basically, what we used in the DFS was DFS, is our depth first search, in which we take a recursive function called DFS, in which we pass our source node, and with it, we have a visited Boolean area, which we pass through the ZN argument. Now, before the DFS comes, we will visit our source, that is, we will do the value of the visited of source, and then, the numbers of the source, the numbers of the graph, the numbers of the source, like 0, the numbers will be 1, 2 and 3. So, the numbers of the source, let us suppose V is the neighbor, we will run a loop on all the neighbors, loop for all the neighbors. And if we have V, if this is not visited, if we have a neighbor that is not visited, we will visit the neighbor from DFS. So, next time, our source will be V, and we will pass along the same visited area, in this way, this is our for loop, and this is our if statement. So, in this way, the logic of our DFS is the whole thing, that works. So, this is our DFS algorithm, and in this algorithm, we will use a variation for the cycle detection. And the logic of the entire cycle detection, is very simple. Let us suppose, on this graph, we have to perform the DFS. So, to perform the DFS, we will start with some source node, let us suppose 0 is our source node. We have started the smallest value node, we want to start with any node. So, we have started with 0, so, what we will do is, what is the logic of the DFS? We will visit the first 0, then we will apply a neighbor for 0. So, the three neighbors are 1, 2 and 3. So, first we will apply a call for 1. So, here we have applied a call for 1. So, next time we have gone to 1, we have already visited the 0, now we are going to visit 1. Then, we will apply a call for 1. So, 1 is 1, 1 is 1, which is already visited. The other neighbor is 2, which is not visited. So, what we will do? Now, we will apply 2 for 2. If we visit 2, then we will come to our DFS, now we will apply 2 for 2. 2 is 1 neighbor is 0, which is already visited and the other neighbor is 1, which is already visited. Now, here we have a special thing, which we have to note. At this point, a very special concept will be, which is, when we stand on 2, we know what was the way to reach 2. We started from 0, and then we came through 1. So, in a way, we can say that 2 is the parent, that parent node is 1. Parents, we are not saying who is the parent, but the concept of the parent is not the concept of the parent, the concept of the parent is something that exists in the trees. But if we think about the concept of the parent in the graph, the concept of the parent is that our path in the DFS, which we reach the current node, which we have reached the current node. At that time, which node was the first node in the first level? So, if we start from 0, then the parent is not something, the parent would be maybe minus 1. If we go to 1, then who is the parent for 1? If we go to 2, then who is the parent for 2, then who is the parent for 2? 1. So, can we say that 2 is the same node that already is visited. 2 is the same node that already is visited. Which is 1. The same node that is also the parent. So, 2 is the same node that is visited and the parent. So, this is completely normal in DFS traversal and any kind of traversal, that if we come from this path, if we come through 1, then obviously we have visited. But for 2, there is another node, which is the parent for 2. So, 2 is another node, this node is the one for 2. This node is the one for 2. Which is visited, but it is not the parent. That means, we have not come through as such directly to the 2. It is not like we have come through this path. We have come through this path, but we have not seen that 2 is another node. It is a neighbor, which already is visited, but it is not the parent. Which means, that within this graph, there is a cycle exists here. This is the condition, as it is made of, this is a special condition, basically, this is an edge condition, which we call as a back edge. The back edge means, that the current node, which is not reached directly, it is also an indirect way to reach it. And whenever we come through a node, there is a cycle exists. If we want to go up to 0, then this is the second way, which means, there is a loop, there is a cycle that exists in the graph. So, through the DFS, whenever we have this condition, which is the back edge condition, we say that we have detected a cycle in our graph. For this, we can also take a very simple graph example. Suppose, we have no such a big graph. We have three nodes of the graph, basically, we consider these three nodes of the graph. So, this is the 0th node. This is the first node. And this is our second node. And this way, in our graph, there is a cycle that exists. First of all, we will take a cycle, then we will take a non-cycle cycle. We want to perform the DFS, we started from here. We have wasted the 0. Now, we will see our neighbors. The 1st neighbor is 1. So, next time, we will go to 1 and we will visit 1. Now, we will see our neighbors. 1 is 1 neighbor is 0, which is already visited. But what is the 1st parent? 1 is the parent. 1 is the parent is going to be 0. 0 is the parent is going to be maybe minus 1, because there is no valid parent exist when we start from starting nodes. So, 1 is the parent is going to be 0. And it is already visited, which is a very natural thing, because we have come from the same path, then we have visited the old node. So, for 1, the 2nd neighbor is un-visited. We will visit it. Now, we will visit 2. 2 has visited us. And for 2, the parent is gone. 2 has been parented for us. Because we have come from this path, so 1 is going to be the parent of 2. Now, for 2, when we will visit neighbors, the first neighbor who already visited, that is the parent, which is completely okay. But the second node, which is already visited, but that is not the parent. This is the parent's one, which means, what exists here? Here, there is a back edge, which exists. And back edge is the condition for cycle. Which means, our cycle exists in this graph. If this edge is not there, then it means, we do not exist in this graph. So, it means, for 2, there is only one neighbor, which would have been 2, parent is already visited. Now, we will go back here, and then we will go back, and we will never get the condition of cycle. So, the condition of cycle is undirected in the graph. We do DFS, which is the truth. When we get some back edge. And what are the conditions for the back edge? That we have no neighbor if we have visited, and we don't have our parent. That is, the first node, which means, we have a back edge. So, now, in our normal DFS code, we have to track 2 things to get the cycle detection. First, we have to track the parent for each node. So, that we can compare the parent node, where the value is on the concy. So, in our code, we have to change 2 things. First, in our code, we are going to include an additional parameter, which will be the parent. We will pass the parent for each node in our DFS. And, with that, we will add another important condition. We will add the parent node in our for loop, which will be an else condition. Here, we will check the DFS. The node we have made has already made the DFS dedicated lecture. So, if we are getting a little bit down in the DFS, we are going to see the complete lecture of the DFS, so that we can get it ready. If we get the DFS, then we will be able to get the cycle detection. If we get the DFS, then we will be able to get the DFS cycle detection. So, before we check the DFS, we will be able to check the unvisited neighbor. But, if there is no unvisited neighbor, then what is the name of the neighbor? For any node, we will see the neighbor, which will be our V neighbor, we can get 2 cases. Either it is unvisited or it is unvisited. If it is unvisited, then we will visit it. If it is unvisited, then we will get 2 cases. Either it is parent or it is not parent. If it is parent, then we will not get any action. If it is not parent, then what is this? This is the condition for back edge, which means, if the cycle exists here, then we will return the true value here. So, else, if V is not equal to the parent value, then it is not the parent's problem. So, in this case, we will return the true value here. Which means, that there is a cycle that exists in our graph. But, if there is no neighbor, then we will visit the unvisited neighbor. And, whenever we visit our unvisited neighbor, then it is possible that we exist on the next level, so, if we find out on the next level, that there is a cycle that exists. So, what we will do here is, we can use a kiff condition here, that if the next level is a true return, then in this case, we will also return the true value here. The true value of the kiff condition is a cycle that exists. So, this becomes our if condition. This will be our else condition here. And, here, our for loop will be completed. If the neighbor says that the cycle exists, then it is true return. Otherwise, if we find a package for ourselves, then it is true return. And, if we do not detect any cycle in our for loop, then it means that, in our graph, there is no cycle that exists, which means, in the last, we will return a false value to indicate that there is no cycle that exists. So, this is our complete DFS logic. And, if we look at this, we have changed a line in logic, which is why we are able to do our cycle detection. So, this is a very simple code. So, this is the entire logic for cycle detection and undirected graph using DFS. Now, let us convert this entire logic into code. So, in C++ code, we have already created a graph. In the graph, there is the same graph, which we have taken an example of, which is on the dry run. This is the same graph, which is taking an example. And, for this, we have added edges. To create a graph, we have already created this class called graph, which is called add edge name function. In this class, we will have a function, which is called boolean, is cycle. We will use this function to create a cycle detection. So, the graph here, G. will call this cycle, and the entire logic in this cycle will be created. So, whatever the function will return, we will print it here. So, in this cycle, our entire logic will be created. Now, this cycle is not a recursive function. What we will do is, we will create another function, which is called boolean, this cycle, undirected, DFS. So, we can name it as long as we can. And, this will be the function, which is going to write the whole logic in it. So, we will use our DFS algorithm in this. So, we should have our source node. We will have a boolean visited array with each source node. So, we will have a vector called boolean and we will have a visited array. So, here our core logic says that first of all, we will mark the source node, so this will become visited. Then, we will have to loop all the neighbors. How will all the neighbors of our source node come? We have stored the list in it. So, for all the neighbors of our source node, which will be a list of integers, we will have to take our neighbors, which will be L of our source node. Now, here, the graph implementation can be different from any other platform, or whatever way you have implemented graph, and that is completely okay, because we are talking about logic. The logic is basically that we have to loop on our neighbors. So, if you have to loop on the other side of the graph, you have to implement it in another code, you have to look at some other article, so, you have to loop on the source node, like in our graph, all the neighbors will come to our source node. This is the implementation that you can also follow for your graph. So, for each neighbor, we will loop on each side. So, each neighbor will be V. If the neighbor is not visited, if visited of V is false, then, in this case, we will apply the same function call to the BFS, and pass our neighbor there. This time, the parent will pass our source node and our visitor. And, from here, if we have true value, that means, we are directly on the next level, in this case, we will return the true value here. This is called else if, if the neighbor is not visited, but the neighbor value is not equal to parent value, in that case, we will return the true value here. And, here, we will return false value, so, this is the entire logic. Now, we need to call this function from this cycle. Now, the function of the recursive function is important that our graph is always connected graph. Connected graph means, we do not need all the nodes connected. We can create multiple components of graph 2, parts 3, parts, so, we discussed this thing in our DFS and BFS algorithm, that whenever we have to loop on a whole graph, then, basically, what we do? We loop on a full graph. First, we create a visited vector. This will be the visited vector of Boolean type, and we will have the same values and values of the same values. We will run a loop from integer i equals 0, all the vertices, until we have no visited vertex, the node is not visited, then, what we will do? We will call this function recursive function, and we will pass the node, and we will pass the node, which will be the source node, which will be minus 1 and visited array. If we have some of our cycles, then, we will return the true value, and we will return the false value in the last class. This is the entire logic. This is the main function core function, which we call in the main function, and for graph, and the core logic in this function, because, the whole function of this, it is using DFS logic, and we have added some conditions in DFS, so, the time complexity will be big of V plus E. So, the time complexity of our DFS is the same, the cycle detection with DFS is the time complexity. Let us save this, and run our code, because, here, we won't have this. Let us return the code, and our one print is, which means, 2 means, we exist in this graph, as if we have an opposite case, let us suppose, the graph is the same, the graph is the same, and we don't exist in this graph. If we take this edge, then, no cycle will exist in our graph, so, we need to take this edge, if we take this edge, and run the code, in this case, there is no cycle that exists in the graph. So, in this way, we complete the cycle detection using DFS in our undirected graph, we have also discussed the time complexity and the entire logic. So, I hope that, today, we will come to the entire logic of the cycle detection, and, in the next lecture, we will do a cycle detection using BFS, so, first of all, we need to know, that we already have a BFS traversal, which is the graph, we have already completed it, and see, we have the logic in our mind, if you have successfully completed today's lecture, then you could market in the comments. So, let us also share your progress with me on Twitter, which will be available in the description box, and, today, we will meet in the next lecture, till then, keep learning, and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.52,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to learn about"
+        },
+        {
+            "start": 8.52,
+            "end": 11.56,
+            "text": " cycle detection in undirected graphs using DFS."
+        },
+        {
+            "start": 11.56,
+            "end": 15.08,
+            "text": " Abhiskeh Lava, Gharami, DSHK, Koyours, Saval, Kanayat, Vomis, Playlist, Kender, Available"
+        },
+        {
+            "start": 15.08,
+            "end": 16.080000000000002,
+            "text": " will be available."
+        },
+        {
+            "start": 16.080000000000002,
+            "end": 18.8,
+            "text": " Also, there is a link for a company-wise DSHK in the description box."
+        },
+        {
+            "start": 18.8,
+            "end": 24.04,
+            "text": " To start, first of all, let's talk about the general phenomena of cycle detection."
+        },
+        {
+            "start": 24.04,
+            "end": 27.04,
+            "text": " We have seen the graphs in the graphs."
+        },
+        {
+            "start": 27.04,
+            "end": 31.04,
+            "text": " First, there are no direct graphs in the graphs."
+        },
+        {
+            "start": 31.04,
+            "end": 36.04,
+            "text": " Generally, the cycles in the undirected graphs exist in this way."
+        },
+        {
+            "start": 36.04,
+            "end": 42.04,
+            "text": " Second, there are directed graphs in which there is a direction in the edges."
+        },
+        {
+            "start": 42.04,
+            "end": 46.04,
+            "text": " So, the cycles in the directed graphs exist in this way."
+        },
+        {
+            "start": 46.04,
+            "end": 49.04,
+            "text": " So, the graphs are undirected and directed."
+        },
+        {
+            "start": 49.04,
+            "end": 52.04,
+            "text": " Both the cycles in the graphs exist in the graphs."
+        },
+        {
+            "start": 52.04,
+            "end": 55.04,
+            "text": " The loops are generally generated in the graphs."
+        },
+        {
+            "start": 55.04,
+            "end": 58.04,
+            "text": " The graphs are generally generated in the graphs."
+        },
+        {
+            "start": 58.04,
+            "end": 61.04,
+            "text": " So, generally, we see graphs in the graphs."
+        },
+        {
+            "start": 61.04,
+            "end": 65.03999999999999,
+            "text": " In fact, we have used two graphs in the graph traversal algorithms."
+        },
+        {
+            "start": 65.03999999999999,
+            "end": 67.03999999999999,
+            "text": " DFS and BFS."
+        },
+        {
+            "start": 67.03999999999999,
+            "end": 71.03999999999999,
+            "text": " We use a visited Boolean area within these two."
+        },
+        {
+            "start": 71.03999999999999,
+            "end": 77.03999999999999,
+            "text": " In the two algorithms, we used a visited Boolean area to track the node in the conconcee"
+        },
+        {
+            "start": 77.04,
+            "end": 80.04,
+            "text": " and then we used a visited Boolean area within the traversal."
+        },
+        {
+            "start": 80.04,
+            "end": 83.04,
+            "text": " This Boolean area is very important to us,"
+        },
+        {
+            "start": 83.04,
+            "end": 86.04,
+            "text": " because the graphs in the cycle exist."
+        },
+        {
+            "start": 86.04,
+            "end": 91.04,
+            "text": " When we are using this visited, we want to check that we are not travelling one single node"
+        },
+        {
+            "start": 91.04,
+            "end": 94.04,
+            "text": " or any loop in the cycle."
+        },
+        {
+            "start": 94.04,
+            "end": 96.04,
+            "text": " So, using a visited area within the DFS and BFS,"
+        },
+        {
+            "start": 96.04,
+            "end": 99.04,
+            "text": " we use the visited area within the DFS and BFS."
+        },
+        {
+            "start": 99.04,
+            "end": 102.04,
+            "text": " So, whenever we talk about cycle detection,"
+        },
+        {
+            "start": 102.04,
+            "end": 106.04,
+            "text": " we can detect the cycles in the undirected graphs and also detect the cycles."
+        },
+        {
+            "start": 106.04,
+            "end": 109.04,
+            "text": " So, we can use a DFS algorithm using this."
+        },
+        {
+            "start": 109.04,
+            "end": 115.04,
+            "text": " We can use a BFS and there is also something called disjoint set union,"
+        },
+        {
+            "start": 115.04,
+            "end": 121.04,
+            "text": " which is basically a data structure, which we can use in the undirected graph."
+        },
+        {
+            "start": 121.04,
+            "end": 126.04,
+            "text": " Similarly, we can use a DFS in the graphs and BFS in the graph."
+        },
+        {
+            "start": 126.04,
+            "end": 129.04000000000002,
+            "text": " Plus, there is an algorithm called Kahn's algorithm,"
+        },
+        {
+            "start": 129.04,
+            "end": 133.04,
+            "text": " which is normally topological sort."
+        },
+        {
+            "start": 133.04,
+            "end": 136.04,
+            "text": " Topological sort is a thing in graphs,"
+        },
+        {
+            "start": 136.04,
+            "end": 138.04,
+            "text": " which we will be studying in the series,"
+        },
+        {
+            "start": 138.04,
+            "end": 141.04,
+            "text": " disjoint set union, and then we will be studying in the series."
+        },
+        {
+            "start": 141.04,
+            "end": 143.04,
+            "text": " So, we will be using a Kahn's algorithm in the directed graphs,"
+        },
+        {
+            "start": 143.04,
+            "end": 146.04,
+            "text": " which is used for the topological sort,"
+        },
+        {
+            "start": 146.04,
+            "end": 151.04,
+            "text": " but we can use a variety of the same in the directed graphs in the cycle detection."
+        },
+        {
+            "start": 151.04,
+            "end": 155.04,
+            "text": " So, in this way, we have multiple ways of the cycle detection."
+        },
+        {
+            "start": 155.04,
+            "end": 159.04,
+            "text": " We have multiple ways of the cycle detection in the directed graphs."
+        },
+        {
+            "start": 159.04,
+            "end": 163.04,
+            "text": " But generally, DFS is something that we have observed with a lot of students,"
+        },
+        {
+            "start": 163.04,
+            "end": 165.04,
+            "text": " which is a good understanding of the recursion,"
+        },
+        {
+            "start": 165.04,
+            "end": 168.04,
+            "text": " they find the DFS algorithm to be simpler."
+        },
+        {
+            "start": 168.04,
+            "end": 172.04,
+            "text": " So, the major focus we will be using is on the DFS,"
+        },
+        {
+            "start": 172.04,
+            "end": 175.04,
+            "text": " which we will use in the first search and recursion in the first time,"
+        },
+        {
+            "start": 175.04,
+            "end": 177.04,
+            "text": " to detect the cycles in the graphs."
+        },
+        {
+            "start": 177.04,
+            "end": 180.04,
+            "text": " But, next lectures, we will be using a DFS algorithm disjoint set union,"
+        },
+        {
+            "start": 180.04,
+            "end": 182.04,
+            "text": " and all the algorithms that we will be covering."
+        },
+        {
+            "start": 183.04,
+            "end": 185.04,
+            "text": " But, if we have an in-coding test,"
+        },
+        {
+            "start": 185.04,
+            "end": 188.04,
+            "text": " we have a simple cycle detection question."
+        },
+        {
+            "start": 188.04,
+            "end": 192.04,
+            "text": " So, it will be a more intuitive, more simpler approach to directly use DFS."
+        },
+        {
+            "start": 192.04,
+            "end": 195.04,
+            "text": " Now, generally, when we talk about the cycles in the graphs,"
+        },
+        {
+            "start": 195.04,
+            "end": 197.04,
+            "text": " then DFS is generally more intuitive,"
+        },
+        {
+            "start": 197.04,
+            "end": 200.04,
+            "text": " and this is something that has been written in all the articles."
+        },
+        {
+            "start": 200.04,
+            "end": 203.04,
+            "text": " So, I will also give you a link of a stack over flow articles,"
+        },
+        {
+            "start": 203.04,
+            "end": 205.04,
+            "text": " where we can read about this in detail."
+        },
+        {
+            "start": 205.04,
+            "end": 210.04,
+            "text": " So, first of all, today we will learn how to detect the cycles in the directed graphs."
+        },
+        {
+            "start": 211.04,
+            "end": 213.04,
+            "text": " For that, let us take a simple example of our graph."
+        },
+        {
+            "start": 213.04,
+            "end": 217.04,
+            "text": " We see that this is a graph, for this we can start with source point,"
+        },
+        {
+            "start": 217.04,
+            "end": 219.04,
+            "text": " this could be our source point."
+        },
+        {
+            "start": 219.04,
+            "end": 221.04,
+            "text": " We see that in our undirected graph,"
+        },
+        {
+            "start": 221.04,
+            "end": 223.04,
+            "text": " this cycle is a loop that exists,"
+        },
+        {
+            "start": 223.04,
+            "end": 226.04,
+            "text": " and we also have to find out that in our graph,"
+        },
+        {
+            "start": 226.04,
+            "end": 230.04,
+            "text": " the cycle exists, in which we will return true or not,"
+        },
+        {
+            "start": 230.04,
+            "end": 232.04,
+            "text": " in which we will return false."
+        },
+        {
+            "start": 232.04,
+            "end": 234.04,
+            "text": " Now, for this, we will use the DFS algorithm."
+        },
+        {
+            "start": 234.04,
+            "end": 236.04,
+            "text": " Now, when we talk about the DFS algorithm,"
+        },
+        {
+            "start": 237.04,
+            "end": 240.04,
+            "text": " the plane simple logic that is already in the lecture,"
+        },
+        {
+            "start": 240.04,
+            "end": 242.04,
+            "text": " we have covered in the details of the lecture,"
+        },
+        {
+            "start": 242.04,
+            "end": 244.04,
+            "text": " is our tips on the logic."
+        },
+        {
+            "start": 244.04,
+            "end": 247.04,
+            "text": " Similarly, the graph algorithm that uses the DFS,"
+        },
+        {
+            "start": 247.04,
+            "end": 249.04,
+            "text": " we will understand it very well."
+        },
+        {
+            "start": 249.04,
+            "end": 252.04,
+            "text": " So, basically, what we used in the DFS was DFS,"
+        },
+        {
+            "start": 252.04,
+            "end": 255.04,
+            "text": " is our depth first search,"
+        },
+        {
+            "start": 255.04,
+            "end": 259.03999999999996,
+            "text": " in which we take a recursive function called DFS,"
+        },
+        {
+            "start": 259.03999999999996,
+            "end": 261.03999999999996,
+            "text": " in which we pass our source node,"
+        },
+        {
+            "start": 261.03999999999996,
+            "end": 264.03999999999996,
+            "text": " and with it, we have a visited Boolean area,"
+        },
+        {
+            "start": 264.04,
+            "end": 266.04,
+            "text": " which we pass through the ZN argument."
+        },
+        {
+            "start": 266.04,
+            "end": 268.04,
+            "text": " Now, before the DFS comes,"
+        },
+        {
+            "start": 268.04,
+            "end": 270.04,
+            "text": " we will visit our source,"
+        },
+        {
+            "start": 270.04,
+            "end": 274.04,
+            "text": " that is, we will do the value of the visited of source,"
+        },
+        {
+            "start": 274.04,
+            "end": 276.04,
+            "text": " and then, the numbers of the source,"
+        },
+        {
+            "start": 276.04,
+            "end": 279.04,
+            "text": " the numbers of the graph, the numbers of the source,"
+        },
+        {
+            "start": 279.04,
+            "end": 281.04,
+            "text": " like 0, the numbers will be 1, 2 and 3."
+        },
+        {
+            "start": 281.04,
+            "end": 283.04,
+            "text": " So, the numbers of the source,"
+        },
+        {
+            "start": 283.04,
+            "end": 285.04,
+            "text": " let us suppose V is the neighbor,"
+        },
+        {
+            "start": 285.04,
+            "end": 288.04,
+            "text": " we will run a loop on all the neighbors,"
+        },
+        {
+            "start": 288.04,
+            "end": 290.04,
+            "text": " loop for all the neighbors."
+        },
+        {
+            "start": 290.04,
+            "end": 293.04,
+            "text": " And if we have V, if this is not visited,"
+        },
+        {
+            "start": 293.04,
+            "end": 295.04,
+            "text": " if we have a neighbor that is not visited,"
+        },
+        {
+            "start": 295.04,
+            "end": 298.04,
+            "text": " we will visit the neighbor from DFS."
+        },
+        {
+            "start": 298.04,
+            "end": 300.04,
+            "text": " So, next time, our source will be V,"
+        },
+        {
+            "start": 300.04,
+            "end": 303.04,
+            "text": " and we will pass along the same visited area,"
+        },
+        {
+            "start": 303.04,
+            "end": 306.04,
+            "text": " in this way, this is our for loop,"
+        },
+        {
+            "start": 306.04,
+            "end": 309.04,
+            "text": " and this is our if statement."
+        },
+        {
+            "start": 309.04,
+            "end": 313.04,
+            "text": " So, in this way, the logic of our DFS is the whole thing,"
+        },
+        {
+            "start": 313.04,
+            "end": 314.04,
+            "text": " that works."
+        },
+        {
+            "start": 314.04,
+            "end": 316.04,
+            "text": " So, this is our DFS algorithm,"
+        },
+        {
+            "start": 316.04,
+            "end": 318.04,
+            "text": " and in this algorithm, we will use a variation"
+        },
+        {
+            "start": 318.04,
+            "end": 319.04,
+            "text": " for the cycle detection."
+        },
+        {
+            "start": 319.04,
+            "end": 321.04,
+            "text": " And the logic of the entire cycle detection,"
+        },
+        {
+            "start": 321.04,
+            "end": 323.04,
+            "text": " is very simple."
+        },
+        {
+            "start": 323.04,
+            "end": 326.04,
+            "text": " Let us suppose, on this graph, we have to perform the DFS."
+        },
+        {
+            "start": 326.04,
+            "end": 328.04,
+            "text": " So, to perform the DFS, we will start with"
+        },
+        {
+            "start": 328.04,
+            "end": 330.04,
+            "text": " some source node,"
+        },
+        {
+            "start": 330.04,
+            "end": 332.04,
+            "text": " let us suppose 0 is our source node."
+        },
+        {
+            "start": 332.04,
+            "end": 335.04,
+            "text": " We have started the smallest value node,"
+        },
+        {
+            "start": 335.04,
+            "end": 337.04,
+            "text": " we want to start with any node."
+        },
+        {
+            "start": 337.04,
+            "end": 339.04,
+            "text": " So, we have started with 0,"
+        },
+        {
+            "start": 339.04,
+            "end": 341.04,
+            "text": " so, what we will do is,"
+        },
+        {
+            "start": 341.04,
+            "end": 342.04,
+            "text": " what is the logic of the DFS?"
+        },
+        {
+            "start": 342.04,
+            "end": 344.04,
+            "text": " We will visit the first 0,"
+        },
+        {
+            "start": 344.04,
+            "end": 346.04,
+            "text": " then we will apply a neighbor for 0."
+        },
+        {
+            "start": 346.04,
+            "end": 349.04,
+            "text": " So, the three neighbors are 1, 2 and 3."
+        },
+        {
+            "start": 349.04,
+            "end": 351.04,
+            "text": " So, first we will apply a call for 1."
+        },
+        {
+            "start": 351.04,
+            "end": 354.04,
+            "text": " So, here we have applied a call for 1."
+        },
+        {
+            "start": 354.04,
+            "end": 356.04,
+            "text": " So, next time we have gone to 1,"
+        },
+        {
+            "start": 356.04,
+            "end": 358.04,
+            "text": " we have already visited the 0,"
+        },
+        {
+            "start": 358.04,
+            "end": 360.04,
+            "text": " now we are going to visit 1."
+        },
+        {
+            "start": 360.04,
+            "end": 362.04,
+            "text": " Then, we will apply a call for 1."
+        },
+        {
+            "start": 362.04,
+            "end": 363.04,
+            "text": " So, 1 is 1,"
+        },
+        {
+            "start": 363.04,
+            "end": 364.04,
+            "text": " 1 is 1,"
+        },
+        {
+            "start": 364.04,
+            "end": 366.04,
+            "text": " which is already visited."
+        },
+        {
+            "start": 366.04,
+            "end": 368.04,
+            "text": " The other neighbor is 2,"
+        },
+        {
+            "start": 368.04,
+            "end": 369.04,
+            "text": " which is not visited."
+        },
+        {
+            "start": 369.04,
+            "end": 370.04,
+            "text": " So, what we will do?"
+        },
+        {
+            "start": 370.04,
+            "end": 372.04,
+            "text": " Now, we will apply 2 for 2."
+        },
+        {
+            "start": 372.04,
+            "end": 373.04,
+            "text": " If we visit 2,"
+        },
+        {
+            "start": 373.04,
+            "end": 375.04,
+            "text": " then we will come to our DFS,"
+        },
+        {
+            "start": 375.04,
+            "end": 377.04,
+            "text": " now we will apply 2 for 2."
+        },
+        {
+            "start": 378.04,
+            "end": 380.04,
+            "text": " 2 is 1 neighbor is 0,"
+        },
+        {
+            "start": 380.04,
+            "end": 383.04,
+            "text": " which is already visited and the other neighbor is 1,"
+        },
+        {
+            "start": 383.04,
+            "end": 385.04,
+            "text": " which is already visited."
+        },
+        {
+            "start": 385.04,
+            "end": 387.04,
+            "text": " Now, here we have a special thing,"
+        },
+        {
+            "start": 387.04,
+            "end": 388.04,
+            "text": " which we have to note."
+        },
+        {
+            "start": 388.04,
+            "end": 389.04,
+            "text": " At this point,"
+        },
+        {
+            "start": 389.04,
+            "end": 391.04,
+            "text": " a very special concept will be,"
+        },
+        {
+            "start": 391.04,
+            "end": 392.04,
+            "text": " which is,"
+        },
+        {
+            "start": 392.04,
+            "end": 394.04,
+            "text": " when we stand on 2,"
+        },
+        {
+            "start": 394.04,
+            "end": 396.04,
+            "text": " we know what was the way to reach 2."
+        },
+        {
+            "start": 396.04,
+            "end": 398.04,
+            "text": " We started from 0,"
+        },
+        {
+            "start": 398.04,
+            "end": 401.04,
+            "text": " and then we came through 1."
+        },
+        {
+            "start": 401.04,
+            "end": 402.04,
+            "text": " So, in a way,"
+        },
+        {
+            "start": 402.04,
+            "end": 404.04,
+            "text": " we can say that 2 is the parent,"
+        },
+        {
+            "start": 404.04,
+            "end": 406.04,
+            "text": " that parent node is 1."
+        },
+        {
+            "start": 407.04,
+            "end": 409.04,
+            "text": " Parents, we are not saying who is the parent,"
+        },
+        {
+            "start": 409.04,
+            "end": 411.04,
+            "text": " but the concept of the parent is not the concept of the parent,"
+        },
+        {
+            "start": 411.04,
+            "end": 413.04,
+            "text": " the concept of the parent is something that exists in the trees."
+        },
+        {
+            "start": 413.04,
+            "end": 416.04,
+            "text": " But if we think about the concept of the parent in the graph,"
+        },
+        {
+            "start": 416.04,
+            "end": 418.04,
+            "text": " the concept of the parent is that"
+        },
+        {
+            "start": 418.04,
+            "end": 420.04,
+            "text": " our path in the DFS,"
+        },
+        {
+            "start": 420.04,
+            "end": 422.04,
+            "text": " which we reach the current node,"
+        },
+        {
+            "start": 422.04,
+            "end": 424.04,
+            "text": " which we have reached the current node."
+        },
+        {
+            "start": 424.04,
+            "end": 425.04,
+            "text": " At that time,"
+        },
+        {
+            "start": 425.04,
+            "end": 427.04,
+            "text": " which node was the first node in the first level?"
+        },
+        {
+            "start": 427.04,
+            "end": 429.04,
+            "text": " So, if we start from 0,"
+        },
+        {
+            "start": 429.04,
+            "end": 431.04,
+            "text": " then the parent is not something,"
+        },
+        {
+            "start": 431.04,
+            "end": 433.04,
+            "text": " the parent would be maybe minus 1."
+        },
+        {
+            "start": 433.04,
+            "end": 434.04,
+            "text": " If we go to 1,"
+        },
+        {
+            "start": 434.04,
+            "end": 435.04,
+            "text": " then who is the parent for 1?"
+        },
+        {
+            "start": 435.04,
+            "end": 437.04,
+            "text": " If we go to 2,"
+        },
+        {
+            "start": 437.04,
+            "end": 438.04,
+            "text": " then who is the parent for 2,"
+        },
+        {
+            "start": 438.04,
+            "end": 439.04,
+            "text": " then who is the parent for 2?"
+        },
+        {
+            "start": 439.04,
+            "end": 440.04,
+            "text": " 1."
+        },
+        {
+            "start": 440.04,
+            "end": 445.04,
+            "text": " So, can we say that 2 is the same node that already is visited."
+        },
+        {
+            "start": 445.04,
+            "end": 449.04,
+            "text": " 2 is the same node that already is visited."
+        },
+        {
+            "start": 449.04,
+            "end": 450.04,
+            "text": " Which is 1."
+        },
+        {
+            "start": 450.04,
+            "end": 453.04,
+            "text": " The same node that is also the parent."
+        },
+        {
+            "start": 453.04,
+            "end": 456.04,
+            "text": " So, 2 is the same node that is visited and the parent."
+        },
+        {
+            "start": 456.04,
+            "end": 459.04,
+            "text": " So, this is completely normal in DFS traversal"
+        },
+        {
+            "start": 459.04,
+            "end": 460.04,
+            "text": " and any kind of traversal,"
+        },
+        {
+            "start": 460.04,
+            "end": 462.04,
+            "text": " that if we come from this path,"
+        },
+        {
+            "start": 462.04,
+            "end": 463.04,
+            "text": " if we come through 1,"
+        },
+        {
+            "start": 463.04,
+            "end": 465.04,
+            "text": " then obviously we have visited."
+        },
+        {
+            "start": 465.04,
+            "end": 466.04,
+            "text": " But for 2,"
+        },
+        {
+            "start": 466.04,
+            "end": 468.04,
+            "text": " there is another node,"
+        },
+        {
+            "start": 468.04,
+            "end": 470.04,
+            "text": " which is the parent for 2."
+        },
+        {
+            "start": 470.04,
+            "end": 472.04,
+            "text": " So, 2 is another node,"
+        },
+        {
+            "start": 472.04,
+            "end": 474.04,
+            "text": " this node is the one for 2."
+        },
+        {
+            "start": 474.04,
+            "end": 476.04,
+            "text": " This node is the one for 2."
+        },
+        {
+            "start": 476.04,
+            "end": 477.04,
+            "text": " Which is visited,"
+        },
+        {
+            "start": 477.04,
+            "end": 479.04,
+            "text": " but it is not the parent."
+        },
+        {
+            "start": 479.04,
+            "end": 480.04,
+            "text": " That means,"
+        },
+        {
+            "start": 480.04,
+            "end": 481.04,
+            "text": " we have not come through"
+        },
+        {
+            "start": 481.04,
+            "end": 483.04,
+            "text": " as such directly to the 2."
+        },
+        {
+            "start": 483.04,
+            "end": 485.04,
+            "text": " It is not like we have come through this path."
+        },
+        {
+            "start": 485.04,
+            "end": 487.04,
+            "text": " We have come through this path,"
+        },
+        {
+            "start": 487.04,
+            "end": 490.04,
+            "text": " but we have not seen that 2 is another node."
+        },
+        {
+            "start": 490.04,
+            "end": 491.04,
+            "text": " It is a neighbor,"
+        },
+        {
+            "start": 491.04,
+            "end": 493.04,
+            "text": " which already is visited, but it is not the parent."
+        },
+        {
+            "start": 493.04,
+            "end": 495.04,
+            "text": " Which means,"
+        },
+        {
+            "start": 495.04,
+            "end": 496.04,
+            "text": " that within this graph,"
+        },
+        {
+            "start": 496.04,
+            "end": 498.04,
+            "text": " there is a cycle exists here."
+        },
+        {
+            "start": 498.04,
+            "end": 499.04,
+            "text": " This is the condition,"
+        },
+        {
+            "start": 499.04,
+            "end": 501.04,
+            "text": " as it is made of,"
+        },
+        {
+            "start": 501.04,
+            "end": 503.04,
+            "text": " this is a special condition,"
+        },
+        {
+            "start": 503.04,
+            "end": 505.04,
+            "text": " basically, this is an edge condition,"
+        },
+        {
+            "start": 505.04,
+            "end": 507.04,
+            "text": " which we call as a back edge."
+        },
+        {
+            "start": 507.04,
+            "end": 508.04,
+            "text": " The back edge means,"
+        },
+        {
+            "start": 508.04,
+            "end": 510.04,
+            "text": " that the current node,"
+        },
+        {
+            "start": 510.04,
+            "end": 512.04,
+            "text": " which is not reached directly,"
+        },
+        {
+            "start": 512.04,
+            "end": 515.04,
+            "text": " it is also an indirect way to reach it."
+        },
+        {
+            "start": 515.04,
+            "end": 517.04,
+            "text": " And whenever we come through a node,"
+        },
+        {
+            "start": 517.04,
+            "end": 519.04,
+            "text": " there is a cycle exists."
+        },
+        {
+            "start": 519.04,
+            "end": 521.04,
+            "text": " If we want to go up to 0,"
+        },
+        {
+            "start": 521.04,
+            "end": 523.04,
+            "text": " then this is the second way,"
+        },
+        {
+            "start": 523.04,
+            "end": 524.04,
+            "text": " which means,"
+        },
+        {
+            "start": 524.04,
+            "end": 525.04,
+            "text": " there is a loop,"
+        },
+        {
+            "start": 525.04,
+            "end": 527.04,
+            "text": " there is a cycle that exists in the graph."
+        },
+        {
+            "start": 527.04,
+            "end": 528.04,
+            "text": " So, through the DFS,"
+        },
+        {
+            "start": 528.04,
+            "end": 530.04,
+            "text": " whenever we have this condition,"
+        },
+        {
+            "start": 530.04,
+            "end": 532.04,
+            "text": " which is the back edge condition,"
+        },
+        {
+            "start": 532.04,
+            "end": 534.04,
+            "text": " we say that we have detected a cycle in our graph."
+        },
+        {
+            "start": 534.04,
+            "end": 537.04,
+            "text": " For this, we can also take a very simple graph example."
+        },
+        {
+            "start": 537.04,
+            "end": 538.04,
+            "text": " Suppose,"
+        },
+        {
+            "start": 538.04,
+            "end": 540.04,
+            "text": " we have no such a big graph."
+        },
+        {
+            "start": 540.04,
+            "end": 542.04,
+            "text": " We have three nodes of the graph,"
+        },
+        {
+            "start": 542.04,
+            "end": 544.04,
+            "text": " basically, we consider these three nodes of the graph."
+        },
+        {
+            "start": 544.04,
+            "end": 546.04,
+            "text": " So, this is the 0th node."
+        },
+        {
+            "start": 546.04,
+            "end": 548.04,
+            "text": " This is the first node."
+        },
+        {
+            "start": 548.04,
+            "end": 550.04,
+            "text": " And this is our second node."
+        },
+        {
+            "start": 550.04,
+            "end": 552.04,
+            "text": " And this way, in our graph,"
+        },
+        {
+            "start": 552.04,
+            "end": 554.04,
+            "text": " there is a cycle that exists."
+        },
+        {
+            "start": 554.04,
+            "end": 557.04,
+            "text": " First of all, we will take a cycle, then we will take a non-cycle cycle."
+        },
+        {
+            "start": 557.04,
+            "end": 559.04,
+            "text": " We want to perform the DFS,"
+        },
+        {
+            "start": 559.04,
+            "end": 560.04,
+            "text": " we started from here."
+        },
+        {
+            "start": 560.04,
+            "end": 562.04,
+            "text": " We have wasted the 0."
+        },
+        {
+            "start": 562.04,
+            "end": 564.04,
+            "text": " Now, we will see our neighbors."
+        },
+        {
+            "start": 564.04,
+            "end": 565.04,
+            "text": " The 1st neighbor is 1."
+        },
+        {
+            "start": 565.04,
+            "end": 568.04,
+            "text": " So, next time, we will go to 1 and we will visit 1."
+        },
+        {
+            "start": 568.04,
+            "end": 570.04,
+            "text": " Now, we will see our neighbors."
+        },
+        {
+            "start": 570.04,
+            "end": 572.04,
+            "text": " 1 is 1 neighbor is 0,"
+        },
+        {
+            "start": 572.04,
+            "end": 573.04,
+            "text": " which is already visited."
+        },
+        {
+            "start": 573.04,
+            "end": 575.04,
+            "text": " But what is the 1st parent?"
+        },
+        {
+            "start": 575.04,
+            "end": 577.04,
+            "text": " 1 is the parent."
+        },
+        {
+            "start": 577.04,
+            "end": 579.04,
+            "text": " 1 is the parent is going to be 0."
+        },
+        {
+            "start": 579.04,
+            "end": 581.04,
+            "text": " 0 is the parent is going to be"
+        },
+        {
+            "start": 581.04,
+            "end": 583.04,
+            "text": " maybe minus 1, because there is no valid parent exist"
+        },
+        {
+            "start": 583.04,
+            "end": 585.04,
+            "text": " when we start from starting nodes."
+        },
+        {
+            "start": 585.04,
+            "end": 588.04,
+            "text": " So, 1 is the parent is going to be 0."
+        },
+        {
+            "start": 588.04,
+            "end": 591.04,
+            "text": " And it is already visited, which is a very natural thing,"
+        },
+        {
+            "start": 591.04,
+            "end": 593.04,
+            "text": " because we have come from the same path,"
+        },
+        {
+            "start": 593.04,
+            "end": 595.04,
+            "text": " then we have visited the old node."
+        },
+        {
+            "start": 595.04,
+            "end": 596.04,
+            "text": " So, for 1,"
+        },
+        {
+            "start": 596.04,
+            "end": 598.04,
+            "text": " the 2nd neighbor is un-visited."
+        },
+        {
+            "start": 598.04,
+            "end": 599.04,
+            "text": " We will visit it."
+        },
+        {
+            "start": 599.04,
+            "end": 601.04,
+            "text": " Now, we will visit 2."
+        },
+        {
+            "start": 601.04,
+            "end": 603.04,
+            "text": " 2 has visited us."
+        },
+        {
+            "start": 603.04,
+            "end": 604.04,
+            "text": " And for 2, the parent is gone."
+        },
+        {
+            "start": 604.04,
+            "end": 606.04,
+            "text": " 2 has been parented for us."
+        },
+        {
+            "start": 606.04,
+            "end": 608.04,
+            "text": " Because we have come from this path,"
+        },
+        {
+            "start": 608.04,
+            "end": 610.04,
+            "text": " so 1 is going to be the parent of 2."
+        },
+        {
+            "start": 610.04,
+            "end": 612.04,
+            "text": " Now, for 2, when we will visit neighbors,"
+        },
+        {
+            "start": 612.04,
+            "end": 614.04,
+            "text": " the first neighbor who already visited,"
+        },
+        {
+            "start": 614.04,
+            "end": 616.04,
+            "text": " that is the parent, which is completely okay."
+        },
+        {
+            "start": 616.04,
+            "end": 619.04,
+            "text": " But the second node, which is already visited,"
+        },
+        {
+            "start": 619.04,
+            "end": 621.04,
+            "text": " but that is not the parent."
+        },
+        {
+            "start": 621.04,
+            "end": 623.04,
+            "text": " This is the parent's one, which means,"
+        },
+        {
+            "start": 623.04,
+            "end": 625.04,
+            "text": " what exists here?"
+        },
+        {
+            "start": 625.04,
+            "end": 628.04,
+            "text": " Here, there is a back edge, which exists."
+        },
+        {
+            "start": 628.04,
+            "end": 631.04,
+            "text": " And back edge is the condition for cycle."
+        },
+        {
+            "start": 631.04,
+            "end": 633.04,
+            "text": " Which means, our cycle exists in this graph."
+        },
+        {
+            "start": 633.04,
+            "end": 635.04,
+            "text": " If this edge is not there,"
+        },
+        {
+            "start": 635.04,
+            "end": 638.04,
+            "text": " then it means, we do not exist in this graph."
+        },
+        {
+            "start": 638.04,
+            "end": 640.04,
+            "text": " So, it means, for 2, there is only one neighbor,"
+        },
+        {
+            "start": 640.04,
+            "end": 642.04,
+            "text": " which would have been 2, parent is already visited."
+        },
+        {
+            "start": 642.04,
+            "end": 644.04,
+            "text": " Now, we will go back here,"
+        },
+        {
+            "start": 644.04,
+            "end": 647.04,
+            "text": " and then we will go back, and we will never get the condition of cycle."
+        },
+        {
+            "start": 647.04,
+            "end": 650.04,
+            "text": " So, the condition of cycle is undirected in the graph."
+        },
+        {
+            "start": 650.04,
+            "end": 652.04,
+            "text": " We do DFS, which is the truth."
+        },
+        {
+            "start": 652.04,
+            "end": 654.04,
+            "text": " When we get some back edge."
+        },
+        {
+            "start": 654.04,
+            "end": 656.04,
+            "text": " And what are the conditions for the back edge?"
+        },
+        {
+            "start": 656.04,
+            "end": 659.04,
+            "text": " That we have no neighbor if we have visited,"
+        },
+        {
+            "start": 659.04,
+            "end": 661.04,
+            "text": " and we don't have our parent."
+        },
+        {
+            "start": 661.04,
+            "end": 664.04,
+            "text": " That is, the first node, which means, we have a back edge."
+        },
+        {
+            "start": 664.04,
+            "end": 667.04,
+            "text": " So, now, in our normal DFS code,"
+        },
+        {
+            "start": 667.04,
+            "end": 670.04,
+            "text": " we have to track 2 things to get the cycle detection."
+        },
+        {
+            "start": 670.04,
+            "end": 673.04,
+            "text": " First, we have to track the parent for each node."
+        },
+        {
+            "start": 673.04,
+            "end": 675.04,
+            "text": " So, that we can compare the parent node,"
+        },
+        {
+            "start": 675.04,
+            "end": 677.04,
+            "text": " where the value is on the concy."
+        },
+        {
+            "start": 677.04,
+            "end": 679.04,
+            "text": " So, in our code, we have to change 2 things."
+        },
+        {
+            "start": 679.04,
+            "end": 682.04,
+            "text": " First, in our code, we are going to include"
+        },
+        {
+            "start": 682.04,
+            "end": 685.04,
+            "text": " an additional parameter, which will be the parent."
+        },
+        {
+            "start": 685.04,
+            "end": 689.04,
+            "text": " We will pass the parent for each node in our DFS."
+        },
+        {
+            "start": 689.04,
+            "end": 692.04,
+            "text": " And, with that, we will add another important condition."
+        },
+        {
+            "start": 692.04,
+            "end": 695.04,
+            "text": " We will add the parent node in our for loop,"
+        },
+        {
+            "start": 695.04,
+            "end": 697.04,
+            "text": " which will be an else condition."
+        },
+        {
+            "start": 697.04,
+            "end": 699.04,
+            "text": " Here, we will check the DFS."
+        },
+        {
+            "start": 699.04,
+            "end": 703.04,
+            "text": " The node we have made has already made the DFS dedicated lecture."
+        },
+        {
+            "start": 703.04,
+            "end": 705.04,
+            "text": " So, if we are getting a little bit down in the DFS,"
+        },
+        {
+            "start": 705.04,
+            "end": 708.04,
+            "text": " we are going to see the complete lecture of the DFS,"
+        },
+        {
+            "start": 708.04,
+            "end": 710.04,
+            "text": " so that we can get it ready."
+        },
+        {
+            "start": 710.04,
+            "end": 713.04,
+            "text": " If we get the DFS, then we will be able to get the cycle detection."
+        },
+        {
+            "start": 713.04,
+            "end": 717.04,
+            "text": " If we get the DFS, then we will be able to get the DFS cycle detection."
+        },
+        {
+            "start": 717.04,
+            "end": 719.04,
+            "text": " So, before we check the DFS,"
+        },
+        {
+            "start": 719.04,
+            "end": 722.04,
+            "text": " we will be able to check the unvisited neighbor."
+        },
+        {
+            "start": 722.04,
+            "end": 725.04,
+            "text": " But, if there is no unvisited neighbor,"
+        },
+        {
+            "start": 725.04,
+            "end": 727.04,
+            "text": " then what is the name of the neighbor?"
+        },
+        {
+            "start": 727.04,
+            "end": 730.04,
+            "text": " For any node, we will see the neighbor,"
+        },
+        {
+            "start": 730.04,
+            "end": 732.04,
+            "text": " which will be our V neighbor,"
+        },
+        {
+            "start": 732.04,
+            "end": 734.04,
+            "text": " we can get 2 cases."
+        },
+        {
+            "start": 734.04,
+            "end": 737.04,
+            "text": " Either it is unvisited or it is unvisited."
+        },
+        {
+            "start": 737.04,
+            "end": 739.04,
+            "text": " If it is unvisited, then we will visit it."
+        },
+        {
+            "start": 739.04,
+            "end": 742.04,
+            "text": " If it is unvisited, then we will get 2 cases."
+        },
+        {
+            "start": 742.04,
+            "end": 745.04,
+            "text": " Either it is parent or it is not parent."
+        },
+        {
+            "start": 745.04,
+            "end": 747.04,
+            "text": " If it is parent, then we will not get any action."
+        },
+        {
+            "start": 747.04,
+            "end": 749.04,
+            "text": " If it is not parent, then what is this?"
+        },
+        {
+            "start": 749.04,
+            "end": 751.04,
+            "text": " This is the condition for back edge,"
+        },
+        {
+            "start": 751.04,
+            "end": 753.04,
+            "text": " which means, if the cycle exists here,"
+        },
+        {
+            "start": 753.04,
+            "end": 756.04,
+            "text": " then we will return the true value here."
+        },
+        {
+            "start": 756.04,
+            "end": 760.04,
+            "text": " So, else, if V is not equal to the parent value,"
+        },
+        {
+            "start": 760.04,
+            "end": 764.04,
+            "text": " then it is not the parent's problem."
+        },
+        {
+            "start": 764.04,
+            "end": 768.04,
+            "text": " So, in this case, we will return the true value here."
+        },
+        {
+            "start": 768.04,
+            "end": 771.04,
+            "text": " Which means, that there is a cycle that exists in our graph."
+        },
+        {
+            "start": 771.04,
+            "end": 773.04,
+            "text": " But, if there is no neighbor,"
+        },
+        {
+            "start": 773.04,
+            "end": 776.04,
+            "text": " then we will visit the unvisited neighbor."
+        },
+        {
+            "start": 776.04,
+            "end": 779.04,
+            "text": " And, whenever we visit our unvisited neighbor,"
+        },
+        {
+            "start": 779.04,
+            "end": 782.04,
+            "text": " then it is possible that we exist on the next level,"
+        },
+        {
+            "start": 782.04,
+            "end": 785.04,
+            "text": " so, if we find out on the next level,"
+        },
+        {
+            "start": 785.04,
+            "end": 787.04,
+            "text": " that there is a cycle that exists."
+        },
+        {
+            "start": 787.04,
+            "end": 789.04,
+            "text": " So, what we will do here is,"
+        },
+        {
+            "start": 789.04,
+            "end": 791.04,
+            "text": " we can use a kiff condition here,"
+        },
+        {
+            "start": 791.04,
+            "end": 793.04,
+            "text": " that if the next level is a true return,"
+        },
+        {
+            "start": 793.04,
+            "end": 796.04,
+            "text": " then in this case, we will also return the true value here."
+        },
+        {
+            "start": 796.04,
+            "end": 799.04,
+            "text": " The true value of the kiff condition is a cycle that exists."
+        },
+        {
+            "start": 799.04,
+            "end": 801.04,
+            "text": " So, this becomes our if condition."
+        },
+        {
+            "start": 801.04,
+            "end": 803.04,
+            "text": " This will be our else condition here."
+        },
+        {
+            "start": 803.04,
+            "end": 805.04,
+            "text": " And, here, our for loop will be completed."
+        },
+        {
+            "start": 805.04,
+            "end": 808.04,
+            "text": " If the neighbor says that the cycle exists,"
+        },
+        {
+            "start": 808.04,
+            "end": 810.04,
+            "text": " then it is true return."
+        },
+        {
+            "start": 810.04,
+            "end": 813.04,
+            "text": " Otherwise, if we find a package for ourselves,"
+        },
+        {
+            "start": 813.04,
+            "end": 814.04,
+            "text": " then it is true return."
+        },
+        {
+            "start": 814.04,
+            "end": 818.04,
+            "text": " And, if we do not detect any cycle in our for loop,"
+        },
+        {
+            "start": 818.04,
+            "end": 820.04,
+            "text": " then it means that,"
+        },
+        {
+            "start": 820.04,
+            "end": 822.04,
+            "text": " in our graph, there is no cycle that exists,"
+        },
+        {
+            "start": 822.04,
+            "end": 824.04,
+            "text": " which means, in the last,"
+        },
+        {
+            "start": 824.04,
+            "end": 828.04,
+            "text": " we will return a false value to indicate that there is no cycle that exists."
+        },
+        {
+            "start": 828.04,
+            "end": 831.04,
+            "text": " So, this is our complete DFS logic."
+        },
+        {
+            "start": 831.04,
+            "end": 833.04,
+            "text": " And, if we look at this,"
+        },
+        {
+            "start": 833.04,
+            "end": 836.04,
+            "text": " we have changed a line in logic,"
+        },
+        {
+            "start": 836.04,
+            "end": 838.04,
+            "text": " which is why we are able to do our cycle detection."
+        },
+        {
+            "start": 838.04,
+            "end": 839.04,
+            "text": " So, this is a very simple code."
+        },
+        {
+            "start": 839.04,
+            "end": 842.04,
+            "text": " So, this is the entire logic for cycle detection"
+        },
+        {
+            "start": 842.04,
+            "end": 844.04,
+            "text": " and undirected graph using DFS."
+        },
+        {
+            "start": 844.04,
+            "end": 846.04,
+            "text": " Now, let us convert this entire logic into code."
+        },
+        {
+            "start": 846.04,
+            "end": 849.04,
+            "text": " So, in C++ code, we have already created a graph."
+        },
+        {
+            "start": 849.04,
+            "end": 851.04,
+            "text": " In the graph, there is the same graph,"
+        },
+        {
+            "start": 851.04,
+            "end": 853.04,
+            "text": " which we have taken an example of,"
+        },
+        {
+            "start": 853.04,
+            "end": 854.04,
+            "text": " which is on the dry run."
+        },
+        {
+            "start": 854.04,
+            "end": 856.04,
+            "text": " This is the same graph, which is taking an example."
+        },
+        {
+            "start": 856.04,
+            "end": 858.04,
+            "text": " And, for this, we have added edges."
+        },
+        {
+            "start": 858.04,
+            "end": 861.04,
+            "text": " To create a graph, we have already created this class called graph,"
+        },
+        {
+            "start": 861.04,
+            "end": 863.04,
+            "text": " which is called add edge name function."
+        },
+        {
+            "start": 863.04,
+            "end": 868.04,
+            "text": " In this class, we will have a function, which is called boolean, is cycle."
+        },
+        {
+            "start": 868.04,
+            "end": 871.04,
+            "text": " We will use this function to create a cycle detection."
+        },
+        {
+            "start": 871.04,
+            "end": 876.04,
+            "text": " So, the graph here, G."
+        },
+        {
+            "start": 876.04,
+            "end": 879.04,
+            "text": " will call this cycle, and the entire logic in this cycle will be created."
+        },
+        {
+            "start": 879.04,
+            "end": 881.04,
+            "text": " So, whatever the function will return,"
+        },
+        {
+            "start": 881.04,
+            "end": 883.04,
+            "text": " we will print it here."
+        },
+        {
+            "start": 883.04,
+            "end": 886.04,
+            "text": " So, in this cycle, our entire logic will be created."
+        },
+        {
+            "start": 886.04,
+            "end": 888.04,
+            "text": " Now, this cycle is not a recursive function."
+        },
+        {
+            "start": 888.04,
+            "end": 892.04,
+            "text": " What we will do is, we will create another function, which is called boolean,"
+        },
+        {
+            "start": 892.04,
+            "end": 896.04,
+            "text": " this cycle, undirected, DFS."
+        },
+        {
+            "start": 896.04,
+            "end": 898.04,
+            "text": " So, we can name it as long as we can."
+        },
+        {
+            "start": 898.04,
+            "end": 903.04,
+            "text": " And, this will be the function, which is going to write the whole logic in it."
+        },
+        {
+            "start": 903.04,
+            "end": 906.04,
+            "text": " So, we will use our DFS algorithm in this."
+        },
+        {
+            "start": 906.04,
+            "end": 909.04,
+            "text": " So, we should have our source node."
+        },
+        {
+            "start": 909.04,
+            "end": 914.04,
+            "text": " We will have a boolean visited array with each source node."
+        },
+        {
+            "start": 914.04,
+            "end": 919.04,
+            "text": " So, we will have a vector called boolean and we will have a visited array."
+        },
+        {
+            "start": 919.04,
+            "end": 923.04,
+            "text": " So, here our core logic says that first of all,"
+        },
+        {
+            "start": 923.04,
+            "end": 927.04,
+            "text": " we will mark the source node, so this will become visited."
+        },
+        {
+            "start": 927.04,
+            "end": 929.04,
+            "text": " Then, we will have to loop all the neighbors."
+        },
+        {
+            "start": 929.04,
+            "end": 932.04,
+            "text": " How will all the neighbors of our source node come?"
+        },
+        {
+            "start": 932.04,
+            "end": 934.04,
+            "text": " We have stored the list in it."
+        },
+        {
+            "start": 934.04,
+            "end": 936.04,
+            "text": " So, for all the neighbors of our source node,"
+        },
+        {
+            "start": 936.04,
+            "end": 939.04,
+            "text": " which will be a list of integers,"
+        },
+        {
+            "start": 939.04,
+            "end": 942.04,
+            "text": " we will have to take our neighbors,"
+        },
+        {
+            "start": 942.04,
+            "end": 945.04,
+            "text": " which will be L of our source node."
+        },
+        {
+            "start": 945.04,
+            "end": 949.04,
+            "text": " Now, here, the graph implementation can be different from any other platform,"
+        },
+        {
+            "start": 949.04,
+            "end": 951.04,
+            "text": " or whatever way you have implemented graph,"
+        },
+        {
+            "start": 951.04,
+            "end": 954.04,
+            "text": " and that is completely okay, because we are talking about logic."
+        },
+        {
+            "start": 954.04,
+            "end": 956.04,
+            "text": " The logic is basically that we have to loop on our neighbors."
+        },
+        {
+            "start": 956.04,
+            "end": 958.04,
+            "text": " So, if you have to loop on the other side of the graph,"
+        },
+        {
+            "start": 958.04,
+            "end": 960.04,
+            "text": " you have to implement it in another code,"
+        },
+        {
+            "start": 960.04,
+            "end": 962.04,
+            "text": " you have to look at some other article,"
+        },
+        {
+            "start": 962.04,
+            "end": 965.04,
+            "text": " so, you have to loop on the source node,"
+        },
+        {
+            "start": 965.04,
+            "end": 967.04,
+            "text": " like in our graph, all the neighbors will come to our source node."
+        },
+        {
+            "start": 967.04,
+            "end": 970.04,
+            "text": " This is the implementation that you can also follow for your graph."
+        },
+        {
+            "start": 970.04,
+            "end": 974.04,
+            "text": " So, for each neighbor, we will loop on each side."
+        },
+        {
+            "start": 974.04,
+            "end": 976.04,
+            "text": " So, each neighbor will be V."
+        },
+        {
+            "start": 976.04,
+            "end": 979.04,
+            "text": " If the neighbor is not visited,"
+        },
+        {
+            "start": 979.04,
+            "end": 982.04,
+            "text": " if visited of V is false,"
+        },
+        {
+            "start": 982.04,
+            "end": 986.04,
+            "text": " then, in this case, we will apply the same function call to the BFS,"
+        },
+        {
+            "start": 986.04,
+            "end": 988.04,
+            "text": " and pass our neighbor there."
+        },
+        {
+            "start": 988.04,
+            "end": 991.04,
+            "text": " This time, the parent will pass our source node and our visitor."
+        },
+        {
+            "start": 991.04,
+            "end": 994.04,
+            "text": " And, from here, if we have true value,"
+        },
+        {
+            "start": 994.04,
+            "end": 997.04,
+            "text": " that means, we are directly on the next level,"
+        },
+        {
+            "start": 997.04,
+            "end": 1000.04,
+            "text": " in this case, we will return the true value here."
+        },
+        {
+            "start": 1000.04,
+            "end": 1006.04,
+            "text": " This is called else if, if the neighbor is not visited,"
+        },
+        {
+            "start": 1006.04,
+            "end": 1010.04,
+            "text": " but the neighbor value is not equal to parent value,"
+        },
+        {
+            "start": 1010.04,
+            "end": 1013.04,
+            "text": " in that case, we will return the true value here."
+        },
+        {
+            "start": 1013.04,
+            "end": 1015.04,
+            "text": " And, here, we will return false value,"
+        },
+        {
+            "start": 1015.04,
+            "end": 1019.04,
+            "text": " so, this is the entire logic."
+        },
+        {
+            "start": 1019.04,
+            "end": 1023.04,
+            "text": " Now, we need to call this function from this cycle."
+        },
+        {
+            "start": 1023.04,
+            "end": 1025.04,
+            "text": " Now, the function of the recursive function is important"
+        },
+        {
+            "start": 1025.04,
+            "end": 1028.04,
+            "text": " that our graph is always connected graph."
+        },
+        {
+            "start": 1028.04,
+            "end": 1031.04,
+            "text": " Connected graph means, we do not need all the nodes connected."
+        },
+        {
+            "start": 1031.04,
+            "end": 1034.04,
+            "text": " We can create multiple components of graph 2, parts 3, parts,"
+        },
+        {
+            "start": 1034.04,
+            "end": 1038.04,
+            "text": " so, we discussed this thing in our DFS and BFS algorithm,"
+        },
+        {
+            "start": 1038.04,
+            "end": 1042.04,
+            "text": " that whenever we have to loop on a whole graph,"
+        },
+        {
+            "start": 1042.04,
+            "end": 1044.04,
+            "text": " then, basically, what we do?"
+        },
+        {
+            "start": 1044.04,
+            "end": 1046.04,
+            "text": " We loop on a full graph."
+        },
+        {
+            "start": 1046.04,
+            "end": 1049.04,
+            "text": " First, we create a visited vector."
+        },
+        {
+            "start": 1049.04,
+            "end": 1052.04,
+            "text": " This will be the visited vector of Boolean type,"
+        },
+        {
+            "start": 1052.04,
+            "end": 1055.04,
+            "text": " and we will have the same values and values of the same values."
+        },
+        {
+            "start": 1055.04,
+            "end": 1058.04,
+            "text": " We will run a loop from integer i equals 0,"
+        },
+        {
+            "start": 1058.04,
+            "end": 1060.04,
+            "text": " all the vertices,"
+        },
+        {
+            "start": 1060.04,
+            "end": 1063.04,
+            "text": " until we have no visited vertex,"
+        },
+        {
+            "start": 1063.04,
+            "end": 1065.04,
+            "text": " the node is not visited,"
+        },
+        {
+            "start": 1065.04,
+            "end": 1066.04,
+            "text": " then, what we will do?"
+        },
+        {
+            "start": 1066.04,
+            "end": 1069.04,
+            "text": " We will call this function recursive function,"
+        },
+        {
+            "start": 1069.04,
+            "end": 1071.04,
+            "text": " and we will pass the node,"
+        },
+        {
+            "start": 1071.04,
+            "end": 1074.04,
+            "text": " and we will pass the node,"
+        },
+        {
+            "start": 1074.04,
+            "end": 1076.04,
+            "text": " which will be the source node,"
+        },
+        {
+            "start": 1076.04,
+            "end": 1079.04,
+            "text": " which will be minus 1 and visited array."
+        },
+        {
+            "start": 1079.04,
+            "end": 1083.04,
+            "text": " If we have some of our cycles,"
+        },
+        {
+            "start": 1083.04,
+            "end": 1085.04,
+            "text": " then, we will return the true value,"
+        },
+        {
+            "start": 1085.04,
+            "end": 1088.04,
+            "text": " and we will return the false value in the last class."
+        },
+        {
+            "start": 1088.04,
+            "end": 1090.04,
+            "text": " This is the entire logic."
+        },
+        {
+            "start": 1090.04,
+            "end": 1092.04,
+            "text": " This is the main function core function,"
+        },
+        {
+            "start": 1092.04,
+            "end": 1094.04,
+            "text": " which we call in the main function,"
+        },
+        {
+            "start": 1094.04,
+            "end": 1095.04,
+            "text": " and for graph,"
+        },
+        {
+            "start": 1095.04,
+            "end": 1097.04,
+            "text": " and the core logic in this function,"
+        },
+        {
+            "start": 1097.04,
+            "end": 1100.04,
+            "text": " because, the whole function of this,"
+        },
+        {
+            "start": 1100.04,
+            "end": 1102.04,
+            "text": " it is using DFS logic,"
+        },
+        {
+            "start": 1102.04,
+            "end": 1104.04,
+            "text": " and we have added some conditions in DFS,"
+        },
+        {
+            "start": 1104.04,
+            "end": 1108.04,
+            "text": " so, the time complexity will be big of V plus E."
+        },
+        {
+            "start": 1108.04,
+            "end": 1111.04,
+            "text": " So, the time complexity of our DFS is"
+        },
+        {
+            "start": 1111.04,
+            "end": 1112.04,
+            "text": " the same,"
+        },
+        {
+            "start": 1112.04,
+            "end": 1114.04,
+            "text": " the cycle detection with DFS is the time complexity."
+        },
+        {
+            "start": 1114.04,
+            "end": 1116.04,
+            "text": " Let us save this,"
+        },
+        {
+            "start": 1116.04,
+            "end": 1118.04,
+            "text": " and run our code,"
+        },
+        {
+            "start": 1118.04,
+            "end": 1122.04,
+            "text": " because, here, we won't have this."
+        },
+        {
+            "start": 1122.04,
+            "end": 1124.04,
+            "text": " Let us return the code,"
+        },
+        {
+            "start": 1124.04,
+            "end": 1126.04,
+            "text": " and our one print is,"
+        },
+        {
+            "start": 1126.04,
+            "end": 1127.04,
+            "text": " which means, 2 means,"
+        },
+        {
+            "start": 1127.04,
+            "end": 1129.04,
+            "text": " we exist in this graph,"
+        },
+        {
+            "start": 1129.04,
+            "end": 1131.04,
+            "text": " as if we have an opposite case,"
+        },
+        {
+            "start": 1131.04,
+            "end": 1132.04,
+            "text": " let us suppose,"
+        },
+        {
+            "start": 1132.04,
+            "end": 1134.04,
+            "text": " the graph is the same,"
+        },
+        {
+            "start": 1134.04,
+            "end": 1136.04,
+            "text": " the graph is the same,"
+        },
+        {
+            "start": 1136.04,
+            "end": 1139.04,
+            "text": " and we don't exist in this graph."
+        },
+        {
+            "start": 1139.04,
+            "end": 1141.04,
+            "text": " If we take this edge,"
+        },
+        {
+            "start": 1141.04,
+            "end": 1143.04,
+            "text": " then, no cycle will exist in our graph,"
+        },
+        {
+            "start": 1143.04,
+            "end": 1145.04,
+            "text": " so, we need to take this edge,"
+        },
+        {
+            "start": 1145.04,
+            "end": 1147.04,
+            "text": " if we take this edge,"
+        },
+        {
+            "start": 1147.04,
+            "end": 1149.04,
+            "text": " and run the code,"
+        },
+        {
+            "start": 1149.04,
+            "end": 1152.04,
+            "text": " in this case, there is no cycle that exists in the graph."
+        },
+        {
+            "start": 1152.04,
+            "end": 1153.04,
+            "text": " So, in this way,"
+        },
+        {
+            "start": 1153.04,
+            "end": 1157.04,
+            "text": " we complete the cycle detection using DFS in our undirected graph,"
+        },
+        {
+            "start": 1157.04,
+            "end": 1160.04,
+            "text": " we have also discussed the time complexity and the entire logic."
+        },
+        {
+            "start": 1160.04,
+            "end": 1162.04,
+            "text": " So, I hope that, today,"
+        },
+        {
+            "start": 1162.04,
+            "end": 1164.04,
+            "text": " we will come to the entire logic of the cycle detection,"
+        },
+        {
+            "start": 1164.04,
+            "end": 1165.04,
+            "text": " and, in the next lecture,"
+        },
+        {
+            "start": 1165.04,
+            "end": 1167.04,
+            "text": " we will do a cycle detection using BFS,"
+        },
+        {
+            "start": 1167.04,
+            "end": 1168.04,
+            "text": " so, first of all, we need to know,"
+        },
+        {
+            "start": 1168.04,
+            "end": 1169.04,
+            "text": " that we already have a BFS traversal,"
+        },
+        {
+            "start": 1169.04,
+            "end": 1170.04,
+            "text": " which is the graph,"
+        },
+        {
+            "start": 1170.04,
+            "end": 1171.04,
+            "text": " we have already completed it,"
+        },
+        {
+            "start": 1171.04,
+            "end": 1172.04,
+            "text": " and see,"
+        },
+        {
+            "start": 1172.04,
+            "end": 1173.04,
+            "text": " we have the logic in our mind,"
+        },
+        {
+            "start": 1173.04,
+            "end": 1175.04,
+            "text": " if you have successfully completed today's lecture,"
+        },
+        {
+            "start": 1175.04,
+            "end": 1177.04,
+            "text": " then you could market in the comments."
+        },
+        {
+            "start": 1177.04,
+            "end": 1179.04,
+            "text": " So, let us also share your progress with me on Twitter,"
+        },
+        {
+            "start": 1179.04,
+            "end": 1181.04,
+            "text": " which will be available in the description box,"
+        },
+        {
+            "start": 1181.04,
+            "end": 1182.04,
+            "text": " and, today,"
+        },
+        {
+            "start": 1182.04,
+            "end": 1183.04,
+            "text": " we will meet in the next lecture,"
+        },
+        {
+            "start": 1183.04,
+            "end": 1184.04,
+            "text": " till then, keep learning,"
+        },
+        {
+            "start": 1184.04,
+            "end": 1185.04,
+            "text": " and keep exploring."
+        }
+    ]
+}

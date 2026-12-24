@@ -1,0 +1,3453 @@
+{
+    "video_id": "70cP3qtJp-s",
+    "title": "Sudoku Solver Problem | using Backtracking | Leetcode Hard",
+    "language": "hi",
+    "text": " I have one and welcome to the complete DSSA series and today we are going to solve my favorite DSSA question which is called Sudoco Solver. Now this problem is based on recurrent and backtracking, which we are going to study in depth. If we want to study DSSA, we will be able to develop the same channel in the DSSA, also there is a link for a company-wise DSSA sheet in the description box. So in the question of the question, we are given the Sudoco board which we are going to solve. So the students do not know which way is the structure of this board which is in the end cross end size of the board which is available in the end individual 3 cross 3 size 9 grids. So the Sudoco is shown in some way. Now to solve the Sudoco, there are some particular rules. What are the rules? Basically, if we take any number, let's suppose we are taking 2 of the examples. So 2, once if we write this cell inside, then it cannot be seen in the whole row horizontally anywhere else. And if we come here again, then it cannot be seen in the whole column vertically. So whenever we solve the Sudoco, first of all we have to see the horizontal condition. Secondly, we have to see the vertical condition. And thirdly, if we come here again in the whole grid, then we cannot come here again anywhere else. So we have to keep the condition of the grid in mind, according to these 3 conditions, we have to solve the Sudoco. So basically, we try to fill all the elements from 1 to 9 to 9, in this particular board. Now, in the question of which is the board given in this way, which is incomplete. We have to fill this board completely and in the question of which we already know that there is no unique solution which exists for our board. So, this is unique solution, we have to solve the problem. This is also problem number 37 on lead code, which is given in which we have this function call given. In this function, we have a vector of character of the board. So basically, these numbers are in the form of characters. So these 2 characters are 7 characters, and this way we have our numbers given. Now, we will solve the Sudoco logically in which way we will solve. Basically, we can pick a direction, or we can solve this horizontally, or we can solve vertically in column wise. We have to solve the row wise, and imagine that it is easier to do so. So we will try to solve the Sudoco row wise. And this problem is very similar to the N-Queen's problem, which is the last lecture in the Sudoco. So if you have already done N-Queen's using recursion and backtracking, then this question should be very easy to solve. In fact, if you have already done N-Queen's, then I would advise you to pause here and try to solve this question on your own, because it is going to be very easy. Now, to solve the question, basically, what we will do is, we will try to solve the Sudoco row wise. We will go to the A-Coke cell, and try to place our numbers there. Let's suppose we will start with this cell, i.e. 0,0. Here, there is already a number, i.e. it is already solved, so we don't have any action in it. So, as soon as we checked the 0,0, we will go to 0,1. 0,1 is on empty space. Now, as soon as we have an empty cell, we know that we can place a number from 1 to 9. From 1 to 9, we can do a loop from 1 to 9. And any of the columns we have, such as 0,1, we can place a number on our own, or we can say that we are doing a digit on our own. Whatever is our digit, we can try to place our digit on our own. So, first of all, we will try to place 1 here. We will check for 1, what can we place 1 here? Now, we will place a number here, these are three particular conditions. First of all, we will check horizontally. What is the whole row in this row? One exists. Definitely, one here exists. Which means, we cannot place 1 here. Secondly, we will try to place 2 here. If we try to place 2 here, then 2 can not place 2 here. If we try to place 3 here, then 3 can not place 3 here. If we try to place 4, then 4 will come to know that horizontally. If we try to place 4 here, then 4 can not place. If we try to place 5, then 5 is something, which horizontally does not exist, vertically does not exist, and does not exist inside this grid. So, maybe one of the possible solutions we have placed 5 here. After that, we will try to go to the next cell, which is 0,2. Basically, if we travel to the next cell, then we are increasing our column value. So, here we will repeat the same process here. 1 can not place 1 here, it already exists. 2, vertically exists, it exists in the grid. 3 can not place 3 here, because it exists inside the grid. We cannot do this here, we cannot do 5 here, we can't do this here. 6 is a value which horizontally does not exist, vertically does not exist, and does not even exist inside the grid. So, this is something that we can place in this particular cell. So, what we have done here is, we place 2 values. After that, we will go to the next cell. And now we can understand that exactly what we have to do. Basically, we have to go to the same cell to go to the next cell, and then from there, from the possible digits, we have to place 1 digit as long as it is safe to place that digit. That means, we have already placed 5 here, because 5 is already there. So, what we can do is, before placing the digits, we will check for a condition that if we place the digit on our board, if we talk about our row and column, then there is no safe place to place a particular digit there. We can check through this condition, and if it is safe, then we will place the digit inside our board. Now, once we have placed this digit, then we know that we have to place the column for the next row and column. So, basically, what we can do, we can create a function. Let's call it Sudoku Solver, which is going to be our board, which is a vector of a vector of a character. Along with that, we have that row and column, where we will place our numbers, we will start, definitely, Sudoku, we will start with 0, which will be the value of row and column in the start. This is going to be our function. Now, let's go to the first step of this function, and see that, already, there is no digit on the cell, if there is a digit on the already cell, then we need to solve it. But, we will not do that, in that case, we will pick one by one to nine. So, first step in this entire function, we will also check that, here, there is no digit already, we already exist in our digit, so let us copy this Sudoku once, and let's paste it here. So, basically, the first step in our function, we will have to check that, our board of row and column, if there is a valid digit, where there are non-valid digits, there is already a dot value, which exists. If there is a dot, then there is no digit there. So, if this is not equal to a dot value, in that case, we do not put our next call, for the next row and column, that is, if my board of row column is not equal to a dot, in that case, we will put Sudoku solver as a call, for our board, and for the next row and next column. Now, what will be the next row and next column, let's figure it out. Basically, if we already have a row, column, then generally, we are traveling the row, so the row will be the same for the next row, and the column will increase every time, by one. So, basically, to figure out our next row, our next row will be equal to the row value, but the next column will be equal to column plus 1. Now, here, we will have an exception, and if we already have reached 0,8, then in this case, our next row will be called row plus, and our column will start from here, which will be equal to 0. So, for this calculation, we have to check that, that if we have a 9-nickle-car, which we don't exist in the column, then in this case, we will update our next row, to row plus 1, and we will reset the next column to 0. So, this is our process for calculating the next row and next column for the next recursive call. So, if we already have a value, then we don't have to solve anything, we have to call the next cell. But, the value doesn't exist. So, in that case, we will run a loop from 1 to 9, which will check, is it safe to place that number in the board? We will place that number on the board, and then we will call the next column for the next row. So, basically, we will call the next row, next row, and next column for the next column. So, we have to check that, the decision we have made here, is the right decision. If this right decision is, then we will get some unique solution for all our values. And, at the end, when we reach here, that is, when we reach our last row and last column, then from there, we can return a true value, to show that our speed is already solved. So, basically, we can keep our function's return type, and whenever we hit the base case, when are we going to hit the base case? When we hit the base case, when our row value will be 9, that means, we have traveled the day and day, we have done 1, 2, and similarly, we have traveled 8 rows, and next time, the value of the row will be 9, that is, we have filled all the rows, and if we reach there, that is, our solution exists. So, from here, we can return our true value. So, whenever we placed a particular digit in a cell, and called the future call, and from there, the true value returns, that is, we need to do something else. So, if we return our next call, then what we will do? We will return our true value from our level, that the speed has been solved. But, if the speed is not solved, from here, we have this call, the future call, we have false returns. What will happen to that example? For example, let's suppose, we have placed 5 here, we have placed 6 here, if we talk about this position, we have to place 7 here, 7 is the first safest number. Next is, if we talk about the cell, then we can place 3 here, similarly, if we talk about this cell, then we can place 8 here, and we place 9 here. So, in the same format, when we place numbers, then we will see some of the configurations. But, after placing the numbers, this cell will come, which is, we will place 9 to no number from 1 to 9. So, we have placed the number in the previous placements, in which we have placed the number in the wrong place. If the cell is the example, then here, 1, 2, 3, 4, 5, 6, 7, 8, and 9, all the digits, which are violating all the conditions, because of which, no digit can be placed on this cell. So, this is the step, where we have to go back and go back to the last cell, where we have placed 4 here. Now, from the 4th place, we will check again, so that we can go back to the last cell. So, basically, we will go back to the last cell. So, the number we have placed, we will have to move the number from that position, because we want to place another number in that position. So, when we come back to the last cell, which is the function called, the function called, whatever we write, it is our backtracking step. So, after the function called, when we come back to the last cell, we have placed, we have to remove the same number, and then, we will reset the number from the second cell, to a dot, which means, we have removed our digit from there. So, this is the logic for our recursive call, which is the step, which is our for loop, here, we are trying to place one digit here. Here, we have not tried to do something, so this is the recursive logic to solve the problem. Basically, what we are doing is, first of all, we are checking, that we have set the base, covered all the cells, if we cover, we will get the answer, so we have returned the true return. Then, we are checking that our cell is already filled with a number, it is filled, so we have to place the next cell's call, so, we have placed the next cell's call, and we have returned the true return, we have to return the same value to the previous call. If the cell is not already filled, then we have to select one to one, and try to fill it with a number of digits. Before filling it, we are checking, is it safe to place that digit in that particular cell? If it is safe, that means, the true comes from here, then we are placing the digit on the cell, we are placing the next cell's call, if we return the next cell's true return, then we will return the true return, or else, we will remove the digit that we have placed, because definitely, the true return that we have not placed the digit in the same way, and lastly, if we do not get a digit, after which our answer is calculated, we will return the false value, that we were not able to find the answer with the current digit placement. So, once we write this recursive logic, then we will check, how we can check the condition of this safe. So, this is the function that we have to complete, which is given as the solution to the solution of the solution. Now, we have written the solution in our pseudo code, and we have three parameters in it. So, what we can do is, we can make a helper version, which will be the return type Boolean, let's call it helper, and we will pass the board within the helper, and we will pass the row and column in it. We are going to pass the row and column, with the sols and docus, we will call the helper function with the board, and row 0 column 0. And our assumption is, we will solve the entire board of the helper function. So, we will check the whole board of the helper function, first of all, we will check the board of row, comma, column, and column, if there is already a digit, it exists. This is not equal to a dot. In that case, we will call the helper, for the next row and the next column. Now, we have already discussed the logic of calculating the next column. Every time, the next row will be the same row. So, the integer next row, and the next column will be column plus 1. But, we will also know that the value of the column, or the next column's value, if the 9 is equal to 9, in that case, the next row will be row plus 1. And the next column will be equal to 0. So, here, we will pass the board, with the next row and the next column. And, whatever answer comes from the top, we will be able to reverse the same thing. If it is not like this, we will try to place the correct digit in that particular cell. We can run a loop for placing the correct digit in that particular cell. From digit equals 1, digit is equal to 9, we will do the digit plus plus. Every time, we will check, it is safe to place the digit on the board. So, we will pass the board in row, we will pass the column, we will pass the digit. So, we will assume that the function already exists, which will return the rule of false. If we return the rule of false, we can place the digit on the board on row, we can place the digit here. And then, we will place the call on the helper, for our board, row, row, we have to pass the next row, next column. And, if the function returns from the top, then we are also going to return the rule of false. But, if it is not like this, we will place the digit here again, which means, we have removed this value here. And, if we do not get any answer, then we will return the false value in that case. So, this is the recursive logic. Now, the base case is saved here, when the base case will hit, when our row value will reach 9, it means, we have got our answer, and we will directly return the true value from here. So, the base case is the only case, it is the only condition, where we will return the true value. Now, the next and important part of the problem is, we have to check, what is the role and column to place the digit. Now, to place the digit, we have to check the three conditions. Which three conditions? First of all, what is the horizontal, that digit already exists. The meaning of checking the horizontal, let us suppose, we have to place the one here. So, one place here can be, or it cannot be, we have to check the whole row. So, the row is equal to 0, we have to place the eight till the end, or the one, the whole row, where we will exist, we will exist here. Let us create a function called, Boolean is safe, which is, we will pass the row, column, and digit, in the integer digit. First of all, we will check the horizontal. If i equals, or j equals 0, j less than 9, j plus plus, if we also have our board of, row comma, j per, we get our digit, in that case, we are going to return, false value. Similarly, we will check the vertical, for example, we want to check here, that we should place the six here. Now, when we check the six, we will know, the six already exists here. So, for the six, we have to check the whole column. So, to check the column, we can start from row i equals 0, i less than 9, i plus plus. If our board of, i comma, column per, our digit already exists, in that case, we will return, false value. Another thing we can change, is the real digit, the real digit, when we create the digit, we can create it, and the third thing we want to check, that is to check the three cross three grid. For example, if we want to check, we can place the nine here. So, the nine horizontally does not exist, vertically does not exist. But, the nine here exists in the three cross three grid. Which means, the nine here can not be placed here. Now, what will be the logic of checking the grid? Because this is going to be a very interesting logic. Now, to check the grid, basically, we know that these are the nine grids that exist. Each grid will have a starting row, and a starting column. We will talk about this grid. So, this is the starting row, and this is the starting column. We will talk about this grid. This is the starting cell. This is where the starting row and starting column will be. So, for any particular cell, what will be the starting column of the grid? If we take this value, we will know the grid. Where does the grid go? For any particular grid, our number starting row will start from the starting row. It will go up to 2-2-2 to the starting row. Every time, we have to stop by 1-2-2-2 For example, if it starts from here, it will go up to 1-2 to the column's terms. It will also go up to 1-2 to the column's terms. This is our last cell grid that we will have to check. Similarly, if not, this will be 4 And for j equal starting column, j less than equal to starting column plus 2, j plus plus. He will reverse our grid and check every time that what is on our board, i, j, where our digit exists. If it exists, then in this case we will return false value. So this whole logic is most important in this way that we calculate our starting row and starting column value. So for that, let's take an example of an arbitrary cell. Let's suppose we have this cell which we have an example. In this cell, our row value is 4 k equal and our column value is 4 k equal. Now what we can say is that our grid is equal to 0,0. This grid is equal to 0,3. This grid is equal to 0,6. This grid is equal to 3,0. This is equal to 6,0. Similarly, this grid is equal to 3,3. This is equal to 3,6. This grid is equal to 6,0. This is equal to 6,0. This is equal to 6,0. So we will observe a common pattern. Our grid's starting row or starting column are all three multiples. Either they are zero or three multiples. Can we say that if our row value is 2 to the range of 2, then the starting row of the grid will always be zero. If that value is 5 to the range of 3, then the starting row of the grid will always be equal to 3. If that value is 8 to the range of 6, then the starting row of the grid will always be equal to 6. So whatever our row value is, we can take out our starting row of the grid. How to take it out? Basically, this is the first set of starting rows. This is the second set of starting rows. This is the third set of starting rows. If we divide our row with 3, then we have a particular value. If we have 2 to the range of 2, then we have 3 to the range of 5, then we have to divide it with 6 to the range of 8. And this is the value we need. And then we multiply these values with 3 to get the correct starting row of the grid. So for the starting row of the grid, that will be equal to row divided by 3 multiplied by 3. For example, if our row is 4, it means that if we calculate the starting row or starting column, then that will be equal to 4 divided by 3 multiplied by 3 to get the correct starting row of the grid. We have 4 to get the correct starting row of the grid. The values of the grid will be equal to 1, 2, 3. Which row will we start with? This will be the starting row of the grid. In a similar manner, we can calculate the starting column. starting column will be column divided by 3 multiplied by 3k equal. meaning, here, c value 4 is so, our starting column will be 3k equal. So, for this particular cell, our grid will be where starting row and starting column 3,3 starts. So, in this way, we will calculate starting row starting column using this formula. Another example we can take for this example, we have picked this particular cell, where the value and the value values are column is 8k equal and row is 5k equal. Now, the starting row value will be equal to this formula, which is equal to 5 divided by 3 multiplied by 3. So, this value will be 1 into 3k equal, which is equal to 3. Starting column will be equal to 8 divided by 3 multiplied by 3. This value will be 2 into 3,6k equal. So, 3,6 is our grid's starting point. 3,6 is this particular cell, where we will find out that this cell is in this particular grid, which exists in this particular grid. So, we will take the starting row and starting column and then check the using these loops, which is in the grid, which is in our digit, which is in the grid. So, once we check the grid, first, we will take the starting row, which will be equal to row divided by 3 and multiplied by 3. Similarly, starting column will be for us, column divided by 3 and multiplied by 3. So, we will check the grid's for integer, i equals starting row, i less than equal to starting row plus 2, i will do all the plus plus, similarly, j equals starting column, j less than equal to starting column plus 2, and j will do all the plus plus, if we have the board in the i, j, we find the digit, in this case, we are going to return a false value. Similarly, we will find a big loop in the nested loop, because we always travel on a small 3x3 grid so, this is the big of 9 times complexity, which is constant time complexity. If we don't have a false return in this function, then we are going to return a true value. So, this is the entire function, to check if it's safe to place a particular digit in a particular cell. And this is our recursive function. From the main function, we are going to call our recursive helper function, which we will solve for our board. Before we run the code, we are going to make one more change. Here, we have defined the character with the 1, and the character with the 2, we are going to run the code. And submit it. So, in this way, we solve the pseudo-co-solver problem. Now, if we talk about time complexity, then, it is really complex to calculate the time complexity of this particular question, because this is a fixed time complexity. But, logically, if we think that we have a n-your-paragraph it in the Ok isn't- Ok isn't- Ok isn't- OK. Now, we are looking for a long term soak into it. In this options,, the web and we are going to 9-Departur, X-Choices & this is the time complexity that it's going to take to try out all the combinations. So I hope that we have successfully completed today's lecture. This is the last question that we did which was in Queens. Both of them are related and similar questions. Which is important to understand the recursion of the point of view. If you have successfully completed the lecture you can mark your attendance down in the comments. With that you can also let me know your favorite part of today's lecture. Something new that you got to learn from today. Also share your progress with me on the video which will be in the description box. In the next lecture we will learn and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.700000000000001,
+            "text": " I have one and welcome to the complete DSSA series and today we are going to solve my"
+        },
+        {
+            "start": 8.700000000000001,
+            "end": 11.700000000000001,
+            "text": " favorite DSSA question which is called Sudoco Solver."
+        },
+        {
+            "start": 11.700000000000001,
+            "end": 15.0,
+            "text": " Now this problem is based on recurrent and backtracking, which we are going to study"
+        },
+        {
+            "start": 15.0,
+            "end": 16.0,
+            "text": " in depth."
+        },
+        {
+            "start": 16.0,
+            "end": 21.0,
+            "text": " If we want to study DSSA, we will be able to develop the same channel in the DSSA, also"
+        },
+        {
+            "start": 21.0,
+            "end": 24.900000000000002,
+            "text": " there is a link for a company-wise DSSA sheet in the description box."
+        },
+        {
+            "start": 24.900000000000002,
+            "end": 28.8,
+            "text": " So in the question of the question, we are given the Sudoco board which we are going to solve."
+        },
+        {
+            "start": 28.8,
+            "end": 34.3,
+            "text": " So the students do not know which way is the structure of this board which is in the"
+        },
+        {
+            "start": 34.3,
+            "end": 41.3,
+            "text": " end cross end size of the board which is available in the end individual 3 cross 3 size"
+        },
+        {
+            "start": 41.3,
+            "end": 43.3,
+            "text": " 9 grids."
+        },
+        {
+            "start": 43.3,
+            "end": 46.3,
+            "text": " So the Sudoco is shown in some way."
+        },
+        {
+            "start": 46.3,
+            "end": 49.3,
+            "text": " Now to solve the Sudoco, there are some particular rules."
+        },
+        {
+            "start": 49.3,
+            "end": 50.8,
+            "text": " What are the rules?"
+        },
+        {
+            "start": 50.8,
+            "end": 55.3,
+            "text": " Basically, if we take any number, let's suppose we are taking 2 of the examples."
+        },
+        {
+            "start": 55.3,
+            "end": 62.3,
+            "text": " So 2, once if we write this cell inside, then it cannot be seen in the whole row horizontally"
+        },
+        {
+            "start": 62.3,
+            "end": 64.3,
+            "text": " anywhere else."
+        },
+        {
+            "start": 64.3,
+            "end": 69.3,
+            "text": " And if we come here again, then it cannot be seen in the whole column vertically."
+        },
+        {
+            "start": 69.3,
+            "end": 74.3,
+            "text": " So whenever we solve the Sudoco, first of all we have to see the horizontal condition."
+        },
+        {
+            "start": 74.3,
+            "end": 78.3,
+            "text": " Secondly, we have to see the vertical condition."
+        },
+        {
+            "start": 78.3,
+            "end": 84.3,
+            "text": " And thirdly, if we come here again in the whole grid,"
+        },
+        {
+            "start": 84.3,
+            "end": 87.3,
+            "text": " then we cannot come here again anywhere else."
+        },
+        {
+            "start": 87.3,
+            "end": 91.3,
+            "text": " So we have to keep the condition of the grid in mind, according to these 3 conditions,"
+        },
+        {
+            "start": 91.3,
+            "end": 93.3,
+            "text": " we have to solve the Sudoco."
+        },
+        {
+            "start": 93.3,
+            "end": 98.3,
+            "text": " So basically, we try to fill all the elements from 1 to 9 to 9,"
+        },
+        {
+            "start": 98.3,
+            "end": 100.3,
+            "text": " in this particular board."
+        },
+        {
+            "start": 100.3,
+            "end": 104.3,
+            "text": " Now, in the question of which is the board given in this way, which is incomplete."
+        },
+        {
+            "start": 104.3,
+            "end": 108.3,
+            "text": " We have to fill this board completely and in the question of which we already know that"
+        },
+        {
+            "start": 108.3,
+            "end": 112.3,
+            "text": " there is no unique solution which exists for our board."
+        },
+        {
+            "start": 112.3,
+            "end": 115.3,
+            "text": " So, this is unique solution, we have to solve the problem."
+        },
+        {
+            "start": 115.3,
+            "end": 120.3,
+            "text": " This is also problem number 37 on lead code, which is given in which we have this function call given."
+        },
+        {
+            "start": 120.3,
+            "end": 124.3,
+            "text": " In this function, we have a vector of character of the board."
+        },
+        {
+            "start": 124.3,
+            "end": 128.3,
+            "text": " So basically, these numbers are in the form of characters."
+        },
+        {
+            "start": 128.3,
+            "end": 132.3,
+            "text": " So these 2 characters are 7 characters, and this way we have our numbers given."
+        },
+        {
+            "start": 132.3,
+            "end": 135.3,
+            "text": " Now, we will solve the Sudoco logically in which way we will solve."
+        },
+        {
+            "start": 135.3,
+            "end": 140.3,
+            "text": " Basically, we can pick a direction, or we can solve this horizontally,"
+        },
+        {
+            "start": 140.3,
+            "end": 143.3,
+            "text": " or we can solve vertically in column wise."
+        },
+        {
+            "start": 143.3,
+            "end": 145.3,
+            "text": " We have to solve the row wise, and imagine that it is easier to do so."
+        },
+        {
+            "start": 145.3,
+            "end": 147.3,
+            "text": " So we will try to solve the Sudoco row wise."
+        },
+        {
+            "start": 147.3,
+            "end": 152.3,
+            "text": " And this problem is very similar to the N-Queen's problem, which is the last lecture in the Sudoco."
+        },
+        {
+            "start": 152.3,
+            "end": 155.3,
+            "text": " So if you have already done N-Queen's using recursion and backtracking,"
+        },
+        {
+            "start": 155.3,
+            "end": 158.3,
+            "text": " then this question should be very easy to solve."
+        },
+        {
+            "start": 158.3,
+            "end": 161.3,
+            "text": " In fact, if you have already done N-Queen's, then I would advise you to pause here"
+        },
+        {
+            "start": 161.3,
+            "end": 165.3,
+            "text": " and try to solve this question on your own, because it is going to be very easy."
+        },
+        {
+            "start": 165.3,
+            "end": 167.3,
+            "text": " Now, to solve the question, basically, what we will do is,"
+        },
+        {
+            "start": 167.3,
+            "end": 170.3,
+            "text": " we will try to solve the Sudoco row wise."
+        },
+        {
+            "start": 170.3,
+            "end": 174.3,
+            "text": " We will go to the A-Coke cell, and try to place our numbers there."
+        },
+        {
+            "start": 174.3,
+            "end": 178.3,
+            "text": " Let's suppose we will start with this cell, i.e. 0,0."
+        },
+        {
+            "start": 178.3,
+            "end": 182.3,
+            "text": " Here, there is already a number, i.e. it is already solved, so we don't have any action in it."
+        },
+        {
+            "start": 182.3,
+            "end": 186.3,
+            "text": " So, as soon as we checked the 0,0, we will go to 0,1."
+        },
+        {
+            "start": 186.3,
+            "end": 189.3,
+            "text": " 0,1 is on empty space."
+        },
+        {
+            "start": 189.3,
+            "end": 195.3,
+            "text": " Now, as soon as we have an empty cell, we know that we can place a number from 1 to 9."
+        },
+        {
+            "start": 195.3,
+            "end": 201.3,
+            "text": " From 1 to 9, we can do a loop from 1 to 9."
+        },
+        {
+            "start": 201.3,
+            "end": 206.3,
+            "text": " And any of the columns we have, such as 0,1,"
+        },
+        {
+            "start": 206.3,
+            "end": 209.3,
+            "text": " we can place a number on our own,"
+        },
+        {
+            "start": 209.3,
+            "end": 219.3,
+            "text": " or we can say that we are doing a digit on our own."
+        },
+        {
+            "start": 220.3,
+            "end": 225.3,
+            "text": " Whatever is our digit, we can try to place our digit on our own."
+        },
+        {
+            "start": 225.3,
+            "end": 228.3,
+            "text": " So, first of all, we will try to place 1 here."
+        },
+        {
+            "start": 228.3,
+            "end": 231.3,
+            "text": " We will check for 1, what can we place 1 here?"
+        },
+        {
+            "start": 231.3,
+            "end": 234.3,
+            "text": " Now, we will place a number here, these are three particular conditions."
+        },
+        {
+            "start": 234.3,
+            "end": 236.3,
+            "text": " First of all, we will check horizontally."
+        },
+        {
+            "start": 236.3,
+            "end": 239.3,
+            "text": " What is the whole row in this row?"
+        },
+        {
+            "start": 239.3,
+            "end": 241.3,
+            "text": " One exists. Definitely, one here exists."
+        },
+        {
+            "start": 241.3,
+            "end": 244.3,
+            "text": " Which means, we cannot place 1 here."
+        },
+        {
+            "start": 244.3,
+            "end": 247.3,
+            "text": " Secondly, we will try to place 2 here."
+        },
+        {
+            "start": 247.3,
+            "end": 252.3,
+            "text": " If we try to place 2 here, then 2 can not place 2 here."
+        },
+        {
+            "start": 252.3,
+            "end": 258.3,
+            "text": " If we try to place 3 here, then 3 can not place 3 here."
+        },
+        {
+            "start": 258.3,
+            "end": 262.3,
+            "text": " If we try to place 4, then 4 will come to know that horizontally."
+        },
+        {
+            "start": 262.3,
+            "end": 264.3,
+            "text": " If we try to place 4 here, then 4 can not place."
+        },
+        {
+            "start": 264.3,
+            "end": 268.3,
+            "text": " If we try to place 5, then 5 is something,"
+        },
+        {
+            "start": 268.3,
+            "end": 271.3,
+            "text": " which horizontally does not exist, vertically does not exist,"
+        },
+        {
+            "start": 271.3,
+            "end": 273.3,
+            "text": " and does not exist inside this grid."
+        },
+        {
+            "start": 273.3,
+            "end": 278.3,
+            "text": " So, maybe one of the possible solutions we have placed 5 here."
+        },
+        {
+            "start": 278.3,
+            "end": 283.3,
+            "text": " After that, we will try to go to the next cell, which is 0,2."
+        },
+        {
+            "start": 283.3,
+            "end": 286.3,
+            "text": " Basically, if we travel to the next cell,"
+        },
+        {
+            "start": 286.3,
+            "end": 288.3,
+            "text": " then we are increasing our column value."
+        },
+        {
+            "start": 288.3,
+            "end": 291.3,
+            "text": " So, here we will repeat the same process here."
+        },
+        {
+            "start": 291.3,
+            "end": 293.3,
+            "text": " 1 can not place 1 here, it already exists."
+        },
+        {
+            "start": 293.3,
+            "end": 296.3,
+            "text": " 2, vertically exists, it exists in the grid."
+        },
+        {
+            "start": 296.3,
+            "end": 300.3,
+            "text": " 3 can not place 3 here, because it exists inside the grid."
+        },
+        {
+            "start": 300.3,
+            "end": 303.3,
+            "text": " We cannot do this here, we cannot do 5 here, we can't do this here."
+        },
+        {
+            "start": 303.3,
+            "end": 307.3,
+            "text": " 6 is a value which horizontally does not exist, vertically does not exist,"
+        },
+        {
+            "start": 307.3,
+            "end": 309.3,
+            "text": " and does not even exist inside the grid."
+        },
+        {
+            "start": 309.3,
+            "end": 312.3,
+            "text": " So, this is something that we can place in this particular cell."
+        },
+        {
+            "start": 312.3,
+            "end": 314.3,
+            "text": " So, what we have done here is, we place 2 values."
+        },
+        {
+            "start": 314.3,
+            "end": 317.3,
+            "text": " After that, we will go to the next cell."
+        },
+        {
+            "start": 317.3,
+            "end": 320.3,
+            "text": " And now we can understand that exactly what we have to do."
+        },
+        {
+            "start": 320.3,
+            "end": 324.3,
+            "text": " Basically, we have to go to the same cell to go to the next cell,"
+        },
+        {
+            "start": 324.3,
+            "end": 327.3,
+            "text": " and then from there, from the possible digits,"
+        },
+        {
+            "start": 327.3,
+            "end": 332.3,
+            "text": " we have to place 1 digit as long as it is safe to place that digit."
+        },
+        {
+            "start": 332.3,
+            "end": 337.3,
+            "text": " That means, we have already placed 5 here, because 5 is already there."
+        },
+        {
+            "start": 337.3,
+            "end": 340.3,
+            "text": " So, what we can do is, before placing the digits,"
+        },
+        {
+            "start": 340.3,
+            "end": 349.3,
+            "text": " we will check for a condition that if we place the digit on our board,"
+        },
+        {
+            "start": 349.3,
+            "end": 352.3,
+            "text": " if we talk about our row and column,"
+        },
+        {
+            "start": 352.3,
+            "end": 355.3,
+            "text": " then there is no safe place to place a particular digit there."
+        },
+        {
+            "start": 355.3,
+            "end": 358.3,
+            "text": " We can check through this condition,"
+        },
+        {
+            "start": 358.3,
+            "end": 362.3,
+            "text": " and if it is safe, then we will place the digit inside our board."
+        },
+        {
+            "start": 362.3,
+            "end": 365.3,
+            "text": " Now, once we have placed this digit,"
+        },
+        {
+            "start": 365.3,
+            "end": 368.3,
+            "text": " then we know that we have to place the column for the next row and column."
+        },
+        {
+            "start": 368.3,
+            "end": 371.3,
+            "text": " So, basically, what we can do, we can create a function."
+        },
+        {
+            "start": 371.3,
+            "end": 375.3,
+            "text": " Let's call it Sudoku Solver, which is going to be our board,"
+        },
+        {
+            "start": 375.3,
+            "end": 379.3,
+            "text": " which is a vector of a vector of a character."
+        },
+        {
+            "start": 379.3,
+            "end": 381.3,
+            "text": " Along with that, we have that row and column,"
+        },
+        {
+            "start": 381.3,
+            "end": 383.3,
+            "text": " where we will place our numbers,"
+        },
+        {
+            "start": 383.3,
+            "end": 386.3,
+            "text": " we will start, definitely, Sudoku, we will start with 0,"
+        },
+        {
+            "start": 386.3,
+            "end": 389.3,
+            "text": " which will be the value of row and column in the start."
+        },
+        {
+            "start": 389.3,
+            "end": 391.3,
+            "text": " This is going to be our function."
+        },
+        {
+            "start": 391.3,
+            "end": 393.3,
+            "text": " Now, let's go to the first step of this function,"
+        },
+        {
+            "start": 393.3,
+            "end": 397.3,
+            "text": " and see that, already, there is no digit on the cell,"
+        },
+        {
+            "start": 397.3,
+            "end": 401.3,
+            "text": " if there is a digit on the already cell, then we need to solve it."
+        },
+        {
+            "start": 401.3,
+            "end": 405.3,
+            "text": " But, we will not do that, in that case, we will pick one by one to nine."
+        },
+        {
+            "start": 405.3,
+            "end": 408.3,
+            "text": " So, first step in this entire function,"
+        },
+        {
+            "start": 408.3,
+            "end": 410.3,
+            "text": " we will also check that, here, there is no digit already,"
+        },
+        {
+            "start": 410.3,
+            "end": 414.3,
+            "text": " we already exist in our digit, so let us copy this Sudoku once,"
+        },
+        {
+            "start": 414.3,
+            "end": 416.3,
+            "text": " and let's paste it here."
+        },
+        {
+            "start": 416.3,
+            "end": 419.3,
+            "text": " So, basically, the first step in our function,"
+        },
+        {
+            "start": 419.3,
+            "end": 424.3,
+            "text": " we will have to check that, our board of row and column,"
+        },
+        {
+            "start": 424.3,
+            "end": 429.3,
+            "text": " if there is a valid digit, where there are non-valid digits,"
+        },
+        {
+            "start": 429.3,
+            "end": 433.3,
+            "text": " there is already a dot value, which exists."
+        },
+        {
+            "start": 433.3,
+            "end": 436.3,
+            "text": " If there is a dot, then there is no digit there."
+        },
+        {
+            "start": 436.3,
+            "end": 438.3,
+            "text": " So, if this is not equal to a dot value,"
+        },
+        {
+            "start": 438.3,
+            "end": 441.3,
+            "text": " in that case, we do not put our next call,"
+        },
+        {
+            "start": 441.3,
+            "end": 443.3,
+            "text": " for the next row and column,"
+        },
+        {
+            "start": 443.3,
+            "end": 448.3,
+            "text": " that is, if my board of row column is not equal to a dot,"
+        },
+        {
+            "start": 448.3,
+            "end": 451.3,
+            "text": " in that case, we will put Sudoku solver as a call,"
+        },
+        {
+            "start": 451.3,
+            "end": 456.3,
+            "text": " for our board, and for the next row and next column."
+        },
+        {
+            "start": 456.3,
+            "end": 459.3,
+            "text": " Now, what will be the next row and next column,"
+        },
+        {
+            "start": 459.3,
+            "end": 460.3,
+            "text": " let's figure it out."
+        },
+        {
+            "start": 460.3,
+            "end": 463.3,
+            "text": " Basically, if we already have a row, column,"
+        },
+        {
+            "start": 463.3,
+            "end": 465.3,
+            "text": " then generally, we are traveling the row,"
+        },
+        {
+            "start": 465.3,
+            "end": 467.3,
+            "text": " so the row will be the same for the next row,"
+        },
+        {
+            "start": 467.3,
+            "end": 470.3,
+            "text": " and the column will increase every time, by one."
+        },
+        {
+            "start": 470.3,
+            "end": 473.3,
+            "text": " So, basically, to figure out our next row,"
+        },
+        {
+            "start": 473.3,
+            "end": 477.3,
+            "text": " our next row will be equal to the row value,"
+        },
+        {
+            "start": 477.3,
+            "end": 481.3,
+            "text": " but the next column will be equal to column plus 1."
+        },
+        {
+            "start": 481.3,
+            "end": 484.3,
+            "text": " Now, here, we will have an exception,"
+        },
+        {
+            "start": 484.3,
+            "end": 487.3,
+            "text": " and if we already have reached 0,8,"
+        },
+        {
+            "start": 487.3,
+            "end": 491.3,
+            "text": " then in this case, our next row will be called row plus,"
+        },
+        {
+            "start": 491.3,
+            "end": 494.3,
+            "text": " and our column will start from here, which will be equal to 0."
+        },
+        {
+            "start": 495.3,
+            "end": 497.3,
+            "text": " So, for this calculation, we have to check that,"
+        },
+        {
+            "start": 497.3,
+            "end": 501.3,
+            "text": " that if we have a 9-nickle-car,"
+        },
+        {
+            "start": 501.3,
+            "end": 503.3,
+            "text": " which we don't exist in the column,"
+        },
+        {
+            "start": 503.3,
+            "end": 507.3,
+            "text": " then in this case, we will update our next row,"
+        },
+        {
+            "start": 507.3,
+            "end": 512.3,
+            "text": " to row plus 1, and we will reset the next column to 0."
+        },
+        {
+            "start": 512.3,
+            "end": 515.3,
+            "text": " So, this is our process for calculating the next row"
+        },
+        {
+            "start": 515.3,
+            "end": 518.3,
+            "text": " and next column for the next recursive call."
+        },
+        {
+            "start": 518.3,
+            "end": 520.3,
+            "text": " So, if we already have a value,"
+        },
+        {
+            "start": 520.3,
+            "end": 522.3,
+            "text": " then we don't have to solve anything,"
+        },
+        {
+            "start": 522.3,
+            "end": 524.3,
+            "text": " we have to call the next cell."
+        },
+        {
+            "start": 524.3,
+            "end": 526.3,
+            "text": " But, the value doesn't exist."
+        },
+        {
+            "start": 526.3,
+            "end": 528.3,
+            "text": " So, in that case, we will run a loop from 1 to 9,"
+        },
+        {
+            "start": 528.3,
+            "end": 529.3,
+            "text": " which will check,"
+        },
+        {
+            "start": 529.3,
+            "end": 532.3,
+            "text": " is it safe to place that number in the board?"
+        },
+        {
+            "start": 532.3,
+            "end": 534.3,
+            "text": " We will place that number on the board,"
+        },
+        {
+            "start": 534.3,
+            "end": 538.3,
+            "text": " and then we will call the next column for the next row."
+        },
+        {
+            "start": 538.3,
+            "end": 541.3,
+            "text": " So, basically, we will call the next row,"
+        },
+        {
+            "start": 541.3,
+            "end": 545.3,
+            "text": " next row, and next column for the next column."
+        },
+        {
+            "start": 545.3,
+            "end": 547.3,
+            "text": " So, we have to check that,"
+        },
+        {
+            "start": 547.3,
+            "end": 549.3,
+            "text": " the decision we have made here,"
+        },
+        {
+            "start": 549.3,
+            "end": 551.3,
+            "text": " is the right decision."
+        },
+        {
+            "start": 551.3,
+            "end": 553.3,
+            "text": " If this right decision is,"
+        },
+        {
+            "start": 553.3,
+            "end": 557.3,
+            "text": " then we will get some unique solution for all our values."
+        },
+        {
+            "start": 557.3,
+            "end": 559.3,
+            "text": " And, at the end, when we reach here,"
+        },
+        {
+            "start": 559.3,
+            "end": 562.3,
+            "text": " that is, when we reach our last row and last column,"
+        },
+        {
+            "start": 562.3,
+            "end": 565.3,
+            "text": " then from there, we can return a true value,"
+        },
+        {
+            "start": 565.3,
+            "end": 568.3,
+            "text": " to show that our speed is already solved."
+        },
+        {
+            "start": 568.3,
+            "end": 572.3,
+            "text": " So, basically, we can keep our function's return type,"
+        },
+        {
+            "start": 572.3,
+            "end": 574.3,
+            "text": " and whenever we hit the base case,"
+        },
+        {
+            "start": 574.3,
+            "end": 576.3,
+            "text": " when are we going to hit the base case?"
+        },
+        {
+            "start": 576.3,
+            "end": 578.3,
+            "text": " When we hit the base case,"
+        },
+        {
+            "start": 578.3,
+            "end": 581.3,
+            "text": " when our row value will be 9,"
+        },
+        {
+            "start": 581.3,
+            "end": 584.3,
+            "text": " that means, we have traveled the day and day,"
+        },
+        {
+            "start": 584.3,
+            "end": 586.3,
+            "text": " we have done 1, 2, and similarly,"
+        },
+        {
+            "start": 586.3,
+            "end": 588.3,
+            "text": " we have traveled 8 rows,"
+        },
+        {
+            "start": 588.3,
+            "end": 590.3,
+            "text": " and next time, the value of the row will be 9,"
+        },
+        {
+            "start": 590.3,
+            "end": 592.3,
+            "text": " that is, we have filled all the rows,"
+        },
+        {
+            "start": 592.3,
+            "end": 594.3,
+            "text": " and if we reach there,"
+        },
+        {
+            "start": 594.3,
+            "end": 596.3,
+            "text": " that is, our solution exists."
+        },
+        {
+            "start": 596.3,
+            "end": 599.3,
+            "text": " So, from here, we can return our true value."
+        },
+        {
+            "start": 599.3,
+            "end": 602.3,
+            "text": " So, whenever we placed a particular digit in a cell,"
+        },
+        {
+            "start": 602.3,
+            "end": 604.3,
+            "text": " and called the future call,"
+        },
+        {
+            "start": 604.3,
+            "end": 606.3,
+            "text": " and from there, the true value returns,"
+        },
+        {
+            "start": 606.3,
+            "end": 609.3,
+            "text": " that is, we need to do something else."
+        },
+        {
+            "start": 609.3,
+            "end": 612.3,
+            "text": " So, if we return our next call,"
+        },
+        {
+            "start": 612.3,
+            "end": 614.3,
+            "text": " then what we will do?"
+        },
+        {
+            "start": 614.3,
+            "end": 616.3,
+            "text": " We will return our true value from our level,"
+        },
+        {
+            "start": 616.3,
+            "end": 618.3,
+            "text": " that the speed has been solved."
+        },
+        {
+            "start": 618.3,
+            "end": 620.3,
+            "text": " But, if the speed is not solved,"
+        },
+        {
+            "start": 620.3,
+            "end": 622.3,
+            "text": " from here, we have this call,"
+        },
+        {
+            "start": 622.3,
+            "end": 624.3,
+            "text": " the future call, we have false returns."
+        },
+        {
+            "start": 624.3,
+            "end": 626.3,
+            "text": " What will happen to that example?"
+        },
+        {
+            "start": 626.3,
+            "end": 628.3,
+            "text": " For example, let's suppose,"
+        },
+        {
+            "start": 628.3,
+            "end": 630.3,
+            "text": " we have placed 5 here,"
+        },
+        {
+            "start": 630.3,
+            "end": 632.3,
+            "text": " we have placed 6 here,"
+        },
+        {
+            "start": 632.3,
+            "end": 634.3,
+            "text": " if we talk about this position,"
+        },
+        {
+            "start": 634.3,
+            "end": 636.3,
+            "text": " we have to place 7 here,"
+        },
+        {
+            "start": 636.3,
+            "end": 638.3,
+            "text": " 7 is the first safest number."
+        },
+        {
+            "start": 638.3,
+            "end": 640.3,
+            "text": " Next is, if we talk about the cell,"
+        },
+        {
+            "start": 640.3,
+            "end": 642.3,
+            "text": " then we can place 3 here,"
+        },
+        {
+            "start": 642.3,
+            "end": 644.3,
+            "text": " similarly, if we talk about this cell,"
+        },
+        {
+            "start": 644.3,
+            "end": 646.3,
+            "text": " then we can place 8 here,"
+        },
+        {
+            "start": 646.3,
+            "end": 648.3,
+            "text": " and we place 9 here."
+        },
+        {
+            "start": 648.3,
+            "end": 650.3,
+            "text": " So, in the same format,"
+        },
+        {
+            "start": 650.3,
+            "end": 652.3,
+            "text": " when we place numbers,"
+        },
+        {
+            "start": 652.3,
+            "end": 654.3,
+            "text": " then we will see some of the configurations."
+        },
+        {
+            "start": 654.3,
+            "end": 656.3,
+            "text": " But, after placing the numbers,"
+        },
+        {
+            "start": 656.3,
+            "end": 658.3,
+            "text": " this cell will come,"
+        },
+        {
+            "start": 658.3,
+            "end": 660.3,
+            "text": " which is, we will place 9 to no number"
+        },
+        {
+            "start": 660.3,
+            "end": 662.3,
+            "text": " from 1 to 9."
+        },
+        {
+            "start": 662.3,
+            "end": 664.3,
+            "text": " So, we have placed the number in the previous placements,"
+        },
+        {
+            "start": 664.3,
+            "end": 666.3,
+            "text": " in which we have placed the number in the wrong place."
+        },
+        {
+            "start": 666.3,
+            "end": 668.3,
+            "text": " If the cell is the example,"
+        },
+        {
+            "start": 668.3,
+            "end": 672.3,
+            "text": " then here, 1, 2, 3, 4, 5, 6, 7, 8, and 9,"
+        },
+        {
+            "start": 672.3,
+            "end": 674.3,
+            "text": " all the digits,"
+        },
+        {
+            "start": 674.3,
+            "end": 676.3,
+            "text": " which are violating all the conditions,"
+        },
+        {
+            "start": 676.3,
+            "end": 678.3,
+            "text": " because of which,"
+        },
+        {
+            "start": 678.3,
+            "end": 680.3,
+            "text": " no digit can be placed on this cell."
+        },
+        {
+            "start": 680.3,
+            "end": 682.3,
+            "text": " So, this is the step,"
+        },
+        {
+            "start": 682.3,
+            "end": 684.3,
+            "text": " where we have to go back and go back to the last cell,"
+        },
+        {
+            "start": 684.3,
+            "end": 686.3,
+            "text": " where we have placed 4 here."
+        },
+        {
+            "start": 686.3,
+            "end": 688.3,
+            "text": " Now, from the 4th place,"
+        },
+        {
+            "start": 688.3,
+            "end": 690.3,
+            "text": " we will check again,"
+        },
+        {
+            "start": 690.3,
+            "end": 692.3,
+            "text": " so that we can go back to the last cell."
+        },
+        {
+            "start": 692.3,
+            "end": 694.3,
+            "text": " So, basically, we will go back to the last cell."
+        },
+        {
+            "start": 694.3,
+            "end": 696.3,
+            "text": " So, the number we have placed,"
+        },
+        {
+            "start": 696.3,
+            "end": 698.3,
+            "text": " we will have to move the number from that position,"
+        },
+        {
+            "start": 698.3,
+            "end": 702.3,
+            "text": " because we want to place another number in that position."
+        },
+        {
+            "start": 702.3,
+            "end": 704.3,
+            "text": " So, when we come back to the last cell,"
+        },
+        {
+            "start": 704.3,
+            "end": 706.3,
+            "text": " which is the function called,"
+        },
+        {
+            "start": 706.3,
+            "end": 708.3,
+            "text": " the function called,"
+        },
+        {
+            "start": 708.3,
+            "end": 710.3,
+            "text": " whatever we write,"
+        },
+        {
+            "start": 710.3,
+            "end": 712.3,
+            "text": " it is our backtracking step."
+        },
+        {
+            "start": 712.3,
+            "end": 714.3,
+            "text": " So, after the function called,"
+        },
+        {
+            "start": 714.3,
+            "end": 716.3,
+            "text": " when we come back to the last cell,"
+        },
+        {
+            "start": 716.3,
+            "end": 718.3,
+            "text": " we have placed,"
+        },
+        {
+            "start": 718.3,
+            "end": 720.3,
+            "text": " we have to remove the same number,"
+        },
+        {
+            "start": 720.3,
+            "end": 722.3,
+            "text": " and then,"
+        },
+        {
+            "start": 722.3,
+            "end": 724.3,
+            "text": " we will reset the number from the second cell,"
+        },
+        {
+            "start": 724.3,
+            "end": 726.3,
+            "text": " to a dot,"
+        },
+        {
+            "start": 726.3,
+            "end": 728.3,
+            "text": " which means,"
+        },
+        {
+            "start": 728.3,
+            "end": 730.3,
+            "text": " we have removed our digit from there."
+        },
+        {
+            "start": 730.3,
+            "end": 732.3,
+            "text": " So, this is the logic for our recursive call,"
+        },
+        {
+            "start": 732.3,
+            "end": 734.3,
+            "text": " which is the step,"
+        },
+        {
+            "start": 734.3,
+            "end": 736.3,
+            "text": " which is our for loop,"
+        },
+        {
+            "start": 736.3,
+            "end": 740.3,
+            "text": " here, we are trying to place one digit here."
+        },
+        {
+            "start": 740.3,
+            "end": 742.3,
+            "text": " Here, we have not tried to do something,"
+        },
+        {
+            "start": 742.3,
+            "end": 744.3,
+            "text": " so this is the recursive logic to solve the problem."
+        },
+        {
+            "start": 744.3,
+            "end": 746.3,
+            "text": " Basically, what we are doing is,"
+        },
+        {
+            "start": 746.3,
+            "end": 748.3,
+            "text": " first of all, we are checking,"
+        },
+        {
+            "start": 748.3,
+            "end": 750.3,
+            "text": " that we have set the base,"
+        },
+        {
+            "start": 750.3,
+            "end": 752.3,
+            "text": " covered all the cells,"
+        },
+        {
+            "start": 752.3,
+            "end": 754.3,
+            "text": " if we cover,"
+        },
+        {
+            "start": 754.3,
+            "end": 756.3,
+            "text": " we will get the answer,"
+        },
+        {
+            "start": 756.3,
+            "end": 758.3,
+            "text": " so we have returned the true return."
+        },
+        {
+            "start": 758.3,
+            "end": 760.3,
+            "text": " Then, we are checking that our cell is already filled with a number,"
+        },
+        {
+            "start": 760.3,
+            "end": 762.3,
+            "text": " it is filled, so we have to place the next cell's call,"
+        },
+        {
+            "start": 762.3,
+            "end": 764.3,
+            "text": " so, we have placed the next cell's call,"
+        },
+        {
+            "start": 764.3,
+            "end": 766.3,
+            "text": " and we have returned the true return,"
+        },
+        {
+            "start": 766.3,
+            "end": 768.3,
+            "text": " we have to return the same value to the previous call."
+        },
+        {
+            "start": 768.3,
+            "end": 770.3,
+            "text": " If the cell is not already filled,"
+        },
+        {
+            "start": 770.3,
+            "end": 772.3,
+            "text": " then we have to select one to one,"
+        },
+        {
+            "start": 772.3,
+            "end": 774.3,
+            "text": " and try to fill it with a number of digits."
+        },
+        {
+            "start": 774.3,
+            "end": 776.3,
+            "text": " Before filling it, we are checking,"
+        },
+        {
+            "start": 776.3,
+            "end": 780.3,
+            "text": " is it safe to place that digit in that particular cell?"
+        },
+        {
+            "start": 780.3,
+            "end": 782.3,
+            "text": " If it is safe, that means,"
+        },
+        {
+            "start": 782.3,
+            "end": 784.3,
+            "text": " the true comes from here,"
+        },
+        {
+            "start": 784.3,
+            "end": 786.3,
+            "text": " then we are placing the digit on the cell,"
+        },
+        {
+            "start": 786.3,
+            "end": 788.3,
+            "text": " we are placing the next cell's call,"
+        },
+        {
+            "start": 788.3,
+            "end": 790.3,
+            "text": " if we return the next cell's true return,"
+        },
+        {
+            "start": 790.3,
+            "end": 792.3,
+            "text": " then we will return the true return,"
+        },
+        {
+            "start": 792.3,
+            "end": 794.3,
+            "text": " or else,"
+        },
+        {
+            "start": 794.3,
+            "end": 796.3,
+            "text": " we will remove the digit that we have placed,"
+        },
+        {
+            "start": 796.3,
+            "end": 798.3,
+            "text": " because definitely,"
+        },
+        {
+            "start": 798.3,
+            "end": 800.3,
+            "text": " the true return that we have not placed the digit in the same way,"
+        },
+        {
+            "start": 800.3,
+            "end": 802.3,
+            "text": " and lastly, if we do not get a digit,"
+        },
+        {
+            "start": 802.3,
+            "end": 804.3,
+            "text": " after which our answer is calculated,"
+        },
+        {
+            "start": 804.3,
+            "end": 808.3,
+            "text": " we will return the false value,"
+        },
+        {
+            "start": 808.3,
+            "end": 812.3,
+            "text": " that we were not able to find the answer with the current digit placement."
+        },
+        {
+            "start": 812.3,
+            "end": 814.3,
+            "text": " So, once we write this recursive logic,"
+        },
+        {
+            "start": 814.3,
+            "end": 816.3,
+            "text": " then we will check,"
+        },
+        {
+            "start": 816.3,
+            "end": 818.3,
+            "text": " how we can check the condition of this safe."
+        },
+        {
+            "start": 818.3,
+            "end": 820.3,
+            "text": " So, this is the function that we have to complete,"
+        },
+        {
+            "start": 820.3,
+            "end": 824.3,
+            "text": " which is given as the solution to the solution of the solution."
+        },
+        {
+            "start": 824.3,
+            "end": 826.3,
+            "text": " Now, we have written the solution in our pseudo code,"
+        },
+        {
+            "start": 826.3,
+            "end": 828.3,
+            "text": " and we have three parameters in it."
+        },
+        {
+            "start": 828.3,
+            "end": 830.3,
+            "text": " So, what we can do is, we can make a helper version,"
+        },
+        {
+            "start": 830.3,
+            "end": 832.3,
+            "text": " which will be the return type Boolean,"
+        },
+        {
+            "start": 832.3,
+            "end": 834.3,
+            "text": " let's call it helper,"
+        },
+        {
+            "start": 834.3,
+            "end": 836.3,
+            "text": " and we will pass the board within the helper,"
+        },
+        {
+            "start": 836.3,
+            "end": 838.3,
+            "text": " and we will pass the row and column in it."
+        },
+        {
+            "start": 838.3,
+            "end": 840.3,
+            "text": " We are going to pass the row and column,"
+        },
+        {
+            "start": 840.3,
+            "end": 842.3,
+            "text": " with the sols and docus,"
+        },
+        {
+            "start": 842.3,
+            "end": 844.3,
+            "text": " we will call the helper function with the board,"
+        },
+        {
+            "start": 844.3,
+            "end": 846.3,
+            "text": " and row 0 column 0."
+        },
+        {
+            "start": 846.3,
+            "end": 848.3,
+            "text": " And our assumption is,"
+        },
+        {
+            "start": 848.3,
+            "end": 850.3,
+            "text": " we will solve the entire board of the helper function."
+        },
+        {
+            "start": 850.3,
+            "end": 852.3,
+            "text": " So, we will check the whole board of the helper function,"
+        },
+        {
+            "start": 852.3,
+            "end": 854.3,
+            "text": " first of all, we will check the board of row,"
+        },
+        {
+            "start": 854.3,
+            "end": 856.3,
+            "text": " comma, column,"
+        },
+        {
+            "start": 856.3,
+            "end": 858.3,
+            "text": " and column, if there is already a digit,"
+        },
+        {
+            "start": 858.3,
+            "end": 860.3,
+            "text": " it exists."
+        },
+        {
+            "start": 860.3,
+            "end": 862.3,
+            "text": " This is not equal to a dot."
+        },
+        {
+            "start": 862.3,
+            "end": 864.3,
+            "text": " In that case, we will call the helper,"
+        },
+        {
+            "start": 864.3,
+            "end": 866.3,
+            "text": " for the next row and the next column."
+        },
+        {
+            "start": 866.3,
+            "end": 870.3,
+            "text": " Now, we have already discussed the logic of calculating the next column."
+        },
+        {
+            "start": 870.3,
+            "end": 874.3,
+            "text": " Every time, the next row will be the same row."
+        },
+        {
+            "start": 874.3,
+            "end": 876.3,
+            "text": " So, the integer next row,"
+        },
+        {
+            "start": 876.3,
+            "end": 880.3,
+            "text": " and the next column will be column plus 1."
+        },
+        {
+            "start": 880.3,
+            "end": 884.3,
+            "text": " But, we will also know that the value of the column,"
+        },
+        {
+            "start": 884.3,
+            "end": 886.3,
+            "text": " or the next column's value,"
+        },
+        {
+            "start": 886.3,
+            "end": 888.3,
+            "text": " if the 9 is equal to 9,"
+        },
+        {
+            "start": 888.3,
+            "end": 892.3,
+            "text": " in that case, the next row will be row plus 1."
+        },
+        {
+            "start": 892.3,
+            "end": 896.3,
+            "text": " And the next column will be equal to 0."
+        },
+        {
+            "start": 896.3,
+            "end": 898.3,
+            "text": " So, here, we will pass the board,"
+        },
+        {
+            "start": 898.3,
+            "end": 902.3,
+            "text": " with the next row and the next column."
+        },
+        {
+            "start": 902.3,
+            "end": 904.3,
+            "text": " And, whatever answer comes from the top,"
+        },
+        {
+            "start": 904.3,
+            "end": 906.3,
+            "text": " we will be able to reverse the same thing."
+        },
+        {
+            "start": 906.3,
+            "end": 908.3,
+            "text": " If it is not like this,"
+        },
+        {
+            "start": 908.3,
+            "end": 912.3,
+            "text": " we will try to place the correct digit in that particular cell."
+        },
+        {
+            "start": 912.3,
+            "end": 916.3,
+            "text": " We can run a loop for placing the correct digit in that particular cell."
+        },
+        {
+            "start": 916.3,
+            "end": 918.3,
+            "text": " From digit equals 1,"
+        },
+        {
+            "start": 918.3,
+            "end": 920.3,
+            "text": " digit is equal to 9,"
+        },
+        {
+            "start": 920.3,
+            "end": 922.3,
+            "text": " we will do the digit plus plus."
+        },
+        {
+            "start": 922.3,
+            "end": 924.3,
+            "text": " Every time, we will check,"
+        },
+        {
+            "start": 924.3,
+            "end": 926.3,
+            "text": " it is safe to place the digit on the board."
+        },
+        {
+            "start": 926.3,
+            "end": 928.3,
+            "text": " So, we will pass the board in row,"
+        },
+        {
+            "start": 928.3,
+            "end": 930.3,
+            "text": " we will pass the column, we will pass the digit."
+        },
+        {
+            "start": 930.3,
+            "end": 932.3,
+            "text": " So, we will assume that the function already exists,"
+        },
+        {
+            "start": 932.3,
+            "end": 934.3,
+            "text": " which will return the rule of false."
+        },
+        {
+            "start": 934.3,
+            "end": 936.3,
+            "text": " If we return the rule of false,"
+        },
+        {
+            "start": 936.3,
+            "end": 940.3,
+            "text": " we can place the digit on the board on row,"
+        },
+        {
+            "start": 940.3,
+            "end": 942.3,
+            "text": " we can place the digit here."
+        },
+        {
+            "start": 942.3,
+            "end": 944.3,
+            "text": " And then, we will place the call on the helper,"
+        },
+        {
+            "start": 944.3,
+            "end": 946.3,
+            "text": " for our board,"
+        },
+        {
+            "start": 946.3,
+            "end": 948.3,
+            "text": " row,"
+        },
+        {
+            "start": 948.3,
+            "end": 950.3,
+            "text": " row,"
+        },
+        {
+            "start": 950.3,
+            "end": 952.3,
+            "text": " we have to pass the next row,"
+        },
+        {
+            "start": 952.3,
+            "end": 954.3,
+            "text": " next column."
+        },
+        {
+            "start": 954.3,
+            "end": 958.3,
+            "text": " And, if the function returns from the top,"
+        },
+        {
+            "start": 958.3,
+            "end": 962.3,
+            "text": " then we are also going to return the rule of false."
+        },
+        {
+            "start": 962.3,
+            "end": 964.3,
+            "text": " But, if it is not like this,"
+        },
+        {
+            "start": 964.3,
+            "end": 968.3,
+            "text": " we will place the digit here again,"
+        },
+        {
+            "start": 968.3,
+            "end": 970.3,
+            "text": " which means, we have removed this value here."
+        },
+        {
+            "start": 970.3,
+            "end": 972.3,
+            "text": " And, if we do not get any answer,"
+        },
+        {
+            "start": 972.3,
+            "end": 974.3,
+            "text": " then we will return the false value in that case."
+        },
+        {
+            "start": 974.3,
+            "end": 976.3,
+            "text": " So, this is the recursive logic."
+        },
+        {
+            "start": 976.3,
+            "end": 978.3,
+            "text": " Now, the base case is saved here,"
+        },
+        {
+            "start": 978.3,
+            "end": 980.3,
+            "text": " when the base case will hit,"
+        },
+        {
+            "start": 980.3,
+            "end": 982.3,
+            "text": " when our row value will reach 9,"
+        },
+        {
+            "start": 982.3,
+            "end": 984.3,
+            "text": " it means,"
+        },
+        {
+            "start": 984.3,
+            "end": 986.3,
+            "text": " we have got our answer,"
+        },
+        {
+            "start": 986.3,
+            "end": 988.3,
+            "text": " and we will directly return the true value from here."
+        },
+        {
+            "start": 988.3,
+            "end": 990.3,
+            "text": " So, the base case is the only case,"
+        },
+        {
+            "start": 990.3,
+            "end": 992.3,
+            "text": " it is the only condition,"
+        },
+        {
+            "start": 992.3,
+            "end": 994.3,
+            "text": " where we will return the true value."
+        },
+        {
+            "start": 994.3,
+            "end": 996.3,
+            "text": " Now, the next and important part of the problem is,"
+        },
+        {
+            "start": 996.3,
+            "end": 998.3,
+            "text": " we have to check,"
+        },
+        {
+            "start": 998.3,
+            "end": 1000.3,
+            "text": " what is the role and column to place the digit."
+        },
+        {
+            "start": 1000.3,
+            "end": 1002.3,
+            "text": " Now, to place the digit,"
+        },
+        {
+            "start": 1002.3,
+            "end": 1004.3,
+            "text": " we have to check the three conditions."
+        },
+        {
+            "start": 1004.3,
+            "end": 1006.3,
+            "text": " Which three conditions?"
+        },
+        {
+            "start": 1006.3,
+            "end": 1008.3,
+            "text": " First of all, what is the horizontal,"
+        },
+        {
+            "start": 1008.3,
+            "end": 1010.3,
+            "text": " that digit already exists."
+        },
+        {
+            "start": 1010.3,
+            "end": 1012.3,
+            "text": " The meaning of checking the horizontal,"
+        },
+        {
+            "start": 1012.3,
+            "end": 1014.3,
+            "text": " let us suppose, we have to place the one here."
+        },
+        {
+            "start": 1014.3,
+            "end": 1016.3,
+            "text": " So, one place here can be,"
+        },
+        {
+            "start": 1016.3,
+            "end": 1020.3,
+            "text": " or it cannot be, we have to check the whole row."
+        },
+        {
+            "start": 1020.3,
+            "end": 1022.3,
+            "text": " So, the row is equal to 0,"
+        },
+        {
+            "start": 1022.3,
+            "end": 1024.3,
+            "text": " we have to place the eight till the end,"
+        },
+        {
+            "start": 1024.3,
+            "end": 1026.3,
+            "text": " or the one, the whole row,"
+        },
+        {
+            "start": 1026.3,
+            "end": 1028.3,
+            "text": " where we will exist,"
+        },
+        {
+            "start": 1028.3,
+            "end": 1030.3,
+            "text": " we will exist here."
+        },
+        {
+            "start": 1030.3,
+            "end": 1032.3,
+            "text": " Let us create a function called,"
+        },
+        {
+            "start": 1032.3,
+            "end": 1034.3,
+            "text": " Boolean is safe,"
+        },
+        {
+            "start": 1034.3,
+            "end": 1036.3,
+            "text": " which is, we will pass the row, column,"
+        },
+        {
+            "start": 1036.3,
+            "end": 1038.3,
+            "text": " and digit,"
+        },
+        {
+            "start": 1038.3,
+            "end": 1040.3,
+            "text": " in the integer digit."
+        },
+        {
+            "start": 1040.3,
+            "end": 1042.3,
+            "text": " First of all,"
+        },
+        {
+            "start": 1042.3,
+            "end": 1044.3,
+            "text": " we will check the horizontal."
+        },
+        {
+            "start": 1044.3,
+            "end": 1046.3,
+            "text": " If i equals,"
+        },
+        {
+            "start": 1046.3,
+            "end": 1048.3,
+            "text": " or j equals 0,"
+        },
+        {
+            "start": 1048.3,
+            "end": 1050.3,
+            "text": " j less than 9,"
+        },
+        {
+            "start": 1050.3,
+            "end": 1052.3,
+            "text": " j plus plus,"
+        },
+        {
+            "start": 1052.3,
+            "end": 1054.3,
+            "text": " if we also have our board of,"
+        },
+        {
+            "start": 1054.3,
+            "end": 1056.3,
+            "text": " row comma, j per,"
+        },
+        {
+            "start": 1056.3,
+            "end": 1058.3,
+            "text": " we get our digit,"
+        },
+        {
+            "start": 1058.3,
+            "end": 1060.3,
+            "text": " in that case, we are going to return,"
+        },
+        {
+            "start": 1060.3,
+            "end": 1062.3,
+            "text": " false value."
+        },
+        {
+            "start": 1062.3,
+            "end": 1064.3,
+            "text": " Similarly, we will check the vertical,"
+        },
+        {
+            "start": 1064.3,
+            "end": 1066.3,
+            "text": " for example,"
+        },
+        {
+            "start": 1066.3,
+            "end": 1068.3,
+            "text": " we want to check here,"
+        },
+        {
+            "start": 1068.3,
+            "end": 1070.3,
+            "text": " that we should place the six here."
+        },
+        {
+            "start": 1070.3,
+            "end": 1072.3,
+            "text": " Now, when we check the six,"
+        },
+        {
+            "start": 1072.3,
+            "end": 1074.3,
+            "text": " we will know, the six already exists here."
+        },
+        {
+            "start": 1074.3,
+            "end": 1076.3,
+            "text": " So, for the six,"
+        },
+        {
+            "start": 1076.3,
+            "end": 1078.3,
+            "text": " we have to check the whole column."
+        },
+        {
+            "start": 1078.3,
+            "end": 1080.3,
+            "text": " So, to check the column,"
+        },
+        {
+            "start": 1080.3,
+            "end": 1082.3,
+            "text": " we can start from row i equals 0,"
+        },
+        {
+            "start": 1082.3,
+            "end": 1084.3,
+            "text": " i less than 9,"
+        },
+        {
+            "start": 1084.3,
+            "end": 1086.3,
+            "text": " i plus plus."
+        },
+        {
+            "start": 1086.3,
+            "end": 1088.3,
+            "text": " If our board of,"
+        },
+        {
+            "start": 1088.3,
+            "end": 1090.3,
+            "text": " i comma, column per,"
+        },
+        {
+            "start": 1090.3,
+            "end": 1092.3,
+            "text": " our digit already exists,"
+        },
+        {
+            "start": 1092.3,
+            "end": 1094.3,
+            "text": " in that case, we will return,"
+        },
+        {
+            "start": 1094.3,
+            "end": 1096.3,
+            "text": " false value."
+        },
+        {
+            "start": 1096.3,
+            "end": 1098.3,
+            "text": " Another thing we can change,"
+        },
+        {
+            "start": 1098.3,
+            "end": 1100.3,
+            "text": " is the real digit,"
+        },
+        {
+            "start": 1100.3,
+            "end": 1102.3,
+            "text": " the real digit,"
+        },
+        {
+            "start": 1102.3,
+            "end": 1104.3,
+            "text": " when we create the digit,"
+        },
+        {
+            "start": 1104.3,
+            "end": 1106.3,
+            "text": " we can create it,"
+        },
+        {
+            "start": 1106.3,
+            "end": 1108.3,
+            "text": " and the third thing we want to check,"
+        },
+        {
+            "start": 1108.3,
+            "end": 1110.3,
+            "text": " that is to check the three cross three grid."
+        },
+        {
+            "start": 1110.3,
+            "end": 1112.3,
+            "text": " For example,"
+        },
+        {
+            "start": 1112.3,
+            "end": 1114.3,
+            "text": " if we want to check,"
+        },
+        {
+            "start": 1114.3,
+            "end": 1116.3,
+            "text": " we can place the nine here."
+        },
+        {
+            "start": 1116.3,
+            "end": 1118.3,
+            "text": " So, the nine horizontally"
+        },
+        {
+            "start": 1118.3,
+            "end": 1120.3,
+            "text": " does not exist, vertically does not exist."
+        },
+        {
+            "start": 1120.3,
+            "end": 1124.3,
+            "text": " But, the nine here exists in the three cross three grid."
+        },
+        {
+            "start": 1124.3,
+            "end": 1126.3,
+            "text": " Which means, the nine here can not be placed here."
+        },
+        {
+            "start": 1126.3,
+            "end": 1128.3,
+            "text": " Now, what will be the logic of checking the grid?"
+        },
+        {
+            "start": 1128.3,
+            "end": 1130.3,
+            "text": " Because this is going to be a very interesting logic."
+        },
+        {
+            "start": 1130.3,
+            "end": 1132.3,
+            "text": " Now, to check the grid,"
+        },
+        {
+            "start": 1132.3,
+            "end": 1136.3,
+            "text": " basically, we know that these are the nine grids"
+        },
+        {
+            "start": 1136.3,
+            "end": 1138.3,
+            "text": " that exist."
+        },
+        {
+            "start": 1138.3,
+            "end": 1140.3,
+            "text": " Each grid will have a starting row,"
+        },
+        {
+            "start": 1140.3,
+            "end": 1142.3,
+            "text": " and a starting column."
+        },
+        {
+            "start": 1142.3,
+            "end": 1144.3,
+            "text": " We will talk about this grid."
+        },
+        {
+            "start": 1144.3,
+            "end": 1146.3,
+            "text": " So, this is the starting row,"
+        },
+        {
+            "start": 1146.3,
+            "end": 1148.3,
+            "text": " and this is the starting column."
+        },
+        {
+            "start": 1148.3,
+            "end": 1150.3,
+            "text": " We will talk about this grid."
+        },
+        {
+            "start": 1150.3,
+            "end": 1152.3,
+            "text": " This is the starting cell."
+        },
+        {
+            "start": 1152.3,
+            "end": 1154.3,
+            "text": " This is where the starting row and starting column"
+        },
+        {
+            "start": 1154.3,
+            "end": 1156.3,
+            "text": " will be."
+        },
+        {
+            "start": 1156.3,
+            "end": 1158.3,
+            "text": " So, for any particular cell,"
+        },
+        {
+            "start": 1158.3,
+            "end": 1160.3,
+            "text": " what will be the starting column of the grid?"
+        },
+        {
+            "start": 1160.3,
+            "end": 1162.3,
+            "text": " If we take this value,"
+        },
+        {
+            "start": 1162.3,
+            "end": 1164.3,
+            "text": " we will know the grid."
+        },
+        {
+            "start": 1164.3,
+            "end": 1166.3,
+            "text": " Where does the grid go?"
+        },
+        {
+            "start": 1166.3,
+            "end": 1168.3,
+            "text": " For any particular grid,"
+        },
+        {
+            "start": 1168.3,
+            "end": 1172.3,
+            "text": " our number starting row will start from the starting row."
+        },
+        {
+            "start": 1172.3,
+            "end": 1176.3,
+            "text": " It will go up to 2-2-2 to the starting row."
+        },
+        {
+            "start": 1176.3,
+            "end": 1178.3,
+            "text": " Every time, we have to stop by 1-2-2-2"
+        },
+        {
+            "start": 1178.3,
+            "end": 1180.3,
+            "text": " For example, if it starts from here,"
+        },
+        {
+            "start": 1180.3,
+            "end": 1182.3,
+            "text": " it will go up to 1-2 to the column's terms."
+        },
+        {
+            "start": 1182.3,
+            "end": 1184.3,
+            "text": " It will also go up to 1-2 to the column's terms."
+        },
+        {
+            "start": 1184.3,
+            "end": 1188.3,
+            "text": " This is our last cell grid that we will have to check."
+        },
+        {
+            "start": 1188.3,
+            "end": 1190.3,
+            "text": " Similarly,"
+        },
+        {
+            "start": 1190.3,
+            "end": 1192.3,
+            "text": " if not, this will be 4"
+        },
+        {
+            "start": 1192.3,
+            "end": 1198.3,
+            "text": " And for j equal starting column, j less than equal to starting column plus 2, j plus plus."
+        },
+        {
+            "start": 1198.3,
+            "end": 1204.3,
+            "text": " He will reverse our grid and check every time that what is on our board, i, j,"
+        },
+        {
+            "start": 1204.3,
+            "end": 1206.3,
+            "text": " where our digit exists."
+        },
+        {
+            "start": 1206.3,
+            "end": 1209.3,
+            "text": " If it exists, then in this case we will return false value."
+        },
+        {
+            "start": 1209.3,
+            "end": 1215.3,
+            "text": " So this whole logic is most important in this way that we calculate our starting row and starting column value."
+        },
+        {
+            "start": 1215.3,
+            "end": 1220.3,
+            "text": " So for that, let's take an example of an arbitrary cell."
+        },
+        {
+            "start": 1220.3,
+            "end": 1223.3,
+            "text": " Let's suppose we have this cell which we have an example."
+        },
+        {
+            "start": 1223.3,
+            "end": 1230.3,
+            "text": " In this cell, our row value is 4 k equal and our column value is 4 k equal."
+        },
+        {
+            "start": 1230.3,
+            "end": 1237.3,
+            "text": " Now what we can say is that our grid is equal to 0,0. This grid is equal to 0,3."
+        },
+        {
+            "start": 1237.3,
+            "end": 1243.3,
+            "text": " This grid is equal to 0,6. This grid is equal to 3,0. This is equal to 6,0."
+        },
+        {
+            "start": 1243.3,
+            "end": 1248.3,
+            "text": " Similarly, this grid is equal to 3,3. This is equal to 3,6."
+        },
+        {
+            "start": 1248.3,
+            "end": 1254.3,
+            "text": " This grid is equal to 6,0. This is equal to 6,0. This is equal to 6,0."
+        },
+        {
+            "start": 1254.3,
+            "end": 1257.3,
+            "text": " So we will observe a common pattern."
+        },
+        {
+            "start": 1257.3,
+            "end": 1262.3,
+            "text": " Our grid's starting row or starting column are all three multiples."
+        },
+        {
+            "start": 1262.3,
+            "end": 1265.3,
+            "text": " Either they are zero or three multiples."
+        },
+        {
+            "start": 1265.3,
+            "end": 1269.3,
+            "text": " Can we say that if our row value is 2 to the range of 2,"
+        },
+        {
+            "start": 1269.3,
+            "end": 1273.3,
+            "text": " then the starting row of the grid will always be zero."
+        },
+        {
+            "start": 1273.3,
+            "end": 1280.3,
+            "text": " If that value is 5 to the range of 3, then the starting row of the grid will always be equal to 3."
+        },
+        {
+            "start": 1280.3,
+            "end": 1287.3,
+            "text": " If that value is 8 to the range of 6, then the starting row of the grid will always be equal to 6."
+        },
+        {
+            "start": 1287.3,
+            "end": 1292.3,
+            "text": " So whatever our row value is, we can take out our starting row of the grid."
+        },
+        {
+            "start": 1292.3,
+            "end": 1293.3,
+            "text": " How to take it out?"
+        },
+        {
+            "start": 1293.3,
+            "end": 1296.3,
+            "text": " Basically, this is the first set of starting rows."
+        },
+        {
+            "start": 1296.3,
+            "end": 1299.3,
+            "text": " This is the second set of starting rows. This is the third set of starting rows."
+        },
+        {
+            "start": 1300.3,
+            "end": 1305.3,
+            "text": " If we divide our row with 3, then we have a particular value."
+        },
+        {
+            "start": 1305.3,
+            "end": 1312.3,
+            "text": " If we have 2 to the range of 2, then we have 3 to the range of 5, then we have to divide it with 6 to the range of 8."
+        },
+        {
+            "start": 1312.3,
+            "end": 1314.3,
+            "text": " And this is the value we need."
+        },
+        {
+            "start": 1314.3,
+            "end": 1320.3,
+            "text": " And then we multiply these values with 3 to get the correct starting row of the grid."
+        },
+        {
+            "start": 1320.3,
+            "end": 1326.3,
+            "text": " So for the starting row of the grid, that will be equal to row divided by 3 multiplied by 3."
+        },
+        {
+            "start": 1327.3,
+            "end": 1339.3,
+            "text": " For example, if our row is 4, it means that if we calculate the starting row or starting column, then that will be equal to 4 divided by 3 multiplied by 3 to get the correct starting row of the grid."
+        },
+        {
+            "start": 1339.3,
+            "end": 1341.3,
+            "text": " We have 4 to get the correct starting row of the grid."
+        },
+        {
+            "start": 1341.3,
+            "end": 1344.3,
+            "text": " The values of the grid will be equal to 1, 2, 3."
+        },
+        {
+            "start": 1344.3,
+            "end": 1347.3,
+            "text": " Which row will we start with?"
+        },
+        {
+            "start": 1347.3,
+            "end": 1349.3,
+            "text": " This will be the starting row of the grid."
+        },
+        {
+            "start": 1349.3,
+            "end": 1353.3,
+            "text": " In a similar manner, we can calculate the starting column."
+        },
+        {
+            "start": 1353.3,
+            "end": 1354.3,
+            "text": " starting column"
+        },
+        {
+            "start": 1354.3,
+            "end": 1355.3,
+            "text": " will be"
+        },
+        {
+            "start": 1355.3,
+            "end": 1356.3,
+            "text": " column divided by"
+        },
+        {
+            "start": 1356.3,
+            "end": 1357.3,
+            "text": " 3 multiplied by"
+        },
+        {
+            "start": 1357.3,
+            "end": 1358.3,
+            "text": " 3k equal."
+        },
+        {
+            "start": 1358.3,
+            "end": 1359.3,
+            "text": " meaning, here, c"
+        },
+        {
+            "start": 1359.3,
+            "end": 1360.3,
+            "text": " value 4 is"
+        },
+        {
+            "start": 1360.3,
+            "end": 1361.3,
+            "text": " so, our starting column"
+        },
+        {
+            "start": 1361.3,
+            "end": 1362.3,
+            "text": " will be"
+        },
+        {
+            "start": 1362.3,
+            "end": 1363.3,
+            "text": " 3k equal."
+        },
+        {
+            "start": 1363.3,
+            "end": 1364.3,
+            "text": " So, for this particular"
+        },
+        {
+            "start": 1364.3,
+            "end": 1365.3,
+            "text": " cell, our"
+        },
+        {
+            "start": 1365.3,
+            "end": 1366.3,
+            "text": " grid will be"
+        },
+        {
+            "start": 1366.3,
+            "end": 1367.3,
+            "text": " where starting"
+        },
+        {
+            "start": 1367.3,
+            "end": 1368.3,
+            "text": " row and starting"
+        },
+        {
+            "start": 1368.3,
+            "end": 1369.3,
+            "text": " column 3,3"
+        },
+        {
+            "start": 1369.3,
+            "end": 1370.3,
+            "text": " starts."
+        },
+        {
+            "start": 1370.3,
+            "end": 1371.3,
+            "text": " So, in this way,"
+        },
+        {
+            "start": 1371.3,
+            "end": 1372.3,
+            "text": " we will calculate"
+        },
+        {
+            "start": 1372.3,
+            "end": 1373.3,
+            "text": " starting row starting"
+        },
+        {
+            "start": 1373.3,
+            "end": 1374.3,
+            "text": " column using"
+        },
+        {
+            "start": 1374.3,
+            "end": 1375.3,
+            "text": " this formula."
+        },
+        {
+            "start": 1375.3,
+            "end": 1376.3,
+            "text": " Another example"
+        },
+        {
+            "start": 1376.3,
+            "end": 1377.3,
+            "text": " we can take for this"
+        },
+        {
+            "start": 1377.3,
+            "end": 1378.3,
+            "text": " example, we have"
+        },
+        {
+            "start": 1378.3,
+            "end": 1379.3,
+            "text": " picked this particular"
+        },
+        {
+            "start": 1379.3,
+            "end": 1380.3,
+            "text": " cell, where"
+        },
+        {
+            "start": 1380.3,
+            "end": 1381.3,
+            "text": " the value"
+        },
+        {
+            "start": 1381.3,
+            "end": 1382.3,
+            "text": " and the value"
+        },
+        {
+            "start": 1382.3,
+            "end": 1383.3,
+            "text": " values are"
+        },
+        {
+            "start": 1383.3,
+            "end": 1384.3,
+            "text": " column is"
+        },
+        {
+            "start": 1384.3,
+            "end": 1385.3,
+            "text": " 8k equal"
+        },
+        {
+            "start": 1385.3,
+            "end": 1386.3,
+            "text": " and row is"
+        },
+        {
+            "start": 1386.3,
+            "end": 1387.3,
+            "text": " 5k equal."
+        },
+        {
+            "start": 1387.3,
+            "end": 1388.3,
+            "text": " Now, the starting"
+        },
+        {
+            "start": 1388.3,
+            "end": 1389.3,
+            "text": " row value will be"
+        },
+        {
+            "start": 1389.3,
+            "end": 1391.3,
+            "text": " equal to this formula, which"
+        },
+        {
+            "start": 1391.3,
+            "end": 1392.3,
+            "text": " is equal to 5 divided by"
+        },
+        {
+            "start": 1392.3,
+            "end": 1393.3,
+            "text": " 3 multiplied by"
+        },
+        {
+            "start": 1393.3,
+            "end": 1394.3,
+            "text": " 3."
+        },
+        {
+            "start": 1394.3,
+            "end": 1395.3,
+            "text": " So, this value"
+        },
+        {
+            "start": 1395.3,
+            "end": 1396.3,
+            "text": " will be"
+        },
+        {
+            "start": 1396.3,
+            "end": 1397.3,
+            "text": " 1 into"
+        },
+        {
+            "start": 1397.3,
+            "end": 1398.3,
+            "text": " 3k equal, which"
+        },
+        {
+            "start": 1398.3,
+            "end": 1399.3,
+            "text": " is equal to 3."
+        },
+        {
+            "start": 1399.3,
+            "end": 1400.3,
+            "text": " Starting column"
+        },
+        {
+            "start": 1400.3,
+            "end": 1401.3,
+            "text": " will be"
+        },
+        {
+            "start": 1401.3,
+            "end": 1402.3,
+            "text": " equal to"
+        },
+        {
+            "start": 1402.3,
+            "end": 1403.3,
+            "text": " 8 divided by"
+        },
+        {
+            "start": 1403.3,
+            "end": 1404.3,
+            "text": " 3 multiplied by"
+        },
+        {
+            "start": 1404.3,
+            "end": 1405.3,
+            "text": " 3. This value will be"
+        },
+        {
+            "start": 1405.3,
+            "end": 1407.3,
+            "text": " 2 into 3,6k equal."
+        },
+        {
+            "start": 1407.3,
+            "end": 1408.3,
+            "text": " So, 3,6 is"
+        },
+        {
+            "start": 1408.3,
+            "end": 1410.3,
+            "text": " our grid's starting point."
+        },
+        {
+            "start": 1410.3,
+            "end": 1412.3,
+            "text": " 3,6 is this"
+        },
+        {
+            "start": 1412.3,
+            "end": 1413.3,
+            "text": " particular cell, where"
+        },
+        {
+            "start": 1413.3,
+            "end": 1415.3,
+            "text": " we will find out that"
+        },
+        {
+            "start": 1415.3,
+            "end": 1416.3,
+            "text": " this cell is in"
+        },
+        {
+            "start": 1416.3,
+            "end": 1417.3,
+            "text": " this particular grid, which"
+        },
+        {
+            "start": 1417.3,
+            "end": 1418.3,
+            "text": " exists in this particular grid."
+        },
+        {
+            "start": 1418.3,
+            "end": 1419.3,
+            "text": " So, we will"
+        },
+        {
+            "start": 1419.3,
+            "end": 1420.3,
+            "text": " take the starting row"
+        },
+        {
+            "start": 1420.3,
+            "end": 1421.3,
+            "text": " and starting column"
+        },
+        {
+            "start": 1421.3,
+            "end": 1422.3,
+            "text": " and then"
+        },
+        {
+            "start": 1422.3,
+            "end": 1423.3,
+            "text": " check the"
+        },
+        {
+            "start": 1423.3,
+            "end": 1424.3,
+            "text": " using these loops,"
+        },
+        {
+            "start": 1424.3,
+            "end": 1425.3,
+            "text": " which is in the grid,"
+        },
+        {
+            "start": 1425.3,
+            "end": 1426.3,
+            "text": " which is in our"
+        },
+        {
+            "start": 1426.3,
+            "end": 1427.3,
+            "text": " digit, which is"
+        },
+        {
+            "start": 1427.3,
+            "end": 1428.3,
+            "text": " in the grid."
+        },
+        {
+            "start": 1428.3,
+            "end": 1429.3,
+            "text": " So, once we check"
+        },
+        {
+            "start": 1429.3,
+            "end": 1430.3,
+            "text": " the grid,"
+        },
+        {
+            "start": 1430.3,
+            "end": 1431.3,
+            "text": " first, we will"
+        },
+        {
+            "start": 1431.3,
+            "end": 1433.3,
+            "text": " take the starting row,"
+        },
+        {
+            "start": 1433.3,
+            "end": 1434.3,
+            "text": " which will be equal"
+        },
+        {
+            "start": 1434.3,
+            "end": 1435.3,
+            "text": " to row divided by"
+        },
+        {
+            "start": 1435.3,
+            "end": 1436.3,
+            "text": " 3 and"
+        },
+        {
+            "start": 1436.3,
+            "end": 1439.3,
+            "text": " multiplied by 3."
+        },
+        {
+            "start": 1439.3,
+            "end": 1441.3,
+            "text": " Similarly, starting"
+        },
+        {
+            "start": 1441.3,
+            "end": 1442.3,
+            "text": " column will be"
+        },
+        {
+            "start": 1442.3,
+            "end": 1443.3,
+            "text": " for us,"
+        },
+        {
+            "start": 1443.3,
+            "end": 1444.3,
+            "text": " column divided by 3"
+        },
+        {
+            "start": 1444.3,
+            "end": 1445.3,
+            "text": " and"
+        },
+        {
+            "start": 1445.3,
+            "end": 1446.3,
+            "text": " multiplied by 3."
+        },
+        {
+            "start": 1446.3,
+            "end": 1447.3,
+            "text": " So, we will check"
+        },
+        {
+            "start": 1447.3,
+            "end": 1448.3,
+            "text": " the grid's"
+        },
+        {
+            "start": 1448.3,
+            "end": 1449.3,
+            "text": " for integer,"
+        },
+        {
+            "start": 1449.3,
+            "end": 1450.3,
+            "text": " i equals"
+        },
+        {
+            "start": 1450.3,
+            "end": 1451.3,
+            "text": " starting row,"
+        },
+        {
+            "start": 1451.3,
+            "end": 1452.3,
+            "text": " i less than"
+        },
+        {
+            "start": 1452.3,
+            "end": 1453.3,
+            "text": " equal to"
+        },
+        {
+            "start": 1453.3,
+            "end": 1454.3,
+            "text": " starting row"
+        },
+        {
+            "start": 1454.3,
+            "end": 1455.3,
+            "text": " plus 2,"
+        },
+        {
+            "start": 1455.3,
+            "end": 1456.3,
+            "text": " i will"
+        },
+        {
+            "start": 1456.3,
+            "end": 1457.3,
+            "text": " do all the plus"
+        },
+        {
+            "start": 1457.3,
+            "end": 1458.3,
+            "text": " plus,"
+        },
+        {
+            "start": 1458.3,
+            "end": 1459.3,
+            "text": " similarly,"
+        },
+        {
+            "start": 1459.3,
+            "end": 1460.3,
+            "text": " j equals starting"
+        },
+        {
+            "start": 1460.3,
+            "end": 1461.3,
+            "text": " column,"
+        },
+        {
+            "start": 1461.3,
+            "end": 1462.3,
+            "text": " j less than"
+        },
+        {
+            "start": 1462.3,
+            "end": 1463.3,
+            "text": " equal to starting"
+        },
+        {
+            "start": 1463.3,
+            "end": 1464.3,
+            "text": " column plus 2,"
+        },
+        {
+            "start": 1464.3,
+            "end": 1465.3,
+            "text": " and"
+        },
+        {
+            "start": 1465.3,
+            "end": 1466.3,
+            "text": " j will do all the plus plus,"
+        },
+        {
+            "start": 1466.3,
+            "end": 1467.3,
+            "text": " if"
+        },
+        {
+            "start": 1468.3,
+            "end": 1469.3,
+            "text": " we have"
+        },
+        {
+            "start": 1469.3,
+            "end": 1470.3,
+            "text": " the board"
+        },
+        {
+            "start": 1470.3,
+            "end": 1471.3,
+            "text": " in the i, j,"
+        },
+        {
+            "start": 1471.3,
+            "end": 1473.3,
+            "text": " we find the"
+        },
+        {
+            "start": 1473.3,
+            "end": 1474.3,
+            "text": " digit,"
+        },
+        {
+            "start": 1474.3,
+            "end": 1475.3,
+            "text": " in this case,"
+        },
+        {
+            "start": 1475.3,
+            "end": 1476.3,
+            "text": " we are going to"
+        },
+        {
+            "start": 1476.3,
+            "end": 1478.3,
+            "text": " return a false value."
+        },
+        {
+            "start": 1478.3,
+            "end": 1479.3,
+            "text": " Similarly,"
+        },
+        {
+            "start": 1479.3,
+            "end": 1480.3,
+            "text": " we will find a big loop"
+        },
+        {
+            "start": 1480.3,
+            "end": 1481.3,
+            "text": " in the nested loop,"
+        },
+        {
+            "start": 1481.3,
+            "end": 1482.3,
+            "text": " because we always"
+        },
+        {
+            "start": 1482.3,
+            "end": 1483.3,
+            "text": " travel"
+        },
+        {
+            "start": 1483.3,
+            "end": 1485.3,
+            "text": " on a small 3x3 grid"
+        },
+        {
+            "start": 1485.3,
+            "end": 1486.3,
+            "text": " so, this is"
+        },
+        {
+            "start": 1486.3,
+            "end": 1487.3,
+            "text": " the big"
+        },
+        {
+            "start": 1487.3,
+            "end": 1488.3,
+            "text": " of 9 times"
+        },
+        {
+            "start": 1488.3,
+            "end": 1489.3,
+            "text": " complexity, which is"
+        },
+        {
+            "start": 1489.3,
+            "end": 1490.3,
+            "text": " constant time complexity."
+        },
+        {
+            "start": 1490.3,
+            "end": 1491.3,
+            "text": " If we"
+        },
+        {
+            "start": 1491.3,
+            "end": 1492.3,
+            "text": " don't have a false"
+        },
+        {
+            "start": 1492.3,
+            "end": 1493.3,
+            "text": " return in this function,"
+        },
+        {
+            "start": 1493.3,
+            "end": 1494.3,
+            "text": " then"
+        },
+        {
+            "start": 1494.3,
+            "end": 1496.3,
+            "text": " we are going to return a"
+        },
+        {
+            "start": 1496.3,
+            "end": 1497.3,
+            "text": " true value."
+        },
+        {
+            "start": 1497.3,
+            "end": 1498.3,
+            "text": " So, this is the"
+        },
+        {
+            "start": 1498.3,
+            "end": 1499.3,
+            "text": " entire function,"
+        },
+        {
+            "start": 1499.3,
+            "end": 1500.3,
+            "text": " to check if it's"
+        },
+        {
+            "start": 1500.3,
+            "end": 1501.3,
+            "text": " safe to place a"
+        },
+        {
+            "start": 1501.3,
+            "end": 1502.3,
+            "text": " particular"
+        },
+        {
+            "start": 1502.3,
+            "end": 1503.3,
+            "text": " digit in a"
+        },
+        {
+            "start": 1503.3,
+            "end": 1504.3,
+            "text": " particular cell."
+        },
+        {
+            "start": 1504.3,
+            "end": 1505.3,
+            "text": " And this is our"
+        },
+        {
+            "start": 1505.3,
+            "end": 1506.3,
+            "text": " recursive function."
+        },
+        {
+            "start": 1506.3,
+            "end": 1507.3,
+            "text": " From the main function,"
+        },
+        {
+            "start": 1507.3,
+            "end": 1508.3,
+            "text": " we are going to"
+        },
+        {
+            "start": 1508.3,
+            "end": 1509.3,
+            "text": " call our"
+        },
+        {
+            "start": 1509.3,
+            "end": 1510.3,
+            "text": " recursive helper"
+        },
+        {
+            "start": 1510.3,
+            "end": 1511.3,
+            "text": " function,"
+        },
+        {
+            "start": 1511.3,
+            "end": 1512.3,
+            "text": " which we will"
+        },
+        {
+            "start": 1512.3,
+            "end": 1513.3,
+            "text": " solve for our board."
+        },
+        {
+            "start": 1513.3,
+            "end": 1514.3,
+            "text": " Before we"
+        },
+        {
+            "start": 1514.3,
+            "end": 1515.3,
+            "text": " run the code,"
+        },
+        {
+            "start": 1515.3,
+            "end": 1516.3,
+            "text": " we are going to make"
+        },
+        {
+            "start": 1516.3,
+            "end": 1517.3,
+            "text": " one more change."
+        },
+        {
+            "start": 1517.3,
+            "end": 1518.3,
+            "text": " Here,"
+        },
+        {
+            "start": 1518.3,
+            "end": 1519.3,
+            "text": " we have defined"
+        },
+        {
+            "start": 1519.3,
+            "end": 1520.3,
+            "text": " the"
+        },
+        {
+            "start": 1520.3,
+            "end": 1521.3,
+            "text": " character"
+        },
+        {
+            "start": 1521.3,
+            "end": 1522.3,
+            "text": " with the"
+        },
+        {
+            "start": 1522.3,
+            "end": 1523.3,
+            "text": " 1,"
+        },
+        {
+            "start": 1523.3,
+            "end": 1524.3,
+            "text": " and the character"
+        },
+        {
+            "start": 1524.3,
+            "end": 1525.3,
+            "text": " with the"
+        },
+        {
+            "start": 1525.3,
+            "end": 1526.3,
+            "text": " 2,"
+        },
+        {
+            "start": 1526.3,
+            "end": 1527.3,
+            "text": " we are going to"
+        },
+        {
+            "start": 1527.3,
+            "end": 1528.3,
+            "text": " run the code."
+        },
+        {
+            "start": 1528.3,
+            "end": 1529.3,
+            "text": " And"
+        },
+        {
+            "start": 1529.3,
+            "end": 1531.3,
+            "text": " submit it."
+        },
+        {
+            "start": 1531.3,
+            "end": 1534.3,
+            "text": " So, in this way,"
+        },
+        {
+            "start": 1534.3,
+            "end": 1535.3,
+            "text": " we solve the"
+        },
+        {
+            "start": 1535.3,
+            "end": 1536.3,
+            "text": " pseudo-co-solver"
+        },
+        {
+            "start": 1536.3,
+            "end": 1537.3,
+            "text": " problem."
+        },
+        {
+            "start": 1537.3,
+            "end": 1538.3,
+            "text": " Now, if we talk"
+        },
+        {
+            "start": 1538.3,
+            "end": 1539.3,
+            "text": " about"
+        },
+        {
+            "start": 1539.3,
+            "end": 1540.3,
+            "text": " time complexity,"
+        },
+        {
+            "start": 1540.3,
+            "end": 1541.3,
+            "text": " then,"
+        },
+        {
+            "start": 1541.3,
+            "end": 1542.3,
+            "text": " it is"
+        },
+        {
+            "start": 1542.3,
+            "end": 1543.3,
+            "text": " really"
+        },
+        {
+            "start": 1543.3,
+            "end": 1544.3,
+            "text": " complex to"
+        },
+        {
+            "start": 1544.3,
+            "end": 1545.3,
+            "text": " calculate the time"
+        },
+        {
+            "start": 1545.3,
+            "end": 1546.3,
+            "text": " complexity of this"
+        },
+        {
+            "start": 1546.3,
+            "end": 1547.3,
+            "text": " particular question,"
+        },
+        {
+            "start": 1547.3,
+            "end": 1548.3,
+            "text": " because this is"
+        },
+        {
+            "start": 1548.3,
+            "end": 1549.3,
+            "text": " a fixed"
+        },
+        {
+            "start": 1549.3,
+            "end": 1550.3,
+            "text": " time complexity."
+        },
+        {
+            "start": 1550.3,
+            "end": 1551.3,
+            "text": " But, logically,"
+        },
+        {
+            "start": 1551.3,
+            "end": 1552.3,
+            "text": " if we think"
+        },
+        {
+            "start": 1552.3,
+            "end": 1553.3,
+            "text": " that we have"
+        },
+        {
+            "start": 1553.3,
+            "end": 1554.3,
+            "text": " a"
+        },
+        {
+            "start": 1554.3,
+            "end": 1556.3,
+            "text": " n-your-paragraph it"
+        },
+        {
+            "start": 1556.3,
+            "end": 1557.3,
+            "text": " in the"
+        },
+        {
+            "start": 1557.3,
+            "end": 1566.3,
+            "text": " Ok isn't-"
+        },
+        {
+            "start": 1566.3,
+            "end": 1567.3,
+            "text": " Ok isn't-"
+        },
+        {
+            "start": 1567.3,
+            "end": 1568.3,
+            "text": " Ok isn't-"
+        },
+        {
+            "start": 1568.3,
+            "end": 1571.3,
+            "text": " OK."
+        },
+        {
+            "start": 1571.3,
+            "end": 1572.3,
+            "text": " Now,"
+        },
+        {
+            "start": 1572.3,
+            "end": 1574.3,
+            "text": " we are looking"
+        },
+        {
+            "start": 1574.3,
+            "end": 1575.08,
+            "text": " for a"
+        },
+        {
+            "start": 1575.08,
+            "end": 1576.08,
+            "text": " long term soak into it."
+        },
+        {
+            "start": 1576.08,
+            "end": 1577.6,
+            "text": " In this"
+        },
+        {
+            "start": 1577.6,
+            "end": 1578.3,
+            "text": " options,"
+        },
+        {
+            "start": 1578.3,
+            "end": 1582.3,
+            "text": ", the"
+        },
+        {
+            "start": 1582.3,
+            "end": 1583.3,
+            "text": " web and we are going to"
+        },
+        {
+            "start": 1583.3,
+            "end": 1589.3,
+            "text": " 9-Departur, X-Choices & this is the time complexity that it's going to take to try out all the combinations."
+        },
+        {
+            "start": 1589.3,
+            "end": 1592.3,
+            "text": " So I hope that we have successfully completed today's lecture."
+        },
+        {
+            "start": 1592.3,
+            "end": 1595.3,
+            "text": " This is the last question that we did which was in Queens."
+        },
+        {
+            "start": 1595.3,
+            "end": 1597.3,
+            "text": " Both of them are related and similar questions."
+        },
+        {
+            "start": 1597.3,
+            "end": 1600.3,
+            "text": " Which is important to understand the recursion of the point of view."
+        },
+        {
+            "start": 1600.3,
+            "end": 1603.3,
+            "text": " If you have successfully completed the lecture you can mark your attendance down in the comments."
+        },
+        {
+            "start": 1603.3,
+            "end": 1607.3,
+            "text": " With that you can also let me know your favorite part of today's lecture."
+        },
+        {
+            "start": 1607.3,
+            "end": 1609.3,
+            "text": " Something new that you got to learn from today."
+        },
+        {
+            "start": 1609.3,
+            "end": 1613.3,
+            "text": " Also share your progress with me on the video which will be in the description box."
+        },
+        {
+            "start": 1613.3,
+            "end": 1617.3,
+            "text": " In the next lecture we will learn and keep exploring."
+        }
+    ]
+}

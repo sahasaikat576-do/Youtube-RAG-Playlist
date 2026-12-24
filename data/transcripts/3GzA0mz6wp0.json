@@ -1,0 +1,3533 @@
+{
+    "video_id": "3GzA0mz6wp0",
+    "title": "DP 2. Climbing Stairs | 1D Dynamic Programming",
+    "language": "hi",
+    "text": " Hi, everyone and welcome to the complete DSS series and today we are going to cover a classical DP problem which is called climbing stairs. Now if we want to solve any question about DSS or DP then we will get the help of those players also there is a link for a company-wise DSS sheet in the description box. So let's start with the problem. The problem is called climbing stairs and this is also a problem 70 on lead code. So in the question of the question we are given end stairs. End stairs case, we have some stairs given and we are standing on the ground level. And what we have to do is we have to reach the top of end stairs from ground like here we have two stairs so here the value of end is equal to 2. And we have to count the number of distinct ways or they can say different ways that we can reach the end level from ground level to ground level. But there is a twist in the question of the question and we can get 2 choices in every step. When we are climbing the stairs or we can climb one step at a time or we can climb 2 steps at a time. So we will climb one step at a time or we can jump directly to the next step. So in these two ways we can climb stairs. Now this problem is a direct variation of 1D DP Fibonacci which we covered in the last lecture in detail. And for this problem we will discuss our memorization solution, tabulation solution and even memory optimization will be discussed in detail. So first let's take some examples and let's build an intuition on how to solve this problem. So first of all we can start with a small problem which will be the value of the end. That means the number of stairs will be the easiest question to solve. So let's start with n is equal to 1. n is equal to 1 for us if we only have 1 stair then we will see some of the problems in this way. And we are standing on the ground level. Now how much we have to reach the top of the ground level? The top of the ground level is the only way to reach the top. The only way is to get the plus 1 step which means the number of ways is going to be equal to 1. Similarly if we look at n is equal to 2 this is for n is equal to 1, this is for n is equal to 2. For n is equal to 2 we have the stairs which will be in some way. So if we want to reach the top level then we have one way that we have to get the plus 1 step then another time plus 1 step so this is one way. We want to go directly to plus 2 too. That is directly we can jump from the ground level to plus 2. So how many ways to reach the top? 2 ways. So the number of ways for n is equal to 2 is equal to 2. Which ways are we? The ways are that we have to go from the 2nd to the 1st or directly jump from the 2nd. Let us also explore for n is equal to 3. Let us resize this and n is equal to 3 for us the stairs will be there going to look something like this. We are here on the ground level. Now from the ground we have to reach the top of the ground. Or we can go from this way to 1, 1, 1. So one way will be there. Plus 1 step at each point. Or we have a way that we go first and then we go to plus 2. So one way will be 1 and 2. And then another way. Distinct ways means that we can go to plus 2 and then we can climb one step. So we have another way that we climb 2. Then we climb 1. So these three distinct ways to climb n is equal to 3 stairs. So we have here where our number of ways will be. 3k equal. Now in the question of how we can apply dynamic programming we can try to understand it. Basically, if we look at the problem of stairs let's analyze for n is equal to 4. For n is equal to 4 we will clearly understand how we will reach our answer. If we are at n is equal to 4 let's suppose we have one step here. We have reached plus 1 and we have reached here. Now as we come here can I say that my left is problem. That is actually n is equal to 3. For n is equal to 4 we have taken one. Now I have to solve the problem. I have to solve the problem that if we are standing on this level then we have to climb three floors. So for example we take one step then our left is problem. That is for n is equal to 3. And for the second case if we are standing on ground level and we take a choice then we have to climb to plus 2 level. That means we have reached plus 2 if we have reached here and we have reached here. So after that we have so many steps we have to climb two steps to climb. So what can we say? As we climb two steps together we take two choices. So what is our left is problem. We have left the problem. We have to climb two steps. And if you see some pattern here you will notice that this 3 is basically n minus 1. This 2 is basically n minus 2. Which means as we take one step in our steps we take our left and right and we take so many steps in our left and we take n minus 1 step because we have already taken one step. As we take two steps our left and right and we take n minus 2. Because we have taken two steps in our left. So if we want to solve this problem we can represent it in some way that if we have no problem which we have to climb to n steps then if we have taken a choice we will go one step. So what will our left is problem n minus 1. If we have taken two choices then what will our left is problem n minus 2. So here we have climbed two steps. Now we have climbed two more steps to climb two more steps. Now how will we take the total number of ways? To take the total number of ways let's suppose we are standing on the ground level and we have taken the plus 1's choice. We have taken the plus 1's choice and we have come here. Now when we have taken the plus 1's choice then we have taken the plus 1's choice. We have to climb three steps. Now we have to climb three steps. The three steps we have to climb we are climbing from the first level or we are climbing from the ground level. Because we are climbing three steps to climb the number of ways. Both of them will be the same. If we climb three steps to climb the number of ways then we will climb three steps to climb the number of ways. So that means the first case is that we have climbed one step. And with that our child will be able to climb that is to climb the remaining three steps. The way we have climbed the number of ways we already know. And that is equal to three. So when we take the first step the first choice is when we take the plus 1's choice for n is equal to four. So f and minus one means we have three ways. We have already taken the three steps to climb the number of ways. But if we take two choices then where will we take two choices? Where will we take two choices? Basically, if we take two choices if we take two choices then we will reach here. And the child will have two steps to climb. Now, we will climb two steps from the second level. Or we will climb two steps from this ground level. It doesn't matter because the number of ways will be the same to climb those steps. Which is going to be equal to two. So f and minus two means how many ways to climb two steps we already have taken the number of ways. That is equal to two. So here we have the answer that is equal to two. So f and minus four steps how many ways to climb the first steps. Or we can take the first step and then we can take three ways. Or we can take two steps in the first step. And then we can take two. Which means in total n is equal to four to solve the problem. We have five ways. So the answer is equal to five. If we take one step first then we take three ways. We take two steps first. And which are the five ways? Let's also compute that. Basically, if we take the first step one step then if we take one step first then we will take three other ways. So we will take three other ways. Or we can take triple one. Or we can take one one two. Or we can take one one two. Like we will take one one two. So we will climb one two. Then we will climb one two. Then we will climb two. And in this way we are going to reach to the top. So these three ways will be in our school's compute. And if we talk about these two ways then first we have two steps. So here we have two steps. And the other two remaining ways are to climb them and then we will climb them. So we already know in this way or we can take two one one. Or we can take two two. So we will climb two two one one. And then we will climb two. Then we will have five total ways to climb n equal to four steps. And this is how we solve this question for us to have a recurrence relation. So if we want to solve some problem step by step dp then first step is to figure out what is the recurrence relation. So in this way we will take a small solution of our big problem and then we will take a recurrence relation and then we apply the memorization to the root force. Then we apply tabulation. So for the recurrence solution basically we know that we can take two choices for any f of n. Or we can climb one step and then our left hand will be n minus 1. Or we can climb two steps and we can climb two. So if we calculate f of n minus 1 and f of n minus 2 then we add two total number of ways if we add them then we have f of n solution. Which means the recurrence relation for recurrence f of n is equal to f of n minus 1 plus f of n minus 2 is the way. If we add these two ways then we have total number of ways to climb n steps. So for this let's quickly write the recurrence code and the recurrence will come with a lot of memorization and we have a lot of memorization. So this is the problem that we have and we have to complete this function. Now we know that f of n which is basically this value calculate it it will be climb stairs of n minus 1 plus climb stairs of n minus 2 and we will return the final answer based on this that will be for the smallest value of n. The solution we know is the smallest values n is equal to 1 and n is equal to 2 which we know we know n is equal to 1 or n is equal to 2 we know we have to return n as the final answer. So this is the entire recursion solution to solve this particular problem. If we run this then we have tested cases but we can also write optimized version with the help of dynamic programming. D.P. say how we memorize this code? Basically we look at the recursion if we look at let's suppose we have called f of 4. So f of 4 call it f of 3 call it and f of 2 call it to find their total number of ways. f of 3 f of 2 call it f of 1 call it f of 2 in your case is in fact if we take f of 5 f of 4 call it and f of 3 call it f of 3 f of 2 call it f of 1 call it and this is recursion call it now we look at this recursion and we will find the idea that this is the same tree which we have seen in our last lecture in Fibonacci. Fibonacci n-1 n-2 k calls this is actually a direct variation of 1 ddp Fibonacci solution. And Fibonacci lecture we talked about if we want to apply on any problem then the problem needs to satisfy two characteristics. Which I had first of all overlapping all the problems means we play in brute force recursion in all the problems in the brute force recursion we calculate once and for that we take time complexity exponential which is optimized by dp f of 5 f of 3 call f of 3 f of 3 f of 3 f of 3 f of 3 f of 3 f of 3 f of 3 f of 3 f of 3 f of 3 f of 3 f of 3 f of 3 f of 3 f of 2 f to n i f f f of 4 f of u f of f of f of dn f f of dn f of f of 2 f f of 3 f of 3 f of n Satisfy ire and that is why we know that in this question Plane recursion to optimize our dynamic programming Co-apply. Dynamic programming to apply K2 te reek here, we can use memorization dp, tabulation dp Use. Sapsi, let's start with the solution of memorization dp. OAS can enter or interviews can enter, so we have to pick 1 solution. Mostly i will advise you to go with Tabulation solution, what is the reason and Collardium lecture 1 in this question. But because We are covering first part in dp, so i am going to cover both of the Possible ways to solve this problem. So let's talk about Memoization dp. Memoization dp, what do we do in Recursive solution, we take a storage value. So in memorization we take a 1D array or 2D array and we store our values, which are Intermediate results, which are calculated in the B. Recursion is called as fn-2 if fn-3 is called So the number of the points we have is the answer of All these points. We will store an array inside. Let's take an example of This array and we will store different values inside this array. This value is 1, 2, 3, 4 and in the array, we can Name it dpi. What does dpi mean? dpi will store our Number of ways for climbing i-stairs. So i-number Of the steps we are also applying to climb the way we Are. Intermediate results are. So we will store this value And instead of making calls, Recursion calls every time For every i-tham, what we will do is we will Already use existing results to use our dpi array. And the code that we already covered in the Codes has already been made. So we have to change The code inside this Recursion a little bit. Which is Basically, first we will start with, or in fact A helper function is made. Let's create an integer helper The function inside this, we will write the code of the Dynamic programming. In this, our integer will be In this, our integer will be in value plus we will send a Vector of integer value and let's call it dpi. So what will be in dpi? We will shift this All logic into our helper function. And this is now The call for helper function in which we will pass Our dpi array. So what will be the call? The call will be that we will check before we calculate What will we do? We will check that the answer already We do not exist in our dpi array. So dpi array If dpi is not equal to minus 1, we will Basically initialize our dpi array with minus 1 values. And wherever we calculate the answer, let's suppose N is equal to 1. If we calculate the answer, then Our value will be 1k equal. N is equal to 2 or 3. So here the value will be 2, 3k equal. N is equal to 4. So here the value will be 5k equal. And in this way, Where the value will not be minus 1. So we already calculated the answer. So here we can directly return the solution. This will actually be dpi of n. We will return the solution of dpi of n. We will not place the calls before we calculate the answer. And we will store the value before we return it. We can set the base case as a homazet. And here in the main function, now we will create a dpi array And initialize it with n plus 1 values. We can initialize it with n plus 1 values. And we will place the call of our helper function in the wheel pass n and we will also pass the dpi array. And when we create the dpi array, we are also going to initialize it with minus 1 values. So let's run our code. And run, and we have clear the test cases. Let's also submit this memoization solution. And our code is successfully submit. Now this is the memoization solution. We can solve the same problem with tabulation. And the problem with the tabulation is that we discussed the first lecture of the trick. Let's also discuss the same thing in this lecture. Basically, if we want to solve any question with tabulation, then first of all, we decide the tabulation in which way we will store our intermediate results. And we also assign some meaning. Like we know that we have a lot of problems with the climbing stairs. And we have a lot of problems with climbing stairs. And as soon as the value of n is reduced, our problem will be reduced. And the smallest problem is n is equal to 1 or n is equal to 2. So the value of n is the same as the dpi array. The smaller the value of n is the smaller the dpi array. So we have the intermediate results. So n minus 1 is the result of n minus 2 is the result of n minus 3. And the result of n minus 3 is the result of n minus 3. We can store it in an array. We will store the values in this array in the same way we will use them in the same tabulation. And we will assign the meaning in this array. Which means, what is the value of n minus 3 in every index i? So what is the value of n minus 3 in the dpi? The value of n minus 3 in the same way is the same. Meaning, we have to assign the meaning here. The majority of the cases is related to the meaning of n minus 3. Which is the final answer in the array. In this question, we have to calculate the final answer. How many numbers of ways will it be? So the meaning we will assign that is also going to be the total number of ways. So the dpi means that how many total ways to climb i stairs? So the value we have to calculate is the same meaning. We assign each of our intermediate cells or each of our intermediate index. The second step is basically to initialize. So if we are going to solve this question with tabulation, then tabulation means bottom up. First of all, we solve the small problem. Meaning, we solve n is equal to zero. Then we solve one, then we solve two, then we solve three. And then we solve the big problem. So when we initialize, we initialize for the smallest possible solution, which we already know. Like we already know in climbing stairs, what is the solution for n is equal to 2? In fact, we can also write the solution for n is equal to zero. Even though our constraints are in the minimum values of n, but generally, if this question is in the OAs, then we consider n is equal to zero for the value of 1 as a solution. Because if the zero is in the stairs, we don't have any step to climb. So we can think of it in this way. Otherwise, we can initialize one and two for n is equal to one. And we have one way and two for n is equal to two. We have two ways. So all the values we already know for n is to initialize them. And then finally comes the third step, which is solving from bottom to up. Meaning, we calculate the big problem with small problem. How do we perform this step? This is the most important step of tabulation. Basically, we consider the big solution as a small problem. And then we calculate the big problem. If the problem of small problem is already computed by dp, that is, n minus 1 and n minus 2 is already computed by dp. So we use these two to compute f of n. Which is basically applying the recurrence relation. So in dp, we think that if the problem of small problem is the optimal solution, then we can calculate the big problem solution. So whatever our dp approach is, we have to trust that the problem of small problem is already calculated. For this particular question of climbing stairs, how will we see the tabulation code? First of all, we are going to create a vector of integer values. Which I already know is the vector of integer values. We can take the size of n plus 1, and the size of n is also taken. But I wanted to keep the index values constant. And then we will initialize the smallest values. So we can say that this is basically our dp array. So we can say that dp of 1 value will be 1, and dp of 2 value will be 2. And then we can start the tabulation code from the big size of the tabulation. Where we will start from i equal to 3, from i less than equal to n to the 3. Because 1 or 2 is already known as solution, from 3 to n to the n. And we will calculate the solution. We will assume that if we want to calculate solution for i, then the first value of all values is already taken out for optimal solution. This is our dp's trust. i minus 1 is also solution, i minus 2 is also solution, i minus 3 is also solution. And the first value of the solution is also solution. So how do we climb the number of stairs? That is equal to dp of i is equal to dp of i minus 1 plus dp of i minus 2. And this is how we write the code for tabulation dp. So nth number of stairs will be solution for us, dp of n. And this is our final answer, which we will return from our function. So this is the entire logic for tabulation dp for solving the climbing stairs problem. Let's talk about the code. We don't have to do anything in the code, but we have the same logic. In fact, we don't need to make the function on help. We can create the same dp array, we can start with n plus 1 value from n plus 1. And let's initialize dp of 1 with 1. And let's initialize dp of 2 with 2. Now we can do this initialization for dp of 0 and 1. But the value of n in the question is given as 1. And 2 is more appropriate. Then we write the entire loop. Because we hold the problems in the tabulation. We start from i equal to 3, we go till n i plus plus. And here we know that dp of i is equal to dp of i minus 1 plus dp of i minus 2. And finally, whatever our answer is, we will return it from here, which is dp of n, which is our final solution. And if you look at the tabulation code, this code looks more clean as compared to memorization. Because memorization has to be recognized in the first place. But you have to memorize it. Plus there is also a risk of stack overflow. Because we simply have to make a table in the tabulation. And we have to write our iteration code. Also, the tabulation code can be used in our initial base case values. If we have a solution, or a problem is that if n is equal to 1 or n value is equal to 2, then we need to create a vector in that case. In that case, we can return our n as our answer. And this also makes sense because if the value of n is equal to 1, so n is equal to 1, our dp area will be created. This second-divada index does not exist. So let's run the code and submit it. Our code is successfully submit. And this is the way of tabulation dp to solve this problem. Now, we can do one more optimization in the code of this tabulation, which is memory optimization. Memory optimization means that the vector we used right now to store our intermediate values for dp vector. We don't need dp vector. We can also remove it. If we look carefully, then for every i, we need two values from the first and the first. So if we want to calculate dp of 4, then that is equal to dp of 3 plus dp of 2. We don't need dp of 1, dp of 0. So we only need to track the last two values. So we can call this our previous one. And we can call this value our previous two. So we can take two extra variables, which we need to store in the values. So we need to create a vector. So let's do that memory optimization. I can take a variable previous one. And I can take a variable previous two. In previous two, we will store our n equal to 1. We will store our solution in previous one. In the n equal to 2, we will store our solution. So this is our dp1, dp2, and our previous two and previous one. In previous two, we are basically using n minus two. So we are going to store our previous one. That means we are storing our n minus one. So here, what is going to be the answer? We will also take a variable. This is the result. And we will initialize our previous one. Because we don't know what the value of n is. So in that case, we have to return two values. So we will initialize that as previous one. So every time, whatever result we have, that result is going to be equal to previous one plus previous two. And in every step, we will have to update. So previous two will store now previous one. Value and previous one value will store now the result value for the next iteration. And in the last, we will return our result value. So let's run this code and submit it. And this is how we solve the problem of climbing stairs with dynamic programming. So in today's lecture, we have discussed our climbing stairs problem and in fact, we have discussed the recursive solution. Plus, we have also discussed the tabulation solution. Both of these memorization and tabulation DPS have the time complexity of solution that will be big of n. And in tabulation, we have discussed memory optimization. Because of which, in terms of space complexity, memory optimization, the space complexity that is also big of one. So this is the most optimized solution for solving climbing stairs using dynamic programming. So I hope that today's lecture will be clearly understood clearly. And if you have successfully completed today's lecture, then you can mark your attendance down in the comments. And also share your DSA progress with me on Twitter, just link up in the description box in the description box. And you can solve more dynamic programming related problems in the DSA sheet and in the DP sheet. Both of them will link in the description box in the description box. So for today's lesson, see you in the next lecture. Till then, keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 2.0,
+            "text": " Hi, everyone and welcome to the complete DSS series"
+        },
+        {
+            "start": 2.0,
+            "end": 4.4,
+            "text": " and today we are going to cover a classical DP problem"
+        },
+        {
+            "start": 4.4,
+            "end": 5.9,
+            "text": " which is called climbing stairs."
+        },
+        {
+            "start": 5.9,
+            "end": 9.0,
+            "text": " Now if we want to solve any question about DSS or DP"
+        },
+        {
+            "start": 9.0,
+            "end": 11.0,
+            "text": " then we will get the help of those players"
+        },
+        {
+            "start": 11.0,
+            "end": 13.1,
+            "text": " also there is a link for a company-wise DSS sheet"
+        },
+        {
+            "start": 13.1,
+            "end": 14.200000000000001,
+            "text": " in the description box."
+        },
+        {
+            "start": 14.200000000000001,
+            "end": 15.5,
+            "text": " So let's start with the problem."
+        },
+        {
+            "start": 15.5,
+            "end": 17.5,
+            "text": " The problem is called climbing stairs"
+        },
+        {
+            "start": 17.5,
+            "end": 19.7,
+            "text": " and this is also a problem 70 on lead code."
+        },
+        {
+            "start": 19.7,
+            "end": 20.5,
+            "text": " So in the question of the question"
+        },
+        {
+            "start": 20.5,
+            "end": 22.2,
+            "text": " we are given end stairs."
+        },
+        {
+            "start": 22.2,
+            "end": 23.2,
+            "text": " End stairs case,"
+        },
+        {
+            "start": 23.2,
+            "end": 26.0,
+            "text": " we have some stairs given"
+        },
+        {
+            "start": 26.0,
+            "end": 28.5,
+            "text": " and we are standing on the ground level."
+        },
+        {
+            "start": 28.5,
+            "end": 29.5,
+            "text": " And what we have to do is"
+        },
+        {
+            "start": 29.5,
+            "end": 32.5,
+            "text": " we have to reach the top of end stairs from ground"
+        },
+        {
+            "start": 32.5,
+            "end": 34.5,
+            "text": " like here we have two stairs"
+        },
+        {
+            "start": 34.5,
+            "end": 36.8,
+            "text": " so here the value of end is equal to 2."
+        },
+        {
+            "start": 36.8,
+            "end": 41.7,
+            "text": " And we have to count the number of distinct ways"
+        },
+        {
+            "start": 41.7,
+            "end": 43.9,
+            "text": " or they can say different ways"
+        },
+        {
+            "start": 43.9,
+            "end": 48.5,
+            "text": " that we can reach the end level from ground level to ground level."
+        },
+        {
+            "start": 48.5,
+            "end": 50.5,
+            "text": " But there is a twist in the question of the question"
+        },
+        {
+            "start": 50.5,
+            "end": 54.3,
+            "text": " and we can get 2 choices in every step."
+        },
+        {
+            "start": 54.3,
+            "end": 56.1,
+            "text": " When we are climbing the stairs"
+        },
+        {
+            "start": 56.2,
+            "end": 58.9,
+            "text": " or we can climb one step at a time"
+        },
+        {
+            "start": 58.9,
+            "end": 61.4,
+            "text": " or we can climb 2 steps at a time."
+        },
+        {
+            "start": 61.4,
+            "end": 63.9,
+            "text": " So we will climb one step at a time"
+        },
+        {
+            "start": 63.9,
+            "end": 67.3,
+            "text": " or we can jump directly to the next step."
+        },
+        {
+            "start": 67.3,
+            "end": 70.5,
+            "text": " So in these two ways we can climb stairs."
+        },
+        {
+            "start": 70.5,
+            "end": 73.3,
+            "text": " Now this problem is a direct variation"
+        },
+        {
+            "start": 73.3,
+            "end": 74.9,
+            "text": " of 1D DP Fibonacci"
+        },
+        {
+            "start": 74.9,
+            "end": 77.8,
+            "text": " which we covered in the last lecture in detail."
+        },
+        {
+            "start": 77.8,
+            "end": 79.8,
+            "text": " And for this problem we will discuss"
+        },
+        {
+            "start": 79.8,
+            "end": 81.6,
+            "text": " our memorization solution, tabulation solution"
+        },
+        {
+            "start": 81.6,
+            "end": 83.4,
+            "text": " and even memory optimization"
+        },
+        {
+            "start": 83.4,
+            "end": 85.0,
+            "text": " will be discussed in detail."
+        },
+        {
+            "start": 85.1,
+            "end": 86.8,
+            "text": " So first let's take some examples"
+        },
+        {
+            "start": 86.8,
+            "end": 88.3,
+            "text": " and let's build an intuition"
+        },
+        {
+            "start": 88.3,
+            "end": 90.3,
+            "text": " on how to solve this problem."
+        },
+        {
+            "start": 90.3,
+            "end": 92.7,
+            "text": " So first of all we can start with a small problem"
+        },
+        {
+            "start": 92.7,
+            "end": 94.2,
+            "text": " which will be the value of the end."
+        },
+        {
+            "start": 94.2,
+            "end": 97.9,
+            "text": " That means the number of stairs will be the easiest question to solve."
+        },
+        {
+            "start": 97.9,
+            "end": 99.9,
+            "text": " So let's start with n is equal to 1."
+        },
+        {
+            "start": 99.9,
+            "end": 101.2,
+            "text": " n is equal to 1"
+        },
+        {
+            "start": 101.2,
+            "end": 102.8,
+            "text": " for us if we only have 1 stair"
+        },
+        {
+            "start": 102.8,
+            "end": 105.0,
+            "text": " then we will see some of the problems in this way."
+        },
+        {
+            "start": 105.0,
+            "end": 107.2,
+            "text": " And we are standing on the ground level."
+        },
+        {
+            "start": 107.2,
+            "end": 109.5,
+            "text": " Now how much we have to reach the top of the ground level?"
+        },
+        {
+            "start": 109.5,
+            "end": 111.5,
+            "text": " The top of the ground level is the only way to reach the top."
+        },
+        {
+            "start": 111.5,
+            "end": 113.6,
+            "text": " The only way is to get the plus 1 step"
+        },
+        {
+            "start": 113.69999999999999,
+            "end": 116.69999999999999,
+            "text": " which means the number of ways is going to be equal to 1."
+        },
+        {
+            "start": 116.69999999999999,
+            "end": 119.8,
+            "text": " Similarly if we look at n is equal to 2"
+        },
+        {
+            "start": 119.8,
+            "end": 122.1,
+            "text": " this is for n is equal to 1, this is for n is equal to 2."
+        },
+        {
+            "start": 122.1,
+            "end": 125.1,
+            "text": " For n is equal to 2 we have the stairs"
+        },
+        {
+            "start": 125.1,
+            "end": 126.3,
+            "text": " which will be in some way."
+        },
+        {
+            "start": 126.3,
+            "end": 128.5,
+            "text": " So if we want to reach the top level"
+        },
+        {
+            "start": 128.5,
+            "end": 130.29999999999998,
+            "text": " then we have one way"
+        },
+        {
+            "start": 130.29999999999998,
+            "end": 131.7,
+            "text": " that we have to get the plus 1 step"
+        },
+        {
+            "start": 131.7,
+            "end": 133.2,
+            "text": " then another time plus 1 step"
+        },
+        {
+            "start": 133.2,
+            "end": 134.7,
+            "text": " so this is one way."
+        },
+        {
+            "start": 134.7,
+            "end": 137.7,
+            "text": " We want to go directly to plus 2 too."
+        },
+        {
+            "start": 137.7,
+            "end": 140.4,
+            "text": " That is directly we can jump from the ground level"
+        },
+        {
+            "start": 140.4,
+            "end": 141.4,
+            "text": " to plus 2."
+        },
+        {
+            "start": 141.5,
+            "end": 143.20000000000002,
+            "text": " So how many ways to reach the top?"
+        },
+        {
+            "start": 143.20000000000002,
+            "end": 144.20000000000002,
+            "text": " 2 ways."
+        },
+        {
+            "start": 144.20000000000002,
+            "end": 146.6,
+            "text": " So the number of ways for n is equal to 2"
+        },
+        {
+            "start": 146.6,
+            "end": 147.3,
+            "text": " is equal to 2."
+        },
+        {
+            "start": 147.3,
+            "end": 148.6,
+            "text": " Which ways are we?"
+        },
+        {
+            "start": 148.6,
+            "end": 151.8,
+            "text": " The ways are that we have to go from the 2nd to the 1st"
+        },
+        {
+            "start": 151.8,
+            "end": 153.6,
+            "text": " or directly jump from the 2nd."
+        },
+        {
+            "start": 153.6,
+            "end": 155.8,
+            "text": " Let us also explore for n is equal to 3."
+        },
+        {
+            "start": 155.8,
+            "end": 157.6,
+            "text": " Let us resize this"
+        },
+        {
+            "start": 157.6,
+            "end": 158.6,
+            "text": " and n is equal to 3"
+        },
+        {
+            "start": 158.6,
+            "end": 161.4,
+            "text": " for us the stairs will be there going to look something like this."
+        },
+        {
+            "start": 161.4,
+            "end": 163.5,
+            "text": " We are here on the ground level."
+        },
+        {
+            "start": 163.5,
+            "end": 165.0,
+            "text": " Now from the ground"
+        },
+        {
+            "start": 165.0,
+            "end": 167.20000000000002,
+            "text": " we have to reach the top of the ground."
+        },
+        {
+            "start": 167.20000000000002,
+            "end": 170.6,
+            "text": " Or we can go from this way to 1, 1, 1."
+        },
+        {
+            "start": 170.7,
+            "end": 172.0,
+            "text": " So one way will be there."
+        },
+        {
+            "start": 172.0,
+            "end": 174.0,
+            "text": " Plus 1 step at each point."
+        },
+        {
+            "start": 174.0,
+            "end": 179.0,
+            "text": " Or we have a way that we go first and then we go to plus 2."
+        },
+        {
+            "start": 179.0,
+            "end": 181.0,
+            "text": " So one way will be 1 and 2."
+        },
+        {
+            "start": 181.0,
+            "end": 183.0,
+            "text": " And then another way."
+        },
+        {
+            "start": 183.0,
+            "end": 185.4,
+            "text": " Distinct ways means that we can go to plus 2"
+        },
+        {
+            "start": 185.4,
+            "end": 189.4,
+            "text": " and then we can climb one step."
+        },
+        {
+            "start": 189.4,
+            "end": 192.2,
+            "text": " So we have another way that we climb 2."
+        },
+        {
+            "start": 192.2,
+            "end": 193.2,
+            "text": " Then we climb 1."
+        },
+        {
+            "start": 193.2,
+            "end": 195.6,
+            "text": " So these three distinct ways"
+        },
+        {
+            "start": 195.6,
+            "end": 197.79999999999998,
+            "text": " to climb n is equal to 3 stairs."
+        },
+        {
+            "start": 197.8,
+            "end": 198.8,
+            "text": " So we have here"
+        },
+        {
+            "start": 198.8,
+            "end": 201.20000000000002,
+            "text": " where our number of ways will be."
+        },
+        {
+            "start": 201.20000000000002,
+            "end": 202.20000000000002,
+            "text": " 3k equal."
+        },
+        {
+            "start": 202.20000000000002,
+            "end": 206.0,
+            "text": " Now in the question of how we can apply dynamic programming"
+        },
+        {
+            "start": 206.0,
+            "end": 207.60000000000002,
+            "text": " we can try to understand it."
+        },
+        {
+            "start": 207.60000000000002,
+            "end": 211.0,
+            "text": " Basically, if we look at the problem of stairs"
+        },
+        {
+            "start": 211.0,
+            "end": 213.0,
+            "text": " let's analyze for n is equal to 4."
+        },
+        {
+            "start": 213.0,
+            "end": 215.60000000000002,
+            "text": " For n is equal to 4 we will clearly understand"
+        },
+        {
+            "start": 215.60000000000002,
+            "end": 218.20000000000002,
+            "text": " how we will reach our answer."
+        },
+        {
+            "start": 218.20000000000002,
+            "end": 220.8,
+            "text": " If we are at n is equal to 4"
+        },
+        {
+            "start": 220.8,
+            "end": 223.0,
+            "text": " let's suppose we have one step here."
+        },
+        {
+            "start": 223.0,
+            "end": 225.4,
+            "text": " We have reached plus 1 and we have reached here."
+        },
+        {
+            "start": 225.4,
+            "end": 227.4,
+            "text": " Now as we come here"
+        },
+        {
+            "start": 228.20000000000002,
+            "end": 231.0,
+            "text": " can I say that my left is problem."
+        },
+        {
+            "start": 231.0,
+            "end": 233.8,
+            "text": " That is actually n is equal to 3."
+        },
+        {
+            "start": 233.8,
+            "end": 236.8,
+            "text": " For n is equal to 4 we have taken one."
+        },
+        {
+            "start": 236.8,
+            "end": 239.0,
+            "text": " Now I have to solve the problem."
+        },
+        {
+            "start": 239.0,
+            "end": 240.0,
+            "text": " I have to solve the problem"
+        },
+        {
+            "start": 240.0,
+            "end": 241.6,
+            "text": " that if we are standing on this level"
+        },
+        {
+            "start": 241.6,
+            "end": 244.0,
+            "text": " then we have to climb three floors."
+        },
+        {
+            "start": 244.0,
+            "end": 246.0,
+            "text": " So for example we take one step"
+        },
+        {
+            "start": 246.0,
+            "end": 248.4,
+            "text": " then our left is problem."
+        },
+        {
+            "start": 248.4,
+            "end": 250.4,
+            "text": " That is for n is equal to 3."
+        },
+        {
+            "start": 250.4,
+            "end": 252.4,
+            "text": " And for the second case"
+        },
+        {
+            "start": 252.4,
+            "end": 255.0,
+            "text": " if we are standing on ground level"
+        },
+        {
+            "start": 255.0,
+            "end": 256.6,
+            "text": " and we take a choice"
+        },
+        {
+            "start": 256.6,
+            "end": 258.8,
+            "text": " then we have to climb to plus 2 level."
+        },
+        {
+            "start": 258.8,
+            "end": 259.8,
+            "text": " That means we have reached plus 2"
+        },
+        {
+            "start": 259.8,
+            "end": 261.8,
+            "text": " if we have reached here and we have reached here."
+        },
+        {
+            "start": 261.8,
+            "end": 263.4,
+            "text": " So after that we have so many steps"
+        },
+        {
+            "start": 263.4,
+            "end": 266.0,
+            "text": " we have to climb two steps to climb."
+        },
+        {
+            "start": 266.0,
+            "end": 267.0,
+            "text": " So what can we say?"
+        },
+        {
+            "start": 267.0,
+            "end": 269.4,
+            "text": " As we climb two steps"
+        },
+        {
+            "start": 269.4,
+            "end": 271.4,
+            "text": " together we take two choices."
+        },
+        {
+            "start": 271.4,
+            "end": 273.2,
+            "text": " So what is our left is problem."
+        },
+        {
+            "start": 273.2,
+            "end": 274.2,
+            "text": " We have left the problem."
+        },
+        {
+            "start": 274.2,
+            "end": 276.2,
+            "text": " We have to climb two steps."
+        },
+        {
+            "start": 276.2,
+            "end": 278.0,
+            "text": " And if you see some pattern here"
+        },
+        {
+            "start": 278.0,
+            "end": 281.2,
+            "text": " you will notice that this 3 is basically"
+        },
+        {
+            "start": 281.2,
+            "end": 282.8,
+            "text": " n minus 1."
+        },
+        {
+            "start": 283.0,
+            "end": 285.6,
+            "text": " This 2 is basically n minus 2."
+        },
+        {
+            "start": 285.6,
+            "end": 286.6,
+            "text": " Which means"
+        },
+        {
+            "start": 286.6,
+            "end": 288.6,
+            "text": " as we take one step"
+        },
+        {
+            "start": 288.6,
+            "end": 289.6,
+            "text": " in our steps"
+        },
+        {
+            "start": 289.6,
+            "end": 290.6,
+            "text": " we take our left and right"
+        },
+        {
+            "start": 290.6,
+            "end": 291.6,
+            "text": " and we take so many steps in our left"
+        },
+        {
+            "start": 291.6,
+            "end": 293.6,
+            "text": " and we take n minus 1 step"
+        },
+        {
+            "start": 293.6,
+            "end": 296.40000000000003,
+            "text": " because we have already taken one step."
+        },
+        {
+            "start": 296.40000000000003,
+            "end": 297.6,
+            "text": " As we take two steps"
+        },
+        {
+            "start": 297.6,
+            "end": 298.40000000000003,
+            "text": " our left and right"
+        },
+        {
+            "start": 298.40000000000003,
+            "end": 300.0,
+            "text": " and we take n minus 2."
+        },
+        {
+            "start": 300.0,
+            "end": 302.6,
+            "text": " Because we have taken two steps in our left."
+        },
+        {
+            "start": 302.6,
+            "end": 304.0,
+            "text": " So if we want to solve this problem"
+        },
+        {
+            "start": 304.0,
+            "end": 305.8,
+            "text": " we can represent it in some way"
+        },
+        {
+            "start": 305.8,
+            "end": 307.8,
+            "text": " that if we have no problem"
+        },
+        {
+            "start": 307.8,
+            "end": 309.6,
+            "text": " which we have to climb to n steps"
+        },
+        {
+            "start": 309.6,
+            "end": 311.40000000000003,
+            "text": " then if we have taken a choice"
+        },
+        {
+            "start": 311.4,
+            "end": 313.0,
+            "text": " we will go one step."
+        },
+        {
+            "start": 313.0,
+            "end": 314.59999999999997,
+            "text": " So what will our left is problem"
+        },
+        {
+            "start": 314.59999999999997,
+            "end": 316.0,
+            "text": " n minus 1."
+        },
+        {
+            "start": 316.0,
+            "end": 318.0,
+            "text": " If we have taken two choices"
+        },
+        {
+            "start": 318.0,
+            "end": 319.79999999999995,
+            "text": " then what will our left is problem"
+        },
+        {
+            "start": 319.79999999999995,
+            "end": 321.2,
+            "text": " n minus 2."
+        },
+        {
+            "start": 321.2,
+            "end": 323.59999999999997,
+            "text": " So here we have climbed two steps."
+        },
+        {
+            "start": 323.59999999999997,
+            "end": 325.79999999999995,
+            "text": " Now we have climbed two more steps"
+        },
+        {
+            "start": 325.79999999999995,
+            "end": 328.0,
+            "text": " to climb two more steps."
+        },
+        {
+            "start": 328.0,
+            "end": 330.2,
+            "text": " Now how will we take the total number of ways?"
+        },
+        {
+            "start": 330.2,
+            "end": 331.79999999999995,
+            "text": " To take the total number of ways"
+        },
+        {
+            "start": 331.79999999999995,
+            "end": 333.59999999999997,
+            "text": " let's suppose we are standing on the ground level"
+        },
+        {
+            "start": 333.59999999999997,
+            "end": 336.0,
+            "text": " and we have taken the plus 1's choice."
+        },
+        {
+            "start": 336.0,
+            "end": 337.4,
+            "text": " We have taken the plus 1's choice"
+        },
+        {
+            "start": 337.4,
+            "end": 338.59999999999997,
+            "text": " and we have come here."
+        },
+        {
+            "start": 338.59999999999997,
+            "end": 340.79999999999995,
+            "text": " Now when we have taken the plus 1's choice"
+        },
+        {
+            "start": 340.8,
+            "end": 342.40000000000003,
+            "text": " then we have taken the plus 1's choice."
+        },
+        {
+            "start": 342.40000000000003,
+            "end": 344.40000000000003,
+            "text": " We have to climb three steps."
+        },
+        {
+            "start": 344.40000000000003,
+            "end": 346.0,
+            "text": " Now we have to climb three steps."
+        },
+        {
+            "start": 346.0,
+            "end": 348.0,
+            "text": " The three steps we have to climb"
+        },
+        {
+            "start": 348.0,
+            "end": 350.0,
+            "text": " we are climbing from the first level"
+        },
+        {
+            "start": 350.0,
+            "end": 352.2,
+            "text": " or we are climbing from the ground level."
+        },
+        {
+            "start": 352.2,
+            "end": 354.2,
+            "text": " Because we are climbing three steps"
+        },
+        {
+            "start": 354.2,
+            "end": 355.40000000000003,
+            "text": " to climb the number of ways."
+        },
+        {
+            "start": 355.40000000000003,
+            "end": 356.40000000000003,
+            "text": " Both of them will be the same."
+        },
+        {
+            "start": 356.40000000000003,
+            "end": 358.40000000000003,
+            "text": " If we climb three steps"
+        },
+        {
+            "start": 358.40000000000003,
+            "end": 359.40000000000003,
+            "text": " to climb the number of ways"
+        },
+        {
+            "start": 359.40000000000003,
+            "end": 361.40000000000003,
+            "text": " then we will climb three steps"
+        },
+        {
+            "start": 361.40000000000003,
+            "end": 363.40000000000003,
+            "text": " to climb the number of ways."
+        },
+        {
+            "start": 363.40000000000003,
+            "end": 364.40000000000003,
+            "text": " So that means"
+        },
+        {
+            "start": 364.40000000000003,
+            "end": 366.40000000000003,
+            "text": " the first case is"
+        },
+        {
+            "start": 366.40000000000003,
+            "end": 368.6,
+            "text": " that we have climbed one step."
+        },
+        {
+            "start": 368.8,
+            "end": 369.8,
+            "text": " And with that"
+        },
+        {
+            "start": 369.8,
+            "end": 371.20000000000005,
+            "text": " our child will be able to climb"
+        },
+        {
+            "start": 371.20000000000005,
+            "end": 373.40000000000003,
+            "text": " that is to climb the remaining three steps."
+        },
+        {
+            "start": 373.40000000000003,
+            "end": 375.0,
+            "text": " The way we have climbed the number of ways"
+        },
+        {
+            "start": 375.0,
+            "end": 376.0,
+            "text": " we already know."
+        },
+        {
+            "start": 376.0,
+            "end": 377.40000000000003,
+            "text": " And that is equal to three."
+        },
+        {
+            "start": 377.40000000000003,
+            "end": 378.6,
+            "text": " So when we take the first step"
+        },
+        {
+            "start": 378.6,
+            "end": 380.0,
+            "text": " the first choice is"
+        },
+        {
+            "start": 380.0,
+            "end": 382.0,
+            "text": " when we take the plus 1's choice"
+        },
+        {
+            "start": 382.0,
+            "end": 384.0,
+            "text": " for n is equal to four."
+        },
+        {
+            "start": 384.0,
+            "end": 385.0,
+            "text": " So f and minus one"
+        },
+        {
+            "start": 385.0,
+            "end": 387.0,
+            "text": " means we have three ways."
+        },
+        {
+            "start": 387.0,
+            "end": 388.40000000000003,
+            "text": " We have already taken the three steps"
+        },
+        {
+            "start": 388.40000000000003,
+            "end": 390.40000000000003,
+            "text": " to climb the number of ways."
+        },
+        {
+            "start": 390.40000000000003,
+            "end": 392.20000000000005,
+            "text": " But if we take two choices"
+        },
+        {
+            "start": 392.20000000000005,
+            "end": 393.6,
+            "text": " then where will we take two choices?"
+        },
+        {
+            "start": 393.6,
+            "end": 395.20000000000005,
+            "text": " Where will we take two choices?"
+        },
+        {
+            "start": 395.20000000000005,
+            "end": 396.8,
+            "text": " Basically, if we take two choices"
+        },
+        {
+            "start": 396.8,
+            "end": 398.0,
+            "text": " if we take two choices"
+        },
+        {
+            "start": 398.0,
+            "end": 399.6,
+            "text": " then we will reach here."
+        },
+        {
+            "start": 399.6,
+            "end": 402.2,
+            "text": " And the child will have two steps to climb."
+        },
+        {
+            "start": 402.2,
+            "end": 403.40000000000003,
+            "text": " Now, we will climb two steps"
+        },
+        {
+            "start": 403.40000000000003,
+            "end": 405.0,
+            "text": " from the second level."
+        },
+        {
+            "start": 405.0,
+            "end": 407.2,
+            "text": " Or we will climb two steps from this ground level."
+        },
+        {
+            "start": 407.2,
+            "end": 408.2,
+            "text": " It doesn't matter"
+        },
+        {
+            "start": 408.2,
+            "end": 409.40000000000003,
+            "text": " because the number of ways"
+        },
+        {
+            "start": 409.40000000000003,
+            "end": 411.6,
+            "text": " will be the same to climb those steps."
+        },
+        {
+            "start": 411.6,
+            "end": 413.8,
+            "text": " Which is going to be equal to two."
+        },
+        {
+            "start": 413.8,
+            "end": 415.8,
+            "text": " So f and minus two means"
+        },
+        {
+            "start": 415.8,
+            "end": 418.2,
+            "text": " how many ways to climb two steps"
+        },
+        {
+            "start": 418.2,
+            "end": 419.6,
+            "text": " we already have taken the number of ways."
+        },
+        {
+            "start": 419.6,
+            "end": 420.8,
+            "text": " That is equal to two."
+        },
+        {
+            "start": 420.8,
+            "end": 422.40000000000003,
+            "text": " So here we have the answer"
+        },
+        {
+            "start": 422.40000000000003,
+            "end": 423.6,
+            "text": " that is equal to two."
+        },
+        {
+            "start": 423.6,
+            "end": 425.6,
+            "text": " So f and minus four steps"
+        },
+        {
+            "start": 425.6,
+            "end": 427.40000000000003,
+            "text": " how many ways to climb the first steps."
+        },
+        {
+            "start": 427.40000000000003,
+            "end": 429.40000000000003,
+            "text": " Or we can take the first step"
+        },
+        {
+            "start": 429.40000000000003,
+            "end": 431.40000000000003,
+            "text": " and then we can take three ways."
+        },
+        {
+            "start": 431.40000000000003,
+            "end": 433.40000000000003,
+            "text": " Or we can take two steps in the first step."
+        },
+        {
+            "start": 433.40000000000003,
+            "end": 434.40000000000003,
+            "text": " And then we can take two."
+        },
+        {
+            "start": 434.40000000000003,
+            "end": 435.20000000000005,
+            "text": " Which means"
+        },
+        {
+            "start": 435.20000000000005,
+            "end": 436.8,
+            "text": " in total n is equal to four"
+        },
+        {
+            "start": 436.8,
+            "end": 438.20000000000005,
+            "text": " to solve the problem."
+        },
+        {
+            "start": 438.20000000000005,
+            "end": 440.6,
+            "text": " We have five ways."
+        },
+        {
+            "start": 440.6,
+            "end": 442.20000000000005,
+            "text": " So the answer is equal to five."
+        },
+        {
+            "start": 442.20000000000005,
+            "end": 443.8,
+            "text": " If we take one step first"
+        },
+        {
+            "start": 443.8,
+            "end": 444.8,
+            "text": " then we take three ways."
+        },
+        {
+            "start": 444.8,
+            "end": 446.6,
+            "text": " We take two steps first."
+        },
+        {
+            "start": 446.6,
+            "end": 448.20000000000005,
+            "text": " And which are the five ways?"
+        },
+        {
+            "start": 448.20000000000005,
+            "end": 449.40000000000003,
+            "text": " Let's also compute that."
+        },
+        {
+            "start": 449.40000000000003,
+            "end": 451.0,
+            "text": " Basically, if we take the first step"
+        },
+        {
+            "start": 451.0,
+            "end": 452.0,
+            "text": " one step"
+        },
+        {
+            "start": 452.0,
+            "end": 454.40000000000003,
+            "text": " then if we take one step first"
+        },
+        {
+            "start": 454.4,
+            "end": 456.2,
+            "text": " then we will take three other ways."
+        },
+        {
+            "start": 456.2,
+            "end": 458.2,
+            "text": " So we will take three other ways."
+        },
+        {
+            "start": 458.2,
+            "end": 460.2,
+            "text": " Or we can take triple one."
+        },
+        {
+            "start": 460.2,
+            "end": 462.2,
+            "text": " Or we can take one one two."
+        },
+        {
+            "start": 462.2,
+            "end": 464.2,
+            "text": " Or we can take one one two."
+        },
+        {
+            "start": 464.2,
+            "end": 466.2,
+            "text": " Like we will take one one two."
+        },
+        {
+            "start": 466.2,
+            "end": 468.2,
+            "text": " So we will climb one two."
+        },
+        {
+            "start": 468.2,
+            "end": 470.2,
+            "text": " Then we will climb one two."
+        },
+        {
+            "start": 470.2,
+            "end": 471.2,
+            "text": " Then we will climb two."
+        },
+        {
+            "start": 471.2,
+            "end": 473.2,
+            "text": " And in this way we are going to reach to the top."
+        },
+        {
+            "start": 473.2,
+            "end": 474.2,
+            "text": " So these three ways"
+        },
+        {
+            "start": 474.2,
+            "end": 475.2,
+            "text": " will be in our school's compute."
+        },
+        {
+            "start": 475.2,
+            "end": 477.2,
+            "text": " And if we talk about these two ways"
+        },
+        {
+            "start": 477.2,
+            "end": 478.79999999999995,
+            "text": " then first we have two steps."
+        },
+        {
+            "start": 478.79999999999995,
+            "end": 480.0,
+            "text": " So here we have two steps."
+        },
+        {
+            "start": 480.0,
+            "end": 481.79999999999995,
+            "text": " And the other two remaining ways"
+        },
+        {
+            "start": 481.79999999999995,
+            "end": 483.0,
+            "text": " are to climb them"
+        },
+        {
+            "start": 483.0,
+            "end": 484.8,
+            "text": " and then we will climb them."
+        },
+        {
+            "start": 484.8,
+            "end": 486.8,
+            "text": " So we already know in this way"
+        },
+        {
+            "start": 486.8,
+            "end": 488.8,
+            "text": " or we can take two one one."
+        },
+        {
+            "start": 488.8,
+            "end": 490.8,
+            "text": " Or we can take two two."
+        },
+        {
+            "start": 490.8,
+            "end": 492.8,
+            "text": " So we will climb two two one one."
+        },
+        {
+            "start": 492.8,
+            "end": 494.8,
+            "text": " And then we will climb two."
+        },
+        {
+            "start": 494.8,
+            "end": 496.8,
+            "text": " Then we will have five total ways"
+        },
+        {
+            "start": 496.8,
+            "end": 498.8,
+            "text": " to climb n equal to four steps."
+        },
+        {
+            "start": 498.8,
+            "end": 501.8,
+            "text": " And this is how we solve this question"
+        },
+        {
+            "start": 501.8,
+            "end": 503.8,
+            "text": " for us to have a recurrence relation."
+        },
+        {
+            "start": 503.8,
+            "end": 505.8,
+            "text": " So if we want to solve some problem"
+        },
+        {
+            "start": 505.8,
+            "end": 506.8,
+            "text": " step by step dp"
+        },
+        {
+            "start": 506.8,
+            "end": 508.8,
+            "text": " then first step is to figure out"
+        },
+        {
+            "start": 508.8,
+            "end": 509.8,
+            "text": " what is the recurrence relation."
+        },
+        {
+            "start": 509.8,
+            "end": 510.8,
+            "text": " So in this way"
+        },
+        {
+            "start": 510.8,
+            "end": 512.6,
+            "text": " we will take a small solution"
+        },
+        {
+            "start": 512.6,
+            "end": 514.6,
+            "text": " of our big problem"
+        },
+        {
+            "start": 514.6,
+            "end": 516.6,
+            "text": " and then we will take a recurrence relation"
+        },
+        {
+            "start": 516.6,
+            "end": 518.6,
+            "text": " and then we apply the memorization"
+        },
+        {
+            "start": 518.6,
+            "end": 520.6,
+            "text": " to the root force."
+        },
+        {
+            "start": 520.6,
+            "end": 522.6,
+            "text": " Then we apply tabulation."
+        },
+        {
+            "start": 522.6,
+            "end": 524.6,
+            "text": " So for the recurrence solution"
+        },
+        {
+            "start": 524.6,
+            "end": 525.6,
+            "text": " basically we know that"
+        },
+        {
+            "start": 525.6,
+            "end": 528.6,
+            "text": " we can take two choices for any f of n."
+        },
+        {
+            "start": 528.6,
+            "end": 530.6,
+            "text": " Or we can climb one step"
+        },
+        {
+            "start": 530.6,
+            "end": 532.6,
+            "text": " and then our left hand will be"
+        },
+        {
+            "start": 532.6,
+            "end": 534.6,
+            "text": " n minus 1."
+        },
+        {
+            "start": 534.6,
+            "end": 536.6,
+            "text": " Or we can climb two steps"
+        },
+        {
+            "start": 536.6,
+            "end": 538.6,
+            "text": " and we can climb two."
+        },
+        {
+            "start": 538.6,
+            "end": 540.4,
+            "text": " So if we calculate f of n minus 1"
+        },
+        {
+            "start": 540.4,
+            "end": 541.4,
+            "text": " and f of n minus 2"
+        },
+        {
+            "start": 541.4,
+            "end": 543.4,
+            "text": " then we add two total"
+        },
+        {
+            "start": 543.4,
+            "end": 544.4,
+            "text": " number of ways"
+        },
+        {
+            "start": 544.4,
+            "end": 545.4,
+            "text": " if we add them"
+        },
+        {
+            "start": 545.4,
+            "end": 547.4,
+            "text": " then we have f of n solution."
+        },
+        {
+            "start": 547.4,
+            "end": 548.4,
+            "text": " Which means"
+        },
+        {
+            "start": 548.4,
+            "end": 549.4,
+            "text": " the recurrence relation"
+        },
+        {
+            "start": 549.4,
+            "end": 550.4,
+            "text": " for recurrence"
+        },
+        {
+            "start": 550.4,
+            "end": 552.4,
+            "text": " f of n is equal to"
+        },
+        {
+            "start": 552.4,
+            "end": 554.4,
+            "text": " f of n minus 1"
+        },
+        {
+            "start": 554.4,
+            "end": 556.4,
+            "text": " plus f of n minus 2"
+        },
+        {
+            "start": 556.4,
+            "end": 557.4,
+            "text": " is the way."
+        },
+        {
+            "start": 557.4,
+            "end": 559.4,
+            "text": " If we add these two ways"
+        },
+        {
+            "start": 559.4,
+            "end": 560.4,
+            "text": " then we have total"
+        },
+        {
+            "start": 560.4,
+            "end": 562.4,
+            "text": " number of ways to climb n steps."
+        },
+        {
+            "start": 562.4,
+            "end": 563.4,
+            "text": " So for this"
+        },
+        {
+            "start": 563.4,
+            "end": 565.4,
+            "text": " let's quickly write the"
+        },
+        {
+            "start": 565.4,
+            "end": 566.4,
+            "text": " recurrence code"
+        },
+        {
+            "start": 566.4,
+            "end": 567.4,
+            "text": " and the recurrence will come"
+        },
+        {
+            "start": 567.4,
+            "end": 569.1999999999999,
+            "text": " with a lot of memorization"
+        },
+        {
+            "start": 569.1999999999999,
+            "end": 570.1999999999999,
+            "text": " and we have a lot of memorization."
+        },
+        {
+            "start": 570.1999999999999,
+            "end": 571.1999999999999,
+            "text": " So this is the problem"
+        },
+        {
+            "start": 571.1999999999999,
+            "end": 572.1999999999999,
+            "text": " that we have"
+        },
+        {
+            "start": 572.1999999999999,
+            "end": 573.1999999999999,
+            "text": " and we have to complete this function."
+        },
+        {
+            "start": 573.1999999999999,
+            "end": 575.1999999999999,
+            "text": " Now we know"
+        },
+        {
+            "start": 575.1999999999999,
+            "end": 577.1999999999999,
+            "text": " that f of n which is basically"
+        },
+        {
+            "start": 577.1999999999999,
+            "end": 578.1999999999999,
+            "text": " this value"
+        },
+        {
+            "start": 578.1999999999999,
+            "end": 579.1999999999999,
+            "text": " calculate it"
+        },
+        {
+            "start": 579.1999999999999,
+            "end": 580.1999999999999,
+            "text": " it will be"
+        },
+        {
+            "start": 580.1999999999999,
+            "end": 581.1999999999999,
+            "text": " climb stairs"
+        },
+        {
+            "start": 581.1999999999999,
+            "end": 582.1999999999999,
+            "text": " of n minus 1"
+        },
+        {
+            "start": 582.1999999999999,
+            "end": 583.8,
+            "text": " plus climb stairs"
+        },
+        {
+            "start": 583.8,
+            "end": 585.1999999999999,
+            "text": " of n minus 2"
+        },
+        {
+            "start": 585.1999999999999,
+            "end": 587.1999999999999,
+            "text": " and we will return"
+        },
+        {
+            "start": 587.1999999999999,
+            "end": 588.1999999999999,
+            "text": " the final answer"
+        },
+        {
+            "start": 588.1999999999999,
+            "end": 589.1999999999999,
+            "text": " based on this"
+        },
+        {
+            "start": 589.1999999999999,
+            "end": 590.1999999999999,
+            "text": " that will be"
+        },
+        {
+            "start": 590.1999999999999,
+            "end": 591.1999999999999,
+            "text": " for the smallest"
+        },
+        {
+            "start": 591.1999999999999,
+            "end": 592.1999999999999,
+            "text": " value of n."
+        },
+        {
+            "start": 592.1999999999999,
+            "end": 593.1999999999999,
+            "text": " The solution we know"
+        },
+        {
+            "start": 593.1999999999999,
+            "end": 594.1999999999999,
+            "text": " is the smallest"
+        },
+        {
+            "start": 594.1999999999999,
+            "end": 595.1999999999999,
+            "text": " values"
+        },
+        {
+            "start": 595.1999999999999,
+            "end": 596.1999999999999,
+            "text": " n is equal to 1"
+        },
+        {
+            "start": 596.1999999999999,
+            "end": 597.0,
+            "text": " and n is equal to 2"
+        },
+        {
+            "start": 597.0,
+            "end": 598.0,
+            "text": " which we know"
+        },
+        {
+            "start": 598.0,
+            "end": 599.0,
+            "text": " we know"
+        },
+        {
+            "start": 599.0,
+            "end": 601.0,
+            "text": " n is equal to"
+        },
+        {
+            "start": 601.0,
+            "end": 602.4,
+            "text": " 1"
+        },
+        {
+            "start": 602.4,
+            "end": 604.4,
+            "text": " or n is equal to 2"
+        },
+        {
+            "start": 604.4,
+            "end": 605.4,
+            "text": " we know"
+        },
+        {
+            "start": 605.4,
+            "end": 606.4,
+            "text": " we have to return"
+        },
+        {
+            "start": 606.4,
+            "end": 607.4,
+            "text": " n as the"
+        },
+        {
+            "start": 607.4,
+            "end": 608.4,
+            "text": " final answer."
+        },
+        {
+            "start": 608.4,
+            "end": 609.9,
+            "text": " So this is the entire"
+        },
+        {
+            "start": 609.9,
+            "end": 610.9,
+            "text": " recursion solution"
+        },
+        {
+            "start": 610.9,
+            "end": 612.4,
+            "text": " to solve this particular problem."
+        },
+        {
+            "start": 612.4,
+            "end": 614.4,
+            "text": " If we run this"
+        },
+        {
+            "start": 614.4,
+            "end": 615.2,
+            "text": " then we have"
+        },
+        {
+            "start": 615.2,
+            "end": 616.4,
+            "text": " tested cases"
+        },
+        {
+            "start": 616.4,
+            "end": 617.6,
+            "text": " but we can"
+        },
+        {
+            "start": 617.6,
+            "end": 618.6,
+            "text": " also write"
+        },
+        {
+            "start": 618.6,
+            "end": 620.0,
+            "text": " optimized version"
+        },
+        {
+            "start": 620.0,
+            "end": 620.8,
+            "text": " with the help of"
+        },
+        {
+            "start": 620.8,
+            "end": 621.8,
+            "text": " dynamic programming."
+        },
+        {
+            "start": 621.8,
+            "end": 622.8,
+            "text": " D.P. say"
+        },
+        {
+            "start": 622.8,
+            "end": 624.6,
+            "text": " how we memorize this code?"
+        },
+        {
+            "start": 624.6,
+            "end": 625.6,
+            "text": " Basically"
+        },
+        {
+            "start": 625.6,
+            "end": 626.6,
+            "text": " we look at the"
+        },
+        {
+            "start": 627.0,
+            "end": 627.8000000000001,
+            "text": " recursion"
+        },
+        {
+            "start": 627.8000000000001,
+            "end": 628.8000000000001,
+            "text": " if we look at"
+        },
+        {
+            "start": 628.8000000000001,
+            "end": 629.8000000000001,
+            "text": " let's suppose we"
+        },
+        {
+            "start": 629.8000000000001,
+            "end": 630.8000000000001,
+            "text": " have called"
+        },
+        {
+            "start": 630.8000000000001,
+            "end": 631.8000000000001,
+            "text": " f of 4."
+        },
+        {
+            "start": 631.8000000000001,
+            "end": 632.8000000000001,
+            "text": " So f of 4"
+        },
+        {
+            "start": 632.8000000000001,
+            "end": 633.8000000000001,
+            "text": " call it"
+        },
+        {
+            "start": 633.8000000000001,
+            "end": 634.8000000000001,
+            "text": " f of 3 call it"
+        },
+        {
+            "start": 634.8000000000001,
+            "end": 635.8000000000001,
+            "text": " and f of 2 call it"
+        },
+        {
+            "start": 635.8000000000001,
+            "end": 636.8000000000001,
+            "text": " to find"
+        },
+        {
+            "start": 636.8000000000001,
+            "end": 637.8000000000001,
+            "text": " their total number of"
+        },
+        {
+            "start": 637.8000000000001,
+            "end": 638.8000000000001,
+            "text": " ways."
+        },
+        {
+            "start": 638.8000000000001,
+            "end": 639.6,
+            "text": " f of 3"
+        },
+        {
+            "start": 639.6,
+            "end": 640.6,
+            "text": " f of 2 call it"
+        },
+        {
+            "start": 640.6,
+            "end": 641.6,
+            "text": " f of 1 call it"
+        },
+        {
+            "start": 641.6,
+            "end": 642.6,
+            "text": " f of 2"
+        },
+        {
+            "start": 642.6,
+            "end": 643.6,
+            "text": " in your case"
+        },
+        {
+            "start": 643.6,
+            "end": 644.6,
+            "text": " is"
+        },
+        {
+            "start": 644.6,
+            "end": 645.6,
+            "text": " in fact"
+        },
+        {
+            "start": 645.6,
+            "end": 646.6,
+            "text": " if we take"
+        },
+        {
+            "start": 646.6,
+            "end": 647.6,
+            "text": " f of 5"
+        },
+        {
+            "start": 647.6,
+            "end": 649.6,
+            "text": " f of 4 call it"
+        },
+        {
+            "start": 649.6,
+            "end": 651.6,
+            "text": " and f of 3 call it"
+        },
+        {
+            "start": 651.6,
+            "end": 652.6,
+            "text": " f of 3"
+        },
+        {
+            "start": 652.6,
+            "end": 653.6,
+            "text": " f of 2 call it"
+        },
+        {
+            "start": 653.6,
+            "end": 654.6,
+            "text": " f of 1 call it"
+        },
+        {
+            "start": 654.6,
+            "end": 655.6,
+            "text": " and this is"
+        },
+        {
+            "start": 655.6,
+            "end": 656.6,
+            "text": " recursion call it"
+        },
+        {
+            "start": 656.6,
+            "end": 657.6,
+            "text": " now we look at this"
+        },
+        {
+            "start": 657.6,
+            "end": 658.6,
+            "text": " recursion"
+        },
+        {
+            "start": 658.6,
+            "end": 659.6,
+            "text": " and we will find"
+        },
+        {
+            "start": 659.6,
+            "end": 660.6,
+            "text": " the idea that this is the same"
+        },
+        {
+            "start": 660.6,
+            "end": 661.6,
+            "text": " tree"
+        },
+        {
+            "start": 661.6,
+            "end": 662.6,
+            "text": " which we have seen"
+        },
+        {
+            "start": 662.6,
+            "end": 663.6,
+            "text": " in our last lecture"
+        },
+        {
+            "start": 663.6,
+            "end": 664.6,
+            "text": " in Fibonacci."
+        },
+        {
+            "start": 664.6,
+            "end": 665.6,
+            "text": " Fibonacci"
+        },
+        {
+            "start": 665.6,
+            "end": 666.6,
+            "text": " n-1"
+        },
+        {
+            "start": 666.6,
+            "end": 667.6,
+            "text": " n-2"
+        },
+        {
+            "start": 667.6,
+            "end": 668.6,
+            "text": " k calls"
+        },
+        {
+            "start": 668.6,
+            "end": 669.6,
+            "text": " this is actually a"
+        },
+        {
+            "start": 669.6,
+            "end": 670.6,
+            "text": " direct variation of 1"
+        },
+        {
+            "start": 670.6,
+            "end": 671.6,
+            "text": " ddp Fibonacci solution."
+        },
+        {
+            "start": 671.6,
+            "end": 672.6,
+            "text": " And Fibonacci"
+        },
+        {
+            "start": 672.6,
+            "end": 673.6,
+            "text": " lecture"
+        },
+        {
+            "start": 673.6,
+            "end": 674.6,
+            "text": " we talked about"
+        },
+        {
+            "start": 674.6,
+            "end": 675.6,
+            "text": " if we want to apply"
+        },
+        {
+            "start": 675.6,
+            "end": 676.6,
+            "text": " on any problem"
+        },
+        {
+            "start": 676.6,
+            "end": 677.6,
+            "text": " then the problem"
+        },
+        {
+            "start": 677.6,
+            "end": 678.6,
+            "text": " needs to"
+        },
+        {
+            "start": 678.6,
+            "end": 679.6,
+            "text": " satisfy two characteristics."
+        },
+        {
+            "start": 679.6,
+            "end": 680.6,
+            "text": " Which I had"
+        },
+        {
+            "start": 680.6,
+            "end": 681.6,
+            "text": " first of all"
+        },
+        {
+            "start": 681.6,
+            "end": 682.6,
+            "text": " overlapping"
+        },
+        {
+            "start": 682.6,
+            "end": 683.6,
+            "text": " all the problems"
+        },
+        {
+            "start": 683.6,
+            "end": 684.6,
+            "text": " means"
+        },
+        {
+            "start": 684.6,
+            "end": 685.6,
+            "text": " we play in"
+        },
+        {
+            "start": 685.6,
+            "end": 686.6,
+            "text": " brute force"
+        },
+        {
+            "start": 686.6,
+            "end": 687.6,
+            "text": " recursion"
+        },
+        {
+            "start": 687.6,
+            "end": 688.6,
+            "text": " in all the problems"
+        },
+        {
+            "start": 688.6,
+            "end": 689.6,
+            "text": " in the brute force"
+        },
+        {
+            "start": 689.6,
+            "end": 690.6,
+            "text": " recursion we"
+        },
+        {
+            "start": 690.6,
+            "end": 691.6,
+            "text": " calculate"
+        },
+        {
+            "start": 691.6,
+            "end": 692.6,
+            "text": " once and for that"
+        },
+        {
+            "start": 692.6,
+            "end": 693.6,
+            "text": " we take time"
+        },
+        {
+            "start": 693.6,
+            "end": 694.6,
+            "text": " complexity"
+        },
+        {
+            "start": 694.6,
+            "end": 695.6,
+            "text": " exponential"
+        },
+        {
+            "start": 695.6,
+            "end": 696.6,
+            "text": " which is"
+        },
+        {
+            "start": 696.6,
+            "end": 697.6,
+            "text": " optimized by dp"
+        },
+        {
+            "start": 697.6,
+            "end": 698.6,
+            "text": " f of 5"
+        },
+        {
+            "start": 698.6,
+            "end": 699.6,
+            "text": " f of 3 call"
+        },
+        {
+            "start": 699.6,
+            "end": 700.6,
+            "text": " f of 3"
+        },
+        {
+            "start": 700.6,
+            "end": 701.6,
+            "text": " f of 3"
+        },
+        {
+            "start": 701.6,
+            "end": 702.6,
+            "text": " f of 3"
+        },
+        {
+            "start": 702.6,
+            "end": 703.6,
+            "text": " f of 3"
+        },
+        {
+            "start": 703.6,
+            "end": 704.6,
+            "text": " f of 3"
+        },
+        {
+            "start": 704.6,
+            "end": 705.6,
+            "text": " f of 3"
+        },
+        {
+            "start": 705.6,
+            "end": 706.6,
+            "text": " f of 3"
+        },
+        {
+            "start": 706.6,
+            "end": 707.6,
+            "text": " f of 3"
+        },
+        {
+            "start": 707.6,
+            "end": 708.6,
+            "text": " f of 3"
+        },
+        {
+            "start": 708.6,
+            "end": 709.6,
+            "text": " f of 3"
+        },
+        {
+            "start": 709.6,
+            "end": 710.6,
+            "text": " f of 3"
+        },
+        {
+            "start": 710.6,
+            "end": 711.6,
+            "text": " f of 3"
+        },
+        {
+            "start": 711.6,
+            "end": 712.6,
+            "text": " f of 3"
+        },
+        {
+            "start": 712.6,
+            "end": 713.6,
+            "text": " f of 3"
+        },
+        {
+            "start": 713.6,
+            "end": 714.4,
+            "text": " f of 3"
+        },
+        {
+            "start": 714.4,
+            "end": 716.4,
+            "text": " f of 2"
+        },
+        {
+            "start": 716.4,
+            "end": 717.66,
+            "text": " f to"
+        },
+        {
+            "start": 717.66,
+            "end": 718.36,
+            "text": " n"
+        },
+        {
+            "start": 718.36,
+            "end": 719.36,
+            "text": " i"
+        },
+        {
+            "start": 719.36,
+            "end": 720.4,
+            "text": " f"
+        },
+        {
+            "start": 720.4,
+            "end": 721.4,
+            "text": " f"
+        },
+        {
+            "start": 721.4,
+            "end": 721.4399999999999,
+            "text": " f of"
+        },
+        {
+            "start": 721.4399999999999,
+            "end": 722.4399999999999,
+            "text": " 4"
+        },
+        {
+            "start": 722.4399999999999,
+            "end": 723.16,
+            "text": " f of"
+        },
+        {
+            "start": 723.16,
+            "end": 724.18,
+            "text": " u"
+        },
+        {
+            "start": 724.18,
+            "end": 725.04,
+            "text": " f of"
+        },
+        {
+            "start": 725.04,
+            "end": 727.4,
+            "text": " f of"
+        },
+        {
+            "start": 727.4,
+            "end": 728.4399999999999,
+            "text": " f of dn"
+        },
+        {
+            "start": 728.4399999999999,
+            "end": 729.4,
+            "text": " f"
+        },
+        {
+            "start": 729.4,
+            "end": 730.4,
+            "text": " f of"
+        },
+        {
+            "start": 730.4,
+            "end": 731.48,
+            "text": " dn"
+        },
+        {
+            "start": 731.48,
+            "end": 733.24,
+            "text": " f of"
+        },
+        {
+            "start": 733.24,
+            "end": 734.92,
+            "text": " f of"
+        },
+        {
+            "start": 734.92,
+            "end": 735.6,
+            "text": " 2"
+        },
+        {
+            "start": 735.6,
+            "end": 736.74,
+            "text": " f"
+        },
+        {
+            "start": 736.74,
+            "end": 737.84,
+            "text": " f of"
+        },
+        {
+            "start": 737.84,
+            "end": 738.72,
+            "text": " 3"
+        },
+        {
+            "start": 738.72,
+            "end": 739.36,
+            "text": " f of"
+        },
+        {
+            "start": 739.36,
+            "end": 742.4399999999999,
+            "text": " 3"
+        },
+        {
+            "start": 742.4399999999999,
+            "end": 743.96,
+            "text": " f of n"
+        },
+        {
+            "start": 743.96,
+            "end": 746.96,
+            "text": " Satisfy ire and that is why we know that in this question"
+        },
+        {
+            "start": 746.96,
+            "end": 749.96,
+            "text": " Plane recursion to optimize our dynamic programming"
+        },
+        {
+            "start": 749.96,
+            "end": 752.96,
+            "text": " Co-apply. Dynamic programming to apply"
+        },
+        {
+            "start": 752.96,
+            "end": 755.96,
+            "text": " K2 te reek here, we can use memorization dp, tabulation dp"
+        },
+        {
+            "start": 755.96,
+            "end": 758.96,
+            "text": " Use. Sapsi, let's start with the solution of memorization dp."
+        },
+        {
+            "start": 758.96,
+            "end": 761.96,
+            "text": " OAS can enter or interviews can enter, so we have to pick"
+        },
+        {
+            "start": 761.96,
+            "end": 764.96,
+            "text": " 1 solution. Mostly i will advise you to go with"
+        },
+        {
+            "start": 764.96,
+            "end": 767.96,
+            "text": " Tabulation solution, what is the reason and"
+        },
+        {
+            "start": 767.96,
+            "end": 770.96,
+            "text": " Collardium lecture 1 in this question. But because"
+        },
+        {
+            "start": 770.96,
+            "end": 774.96,
+            "text": " We are covering first part in dp, so i am going to cover both of the"
+        },
+        {
+            "start": 774.96,
+            "end": 777.96,
+            "text": " Possible ways to solve this problem. So let's talk about"
+        },
+        {
+            "start": 777.96,
+            "end": 780.96,
+            "text": " Memoization dp. Memoization dp, what do we do in"
+        },
+        {
+            "start": 780.96,
+            "end": 784.96,
+            "text": " Recursive solution, we take a storage value."
+        },
+        {
+            "start": 784.96,
+            "end": 788.96,
+            "text": " So in memorization we take a 1D array or"
+        },
+        {
+            "start": 788.96,
+            "end": 791.96,
+            "text": " 2D array and we store our values, which are"
+        },
+        {
+            "start": 791.96,
+            "end": 794.96,
+            "text": " Intermediate results, which are calculated in the"
+        },
+        {
+            "start": 794.96,
+            "end": 799.96,
+            "text": " B. Recursion is called as fn-2 if fn-3 is called"
+        },
+        {
+            "start": 799.96,
+            "end": 802.96,
+            "text": " So the number of the points we have is the answer of"
+        },
+        {
+            "start": 802.96,
+            "end": 806.96,
+            "text": " All these points. We will store an array inside. Let's take an example of"
+        },
+        {
+            "start": 806.96,
+            "end": 810.96,
+            "text": " This array and we will store different values inside this array."
+        },
+        {
+            "start": 810.96,
+            "end": 815.96,
+            "text": " This value is 1, 2, 3, 4 and in the array, we can"
+        },
+        {
+            "start": 815.96,
+            "end": 818.96,
+            "text": " Name it dpi. What does dpi mean? dpi will store our"
+        },
+        {
+            "start": 818.96,
+            "end": 824.96,
+            "text": " Number of ways for climbing i-stairs. So i-number"
+        },
+        {
+            "start": 824.96,
+            "end": 826.96,
+            "text": " Of the steps we are also applying to climb the way we"
+        },
+        {
+            "start": 826.96,
+            "end": 829.96,
+            "text": " Are. Intermediate results are. So we will store this value"
+        },
+        {
+            "start": 829.96,
+            "end": 834.96,
+            "text": " And instead of making calls, Recursion calls every time"
+        },
+        {
+            "start": 834.96,
+            "end": 836.96,
+            "text": " For every i-tham, what we will do is we will"
+        },
+        {
+            "start": 836.96,
+            "end": 839.96,
+            "text": " Already use existing results to use our dpi array."
+        },
+        {
+            "start": 839.96,
+            "end": 841.96,
+            "text": " And the code that we already covered in the"
+        },
+        {
+            "start": 841.96,
+            "end": 844.96,
+            "text": " Codes has already been made. So we have to change"
+        },
+        {
+            "start": 844.96,
+            "end": 847.96,
+            "text": " The code inside this Recursion a little bit. Which is"
+        },
+        {
+            "start": 847.96,
+            "end": 850.96,
+            "text": " Basically, first we will start with, or in fact"
+        },
+        {
+            "start": 850.96,
+            "end": 854.96,
+            "text": " A helper function is made. Let's create an integer helper"
+        },
+        {
+            "start": 854.96,
+            "end": 856.96,
+            "text": " The function inside this, we will write the code of the"
+        },
+        {
+            "start": 856.96,
+            "end": 858.96,
+            "text": " Dynamic programming. In this, our integer will be"
+        },
+        {
+            "start": 858.96,
+            "end": 861.96,
+            "text": " In this, our integer will be in value plus we will send a"
+        },
+        {
+            "start": 861.96,
+            "end": 864.96,
+            "text": " Vector of integer value and let's call it dpi."
+        },
+        {
+            "start": 864.96,
+            "end": 868.96,
+            "text": " So what will be in dpi? We will shift this"
+        },
+        {
+            "start": 868.96,
+            "end": 873.96,
+            "text": " All logic into our helper function. And this is now"
+        },
+        {
+            "start": 873.96,
+            "end": 875.96,
+            "text": " The call for helper function in which we will pass"
+        },
+        {
+            "start": 875.96,
+            "end": 879.96,
+            "text": " Our dpi array. So what will be the call?"
+        },
+        {
+            "start": 879.96,
+            "end": 882.96,
+            "text": " The call will be that we will check before we calculate"
+        },
+        {
+            "start": 882.96,
+            "end": 884.96,
+            "text": " What will we do? We will check that the answer already"
+        },
+        {
+            "start": 884.96,
+            "end": 887.96,
+            "text": " We do not exist in our dpi array. So dpi array"
+        },
+        {
+            "start": 887.96,
+            "end": 892.96,
+            "text": " If dpi is not equal to minus 1, we will"
+        },
+        {
+            "start": 892.96,
+            "end": 895.96,
+            "text": " Basically initialize our dpi array with minus 1 values."
+        },
+        {
+            "start": 895.96,
+            "end": 898.96,
+            "text": " And wherever we calculate the answer, let's suppose"
+        },
+        {
+            "start": 898.96,
+            "end": 901.96,
+            "text": " N is equal to 1. If we calculate the answer, then"
+        },
+        {
+            "start": 901.96,
+            "end": 904.96,
+            "text": " Our value will be 1k equal. N is equal to 2 or 3."
+        },
+        {
+            "start": 904.96,
+            "end": 907.96,
+            "text": " So here the value will be 2, 3k equal. N is equal to 4."
+        },
+        {
+            "start": 907.96,
+            "end": 910.96,
+            "text": " So here the value will be 5k equal. And in this way,"
+        },
+        {
+            "start": 910.96,
+            "end": 915.96,
+            "text": " Where the value will not be minus 1. So we already calculated the answer."
+        },
+        {
+            "start": 915.96,
+            "end": 921.96,
+            "text": " So here we can directly return the solution. This will actually be dpi of n."
+        },
+        {
+            "start": 921.96,
+            "end": 924.96,
+            "text": " We will return the solution of dpi of n."
+        },
+        {
+            "start": 924.96,
+            "end": 927.96,
+            "text": " We will not place the calls before we calculate the answer."
+        },
+        {
+            "start": 927.96,
+            "end": 931.96,
+            "text": " And we will store the value before we return it."
+        },
+        {
+            "start": 931.96,
+            "end": 934.96,
+            "text": " We can set the base case as a homazet."
+        },
+        {
+            "start": 934.96,
+            "end": 938.96,
+            "text": " And here in the main function, now we will create a dpi array"
+        },
+        {
+            "start": 938.96,
+            "end": 941.96,
+            "text": " And initialize it with n plus 1 values."
+        },
+        {
+            "start": 941.96,
+            "end": 943.96,
+            "text": " We can initialize it with n plus 1 values."
+        },
+        {
+            "start": 943.96,
+            "end": 947.96,
+            "text": " And we will place the call of our helper function in the"
+        },
+        {
+            "start": 947.96,
+            "end": 951.96,
+            "text": " wheel pass n and we will also pass the dpi array."
+        },
+        {
+            "start": 951.96,
+            "end": 956.96,
+            "text": " And when we create the dpi array, we are also going to initialize it with minus 1 values."
+        },
+        {
+            "start": 956.96,
+            "end": 961.96,
+            "text": " So let's run our code. And run, and we have clear the test cases."
+        },
+        {
+            "start": 961.96,
+            "end": 964.96,
+            "text": " Let's also submit this memoization solution."
+        },
+        {
+            "start": 964.96,
+            "end": 966.96,
+            "text": " And our code is successfully submit."
+        },
+        {
+            "start": 966.96,
+            "end": 968.96,
+            "text": " Now this is the memoization solution."
+        },
+        {
+            "start": 968.96,
+            "end": 971.96,
+            "text": " We can solve the same problem with tabulation."
+        },
+        {
+            "start": 971.96,
+            "end": 977.96,
+            "text": " And the problem with the tabulation is that we discussed the first lecture of the trick."
+        },
+        {
+            "start": 977.96,
+            "end": 980.96,
+            "text": " Let's also discuss the same thing in this lecture."
+        },
+        {
+            "start": 980.96,
+            "end": 983.96,
+            "text": " Basically, if we want to solve any question with tabulation,"
+        },
+        {
+            "start": 983.96,
+            "end": 989.96,
+            "text": " then first of all, we decide the tabulation in which way we will store our intermediate results."
+        },
+        {
+            "start": 989.96,
+            "end": 991.96,
+            "text": " And we also assign some meaning."
+        },
+        {
+            "start": 992.96,
+            "end": 996.96,
+            "text": " Like we know that we have a lot of problems with the climbing stairs."
+        },
+        {
+            "start": 996.96,
+            "end": 999.96,
+            "text": " And we have a lot of problems with climbing stairs."
+        },
+        {
+            "start": 999.96,
+            "end": 1002.96,
+            "text": " And as soon as the value of n is reduced, our problem will be reduced."
+        },
+        {
+            "start": 1002.96,
+            "end": 1006.96,
+            "text": " And the smallest problem is n is equal to 1 or n is equal to 2."
+        },
+        {
+            "start": 1006.96,
+            "end": 1009.96,
+            "text": " So the value of n is the same as the dpi array."
+        },
+        {
+            "start": 1009.96,
+            "end": 1012.96,
+            "text": " The smaller the value of n is the smaller the dpi array."
+        },
+        {
+            "start": 1012.96,
+            "end": 1015.96,
+            "text": " So we have the intermediate results."
+        },
+        {
+            "start": 1015.96,
+            "end": 1018.96,
+            "text": " So n minus 1 is the result of n minus 2 is the result of n minus 3."
+        },
+        {
+            "start": 1018.96,
+            "end": 1020.96,
+            "text": " And the result of n minus 3 is the result of n minus 3."
+        },
+        {
+            "start": 1020.96,
+            "end": 1023.96,
+            "text": " We can store it in an array."
+        },
+        {
+            "start": 1023.96,
+            "end": 1028.96,
+            "text": " We will store the values in this array in the same way we will use them in the same tabulation."
+        },
+        {
+            "start": 1028.96,
+            "end": 1031.96,
+            "text": " And we will assign the meaning in this array."
+        },
+        {
+            "start": 1031.96,
+            "end": 1034.96,
+            "text": " Which means, what is the value of n minus 3 in every index i?"
+        },
+        {
+            "start": 1034.96,
+            "end": 1036.96,
+            "text": " So what is the value of n minus 3 in the dpi?"
+        },
+        {
+            "start": 1036.96,
+            "end": 1039.96,
+            "text": " The value of n minus 3 in the same way is the same."
+        },
+        {
+            "start": 1039.96,
+            "end": 1041.96,
+            "text": " Meaning, we have to assign the meaning here."
+        },
+        {
+            "start": 1041.96,
+            "end": 1045.96,
+            "text": " The majority of the cases is related to the meaning of n minus 3."
+        },
+        {
+            "start": 1045.96,
+            "end": 1047.96,
+            "text": " Which is the final answer in the array."
+        },
+        {
+            "start": 1047.96,
+            "end": 1050.96,
+            "text": " In this question, we have to calculate the final answer."
+        },
+        {
+            "start": 1050.96,
+            "end": 1052.96,
+            "text": " How many numbers of ways will it be?"
+        },
+        {
+            "start": 1052.96,
+            "end": 1056.96,
+            "text": " So the meaning we will assign that is also going to be the total number of ways."
+        },
+        {
+            "start": 1056.96,
+            "end": 1063.96,
+            "text": " So the dpi means that how many total ways to climb i stairs?"
+        },
+        {
+            "start": 1063.96,
+            "end": 1067.96,
+            "text": " So the value we have to calculate is the same meaning."
+        },
+        {
+            "start": 1067.96,
+            "end": 1072.96,
+            "text": " We assign each of our intermediate cells or each of our intermediate index."
+        },
+        {
+            "start": 1072.96,
+            "end": 1077.96,
+            "text": " The second step is basically to initialize."
+        },
+        {
+            "start": 1077.96,
+            "end": 1079.96,
+            "text": " So if we are going to solve this question with tabulation,"
+        },
+        {
+            "start": 1079.96,
+            "end": 1082.96,
+            "text": " then tabulation means bottom up."
+        },
+        {
+            "start": 1082.96,
+            "end": 1085.96,
+            "text": " First of all, we solve the small problem."
+        },
+        {
+            "start": 1085.96,
+            "end": 1087.96,
+            "text": " Meaning, we solve n is equal to zero."
+        },
+        {
+            "start": 1087.96,
+            "end": 1090.96,
+            "text": " Then we solve one, then we solve two, then we solve three."
+        },
+        {
+            "start": 1090.96,
+            "end": 1092.96,
+            "text": " And then we solve the big problem."
+        },
+        {
+            "start": 1092.96,
+            "end": 1096.96,
+            "text": " So when we initialize, we initialize for the smallest possible solution,"
+        },
+        {
+            "start": 1096.96,
+            "end": 1098.96,
+            "text": " which we already know."
+        },
+        {
+            "start": 1098.96,
+            "end": 1104.96,
+            "text": " Like we already know in climbing stairs, what is the solution for n is equal to 2?"
+        },
+        {
+            "start": 1104.96,
+            "end": 1108.96,
+            "text": " In fact, we can also write the solution for n is equal to zero."
+        },
+        {
+            "start": 1108.96,
+            "end": 1112.96,
+            "text": " Even though our constraints are in the minimum values of n,"
+        },
+        {
+            "start": 1112.96,
+            "end": 1115.96,
+            "text": " but generally, if this question is in the OAs,"
+        },
+        {
+            "start": 1115.96,
+            "end": 1118.96,
+            "text": " then we consider n is equal to zero for the value of 1 as a solution."
+        },
+        {
+            "start": 1118.96,
+            "end": 1123.96,
+            "text": " Because if the zero is in the stairs, we don't have any step to climb."
+        },
+        {
+            "start": 1123.96,
+            "end": 1125.96,
+            "text": " So we can think of it in this way."
+        },
+        {
+            "start": 1125.96,
+            "end": 1129.96,
+            "text": " Otherwise, we can initialize one and two for n is equal to one."
+        },
+        {
+            "start": 1129.96,
+            "end": 1132.96,
+            "text": " And we have one way and two for n is equal to two."
+        },
+        {
+            "start": 1132.96,
+            "end": 1133.96,
+            "text": " We have two ways."
+        },
+        {
+            "start": 1133.96,
+            "end": 1137.96,
+            "text": " So all the values we already know for n is to initialize them."
+        },
+        {
+            "start": 1137.96,
+            "end": 1144.96,
+            "text": " And then finally comes the third step, which is solving from bottom to up."
+        },
+        {
+            "start": 1144.96,
+            "end": 1149.96,
+            "text": " Meaning, we calculate the big problem with small problem."
+        },
+        {
+            "start": 1149.96,
+            "end": 1151.96,
+            "text": " How do we perform this step?"
+        },
+        {
+            "start": 1151.96,
+            "end": 1153.96,
+            "text": " This is the most important step of tabulation."
+        },
+        {
+            "start": 1153.96,
+            "end": 1157.96,
+            "text": " Basically, we consider the big solution as a small problem."
+        },
+        {
+            "start": 1157.96,
+            "end": 1159.96,
+            "text": " And then we calculate the big problem."
+        },
+        {
+            "start": 1159.96,
+            "end": 1164.96,
+            "text": " If the problem of small problem is already computed by dp,"
+        },
+        {
+            "start": 1164.96,
+            "end": 1170.96,
+            "text": " that is, n minus 1 and n minus 2 is already computed by dp."
+        },
+        {
+            "start": 1170.96,
+            "end": 1174.96,
+            "text": " So we use these two to compute f of n."
+        },
+        {
+            "start": 1174.96,
+            "end": 1177.96,
+            "text": " Which is basically applying the recurrence relation."
+        },
+        {
+            "start": 1177.96,
+            "end": 1181.96,
+            "text": " So in dp, we think that if the problem of small problem is the optimal solution,"
+        },
+        {
+            "start": 1181.96,
+            "end": 1184.96,
+            "text": " then we can calculate the big problem solution."
+        },
+        {
+            "start": 1184.96,
+            "end": 1189.96,
+            "text": " So whatever our dp approach is, we have to trust that the problem of small problem is already calculated."
+        },
+        {
+            "start": 1189.96,
+            "end": 1192.96,
+            "text": " For this particular question of climbing stairs,"
+        },
+        {
+            "start": 1192.96,
+            "end": 1195.96,
+            "text": " how will we see the tabulation code?"
+        },
+        {
+            "start": 1195.96,
+            "end": 1199.96,
+            "text": " First of all, we are going to create a vector of integer values."
+        },
+        {
+            "start": 1199.96,
+            "end": 1202.96,
+            "text": " Which I already know is the vector of integer values."
+        },
+        {
+            "start": 1202.96,
+            "end": 1206.96,
+            "text": " We can take the size of n plus 1, and the size of n is also taken."
+        },
+        {
+            "start": 1206.96,
+            "end": 1208.96,
+            "text": " But I wanted to keep the index values constant."
+        },
+        {
+            "start": 1208.96,
+            "end": 1212.96,
+            "text": " And then we will initialize the smallest values."
+        },
+        {
+            "start": 1212.96,
+            "end": 1217.96,
+            "text": " So we can say that this is basically our dp array."
+        },
+        {
+            "start": 1217.96,
+            "end": 1222.96,
+            "text": " So we can say that dp of 1 value will be 1, and dp of 2 value will be 2."
+        },
+        {
+            "start": 1222.96,
+            "end": 1226.96,
+            "text": " And then we can start the tabulation code from the big size of the tabulation."
+        },
+        {
+            "start": 1226.96,
+            "end": 1229.96,
+            "text": " Where we will start from i equal to 3,"
+        },
+        {
+            "start": 1229.96,
+            "end": 1232.96,
+            "text": " from i less than equal to n to the 3."
+        },
+        {
+            "start": 1232.96,
+            "end": 1234.96,
+            "text": " Because 1 or 2 is already known as solution,"
+        },
+        {
+            "start": 1234.96,
+            "end": 1236.96,
+            "text": " from 3 to n to the n."
+        },
+        {
+            "start": 1236.96,
+            "end": 1239.96,
+            "text": " And we will calculate the solution."
+        },
+        {
+            "start": 1239.96,
+            "end": 1243.96,
+            "text": " We will assume that if we want to calculate solution for i,"
+        },
+        {
+            "start": 1243.96,
+            "end": 1247.96,
+            "text": " then the first value of all values is already taken out for optimal solution."
+        },
+        {
+            "start": 1247.96,
+            "end": 1249.96,
+            "text": " This is our dp's trust."
+        },
+        {
+            "start": 1249.96,
+            "end": 1254.96,
+            "text": " i minus 1 is also solution, i minus 2 is also solution, i minus 3 is also solution."
+        },
+        {
+            "start": 1254.96,
+            "end": 1256.96,
+            "text": " And the first value of the solution is also solution."
+        },
+        {
+            "start": 1256.96,
+            "end": 1259.96,
+            "text": " So how do we climb the number of stairs?"
+        },
+        {
+            "start": 1259.96,
+            "end": 1267.96,
+            "text": " That is equal to dp of i is equal to dp of i minus 1 plus dp of i minus 2."
+        },
+        {
+            "start": 1267.96,
+            "end": 1270.96,
+            "text": " And this is how we write the code for tabulation dp."
+        },
+        {
+            "start": 1270.96,
+            "end": 1275.96,
+            "text": " So nth number of stairs will be solution for us, dp of n."
+        },
+        {
+            "start": 1275.96,
+            "end": 1279.96,
+            "text": " And this is our final answer, which we will return from our function."
+        },
+        {
+            "start": 1279.96,
+            "end": 1284.96,
+            "text": " So this is the entire logic for tabulation dp for solving the climbing stairs problem."
+        },
+        {
+            "start": 1284.96,
+            "end": 1286.96,
+            "text": " Let's talk about the code."
+        },
+        {
+            "start": 1286.96,
+            "end": 1289.96,
+            "text": " We don't have to do anything in the code, but we have the same logic."
+        },
+        {
+            "start": 1289.96,
+            "end": 1292.96,
+            "text": " In fact, we don't need to make the function on help."
+        },
+        {
+            "start": 1292.96,
+            "end": 1294.96,
+            "text": " We can create the same dp array,"
+        },
+        {
+            "start": 1294.96,
+            "end": 1299.96,
+            "text": " we can start with n plus 1 value from n plus 1."
+        },
+        {
+            "start": 1299.96,
+            "end": 1303.96,
+            "text": " And let's initialize dp of 1 with 1."
+        },
+        {
+            "start": 1303.96,
+            "end": 1307.96,
+            "text": " And let's initialize dp of 2 with 2."
+        },
+        {
+            "start": 1307.96,
+            "end": 1310.96,
+            "text": " Now we can do this initialization for dp of 0 and 1."
+        },
+        {
+            "start": 1310.96,
+            "end": 1313.96,
+            "text": " But the value of n in the question is given as 1."
+        },
+        {
+            "start": 1313.96,
+            "end": 1314.96,
+            "text": " And 2 is more appropriate."
+        },
+        {
+            "start": 1314.96,
+            "end": 1316.96,
+            "text": " Then we write the entire loop."
+        },
+        {
+            "start": 1316.96,
+            "end": 1319.96,
+            "text": " Because we hold the problems in the tabulation."
+        },
+        {
+            "start": 1319.96,
+            "end": 1325.96,
+            "text": " We start from i equal to 3, we go till n i plus plus."
+        },
+        {
+            "start": 1325.96,
+            "end": 1332.96,
+            "text": " And here we know that dp of i is equal to dp of i minus 1 plus dp of i minus 2."
+        },
+        {
+            "start": 1332.96,
+            "end": 1337.96,
+            "text": " And finally, whatever our answer is, we will return it from here, which is dp of n,"
+        },
+        {
+            "start": 1337.96,
+            "end": 1338.96,
+            "text": " which is our final solution."
+        },
+        {
+            "start": 1339.96,
+            "end": 1344.96,
+            "text": " And if you look at the tabulation code, this code looks more clean as compared to memorization."
+        },
+        {
+            "start": 1344.96,
+            "end": 1347.96,
+            "text": " Because memorization has to be recognized in the first place."
+        },
+        {
+            "start": 1347.96,
+            "end": 1348.96,
+            "text": " But you have to memorize it."
+        },
+        {
+            "start": 1348.96,
+            "end": 1351.96,
+            "text": " Plus there is also a risk of stack overflow."
+        },
+        {
+            "start": 1351.96,
+            "end": 1354.96,
+            "text": " Because we simply have to make a table in the tabulation."
+        },
+        {
+            "start": 1354.96,
+            "end": 1356.96,
+            "text": " And we have to write our iteration code."
+        },
+        {
+            "start": 1356.96,
+            "end": 1361.96,
+            "text": " Also, the tabulation code can be used in our initial base case values."
+        },
+        {
+            "start": 1361.96,
+            "end": 1367.96,
+            "text": " If we have a solution, or a problem is that if n is equal to 1"
+        },
+        {
+            "start": 1367.96,
+            "end": 1372.96,
+            "text": " or n value is equal to 2, then we need to create a vector in that case."
+        },
+        {
+            "start": 1372.96,
+            "end": 1375.96,
+            "text": " In that case, we can return our n as our answer."
+        },
+        {
+            "start": 1375.96,
+            "end": 1378.96,
+            "text": " And this also makes sense because if the value of n is equal to 1,"
+        },
+        {
+            "start": 1378.96,
+            "end": 1381.96,
+            "text": " so n is equal to 1, our dp area will be created."
+        },
+        {
+            "start": 1381.96,
+            "end": 1385.96,
+            "text": " This second-divada index does not exist."
+        },
+        {
+            "start": 1385.96,
+            "end": 1388.96,
+            "text": " So let's run the code and submit it."
+        },
+        {
+            "start": 1388.96,
+            "end": 1391.96,
+            "text": " Our code is successfully submit."
+        },
+        {
+            "start": 1391.96,
+            "end": 1395.96,
+            "text": " And this is the way of tabulation dp to solve this problem."
+        },
+        {
+            "start": 1395.96,
+            "end": 1399.96,
+            "text": " Now, we can do one more optimization in the code of this tabulation,"
+        },
+        {
+            "start": 1399.96,
+            "end": 1401.96,
+            "text": " which is memory optimization."
+        },
+        {
+            "start": 1401.96,
+            "end": 1404.96,
+            "text": " Memory optimization means that the vector we used right now"
+        },
+        {
+            "start": 1404.96,
+            "end": 1407.96,
+            "text": " to store our intermediate values for dp vector."
+        },
+        {
+            "start": 1407.96,
+            "end": 1411.96,
+            "text": " We don't need dp vector. We can also remove it."
+        },
+        {
+            "start": 1411.96,
+            "end": 1414.96,
+            "text": " If we look carefully, then for every i,"
+        },
+        {
+            "start": 1414.96,
+            "end": 1419.96,
+            "text": " we need two values from the first and the first."
+        },
+        {
+            "start": 1419.96,
+            "end": 1423.96,
+            "text": " So if we want to calculate dp of 4,"
+        },
+        {
+            "start": 1423.96,
+            "end": 1427.96,
+            "text": " then that is equal to dp of 3 plus dp of 2."
+        },
+        {
+            "start": 1427.96,
+            "end": 1430.96,
+            "text": " We don't need dp of 1, dp of 0."
+        },
+        {
+            "start": 1430.96,
+            "end": 1434.96,
+            "text": " So we only need to track the last two values."
+        },
+        {
+            "start": 1434.96,
+            "end": 1437.96,
+            "text": " So we can call this our previous one."
+        },
+        {
+            "start": 1437.96,
+            "end": 1440.96,
+            "text": " And we can call this value our previous two."
+        },
+        {
+            "start": 1440.96,
+            "end": 1444.96,
+            "text": " So we can take two extra variables, which we need to store in the values."
+        },
+        {
+            "start": 1444.96,
+            "end": 1446.96,
+            "text": " So we need to create a vector."
+        },
+        {
+            "start": 1446.96,
+            "end": 1449.96,
+            "text": " So let's do that memory optimization."
+        },
+        {
+            "start": 1449.96,
+            "end": 1451.96,
+            "text": " I can take a variable previous one."
+        },
+        {
+            "start": 1451.96,
+            "end": 1456.96,
+            "text": " And I can take a variable previous two."
+        },
+        {
+            "start": 1456.96,
+            "end": 1462.96,
+            "text": " In previous two, we will store our n equal to 1."
+        },
+        {
+            "start": 1462.96,
+            "end": 1464.96,
+            "text": " We will store our solution in previous one."
+        },
+        {
+            "start": 1464.96,
+            "end": 1467.96,
+            "text": " In the n equal to 2, we will store our solution."
+        },
+        {
+            "start": 1467.96,
+            "end": 1472.96,
+            "text": " So this is our dp1, dp2, and our previous two and previous one."
+        },
+        {
+            "start": 1472.96,
+            "end": 1475.96,
+            "text": " In previous two, we are basically using n minus two."
+        },
+        {
+            "start": 1475.96,
+            "end": 1477.96,
+            "text": " So we are going to store our previous one."
+        },
+        {
+            "start": 1477.96,
+            "end": 1479.96,
+            "text": " That means we are storing our n minus one."
+        },
+        {
+            "start": 1479.96,
+            "end": 1482.96,
+            "text": " So here, what is going to be the answer?"
+        },
+        {
+            "start": 1482.96,
+            "end": 1484.96,
+            "text": " We will also take a variable."
+        },
+        {
+            "start": 1484.96,
+            "end": 1485.96,
+            "text": " This is the result."
+        },
+        {
+            "start": 1485.96,
+            "end": 1488.96,
+            "text": " And we will initialize our previous one."
+        },
+        {
+            "start": 1488.96,
+            "end": 1490.96,
+            "text": " Because we don't know what the value of n is."
+        },
+        {
+            "start": 1490.96,
+            "end": 1492.96,
+            "text": " So in that case, we have to return two values."
+        },
+        {
+            "start": 1492.96,
+            "end": 1495.96,
+            "text": " So we will initialize that as previous one."
+        },
+        {
+            "start": 1495.96,
+            "end": 1497.96,
+            "text": " So every time, whatever result we have,"
+        },
+        {
+            "start": 1497.96,
+            "end": 1502.96,
+            "text": " that result is going to be equal to previous one plus previous two."
+        },
+        {
+            "start": 1502.96,
+            "end": 1505.96,
+            "text": " And in every step, we will have to update."
+        },
+        {
+            "start": 1505.96,
+            "end": 1508.96,
+            "text": " So previous two will store now previous one."
+        },
+        {
+            "start": 1508.96,
+            "end": 1514.96,
+            "text": " Value and previous one value will store now the result value for the next iteration."
+        },
+        {
+            "start": 1514.96,
+            "end": 1518.96,
+            "text": " And in the last, we will return our result value."
+        },
+        {
+            "start": 1518.96,
+            "end": 1522.96,
+            "text": " So let's run this code and submit it."
+        },
+        {
+            "start": 1522.96,
+            "end": 1526.96,
+            "text": " And this is how we solve the problem of climbing stairs with dynamic programming."
+        },
+        {
+            "start": 1526.96,
+            "end": 1529.96,
+            "text": " So in today's lecture, we have discussed our climbing stairs problem"
+        },
+        {
+            "start": 1529.96,
+            "end": 1534.96,
+            "text": " and in fact, we have discussed the recursive solution."
+        },
+        {
+            "start": 1534.96,
+            "end": 1537.96,
+            "text": " Plus, we have also discussed the tabulation solution."
+        },
+        {
+            "start": 1537.96,
+            "end": 1540.96,
+            "text": " Both of these memorization and tabulation DPS"
+        },
+        {
+            "start": 1540.96,
+            "end": 1543.96,
+            "text": " have the time complexity of solution that will be big of n."
+        },
+        {
+            "start": 1543.96,
+            "end": 1547.96,
+            "text": " And in tabulation, we have discussed memory optimization."
+        },
+        {
+            "start": 1547.96,
+            "end": 1551.96,
+            "text": " Because of which, in terms of space complexity,"
+        },
+        {
+            "start": 1551.96,
+            "end": 1555.96,
+            "text": " memory optimization, the space complexity that is also big of one."
+        },
+        {
+            "start": 1556.96,
+            "end": 1561.96,
+            "text": " So this is the most optimized solution for solving climbing stairs using dynamic programming."
+        },
+        {
+            "start": 1561.96,
+            "end": 1564.96,
+            "text": " So I hope that today's lecture will be clearly understood clearly."
+        },
+        {
+            "start": 1564.96,
+            "end": 1566.96,
+            "text": " And if you have successfully completed today's lecture,"
+        },
+        {
+            "start": 1566.96,
+            "end": 1568.96,
+            "text": " then you can mark your attendance down in the comments."
+        },
+        {
+            "start": 1568.96,
+            "end": 1570.96,
+            "text": " And also share your DSA progress with me on Twitter,"
+        },
+        {
+            "start": 1570.96,
+            "end": 1573.96,
+            "text": " just link up in the description box in the description box."
+        },
+        {
+            "start": 1573.96,
+            "end": 1578.96,
+            "text": " And you can solve more dynamic programming related problems in the DSA sheet and in the DP sheet."
+        },
+        {
+            "start": 1578.96,
+            "end": 1580.96,
+            "text": " Both of them will link in the description box in the description box."
+        },
+        {
+            "start": 1580.96,
+            "end": 1581.96,
+            "text": " So for today's lesson,"
+        },
+        {
+            "start": 1581.96,
+            "end": 1582.96,
+            "text": " see you in the next lecture."
+        },
+        {
+            "start": 1582.96,
+            "end": 1584.96,
+            "text": " Till then, keep learning and keep exploring."
+        }
+    ]
+}

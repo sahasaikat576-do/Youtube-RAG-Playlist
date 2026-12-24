@@ -1,0 +1,2098 @@
+{
+    "video_id": "33b1M980cCA",
+    "title": "Build Tree from Preorder & Inorder | DSA Series : L.90",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve the problem of constructing a tree from pre-order and in-order sequence. Now if we want to question any other DSC, then that waste playlist will be available also there is a link for a company-wise DSC sheet in the description box. To start with the question of the start, this problem is called building a tree or constructing a tree from pre-order sequence and in-order sequence. So a binary tree which we have got both these sequences given and we have to reconstruct our tree twice. This problem is also 105 on lead, which is the function that we have to complete. Now whenever we talk about pre-order and in-order sequence, what exactly is a pre-order sequence? Pre-order sequence means that we will travel our route first. Then we will travel the entire, or traverse the entire left sub tree and then we will traverse the entire right sub tree. So these two rules follow which we have both the sequences of both of us. Whenever we talk about pre-order sequence of our tree, we can say that pre-order sequence gives us a guarantee that where our tree root exists? If we take pre-order sequence of any tree, then the value of the root is equal to the value of the root. So if we take pre-order sequence of the root, then we will take the value of the root and the value of the root is equal to the value of the root. So the value of the root will always be the first value in the sequence. Which means that the first value of the pre-order is the first of the three. That is going to be the root of our tree. So we have always available our tree root from the first time, whenever we have pre-order sequence available. So we have constructed a tree node. Now we will follow the pre-order sequence to construct our tree. So we will construct a tree node as we have been used to. But the problem with pre-order sequences is that we have to know the root. But we do not know when our tree root is finished and when our right tree is started. For example, if we look at these nodes, if we have this information, then we do not know that the node that we have in the left will come in the rest of the nodes in the right. Or 9 and 20 will come in the left and 15 and 7 right. How can we distribute it in this way? So here we will help our in-order sequence. Basically, where the left is finished and where the right is started. This information will tell us in-order sequence. How will it tell? In-order sequence, we have come in the root middle. Which means that once we have found our root, the whole left is in the left part of the tree. The right part of the right is in the right part of the tree. For example, we have already found out that 3 is going to be the root of the tree. In fact, we can also ask here that this is the root of the tree. Now, if we look for this root in-order sequence, then this root exists in this order sequence. Which means that the values in the root are in the left and the values in the right and the values in the root are in the right. So, as we found out the values, we can build the left and right of the tree in-order sequence. Now, because we have already decided that we will build our tree pre-order sequence. Which means that first of all, we will build the left and right of the tree to get a value. We will go to 9. We already know that 9 is our left and left of the tree. Which means that here in 3, we are going to construct a new node with the value 9. As we have built the 9, we have found out that the entire left and left of the tree is already built. Now, we will try to build the right of the tree. To build the right of the tree, we will go to another value and go to 20. Now, as we have come to the 20th value, we know that we can build a node of 20. And this node is the right of our tree because we should come to the right of the tree pre-order sequence. We have covered our root. We have covered our left of the tree. Now, all the nodes are saved from the right of the tree. And in the right of the tree, we will also encounter the first node that we will encounter. That is going to be 20. So, what can we do? We can attach it with 3 and 20. But now, the problem arises is that all the right of the tree was 15, 20 and 7. We have built it with 20. Now, we do not know this. We will only see the pre-order sequence of the left of the tree and the right of the tree. So, we will help to get this order sequence from the second node. That is, if we imagine that our root node is 20, so, the node in the left of the tree is the right of our right of the tree, which means that, as we will move forward, if we have 15, then 15 is part of the left of the tree. Which means, we will have 15 in the left of the tree of the tree. And similarly, if we move forward one more step, then 7 is the part of the right of the tree of the tree. So, we will create a new node that goes to 7 and finally, we will have a binary tree of this tree. So, how we have created the tree? We have created the tree along with the pre-order sequence. And, in order sequence, we check this thing that, which node is in our left of the tree and which node is in our right of the tree. So, this is the tree that we basically have to create. Now, in this whole logic, we can convert the whole code into the same. Basically, first of all, let's look at the smallest steps. In which we know that we have to do one by one and do one by one, to go on different different values of the pre-order sequence. And, there, we will create a node for each single value. Now, this node is in the left of the tree or in the right of the tree. Now, we will not worry about it. Let us try to create a function. Let's call this function build tree. In the build tree, we will pass one by one, our pre-order sequence, which will be a vector. We will pass one by one in order sequence, which will also be a vector. And, we can pass an index value, which will be an integer value, which we will pass the reference, so that every function is updated on the level. In the beginning, the index value will be zero, then one will be two, and so on. So, in this case, we can pass an index value, which we will initialize with zero. So, let's suppose we have three values that exist. First of all, we have to build our tree root in this function. The root is going to be the current value, where our pre-order index is pointing. So, pre-order index is the value of our pre-order index. That is going to be the root of the tree. Then, for the next iteration, we will do pre-order index plus plus, and this is something that we are passing by reference. We pass the order by reference, pre-order also pass by reference, these are already given in the function. Now, as we have built our root node, now, we will call the recursive, pre-order sequence yz to build the left sub tree, and to build the right sub tree. That is, we will drop a function on our recursive, that we have to build the left sub tree and the left sub tree. We will assume that if we build our root, we will build one node. So, recursively, our function will also build the left sub tree and the right sub tree. We will simply answer all the answers, and we will attach this root node. So, this is the beauty of recursion when we are dealing with binary trees, we have to do a single function inside. So, first of all, we will call our build tree function, which will pass our pre-order index. We will pass these order sequence, and we will pass the pre-order index, similarly, from the second, pre-order, in-order, and pre-order index. Now, we are going to assume that our first function call is recursive call, we will build the left sub tree for our root, and we will build the right sub tree for our second recursive call. But here, there is a slight issue that occurs. The root of the left sub tree and the right sub tree, we are thinking that our recursive call will be built. But how do we track the node of the root of the left sub tree? How do we track the node of the root of the right sub tree? So, here, we will use our in-order sequence. Basically, we know that in the root of the left sub tree, where we also exist in the order, let's suppose, here, our root exists on this index. So, the left sub tree value node is minus 1 to the x, the right sub tree value node is plus 1 to the x, so, we always know in the order of the range, where the left sub tree and the right sub tree will exist. For example, let us try to imagine this entire in-order sequence as an array. So, let us visualize this once. If we start with the value of the left, and start with the value of the right, then all the index values that we have are existing. Initially, when we are talking about the root of the whole tree, this is the tree root. So, these all values are brought into the range of this whole tree. Now, as soon as we find the root of the tree, inside the in-order sequence, then, next time, when we construct the left sub tree, then we don't need all the in-order in-order. We only need the in-order of the left sub tree. And where the left sub tree is from, where the in-order of the left sub tree is, the in-order of the left sub tree is basically this part, which means that the left sub tree is from the index L, if this is my index, yes, let us call this in-order index. If this is the in-order index of the root, then this in-order index is the minus 1 of the root. Similarly, if we talk about all the in-order of the right sub tree, then the in-order sequence of these nodes exists here, which means that this in-order index is from plus 1, where our right boundary exists there. So, in this way, we can divide these in two parts of the in-order sequence, based on the range, where our valid values exist, depending upon the left sub tree, or the right sub tree. Let us take another example. Let us suppose we only need to build this tree. To build this tree, we have the area that is going to be 15, 20 and 7. Now, here, this is going to be the in-order index that we have. So, where does the left sub tree exist? The left sub tree is taken from the left index, and the right sub tree is taken from the index plus 1, and the right boundary is taken from the right sub tree. So, we always have a range of valid in-order values that we have to exist. We need valid in-order values, because we have to find the root in-order sequence. In-order sequence, we will find the root. Now, we will know that the node that exists in the left sub tree, the right sub tree, is going to pass the value of our boundaries, basically, the left boundary and the right boundary index. Now, as we have the left and right boundary in-order, we can search the root inside the in-order sequence. We will search the root in this way. Basically, if this is the root value, or this is the pre-order index value, then we will search the in-order sequence from left to right. So, we can find a function from the other one, which will be the search function, which will work as if we search the in-order in the whole node, and returns the index. So, here, we will discuss the function of the simple search function. It is going to be a very simple logic. It is going to be a basic for loop. Here, we have our in-order sequence. Along with that, we will search the value of our pre-order, which we need to search. And, with that, we have the boundary in-order, which is basically the left and right boundary, where we will search. From here, this function will return index, or in-order index, where we also get this value. So, here, we will call our search function, which will pass in-order sequence. We will pass the left value, right value, and we will pass the pre-order, which is currently our current root, which is pre-order index. All these values will be added, and we will return this in-order index. So, when we want to build a left subtree, we will pass the boundaries in it from left to 2 in-order index minus 1. Similarly, to build a right, we will pass in-order index plus 1 and right. So, in this way, we will have the root left and right subtree built. And, finally, this function's function is the work of our entire root, or return the tree, so, we will return the root of our tree. So, this is the overall logic on the basis of which we are going to construct our binary tree with the help of pre-order and in-order. Now, here, we can get a condition of our null nodes. Basically, we will keep building valid nodes till now. We will keep building valid nodes till now, until we have a valid boundary in this order. For example, if we are building a left subtree for 3, then we will build a 9-value node. Now, even if 9, we will exist one left subtree and right subtree. Like, if 9 is a left subtree, then this 9 is a right subtree. But, because for 9-value, only 9-value will be built for 9-value. So, how will we find out that for 9-value, we will have to have 9-value, and 9-value, and 9-value. So, we will use our boundary values. Basically, whenever our value is invalid, that means, we should have a null node form here. Which means, we will have a small base here, that if our left value becomes greater than the right value, in that case, we will not have to build any valid value, then we will return the tree and null tree. So, this is the overall logic to solve our problem. Let's convert this code into a code code. Now, the code code is the function that we have to complete. This function has two parameters in it. But we need additional parameters. So, what we are going to do is, we will create a new function of similar signature of this. Let's call it the helper function. The pre-order and in-order sequence has been created. Along with that, our pre-index will be, there will be an integer left and integer right boundary. So, we simply call our helper function with pre-order sequence, in-order sequence. We will definitely keep pre-order index. But because we are passing by reference, we have to make a variable first. And we will pass this variable here. Then, the left boundary is going to be, right boundary is going to be in-order.size-1. So, this is the right boundary. So, the helper function that we will return in value, that will be our tree and we will return it from there. In the helper function, we will write the whole logic. The logic means that, first of all, we will construct our tree root. So, this is going to be a new tree node. Which is going to pass pre-order pre-index. As soon as we create a node, we will create a root node. Similarly, we will place our pre-order index in-order. So that we can talk about the future levels for updated index. After that, we need to search this root value inside in-order. So, we will call a search function in which we will pass in-order. We will pass the left and right boundary. And this is the value that we want to search for. If we search from here, we will have the value of our in-order index. After that, we will call the helper function. To build the tree recursively, first of all, we will build the left subtree. Pass pre-order index left, in-order index minus 1. So, from here, we will get the root left. From here, we will get the root left. Similarly, we will have the root right. In which, we will pass index plus 1, right, right. And finally, we will return our root. Here, we will have the base that if the left value becomes greater than the right value, in that case, we will return the root. So, this is the overall entire logic, which is the tree constructed on our basis. Now, we will complete our search function. The return type of search function will basically be an integer value. So, this is the function that we are trying to complete. So, integer search, which is inside our in-order, will be the same. We are going to have left. In fact, we will start with the left. Or, let's keep it left and right. Left, right. And the value that we want to search for. So, we can just run a loop. I is equal to left, I less than equal to right. We will do the I plus plus. If we have the in-order of I value, we will get the value of the in-order. That means, we have our index in here. We can return the I value from here. Now, we have the given in the question, that the tree that we are trying to build, the sequences that we always have, are the valid sequences. Which means, we will always have an index value. But, we will write a case here, if it doesn't get the value, then return the minus 1, even though this minus 1 will never return. So, this is the search function, and this is the helper function. Now, before we run the code, we will keep this pre index plus plus, this is the statement, because we are using the older value of pre index in this search code. So, let us now run our code, and try and submit it. So, in this way, we successfully have completed the problem of constructing our binary tree. We can do a lot of brief dry run, basically, dry run means, let's see how the problem is going to execute. We know that we will start with 3 parameters, we will start with a pre-order index, we will have a left value, which will be our right value. So, first of all, our function call will be pre-order index 0, 0, and right value for 4. So, here, this is going to be the left value, this is going to be the right value, and now, the pre-order index will exist here. As we will go to pre-order index 0, first of all, we have to construct our root node, which is going to be 3. As we construct our 3, we will search for this 3 from left to right, this means, we will get 3 here. As we get 3, we will do the pre-order index plus plus plus, and we will call the left sub tree for all the sub tree. The left sub tree means, we will call it 9, we will call the first call for the left sub tree for the first call. Then, our pre-order index is 1, then with that, the limit of the left is 0 and the limit of the right is also equal to 0. In this function call, we will build the index 1 node which is equal to 9. So, we have built the 9 node, and now we will find 9 in our in order sequence. 9, we are in order sequence, we are going to get here. Which means, the left sub tree and right sub tree will be called. When we apply the left sub tree, it will lead to a null value. We will set the base case here. Which means, we will set the null value here with the null value. Similarly, in the right sub tree, we will set the null value here. So, we will also have null value here. And we will come back and return and come here. Which means, 9 is going to get attached to 3 as the left sub tree. Then, we will apply the right sub tree to 3. Now, our pre-order index has already come to 20. As we built our 9. Now, the right sub tree will be called to build the right sub tree. We have pre-order index from 2. The left will be for the right and the 4. So, we are going to construct a new node. Which is going to be equal to 20. We have built 20. So, we will search it in order. In order, we have left boundary. We have right boundary on 15. So, we will search for 20. So, this is in order index. In order index means, we can build the future tree. In order index, we have pre-order. We will do plus plus. So, here we will apply the left sub tree to the left. Which means, we will apply 3 to the left. Where, the left value will be 2. The right value will be 2. So, we will get a new node here. Which is going to be 15. Similarly, we will have null and 15 to the right. Similarly, we will have null and 15 to the right. Now, as soon as we built the 15, we will apply 7. And, 7 will be the right sub tree's call. Where, index is going to be 4. We will take 4 to the right and build it in 4th. Which means, we are building this 7 value. As soon as we build the 7 value, we will be able to do a 20 to the right. We will be able to go back to 20. So, in this way, all the functions we have are going to run. And we will eventually get this binary tree as a result. So, this is how the brief dry run of the entire solution looks like. If you have successfully completed today's problem, then you can market it in us, down in the comments. And, you can also share your progress with me on Twitter, which is coming up in the description box. And, we will get it in the next lecture. Till then, keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.44,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve the problem"
+        },
+        {
+            "start": 8.44,
+            "end": 11.68,
+            "text": " of constructing a tree from pre-order and in-order sequence."
+        },
+        {
+            "start": 11.68,
+            "end": 15.4,
+            "text": " Now if we want to question any other DSC, then that waste playlist will be available"
+        },
+        {
+            "start": 15.4,
+            "end": 18.92,
+            "text": " also there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 18.92,
+            "end": 23.2,
+            "text": " To start with the question of the start, this problem is called building a tree or constructing"
+        },
+        {
+            "start": 23.2,
+            "end": 26.28,
+            "text": " a tree from pre-order sequence and in-order sequence."
+        },
+        {
+            "start": 26.52,
+            "end": 30.28,
+            "text": " So a binary tree which we have got both these sequences given and we have to reconstruct"
+        },
+        {
+            "start": 30.28,
+            "end": 32.88,
+            "text": " our tree twice."
+        },
+        {
+            "start": 32.88,
+            "end": 38.0,
+            "text": " This problem is also 105 on lead, which is the function that we have to complete."
+        },
+        {
+            "start": 38.0,
+            "end": 44.44,
+            "text": " Now whenever we talk about pre-order and in-order sequence, what exactly is a pre-order sequence?"
+        },
+        {
+            "start": 44.44,
+            "end": 47.96,
+            "text": " Pre-order sequence means that we will travel our route first."
+        },
+        {
+            "start": 47.96,
+            "end": 52.760000000000005,
+            "text": " Then we will travel the entire, or traverse the entire left sub tree and then we will traverse"
+        },
+        {
+            "start": 52.760000000000005,
+            "end": 54.72,
+            "text": " the entire right sub tree."
+        },
+        {
+            "start": 54.72,
+            "end": 59.12,
+            "text": " So these two rules follow which we have both the sequences of both of us."
+        },
+        {
+            "start": 59.12,
+            "end": 64.72,
+            "text": " Whenever we talk about pre-order sequence of our tree, we can say that pre-order sequence"
+        },
+        {
+            "start": 64.72,
+            "end": 69.12,
+            "text": " gives us a guarantee that where our tree root exists?"
+        },
+        {
+            "start": 69.12,
+            "end": 74.08,
+            "text": " If we take pre-order sequence of any tree, then the value of the root is equal to"
+        },
+        {
+            "start": 74.08,
+            "end": 75.08,
+            "text": " the value of the root."
+        },
+        {
+            "start": 75.08,
+            "end": 79.4,
+            "text": " So if we take pre-order sequence of the root, then we will take the value of the root"
+        },
+        {
+            "start": 79.4,
+            "end": 83.48,
+            "text": " and the value of the root is equal to the value of the root."
+        },
+        {
+            "start": 83.52000000000001,
+            "end": 88.04,
+            "text": " So the value of the root will always be the first value in the sequence."
+        },
+        {
+            "start": 88.04,
+            "end": 93.28,
+            "text": " Which means that the first value of the pre-order is the first of the three."
+        },
+        {
+            "start": 93.28,
+            "end": 96.4,
+            "text": " That is going to be the root of our tree."
+        },
+        {
+            "start": 96.4,
+            "end": 99.92,
+            "text": " So we have always available our tree root from the first time,"
+        },
+        {
+            "start": 99.92,
+            "end": 102.24000000000001,
+            "text": " whenever we have pre-order sequence available."
+        },
+        {
+            "start": 102.24000000000001,
+            "end": 104.68,
+            "text": " So we have constructed a tree node."
+        },
+        {
+            "start": 104.68,
+            "end": 109.28,
+            "text": " Now we will follow the pre-order sequence to construct our tree."
+        },
+        {
+            "start": 109.32000000000001,
+            "end": 115.0,
+            "text": " So we will construct a tree node as we have been used to."
+        },
+        {
+            "start": 115.0,
+            "end": 118.92,
+            "text": " But the problem with pre-order sequences is that we have to know the root."
+        },
+        {
+            "start": 118.92,
+            "end": 124.64,
+            "text": " But we do not know when our tree root is finished and when our right tree is started."
+        },
+        {
+            "start": 124.64,
+            "end": 127.28,
+            "text": " For example, if we look at these nodes,"
+        },
+        {
+            "start": 127.28,
+            "end": 133.0,
+            "text": " if we have this information, then we do not know that the node that we have in the left"
+        },
+        {
+            "start": 133.0,
+            "end": 135.28,
+            "text": " will come in the rest of the nodes in the right."
+        },
+        {
+            "start": 135.32,
+            "end": 142.08,
+            "text": " Or 9 and 20 will come in the left and 15 and 7 right."
+        },
+        {
+            "start": 142.08,
+            "end": 144.16,
+            "text": " How can we distribute it in this way?"
+        },
+        {
+            "start": 144.16,
+            "end": 146.88,
+            "text": " So here we will help our in-order sequence."
+        },
+        {
+            "start": 146.88,
+            "end": 150.84,
+            "text": " Basically, where the left is finished and where the right is started."
+        },
+        {
+            "start": 150.84,
+            "end": 153.68,
+            "text": " This information will tell us in-order sequence."
+        },
+        {
+            "start": 153.68,
+            "end": 154.8,
+            "text": " How will it tell?"
+        },
+        {
+            "start": 154.8,
+            "end": 157.92000000000002,
+            "text": " In-order sequence, we have come in the root middle."
+        },
+        {
+            "start": 157.92000000000002,
+            "end": 161.24,
+            "text": " Which means that once we have found our root,"
+        },
+        {
+            "start": 161.24,
+            "end": 165.16,
+            "text": " the whole left is in the left part of the tree."
+        },
+        {
+            "start": 165.16,
+            "end": 168.4,
+            "text": " The right part of the right is in the right part of the tree."
+        },
+        {
+            "start": 168.4,
+            "end": 172.72,
+            "text": " For example, we have already found out that 3 is going to be the root of the tree."
+        },
+        {
+            "start": 172.72,
+            "end": 177.20000000000002,
+            "text": " In fact, we can also ask here that this is the root of the tree."
+        },
+        {
+            "start": 177.20000000000002,
+            "end": 180.20000000000002,
+            "text": " Now, if we look for this root in-order sequence,"
+        },
+        {
+            "start": 180.20000000000002,
+            "end": 183.68,
+            "text": " then this root exists in this order sequence."
+        },
+        {
+            "start": 183.68,
+            "end": 191.16000000000003,
+            "text": " Which means that the values in the root are in the left and the values in the right and the values in the root are in the right."
+        },
+        {
+            "start": 191.16,
+            "end": 196.44,
+            "text": " So, as we found out the values, we can build the left and right of the tree in-order sequence."
+        },
+        {
+            "start": 196.44,
+            "end": 200.92,
+            "text": " Now, because we have already decided that we will build our tree pre-order sequence."
+        },
+        {
+            "start": 200.92,
+            "end": 205.07999999999998,
+            "text": " Which means that first of all, we will build the left and right of the tree to get a value."
+        },
+        {
+            "start": 205.07999999999998,
+            "end": 206.32,
+            "text": " We will go to 9."
+        },
+        {
+            "start": 206.32,
+            "end": 209.4,
+            "text": " We already know that 9 is our left and left of the tree."
+        },
+        {
+            "start": 209.4,
+            "end": 215.64,
+            "text": " Which means that here in 3, we are going to construct a new node with the value 9."
+        },
+        {
+            "start": 215.64,
+            "end": 220.24,
+            "text": " As we have built the 9, we have found out that the entire left and left of the tree is already built."
+        },
+        {
+            "start": 220.24,
+            "end": 223.32000000000002,
+            "text": " Now, we will try to build the right of the tree."
+        },
+        {
+            "start": 223.32000000000002,
+            "end": 227.08,
+            "text": " To build the right of the tree, we will go to another value and go to 20."
+        },
+        {
+            "start": 227.08,
+            "end": 231.84,
+            "text": " Now, as we have come to the 20th value, we know that we can build a node of 20."
+        },
+        {
+            "start": 231.84,
+            "end": 236.72,
+            "text": " And this node is the right of our tree because we should come to the right of the tree pre-order sequence."
+        },
+        {
+            "start": 236.72,
+            "end": 238.56,
+            "text": " We have covered our root."
+        },
+        {
+            "start": 238.56,
+            "end": 240.68,
+            "text": " We have covered our left of the tree."
+        },
+        {
+            "start": 240.68,
+            "end": 244.28,
+            "text": " Now, all the nodes are saved from the right of the tree."
+        },
+        {
+            "start": 244.28,
+            "end": 247.04000000000002,
+            "text": " And in the right of the tree, we will also encounter the first node that we will encounter."
+        },
+        {
+            "start": 247.04000000000002,
+            "end": 248.60000000000002,
+            "text": " That is going to be 20."
+        },
+        {
+            "start": 248.6,
+            "end": 251.56,
+            "text": " So, what can we do? We can attach it with 3 and 20."
+        },
+        {
+            "start": 251.56,
+            "end": 258.32,
+            "text": " But now, the problem arises is that all the right of the tree was 15, 20 and 7."
+        },
+        {
+            "start": 258.32,
+            "end": 260.88,
+            "text": " We have built it with 20."
+        },
+        {
+            "start": 260.88,
+            "end": 262.36,
+            "text": " Now, we do not know this."
+        },
+        {
+            "start": 262.36,
+            "end": 268.76,
+            "text": " We will only see the pre-order sequence of the left of the tree and the right of the tree."
+        },
+        {
+            "start": 268.76,
+            "end": 271.71999999999997,
+            "text": " So, we will help to get this order sequence from the second node."
+        },
+        {
+            "start": 271.71999999999997,
+            "end": 274.96,
+            "text": " That is, if we imagine that our root node is 20,"
+        },
+        {
+            "start": 275.0,
+            "end": 280.52,
+            "text": " so, the node in the left of the tree is the right of our right of the tree,"
+        },
+        {
+            "start": 280.52,
+            "end": 283.23999999999995,
+            "text": " which means that, as we will move forward,"
+        },
+        {
+            "start": 283.23999999999995,
+            "end": 286.56,
+            "text": " if we have 15, then 15 is part of the left of the tree."
+        },
+        {
+            "start": 286.56,
+            "end": 289.91999999999996,
+            "text": " Which means, we will have 15 in the left of the tree of the tree."
+        },
+        {
+            "start": 289.91999999999996,
+            "end": 294.96,
+            "text": " And similarly, if we move forward one more step, then 7 is the part of the right of the tree of the tree."
+        },
+        {
+            "start": 294.96,
+            "end": 298.96,
+            "text": " So, we will create a new node that goes to 7 and finally,"
+        },
+        {
+            "start": 298.96,
+            "end": 302.0,
+            "text": " we will have a binary tree of this tree."
+        },
+        {
+            "start": 302.04,
+            "end": 303.84,
+            "text": " So, how we have created the tree?"
+        },
+        {
+            "start": 303.84,
+            "end": 307.84,
+            "text": " We have created the tree along with the pre-order sequence."
+        },
+        {
+            "start": 307.84,
+            "end": 310.8,
+            "text": " And, in order sequence, we check this thing that,"
+        },
+        {
+            "start": 310.8,
+            "end": 316.64,
+            "text": " which node is in our left of the tree and which node is in our right of the tree."
+        },
+        {
+            "start": 316.64,
+            "end": 319.36,
+            "text": " So, this is the tree that we basically have to create."
+        },
+        {
+            "start": 319.36,
+            "end": 323.08,
+            "text": " Now, in this whole logic, we can convert the whole code into the same."
+        },
+        {
+            "start": 323.08,
+            "end": 325.76,
+            "text": " Basically, first of all, let's look at the smallest steps."
+        },
+        {
+            "start": 325.76,
+            "end": 328.12,
+            "text": " In which we know that we have to do one by one and do one by one,"
+        },
+        {
+            "start": 328.12,
+            "end": 331.76,
+            "text": " to go on different different values of the pre-order sequence."
+        },
+        {
+            "start": 331.8,
+            "end": 335.68,
+            "text": " And, there, we will create a node for each single value."
+        },
+        {
+            "start": 335.68,
+            "end": 338.88,
+            "text": " Now, this node is in the left of the tree or in the right of the tree."
+        },
+        {
+            "start": 338.88,
+            "end": 340.71999999999997,
+            "text": " Now, we will not worry about it."
+        },
+        {
+            "start": 340.71999999999997,
+            "end": 343.12,
+            "text": " Let us try to create a function."
+        },
+        {
+            "start": 343.12,
+            "end": 345.84,
+            "text": " Let's call this function build tree."
+        },
+        {
+            "start": 345.84,
+            "end": 348.44,
+            "text": " In the build tree, we will pass one by one,"
+        },
+        {
+            "start": 348.44,
+            "end": 351.64,
+            "text": " our pre-order sequence, which will be a vector."
+        },
+        {
+            "start": 351.64,
+            "end": 355.28,
+            "text": " We will pass one by one in order sequence, which will also be a vector."
+        },
+        {
+            "start": 355.28,
+            "end": 357.76,
+            "text": " And, we can pass an index value,"
+        },
+        {
+            "start": 357.76,
+            "end": 360.32,
+            "text": " which will be an integer value, which we will pass the reference,"
+        },
+        {
+            "start": 360.36,
+            "end": 362.76,
+            "text": " so that every function is updated on the level."
+        },
+        {
+            "start": 362.76,
+            "end": 364.44,
+            "text": " In the beginning, the index value will be zero,"
+        },
+        {
+            "start": 364.44,
+            "end": 367.15999999999997,
+            "text": " then one will be two, and so on."
+        },
+        {
+            "start": 367.15999999999997,
+            "end": 371.56,
+            "text": " So, in this case, we can pass an index value,"
+        },
+        {
+            "start": 371.56,
+            "end": 374.88,
+            "text": " which we will initialize with zero."
+        },
+        {
+            "start": 374.88,
+            "end": 377.88,
+            "text": " So, let's suppose we have three values that exist."
+        },
+        {
+            "start": 377.88,
+            "end": 382.0,
+            "text": " First of all, we have to build our tree root in this function."
+        },
+        {
+            "start": 382.0,
+            "end": 383.56,
+            "text": " The root is going to be the current value,"
+        },
+        {
+            "start": 383.56,
+            "end": 386.32,
+            "text": " where our pre-order index is pointing."
+        },
+        {
+            "start": 386.32,
+            "end": 391.64,
+            "text": " So, pre-order index is the value of our pre-order index."
+        },
+        {
+            "start": 391.64,
+            "end": 393.64,
+            "text": " That is going to be the root of the tree."
+        },
+        {
+            "start": 393.64,
+            "end": 397.56,
+            "text": " Then, for the next iteration, we will do pre-order index plus plus,"
+        },
+        {
+            "start": 397.56,
+            "end": 400.52,
+            "text": " and this is something that we are passing by reference."
+        },
+        {
+            "start": 400.52,
+            "end": 402.44,
+            "text": " We pass the order by reference,"
+        },
+        {
+            "start": 402.44,
+            "end": 404.24,
+            "text": " pre-order also pass by reference,"
+        },
+        {
+            "start": 404.24,
+            "end": 405.8,
+            "text": " these are already given in the function."
+        },
+        {
+            "start": 405.8,
+            "end": 408.36,
+            "text": " Now, as we have built our root node,"
+        },
+        {
+            "start": 408.36,
+            "end": 410.24,
+            "text": " now, we will call the recursive,"
+        },
+        {
+            "start": 410.24,
+            "end": 413.64,
+            "text": " pre-order sequence yz to build the left sub tree,"
+        },
+        {
+            "start": 413.64,
+            "end": 415.12,
+            "text": " and to build the right sub tree."
+        },
+        {
+            "start": 415.12,
+            "end": 418.04,
+            "text": " That is, we will drop a function on our recursive,"
+        },
+        {
+            "start": 418.04,
+            "end": 420.44,
+            "text": " that we have to build the left sub tree and the left sub tree."
+        },
+        {
+            "start": 420.44,
+            "end": 423.68,
+            "text": " We will assume that if we build our root,"
+        },
+        {
+            "start": 423.68,
+            "end": 425.28000000000003,
+            "text": " we will build one node."
+        },
+        {
+            "start": 425.28000000000003,
+            "end": 429.0,
+            "text": " So, recursively, our function will also build the left sub tree and the right sub tree."
+        },
+        {
+            "start": 429.0,
+            "end": 430.72,
+            "text": " We will simply answer all the answers,"
+        },
+        {
+            "start": 430.72,
+            "end": 432.92,
+            "text": " and we will attach this root node."
+        },
+        {
+            "start": 432.92,
+            "end": 434.4,
+            "text": " So, this is the beauty of recursion"
+        },
+        {
+            "start": 434.4,
+            "end": 436.96,
+            "text": " when we are dealing with binary trees,"
+        },
+        {
+            "start": 436.96,
+            "end": 439.32,
+            "text": " we have to do a single function inside."
+        },
+        {
+            "start": 439.32,
+            "end": 442.28000000000003,
+            "text": " So, first of all, we will call our build tree function,"
+        },
+        {
+            "start": 442.28000000000003,
+            "end": 444.88,
+            "text": " which will pass our pre-order index."
+        },
+        {
+            "start": 444.92,
+            "end": 446.96,
+            "text": " We will pass these order sequence,"
+        },
+        {
+            "start": 446.96,
+            "end": 450.04,
+            "text": " and we will pass the pre-order index,"
+        },
+        {
+            "start": 450.04,
+            "end": 452.56,
+            "text": " similarly, from the second,"
+        },
+        {
+            "start": 452.56,
+            "end": 454.44,
+            "text": " pre-order,"
+        },
+        {
+            "start": 454.44,
+            "end": 455.64,
+            "text": " in-order,"
+        },
+        {
+            "start": 455.64,
+            "end": 457.8,
+            "text": " and pre-order index."
+        },
+        {
+            "start": 457.8,
+            "end": 462.04,
+            "text": " Now, we are going to assume that our first function call is recursive call,"
+        },
+        {
+            "start": 462.04,
+            "end": 465.28,
+            "text": " we will build the left sub tree for our root,"
+        },
+        {
+            "start": 465.28,
+            "end": 470.28,
+            "text": " and we will build the right sub tree for our second recursive call."
+        },
+        {
+            "start": 470.28,
+            "end": 473.44,
+            "text": " But here, there is a slight issue that occurs."
+        },
+        {
+            "start": 473.48,
+            "end": 475.4,
+            "text": " The root of the left sub tree and the right sub tree,"
+        },
+        {
+            "start": 475.4,
+            "end": 478.52,
+            "text": " we are thinking that our recursive call will be built."
+        },
+        {
+            "start": 478.52,
+            "end": 483.28,
+            "text": " But how do we track the node of the root of the left sub tree?"
+        },
+        {
+            "start": 483.28,
+            "end": 487.36,
+            "text": " How do we track the node of the root of the right sub tree?"
+        },
+        {
+            "start": 487.36,
+            "end": 490.84,
+            "text": " So, here, we will use our in-order sequence."
+        },
+        {
+            "start": 490.84,
+            "end": 494.2,
+            "text": " Basically, we know that in the root of the left sub tree,"
+        },
+        {
+            "start": 494.2,
+            "end": 497.0,
+            "text": " where we also exist in the order,"
+        },
+        {
+            "start": 497.0,
+            "end": 499.88,
+            "text": " let's suppose, here, our root exists on this index."
+        },
+        {
+            "start": 499.88,
+            "end": 503.12,
+            "text": " So, the left sub tree value node is minus 1 to the x,"
+        },
+        {
+            "start": 503.12,
+            "end": 507.8,
+            "text": " the right sub tree value node is plus 1 to the x,"
+        },
+        {
+            "start": 507.8,
+            "end": 510.6,
+            "text": " so, we always know in the order of the range,"
+        },
+        {
+            "start": 510.6,
+            "end": 514.44,
+            "text": " where the left sub tree and the right sub tree will exist."
+        },
+        {
+            "start": 514.44,
+            "end": 521.2,
+            "text": " For example, let us try to imagine this entire in-order sequence as an array."
+        },
+        {
+            "start": 521.2,
+            "end": 522.72,
+            "text": " So, let us visualize this once."
+        },
+        {
+            "start": 522.72,
+            "end": 526.28,
+            "text": " If we start with the value of the left,"
+        },
+        {
+            "start": 526.28,
+            "end": 528.88,
+            "text": " and start with the value of the right,"
+        },
+        {
+            "start": 528.88,
+            "end": 532.24,
+            "text": " then all the index values that we have are existing."
+        },
+        {
+            "start": 532.24,
+            "end": 535.6800000000001,
+            "text": " Initially, when we are talking about the root of the whole tree,"
+        },
+        {
+            "start": 535.6800000000001,
+            "end": 537.16,
+            "text": " this is the tree root."
+        },
+        {
+            "start": 537.16,
+            "end": 540.88,
+            "text": " So, these all values are brought into the range of this whole tree."
+        },
+        {
+            "start": 540.88,
+            "end": 543.72,
+            "text": " Now, as soon as we find the root of the tree,"
+        },
+        {
+            "start": 543.72,
+            "end": 546.92,
+            "text": " inside the in-order sequence,"
+        },
+        {
+            "start": 546.92,
+            "end": 549.8,
+            "text": " then, next time, when we construct the left sub tree,"
+        },
+        {
+            "start": 549.8,
+            "end": 552.92,
+            "text": " then we don't need all the in-order in-order."
+        },
+        {
+            "start": 552.92,
+            "end": 556.08,
+            "text": " We only need the in-order of the left sub tree."
+        },
+        {
+            "start": 556.08,
+            "end": 558.92,
+            "text": " And where the left sub tree is from, where the in-order of the left sub tree is,"
+        },
+        {
+            "start": 558.92,
+            "end": 561.52,
+            "text": " the in-order of the left sub tree is basically this part,"
+        },
+        {
+            "start": 561.52,
+            "end": 566.16,
+            "text": " which means that the left sub tree is from the index L,"
+        },
+        {
+            "start": 566.16,
+            "end": 567.84,
+            "text": " if this is my index, yes,"
+        },
+        {
+            "start": 567.84,
+            "end": 570.4399999999999,
+            "text": " let us call this in-order index."
+        },
+        {
+            "start": 570.4399999999999,
+            "end": 574.28,
+            "text": " If this is the in-order index of the root,"
+        },
+        {
+            "start": 574.28,
+            "end": 577.88,
+            "text": " then this in-order index is the minus 1 of the root."
+        },
+        {
+            "start": 577.88,
+            "end": 582.3199999999999,
+            "text": " Similarly, if we talk about all the in-order of the right sub tree,"
+        },
+        {
+            "start": 582.3199999999999,
+            "end": 585.76,
+            "text": " then the in-order sequence of these nodes exists here,"
+        },
+        {
+            "start": 585.76,
+            "end": 589.92,
+            "text": " which means that this in-order index is from plus 1,"
+        },
+        {
+            "start": 589.92,
+            "end": 593.64,
+            "text": " where our right boundary exists there."
+        },
+        {
+            "start": 593.64,
+            "end": 597.68,
+            "text": " So, in this way, we can divide these in two parts of the in-order sequence,"
+        },
+        {
+            "start": 597.68,
+            "end": 599.16,
+            "text": " based on the range,"
+        },
+        {
+            "start": 599.16,
+            "end": 602.1999999999999,
+            "text": " where our valid values exist,"
+        },
+        {
+            "start": 602.1999999999999,
+            "end": 605.8,
+            "text": " depending upon the left sub tree, or the right sub tree."
+        },
+        {
+            "start": 605.8,
+            "end": 607.04,
+            "text": " Let us take another example."
+        },
+        {
+            "start": 607.04,
+            "end": 609.4399999999999,
+            "text": " Let us suppose we only need to build this tree."
+        },
+        {
+            "start": 609.4399999999999,
+            "end": 616.0,
+            "text": " To build this tree, we have the area that is going to be 15, 20 and 7."
+        },
+        {
+            "start": 616.0,
+            "end": 619.64,
+            "text": " Now, here, this is going to be the in-order index that we have."
+        },
+        {
+            "start": 619.68,
+            "end": 621.92,
+            "text": " So, where does the left sub tree exist?"
+        },
+        {
+            "start": 621.92,
+            "end": 624.8,
+            "text": " The left sub tree is taken from the left index,"
+        },
+        {
+            "start": 624.8,
+            "end": 628.1999999999999,
+            "text": " and the right sub tree is taken from the index plus 1,"
+        },
+        {
+            "start": 628.1999999999999,
+            "end": 630.04,
+            "text": " and the right boundary is taken from the right sub tree."
+        },
+        {
+            "start": 630.04,
+            "end": 633.28,
+            "text": " So, we always have a range of valid in-order values"
+        },
+        {
+            "start": 633.28,
+            "end": 635.24,
+            "text": " that we have to exist."
+        },
+        {
+            "start": 635.24,
+            "end": 637.48,
+            "text": " We need valid in-order values,"
+        },
+        {
+            "start": 637.48,
+            "end": 642.6,
+            "text": " because we have to find the root in-order sequence."
+        },
+        {
+            "start": 642.6,
+            "end": 644.4399999999999,
+            "text": " In-order sequence, we will find the root."
+        },
+        {
+            "start": 644.4399999999999,
+            "end": 647.64,
+            "text": " Now, we will know that the node that exists in the left sub tree,"
+        },
+        {
+            "start": 647.64,
+            "end": 649.3199999999999,
+            "text": " the right sub tree,"
+        },
+        {
+            "start": 649.32,
+            "end": 653.2800000000001,
+            "text": " is going to pass the value of our boundaries,"
+        },
+        {
+            "start": 653.2800000000001,
+            "end": 657.0400000000001,
+            "text": " basically, the left boundary and the right boundary index."
+        },
+        {
+            "start": 657.0400000000001,
+            "end": 660.36,
+            "text": " Now, as we have the left and right boundary in-order,"
+        },
+        {
+            "start": 660.36,
+            "end": 664.84,
+            "text": " we can search the root inside the in-order sequence."
+        },
+        {
+            "start": 664.84,
+            "end": 666.6800000000001,
+            "text": " We will search the root in this way."
+        },
+        {
+            "start": 666.6800000000001,
+            "end": 668.6,
+            "text": " Basically, if this is the root value,"
+        },
+        {
+            "start": 668.6,
+            "end": 670.5600000000001,
+            "text": " or this is the pre-order index value,"
+        },
+        {
+            "start": 670.5600000000001,
+            "end": 674.72,
+            "text": " then we will search the in-order sequence from left to right."
+        },
+        {
+            "start": 674.72,
+            "end": 678.0400000000001,
+            "text": " So, we can find a function from the other one, which will be the search function,"
+        },
+        {
+            "start": 678.04,
+            "end": 682.76,
+            "text": " which will work as if we search the in-order in the whole node,"
+        },
+        {
+            "start": 682.76,
+            "end": 685.3199999999999,
+            "text": " and returns the index."
+        },
+        {
+            "start": 685.3199999999999,
+            "end": 691.04,
+            "text": " So, here, we will discuss the function of the simple search function."
+        },
+        {
+            "start": 691.04,
+            "end": 692.56,
+            "text": " It is going to be a very simple logic."
+        },
+        {
+            "start": 692.56,
+            "end": 694.28,
+            "text": " It is going to be a basic for loop."
+        },
+        {
+            "start": 694.28,
+            "end": 697.56,
+            "text": " Here, we have our in-order sequence."
+        },
+        {
+            "start": 697.56,
+            "end": 702.0,
+            "text": " Along with that, we will search the value of our pre-order,"
+        },
+        {
+            "start": 702.0,
+            "end": 704.12,
+            "text": " which we need to search."
+        },
+        {
+            "start": 704.12,
+            "end": 706.76,
+            "text": " And, with that, we have the boundary in-order,"
+        },
+        {
+            "start": 706.76,
+            "end": 708.84,
+            "text": " which is basically the left and right boundary,"
+        },
+        {
+            "start": 708.84,
+            "end": 710.64,
+            "text": " where we will search."
+        },
+        {
+            "start": 710.64,
+            "end": 714.12,
+            "text": " From here, this function will return index,"
+        },
+        {
+            "start": 714.12,
+            "end": 717.76,
+            "text": " or in-order index, where we also get this value."
+        },
+        {
+            "start": 717.76,
+            "end": 720.2,
+            "text": " So, here, we will call our search function,"
+        },
+        {
+            "start": 720.2,
+            "end": 723.24,
+            "text": " which will pass in-order sequence."
+        },
+        {
+            "start": 723.24,
+            "end": 726.04,
+            "text": " We will pass the left value, right value,"
+        },
+        {
+            "start": 726.04,
+            "end": 729.96,
+            "text": " and we will pass the pre-order, which is currently our current root,"
+        },
+        {
+            "start": 729.96,
+            "end": 732.92,
+            "text": " which is pre-order index."
+        },
+        {
+            "start": 732.92,
+            "end": 734.52,
+            "text": " All these values will be added,"
+        },
+        {
+            "start": 734.52,
+            "end": 737.68,
+            "text": " and we will return this in-order index."
+        },
+        {
+            "start": 737.68,
+            "end": 739.88,
+            "text": " So, when we want to build a left subtree,"
+        },
+        {
+            "start": 739.88,
+            "end": 745.72,
+            "text": " we will pass the boundaries in it from left to 2 in-order index minus 1."
+        },
+        {
+            "start": 745.72,
+            "end": 752.28,
+            "text": " Similarly, to build a right, we will pass in-order index plus 1 and right."
+        },
+        {
+            "start": 752.28,
+            "end": 755.56,
+            "text": " So, in this way, we will have the root left and right subtree built."
+        },
+        {
+            "start": 755.56,
+            "end": 758.36,
+            "text": " And, finally, this function's function is the work of our entire root,"
+        },
+        {
+            "start": 758.36,
+            "end": 759.64,
+            "text": " or return the tree,"
+        },
+        {
+            "start": 759.64,
+            "end": 763.04,
+            "text": " so, we will return the root of our tree."
+        },
+        {
+            "start": 763.0799999999999,
+            "end": 766.5999999999999,
+            "text": " So, this is the overall logic on the basis of which we are going to construct"
+        },
+        {
+            "start": 766.5999999999999,
+            "end": 769.52,
+            "text": " our binary tree with the help of pre-order and in-order."
+        },
+        {
+            "start": 769.52,
+            "end": 772.1999999999999,
+            "text": " Now, here, we can get a condition of our null nodes."
+        },
+        {
+            "start": 772.1999999999999,
+            "end": 775.04,
+            "text": " Basically, we will keep building valid nodes till now."
+        },
+        {
+            "start": 775.04,
+            "end": 777.4,
+            "text": " We will keep building valid nodes till now,"
+        },
+        {
+            "start": 777.4,
+            "end": 780.3199999999999,
+            "text": " until we have a valid boundary in this order."
+        },
+        {
+            "start": 780.3199999999999,
+            "end": 783.16,
+            "text": " For example, if we are building a left subtree for 3,"
+        },
+        {
+            "start": 783.16,
+            "end": 784.92,
+            "text": " then we will build a 9-value node."
+        },
+        {
+            "start": 784.92,
+            "end": 788.3199999999999,
+            "text": " Now, even if 9, we will exist one left subtree and right subtree."
+        },
+        {
+            "start": 788.3199999999999,
+            "end": 791.3199999999999,
+            "text": " Like, if 9 is a left subtree, then this 9 is a right subtree."
+        },
+        {
+            "start": 791.36,
+            "end": 796.12,
+            "text": " But, because for 9-value, only 9-value will be built for 9-value."
+        },
+        {
+            "start": 796.12,
+            "end": 799.4000000000001,
+            "text": " So, how will we find out that for 9-value, we will have to have 9-value,"
+        },
+        {
+            "start": 799.4000000000001,
+            "end": 801.1600000000001,
+            "text": " and 9-value, and 9-value."
+        },
+        {
+            "start": 801.1600000000001,
+            "end": 804.32,
+            "text": " So, we will use our boundary values."
+        },
+        {
+            "start": 804.32,
+            "end": 806.7600000000001,
+            "text": " Basically, whenever our value is invalid,"
+        },
+        {
+            "start": 806.7600000000001,
+            "end": 808.9200000000001,
+            "text": " that means, we should have a null node form here."
+        },
+        {
+            "start": 808.9200000000001,
+            "end": 811.72,
+            "text": " Which means, we will have a small base here,"
+        },
+        {
+            "start": 811.72,
+            "end": 816.1600000000001,
+            "text": " that if our left value becomes greater than the right value,"
+        },
+        {
+            "start": 816.1600000000001,
+            "end": 818.5600000000001,
+            "text": " in that case, we will not have to build any valid value,"
+        },
+        {
+            "start": 818.5600000000001,
+            "end": 820.8000000000001,
+            "text": " then we will return the tree and null tree."
+        },
+        {
+            "start": 820.8,
+            "end": 822.8,
+            "text": " So, this is the overall logic to solve our problem."
+        },
+        {
+            "start": 822.8,
+            "end": 825.28,
+            "text": " Let's convert this code into a code code."
+        },
+        {
+            "start": 825.28,
+            "end": 827.64,
+            "text": " Now, the code code is the function that we have to complete."
+        },
+        {
+            "start": 827.64,
+            "end": 829.92,
+            "text": " This function has two parameters in it."
+        },
+        {
+            "start": 829.92,
+            "end": 832.24,
+            "text": " But we need additional parameters."
+        },
+        {
+            "start": 832.24,
+            "end": 833.28,
+            "text": " So, what we are going to do is,"
+        },
+        {
+            "start": 833.28,
+            "end": 836.8,
+            "text": " we will create a new function of similar signature of this."
+        },
+        {
+            "start": 836.8,
+            "end": 838.8,
+            "text": " Let's call it the helper function."
+        },
+        {
+            "start": 838.8,
+            "end": 842.4,
+            "text": " The pre-order and in-order sequence has been created."
+        },
+        {
+            "start": 842.4,
+            "end": 846.16,
+            "text": " Along with that, our pre-index will be,"
+        },
+        {
+            "start": 846.16,
+            "end": 850.3599999999999,
+            "text": " there will be an integer left and integer right boundary."
+        },
+        {
+            "start": 850.36,
+            "end": 853.48,
+            "text": " So, we simply call our helper function"
+        },
+        {
+            "start": 853.48,
+            "end": 857.48,
+            "text": " with pre-order sequence, in-order sequence."
+        },
+        {
+            "start": 857.48,
+            "end": 859.36,
+            "text": " We will definitely keep pre-order index."
+        },
+        {
+            "start": 859.36,
+            "end": 861.6,
+            "text": " But because we are passing by reference,"
+        },
+        {
+            "start": 861.6,
+            "end": 865.8000000000001,
+            "text": " we have to make a variable first."
+        },
+        {
+            "start": 865.8000000000001,
+            "end": 869.48,
+            "text": " And we will pass this variable here."
+        },
+        {
+            "start": 869.48,
+            "end": 871.52,
+            "text": " Then, the left boundary is going to be,"
+        },
+        {
+            "start": 871.52,
+            "end": 877.32,
+            "text": " right boundary is going to be in-order.size-1."
+        },
+        {
+            "start": 877.32,
+            "end": 878.88,
+            "text": " So, this is the right boundary."
+        },
+        {
+            "start": 878.88,
+            "end": 880.88,
+            "text": " So, the helper function that we will return in value,"
+        },
+        {
+            "start": 880.88,
+            "end": 883.88,
+            "text": " that will be our tree and we will return it from there."
+        },
+        {
+            "start": 883.88,
+            "end": 887.08,
+            "text": " In the helper function, we will write the whole logic."
+        },
+        {
+            "start": 887.08,
+            "end": 889.28,
+            "text": " The logic means that, first of all,"
+        },
+        {
+            "start": 889.28,
+            "end": 892.4399999999999,
+            "text": " we will construct our tree root."
+        },
+        {
+            "start": 892.4399999999999,
+            "end": 895.6,
+            "text": " So, this is going to be a new tree node."
+        },
+        {
+            "start": 895.6,
+            "end": 900.76,
+            "text": " Which is going to pass pre-order pre-index."
+        },
+        {
+            "start": 900.76,
+            "end": 903.68,
+            "text": " As soon as we create a node, we will create a root node."
+        },
+        {
+            "start": 903.68,
+            "end": 906.48,
+            "text": " Similarly, we will place our pre-order index in-order."
+        },
+        {
+            "start": 906.5600000000001,
+            "end": 910.72,
+            "text": " So that we can talk about the future levels for updated index."
+        },
+        {
+            "start": 910.72,
+            "end": 916.28,
+            "text": " After that, we need to search this root value inside in-order."
+        },
+        {
+            "start": 916.28,
+            "end": 920.04,
+            "text": " So, we will call a search function in which we will pass in-order."
+        },
+        {
+            "start": 920.04,
+            "end": 921.84,
+            "text": " We will pass the left and right boundary."
+        },
+        {
+            "start": 921.84,
+            "end": 924.12,
+            "text": " And this is the value that we want to search for."
+        },
+        {
+            "start": 924.12,
+            "end": 927.96,
+            "text": " If we search from here, we will have the value of our in-order index."
+        },
+        {
+            "start": 927.96,
+            "end": 931.08,
+            "text": " After that, we will call the helper function."
+        },
+        {
+            "start": 931.08,
+            "end": 933.52,
+            "text": " To build the tree recursively,"
+        },
+        {
+            "start": 933.52,
+            "end": 935.6800000000001,
+            "text": " first of all, we will build the left subtree."
+        },
+        {
+            "start": 935.68,
+            "end": 938.7199999999999,
+            "text": " Pass pre-order index left,"
+        },
+        {
+            "start": 940.7199999999999,
+            "end": 943.8,
+            "text": " in-order index minus 1."
+        },
+        {
+            "start": 944.8,
+            "end": 947.8399999999999,
+            "text": " So, from here, we will get the root left."
+        },
+        {
+            "start": 948.64,
+            "end": 950.5999999999999,
+            "text": " From here, we will get the root left."
+        },
+        {
+            "start": 950.5999999999999,
+            "end": 953.76,
+            "text": " Similarly, we will have the root right."
+        },
+        {
+            "start": 953.76,
+            "end": 958.12,
+            "text": " In which, we will pass index plus 1,"
+        },
+        {
+            "start": 958.12,
+            "end": 960.4,
+            "text": " right, right."
+        },
+        {
+            "start": 960.4,
+            "end": 963.3599999999999,
+            "text": " And finally, we will return our root."
+        },
+        {
+            "start": 963.4,
+            "end": 968.76,
+            "text": " Here, we will have the base that if the left value becomes greater than the right value,"
+        },
+        {
+            "start": 968.76,
+            "end": 971.24,
+            "text": " in that case, we will return the root."
+        },
+        {
+            "start": 971.24,
+            "end": 973.8000000000001,
+            "text": " So, this is the overall entire logic,"
+        },
+        {
+            "start": 973.8000000000001,
+            "end": 976.24,
+            "text": " which is the tree constructed on our basis."
+        },
+        {
+            "start": 976.24,
+            "end": 978.96,
+            "text": " Now, we will complete our search function."
+        },
+        {
+            "start": 978.96,
+            "end": 982.4,
+            "text": " The return type of search function will basically be an integer value."
+        },
+        {
+            "start": 982.4,
+            "end": 985.64,
+            "text": " So, this is the function that we are trying to complete."
+        },
+        {
+            "start": 985.64,
+            "end": 988.16,
+            "text": " So, integer search,"
+        },
+        {
+            "start": 988.16,
+            "end": 991.6800000000001,
+            "text": " which is inside our in-order,"
+        },
+        {
+            "start": 992.68,
+            "end": 993.92,
+            "text": " will be the same."
+        },
+        {
+            "start": 993.92,
+            "end": 995.0799999999999,
+            "text": " We are going to have left."
+        },
+        {
+            "start": 995.0799999999999,
+            "end": 997.0799999999999,
+            "text": " In fact, we will start with the left."
+        },
+        {
+            "start": 997.8399999999999,
+            "end": 999.8399999999999,
+            "text": " Or, let's keep it left and right."
+        },
+        {
+            "start": 999.8399999999999,
+            "end": 1002.52,
+            "text": " Left, right."
+        },
+        {
+            "start": 1003.3599999999999,
+            "end": 1005.56,
+            "text": " And the value that we want to search for."
+        },
+        {
+            "start": 1005.56,
+            "end": 1007.3199999999999,
+            "text": " So, we can just run a loop."
+        },
+        {
+            "start": 1007.3199999999999,
+            "end": 1009.3199999999999,
+            "text": " I is equal to left,"
+        },
+        {
+            "start": 1009.3199999999999,
+            "end": 1011.3199999999999,
+            "text": " I less than equal to right."
+        },
+        {
+            "start": 1011.3199999999999,
+            "end": 1013.3199999999999,
+            "text": " We will do the I plus plus."
+        },
+        {
+            "start": 1013.3199999999999,
+            "end": 1017.3199999999999,
+            "text": " If we have the in-order of I value,"
+        },
+        {
+            "start": 1017.3199999999999,
+            "end": 1019.3199999999999,
+            "text": " we will get the value of the in-order."
+        },
+        {
+            "start": 1019.3199999999999,
+            "end": 1021.3199999999999,
+            "text": " That means, we have our index in here."
+        },
+        {
+            "start": 1021.48,
+            "end": 1023.48,
+            "text": " We can return the I value from here."
+        },
+        {
+            "start": 1023.48,
+            "end": 1025.48,
+            "text": " Now, we have the given in the question,"
+        },
+        {
+            "start": 1025.48,
+            "end": 1027.48,
+            "text": " that the tree that we are trying to build,"
+        },
+        {
+            "start": 1027.48,
+            "end": 1029.48,
+            "text": " the sequences that we always have,"
+        },
+        {
+            "start": 1029.48,
+            "end": 1030.48,
+            "text": " are the valid sequences."
+        },
+        {
+            "start": 1030.48,
+            "end": 1034.48,
+            "text": " Which means, we will always have an index value."
+        },
+        {
+            "start": 1034.48,
+            "end": 1036.96,
+            "text": " But, we will write a case here,"
+        },
+        {
+            "start": 1036.96,
+            "end": 1037.96,
+            "text": " if it doesn't get the value,"
+        },
+        {
+            "start": 1037.96,
+            "end": 1038.96,
+            "text": " then return the minus 1,"
+        },
+        {
+            "start": 1038.96,
+            "end": 1040.96,
+            "text": " even though this minus 1 will never return."
+        },
+        {
+            "start": 1040.96,
+            "end": 1042.48,
+            "text": " So, this is the search function,"
+        },
+        {
+            "start": 1042.48,
+            "end": 1044.48,
+            "text": " and this is the helper function."
+        },
+        {
+            "start": 1044.48,
+            "end": 1045.96,
+            "text": " Now, before we run the code,"
+        },
+        {
+            "start": 1045.96,
+            "end": 1047.96,
+            "text": " we will keep this pre index plus plus,"
+        },
+        {
+            "start": 1047.96,
+            "end": 1049.96,
+            "text": " this is the statement,"
+        },
+        {
+            "start": 1049.96,
+            "end": 1053.96,
+            "text": " because we are using the older value of pre index in this search code."
+        },
+        {
+            "start": 1053.96,
+            "end": 1055.96,
+            "text": " So, let us now run our code,"
+        },
+        {
+            "start": 1055.96,
+            "end": 1057.96,
+            "text": " and try and submit it."
+        },
+        {
+            "start": 1057.96,
+            "end": 1062.96,
+            "text": " So, in this way, we successfully have completed the problem of constructing our binary tree."
+        },
+        {
+            "start": 1062.96,
+            "end": 1065.96,
+            "text": " We can do a lot of brief dry run,"
+        },
+        {
+            "start": 1065.96,
+            "end": 1067.96,
+            "text": " basically, dry run means,"
+        },
+        {
+            "start": 1067.96,
+            "end": 1071.96,
+            "text": " let's see how the problem is going to execute."
+        },
+        {
+            "start": 1071.96,
+            "end": 1073.96,
+            "text": " We know that we will start with 3 parameters,"
+        },
+        {
+            "start": 1073.96,
+            "end": 1075.96,
+            "text": " we will start with a pre-order index,"
+        },
+        {
+            "start": 1075.96,
+            "end": 1077.96,
+            "text": " we will have a left value,"
+        },
+        {
+            "start": 1077.96,
+            "end": 1079.96,
+            "text": " which will be our right value."
+        },
+        {
+            "start": 1079.96,
+            "end": 1083.96,
+            "text": " So, first of all, our function call will be pre-order index 0, 0,"
+        },
+        {
+            "start": 1083.96,
+            "end": 1085.96,
+            "text": " and right value for 4."
+        },
+        {
+            "start": 1085.96,
+            "end": 1088.96,
+            "text": " So, here, this is going to be the left value,"
+        },
+        {
+            "start": 1088.96,
+            "end": 1090.96,
+            "text": " this is going to be the right value,"
+        },
+        {
+            "start": 1090.96,
+            "end": 1094.96,
+            "text": " and now, the pre-order index will exist here."
+        },
+        {
+            "start": 1094.96,
+            "end": 1096.96,
+            "text": " As we will go to pre-order index 0,"
+        },
+        {
+            "start": 1096.96,
+            "end": 1099.96,
+            "text": " first of all, we have to construct our root node,"
+        },
+        {
+            "start": 1099.96,
+            "end": 1101.96,
+            "text": " which is going to be 3."
+        },
+        {
+            "start": 1101.96,
+            "end": 1103.96,
+            "text": " As we construct our 3,"
+        },
+        {
+            "start": 1103.96,
+            "end": 1105.96,
+            "text": " we will search for this 3 from left to right,"
+        },
+        {
+            "start": 1105.96,
+            "end": 1107.96,
+            "text": " this means, we will get 3 here."
+        },
+        {
+            "start": 1107.96,
+            "end": 1110.96,
+            "text": " As we get 3, we will do the pre-order index plus plus plus,"
+        },
+        {
+            "start": 1110.96,
+            "end": 1113.96,
+            "text": " and we will call the left sub tree for all the sub tree."
+        },
+        {
+            "start": 1113.96,
+            "end": 1114.96,
+            "text": " The left sub tree means,"
+        },
+        {
+            "start": 1114.96,
+            "end": 1116.96,
+            "text": " we will call it 9,"
+        },
+        {
+            "start": 1116.96,
+            "end": 1118.96,
+            "text": " we will call the first call for the left sub tree for the first call."
+        },
+        {
+            "start": 1118.96,
+            "end": 1120.96,
+            "text": " Then, our pre-order index is 1,"
+        },
+        {
+            "start": 1120.96,
+            "end": 1123.96,
+            "text": " then with that, the limit of the left is 0"
+        },
+        {
+            "start": 1123.96,
+            "end": 1125.96,
+            "text": " and the limit of the right is also equal to 0."
+        },
+        {
+            "start": 1125.96,
+            "end": 1126.96,
+            "text": " In this function call,"
+        },
+        {
+            "start": 1126.96,
+            "end": 1129.96,
+            "text": " we will build the index 1 node which is equal to 9."
+        },
+        {
+            "start": 1129.96,
+            "end": 1131.96,
+            "text": " So, we have built the 9 node,"
+        },
+        {
+            "start": 1131.96,
+            "end": 1134.96,
+            "text": " and now we will find 9 in our in order sequence."
+        },
+        {
+            "start": 1134.96,
+            "end": 1137.96,
+            "text": " 9, we are in order sequence, we are going to get here."
+        },
+        {
+            "start": 1137.96,
+            "end": 1140.96,
+            "text": " Which means, the left sub tree and right sub tree will be called."
+        },
+        {
+            "start": 1140.96,
+            "end": 1145.96,
+            "text": " When we apply the left sub tree, it will lead to a null value."
+        },
+        {
+            "start": 1145.96,
+            "end": 1147.96,
+            "text": " We will set the base case here."
+        },
+        {
+            "start": 1147.96,
+            "end": 1150.96,
+            "text": " Which means, we will set the null value here with the null value."
+        },
+        {
+            "start": 1150.96,
+            "end": 1153.96,
+            "text": " Similarly, in the right sub tree, we will set the null value here."
+        },
+        {
+            "start": 1153.96,
+            "end": 1155.96,
+            "text": " So, we will also have null value here."
+        },
+        {
+            "start": 1155.96,
+            "end": 1158.96,
+            "text": " And we will come back and return and come here."
+        },
+        {
+            "start": 1158.96,
+            "end": 1162.96,
+            "text": " Which means, 9 is going to get attached to 3 as the left sub tree."
+        },
+        {
+            "start": 1162.96,
+            "end": 1165.96,
+            "text": " Then, we will apply the right sub tree to 3."
+        },
+        {
+            "start": 1165.96,
+            "end": 1168.96,
+            "text": " Now, our pre-order index has already come to 20."
+        },
+        {
+            "start": 1168.96,
+            "end": 1170.96,
+            "text": " As we built our 9."
+        },
+        {
+            "start": 1170.96,
+            "end": 1173.96,
+            "text": " Now, the right sub tree will be called to build the right sub tree."
+        },
+        {
+            "start": 1173.96,
+            "end": 1175.96,
+            "text": " We have pre-order index from 2."
+        },
+        {
+            "start": 1175.96,
+            "end": 1178.96,
+            "text": " The left will be for the right and the 4."
+        },
+        {
+            "start": 1178.96,
+            "end": 1181.96,
+            "text": " So, we are going to construct a new node."
+        },
+        {
+            "start": 1181.96,
+            "end": 1183.96,
+            "text": " Which is going to be equal to 20."
+        },
+        {
+            "start": 1183.96,
+            "end": 1185.96,
+            "text": " We have built 20. So, we will search it in order."
+        },
+        {
+            "start": 1185.96,
+            "end": 1187.96,
+            "text": " In order, we have left boundary."
+        },
+        {
+            "start": 1187.96,
+            "end": 1189.96,
+            "text": " We have right boundary on 15."
+        },
+        {
+            "start": 1189.96,
+            "end": 1190.96,
+            "text": " So, we will search for 20."
+        },
+        {
+            "start": 1190.96,
+            "end": 1192.96,
+            "text": " So, this is in order index."
+        },
+        {
+            "start": 1192.96,
+            "end": 1195.96,
+            "text": " In order index means, we can build the future tree."
+        },
+        {
+            "start": 1195.96,
+            "end": 1198.96,
+            "text": " In order index, we have pre-order."
+        },
+        {
+            "start": 1198.96,
+            "end": 1200.96,
+            "text": " We will do plus plus."
+        },
+        {
+            "start": 1200.96,
+            "end": 1202.96,
+            "text": " So, here we will apply the left sub tree to the left."
+        },
+        {
+            "start": 1202.96,
+            "end": 1204.96,
+            "text": " Which means, we will apply 3 to the left."
+        },
+        {
+            "start": 1204.96,
+            "end": 1206.96,
+            "text": " Where, the left value will be 2."
+        },
+        {
+            "start": 1206.96,
+            "end": 1207.96,
+            "text": " The right value will be 2."
+        },
+        {
+            "start": 1207.96,
+            "end": 1209.96,
+            "text": " So, we will get a new node here."
+        },
+        {
+            "start": 1209.96,
+            "end": 1211.96,
+            "text": " Which is going to be 15."
+        },
+        {
+            "start": 1211.96,
+            "end": 1214.96,
+            "text": " Similarly, we will have null and 15 to the right."
+        },
+        {
+            "start": 1214.96,
+            "end": 1216.96,
+            "text": " Similarly, we will have null and 15 to the right."
+        },
+        {
+            "start": 1216.96,
+            "end": 1218.96,
+            "text": " Now, as soon as we built the 15,"
+        },
+        {
+            "start": 1218.96,
+            "end": 1220.96,
+            "text": " we will apply 7."
+        },
+        {
+            "start": 1220.96,
+            "end": 1223.96,
+            "text": " And, 7 will be the right sub tree's call."
+        },
+        {
+            "start": 1223.96,
+            "end": 1225.96,
+            "text": " Where, index is going to be 4."
+        },
+        {
+            "start": 1225.96,
+            "end": 1228.96,
+            "text": " We will take 4 to the right and build it in 4th."
+        },
+        {
+            "start": 1228.96,
+            "end": 1230.96,
+            "text": " Which means, we are building this 7 value."
+        },
+        {
+            "start": 1230.96,
+            "end": 1232.96,
+            "text": " As soon as we build the 7 value,"
+        },
+        {
+            "start": 1232.96,
+            "end": 1234.96,
+            "text": " we will be able to do a 20 to the right."
+        },
+        {
+            "start": 1234.96,
+            "end": 1235.96,
+            "text": " We will be able to go back to 20."
+        },
+        {
+            "start": 1235.96,
+            "end": 1239.96,
+            "text": " So, in this way, all the functions we have are going to run."
+        },
+        {
+            "start": 1239.96,
+            "end": 1242.96,
+            "text": " And we will eventually get this binary tree as a result."
+        },
+        {
+            "start": 1242.96,
+            "end": 1245.96,
+            "text": " So, this is how the brief dry run of the entire solution looks like."
+        },
+        {
+            "start": 1245.96,
+            "end": 1247.96,
+            "text": " If you have successfully completed today's problem,"
+        },
+        {
+            "start": 1247.96,
+            "end": 1249.96,
+            "text": " then you can market it in us, down in the comments."
+        },
+        {
+            "start": 1249.96,
+            "end": 1251.96,
+            "text": " And, you can also share your progress with me on Twitter,"
+        },
+        {
+            "start": 1251.96,
+            "end": 1253.96,
+            "text": " which is coming up in the description box."
+        },
+        {
+            "start": 1253.96,
+            "end": 1255.96,
+            "text": " And, we will get it in the next lecture."
+        },
+        {
+            "start": 1255.96,
+            "end": 1257.96,
+            "text": " Till then, keep learning and keep exploring."
+        }
+    ]
+}

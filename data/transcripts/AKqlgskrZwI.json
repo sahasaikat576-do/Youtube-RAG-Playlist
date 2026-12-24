@@ -1,0 +1,3283 @@
+{
+    "video_id": "AKqlgskrZwI",
+    "title": "DP 5. Frog Jump | 1D Dynamic Programming",
+    "language": "hi",
+    "text": " Hi everyone, in welcome to the complete DSS series and today we are going to solve a classical DP problem which is called frog jump. Now if we want to solve DP, then we will have to solve DPS. Also there is a link for a company-wise DSS sheet in the description box. So let's start solving the problem. This problem is called frog jump and this is the problem statement. Basically, in the question of question, we have a staircase given. And the staircase looks something like this. Now in question, we have a height given for each step. Like in our staircase, this is step 1. Yes, we can say that this is step 1, this is step 2. So in this way, we will have to find a height of each step. This could be height 1, this could be height 2, this could be height 3. Like in this way, we have a vector or an array given. All the steps of the entire array will be stored. So here because there is an end value 3, then we have 3 different steps. 3 different height. So this is step 1, this is step 2, this is step 3. Now in question, we have a frog with jumps. And the frog is standing on the first stair. So our frog starts from the first stair and on each level, our frog can take 1 jump or 2 jumps. This is the condition given in the question. Like every one of us is standing on the first stair, then we can go on the i plus 1, one jump or the i plus 2, two jump. And eventually we want this frog to take different jumps. Top stair to reach. Whenever a frog jumps, every jump has a cost. For example, if a frog jumps from the first level to the top, it is plus 2. So what will cost? Cost will be the absolute difference in height between the two stairs. That is, the height of 3 and 1 is the absolute difference. Which is equal to 2. That will be the cost of making this jump. And in this way, our frog has to take multiple jumps to reach the last stair. And we don't have to take out the top to reach. What is our frog's minimum total cost? So first of all, let's clearly understand this problem with the help of an example. Example, we have this way. n is equal to 5 steps. The staircase is given. So our staircase is going to look something like this, which is within us, 5 steps. So this is step 1, this is step 2, step 3, step 4 and step 5. So our frog is initially standing on step 1. This step 1 is already on our height. That is, the height of step 1 is actually equal to 30. So this is already on the 30th height. Apart from that, we have our second steps height. This second step is at height 20. This is at height 50. This is at height 10 and last one is at height 40. Now, there are multiple combinations which can reach our frog to reach the last step. But what is the best possible solution? What do we have to do? We have to reach the last step. And what is the minimum cost going to be? Basically, our answer will be, our frog will go from the first step to the third step, jump to 2, which will take us to a cost equal to 20. How will it take us to 20? 50 minus 30. So 50 and 30, we will take the absolute difference, which is going to be 20. After that, our frog will jump to another point, which will take us to 40 minus 50. That means, we will take the absolute cost, which is equal to 10. So, our total cost will be 30 and 30. And the answer for this particular example is going to be equal to 30. So, in this way, we have to take out which minimum will it take? Because the waste was coming out. This could have been the same. The jump of the frog reached the top of the jump. But it would not take the minimum cost. The cost would definitely be more than that. Or, our frog could have taken the jump of the frog to the first step. Then, the jump of the first step. So, there are multiple possible case scenarios. But we have to take the best solution, with the help of dynamic programming. Now, the question is, this is a classical problem of 1DDP. And this similar pattern follows, which we used to solve the Fibonacci. We used to solve the climbing stairs. In the previous lectures, we used the house robber 1, house robber 2. So, we had to think about the solution in those terms. Now, first of all, let's start with the logic. What will we do to jump directly into dynamic programming? First of all, we will build an intuition, how will we solve the question? So, the question in the question is, we can take two possible choices for each i8 stair. Or, we can jump directly into i1 or, we can jump into i2 or i2. So, what can we say? If we solve our question with brute force recursion, then we have to take it on every single level. If we have any i8 stair, then we take i1's choice. Or, we take i2's choice. Or, if we think about this, if we think about reverse fashion. So, what can we say? If we want to reach the i1, if we want to reach any particular i. So, we will jump from the i1 step to the i1 step, or, we will jump from the i2 step to the i2 step, plus, we will jump from the i2 step to the i2 step. We can also think about this. So, we can think about that, we can jump from the i2 step to the i2 step. Or, the other way to think about this is that if we have to reach the last step, then we can reach the last step in the same way. Or, we have jumped from the i1, or, we have jumped from the i1 step to the i2 step. So, what can we do? We are thinking about a little reverse fashion in a different way. Our goal is that we have to reach the last step. So, we have to reach the last step in the same way. Or, we jump from the 1st step to the 1st step, or, we jump from the 1st step to the n-stwitch step. What can we say that if we have the number of steps, from 0 to the n-stwitch, we have total n-stairs. We can say that we are starting from the 1st step, the question is given that, our first step is to start from the 1st step, and then, the last step, that is, we have to reach the n-stwitch step, and we have already reached the 1st step. So, from 0 to n, if we have n-stairs, then, the amount of n-stairs, our problem is so big, and the amount of n-stairs, our problem is so small, that is, if we have this way, let's suppose, we have 10,000 stairs, 10,000 stairs, if we have them, then, our problem is so big, but, if we have only one stair, or, if we have only two stairs, then, what can we say in this summary? The problem of reaching the last step, is the big problem, and n- 1, n-stwitch, the problem of reaching the n-stairs, is comparatively small, so, if we have already n-stwitch, and n- 1, the solution of reaching the n-stwitch, that is, if we have already figured out that, how we will jump from the n- 1st step, and then, climb from the n-stwitch, and we have already figured out, that how we will jump from the n-stwitch, and then, climb from the n-stwitch, that is, we have figured out the frog, then, what can we say, that we can also take the solution for n-stwitch? How can we take it? If, n- 2, we have the solution of climbing, which means, we have already taken the minimum cost to reach the n-stwitch, which is a smaller problem, and n- 1, we have taken the minimum cost to reach the n-stwitch, which is the smaller problem, so, here, that is, n- 2, which we have got, if we have the cost of the minimum cost, if we have to jump from the n-stairs, then, we have the cost of reaching the n-stairs, that is, if we already know what is the answer, which is the minimum cost of reaching the n-stwitch, which is the minimum cost for n- 2, then, what will be the cost of the plus 2-wally jump, plus 2-wally jump, the absolute difference between this value and this value. Let us write it in more detail. Basically, we are following this logic, that if we already know that our n- 2 steps to reach the n-stairs, what is the minimum cost? We have figured out that, and we are jumping from the plus 2-wally jump, plus 2-wally jump, how much cost will it take to reach the n-stwitch? The absolute difference between n and n- 2, is the minimum cost. If we do the minimum cost of the minus of n-stwitch, then, the minimum cost of the minus of n-stwitch, plus, if we jump from the plus 2-wally, then we have the cost of reaching the last step. This cost will be applied when we jump from the n-stwitch to the plus 2-wally. Similarly, we have another choice, the only way is to get the next choice, the second choice is that, we can jump from the n-stair from the n-stair, if I take a jump of plus 1, from here, basically, this jump. So, here, the minimum cost, let's assume that we already know, so, this minimum cost, we already know. And, what will the minimum cost of plus 1-wally, the absolute difference between this value and this value? Can we say that, that absolute difference will be equal to height of n minus, height of n minus 1, and we are taking absolute values here, so, let's denote them like this. So, if we have the solution of n minus 1, the solution of n minus 2 is the solution of n minus 2, which is the minimum cost, then, we can add these values and take the last step to reach the last step. And, the last step to reach the last step, so, we jump from the plus 1, or from the plus 2-wally, both of them will also be our minimum cost, this will be our first value, this will be our second value. Both of them will also be our minimum cost, let us resize this, that minimum cost will basically be our final answer, or our final result. And, the same thing we discussed in the Intuition and Logic, we are discussing this as a dynamic programming. We have already read all the lectures, that the D.P.s who are also involved in the questions, they have two properties, which should satisfy the question. First of all, the property is the property of overlapping subproblems. Overlapping subproblems means, that if we do the same question through root force recursion, then, we will solve all the problems in the subproblems, which are the problems that we solve repeatedly, because of which, the recursion time complexity is much more. That is, we also go into the exponential terms, so, we optimize the same thing with the help of recursion. Now, overlapping subproblems generally, we get to see those questions, where we have a choice on every level, which is the choice on every level, on every I.E.E. the stair, that we want to go to I.P.s 1 or I.P.s 2, and because of these choices, we have overlapping subproblems. Secondly, the property is the D.P.s that we should have optimal substructure. The meaning of the substructure is, that if we solve the small problem within that question, if we solve the small problem, then, we can also solve the big problem with its solution. The question that we follow clearly, why? Because we have assumed that, if we already know the solution of N-1, N-2, then we already know that, then, logically, we have also solved the N-stairs, solution of N-1, and that is why, we can say that, this problem also follows optimal substructure property. So, both the properties are following, that is, we can apply it on D.P.s. Now, how will we apply D.P.s? We will use this logic. So, we will use this question directly to solve the D.P.s tabulation code. Now, how do we write D.P. tabulation code? We have already discussed its steps, and in the D.P. tabulation code, we will use this logic, which we have already figured out. So, to write the tabulation code, we have three steps. The first step is that, the problem we want to solve, when we solve the same problem on the small level, then, all the solutions, where will we be able to store? For example, for example, we have N-stairs' problem, but this is the problem, if we solve N-1stairs' problem for N-2, then, we will have some minimum cost. N-3, we will have some minimum cost. 1, we will have some minimum cost. 0, we will have some minimum cost. So, all the minimum cost will be on the small level. We will store them with which storage we will store. How will we store the data structure? The answer that we are going to get, will be a simple minimum cost value. So, minimum cost value can be stored there. We can store it with our vector. So, we can create a vector of size N, which we can call as D.P. area. And, we will take its size N-k equal. So, N is equal to 5, for us, 0, 1, 2, 3, 4. This way, we will have five values. Plus, in this D.P. we will store the intermediate results. We will define the meaning of all these. Meaning, define means what exactly the value of every index will be stored. And, I have already discussed that generally, the meaning of the meaning is linked to the final answer. So, we will not take the value for N. We will take the value for N-1, and we will take the value for N-2. The question that we have to ask, we will take the question, what is the minimum cost to reach N-1, which is the last step. So, in the same way, we will take the value for every I. D.P. of I. This is D.P. of N-1. If we want to take the final value, then, we will store every D.P. of I. We will store every D.P. of I. We will store the minimum cost to reach I-1, or to climb I number of stairs. So, this solution is for every D.P. of I. index will be stored. So, this is the meaning that we are assigning to a data structure. Also, one more important thing to note in D.P. This is also our storage. How do we decide that we will take 1-day array, or 2-day array? That is, our question is 1-day D.P. 2-day D.P. 3-day D.P. How do we decide this? Basically, we will look at our state in our question. States are the answer that we have is so dependent on the variables. In this question, our answer is dependent on this thing. Which I am standing on the stairs? Which I number of stairs is dependent on its answer. That is why this is a problem of 1-D.P. We are dependent on the A-K variable, our answer is dependent on the A-K variable. That is why we have used our one-dimensional array or one-dimensional vector for the A-K variable. So, we have taken the meaning. Then, the second step of tabulation is that we will initialize with the smallest level of problem. If we have to solve these values, then we will be increasing them. The smallest problem that we have in our base which we already know about the solution, we will initialize our D.P. So, the smallest problem in this array is going to be for D.P. of 0 and D.P. of 1. This is our smallest problem. Like, if we talk about D.P. of 0, what does D.P. of 0 mean? That we have only one stair. This is the array that we have. So, if we have only one element in this array, if we have only one value, 30. So, on the index, we have only one stair. And in question, we already have given that we have already stood on our first stair. So, in our stair case, we will see some sort of a staircase. This is our stair that is already on the third, and our frog is already standing here. So, to reach the top, we will have so many costs. Definitely, our cost will be equal to 0. Because we already stand on top if we have only one stair. So, whenever we have the value of the array, we will always have the cost equal to 0. But, if we talk about D.P. of 1, then what will be the solution for D.P. of 1? D.P. of 1 means that we have two stairs. Two stairs means that we have only so many array available, but two values. So, the staircase is going to look something like this. In which, the height of this staircase is equal to 30, and the height of this staircase is equal to 20. Our frog is standing here. Now, if our frog is standing here, and we have to reach the top level of the stair. So, we can say that this is the only possible solution. Plus, we cannot take the choice of 2. This frog will always have to take the choice of plus 1. And what is going to be the cost? The cost will be the absolute difference between this value and this value. That means, the absolute difference of 20 minus 30, then, our total cost will come out. For this particular example, whenever we have only two elements, two steps staircase. So, D.P. of 1 is that we don't have any choice within it. There is an absolute answer. Which is going to be the absolute value of height of 1 minus height of 0. So, these two are the smallest levels of problems. For which, we already know the solution in every single case. So, we can initialize our D.P. area in the tabulation. So, here we have a solution, 10k equal. Now, the problem that we have to figure out is that we have to figure out the solution for the next problem. So, the third step in tabulation is to figure out that general solution. What is the third step? Let's minimize this. The third step in tabulation is that that is solving the entire problem from small to big. That means, on zero level, our smallest problem is on fourth level, in our biggest problem, for example. So, we solve the problem in any direction of zero. So, first solve the problem 2, then 3, then 4, then 4. And we solve the problem in D.P. This is how we solve it. We assume that we have already solved the small problem of the optimal solution. So, if we want to calculate any D.P. of i, then we always assume that D.P. of i-1 has already calculated. If we solve the problem in the small and big direction because we solve the problem in the dynamic programming. First, we solve the problem in the small and small solution and then we solve the problem in the big solution automatically. So, in this question, what is the big problem with this small? Basically, we have already solved the problem for 0 and 1. So, we can create a loop which goes from i is equal to 2. Till i's value is less than n i, we will do plus plus plus. And what will be the value of i of D.P. of i? How will we calculate D.P. of i? We already know that how do we calculate any D.P. of n? What is this? This is the final answer. The final answer means that we can say D.P. of n because we had taken the nth step before. We don't have any D.P. of n value. So, we already know that we have n minus 1 stairs. So, if we already have the answer, then we will add the absolute value in that answer. And if we have the answer of n minus 2 stairs, then we will add the absolute difference in that value. We will add the cost. Both of the messages will be the minimum value. That will be our final answer. So, if we replace this n, then can we say that D.P. of i? The solution of D.P. of i? The solution is equal to the minimum value of first case and second case. First case is n minus 1 stairs for minimum cost. So, if n stairs were here, then we already know the minimum cost of n minus 1. So, here i stairs are. So, we already know the solution of the d.P. of i minus 1. We will add this value in that. Which is the absolute difference of. Let us remove this. Which is the absolute difference of. Height of i minus height of i minus 1. We have replaced this height of n and n minus 1 because we are taking the generalized solution. Which we can use as a formula. So, this is the first case. Second case is n minus 2 stairs. So, this will be the second case in which we will add. Which will be equal to D.P. of i minus 2 plus absolute difference of height of i minus height of i minus 2. So, these two cases will be the minimum value of the message. That means, if we have to reach here. Or randomly, we have some n number of stairs. Let suppose, we have to reach the ith stair. So, in the same way, we have to reach the i minus 1. Or we have to reach the i minus 2. So, what will be the cost in these two cases? We have to note down the note down. Then we can find the cost for any possible i value. So, let us copy this and paste it here. This is basically the formula that we are going to apply. So, this is our formula. We will apply the formula for every possible value i.e. And we will calculate all the answers from this. So, we have to create a vector in this. We already know what we are going to store in D.P. We will initialize it with these two values. Then we will run a loop which will solve the whole problem of our logic. And our final answer is the cost of our final answer. Our index will be stored in this index. Which is basically our D.P. of n minus 1. So, we will return our D.P. of n minus 1. Now, let us draw an entire logic for this particular example. So, let us shift something to something. So, this is our staircase. Our frog is starting with our first staircase. So, we have already taken 30. Along with that, we have already taken out 0 and 1. We are going to start with this value. Which means, we are taking out the index 2 for the solution. Now, when we are taking out the solution for D.P. of 2, basically, we are saying that we can reach this possible staircase. So, we can jump from here to here or from here to here to jump. So, to depict the same thing, we have the formula. So, for D.P. of 2, we can take two choices. Our first choice will be i minus 1. Which is basically 10. Minimum cost plus our absolute difference. The absolute difference will be 50 minus 20. Which is going to be 30. So, this is the case 1. Now, let us take the case 1 from the diagram. The case 1 means that we have to come here but we have already taken it here. That means, we have taken 20 which is i minus 1. Now, the cost of 20 is 10. We have already figured it out. So, if we take a plus 1 step from here, then how much will our cost be? The old 10 costs will be 10. Which we have taken 20. Plus, the new step will be 50 minus 20. The absolute difference. Which is going to be equal to 30. So, this is what case 1 is. Similarly, what is our case 2? That n minus 2. i minus 2 is the cost of 2. That is equal to 0. Plus, if we stand here, then from here, we will take the plus 2 step from the i-stair to the i-stair. And we will take the plus 2 step from the i-stair to the i-stair. The absolute difference. Which is equal to 20. So, the minimum value of this is that this is going to be our final cost. Similarly, we will take a level. We will solve a big problem. Now, where do we want to go? Now, we want to come here. So, for these stairs, the answer has already been calculated. Now, we are calculating for this final stair. So, we want to come here on this stair. So, we can take two choices. Either we can take 1 jump from here 50 or 2 jump 20. So, let's take the 50 jump first. So, what will happen in the case 1 in the 50 jump? What is the cost of our case 1? What is our 50 already? That is equal to 20. Plus, the absolute difference between 10 and 50 is 40. Case 2 is the case 2, which we already have 20. We want to jump from 20 to 20. What is the cost of 20 already? That is equal to 10. Plus, if we jump from 2 to 20, then what will the cost be? Absolute difference of 10 and 20, which is equal to 10. So, the minimum value of 20 is 20. So, our value of 20 is equal to 20. Now, let's talk about this value. If we want to reach the last stair. So, we have two possible cases. First possible case, which we already have in the 1st stair. Which is this case. What is the cost of reaching 10? What is the cost of reaching 10? That is stored here. So, this is our 20. Plus, if we jump from 1 to 20, then how much cost will it take? That will be the absolute difference of 40 minus 10, which is equal to 30. Second case, we have 50. And we have to reach 50 from 50 to 40. So, how much is the cost of reaching 50? That is stored here, which is 20. Plus, if we jump from 2 to 20, then how much cost will it take? 40 minus 50 is absolute difference, which is equal to 10. So, this is the minimum value, which we have. So, our final answer will be 30, which is the last value. So, what we will do is jump from 2 to 20 and reach the last stair. So, in this way, we solve our frog jump problem. So, let's convert this entire logic and induction into code. So, in question, we have taken the same vector, which we have already tried. Plus, we also have one more test case, which we can test. And this is the function, which we have to complete. We solve this question on any platform, we will find the same function. So, we will write our solution here. So, first of all, we calculate our end value, which is high dot size. And then, let's create a vector of integer values, which will basically be DP vector. Now, what we will do in this DP vector is, we will store the minimum cost to reach the last stair. So, we will store this value. We will also write a base case, which is equal to 1 of our end values. So, in that case, we want to return 0. And let's write tabulation cases. So, we always initialize the DP of 0. The answer is always the absolute difference between DP of 1 minus DP of 0. So, we have already figured out that if there are 2 stairs, we are already standing on the first stair. So, to reach the second stair, we have to jump only one step. Now, to solve the rest of the problem, we will run a loop. I is equal to 2, I less than n, I plus plus, and every time DP of I value is going to be the minimum of 2 cases. 2 cases are written in this way, that first case, we are doing 1 of 1. So, let's jump 1. Second case, we are doing 2 of 2 of 2. So, let's jump 2. Like here, if we reach the last stair, we can jump 1 here or 2 of 2. So, this is our 1st case, this is our 2nd case. So, what will be the 1st case? We already have DP of I minus 1. We will add the absolute difference to go from height of I minus 1 to I. This is the opposite, but the absolute difference is that it doesn't matter. Similarly, jump 2 is in I minus 2th stair, and I minus 2 to I. What is the height difference? So, jump 1 is the 1th case, and the 2th case is the minimum value, that will be our answer. And finally, we return DP of n minus 1 as the final answer. So, let's save this. Also, before we run the code, we will fix this. This should be height of 1 and this should be height of 0. Let's save it and run for our example. So, the result is already given for 30. So, for this example, the answer should be 30, which we have the same. And we will run the 2nd case on the 2nd case. If we look for this case, then for this case, the answer should be 20. So, we have the same answer. Now, here, we will solve this question with dynamic programming. Which we have time complexity. That time complexity is equal to big of n. We have linearly applied a for loop and our problem solved. Plus, if we talk about space complexity, then in the code, the space complexity is big of n because we are using this DP vector. But here, we can optimize more space here and reduce it to big of 1. How will we reduce it? If we look carefully, then we always track the last 2 values within DP vector. That is, here, if we are calculating DP of i, then we save DP of i minus 1 and DP of i minus 2. We are using 2 index values first and the previous values are not using them. So, we need to make the entire vector. We can only take 2 variables to track the previous 2 values. So, how will we do that? Instead of creating this entire vector, what can we do? We can do the same work with a variable that we can do with the same work. Which we will do with the previous one. And the same work with the same work can be done with another variable. Which we will do with the previous two. So, in this way, we will track these two variables and now we don't need DP area. Where we were using DP, we were using DP i minus 2. We will use previous one there. So, this will be equal to previous one and this will be equal to previous two. Other values will be the same. And now, we take a new variable from DP of i. Which we will track the result value. So, we will take another variable result, which we will initialize from previous two. In case, we have only two size areas, so in that case, the previous two are the answer. Otherwise, we will calculate the result value and update the variables. So, the previous one will get updated to the previous two values and the previous two will now store the value of the result. And last, we will send the result value to the final answer. So, let's save it and re-run our code. So, we will re-run again. We will get 20 value for our example. And for our first example, we will get the same value which is equal to 30. So, same values have come to us. And this solution is for every single platform to run for this particular problem. Just that, we have taken a time complexity linear and we have optimized the space complexity. So, this is how we solve this particular variation of the frog jump problem. So, I hope that we have successfully completed today's lecture till now. Additionally, you can also mark your attendance in the comments. Also, share your DSA progress with me on Twitter. Which will be in the description box in the description box. Today, we will meet in a new lecture till then keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 1.8,
+            "text": " Hi everyone, in welcome to the complete DSS series"
+        },
+        {
+            "start": 1.8,
+            "end": 3.9,
+            "text": " and today we are going to solve a classical DP problem"
+        },
+        {
+            "start": 3.9,
+            "end": 5.1000000000000005,
+            "text": " which is called frog jump."
+        },
+        {
+            "start": 5.4,
+            "end": 9.9,
+            "text": " Now if we want to solve DP, then we will have to solve DPS."
+        },
+        {
+            "start": 10.1,
+            "end": 13.1,
+            "text": " Also there is a link for a company-wise DSS sheet in the description box."
+        },
+        {
+            "start": 13.3,
+            "end": 14.8,
+            "text": " So let's start solving the problem."
+        },
+        {
+            "start": 14.8,
+            "end": 18.1,
+            "text": " This problem is called frog jump and this is the problem statement."
+        },
+        {
+            "start": 18.5,
+            "end": 21.3,
+            "text": " Basically, in the question of question, we have a staircase given."
+        },
+        {
+            "start": 21.3,
+            "end": 24.2,
+            "text": " And the staircase looks something like this."
+        },
+        {
+            "start": 24.900000000000002,
+            "end": 28.7,
+            "text": " Now in question, we have a height given for each step."
+        },
+        {
+            "start": 29.099999999999998,
+            "end": 31.8,
+            "text": " Like in our staircase, this is step 1."
+        },
+        {
+            "start": 32.0,
+            "end": 36.3,
+            "text": " Yes, we can say that this is step 1, this is step 2."
+        },
+        {
+            "start": 36.6,
+            "end": 39.2,
+            "text": " So in this way, we will have to find a height of each step."
+        },
+        {
+            "start": 39.4,
+            "end": 42.3,
+            "text": " This could be height 1, this could be height 2, this could be height 3."
+        },
+        {
+            "start": 42.8,
+            "end": 46.5,
+            "text": " Like in this way, we have a vector or an array given."
+        },
+        {
+            "start": 46.5,
+            "end": 48.9,
+            "text": " All the steps of the entire array will be stored."
+        },
+        {
+            "start": 49.3,
+            "end": 53.2,
+            "text": " So here because there is an end value 3, then we have 3 different steps."
+        },
+        {
+            "start": 53.2,
+            "end": 54.2,
+            "text": " 3 different height."
+        },
+        {
+            "start": 54.2,
+            "end": 56.6,
+            "text": " So this is step 1, this is step 2, this is step 3."
+        },
+        {
+            "start": 56.7,
+            "end": 59.0,
+            "text": " Now in question, we have a frog with jumps."
+        },
+        {
+            "start": 59.300000000000004,
+            "end": 62.300000000000004,
+            "text": " And the frog is standing on the first stair."
+        },
+        {
+            "start": 62.4,
+            "end": 65.9,
+            "text": " So our frog starts from the first stair and on each level,"
+        },
+        {
+            "start": 65.9,
+            "end": 69.4,
+            "text": " our frog can take 1 jump or 2 jumps."
+        },
+        {
+            "start": 69.6,
+            "end": 71.4,
+            "text": " This is the condition given in the question."
+        },
+        {
+            "start": 71.5,
+            "end": 74.7,
+            "text": " Like every one of us is standing on the first stair,"
+        },
+        {
+            "start": 74.7,
+            "end": 78.4,
+            "text": " then we can go on the i plus 1, one jump or the i plus 2,"
+        },
+        {
+            "start": 78.4,
+            "end": 79.4,
+            "text": " two jump."
+        },
+        {
+            "start": 79.6,
+            "end": 84.1,
+            "text": " And eventually we want this frog to take different jumps."
+        },
+        {
+            "start": 84.19999999999999,
+            "end": 87.19999999999999,
+            "text": " Top stair to reach."
+        },
+        {
+            "start": 87.19999999999999,
+            "end": 91.19999999999999,
+            "text": " Whenever a frog jumps, every jump has a cost."
+        },
+        {
+            "start": 91.19999999999999,
+            "end": 96.69999999999999,
+            "text": " For example, if a frog jumps from the first level to the top,"
+        },
+        {
+            "start": 96.69999999999999,
+            "end": 97.69999999999999,
+            "text": " it is plus 2."
+        },
+        {
+            "start": 97.69999999999999,
+            "end": 98.69999999999999,
+            "text": " So what will cost?"
+        },
+        {
+            "start": 98.69999999999999,
+            "end": 102.39999999999999,
+            "text": " Cost will be the absolute difference in height between the two stairs."
+        },
+        {
+            "start": 102.39999999999999,
+            "end": 106.6,
+            "text": " That is, the height of 3 and 1 is the absolute difference."
+        },
+        {
+            "start": 106.6,
+            "end": 107.8,
+            "text": " Which is equal to 2."
+        },
+        {
+            "start": 107.8,
+            "end": 110.8,
+            "text": " That will be the cost of making this jump."
+        },
+        {
+            "start": 110.89999999999999,
+            "end": 114.39999999999999,
+            "text": " And in this way, our frog has to take multiple jumps to reach the last stair."
+        },
+        {
+            "start": 114.5,
+            "end": 116.89999999999999,
+            "text": " And we don't have to take out the top to reach."
+        },
+        {
+            "start": 116.89999999999999,
+            "end": 120.5,
+            "text": " What is our frog's minimum total cost?"
+        },
+        {
+            "start": 121.0,
+            "end": 124.7,
+            "text": " So first of all, let's clearly understand this problem with the help of an example."
+        },
+        {
+            "start": 125.0,
+            "end": 127.1,
+            "text": " Example, we have this way."
+        },
+        {
+            "start": 127.1,
+            "end": 128.9,
+            "text": " n is equal to 5 steps."
+        },
+        {
+            "start": 128.9,
+            "end": 129.9,
+            "text": " The staircase is given."
+        },
+        {
+            "start": 129.9,
+            "end": 132.4,
+            "text": " So our staircase is going to look something like this,"
+        },
+        {
+            "start": 132.4,
+            "end": 134.7,
+            "text": " which is within us, 5 steps."
+        },
+        {
+            "start": 134.7,
+            "end": 138.9,
+            "text": " So this is step 1, this is step 2, step 3, step 4 and step 5."
+        },
+        {
+            "start": 139.0,
+            "end": 142.20000000000002,
+            "text": " So our frog is initially standing on step 1."
+        },
+        {
+            "start": 142.20000000000002,
+            "end": 144.5,
+            "text": " This step 1 is already on our height."
+        },
+        {
+            "start": 144.5,
+            "end": 148.5,
+            "text": " That is, the height of step 1 is actually equal to 30."
+        },
+        {
+            "start": 148.5,
+            "end": 150.1,
+            "text": " So this is already on the 30th height."
+        },
+        {
+            "start": 150.1,
+            "end": 152.5,
+            "text": " Apart from that, we have our second steps height."
+        },
+        {
+            "start": 152.5,
+            "end": 154.20000000000002,
+            "text": " This second step is at height 20."
+        },
+        {
+            "start": 154.20000000000002,
+            "end": 155.8,
+            "text": " This is at height 50."
+        },
+        {
+            "start": 155.8,
+            "end": 158.9,
+            "text": " This is at height 10 and last one is at height 40."
+        },
+        {
+            "start": 158.9,
+            "end": 162.5,
+            "text": " Now, there are multiple combinations which can reach our frog to reach the last step."
+        },
+        {
+            "start": 162.5,
+            "end": 164.9,
+            "text": " But what is the best possible solution?"
+        },
+        {
+            "start": 165.0,
+            "end": 166.3,
+            "text": " What do we have to do?"
+        },
+        {
+            "start": 166.3,
+            "end": 170.3,
+            "text": " We have to reach the last step."
+        },
+        {
+            "start": 170.3,
+            "end": 172.3,
+            "text": " And what is the minimum cost going to be?"
+        },
+        {
+            "start": 172.3,
+            "end": 173.8,
+            "text": " Basically, our answer will be,"
+        },
+        {
+            "start": 173.8,
+            "end": 176.9,
+            "text": " our frog will go from the first step to the third step,"
+        },
+        {
+            "start": 176.9,
+            "end": 178.1,
+            "text": " jump to 2,"
+        },
+        {
+            "start": 178.1,
+            "end": 180.8,
+            "text": " which will take us to a cost equal to 20."
+        },
+        {
+            "start": 180.8,
+            "end": 182.3,
+            "text": " How will it take us to 20?"
+        },
+        {
+            "start": 182.3,
+            "end": 184.1,
+            "text": " 50 minus 30."
+        },
+        {
+            "start": 184.1,
+            "end": 188.1,
+            "text": " So 50 and 30, we will take the absolute difference, which is going to be 20."
+        },
+        {
+            "start": 188.1,
+            "end": 191.9,
+            "text": " After that, our frog will jump to another point,"
+        },
+        {
+            "start": 192.0,
+            "end": 196.1,
+            "text": " which will take us to 40 minus 50."
+        },
+        {
+            "start": 196.1,
+            "end": 200.4,
+            "text": " That means, we will take the absolute cost, which is equal to 10."
+        },
+        {
+            "start": 200.4,
+            "end": 202.70000000000002,
+            "text": " So, our total cost will be 30 and 30."
+        },
+        {
+            "start": 202.70000000000002,
+            "end": 206.70000000000002,
+            "text": " And the answer for this particular example is going to be equal to 30."
+        },
+        {
+            "start": 206.70000000000002,
+            "end": 209.9,
+            "text": " So, in this way, we have to take out which minimum will it take?"
+        },
+        {
+            "start": 209.9,
+            "end": 211.3,
+            "text": " Because the waste was coming out."
+        },
+        {
+            "start": 211.3,
+            "end": 212.70000000000002,
+            "text": " This could have been the same."
+        },
+        {
+            "start": 212.70000000000002,
+            "end": 214.5,
+            "text": " The jump of the frog reached the top of the jump."
+        },
+        {
+            "start": 214.5,
+            "end": 215.9,
+            "text": " But it would not take the minimum cost."
+        },
+        {
+            "start": 215.9,
+            "end": 217.8,
+            "text": " The cost would definitely be more than that."
+        },
+        {
+            "start": 217.8,
+            "end": 220.5,
+            "text": " Or, our frog could have taken the jump of the frog to the first step."
+        },
+        {
+            "start": 220.5,
+            "end": 221.6,
+            "text": " Then, the jump of the first step."
+        },
+        {
+            "start": 221.7,
+            "end": 223.7,
+            "text": " So, there are multiple possible case scenarios."
+        },
+        {
+            "start": 223.7,
+            "end": 227.5,
+            "text": " But we have to take the best solution, with the help of dynamic programming."
+        },
+        {
+            "start": 227.5,
+            "end": 230.5,
+            "text": " Now, the question is, this is a classical problem of 1DDP."
+        },
+        {
+            "start": 230.5,
+            "end": 234.5,
+            "text": " And this similar pattern follows, which we used to solve the Fibonacci."
+        },
+        {
+            "start": 234.5,
+            "end": 236.4,
+            "text": " We used to solve the climbing stairs."
+        },
+        {
+            "start": 236.4,
+            "end": 240.7,
+            "text": " In the previous lectures, we used the house robber 1, house robber 2."
+        },
+        {
+            "start": 240.7,
+            "end": 243.0,
+            "text": " So, we had to think about the solution in those terms."
+        },
+        {
+            "start": 243.0,
+            "end": 245.1,
+            "text": " Now, first of all, let's start with the logic."
+        },
+        {
+            "start": 245.1,
+            "end": 248.29999999999998,
+            "text": " What will we do to jump directly into dynamic programming?"
+        },
+        {
+            "start": 248.29999999999998,
+            "end": 251.2,
+            "text": " First of all, we will build an intuition, how will we solve the question?"
+        },
+        {
+            "start": 251.29999999999998,
+            "end": 257.3,
+            "text": " So, the question in the question is, we can take two possible choices for each i8 stair."
+        },
+        {
+            "start": 257.3,
+            "end": 262.8,
+            "text": " Or, we can jump directly into i1 or, we can jump into i2 or i2."
+        },
+        {
+            "start": 262.8,
+            "end": 264.3,
+            "text": " So, what can we say?"
+        },
+        {
+            "start": 264.3,
+            "end": 267.8,
+            "text": " If we solve our question with brute force recursion,"
+        },
+        {
+            "start": 267.8,
+            "end": 269.8,
+            "text": " then we have to take it on every single level."
+        },
+        {
+            "start": 269.8,
+            "end": 274.09999999999997,
+            "text": " If we have any i8 stair, then we take i1's choice."
+        },
+        {
+            "start": 274.09999999999997,
+            "end": 277.59999999999997,
+            "text": " Or, we take i2's choice."
+        },
+        {
+            "start": 277.59999999999997,
+            "end": 280.59999999999997,
+            "text": " Or, if we think about this, if we think about reverse fashion."
+        },
+        {
+            "start": 280.70000000000005,
+            "end": 281.8,
+            "text": " So, what can we say?"
+        },
+        {
+            "start": 281.8,
+            "end": 288.3,
+            "text": " If we want to reach the i1, if we want to reach any particular i."
+        },
+        {
+            "start": 288.3,
+            "end": 294.20000000000005,
+            "text": " So, we will jump from the i1 step to the i1 step,"
+        },
+        {
+            "start": 294.20000000000005,
+            "end": 299.20000000000005,
+            "text": " or, we will jump from the i2 step to the i2 step,"
+        },
+        {
+            "start": 299.20000000000005,
+            "end": 301.20000000000005,
+            "text": " plus, we will jump from the i2 step to the i2 step."
+        },
+        {
+            "start": 301.20000000000005,
+            "end": 303.0,
+            "text": " We can also think about this."
+        },
+        {
+            "start": 303.0,
+            "end": 308.0,
+            "text": " So, we can think about that, we can jump from the i2 step to the i2 step."
+        },
+        {
+            "start": 308.1,
+            "end": 311.1,
+            "text": " Or, the other way to think about this is"
+        },
+        {
+            "start": 311.1,
+            "end": 313.8,
+            "text": " that if we have to reach the last step,"
+        },
+        {
+            "start": 313.8,
+            "end": 316.6,
+            "text": " then we can reach the last step in the same way."
+        },
+        {
+            "start": 316.6,
+            "end": 322.4,
+            "text": " Or, we have jumped from the i1, or, we have jumped from the i1 step to the i2 step."
+        },
+        {
+            "start": 322.4,
+            "end": 323.4,
+            "text": " So, what can we do?"
+        },
+        {
+            "start": 323.4,
+            "end": 327.2,
+            "text": " We are thinking about a little reverse fashion in a different way."
+        },
+        {
+            "start": 327.2,
+            "end": 330.8,
+            "text": " Our goal is that we have to reach the last step."
+        },
+        {
+            "start": 330.8,
+            "end": 333.1,
+            "text": " So, we have to reach the last step in the same way."
+        },
+        {
+            "start": 333.1,
+            "end": 337.5,
+            "text": " Or, we jump from the 1st step to the 1st step,"
+        },
+        {
+            "start": 337.6,
+            "end": 341.4,
+            "text": " or, we jump from the 1st step to the n-stwitch step."
+        },
+        {
+            "start": 341.4,
+            "end": 344.6,
+            "text": " What can we say that if we have the number of steps,"
+        },
+        {
+            "start": 344.6,
+            "end": 348.4,
+            "text": " from 0 to the n-stwitch, we have total n-stairs."
+        },
+        {
+            "start": 348.4,
+            "end": 350.7,
+            "text": " We can say that we are starting from the 1st step,"
+        },
+        {
+            "start": 350.7,
+            "end": 351.7,
+            "text": " the question is given that,"
+        },
+        {
+            "start": 351.7,
+            "end": 353.7,
+            "text": " our first step is to start from the 1st step,"
+        },
+        {
+            "start": 353.7,
+            "end": 354.4,
+            "text": " and then, the last step,"
+        },
+        {
+            "start": 354.4,
+            "end": 355.9,
+            "text": " that is, we have to reach the n-stwitch step,"
+        },
+        {
+            "start": 355.9,
+            "end": 357.9,
+            "text": " and we have already reached the 1st step."
+        },
+        {
+            "start": 357.9,
+            "end": 361.0,
+            "text": " So, from 0 to n, if we have n-stairs,"
+        },
+        {
+            "start": 361.0,
+            "end": 364.2,
+            "text": " then, the amount of n-stairs, our problem is so big,"
+        },
+        {
+            "start": 364.2,
+            "end": 367.3,
+            "text": " and the amount of n-stairs, our problem is so small,"
+        },
+        {
+            "start": 367.40000000000003,
+            "end": 369.40000000000003,
+            "text": " that is, if we have this way,"
+        },
+        {
+            "start": 369.40000000000003,
+            "end": 371.40000000000003,
+            "text": " let's suppose, we have 10,000 stairs,"
+        },
+        {
+            "start": 371.40000000000003,
+            "end": 373.40000000000003,
+            "text": " 10,000 stairs, if we have them,"
+        },
+        {
+            "start": 373.40000000000003,
+            "end": 374.90000000000003,
+            "text": " then, our problem is so big,"
+        },
+        {
+            "start": 374.90000000000003,
+            "end": 376.7,
+            "text": " but, if we have only one stair,"
+        },
+        {
+            "start": 376.7,
+            "end": 379.0,
+            "text": " or, if we have only two stairs,"
+        },
+        {
+            "start": 379.0,
+            "end": 380.5,
+            "text": " then, what can we say in this summary?"
+        },
+        {
+            "start": 380.5,
+            "end": 383.2,
+            "text": " The problem of reaching the last step,"
+        },
+        {
+            "start": 383.2,
+            "end": 384.3,
+            "text": " is the big problem,"
+        },
+        {
+            "start": 384.3,
+            "end": 386.8,
+            "text": " and n- 1, n-stwitch,"
+        },
+        {
+            "start": 386.8,
+            "end": 388.90000000000003,
+            "text": " the problem of reaching the n-stairs,"
+        },
+        {
+            "start": 388.90000000000003,
+            "end": 391.2,
+            "text": " is comparatively small,"
+        },
+        {
+            "start": 391.2,
+            "end": 394.3,
+            "text": " so, if we have already n-stwitch,"
+        },
+        {
+            "start": 394.3,
+            "end": 396.7,
+            "text": " and n- 1, the solution of reaching the n-stwitch,"
+        },
+        {
+            "start": 396.7,
+            "end": 398.8,
+            "text": " that is, if we have already figured out"
+        },
+        {
+            "start": 398.8,
+            "end": 401.59999999999997,
+            "text": " that, how we will jump from the n- 1st step,"
+        },
+        {
+            "start": 401.59999999999997,
+            "end": 403.4,
+            "text": " and then, climb from the n-stwitch,"
+        },
+        {
+            "start": 403.4,
+            "end": 405.09999999999997,
+            "text": " and we have already figured out,"
+        },
+        {
+            "start": 405.09999999999997,
+            "end": 407.59999999999997,
+            "text": " that how we will jump from the n-stwitch,"
+        },
+        {
+            "start": 407.59999999999997,
+            "end": 409.09999999999997,
+            "text": " and then, climb from the n-stwitch,"
+        },
+        {
+            "start": 409.09999999999997,
+            "end": 410.8,
+            "text": " that is, we have figured out the frog,"
+        },
+        {
+            "start": 410.8,
+            "end": 412.0,
+            "text": " then, what can we say,"
+        },
+        {
+            "start": 412.0,
+            "end": 414.7,
+            "text": " that we can also take the solution for n-stwitch?"
+        },
+        {
+            "start": 414.7,
+            "end": 416.0,
+            "text": " How can we take it?"
+        },
+        {
+            "start": 416.0,
+            "end": 417.8,
+            "text": " If, n- 2,"
+        },
+        {
+            "start": 417.8,
+            "end": 420.3,
+            "text": " we have the solution of climbing,"
+        },
+        {
+            "start": 420.3,
+            "end": 422.3,
+            "text": " which means,"
+        },
+        {
+            "start": 422.3,
+            "end": 426.4,
+            "text": " we have already taken the minimum cost to reach the n-stwitch,"
+        },
+        {
+            "start": 426.5,
+            "end": 428.0,
+            "text": " which is a smaller problem,"
+        },
+        {
+            "start": 428.0,
+            "end": 432.5,
+            "text": " and n- 1, we have taken the minimum cost to reach the n-stwitch,"
+        },
+        {
+            "start": 432.5,
+            "end": 434.7,
+            "text": " which is the smaller problem,"
+        },
+        {
+            "start": 434.7,
+            "end": 436.9,
+            "text": " so, here, that is, n- 2,"
+        },
+        {
+            "start": 436.9,
+            "end": 438.29999999999995,
+            "text": " which we have got,"
+        },
+        {
+            "start": 438.29999999999995,
+            "end": 440.0,
+            "text": " if we have the cost of the minimum cost,"
+        },
+        {
+            "start": 440.0,
+            "end": 443.0,
+            "text": " if we have to jump from the n-stairs,"
+        },
+        {
+            "start": 443.0,
+            "end": 446.0,
+            "text": " then, we have the cost of reaching the n-stairs,"
+        },
+        {
+            "start": 446.0,
+            "end": 448.9,
+            "text": " that is, if we already know what is the answer,"
+        },
+        {
+            "start": 448.9,
+            "end": 452.09999999999997,
+            "text": " which is the minimum cost of reaching the n-stwitch,"
+        },
+        {
+            "start": 452.09999999999997,
+            "end": 454.2,
+            "text": " which is the minimum cost for n- 2,"
+        },
+        {
+            "start": 454.3,
+            "end": 457.3,
+            "text": " then, what will be the cost of the plus 2-wally jump,"
+        },
+        {
+            "start": 457.3,
+            "end": 458.8,
+            "text": " plus 2-wally jump,"
+        },
+        {
+            "start": 458.8,
+            "end": 462.3,
+            "text": " the absolute difference between this value and this value."
+        },
+        {
+            "start": 462.3,
+            "end": 464.3,
+            "text": " Let us write it in more detail."
+        },
+        {
+            "start": 464.3,
+            "end": 465.5,
+            "text": " Basically,"
+        },
+        {
+            "start": 465.5,
+            "end": 467.5,
+            "text": " we are following this logic,"
+        },
+        {
+            "start": 467.5,
+            "end": 469.5,
+            "text": " that if we already know that"
+        },
+        {
+            "start": 469.5,
+            "end": 471.8,
+            "text": " our n- 2 steps to reach the n-stairs,"
+        },
+        {
+            "start": 471.8,
+            "end": 472.8,
+            "text": " what is the minimum cost?"
+        },
+        {
+            "start": 472.8,
+            "end": 474.0,
+            "text": " We have figured out that,"
+        },
+        {
+            "start": 474.0,
+            "end": 476.5,
+            "text": " and we are jumping from the plus 2-wally jump,"
+        },
+        {
+            "start": 476.5,
+            "end": 477.8,
+            "text": " plus 2-wally jump,"
+        },
+        {
+            "start": 477.8,
+            "end": 478.9,
+            "text": " how much cost will it take to reach the n-stwitch?"
+        },
+        {
+            "start": 478.9,
+            "end": 482.0,
+            "text": " The absolute difference between n and n- 2,"
+        },
+        {
+            "start": 482.1,
+            "end": 483.7,
+            "text": " is the minimum cost."
+        },
+        {
+            "start": 483.7,
+            "end": 489.4,
+            "text": " If we do the minimum cost of the minus of n-stwitch,"
+        },
+        {
+            "start": 489.4,
+            "end": 492.4,
+            "text": " then, the minimum cost of the minus of n-stwitch,"
+        },
+        {
+            "start": 492.4,
+            "end": 495.3,
+            "text": " plus, if we jump from the plus 2-wally,"
+        },
+        {
+            "start": 495.3,
+            "end": 498.9,
+            "text": " then we have the cost of reaching the last step."
+        },
+        {
+            "start": 498.9,
+            "end": 503.3,
+            "text": " This cost will be applied when we jump from the n-stwitch to the plus 2-wally."
+        },
+        {
+            "start": 503.3,
+            "end": 505.1,
+            "text": " Similarly, we have another choice,"
+        },
+        {
+            "start": 505.1,
+            "end": 506.5,
+            "text": " the only way is to get the next choice,"
+        },
+        {
+            "start": 506.5,
+            "end": 507.7,
+            "text": " the second choice is that,"
+        },
+        {
+            "start": 507.7,
+            "end": 510.2,
+            "text": " we can jump from the n-stair from the n-stair,"
+        },
+        {
+            "start": 510.3,
+            "end": 513.3,
+            "text": " if I take a jump of plus 1,"
+        },
+        {
+            "start": 514.0,
+            "end": 516.0,
+            "text": " from here, basically, this jump."
+        },
+        {
+            "start": 516.0,
+            "end": 517.7,
+            "text": " So, here, the minimum cost,"
+        },
+        {
+            "start": 517.7,
+            "end": 519.6,
+            "text": " let's assume that we already know,"
+        },
+        {
+            "start": 519.6,
+            "end": 521.6,
+            "text": " so, this minimum cost, we already know."
+        },
+        {
+            "start": 521.6,
+            "end": 523.3,
+            "text": " And, what will the minimum cost of plus 1-wally,"
+        },
+        {
+            "start": 523.3,
+            "end": 526.4,
+            "text": " the absolute difference between this value and this value?"
+        },
+        {
+            "start": 526.4,
+            "end": 527.5,
+            "text": " Can we say that,"
+        },
+        {
+            "start": 527.5,
+            "end": 531.1,
+            "text": " that absolute difference will be equal to height of n minus,"
+        },
+        {
+            "start": 531.1,
+            "end": 533.1,
+            "text": " height of n minus 1,"
+        },
+        {
+            "start": 533.1,
+            "end": 535.9,
+            "text": " and we are taking absolute values here,"
+        },
+        {
+            "start": 535.9,
+            "end": 538.1,
+            "text": " so, let's denote them like this."
+        },
+        {
+            "start": 538.2,
+            "end": 540.2,
+            "text": " So, if we have the solution of n minus 1,"
+        },
+        {
+            "start": 540.2,
+            "end": 543.2,
+            "text": " the solution of n minus 2 is the solution of n minus 2,"
+        },
+        {
+            "start": 543.2,
+            "end": 544.6,
+            "text": " which is the minimum cost,"
+        },
+        {
+            "start": 544.6,
+            "end": 550.7,
+            "text": " then, we can add these values and take the last step to reach the last step."
+        },
+        {
+            "start": 551.2,
+            "end": 553.6,
+            "text": " And, the last step to reach the last step,"
+        },
+        {
+            "start": 553.6,
+            "end": 555.1,
+            "text": " so, we jump from the plus 1,"
+        },
+        {
+            "start": 555.1,
+            "end": 556.3000000000001,
+            "text": " or from the plus 2-wally,"
+        },
+        {
+            "start": 556.3000000000001,
+            "end": 559.4,
+            "text": " both of them will also be our minimum cost,"
+        },
+        {
+            "start": 559.4,
+            "end": 561.1,
+            "text": " this will be our first value,"
+        },
+        {
+            "start": 561.1,
+            "end": 562.6,
+            "text": " this will be our second value."
+        },
+        {
+            "start": 562.6,
+            "end": 565.5,
+            "text": " Both of them will also be our minimum cost,"
+        },
+        {
+            "start": 565.5,
+            "end": 567.4,
+            "text": " let us resize this,"
+        },
+        {
+            "start": 567.5,
+            "end": 571.1,
+            "text": " that minimum cost will basically be our final answer,"
+        },
+        {
+            "start": 571.1,
+            "end": 572.3,
+            "text": " or our final result."
+        },
+        {
+            "start": 572.3,
+            "end": 574.6999999999999,
+            "text": " And, the same thing we discussed in the Intuition and Logic,"
+        },
+        {
+            "start": 574.6999999999999,
+            "end": 576.5,
+            "text": " we are discussing this as a dynamic programming."
+        },
+        {
+            "start": 576.5,
+            "end": 578.6999999999999,
+            "text": " We have already read all the lectures,"
+        },
+        {
+            "start": 578.6999999999999,
+            "end": 580.9,
+            "text": " that the D.P.s who are also involved in the questions,"
+        },
+        {
+            "start": 580.9,
+            "end": 583.0,
+            "text": " they have two properties,"
+        },
+        {
+            "start": 583.0,
+            "end": 584.9,
+            "text": " which should satisfy the question."
+        },
+        {
+            "start": 584.9,
+            "end": 589.9,
+            "text": " First of all, the property is the property of overlapping subproblems."
+        },
+        {
+            "start": 589.9,
+            "end": 592.1,
+            "text": " Overlapping subproblems means,"
+        },
+        {
+            "start": 592.1,
+            "end": 594.9,
+            "text": " that if we do the same question through root force recursion,"
+        },
+        {
+            "start": 594.9,
+            "end": 597.1,
+            "text": " then, we will solve all the problems in the subproblems,"
+        },
+        {
+            "start": 597.1,
+            "end": 599.9,
+            "text": " which are the problems that we solve repeatedly,"
+        },
+        {
+            "start": 599.9,
+            "end": 602.6999999999999,
+            "text": " because of which, the recursion time complexity is much more."
+        },
+        {
+            "start": 602.6999999999999,
+            "end": 605.1,
+            "text": " That is, we also go into the exponential terms,"
+        },
+        {
+            "start": 605.1,
+            "end": 608.1,
+            "text": " so, we optimize the same thing with the help of recursion."
+        },
+        {
+            "start": 608.1,
+            "end": 610.1,
+            "text": " Now, overlapping subproblems generally,"
+        },
+        {
+            "start": 610.1,
+            "end": 611.9,
+            "text": " we get to see those questions,"
+        },
+        {
+            "start": 611.9,
+            "end": 614.4,
+            "text": " where we have a choice on every level,"
+        },
+        {
+            "start": 614.4,
+            "end": 616.6,
+            "text": " which is the choice on every level,"
+        },
+        {
+            "start": 616.6,
+            "end": 618.6999999999999,
+            "text": " on every I.E.E. the stair,"
+        },
+        {
+            "start": 618.6999999999999,
+            "end": 622.3,
+            "text": " that we want to go to I.P.s 1 or I.P.s 2,"
+        },
+        {
+            "start": 622.3,
+            "end": 624.4,
+            "text": " and because of these choices,"
+        },
+        {
+            "start": 624.5,
+            "end": 626.5,
+            "text": " we have overlapping subproblems."
+        },
+        {
+            "start": 626.5,
+            "end": 628.3,
+            "text": " Secondly, the property is the D.P.s"
+        },
+        {
+            "start": 628.3,
+            "end": 631.1,
+            "text": " that we should have optimal substructure."
+        },
+        {
+            "start": 631.1,
+            "end": 633.5,
+            "text": " The meaning of the substructure is,"
+        },
+        {
+            "start": 633.5,
+            "end": 636.6999999999999,
+            "text": " that if we solve the small problem within that question,"
+        },
+        {
+            "start": 636.6999999999999,
+            "end": 638.3,
+            "text": " if we solve the small problem,"
+        },
+        {
+            "start": 638.3,
+            "end": 642.1999999999999,
+            "text": " then, we can also solve the big problem with its solution."
+        },
+        {
+            "start": 642.1999999999999,
+            "end": 644.1,
+            "text": " The question that we follow clearly,"
+        },
+        {
+            "start": 644.1,
+            "end": 645.4,
+            "text": " why? Because we have assumed that,"
+        },
+        {
+            "start": 645.4,
+            "end": 647.6,
+            "text": " if we already know the solution of N-1,"
+        },
+        {
+            "start": 647.6,
+            "end": 649.6,
+            "text": " N-2, then we already know that,"
+        },
+        {
+            "start": 649.6,
+            "end": 654.3,
+            "text": " then, logically, we have also solved the N-stairs,"
+        },
+        {
+            "start": 654.3,
+            "end": 656.0,
+            "text": " solution of N-1,"
+        },
+        {
+            "start": 656.0,
+            "end": 657.5,
+            "text": " and that is why, we can say that,"
+        },
+        {
+            "start": 657.5,
+            "end": 660.6999999999999,
+            "text": " this problem also follows optimal substructure property."
+        },
+        {
+            "start": 660.6999999999999,
+            "end": 662.4,
+            "text": " So, both the properties are following,"
+        },
+        {
+            "start": 662.4,
+            "end": 664.6999999999999,
+            "text": " that is, we can apply it on D.P.s."
+        },
+        {
+            "start": 664.6999999999999,
+            "end": 666.1999999999999,
+            "text": " Now, how will we apply D.P.s?"
+        },
+        {
+            "start": 666.1999999999999,
+            "end": 667.5,
+            "text": " We will use this logic."
+        },
+        {
+            "start": 667.5,
+            "end": 672.0,
+            "text": " So, we will use this question directly to solve the D.P.s tabulation code."
+        },
+        {
+            "start": 672.0,
+            "end": 674.5,
+            "text": " Now, how do we write D.P. tabulation code?"
+        },
+        {
+            "start": 675.0,
+            "end": 677.3,
+            "text": " We have already discussed its steps,"
+        },
+        {
+            "start": 677.3,
+            "end": 679.0,
+            "text": " and in the D.P. tabulation code,"
+        },
+        {
+            "start": 679.0,
+            "end": 681.0,
+            "text": " we will use this logic,"
+        },
+        {
+            "start": 681.0,
+            "end": 682.4,
+            "text": " which we have already figured out."
+        },
+        {
+            "start": 682.4,
+            "end": 683.9,
+            "text": " So, to write the tabulation code,"
+        },
+        {
+            "start": 683.9,
+            "end": 685.1999999999999,
+            "text": " we have three steps."
+        },
+        {
+            "start": 685.1999999999999,
+            "end": 686.5,
+            "text": " The first step is that,"
+        },
+        {
+            "start": 686.5,
+            "end": 688.5,
+            "text": " the problem we want to solve,"
+        },
+        {
+            "start": 688.5,
+            "end": 692.0,
+            "text": " when we solve the same problem on the small level,"
+        },
+        {
+            "start": 692.0,
+            "end": 693.5,
+            "text": " then, all the solutions,"
+        },
+        {
+            "start": 693.5,
+            "end": 694.8,
+            "text": " where will we be able to store?"
+        },
+        {
+            "start": 694.8,
+            "end": 695.8,
+            "text": " For example, for example,"
+        },
+        {
+            "start": 695.8,
+            "end": 698.0,
+            "text": " we have N-stairs' problem,"
+        },
+        {
+            "start": 698.0,
+            "end": 699.0,
+            "text": " but this is the problem,"
+        },
+        {
+            "start": 699.0,
+            "end": 702.6,
+            "text": " if we solve N-1stairs' problem for N-2,"
+        },
+        {
+            "start": 702.6,
+            "end": 704.6,
+            "text": " then, we will have some minimum cost."
+        },
+        {
+            "start": 704.6,
+            "end": 707.0,
+            "text": " N-3, we will have some minimum cost."
+        },
+        {
+            "start": 707.0,
+            "end": 708.5,
+            "text": " 1, we will have some minimum cost."
+        },
+        {
+            "start": 708.5,
+            "end": 709.9,
+            "text": " 0, we will have some minimum cost."
+        },
+        {
+            "start": 709.9,
+            "end": 712.8,
+            "text": " So, all the minimum cost will be on the small level."
+        },
+        {
+            "start": 712.9,
+            "end": 715.1999999999999,
+            "text": " We will store them with which storage we will store."
+        },
+        {
+            "start": 715.1999999999999,
+            "end": 717.1999999999999,
+            "text": " How will we store the data structure?"
+        },
+        {
+            "start": 717.1999999999999,
+            "end": 719.1999999999999,
+            "text": " The answer that we are going to get,"
+        },
+        {
+            "start": 719.1999999999999,
+            "end": 721.6999999999999,
+            "text": " will be a simple minimum cost value."
+        },
+        {
+            "start": 721.6999999999999,
+            "end": 723.6999999999999,
+            "text": " So, minimum cost value can be stored there."
+        },
+        {
+            "start": 723.6999999999999,
+            "end": 725.6999999999999,
+            "text": " We can store it with our vector."
+        },
+        {
+            "start": 725.6999999999999,
+            "end": 728.4,
+            "text": " So, we can create a vector of size N,"
+        },
+        {
+            "start": 729.1999999999999,
+            "end": 731.1999999999999,
+            "text": " which we can call as D.P. area."
+        },
+        {
+            "start": 731.1999999999999,
+            "end": 733.4,
+            "text": " And, we will take its size N-k equal."
+        },
+        {
+            "start": 733.4,
+            "end": 735.4,
+            "text": " So, N is equal to 5,"
+        },
+        {
+            "start": 735.4,
+            "end": 737.9,
+            "text": " for us, 0, 1, 2, 3, 4."
+        },
+        {
+            "start": 737.9,
+            "end": 740.1999999999999,
+            "text": " This way, we will have five values."
+        },
+        {
+            "start": 740.3000000000001,
+            "end": 741.8000000000001,
+            "text": " Plus, in this D.P."
+        },
+        {
+            "start": 741.8000000000001,
+            "end": 743.8000000000001,
+            "text": " we will store the intermediate results."
+        },
+        {
+            "start": 743.8000000000001,
+            "end": 745.8000000000001,
+            "text": " We will define the meaning of all these."
+        },
+        {
+            "start": 745.8000000000001,
+            "end": 747.8000000000001,
+            "text": " Meaning, define means"
+        },
+        {
+            "start": 747.8000000000001,
+            "end": 750.1,
+            "text": " what exactly the value of every index will be stored."
+        },
+        {
+            "start": 750.1,
+            "end": 752.1,
+            "text": " And, I have already discussed that generally,"
+        },
+        {
+            "start": 752.1,
+            "end": 755.0,
+            "text": " the meaning of the meaning is linked to the final answer."
+        },
+        {
+            "start": 755.0,
+            "end": 757.6,
+            "text": " So, we will not take the value for N."
+        },
+        {
+            "start": 757.6,
+            "end": 759.8000000000001,
+            "text": " We will take the value for N-1,"
+        },
+        {
+            "start": 759.8000000000001,
+            "end": 761.8000000000001,
+            "text": " and we will take the value for N-2."
+        },
+        {
+            "start": 761.8000000000001,
+            "end": 763.8000000000001,
+            "text": " The question that we have to ask,"
+        },
+        {
+            "start": 763.8000000000001,
+            "end": 765.3000000000001,
+            "text": " we will take the question,"
+        },
+        {
+            "start": 765.3000000000001,
+            "end": 767.8000000000001,
+            "text": " what is the minimum cost"
+        },
+        {
+            "start": 767.9,
+            "end": 771.4,
+            "text": " to reach N-1,"
+        },
+        {
+            "start": 771.4,
+            "end": 773.9,
+            "text": " which is the last step."
+        },
+        {
+            "start": 773.9,
+            "end": 776.9,
+            "text": " So, in the same way, we will take the value for every I."
+        },
+        {
+            "start": 776.9,
+            "end": 778.3,
+            "text": " D.P. of I."
+        },
+        {
+            "start": 778.3,
+            "end": 780.6999999999999,
+            "text": " This is D.P. of N-1."
+        },
+        {
+            "start": 780.6999999999999,
+            "end": 782.6999999999999,
+            "text": " If we want to take the final value,"
+        },
+        {
+            "start": 782.6999999999999,
+            "end": 785.1999999999999,
+            "text": " then, we will store every D.P. of I."
+        },
+        {
+            "start": 785.1999999999999,
+            "end": 786.4,
+            "text": " We will store every D.P. of I."
+        },
+        {
+            "start": 786.4,
+            "end": 787.6999999999999,
+            "text": " We will store the minimum cost"
+        },
+        {
+            "start": 787.6999999999999,
+            "end": 791.0999999999999,
+            "text": " to reach I-1,"
+        },
+        {
+            "start": 791.0999999999999,
+            "end": 796.6999999999999,
+            "text": " or to climb I number of stairs."
+        },
+        {
+            "start": 796.8000000000001,
+            "end": 797.8000000000001,
+            "text": " So, this solution is"
+        },
+        {
+            "start": 797.8000000000001,
+            "end": 800.8000000000001,
+            "text": " for every D.P. of I."
+        },
+        {
+            "start": 800.8000000000001,
+            "end": 802.1,
+            "text": " index will be stored."
+        },
+        {
+            "start": 802.1,
+            "end": 804.9000000000001,
+            "text": " So, this is the meaning that we are assigning to a data structure."
+        },
+        {
+            "start": 804.9000000000001,
+            "end": 807.1,
+            "text": " Also, one more important thing to note in D.P."
+        },
+        {
+            "start": 807.1,
+            "end": 808.6,
+            "text": " This is also our storage."
+        },
+        {
+            "start": 808.6,
+            "end": 811.1,
+            "text": " How do we decide that we will take 1-day array,"
+        },
+        {
+            "start": 811.1,
+            "end": 812.4000000000001,
+            "text": " or 2-day array?"
+        },
+        {
+            "start": 812.4000000000001,
+            "end": 813.8000000000001,
+            "text": " That is, our question is 1-day D.P."
+        },
+        {
+            "start": 813.8000000000001,
+            "end": 814.5,
+            "text": " 2-day D.P."
+        },
+        {
+            "start": 814.5,
+            "end": 815.1,
+            "text": " 3-day D.P."
+        },
+        {
+            "start": 815.1,
+            "end": 816.6,
+            "text": " How do we decide this?"
+        },
+        {
+            "start": 816.6,
+            "end": 819.4000000000001,
+            "text": " Basically, we will look at our state in our question."
+        },
+        {
+            "start": 819.4000000000001,
+            "end": 820.1,
+            "text": " States are"
+        },
+        {
+            "start": 820.1,
+            "end": 822.9000000000001,
+            "text": " the answer that we have is so dependent on the variables."
+        },
+        {
+            "start": 823.1,
+            "end": 825.26,
+            "text": " In this question, our answer is"
+        },
+        {
+            "start": 825.26,
+            "end": 826.9,
+            "text": " dependent on this thing."
+        },
+        {
+            "start": 826.9,
+            "end": 829.6999999999999,
+            "text": " Which I am standing on the stairs?"
+        },
+        {
+            "start": 829.6999999999999,
+            "end": 831.9,
+            "text": " Which I number of stairs is dependent on"
+        },
+        {
+            "start": 831.9,
+            "end": 833.1999999999999,
+            "text": " its answer."
+        },
+        {
+            "start": 833.1999999999999,
+            "end": 835.6,
+            "text": " That is why this is a problem of 1-D.P."
+        },
+        {
+            "start": 835.6,
+            "end": 837.5,
+            "text": " We are dependent on the A-K variable,"
+        },
+        {
+            "start": 837.5,
+            "end": 839.0,
+            "text": " our answer is dependent on the A-K variable."
+        },
+        {
+            "start": 839.0,
+            "end": 844.5,
+            "text": " That is why we have used our one-dimensional array"
+        },
+        {
+            "start": 844.5,
+            "end": 846.5,
+            "text": " or one-dimensional vector for the A-K variable."
+        },
+        {
+            "start": 846.5,
+            "end": 848.0,
+            "text": " So, we have taken the meaning."
+        },
+        {
+            "start": 848.0,
+            "end": 850.1999999999999,
+            "text": " Then, the second step of tabulation"
+        },
+        {
+            "start": 850.1999999999999,
+            "end": 852.1,
+            "text": " is that we will initialize"
+        },
+        {
+            "start": 852.1,
+            "end": 855.3000000000001,
+            "text": " with the smallest level of problem."
+        },
+        {
+            "start": 855.3000000000001,
+            "end": 858.1,
+            "text": " If we have to solve these values,"
+        },
+        {
+            "start": 858.1,
+            "end": 859.4,
+            "text": " then we will be increasing them."
+        },
+        {
+            "start": 859.4,
+            "end": 862.8000000000001,
+            "text": " The smallest problem that we have in our base"
+        },
+        {
+            "start": 862.8000000000001,
+            "end": 864.7,
+            "text": " which we already know about the solution,"
+        },
+        {
+            "start": 864.7,
+            "end": 867.2,
+            "text": " we will initialize our D.P."
+        },
+        {
+            "start": 867.2,
+            "end": 869.5,
+            "text": " So, the smallest problem in this array"
+        },
+        {
+            "start": 869.5,
+            "end": 870.8000000000001,
+            "text": " is going to be for D.P."
+        },
+        {
+            "start": 870.8000000000001,
+            "end": 871.9,
+            "text": " of 0 and D.P. of 1."
+        },
+        {
+            "start": 871.9,
+            "end": 873.5,
+            "text": " This is our smallest problem."
+        },
+        {
+            "start": 873.5,
+            "end": 875.5,
+            "text": " Like, if we talk about D.P. of 0,"
+        },
+        {
+            "start": 875.5,
+            "end": 877.2,
+            "text": " what does D.P. of 0 mean?"
+        },
+        {
+            "start": 877.2,
+            "end": 879.5,
+            "text": " That we have only one stair."
+        },
+        {
+            "start": 879.5,
+            "end": 881.6,
+            "text": " This is the array that we have."
+        },
+        {
+            "start": 881.6,
+            "end": 884.3000000000001,
+            "text": " So, if we have only one element in this array,"
+        },
+        {
+            "start": 884.3000000000001,
+            "end": 887.0,
+            "text": " if we have only one value, 30."
+        },
+        {
+            "start": 887.0,
+            "end": 889.4,
+            "text": " So, on the index, we have only one stair."
+        },
+        {
+            "start": 889.4,
+            "end": 890.6,
+            "text": " And in question, we already have given"
+        },
+        {
+            "start": 890.6,
+            "end": 892.5,
+            "text": " that we have already stood on our first stair."
+        },
+        {
+            "start": 892.5,
+            "end": 893.5,
+            "text": " So, in our stair case,"
+        },
+        {
+            "start": 893.5,
+            "end": 894.5,
+            "text": " we will see some sort of a staircase."
+        },
+        {
+            "start": 894.5,
+            "end": 896.6,
+            "text": " This is our stair that is already on the third,"
+        },
+        {
+            "start": 896.6,
+            "end": 898.4,
+            "text": " and our frog is already standing here."
+        },
+        {
+            "start": 898.4,
+            "end": 900.4,
+            "text": " So, to reach the top, we will have so many costs."
+        },
+        {
+            "start": 900.4,
+            "end": 902.8000000000001,
+            "text": " Definitely, our cost will be equal to 0."
+        },
+        {
+            "start": 902.8000000000001,
+            "end": 905.8000000000001,
+            "text": " Because we already stand on top if we have only one stair."
+        },
+        {
+            "start": 905.8000000000001,
+            "end": 908.4,
+            "text": " So, whenever we have the value of the array,"
+        },
+        {
+            "start": 908.4,
+            "end": 911.2,
+            "text": " we will always have the cost equal to 0."
+        },
+        {
+            "start": 911.3000000000001,
+            "end": 913.3000000000001,
+            "text": " But, if we talk about D.P. of 1,"
+        },
+        {
+            "start": 913.3000000000001,
+            "end": 915.3000000000001,
+            "text": " then what will be the solution for D.P. of 1?"
+        },
+        {
+            "start": 915.3000000000001,
+            "end": 917.7,
+            "text": " D.P. of 1 means that we have two stairs."
+        },
+        {
+            "start": 917.7,
+            "end": 919.6,
+            "text": " Two stairs means that we have only"
+        },
+        {
+            "start": 919.6,
+            "end": 921.7,
+            "text": " so many array available, but two values."
+        },
+        {
+            "start": 921.7,
+            "end": 924.2,
+            "text": " So, the staircase is going to look something like this."
+        },
+        {
+            "start": 924.2,
+            "end": 927.9000000000001,
+            "text": " In which, the height of this staircase is equal to 30,"
+        },
+        {
+            "start": 927.9000000000001,
+            "end": 930.3000000000001,
+            "text": " and the height of this staircase is equal to 20."
+        },
+        {
+            "start": 930.3000000000001,
+            "end": 931.9000000000001,
+            "text": " Our frog is standing here."
+        },
+        {
+            "start": 931.9000000000001,
+            "end": 934.1,
+            "text": " Now, if our frog is standing here,"
+        },
+        {
+            "start": 934.1,
+            "end": 936.7,
+            "text": " and we have to reach the top level of the stair."
+        },
+        {
+            "start": 936.7,
+            "end": 939.1,
+            "text": " So, we can say that this is the only possible solution."
+        },
+        {
+            "start": 939.1,
+            "end": 941.1,
+            "text": " Plus, we cannot take the choice of 2."
+        },
+        {
+            "start": 941.2,
+            "end": 944.2,
+            "text": " This frog will always have to take the choice of plus 1."
+        },
+        {
+            "start": 944.2,
+            "end": 945.9,
+            "text": " And what is going to be the cost?"
+        },
+        {
+            "start": 945.9,
+            "end": 950.0,
+            "text": " The cost will be the absolute difference between this value and this value."
+        },
+        {
+            "start": 950.0,
+            "end": 953.2,
+            "text": " That means, the absolute difference of 20 minus 30,"
+        },
+        {
+            "start": 953.2,
+            "end": 955.5,
+            "text": " then, our total cost will come out."
+        },
+        {
+            "start": 955.5,
+            "end": 957.3000000000001,
+            "text": " For this particular example,"
+        },
+        {
+            "start": 957.3000000000001,
+            "end": 960.4,
+            "text": " whenever we have only two elements,"
+        },
+        {
+            "start": 960.4,
+            "end": 962.0,
+            "text": " two steps staircase."
+        },
+        {
+            "start": 962.0,
+            "end": 964.1,
+            "text": " So, D.P. of 1 is that"
+        },
+        {
+            "start": 964.5,
+            "end": 966.6,
+            "text": " we don't have any choice within it."
+        },
+        {
+            "start": 966.6,
+            "end": 968.5,
+            "text": " There is an absolute answer."
+        },
+        {
+            "start": 968.6,
+            "end": 971.4,
+            "text": " Which is going to be the absolute value of"
+        },
+        {
+            "start": 971.8,
+            "end": 975.9,
+            "text": " height of 1 minus height of 0."
+        },
+        {
+            "start": 976.4,
+            "end": 979.2,
+            "text": " So, these two are the smallest levels of problems."
+        },
+        {
+            "start": 979.2,
+            "end": 982.5,
+            "text": " For which, we already know the solution in every single case."
+        },
+        {
+            "start": 982.7,
+            "end": 986.7,
+            "text": " So, we can initialize our D.P. area in the tabulation."
+        },
+        {
+            "start": 986.7,
+            "end": 989.2,
+            "text": " So, here we have a solution, 10k equal."
+        },
+        {
+            "start": 989.2,
+            "end": 990.8,
+            "text": " Now, the problem that we have to figure out is that"
+        },
+        {
+            "start": 990.8,
+            "end": 992.8,
+            "text": " we have to figure out the solution for the next problem."
+        },
+        {
+            "start": 992.8,
+            "end": 997.1,
+            "text": " So, the third step in tabulation is to figure out that general solution."
+        },
+        {
+            "start": 997.2,
+            "end": 998.3000000000001,
+            "text": " What is the third step?"
+        },
+        {
+            "start": 998.3000000000001,
+            "end": 999.5,
+            "text": " Let's minimize this."
+        },
+        {
+            "start": 999.5,
+            "end": 1001.8000000000001,
+            "text": " The third step in tabulation is that"
+        },
+        {
+            "start": 1001.8000000000001,
+            "end": 1004.8000000000001,
+            "text": " that is solving the entire problem from small to big."
+        },
+        {
+            "start": 1004.8000000000001,
+            "end": 1007.2,
+            "text": " That means, on zero level, our smallest problem is"
+        },
+        {
+            "start": 1007.2,
+            "end": 1009.6,
+            "text": " on fourth level, in our biggest problem, for example."
+        },
+        {
+            "start": 1009.6,
+            "end": 1013.5,
+            "text": " So, we solve the problem in any direction of zero."
+        },
+        {
+            "start": 1013.5,
+            "end": 1017.3000000000001,
+            "text": " So, first solve the problem 2, then 3, then 4, then 4."
+        },
+        {
+            "start": 1017.3000000000001,
+            "end": 1019.4,
+            "text": " And we solve the problem in D.P."
+        },
+        {
+            "start": 1019.4,
+            "end": 1020.8000000000001,
+            "text": " This is how we solve it."
+        },
+        {
+            "start": 1020.8000000000001,
+            "end": 1025.0,
+            "text": " We assume that we have already solved the small problem of the optimal solution."
+        },
+        {
+            "start": 1025.1,
+            "end": 1029.3,
+            "text": " So, if we want to calculate any D.P. of i,"
+        },
+        {
+            "start": 1029.3,
+            "end": 1032.9,
+            "text": " then we always assume that D.P. of i-1"
+        },
+        {
+            "start": 1032.9,
+            "end": 1034.6,
+            "text": " has already calculated."
+        },
+        {
+            "start": 1034.6,
+            "end": 1040.9,
+            "text": " If we solve the problem in the small and big direction"
+        },
+        {
+            "start": 1040.9,
+            "end": 1042.9,
+            "text": " because we solve the problem in the dynamic programming."
+        },
+        {
+            "start": 1042.9,
+            "end": 1044.9,
+            "text": " First, we solve the problem in the small and small solution"
+        },
+        {
+            "start": 1044.9,
+            "end": 1047.7,
+            "text": " and then we solve the problem in the big solution automatically."
+        },
+        {
+            "start": 1047.7,
+            "end": 1049.7,
+            "text": " So, in this question, what is the big problem with this small?"
+        },
+        {
+            "start": 1049.7,
+            "end": 1053.2,
+            "text": " Basically, we have already solved the problem for 0 and 1."
+        },
+        {
+            "start": 1053.2,
+            "end": 1056.5,
+            "text": " So, we can create a loop which goes from i is equal to 2."
+        },
+        {
+            "start": 1056.5,
+            "end": 1059.9,
+            "text": " Till i's value is less than n i, we will do plus plus plus."
+        },
+        {
+            "start": 1059.9,
+            "end": 1063.3,
+            "text": " And what will be the value of i of D.P. of i?"
+        },
+        {
+            "start": 1063.3,
+            "end": 1065.0,
+            "text": " How will we calculate D.P. of i?"
+        },
+        {
+            "start": 1065.0,
+            "end": 1068.9,
+            "text": " We already know that how do we calculate any D.P. of n?"
+        },
+        {
+            "start": 1068.9,
+            "end": 1069.4,
+            "text": " What is this?"
+        },
+        {
+            "start": 1069.4,
+            "end": 1070.3,
+            "text": " This is the final answer."
+        },
+        {
+            "start": 1070.3,
+            "end": 1073.1000000000001,
+            "text": " The final answer means that we can say D.P. of n"
+        },
+        {
+            "start": 1073.1000000000001,
+            "end": 1075.4,
+            "text": " because we had taken the nth step before."
+        },
+        {
+            "start": 1075.4,
+            "end": 1077.7,
+            "text": " We don't have any D.P. of n value."
+        },
+        {
+            "start": 1077.7,
+            "end": 1080.8,
+            "text": " So, we already know that we have n minus 1 stairs."
+        },
+        {
+            "start": 1080.8,
+            "end": 1085.2,
+            "text": " So, if we already have the answer, then we will add the absolute value in that answer."
+        },
+        {
+            "start": 1085.2,
+            "end": 1090.2,
+            "text": " And if we have the answer of n minus 2 stairs, then we will add the absolute difference in that value."
+        },
+        {
+            "start": 1090.2,
+            "end": 1091.2,
+            "text": " We will add the cost."
+        },
+        {
+            "start": 1091.2,
+            "end": 1093.2,
+            "text": " Both of the messages will be the minimum value."
+        },
+        {
+            "start": 1093.2,
+            "end": 1095.0,
+            "text": " That will be our final answer."
+        },
+        {
+            "start": 1095.0,
+            "end": 1100.0,
+            "text": " So, if we replace this n, then can we say that D.P. of i?"
+        },
+        {
+            "start": 1100.0,
+            "end": 1102.5,
+            "text": " The solution of D.P. of i?"
+        },
+        {
+            "start": 1102.5,
+            "end": 1108.2,
+            "text": " The solution is equal to the minimum value of first case and second case."
+        },
+        {
+            "start": 1108.3,
+            "end": 1112.3,
+            "text": " First case is n minus 1 stairs for minimum cost."
+        },
+        {
+            "start": 1112.3,
+            "end": 1116.8,
+            "text": " So, if n stairs were here, then we already know the minimum cost of n minus 1."
+        },
+        {
+            "start": 1116.8,
+            "end": 1118.4,
+            "text": " So, here i stairs are."
+        },
+        {
+            "start": 1118.4,
+            "end": 1122.8,
+            "text": " So, we already know the solution of the d.P. of i minus 1."
+        },
+        {
+            "start": 1122.8,
+            "end": 1124.8,
+            "text": " We will add this value in that."
+        },
+        {
+            "start": 1124.8,
+            "end": 1128.3,
+            "text": " Which is the absolute difference of."
+        },
+        {
+            "start": 1128.3,
+            "end": 1130.0,
+            "text": " Let us remove this."
+        },
+        {
+            "start": 1130.0,
+            "end": 1132.1000000000001,
+            "text": " Which is the absolute difference of."
+        },
+        {
+            "start": 1132.1000000000001,
+            "end": 1137.4,
+            "text": " Height of i minus height of i minus 1."
+        },
+        {
+            "start": 1137.4,
+            "end": 1142.5,
+            "text": " We have replaced this height of n and n minus 1 because we are taking the generalized solution."
+        },
+        {
+            "start": 1142.5,
+            "end": 1144.5,
+            "text": " Which we can use as a formula."
+        },
+        {
+            "start": 1144.5,
+            "end": 1145.6000000000001,
+            "text": " So, this is the first case."
+        },
+        {
+            "start": 1145.6000000000001,
+            "end": 1147.9,
+            "text": " Second case is n minus 2 stairs."
+        },
+        {
+            "start": 1147.9,
+            "end": 1150.4,
+            "text": " So, this will be the second case in which we will add."
+        },
+        {
+            "start": 1150.4,
+            "end": 1160.1000000000001,
+            "text": " Which will be equal to D.P. of i minus 2 plus absolute difference of height of i minus height of i minus 2."
+        },
+        {
+            "start": 1160.1000000000001,
+            "end": 1163.1000000000001,
+            "text": " So, these two cases will be the minimum value of the message."
+        },
+        {
+            "start": 1163.1000000000001,
+            "end": 1165.1000000000001,
+            "text": " That means, if we have to reach here."
+        },
+        {
+            "start": 1165.1999999999998,
+            "end": 1167.6,
+            "text": " Or randomly, we have some n number of stairs."
+        },
+        {
+            "start": 1167.6,
+            "end": 1171.1,
+            "text": " Let suppose, we have to reach the ith stair."
+        },
+        {
+            "start": 1171.1,
+            "end": 1175.1,
+            "text": " So, in the same way, we have to reach the i minus 1."
+        },
+        {
+            "start": 1175.1,
+            "end": 1177.8,
+            "text": " Or we have to reach the i minus 2."
+        },
+        {
+            "start": 1177.8,
+            "end": 1180.0,
+            "text": " So, what will be the cost in these two cases?"
+        },
+        {
+            "start": 1180.0,
+            "end": 1181.3999999999999,
+            "text": " We have to note down the note down."
+        },
+        {
+            "start": 1181.3999999999999,
+            "end": 1184.1999999999998,
+            "text": " Then we can find the cost for any possible i value."
+        },
+        {
+            "start": 1184.1999999999998,
+            "end": 1187.6,
+            "text": " So, let us copy this and paste it here."
+        },
+        {
+            "start": 1187.6,
+            "end": 1191.6,
+            "text": " This is basically the formula that we are going to apply."
+        },
+        {
+            "start": 1191.6999999999998,
+            "end": 1192.8999999999999,
+            "text": " So, this is our formula."
+        },
+        {
+            "start": 1192.8999999999999,
+            "end": 1196.3999999999999,
+            "text": " We will apply the formula for every possible value i.e."
+        },
+        {
+            "start": 1196.3999999999999,
+            "end": 1199.8,
+            "text": " And we will calculate all the answers from this."
+        },
+        {
+            "start": 1199.8,
+            "end": 1201.8999999999999,
+            "text": " So, we have to create a vector in this."
+        },
+        {
+            "start": 1201.8999999999999,
+            "end": 1204.3999999999999,
+            "text": " We already know what we are going to store in D.P."
+        },
+        {
+            "start": 1204.3999999999999,
+            "end": 1206.5,
+            "text": " We will initialize it with these two values."
+        },
+        {
+            "start": 1206.5,
+            "end": 1210.8999999999999,
+            "text": " Then we will run a loop which will solve the whole problem of our logic."
+        },
+        {
+            "start": 1210.8999999999999,
+            "end": 1213.8999999999999,
+            "text": " And our final answer is the cost of our final answer."
+        },
+        {
+            "start": 1213.8999999999999,
+            "end": 1216.3,
+            "text": " Our index will be stored in this index."
+        },
+        {
+            "start": 1216.3,
+            "end": 1220.3,
+            "text": " Which is basically our D.P. of n minus 1."
+        },
+        {
+            "start": 1220.3999999999999,
+            "end": 1224.3999999999999,
+            "text": " So, we will return our D.P. of n minus 1."
+        },
+        {
+            "start": 1224.3999999999999,
+            "end": 1227.8999999999999,
+            "text": " Now, let us draw an entire logic for this particular example."
+        },
+        {
+            "start": 1227.8999999999999,
+            "end": 1230.1,
+            "text": " So, let us shift something to something."
+        },
+        {
+            "start": 1232.3,
+            "end": 1233.8999999999999,
+            "text": " So, this is our staircase."
+        },
+        {
+            "start": 1233.8999999999999,
+            "end": 1237.3,
+            "text": " Our frog is starting with our first staircase."
+        },
+        {
+            "start": 1237.3,
+            "end": 1239.3,
+            "text": " So, we have already taken 30."
+        },
+        {
+            "start": 1239.3,
+            "end": 1243.1,
+            "text": " Along with that, we have already taken out 0 and 1."
+        },
+        {
+            "start": 1243.1,
+            "end": 1245.6,
+            "text": " We are going to start with this value."
+        },
+        {
+            "start": 1245.6,
+            "end": 1248.8999999999999,
+            "text": " Which means, we are taking out the index 2 for the solution."
+        },
+        {
+            "start": 1249.0,
+            "end": 1251.0,
+            "text": " Now, when we are taking out the solution for D.P. of 2,"
+        },
+        {
+            "start": 1251.0,
+            "end": 1255.5,
+            "text": " basically, we are saying that we can reach this possible staircase."
+        },
+        {
+            "start": 1255.5,
+            "end": 1259.5,
+            "text": " So, we can jump from here to here or from here to here to jump."
+        },
+        {
+            "start": 1259.5,
+            "end": 1261.9,
+            "text": " So, to depict the same thing, we have the formula."
+        },
+        {
+            "start": 1261.9,
+            "end": 1264.6000000000001,
+            "text": " So, for D.P. of 2, we can take two choices."
+        },
+        {
+            "start": 1264.6000000000001,
+            "end": 1267.6000000000001,
+            "text": " Our first choice will be i minus 1."
+        },
+        {
+            "start": 1267.6000000000001,
+            "end": 1269.8000000000002,
+            "text": " Which is basically 10."
+        },
+        {
+            "start": 1269.8000000000002,
+            "end": 1272.3000000000002,
+            "text": " Minimum cost plus our absolute difference."
+        },
+        {
+            "start": 1272.3000000000002,
+            "end": 1275.7,
+            "text": " The absolute difference will be 50 minus 20."
+        },
+        {
+            "start": 1275.7,
+            "end": 1277.3000000000002,
+            "text": " Which is going to be 30."
+        },
+        {
+            "start": 1278.3,
+            "end": 1279.8999999999999,
+            "text": " So, this is the case 1."
+        },
+        {
+            "start": 1279.8999999999999,
+            "end": 1281.8999999999999,
+            "text": " Now, let us take the case 1 from the diagram."
+        },
+        {
+            "start": 1281.8999999999999,
+            "end": 1285.8999999999999,
+            "text": " The case 1 means that we have to come here but we have already taken it here."
+        },
+        {
+            "start": 1285.8999999999999,
+            "end": 1288.5,
+            "text": " That means, we have taken 20 which is i minus 1."
+        },
+        {
+            "start": 1288.5,
+            "end": 1290.6,
+            "text": " Now, the cost of 20 is 10."
+        },
+        {
+            "start": 1290.6,
+            "end": 1292.5,
+            "text": " We have already figured it out."
+        },
+        {
+            "start": 1292.5,
+            "end": 1295.3999999999999,
+            "text": " So, if we take a plus 1 step from here,"
+        },
+        {
+            "start": 1295.3999999999999,
+            "end": 1296.8999999999999,
+            "text": " then how much will our cost be?"
+        },
+        {
+            "start": 1296.8999999999999,
+            "end": 1298.7,
+            "text": " The old 10 costs will be 10."
+        },
+        {
+            "start": 1298.7,
+            "end": 1300.7,
+            "text": " Which we have taken 20."
+        },
+        {
+            "start": 1300.7,
+            "end": 1304.1,
+            "text": " Plus, the new step will be 50 minus 20."
+        },
+        {
+            "start": 1304.1,
+            "end": 1305.7,
+            "text": " The absolute difference."
+        },
+        {
+            "start": 1305.8,
+            "end": 1307.6000000000001,
+            "text": " Which is going to be equal to 30."
+        },
+        {
+            "start": 1307.6000000000001,
+            "end": 1308.9,
+            "text": " So, this is what case 1 is."
+        },
+        {
+            "start": 1308.9,
+            "end": 1311.3,
+            "text": " Similarly, what is our case 2?"
+        },
+        {
+            "start": 1311.3,
+            "end": 1312.3,
+            "text": " That n minus 2."
+        },
+        {
+            "start": 1312.3,
+            "end": 1313.9,
+            "text": " i minus 2 is the cost of 2."
+        },
+        {
+            "start": 1313.9,
+            "end": 1315.1000000000001,
+            "text": " That is equal to 0."
+        },
+        {
+            "start": 1315.1000000000001,
+            "end": 1317.7,
+            "text": " Plus, if we stand here,"
+        },
+        {
+            "start": 1317.7,
+            "end": 1318.7,
+            "text": " then from here,"
+        },
+        {
+            "start": 1318.7,
+            "end": 1321.3,
+            "text": " we will take the plus 2 step from the i-stair to the i-stair."
+        },
+        {
+            "start": 1321.3,
+            "end": 1323.3,
+            "text": " And we will take the plus 2 step from the i-stair to the i-stair."
+        },
+        {
+            "start": 1323.3,
+            "end": 1324.3,
+            "text": " The absolute difference."
+        },
+        {
+            "start": 1324.3,
+            "end": 1325.4,
+            "text": " Which is equal to 20."
+        },
+        {
+            "start": 1325.4,
+            "end": 1327.1000000000001,
+            "text": " So, the minimum value of this is that"
+        },
+        {
+            "start": 1327.1000000000001,
+            "end": 1329.7,
+            "text": " this is going to be our final cost."
+        },
+        {
+            "start": 1329.7,
+            "end": 1332.1000000000001,
+            "text": " Similarly, we will take a level."
+        },
+        {
+            "start": 1332.1000000000001,
+            "end": 1333.7,
+            "text": " We will solve a big problem."
+        },
+        {
+            "start": 1333.7,
+            "end": 1335.3,
+            "text": " Now, where do we want to go?"
+        },
+        {
+            "start": 1335.3999999999999,
+            "end": 1336.8999999999999,
+            "text": " Now, we want to come here."
+        },
+        {
+            "start": 1336.8999999999999,
+            "end": 1339.3999999999999,
+            "text": " So, for these stairs, the answer has already been calculated."
+        },
+        {
+            "start": 1339.3999999999999,
+            "end": 1342.1,
+            "text": " Now, we are calculating for this final stair."
+        },
+        {
+            "start": 1342.1,
+            "end": 1343.3999999999999,
+            "text": " So, we want to come here on this stair."
+        },
+        {
+            "start": 1343.3999999999999,
+            "end": 1344.7,
+            "text": " So, we can take two choices."
+        },
+        {
+            "start": 1344.7,
+            "end": 1349.2,
+            "text": " Either we can take 1 jump from here 50 or 2 jump 20."
+        },
+        {
+            "start": 1349.2,
+            "end": 1351.5,
+            "text": " So, let's take the 50 jump first."
+        },
+        {
+            "start": 1351.5,
+            "end": 1353.7,
+            "text": " So, what will happen in the case 1 in the 50 jump?"
+        },
+        {
+            "start": 1353.7,
+            "end": 1354.8999999999999,
+            "text": " What is the cost of our case 1?"
+        },
+        {
+            "start": 1354.8999999999999,
+            "end": 1357.2,
+            "text": " What is our 50 already?"
+        },
+        {
+            "start": 1357.2,
+            "end": 1359.0,
+            "text": " That is equal to 20."
+        },
+        {
+            "start": 1359.0,
+            "end": 1364.8999999999999,
+            "text": " Plus, the absolute difference between 10 and 50 is 40."
+        },
+        {
+            "start": 1365.0,
+            "end": 1368.1000000000001,
+            "text": " Case 2 is the case 2, which we already have 20."
+        },
+        {
+            "start": 1368.1000000000001,
+            "end": 1370.1000000000001,
+            "text": " We want to jump from 20 to 20."
+        },
+        {
+            "start": 1370.1000000000001,
+            "end": 1371.5,
+            "text": " What is the cost of 20 already?"
+        },
+        {
+            "start": 1371.5,
+            "end": 1372.8000000000002,
+            "text": " That is equal to 10."
+        },
+        {
+            "start": 1372.8000000000002,
+            "end": 1374.6000000000001,
+            "text": " Plus, if we jump from 2 to 20,"
+        },
+        {
+            "start": 1374.6000000000001,
+            "end": 1375.6000000000001,
+            "text": " then what will the cost be?"
+        },
+        {
+            "start": 1375.6000000000001,
+            "end": 1378.1000000000001,
+            "text": " Absolute difference of 10 and 20, which is equal to 10."
+        },
+        {
+            "start": 1378.1000000000001,
+            "end": 1379.8000000000002,
+            "text": " So, the minimum value of 20 is 20."
+        },
+        {
+            "start": 1379.8000000000002,
+            "end": 1382.2,
+            "text": " So, our value of 20 is equal to 20."
+        },
+        {
+            "start": 1382.2,
+            "end": 1384.1000000000001,
+            "text": " Now, let's talk about this value."
+        },
+        {
+            "start": 1385.1000000000001,
+            "end": 1388.8000000000002,
+            "text": " If we want to reach the last stair."
+        },
+        {
+            "start": 1390.1000000000001,
+            "end": 1392.7,
+            "text": " So, we have two possible cases."
+        },
+        {
+            "start": 1392.7,
+            "end": 1396.9,
+            "text": " First possible case, which we already have in the 1st stair."
+        },
+        {
+            "start": 1396.9,
+            "end": 1397.9,
+            "text": " Which is this case."
+        },
+        {
+            "start": 1397.9,
+            "end": 1401.2,
+            "text": " What is the cost of reaching 10?"
+        },
+        {
+            "start": 1401.2,
+            "end": 1403.2,
+            "text": " What is the cost of reaching 10?"
+        },
+        {
+            "start": 1403.2,
+            "end": 1404.4,
+            "text": " That is stored here."
+        },
+        {
+            "start": 1404.4,
+            "end": 1405.9,
+            "text": " So, this is our 20."
+        },
+        {
+            "start": 1405.9,
+            "end": 1407.7,
+            "text": " Plus, if we jump from 1 to 20,"
+        },
+        {
+            "start": 1407.7,
+            "end": 1408.9,
+            "text": " then how much cost will it take?"
+        },
+        {
+            "start": 1408.9,
+            "end": 1412.9,
+            "text": " That will be the absolute difference of 40 minus 10, which is equal to 30."
+        },
+        {
+            "start": 1412.9,
+            "end": 1416.1000000000001,
+            "text": " Second case, we have 50."
+        },
+        {
+            "start": 1416.1000000000001,
+            "end": 1418.1000000000001,
+            "text": " And we have to reach 50 from 50 to 40."
+        },
+        {
+            "start": 1418.1000000000001,
+            "end": 1420.0,
+            "text": " So, how much is the cost of reaching 50?"
+        },
+        {
+            "start": 1420.0,
+            "end": 1422.1000000000001,
+            "text": " That is stored here, which is 20."
+        },
+        {
+            "start": 1422.1,
+            "end": 1424.8,
+            "text": " Plus, if we jump from 2 to 20, then how much cost will it take?"
+        },
+        {
+            "start": 1424.8,
+            "end": 1428.1,
+            "text": " 40 minus 50 is absolute difference, which is equal to 10."
+        },
+        {
+            "start": 1428.1,
+            "end": 1430.6,
+            "text": " So, this is the minimum value, which we have."
+        },
+        {
+            "start": 1430.6,
+            "end": 1434.5,
+            "text": " So, our final answer will be 30, which is the last value."
+        },
+        {
+            "start": 1434.5,
+            "end": 1439.0,
+            "text": " So, what we will do is jump from 2 to 20 and reach the last stair."
+        },
+        {
+            "start": 1439.0,
+            "end": 1442.1,
+            "text": " So, in this way, we solve our frog jump problem."
+        },
+        {
+            "start": 1442.1,
+            "end": 1445.1,
+            "text": " So, let's convert this entire logic and induction into code."
+        },
+        {
+            "start": 1445.1,
+            "end": 1448.5,
+            "text": " So, in question, we have taken the same vector, which we have already tried."
+        },
+        {
+            "start": 1448.5,
+            "end": 1451.8999999999999,
+            "text": " Plus, we also have one more test case, which we can test."
+        },
+        {
+            "start": 1452.0,
+            "end": 1454.3000000000002,
+            "text": " And this is the function, which we have to complete."
+        },
+        {
+            "start": 1454.3000000000002,
+            "end": 1458.1000000000001,
+            "text": " We solve this question on any platform, we will find the same function."
+        },
+        {
+            "start": 1458.1000000000001,
+            "end": 1460.1000000000001,
+            "text": " So, we will write our solution here."
+        },
+        {
+            "start": 1460.1000000000001,
+            "end": 1465.3000000000002,
+            "text": " So, first of all, we calculate our end value, which is high dot size."
+        },
+        {
+            "start": 1465.3000000000002,
+            "end": 1470.7,
+            "text": " And then, let's create a vector of integer values, which will basically be DP vector."
+        },
+        {
+            "start": 1470.7,
+            "end": 1480.8000000000002,
+            "text": " Now, what we will do in this DP vector is, we will store the minimum cost to reach the last stair."
+        },
+        {
+            "start": 1480.8,
+            "end": 1484.2,
+            "text": " So, we will store this value."
+        },
+        {
+            "start": 1484.2,
+            "end": 1488.2,
+            "text": " We will also write a base case, which is equal to 1 of our end values."
+        },
+        {
+            "start": 1488.2,
+            "end": 1490.3999999999999,
+            "text": " So, in that case, we want to return 0."
+        },
+        {
+            "start": 1490.3999999999999,
+            "end": 1493.2,
+            "text": " And let's write tabulation cases."
+        },
+        {
+            "start": 1493.2,
+            "end": 1496.0,
+            "text": " So, we always initialize the DP of 0."
+        },
+        {
+            "start": 1496.0,
+            "end": 1504.8,
+            "text": " The answer is always the absolute difference between DP of 1 minus DP of 0."
+        },
+        {
+            "start": 1504.8,
+            "end": 1509.8,
+            "text": " So, we have already figured out that if there are 2 stairs, we are already standing on the first stair."
+        },
+        {
+            "start": 1509.8,
+            "end": 1514.7,
+            "text": " So, to reach the second stair, we have to jump only one step."
+        },
+        {
+            "start": 1514.7,
+            "end": 1517.2,
+            "text": " Now, to solve the rest of the problem, we will run a loop."
+        },
+        {
+            "start": 1517.2,
+            "end": 1527.0,
+            "text": " I is equal to 2, I less than n, I plus plus, and every time DP of I value is going to be the minimum of 2 cases."
+        },
+        {
+            "start": 1527.0,
+            "end": 1532.0,
+            "text": " 2 cases are written in this way, that first case, we are doing 1 of 1."
+        },
+        {
+            "start": 1532.0,
+            "end": 1533.6,
+            "text": " So, let's jump 1."
+        },
+        {
+            "start": 1533.6,
+            "end": 1536.0,
+            "text": " Second case, we are doing 2 of 2 of 2."
+        },
+        {
+            "start": 1536.0,
+            "end": 1538.2,
+            "text": " So, let's jump 2."
+        },
+        {
+            "start": 1538.4,
+            "end": 1547.0,
+            "text": " Like here, if we reach the last stair, we can jump 1 here or 2 of 2."
+        },
+        {
+            "start": 1547.0,
+            "end": 1551.2,
+            "text": " So, this is our 1st case, this is our 2nd case."
+        },
+        {
+            "start": 1551.2,
+            "end": 1553.0,
+            "text": " So, what will be the 1st case?"
+        },
+        {
+            "start": 1553.0,
+            "end": 1556.0,
+            "text": " We already have DP of I minus 1."
+        },
+        {
+            "start": 1556.0,
+            "end": 1566.0,
+            "text": " We will add the absolute difference to go from height of I minus 1 to I."
+        },
+        {
+            "start": 1566.2,
+            "end": 1569.7,
+            "text": " This is the opposite, but the absolute difference is that it doesn't matter."
+        },
+        {
+            "start": 1569.7,
+            "end": 1575.5,
+            "text": " Similarly, jump 2 is in I minus 2th stair, and I minus 2 to I."
+        },
+        {
+            "start": 1575.5,
+            "end": 1577.5,
+            "text": " What is the height difference?"
+        },
+        {
+            "start": 1577.5,
+            "end": 1583.1,
+            "text": " So, jump 1 is the 1th case, and the 2th case is the minimum value, that will be our answer."
+        },
+        {
+            "start": 1583.1,
+            "end": 1588.6,
+            "text": " And finally, we return DP of n minus 1 as the final answer."
+        },
+        {
+            "start": 1588.6,
+            "end": 1589.8,
+            "text": " So, let's save this."
+        },
+        {
+            "start": 1589.8,
+            "end": 1592.3,
+            "text": " Also, before we run the code, we will fix this."
+        },
+        {
+            "start": 1592.3,
+            "end": 1596.1,
+            "text": " This should be height of 1 and this should be height of 0."
+        },
+        {
+            "start": 1596.1,
+            "end": 1598.6,
+            "text": " Let's save it and run for our example."
+        },
+        {
+            "start": 1598.6,
+            "end": 1600.7,
+            "text": " So, the result is already given for 30."
+        },
+        {
+            "start": 1600.7,
+            "end": 1604.5,
+            "text": " So, for this example, the answer should be 30, which we have the same."
+        },
+        {
+            "start": 1604.5,
+            "end": 1608.1,
+            "text": " And we will run the 2nd case on the 2nd case."
+        },
+        {
+            "start": 1608.1,
+            "end": 1611.1,
+            "text": " If we look for this case, then for this case, the answer should be 20."
+        },
+        {
+            "start": 1611.1,
+            "end": 1613.3,
+            "text": " So, we have the same answer."
+        },
+        {
+            "start": 1613.3,
+            "end": 1616.1,
+            "text": " Now, here, we will solve this question with dynamic programming."
+        },
+        {
+            "start": 1616.1,
+            "end": 1618.0,
+            "text": " Which we have time complexity."
+        },
+        {
+            "start": 1618.0,
+            "end": 1620.3,
+            "text": " That time complexity is equal to big of n."
+        },
+        {
+            "start": 1620.3999999999999,
+            "end": 1624.5,
+            "text": " We have linearly applied a for loop and our problem solved."
+        },
+        {
+            "start": 1624.5,
+            "end": 1628.8999999999999,
+            "text": " Plus, if we talk about space complexity, then in the code, the space complexity is big of n"
+        },
+        {
+            "start": 1628.8999999999999,
+            "end": 1631.1,
+            "text": " because we are using this DP vector."
+        },
+        {
+            "start": 1631.1,
+            "end": 1635.8999999999999,
+            "text": " But here, we can optimize more space here and reduce it to big of 1."
+        },
+        {
+            "start": 1635.8999999999999,
+            "end": 1637.3,
+            "text": " How will we reduce it?"
+        },
+        {
+            "start": 1637.3,
+            "end": 1643.3,
+            "text": " If we look carefully, then we always track the last 2 values within DP vector."
+        },
+        {
+            "start": 1643.3,
+            "end": 1649.5,
+            "text": " That is, here, if we are calculating DP of i, then we save DP of i minus 1 and DP of i minus 2."
+        },
+        {
+            "start": 1649.5,
+            "end": 1653.7,
+            "text": " We are using 2 index values first and the previous values are not using them."
+        },
+        {
+            "start": 1653.7,
+            "end": 1657.0,
+            "text": " So, we need to make the entire vector."
+        },
+        {
+            "start": 1657.0,
+            "end": 1660.9,
+            "text": " We can only take 2 variables to track the previous 2 values."
+        },
+        {
+            "start": 1660.9,
+            "end": 1662.2,
+            "text": " So, how will we do that?"
+        },
+        {
+            "start": 1662.2,
+            "end": 1665.7,
+            "text": " Instead of creating this entire vector, what can we do?"
+        },
+        {
+            "start": 1665.7,
+            "end": 1669.7,
+            "text": " We can do the same work with a variable that we can do with the same work."
+        },
+        {
+            "start": 1669.7,
+            "end": 1671.7,
+            "text": " Which we will do with the previous one."
+        },
+        {
+            "start": 1671.7,
+            "end": 1676.1,
+            "text": " And the same work with the same work can be done with another variable."
+        },
+        {
+            "start": 1676.1,
+            "end": 1678.8,
+            "text": " Which we will do with the previous two."
+        },
+        {
+            "start": 1678.8999999999999,
+            "end": 1683.5,
+            "text": " So, in this way, we will track these two variables and now we don't need DP area."
+        },
+        {
+            "start": 1683.5,
+            "end": 1687.5,
+            "text": " Where we were using DP, we were using DP i minus 2."
+        },
+        {
+            "start": 1687.5,
+            "end": 1689.5,
+            "text": " We will use previous one there."
+        },
+        {
+            "start": 1689.5,
+            "end": 1693.8999999999999,
+            "text": " So, this will be equal to previous one and this will be equal to previous two."
+        },
+        {
+            "start": 1693.8999999999999,
+            "end": 1695.8999999999999,
+            "text": " Other values will be the same."
+        },
+        {
+            "start": 1695.8999999999999,
+            "end": 1699.8999999999999,
+            "text": " And now, we take a new variable from DP of i."
+        },
+        {
+            "start": 1699.8999999999999,
+            "end": 1702.2,
+            "text": " Which we will track the result value."
+        },
+        {
+            "start": 1702.2,
+            "end": 1706.2,
+            "text": " So, we will take another variable result, which we will initialize from previous two."
+        },
+        {
+            "start": 1706.3,
+            "end": 1711.8,
+            "text": " In case, we have only two size areas, so in that case, the previous two are the answer."
+        },
+        {
+            "start": 1711.8,
+            "end": 1715.3,
+            "text": " Otherwise, we will calculate the result value and update the variables."
+        },
+        {
+            "start": 1715.3,
+            "end": 1718.1000000000001,
+            "text": " So, the previous one will get updated to the previous two values"
+        },
+        {
+            "start": 1718.1000000000001,
+            "end": 1721.3,
+            "text": " and the previous two will now store the value of the result."
+        },
+        {
+            "start": 1721.3,
+            "end": 1725.1000000000001,
+            "text": " And last, we will send the result value to the final answer."
+        },
+        {
+            "start": 1725.1000000000001,
+            "end": 1728.3,
+            "text": " So, let's save it and re-run our code."
+        },
+        {
+            "start": 1729.1000000000001,
+            "end": 1730.3,
+            "text": " So, we will re-run again."
+        },
+        {
+            "start": 1730.3,
+            "end": 1732.8,
+            "text": " We will get 20 value for our example."
+        },
+        {
+            "start": 1732.8999999999999,
+            "end": 1738.8999999999999,
+            "text": " And for our first example, we will get the same value which is equal to 30."
+        },
+        {
+            "start": 1738.8999999999999,
+            "end": 1740.3999999999999,
+            "text": " So, same values have come to us."
+        },
+        {
+            "start": 1740.3999999999999,
+            "end": 1745.1,
+            "text": " And this solution is for every single platform to run for this particular problem."
+        },
+        {
+            "start": 1745.1,
+            "end": 1750.8999999999999,
+            "text": " Just that, we have taken a time complexity linear and we have optimized the space complexity."
+        },
+        {
+            "start": 1750.8999999999999,
+            "end": 1755.1,
+            "text": " So, this is how we solve this particular variation of the frog jump problem."
+        },
+        {
+            "start": 1755.1,
+            "end": 1757.8,
+            "text": " So, I hope that we have successfully completed today's lecture till now."
+        },
+        {
+            "start": 1757.8,
+            "end": 1760.1,
+            "text": " Additionally, you can also mark your attendance in the comments."
+        },
+        {
+            "start": 1760.1999999999998,
+            "end": 1763.0,
+            "text": " Also, share your DSA progress with me on Twitter."
+        },
+        {
+            "start": 1763.0,
+            "end": 1765.1999999999998,
+            "text": " Which will be in the description box in the description box."
+        },
+        {
+            "start": 1765.1999999999998,
+            "end": 1768.6999999999998,
+            "text": " Today, we will meet in a new lecture till then keep learning and keep exploring."
+        }
+    ]
+}

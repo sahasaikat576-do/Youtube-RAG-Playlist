@@ -1,0 +1,2338 @@
+{
+    "video_id": "If--3pm9K3U",
+    "title": "L73. Next Greater Element - II | Stack & Queue",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve one more important problem which is called next greater element 2. If we want to ask any other question, then we will get the whole list available. Also, there is a link for a company-wise DSC sheet in the description box. So, let's start with our question. This problem is called next greater element 2 and this is problem number 503 on lead 2. Now, this is a direct variation of the classical question which is next greater element. And this question has already been in different forms in our DSC series. We have covered next greater element. We have covered previous smaller element question. Along with that, we have covered the hardest level question in the history of the largest rectangle. Which we are using in both the concepts. So, if we have already done these three questions, then this question should be very easy for us. Otherwise, we will discuss the lecture today. But my assumption is that if we are doing this question, then at least we have already solved the next greater element question. Because this concept is more important as compared to this question. So, let's talk about our question. Basically, the question is given in our numbers. And this is not a simple area. This is a circular area. So, this is the last element in this area. It is connected with the first element. So, if we have the elements in this area, 1, 2, 3, 4 and 3. So, for these elements, when we calculate the next greater element, we have to consider each element's right side elements. But because this circular area is also considered as the left side elements. For example, if we try to calculate the next greater element for 1, then for 1, the next greater element will be 2. For 2, the next greater element will be 3. For 3, the next greater element will be 4. For 4, no next greater exists in the right side. If we look at the circular manner, 1, 2, 3, which comes in the left side of the 4, we will not do anything there. So, in that case, we will take minus 1. For 3, no next element exists in the right side. But if we consider all the left elements in the forward sequence, we will have an answer to this. So, for 3, the next greater element would be 4. In the original question, we don't write 4, we write minus 1. But because here, there is an array circular. So, we have to consider all the left side elements. Now, in solving this question, the biggest problem that we will face is, that for every element, we cannot traverse in a circular manner, again and again, to find out the next greater element. Because that will give us an unoptimized time complexity. Basically, if we want to find out the answer for 3, and let us suppose we have 1 and 2 here. So, I have traversed these elements. After that, I have traversed these elements twice in the beginning. If we talk about 4, then we will also traverse the right elements. Then we will also traverse the left. If we talk about 3, we will also have the right elements. So, in this way, we will traverse the circular manner in the right side of the 5. So, in brute force or brute approach, we can write n square time complexity. But we want a more optimized solution. So, in this way, we will solve our optimal approach. Basically, to solve the question, let us take another example. Let us suppose this is our number's array, which exists with us. And, with this corresponding, we can create an answer's array, which will be stored in our next greater element. So, we have the same size of the answer's array. Now, let us suppose we are trying to consider our next greater element. So, we will traverse the entire array to check the next greater element. If we have found the next greater element in the right, then we need to check it further. So, for 3, definitely, the next greater element is going to be 6. 6's right side doesn't exist any value of 6. So, we have to check the left value of 6. Now, if we check the right value of 6, then who will we check next? Who will we check next? What we can say is, for the checking sequence of 6, we will get 5, 4, 2 and 3. Now, since there is no greater element in this, we will get the answer from 6 to the minus 1. Then, we are going to check for 5. For 5, we will check for 4 and 2. But, because the circular array, we will check 3 and 6. Now, for 5, for this sequence, there is only one greater element, which is the nearest, that is 6. So, 6 will be our answer. After that, if we check for 4, we will check for 4, then we will check for 2. But, in the left, we will check for 5, 4 in the same sequence. So, here, with 3, 6, we will check for 5 or 4, which is the same element. So, we don't need to write this as such. But, we will check for all the elements in this sequence. For 4, the next greater element is going to be 6. So, 6 will be our answer. Then, when we will check for 2, we will check for 2, because there is nothing in the array. So, we will check for 3, 6, 5 and 4. So, we will check for 3, 6, 5 and 4. For 2, the next greater element is going to be 3. So, 3 will be our answer. So, from this sequence, we will get the values of the next greater element. Now, one interesting thing, which is, we will notice in this dry run approach, is that, for the elements, when we were checking for the next greater element, we have not checked any backward loop in a way, if, from this forward sequence, which is 3, 6, 5, 4, or we have a repeat after that. And, from this way, we have a bigger array. So, we can say that we don't need to move in the array in the circle. Because, the same elements sequence, which exists here, if, we have to repeat it at the end of the array, then, for our n-square loop, we will have to start it again and again. So, the basic funder is, if, from this way, all these elements, we have to get another copy of the array at the end of the array. So, the next greater element will be easy to calculate, because, here, this entire array is copied, so, in this way, what we will do, is, our circular array, which is joining here. We are cutting it from here, and we are taking it flat here. So, we have to repeat this 2, which goes backwards, and, in that way, we have copied all the elements from the circle, which can calculate all the next greater elements, and, in this next greater element, we will have to calculate the same stack-based approach, which we are doing till now. So, basically, we will imagine, that, the array, which is not the same size, now, our array is the same size, which is the same size, they are repeating in the same order. So, we have 3, it will come again, 6, 5, 4, 2, 2, Now, we have this total 2 and size array, which, in the next greater element, we will start calculating it. So, this was our final answer, which we have calculated, so, once we take it aside, we will store it, and, let us create a new answer array, which we will apply in our approach. So, this is the answer array, and, in this particular index values, we will store our answer. Now, the whole of our array, we will note the index values, 0, 1, 2, 3, 4, 5, 6, 7, 8, and 9. So, we will calculate the next greater element, in the backward fashion, so, for the next greater element, we will take a stack, and, in the stack, we will store the next greater element, so, the stack data structure, we will store the next greater element, which means, in this, we will also store the smaller value, and, in the stack, there is a smaller value, which exists from the current elements. So, we will pop that value, and, we will store the greater values, in the stack, because, eventually, we will only form the answer. And, to search the next greater element, we will start a backward loop, which we normally do. First of all, we will check the next greater element, then, we will check for 4, then, 5, then, 6, then, 3, then, 2, then, 4. So, in this way, we will check the next greater element, for each element, for each element, for each element, first time, when, we will check the next greater element, as for example, when, we will check the next greater element, for the first time, because, there is no answer in the right-쪽. For the first time, the answer will come with us, the equal of minus 1, because, there is no next greater element in the 2, but, when, we will check the same 2 for the second time, so, the left elements, they will be present in the right, left and 2, for that, the next greater, we will take this minus 1 and, and, to update the answer, we will take a two-three. for each element instead of traversing the entire area in a circular manner we will do a single go in their right half and their left half will analyze it together. For example if we consider 6 as an element so all these elements exist in the right half of the element and when second time 6 comes, the left elements will also be considered in the right side of the element for the next greater element. So we will start with the last element. The last element we have two is the first problem that we are going to encounter is in the next greater element in the stack we store the index. So when we store the stack in the index, if we exist in the area of the answer area, we can store the index in the stack and also in the valid index we can store 5. But if we consider the number of the original elements to be extra then in that case we will do proper mapping. We want to do the mapping in this way that we have 9 and 4, 8 is 3 and 7, 2 is 6, 1 is 6 and 5 is 0. And the original elements are mapped in their proper place. So the way we do the mapping is the area of the original array of double size. That is our output index is equal to whatever index is coming from the module in, that is the total size of the area. So if we take 9 for example, we will have 9 modules of 5, 4 and 4, and that is how we are going to map this 9 with this 4. So the mapping we will do with the help of this formula, whenever we have the index value greater, in that case, we will consider the index in our index, i.e. we will consider i module n value. So first of all, we will start with 2, because the stack is empty, so the answer will be 2, so we will enter the stack in the index, because the index is greater than n, we will enter the module and we will do 4 as an index in the stack. Whenever we have index, we can access the element, so for this 4, we will be able to do the element. After that, we will update our i to 4. For 4, we will search the next greater stack in the stack, this 2 value is not greater. So the value we have, if we have any smaller value, we will pop it. For 4, no next greater exists, which means the answer will be minus 1. For 4, we will push 3 in the stack, which means we are storing 4. After that, we are going to update i. For 5, we will search the next greater element, we can't search the stack in the 4 next greater element. So we will pop it, for 5, the answer will be minus 1. We will push 5 in the stack, which means we pushed the index. After that, we will decrease from 2 to 3, we will search the next greater element in the stack. 6 is not smaller than 5, which means we will pop the smaller elements. And for 6, we will answer the minus 1. And finally, we will push 6 in the stack, which means we will push the index, which is equal to 1. After that, we will decrease i. For 3, we will search the next greater element, for 3, we will search the next greater element, for 3, we will be storing the answer, here, 6. And after that, we are also going to push 3 on the top of the stack, which means we will push the index. After that, we will start reverse fashion in the same elements, in reverse fashion. So, now, the answer we have, is considered the single area. Now, the final answer will be, we will consider the circular area. So, for 2, we will search the next greater element, for 2, we will update the next greater element, for 2, we will be storing the answer, from this minus 1 to this 3. And we will push 2 on the top of the stack, which means we will do 2 on the index. After that, we will search the next greater element, for 4, we will be able to do 2 on the next greater element, so, we will pop the stack from these two. For 4, we will be able to do 6 on the next greater element, and after that, we will be able to push 4 on the top of the stack, then, we will update this I, from here, and delete it, and consider it as a farocon. Then, our iterator will come here, for 5, we will search the next greater element, it can't be 4, so, we will pop 4 from here, the next greater element will be 6, so, for 5, we will update the next greater element, as 6, and we will push 5 on the top of the stack, which means, index. After that, we will update the iterator, for 6, we will be able to do 6, the next greater element will not be 5, next greater, we will always be greater than, we can't even be able to do 6 on the same value, so, we will pop all the values from the stacks, and this is going to remain minus 1. Here, we can push 6 on the top of the stack, with the index 1. Last, when the iterator will be updated, for 3, the next greater element will be 6, so, we will be able to update the 6 here, for 6, we will be able to get 6, and we will be able to do 2 times the entire array, so, we will be able to do 2 in the loop, and we will calculate the answer in 2, which is the same as the answer, which we previously calculated. So, we will convert the entire approach once, to the pseudo code. Now, when we will write the pseudo code, we need to note one more interesting thing, even though we have considered the data of 2 arrays, but, actually, we need to make this array more additional copy, inside the same array, and a new array. We don't really need to do that, because, in a single n size array, we need to create a 2 in size array, instead of creating a 2 in size, we need to create a 2 in size index values, and we can run the loop for index values, but, in actuality, we need to create a 2 in size, which means, we need to create a 2 in size, because, eventually, whatever our index will be, if our index n is bigger, then, we will not consider the i module, when the i module is the element that we want to consider, then, it exists within the original array. So, the second copy we have made, is only for the process of the process of the approach, we need to create a code in it, for the pseudo code, we can actually create a vector of integer, we can write this answer, and, we want to initialize it, with size n and values, we can keep it minus 1, and, we can keep it as a stack of integer, we simply need to run a loop, which will be taken from 2 in minus 1, and, every time, we need to find our next greater element, now, whenever we want to search for any element, we will try to search for the next greater element, so, first of all, we need to pop up the smaller elements, so, we simply need to pop up the smaller elements, so, we can simply put a loop, until our stack size is greater than 0, and, until the top of the stack is the element, that is less than or equal to the current element, what is the current element? The current element is basically, NUMs of i, but, this is the current index, it can be greater than n, so, whenever we consider i, because, we do not know, i's value is 2 in minus 1, so, i's value is greater than n, or, i's value is less than or equal to n, so, what we do, where we need to consider i, where we take the modulo n, so, this way, we will get the proper value of our index, so, whenever we start, if we are in the current element, but, the top of the stack is less than or equal to the index, so, to actually fetch the value, we are going to do NUMs of s dot top, less than or equal to, if this happens, then, we will pop up the stack, so, this is going to be the value loop, and, depending upon, if our stack is empty, if our stack is empty, then, the answer is minus 1, or, the top of the stack is the answer, because, the index is the value of the stack, then, we will calculate our answer by doing numbers of stack dot top, and, where will this value store, the answer of i's value is to store, because, we calculate i's answer, but, because i is greater than n, then, here, we will write i's place, i modulo n, so, i's answer is, calculate it in this way, and, in the last stack, we will push the stack, and, in the next, we will do the same thing, because, here, i's index should be valid, because, we are directly considering, we are not checking, i is greater than n, or, greater than or equal to n, so, here, we have to push the, i's answer is, proper index, which is i modulo n, proper index means, here, we are pushing the valid index, in the stack, so, basically, in order to solve this, we have used the same trick, that, in this way, we have to do the same thing, or, in this way, the value of the index, is equal to n, we can map it, to the correct index, in the area, and, in addition, we have not used any additional memory, here, now, let us convert the pseudo code, into the actual c++ code, for the code, we are going to complete this function, before, we will create, our vector of integer, answer is, let us take n to be, numbs.size, we initialize, n, with the default value of, maybe, minus 1, a stack of integer, we are creating, then, we will create a backwards loop, from i equals, 2 into n minus 1, i greater than equal to 0, i minus minus, first, we will create a while loop, until our stack size is greater than, 0, and, until our numbs of stack dot, is less than equal to, because, we want greater values, that is why, we want to pop smaller values, so, numbs of i, modulo n, go, the stack, say, pop the elements, and, answer of i, modulo n, basically, we will have, if the stack is empty, then, in this case, the answer is going to be minus 1, that is, no greater element exists, or, the stack top, index, that, we will answer, so, numbs of s dot top, and, last, we will push the stack inside, current index, current index, i modulo n, and, last, we will return, our answer, now, let us run this code, and, try to submit it, in this way, our code, is successfully accepted, now, if we talk about the time-gumlexery, in the time-gumlexery, in terms of time-gumlexery, we have, a single loop, which is 2n times, our while loop, the elements that are in the same, that is, 2n elements, they add max, once the stack is in, push, and, once the stack is in, then, overall, our while loop, is running the same time, which is running out of the outer-fall loop, so, overall, time-gumlexery, will be the outer-fall loop, the outer-fall loop, because, 2n times run, then, the time-complexity of the overall solution, is big of 2n, just, we can always ignore the constant, so, time-gumlexery, our solution, is big of nk equal, and, if we consider the space-complexity, we have created this answer vector, created a stack, which adds max, we can store 2n elements, in those cases, our space-complexity will be the same, we have created a big of nk equal, so, this is the optimal time-space-complexity, which we have completed, in which we have completed this question. So, if you have successfully completed this lecture, then, you can mark your dinners down in the comments. Along with this, you can also share your progress with me on Twitter, which will be included in the description box, and, for today's time, we will meet you in the next video, until then, keep learning, and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.48,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve one more"
+        },
+        {
+            "start": 8.48,
+            "end": 11.120000000000001,
+            "text": " important problem which is called next greater element 2."
+        },
+        {
+            "start": 11.120000000000001,
+            "end": 15.200000000000001,
+            "text": " If we want to ask any other question, then we will get the whole list available."
+        },
+        {
+            "start": 15.200000000000001,
+            "end": 18.16,
+            "text": " Also, there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 18.16,
+            "end": 19.68,
+            "text": " So, let's start with our question."
+        },
+        {
+            "start": 19.68,
+            "end": 25.12,
+            "text": " This problem is called next greater element 2 and this is problem number 503 on lead 2."
+        },
+        {
+            "start": 25.12,
+            "end": 32.8,
+            "text": " Now, this is a direct variation of the classical question which is next greater element."
+        },
+        {
+            "start": 32.8,
+            "end": 38.32,
+            "text": " And this question has already been in different forms in our DSC series."
+        },
+        {
+            "start": 38.32,
+            "end": 40.160000000000004,
+            "text": " We have covered next greater element."
+        },
+        {
+            "start": 40.160000000000004,
+            "end": 43.92,
+            "text": " We have covered previous smaller element question."
+        },
+        {
+            "start": 43.92,
+            "end": 48.32,
+            "text": " Along with that, we have covered the hardest level question in the history of the largest rectangle."
+        },
+        {
+            "start": 48.32,
+            "end": 50.96,
+            "text": " Which we are using in both the concepts."
+        },
+        {
+            "start": 51.04,
+            "end": 56.0,
+            "text": " So, if we have already done these three questions, then this question should be very easy for us."
+        },
+        {
+            "start": 56.0,
+            "end": 58.160000000000004,
+            "text": " Otherwise, we will discuss the lecture today."
+        },
+        {
+            "start": 58.160000000000004,
+            "end": 64.8,
+            "text": " But my assumption is that if we are doing this question, then at least we have already solved the next greater element question."
+        },
+        {
+            "start": 64.8,
+            "end": 68.8,
+            "text": " Because this concept is more important as compared to this question."
+        },
+        {
+            "start": 68.8,
+            "end": 70.56,
+            "text": " So, let's talk about our question."
+        },
+        {
+            "start": 70.56,
+            "end": 73.6,
+            "text": " Basically, the question is given in our numbers."
+        },
+        {
+            "start": 73.6,
+            "end": 74.96000000000001,
+            "text": " And this is not a simple area."
+        },
+        {
+            "start": 74.96000000000001,
+            "end": 76.56,
+            "text": " This is a circular area."
+        },
+        {
+            "start": 76.64,
+            "end": 82.16,
+            "text": " So, this is the last element in this area."
+        },
+        {
+            "start": 82.16,
+            "end": 85.36,
+            "text": " It is connected with the first element."
+        },
+        {
+            "start": 85.36,
+            "end": 91.84,
+            "text": " So, if we have the elements in this area, 1, 2, 3, 4 and 3."
+        },
+        {
+            "start": 91.84,
+            "end": 96.16,
+            "text": " So, for these elements, when we calculate the next greater element,"
+        },
+        {
+            "start": 96.16,
+            "end": 100.08,
+            "text": " we have to consider each element's right side elements."
+        },
+        {
+            "start": 100.08,
+            "end": 104.80000000000001,
+            "text": " But because this circular area is also considered as the left side elements."
+        },
+        {
+            "start": 104.88,
+            "end": 108.96,
+            "text": " For example, if we try to calculate the next greater element for 1,"
+        },
+        {
+            "start": 108.96,
+            "end": 111.36,
+            "text": " then for 1, the next greater element will be 2."
+        },
+        {
+            "start": 111.36,
+            "end": 113.6,
+            "text": " For 2, the next greater element will be 3."
+        },
+        {
+            "start": 113.6,
+            "end": 116.0,
+            "text": " For 3, the next greater element will be 4."
+        },
+        {
+            "start": 116.0,
+            "end": 119.03999999999999,
+            "text": " For 4, no next greater exists in the right side."
+        },
+        {
+            "start": 119.03999999999999,
+            "end": 121.28,
+            "text": " If we look at the circular manner, 1, 2, 3,"
+        },
+        {
+            "start": 121.28,
+            "end": 124.4,
+            "text": " which comes in the left side of the 4, we will not do anything there."
+        },
+        {
+            "start": 124.4,
+            "end": 126.56,
+            "text": " So, in that case, we will take minus 1."
+        },
+        {
+            "start": 126.56,
+            "end": 129.2,
+            "text": " For 3, no next element exists in the right side."
+        },
+        {
+            "start": 129.2,
+            "end": 132.72,
+            "text": " But if we consider all the left elements in the forward sequence,"
+        },
+        {
+            "start": 132.8,
+            "end": 134.8,
+            "text": " we will have an answer to this."
+        },
+        {
+            "start": 134.8,
+            "end": 138.0,
+            "text": " So, for 3, the next greater element would be 4."
+        },
+        {
+            "start": 138.0,
+            "end": 140.96,
+            "text": " In the original question, we don't write 4, we write minus 1."
+        },
+        {
+            "start": 140.96,
+            "end": 143.44,
+            "text": " But because here, there is an array circular."
+        },
+        {
+            "start": 143.44,
+            "end": 147.44,
+            "text": " So, we have to consider all the left side elements."
+        },
+        {
+            "start": 147.44,
+            "end": 151.92,
+            "text": " Now, in solving this question, the biggest problem that we will face is,"
+        },
+        {
+            "start": 151.92,
+            "end": 156.8,
+            "text": " that for every element, we cannot traverse in a circular manner,"
+        },
+        {
+            "start": 156.8,
+            "end": 159.44,
+            "text": " again and again, to find out the next greater element."
+        },
+        {
+            "start": 159.52,
+            "end": 163.12,
+            "text": " Because that will give us an unoptimized time complexity."
+        },
+        {
+            "start": 163.12,
+            "end": 165.76,
+            "text": " Basically, if we want to find out the answer for 3,"
+        },
+        {
+            "start": 165.76,
+            "end": 168.07999999999998,
+            "text": " and let us suppose we have 1 and 2 here."
+        },
+        {
+            "start": 168.07999999999998,
+            "end": 170.07999999999998,
+            "text": " So, I have traversed these elements."
+        },
+        {
+            "start": 170.07999999999998,
+            "end": 173.52,
+            "text": " After that, I have traversed these elements twice in the beginning."
+        },
+        {
+            "start": 173.52,
+            "end": 176.88,
+            "text": " If we talk about 4, then we will also traverse the right elements."
+        },
+        {
+            "start": 176.88,
+            "end": 177.92,
+            "text": " Then we will also traverse the left."
+        },
+        {
+            "start": 177.92,
+            "end": 181.28,
+            "text": " If we talk about 3, we will also have the right elements."
+        },
+        {
+            "start": 181.28,
+            "end": 187.12,
+            "text": " So, in this way, we will traverse the circular manner in the right side of the 5."
+        },
+        {
+            "start": 187.20000000000002,
+            "end": 192.0,
+            "text": " So, in brute force or brute approach, we can write n square time complexity."
+        },
+        {
+            "start": 192.0,
+            "end": 194.72,
+            "text": " But we want a more optimized solution."
+        },
+        {
+            "start": 194.72,
+            "end": 198.32,
+            "text": " So, in this way, we will solve our optimal approach."
+        },
+        {
+            "start": 198.32,
+            "end": 202.08,
+            "text": " Basically, to solve the question, let us take another example."
+        },
+        {
+            "start": 202.08,
+            "end": 206.24,
+            "text": " Let us suppose this is our number's array, which exists with us."
+        },
+        {
+            "start": 206.24,
+            "end": 211.6,
+            "text": " And, with this corresponding, we can create an answer's array,"
+        },
+        {
+            "start": 211.6,
+            "end": 214.72,
+            "text": " which will be stored in our next greater element."
+        },
+        {
+            "start": 214.8,
+            "end": 219.28,
+            "text": " So, we have the same size of the answer's array."
+        },
+        {
+            "start": 219.28,
+            "end": 224.88,
+            "text": " Now, let us suppose we are trying to consider our next greater element."
+        },
+        {
+            "start": 224.88,
+            "end": 228.88,
+            "text": " So, we will traverse the entire array to check the next greater element."
+        },
+        {
+            "start": 228.88,
+            "end": 233.36,
+            "text": " If we have found the next greater element in the right, then we need to check it further."
+        },
+        {
+            "start": 233.36,
+            "end": 236.56,
+            "text": " So, for 3, definitely, the next greater element is going to be 6."
+        },
+        {
+            "start": 236.56,
+            "end": 240.16,
+            "text": " 6's right side doesn't exist any value of 6."
+        },
+        {
+            "start": 240.16,
+            "end": 242.96,
+            "text": " So, we have to check the left value of 6."
+        },
+        {
+            "start": 243.04000000000002,
+            "end": 246.96,
+            "text": " Now, if we check the right value of 6, then who will we check next?"
+        },
+        {
+            "start": 246.96,
+            "end": 248.64000000000001,
+            "text": " Who will we check next?"
+        },
+        {
+            "start": 248.64000000000001,
+            "end": 251.92000000000002,
+            "text": " What we can say is, for the checking sequence of 6,"
+        },
+        {
+            "start": 251.92000000000002,
+            "end": 254.64000000000001,
+            "text": " we will get 5, 4, 2 and 3."
+        },
+        {
+            "start": 254.64000000000001,
+            "end": 258.88,
+            "text": " Now, since there is no greater element in this, we will get the answer from 6 to the minus 1."
+        },
+        {
+            "start": 258.88,
+            "end": 260.88,
+            "text": " Then, we are going to check for 5."
+        },
+        {
+            "start": 260.88,
+            "end": 263.36,
+            "text": " For 5, we will check for 4 and 2."
+        },
+        {
+            "start": 263.36,
+            "end": 267.12,
+            "text": " But, because the circular array, we will check 3 and 6."
+        },
+        {
+            "start": 267.12,
+            "end": 272.0,
+            "text": " Now, for 5, for this sequence, there is only one greater element,"
+        },
+        {
+            "start": 272.08,
+            "end": 273.92,
+            "text": " which is the nearest, that is 6."
+        },
+        {
+            "start": 273.92,
+            "end": 275.92,
+            "text": " So, 6 will be our answer."
+        },
+        {
+            "start": 275.92,
+            "end": 279.76,
+            "text": " After that, if we check for 4, we will check for 4, then we will check for 2."
+        },
+        {
+            "start": 279.76,
+            "end": 285.52,
+            "text": " But, in the left, we will check for 5, 4 in the same sequence."
+        },
+        {
+            "start": 285.52,
+            "end": 291.04,
+            "text": " So, here, with 3, 6, we will check for 5 or 4, which is the same element."
+        },
+        {
+            "start": 291.04,
+            "end": 292.72,
+            "text": " So, we don't need to write this as such."
+        },
+        {
+            "start": 292.72,
+            "end": 295.36,
+            "text": " But, we will check for all the elements in this sequence."
+        },
+        {
+            "start": 295.36,
+            "end": 298.16,
+            "text": " For 4, the next greater element is going to be 6."
+        },
+        {
+            "start": 298.16,
+            "end": 299.76,
+            "text": " So, 6 will be our answer."
+        },
+        {
+            "start": 299.84,
+            "end": 303.68,
+            "text": " Then, when we will check for 2, we will check for 2, because there is nothing in the array."
+        },
+        {
+            "start": 303.68,
+            "end": 306.15999999999997,
+            "text": " So, we will check for 3, 6, 5 and 4."
+        },
+        {
+            "start": 306.15999999999997,
+            "end": 309.76,
+            "text": " So, we will check for 3, 6, 5 and 4."
+        },
+        {
+            "start": 309.76,
+            "end": 312.4,
+            "text": " For 2, the next greater element is going to be 3."
+        },
+        {
+            "start": 312.4,
+            "end": 313.92,
+            "text": " So, 3 will be our answer."
+        },
+        {
+            "start": 313.92,
+            "end": 317.92,
+            "text": " So, from this sequence, we will get the values of the next greater element."
+        },
+        {
+            "start": 317.92,
+            "end": 322.64,
+            "text": " Now, one interesting thing, which is, we will notice in this dry run approach,"
+        },
+        {
+            "start": 322.64,
+            "end": 325.44,
+            "text": " is that, for the elements, when we were checking for the next greater element,"
+        },
+        {
+            "start": 325.44,
+            "end": 329.52,
+            "text": " we have not checked any backward loop in a way,"
+        },
+        {
+            "start": 329.68,
+            "end": 333.35999999999996,
+            "text": " if, from this forward sequence,"
+        },
+        {
+            "start": 333.35999999999996,
+            "end": 338.08,
+            "text": " which is 3, 6, 5, 4, or we have a repeat after that."
+        },
+        {
+            "start": 338.08,
+            "end": 340.79999999999995,
+            "text": " And, from this way, we have a bigger array."
+        },
+        {
+            "start": 340.79999999999995,
+            "end": 345.28,
+            "text": " So, we can say that we don't need to move in the array in the circle."
+        },
+        {
+            "start": 345.28,
+            "end": 349.52,
+            "text": " Because, the same elements sequence, which exists here,"
+        },
+        {
+            "start": 349.52,
+            "end": 352.71999999999997,
+            "text": " if, we have to repeat it at the end of the array,"
+        },
+        {
+            "start": 352.71999999999997,
+            "end": 357.76,
+            "text": " then, for our n-square loop, we will have to start it again and again."
+        },
+        {
+            "start": 357.84,
+            "end": 361.92,
+            "text": " So, the basic funder is, if, from this way, all these elements,"
+        },
+        {
+            "start": 361.92,
+            "end": 365.59999999999997,
+            "text": " we have to get another copy of the array at the end of the array."
+        },
+        {
+            "start": 365.59999999999997,
+            "end": 369.12,
+            "text": " So, the next greater element will be easy to calculate,"
+        },
+        {
+            "start": 369.12,
+            "end": 372.48,
+            "text": " because, here, this entire array is copied,"
+        },
+        {
+            "start": 372.48,
+            "end": 376.64,
+            "text": " so, in this way, what we will do, is, our circular array, which is joining here."
+        },
+        {
+            "start": 376.64,
+            "end": 380.8,
+            "text": " We are cutting it from here, and we are taking it flat here."
+        },
+        {
+            "start": 380.8,
+            "end": 385.12,
+            "text": " So, we have to repeat this 2, which goes backwards,"
+        },
+        {
+            "start": 385.2,
+            "end": 390.08,
+            "text": " and, in that way, we have copied all the elements from the circle,"
+        },
+        {
+            "start": 390.08,
+            "end": 394.8,
+            "text": " which can calculate all the next greater elements,"
+        },
+        {
+            "start": 394.8,
+            "end": 399.36,
+            "text": " and, in this next greater element, we will have to calculate the same stack-based approach,"
+        },
+        {
+            "start": 399.36,
+            "end": 400.56,
+            "text": " which we are doing till now."
+        },
+        {
+            "start": 400.56,
+            "end": 406.48,
+            "text": " So, basically, we will imagine, that, the array, which is not the same size,"
+        },
+        {
+            "start": 406.48,
+            "end": 411.68,
+            "text": " now, our array is the same size, which is the same size,"
+        },
+        {
+            "start": 411.76,
+            "end": 414.40000000000003,
+            "text": " they are repeating in the same order."
+        },
+        {
+            "start": 414.40000000000003,
+            "end": 419.6,
+            "text": " So, we have 3, it will come again, 6, 5, 4, 2, 2,"
+        },
+        {
+            "start": 419.6,
+            "end": 424.0,
+            "text": " Now, we have this total 2 and size array, which, in the next greater element,"
+        },
+        {
+            "start": 424.0,
+            "end": 425.76,
+            "text": " we will start calculating it."
+        },
+        {
+            "start": 425.76,
+            "end": 428.72,
+            "text": " So, this was our final answer, which we have calculated,"
+        },
+        {
+            "start": 428.72,
+            "end": 431.36,
+            "text": " so, once we take it aside, we will store it,"
+        },
+        {
+            "start": 431.36,
+            "end": 436.48,
+            "text": " and, let us create a new answer array, which we will apply in our approach."
+        },
+        {
+            "start": 436.48,
+            "end": 441.12,
+            "text": " So, this is the answer array, and, in this particular index values,"
+        },
+        {
+            "start": 441.2,
+            "end": 442.96,
+            "text": " we will store our answer."
+        },
+        {
+            "start": 442.96,
+            "end": 446.88,
+            "text": " Now, the whole of our array, we will note the index values,"
+        },
+        {
+            "start": 446.88,
+            "end": 451.36,
+            "text": " 0, 1, 2, 3, 4, 5, 6, 7, 8, and 9."
+        },
+        {
+            "start": 451.36,
+            "end": 455.68,
+            "text": " So, we will calculate the next greater element, in the backward fashion,"
+        },
+        {
+            "start": 455.68,
+            "end": 458.32,
+            "text": " so, for the next greater element, we will take a stack,"
+        },
+        {
+            "start": 458.32,
+            "end": 463.2,
+            "text": " and, in the stack, we will store the next greater element,"
+        },
+        {
+            "start": 463.2,
+            "end": 466.72,
+            "text": " so, the stack data structure, we will store the next greater element,"
+        },
+        {
+            "start": 466.72,
+            "end": 469.92,
+            "text": " which means, in this, we will also store the smaller value,"
+        },
+        {
+            "start": 469.92,
+            "end": 473.2,
+            "text": " and, in the stack, there is a smaller value, which exists from the current elements."
+        },
+        {
+            "start": 473.2,
+            "end": 476.48,
+            "text": " So, we will pop that value, and, we will store the greater values,"
+        },
+        {
+            "start": 476.48,
+            "end": 480.0,
+            "text": " in the stack, because, eventually, we will only form the answer."
+        },
+        {
+            "start": 480.0,
+            "end": 484.56,
+            "text": " And, to search the next greater element, we will start a backward loop,"
+        },
+        {
+            "start": 484.56,
+            "end": 486.40000000000003,
+            "text": " which we normally do."
+        },
+        {
+            "start": 486.40000000000003,
+            "end": 488.96000000000004,
+            "text": " First of all, we will check the next greater element,"
+        },
+        {
+            "start": 488.96000000000004,
+            "end": 493.92,
+            "text": " then, we will check for 4, then, 5, then, 6, then, 3, then, 2, then, 4."
+        },
+        {
+            "start": 493.92,
+            "end": 496.08000000000004,
+            "text": " So, in this way, we will check the next greater element,"
+        },
+        {
+            "start": 496.08000000000004,
+            "end": 499.16,
+            "text": " for each element, for each element, for each element,"
+        },
+        {
+            "start": 499.24,
+            "end": 502.52000000000004,
+            "text": " first time, when, we will check the next greater element,"
+        },
+        {
+            "start": 502.52000000000004,
+            "end": 506.20000000000005,
+            "text": " as for example, when, we will check the next greater element,"
+        },
+        {
+            "start": 506.20000000000005,
+            "end": 509.16,
+            "text": " for the first time, because, there is no answer in the right-쪽."
+        },
+        {
+            "start": 509.16,
+            "end": 512.36,
+            "text": " For the first time, the answer will come with us, the equal of minus 1,"
+        },
+        {
+            "start": 512.36,
+            "end": 514.98,
+            "text": " because, there is no next greater element in the 2,"
+        },
+        {
+            "start": 514.98,
+            "end": 518.22,
+            "text": " but, when, we will check the same 2 for the second time,"
+        },
+        {
+            "start": 518.22,
+            "end": 522.0,
+            "text": " so, the left elements, they will be present in the right,"
+        },
+        {
+            "start": 522.0,
+            "end": 524.48,
+            "text": " left and 2, for that, the next greater,"
+        },
+        {
+            "start": 524.48,
+            "end": 528.02,
+            "text": " we will take this minus 1 and, and, to update the answer, we will take a two-three."
+        },
+        {
+            "start": 528.02,
+            "end": 532.02,
+            "text": " for each element instead of traversing the entire area in a circular manner"
+        },
+        {
+            "start": 532.02,
+            "end": 536.02,
+            "text": " we will do a single go in their right half and their left half"
+        },
+        {
+            "start": 536.02,
+            "end": 541.02,
+            "text": " will analyze it together. For example if we consider 6 as an element"
+        },
+        {
+            "start": 541.02,
+            "end": 545.02,
+            "text": " so all these elements exist in the right half of the element and when"
+        },
+        {
+            "start": 545.02,
+            "end": 549.02,
+            "text": " second time 6 comes, the left elements will also be considered in the right"
+        },
+        {
+            "start": 549.02,
+            "end": 552.02,
+            "text": " side of the element for the next greater element."
+        },
+        {
+            "start": 552.02,
+            "end": 554.02,
+            "text": " So we will start with the last element."
+        },
+        {
+            "start": 554.02,
+            "end": 558.02,
+            "text": " The last element we have two is the first problem that we are going to encounter is"
+        },
+        {
+            "start": 558.02,
+            "end": 562.02,
+            "text": " in the next greater element in the stack we store the index."
+        },
+        {
+            "start": 562.02,
+            "end": 567.02,
+            "text": " So when we store the stack in the index, if we exist in the"
+        },
+        {
+            "start": 567.02,
+            "end": 570.02,
+            "text": " area of the answer area, we can store the index in the stack"
+        },
+        {
+            "start": 570.02,
+            "end": 572.02,
+            "text": " and also in the valid index we can store 5."
+        },
+        {
+            "start": 572.02,
+            "end": 576.02,
+            "text": " But if we consider the number of the original elements to be extra"
+        },
+        {
+            "start": 576.02,
+            "end": 579.02,
+            "text": " then in that case we will do proper mapping."
+        },
+        {
+            "start": 579.02,
+            "end": 583.02,
+            "text": " We want to do the mapping in this way that we have 9 and 4,"
+        },
+        {
+            "start": 583.02,
+            "end": 588.02,
+            "text": " 8 is 3 and 7, 2 is 6, 1 is 6 and 5 is 0."
+        },
+        {
+            "start": 588.02,
+            "end": 592.02,
+            "text": " And the original elements are mapped in their proper place."
+        },
+        {
+            "start": 592.02,
+            "end": 596.02,
+            "text": " So the way we do the mapping is the area of the original"
+        },
+        {
+            "start": 596.02,
+            "end": 601.02,
+            "text": " array of double size. That is our output index is equal to"
+        },
+        {
+            "start": 601.02,
+            "end": 605.02,
+            "text": " whatever index is coming from the module in, that is the total size of the area."
+        },
+        {
+            "start": 606.02,
+            "end": 609.02,
+            "text": " So if we take 9 for example, we will have 9 modules of 5,"
+        },
+        {
+            "start": 609.02,
+            "end": 613.02,
+            "text": " 4 and 4, and that is how we are going to map this 9 with this 4."
+        },
+        {
+            "start": 613.02,
+            "end": 618.02,
+            "text": " So the mapping we will do with the help of this formula,"
+        },
+        {
+            "start": 618.02,
+            "end": 623.02,
+            "text": " whenever we have the index value greater, in that case, we will consider"
+        },
+        {
+            "start": 623.02,
+            "end": 626.02,
+            "text": " the index in our index, i.e. we will consider i module n value."
+        },
+        {
+            "start": 626.02,
+            "end": 629.02,
+            "text": " So first of all, we will start with 2,"
+        },
+        {
+            "start": 629.02,
+            "end": 632.02,
+            "text": " because the stack is empty, so the answer will be 2,"
+        },
+        {
+            "start": 632.02,
+            "end": 637.02,
+            "text": " so we will enter the stack in the index, because the index is greater than n,"
+        },
+        {
+            "start": 637.02,
+            "end": 642.02,
+            "text": " we will enter the module and we will do 4 as an index in the stack."
+        },
+        {
+            "start": 642.02,
+            "end": 646.02,
+            "text": " Whenever we have index, we can access the element,"
+        },
+        {
+            "start": 646.02,
+            "end": 649.02,
+            "text": " so for this 4, we will be able to do the element."
+        },
+        {
+            "start": 649.02,
+            "end": 652.02,
+            "text": " After that, we will update our i to 4."
+        },
+        {
+            "start": 652.02,
+            "end": 655.02,
+            "text": " For 4, we will search the next greater stack in the stack,"
+        },
+        {
+            "start": 655.02,
+            "end": 658.02,
+            "text": " this 2 value is not greater."
+        },
+        {
+            "start": 658.02,
+            "end": 662.02,
+            "text": " So the value we have, if we have any smaller value, we will pop it."
+        },
+        {
+            "start": 662.02,
+            "end": 667.02,
+            "text": " For 4, no next greater exists, which means the answer will be minus 1."
+        },
+        {
+            "start": 667.02,
+            "end": 672.02,
+            "text": " For 4, we will push 3 in the stack, which means we are storing 4."
+        },
+        {
+            "start": 672.02,
+            "end": 674.02,
+            "text": " After that, we are going to update i."
+        },
+        {
+            "start": 674.02,
+            "end": 677.02,
+            "text": " For 5, we will search the next greater element,"
+        },
+        {
+            "start": 677.02,
+            "end": 679.02,
+            "text": " we can't search the stack in the 4 next greater element."
+        },
+        {
+            "start": 679.02,
+            "end": 682.02,
+            "text": " So we will pop it, for 5, the answer will be minus 1."
+        },
+        {
+            "start": 682.02,
+            "end": 686.02,
+            "text": " We will push 5 in the stack, which means we pushed the index."
+        },
+        {
+            "start": 686.02,
+            "end": 691.02,
+            "text": " After that, we will decrease from 2 to 3, we will search the next greater element in the stack."
+        },
+        {
+            "start": 691.02,
+            "end": 696.02,
+            "text": " 6 is not smaller than 5, which means we will pop the smaller elements."
+        },
+        {
+            "start": 696.02,
+            "end": 699.02,
+            "text": " And for 6, we will answer the minus 1."
+        },
+        {
+            "start": 699.02,
+            "end": 704.02,
+            "text": " And finally, we will push 6 in the stack, which means we will push the index, which is equal to 1."
+        },
+        {
+            "start": 704.02,
+            "end": 706.02,
+            "text": " After that, we will decrease i."
+        },
+        {
+            "start": 706.02,
+            "end": 708.02,
+            "text": " For 3, we will search the next greater element,"
+        },
+        {
+            "start": 708.02,
+            "end": 710.02,
+            "text": " for 3, we will search the next greater element,"
+        },
+        {
+            "start": 710.02,
+            "end": 713.02,
+            "text": " for 3, we will be storing the answer, here, 6."
+        },
+        {
+            "start": 713.02,
+            "end": 720.02,
+            "text": " And after that, we are also going to push 3 on the top of the stack, which means we will push the index."
+        },
+        {
+            "start": 720.02,
+            "end": 724.02,
+            "text": " After that, we will start reverse fashion in the same elements, in reverse fashion."
+        },
+        {
+            "start": 724.02,
+            "end": 728.02,
+            "text": " So, now, the answer we have, is considered the single area."
+        },
+        {
+            "start": 728.02,
+            "end": 732.02,
+            "text": " Now, the final answer will be, we will consider the circular area."
+        },
+        {
+            "start": 732.02,
+            "end": 736.02,
+            "text": " So, for 2, we will search the next greater element,"
+        },
+        {
+            "start": 736.02,
+            "end": 740.02,
+            "text": " for 2, we will update the next greater element, for 2, we will be storing the answer,"
+        },
+        {
+            "start": 741.02,
+            "end": 743.02,
+            "text": " from this minus 1 to this 3."
+        },
+        {
+            "start": 743.02,
+            "end": 748.02,
+            "text": " And we will push 2 on the top of the stack, which means we will do 2 on the index."
+        },
+        {
+            "start": 748.02,
+            "end": 751.02,
+            "text": " After that, we will search the next greater element,"
+        },
+        {
+            "start": 751.02,
+            "end": 754.02,
+            "text": " for 4, we will be able to do 2 on the next greater element,"
+        },
+        {
+            "start": 754.02,
+            "end": 757.02,
+            "text": " so, we will pop the stack from these two."
+        },
+        {
+            "start": 757.02,
+            "end": 761.02,
+            "text": " For 4, we will be able to do 6 on the next greater element,"
+        },
+        {
+            "start": 761.02,
+            "end": 766.02,
+            "text": " and after that, we will be able to push 4 on the top of the stack,"
+        },
+        {
+            "start": 766.02,
+            "end": 770.02,
+            "text": " then, we will update this I, from here, and delete it,"
+        },
+        {
+            "start": 770.02,
+            "end": 771.02,
+            "text": " and consider it as a farocon."
+        },
+        {
+            "start": 771.02,
+            "end": 775.02,
+            "text": " Then, our iterator will come here, for 5, we will search the next greater element,"
+        },
+        {
+            "start": 775.02,
+            "end": 777.02,
+            "text": " it can't be 4, so, we will pop 4 from here,"
+        },
+        {
+            "start": 777.02,
+            "end": 779.02,
+            "text": " the next greater element will be 6,"
+        },
+        {
+            "start": 779.02,
+            "end": 782.02,
+            "text": " so, for 5, we will update the next greater element,"
+        },
+        {
+            "start": 782.02,
+            "end": 787.02,
+            "text": " as 6, and we will push 5 on the top of the stack,"
+        },
+        {
+            "start": 787.02,
+            "end": 788.02,
+            "text": " which means, index."
+        },
+        {
+            "start": 788.02,
+            "end": 790.02,
+            "text": " After that, we will update the iterator,"
+        },
+        {
+            "start": 790.02,
+            "end": 793.02,
+            "text": " for 6, we will be able to do 6, the next greater element will not be 5,"
+        },
+        {
+            "start": 793.02,
+            "end": 795.02,
+            "text": " next greater, we will always be greater than,"
+        },
+        {
+            "start": 795.02,
+            "end": 797.02,
+            "text": " we can't even be able to do 6 on the same value,"
+        },
+        {
+            "start": 797.02,
+            "end": 799.02,
+            "text": " so, we will pop all the values from the stacks,"
+        },
+        {
+            "start": 799.02,
+            "end": 801.02,
+            "text": " and this is going to remain minus 1."
+        },
+        {
+            "start": 801.02,
+            "end": 804.02,
+            "text": " Here, we can push 6 on the top of the stack,"
+        },
+        {
+            "start": 804.02,
+            "end": 805.02,
+            "text": " with the index 1."
+        },
+        {
+            "start": 805.02,
+            "end": 807.02,
+            "text": " Last, when the iterator will be updated,"
+        },
+        {
+            "start": 807.02,
+            "end": 810.02,
+            "text": " for 3, the next greater element will be 6,"
+        },
+        {
+            "start": 810.02,
+            "end": 812.02,
+            "text": " so, we will be able to update the 6 here,"
+        },
+        {
+            "start": 812.02,
+            "end": 814.02,
+            "text": " for 6, we will be able to get 6, and"
+        },
+        {
+            "start": 814.02,
+            "end": 818.02,
+            "text": " we will be able to do 2 times the entire array,"
+        },
+        {
+            "start": 818.02,
+            "end": 820.02,
+            "text": " so, we will be able to do 2 in the loop,"
+        },
+        {
+            "start": 820.02,
+            "end": 822.02,
+            "text": " and we will calculate the answer in 2,"
+        },
+        {
+            "start": 822.02,
+            "end": 824.02,
+            "text": " which is the same as the answer,"
+        },
+        {
+            "start": 824.02,
+            "end": 826.02,
+            "text": " which we previously calculated."
+        },
+        {
+            "start": 826.02,
+            "end": 828.02,
+            "text": " So, we will convert the entire approach once,"
+        },
+        {
+            "start": 828.02,
+            "end": 829.02,
+            "text": " to the pseudo code."
+        },
+        {
+            "start": 829.02,
+            "end": 831.02,
+            "text": " Now, when we will write the pseudo code,"
+        },
+        {
+            "start": 831.02,
+            "end": 833.02,
+            "text": " we need to note one more interesting thing,"
+        },
+        {
+            "start": 833.02,
+            "end": 836.02,
+            "text": " even though we have considered the data of 2 arrays,"
+        },
+        {
+            "start": 836.02,
+            "end": 839.02,
+            "text": " but, actually, we need to make this array"
+        },
+        {
+            "start": 839.02,
+            "end": 841.02,
+            "text": " more additional copy,"
+        },
+        {
+            "start": 841.02,
+            "end": 843.02,
+            "text": " inside the same array, and a new array."
+        },
+        {
+            "start": 843.02,
+            "end": 845.02,
+            "text": " We don't really need to do that,"
+        },
+        {
+            "start": 845.02,
+            "end": 847.02,
+            "text": " because, in a single n size array,"
+        },
+        {
+            "start": 847.02,
+            "end": 850.02,
+            "text": " we need to create a 2 in size array,"
+        },
+        {
+            "start": 850.02,
+            "end": 852.02,
+            "text": " instead of creating a 2 in size,"
+        },
+        {
+            "start": 852.02,
+            "end": 854.02,
+            "text": " we need to create a 2 in size index values,"
+        },
+        {
+            "start": 854.02,
+            "end": 856.02,
+            "text": " and we can run the loop for index values,"
+        },
+        {
+            "start": 856.02,
+            "end": 859.02,
+            "text": " but, in actuality, we need to create a 2 in size,"
+        },
+        {
+            "start": 859.02,
+            "end": 861.02,
+            "text": " which means, we need to create a 2 in size,"
+        },
+        {
+            "start": 861.02,
+            "end": 864.02,
+            "text": " because, eventually, whatever our index will be,"
+        },
+        {
+            "start": 864.02,
+            "end": 866.02,
+            "text": " if our index n is bigger,"
+        },
+        {
+            "start": 866.02,
+            "end": 868.02,
+            "text": " then, we will not consider the i module,"
+        },
+        {
+            "start": 868.02,
+            "end": 871.02,
+            "text": " when the i module is the element that we want to consider,"
+        },
+        {
+            "start": 871.02,
+            "end": 873.02,
+            "text": " then, it exists within the original array."
+        },
+        {
+            "start": 873.02,
+            "end": 875.02,
+            "text": " So, the second copy we have made,"
+        },
+        {
+            "start": 875.02,
+            "end": 878.02,
+            "text": " is only for the process of the process of the approach,"
+        },
+        {
+            "start": 878.02,
+            "end": 881.02,
+            "text": " we need to create a code in it,"
+        },
+        {
+            "start": 881.02,
+            "end": 886.02,
+            "text": " for the pseudo code, we can actually create a vector of integer,"
+        },
+        {
+            "start": 886.02,
+            "end": 888.02,
+            "text": " we can write this answer,"
+        },
+        {
+            "start": 888.02,
+            "end": 890.02,
+            "text": " and, we want to initialize it,"
+        },
+        {
+            "start": 890.02,
+            "end": 892.02,
+            "text": " with size n and values,"
+        },
+        {
+            "start": 892.02,
+            "end": 894.02,
+            "text": " we can keep it minus 1,"
+        },
+        {
+            "start": 894.02,
+            "end": 897.02,
+            "text": " and, we can keep it as a stack of integer,"
+        },
+        {
+            "start": 897.02,
+            "end": 900.02,
+            "text": " we simply need to run a loop,"
+        },
+        {
+            "start": 900.02,
+            "end": 902.02,
+            "text": " which will be taken from 2 in minus 1,"
+        },
+        {
+            "start": 903.02,
+            "end": 906.02,
+            "text": " and, every time, we need to find our next greater element,"
+        },
+        {
+            "start": 906.02,
+            "end": 909.02,
+            "text": " now, whenever we want to search for any element,"
+        },
+        {
+            "start": 909.02,
+            "end": 911.02,
+            "text": " we will try to search for the next greater element,"
+        },
+        {
+            "start": 911.02,
+            "end": 915.02,
+            "text": " so, first of all, we need to pop up the smaller elements,"
+        },
+        {
+            "start": 915.02,
+            "end": 918.02,
+            "text": " so, we simply need to pop up the smaller elements,"
+        },
+        {
+            "start": 918.02,
+            "end": 920.02,
+            "text": " so, we can simply put a loop,"
+        },
+        {
+            "start": 920.02,
+            "end": 922.02,
+            "text": " until our stack size is greater than 0,"
+        },
+        {
+            "start": 922.02,
+            "end": 925.02,
+            "text": " and, until the top of the stack is the element,"
+        },
+        {
+            "start": 925.02,
+            "end": 928.02,
+            "text": " that is less than or equal to the current element,"
+        },
+        {
+            "start": 928.02,
+            "end": 930.02,
+            "text": " what is the current element?"
+        },
+        {
+            "start": 930.02,
+            "end": 932.02,
+            "text": " The current element is basically, NUMs of i,"
+        },
+        {
+            "start": 932.02,
+            "end": 934.02,
+            "text": " but, this is the current index,"
+        },
+        {
+            "start": 934.02,
+            "end": 936.02,
+            "text": " it can be greater than n,"
+        },
+        {
+            "start": 936.02,
+            "end": 938.02,
+            "text": " so, whenever we consider i,"
+        },
+        {
+            "start": 938.02,
+            "end": 939.02,
+            "text": " because, we do not know,"
+        },
+        {
+            "start": 939.02,
+            "end": 941.02,
+            "text": " i's value is 2 in minus 1,"
+        },
+        {
+            "start": 941.02,
+            "end": 943.02,
+            "text": " so, i's value is greater than n,"
+        },
+        {
+            "start": 943.02,
+            "end": 945.02,
+            "text": " or, i's value is less than or equal to n,"
+        },
+        {
+            "start": 945.02,
+            "end": 947.02,
+            "text": " so, what we do,"
+        },
+        {
+            "start": 947.02,
+            "end": 949.02,
+            "text": " where we need to consider i,"
+        },
+        {
+            "start": 949.02,
+            "end": 951.02,
+            "text": " where we take the modulo n,"
+        },
+        {
+            "start": 951.02,
+            "end": 954.02,
+            "text": " so, this way, we will get the proper value of our index,"
+        },
+        {
+            "start": 954.02,
+            "end": 956.02,
+            "text": " so, whenever we start,"
+        },
+        {
+            "start": 956.02,
+            "end": 958.02,
+            "text": " if we are in the current element,"
+        },
+        {
+            "start": 958.02,
+            "end": 961.02,
+            "text": " but, the top of the stack is less than or equal to the index,"
+        },
+        {
+            "start": 961.02,
+            "end": 963.02,
+            "text": " so, to actually fetch the value,"
+        },
+        {
+            "start": 963.02,
+            "end": 966.02,
+            "text": " we are going to do NUMs of s dot top,"
+        },
+        {
+            "start": 966.02,
+            "end": 967.02,
+            "text": " less than or equal to,"
+        },
+        {
+            "start": 967.02,
+            "end": 968.02,
+            "text": " if this happens,"
+        },
+        {
+            "start": 968.02,
+            "end": 970.02,
+            "text": " then, we will pop up the stack,"
+        },
+        {
+            "start": 970.02,
+            "end": 973.02,
+            "text": " so, this is going to be the value loop,"
+        },
+        {
+            "start": 973.02,
+            "end": 975.02,
+            "text": " and, depending upon,"
+        },
+        {
+            "start": 975.02,
+            "end": 977.02,
+            "text": " if our stack is empty,"
+        },
+        {
+            "start": 977.02,
+            "end": 978.02,
+            "text": " if our stack is empty,"
+        },
+        {
+            "start": 978.02,
+            "end": 980.02,
+            "text": " then, the answer is minus 1,"
+        },
+        {
+            "start": 980.02,
+            "end": 983.02,
+            "text": " or, the top of the stack is the answer,"
+        },
+        {
+            "start": 983.02,
+            "end": 985.02,
+            "text": " because, the index is the value of the stack,"
+        },
+        {
+            "start": 985.02,
+            "end": 991.02,
+            "text": " then, we will calculate our answer by doing numbers of stack dot top,"
+        },
+        {
+            "start": 991.02,
+            "end": 993.02,
+            "text": " and, where will this value store,"
+        },
+        {
+            "start": 993.02,
+            "end": 996.02,
+            "text": " the answer of i's value is to store,"
+        },
+        {
+            "start": 996.02,
+            "end": 999.02,
+            "text": " because, we calculate i's answer,"
+        },
+        {
+            "start": 999.02,
+            "end": 1001.02,
+            "text": " but, because i is greater than n,"
+        },
+        {
+            "start": 1001.02,
+            "end": 1002.02,
+            "text": " then, here,"
+        },
+        {
+            "start": 1002.02,
+            "end": 1004.02,
+            "text": " we will write i's place,"
+        },
+        {
+            "start": 1004.02,
+            "end": 1006.02,
+            "text": " i modulo n,"
+        },
+        {
+            "start": 1006.02,
+            "end": 1008.02,
+            "text": " so, i's answer is,"
+        },
+        {
+            "start": 1008.02,
+            "end": 1009.02,
+            "text": " calculate it in this way,"
+        },
+        {
+            "start": 1009.02,
+            "end": 1010.02,
+            "text": " and, in the last stack,"
+        },
+        {
+            "start": 1010.02,
+            "end": 1011.02,
+            "text": " we will push the stack,"
+        },
+        {
+            "start": 1011.02,
+            "end": 1012.02,
+            "text": " and, in the next,"
+        },
+        {
+            "start": 1012.02,
+            "end": 1013.02,
+            "text": " we will do the same thing,"
+        },
+        {
+            "start": 1013.02,
+            "end": 1015.02,
+            "text": " because, here,"
+        },
+        {
+            "start": 1015.02,
+            "end": 1016.02,
+            "text": " i's index should be valid,"
+        },
+        {
+            "start": 1016.02,
+            "end": 1018.02,
+            "text": " because, we are directly considering,"
+        },
+        {
+            "start": 1018.02,
+            "end": 1019.02,
+            "text": " we are not checking,"
+        },
+        {
+            "start": 1019.02,
+            "end": 1021.02,
+            "text": " i is greater than n,"
+        },
+        {
+            "start": 1021.02,
+            "end": 1022.02,
+            "text": " or, greater than or equal to n,"
+        },
+        {
+            "start": 1022.02,
+            "end": 1024.02,
+            "text": " so, here, we have to push the,"
+        },
+        {
+            "start": 1024.02,
+            "end": 1025.02,
+            "text": " i's answer is,"
+        },
+        {
+            "start": 1025.02,
+            "end": 1026.02,
+            "text": " proper index,"
+        },
+        {
+            "start": 1026.02,
+            "end": 1027.02,
+            "text": " which is i modulo n,"
+        },
+        {
+            "start": 1027.02,
+            "end": 1028.02,
+            "text": " proper index means,"
+        },
+        {
+            "start": 1028.02,
+            "end": 1030.02,
+            "text": " here, we are pushing the valid index,"
+        },
+        {
+            "start": 1030.02,
+            "end": 1032.02,
+            "text": " in the stack,"
+        },
+        {
+            "start": 1032.02,
+            "end": 1033.02,
+            "text": " so, basically,"
+        },
+        {
+            "start": 1033.02,
+            "end": 1034.02,
+            "text": " in order to solve this,"
+        },
+        {
+            "start": 1034.02,
+            "end": 1035.02,
+            "text": " we have used the same trick,"
+        },
+        {
+            "start": 1035.02,
+            "end": 1036.02,
+            "text": " that, in this way,"
+        },
+        {
+            "start": 1036.02,
+            "end": 1038.02,
+            "text": " we have to do the same thing,"
+        },
+        {
+            "start": 1038.02,
+            "end": 1039.02,
+            "text": " or, in this way,"
+        },
+        {
+            "start": 1039.02,
+            "end": 1040.02,
+            "text": " the value of the index,"
+        },
+        {
+            "start": 1040.02,
+            "end": 1041.02,
+            "text": " is equal to n,"
+        },
+        {
+            "start": 1041.02,
+            "end": 1042.02,
+            "text": " we can map it,"
+        },
+        {
+            "start": 1042.02,
+            "end": 1043.02,
+            "text": " to the correct index,"
+        },
+        {
+            "start": 1043.02,
+            "end": 1044.02,
+            "text": " in the area,"
+        },
+        {
+            "start": 1044.02,
+            "end": 1045.02,
+            "text": " and, in addition,"
+        },
+        {
+            "start": 1045.02,
+            "end": 1046.02,
+            "text": " we have not used any additional memory,"
+        },
+        {
+            "start": 1046.02,
+            "end": 1047.02,
+            "text": " here,"
+        },
+        {
+            "start": 1047.02,
+            "end": 1049.02,
+            "text": " now, let us convert the pseudo code,"
+        },
+        {
+            "start": 1049.02,
+            "end": 1051.02,
+            "text": " into the actual c++ code,"
+        },
+        {
+            "start": 1051.02,
+            "end": 1052.02,
+            "text": " for the code,"
+        },
+        {
+            "start": 1052.02,
+            "end": 1053.02,
+            "text": " we are going to complete this function,"
+        },
+        {
+            "start": 1053.02,
+            "end": 1054.02,
+            "text": " before, we will create,"
+        },
+        {
+            "start": 1054.02,
+            "end": 1056.02,
+            "text": " our vector of integer,"
+        },
+        {
+            "start": 1056.02,
+            "end": 1057.02,
+            "text": " answer is,"
+        },
+        {
+            "start": 1057.02,
+            "end": 1060.02,
+            "text": " let us take n to be,"
+        },
+        {
+            "start": 1060.02,
+            "end": 1062.02,
+            "text": " numbs.size,"
+        },
+        {
+            "start": 1062.02,
+            "end": 1063.02,
+            "text": " we initialize,"
+        },
+        {
+            "start": 1063.02,
+            "end": 1064.02,
+            "text": " n,"
+        },
+        {
+            "start": 1064.02,
+            "end": 1065.02,
+            "text": " with the default value of,"
+        },
+        {
+            "start": 1065.02,
+            "end": 1066.02,
+            "text": " maybe, minus 1,"
+        },
+        {
+            "start": 1067.02,
+            "end": 1070.02,
+            "text": " a stack of integer,"
+        },
+        {
+            "start": 1070.02,
+            "end": 1071.02,
+            "text": " we are creating,"
+        },
+        {
+            "start": 1071.02,
+            "end": 1073.02,
+            "text": " then, we will create a backwards loop,"
+        },
+        {
+            "start": 1073.02,
+            "end": 1075.02,
+            "text": " from i equals,"
+        },
+        {
+            "start": 1075.02,
+            "end": 1077.02,
+            "text": " 2 into n minus 1,"
+        },
+        {
+            "start": 1077.02,
+            "end": 1079.02,
+            "text": " i greater than equal to 0,"
+        },
+        {
+            "start": 1079.02,
+            "end": 1080.02,
+            "text": " i minus minus,"
+        },
+        {
+            "start": 1080.02,
+            "end": 1082.02,
+            "text": " first, we will create a while loop,"
+        },
+        {
+            "start": 1082.02,
+            "end": 1085.02,
+            "text": " until our stack size is greater than,"
+        },
+        {
+            "start": 1085.02,
+            "end": 1087.02,
+            "text": " 0,"
+        },
+        {
+            "start": 1087.02,
+            "end": 1090.02,
+            "text": " and, until our numbs of stack dot,"
+        },
+        {
+            "start": 1090.02,
+            "end": 1092.02,
+            "text": " is less than equal to,"
+        },
+        {
+            "start": 1092.02,
+            "end": 1093.02,
+            "text": " because, we want greater values,"
+        },
+        {
+            "start": 1093.02,
+            "end": 1094.02,
+            "text": " that is why,"
+        },
+        {
+            "start": 1094.02,
+            "end": 1095.02,
+            "text": " we want to pop smaller values,"
+        },
+        {
+            "start": 1096.02,
+            "end": 1098.02,
+            "text": " so, numbs of i,"
+        },
+        {
+            "start": 1098.02,
+            "end": 1099.02,
+            "text": " modulo n,"
+        },
+        {
+            "start": 1099.02,
+            "end": 1100.02,
+            "text": " go,"
+        },
+        {
+            "start": 1100.02,
+            "end": 1102.02,
+            "text": " the stack,"
+        },
+        {
+            "start": 1102.02,
+            "end": 1103.02,
+            "text": " say,"
+        },
+        {
+            "start": 1103.02,
+            "end": 1104.02,
+            "text": " pop the elements,"
+        },
+        {
+            "start": 1104.02,
+            "end": 1106.02,
+            "text": " and, answer of i,"
+        },
+        {
+            "start": 1106.02,
+            "end": 1107.02,
+            "text": " modulo n,"
+        },
+        {
+            "start": 1107.02,
+            "end": 1108.02,
+            "text": " basically,"
+        },
+        {
+            "start": 1108.02,
+            "end": 1109.02,
+            "text": " we will have,"
+        },
+        {
+            "start": 1109.02,
+            "end": 1110.02,
+            "text": " if the stack is empty,"
+        },
+        {
+            "start": 1110.02,
+            "end": 1111.02,
+            "text": " then, in this case,"
+        },
+        {
+            "start": 1111.02,
+            "end": 1113.02,
+            "text": " the answer is going to be minus 1,"
+        },
+        {
+            "start": 1113.02,
+            "end": 1114.02,
+            "text": " that is,"
+        },
+        {
+            "start": 1114.02,
+            "end": 1115.02,
+            "text": " no greater element exists,"
+        },
+        {
+            "start": 1115.02,
+            "end": 1116.02,
+            "text": " or,"
+        },
+        {
+            "start": 1116.02,
+            "end": 1117.02,
+            "text": " the stack top,"
+        },
+        {
+            "start": 1117.02,
+            "end": 1118.02,
+            "text": " index,"
+        },
+        {
+            "start": 1118.02,
+            "end": 1119.02,
+            "text": " that, we will answer,"
+        },
+        {
+            "start": 1119.02,
+            "end": 1121.02,
+            "text": " so, numbs of s dot top,"
+        },
+        {
+            "start": 1121.02,
+            "end": 1122.02,
+            "text": " and, last,"
+        },
+        {
+            "start": 1122.02,
+            "end": 1123.02,
+            "text": " we will push the stack inside,"
+        },
+        {
+            "start": 1123.02,
+            "end": 1124.02,
+            "text": " current index,"
+        },
+        {
+            "start": 1124.02,
+            "end": 1125.02,
+            "text": " current index,"
+        },
+        {
+            "start": 1125.02,
+            "end": 1126.02,
+            "text": " i modulo n,"
+        },
+        {
+            "start": 1126.02,
+            "end": 1127.02,
+            "text": " and,"
+        },
+        {
+            "start": 1127.02,
+            "end": 1128.02,
+            "text": " last, we will return,"
+        },
+        {
+            "start": 1128.02,
+            "end": 1129.02,
+            "text": " our answer,"
+        },
+        {
+            "start": 1129.02,
+            "end": 1131.02,
+            "text": " now, let us run this code,"
+        },
+        {
+            "start": 1131.02,
+            "end": 1134.02,
+            "text": " and, try to submit it,"
+        },
+        {
+            "start": 1134.02,
+            "end": 1136.02,
+            "text": " in this way,"
+        },
+        {
+            "start": 1136.02,
+            "end": 1137.02,
+            "text": " our code,"
+        },
+        {
+            "start": 1137.02,
+            "end": 1139.02,
+            "text": " is successfully accepted,"
+        },
+        {
+            "start": 1139.02,
+            "end": 1140.02,
+            "text": " now,"
+        },
+        {
+            "start": 1140.02,
+            "end": 1141.02,
+            "text": " if we talk about the time-gumlexery,"
+        },
+        {
+            "start": 1141.02,
+            "end": 1142.02,
+            "text": " in the time-gumlexery,"
+        },
+        {
+            "start": 1142.02,
+            "end": 1143.02,
+            "text": " in terms of time-gumlexery,"
+        },
+        {
+            "start": 1143.02,
+            "end": 1144.02,
+            "text": " we have,"
+        },
+        {
+            "start": 1144.02,
+            "end": 1145.02,
+            "text": " a single loop,"
+        },
+        {
+            "start": 1145.02,
+            "end": 1146.02,
+            "text": " which is 2n times,"
+        },
+        {
+            "start": 1146.02,
+            "end": 1147.02,
+            "text": " our while loop,"
+        },
+        {
+            "start": 1147.02,
+            "end": 1149.02,
+            "text": " the elements that are in the same,"
+        },
+        {
+            "start": 1149.02,
+            "end": 1150.02,
+            "text": " that is,"
+        },
+        {
+            "start": 1150.02,
+            "end": 1151.02,
+            "text": " 2n elements,"
+        },
+        {
+            "start": 1151.02,
+            "end": 1152.02,
+            "text": " they add max,"
+        },
+        {
+            "start": 1152.02,
+            "end": 1153.02,
+            "text": " once the stack is in,"
+        },
+        {
+            "start": 1153.02,
+            "end": 1154.02,
+            "text": " push,"
+        },
+        {
+            "start": 1154.02,
+            "end": 1155.02,
+            "text": " and, once the stack is in,"
+        },
+        {
+            "start": 1155.02,
+            "end": 1156.02,
+            "text": " then,"
+        },
+        {
+            "start": 1156.02,
+            "end": 1157.02,
+            "text": " overall,"
+        },
+        {
+            "start": 1157.02,
+            "end": 1158.02,
+            "text": " our while loop,"
+        },
+        {
+            "start": 1158.02,
+            "end": 1159.02,
+            "text": " is running the same time,"
+        },
+        {
+            "start": 1159.02,
+            "end": 1160.02,
+            "text": " which is running out of the"
+        },
+        {
+            "start": 1160.02,
+            "end": 1161.02,
+            "text": " outer-fall loop,"
+        },
+        {
+            "start": 1161.02,
+            "end": 1162.02,
+            "text": " so, overall,"
+        },
+        {
+            "start": 1162.02,
+            "end": 1163.02,
+            "text": " time-gumlexery,"
+        },
+        {
+            "start": 1163.02,
+            "end": 1164.02,
+            "text": " will be the outer-fall loop,"
+        },
+        {
+            "start": 1164.02,
+            "end": 1165.02,
+            "text": " the outer-fall loop,"
+        },
+        {
+            "start": 1165.02,
+            "end": 1166.02,
+            "text": " because,"
+        },
+        {
+            "start": 1166.02,
+            "end": 1167.02,
+            "text": " 2n times run,"
+        },
+        {
+            "start": 1167.02,
+            "end": 1168.02,
+            "text": " then, the time-complexity"
+        },
+        {
+            "start": 1168.02,
+            "end": 1169.02,
+            "text": " of the overall solution,"
+        },
+        {
+            "start": 1169.02,
+            "end": 1170.02,
+            "text": " is big of 2n,"
+        },
+        {
+            "start": 1170.02,
+            "end": 1171.02,
+            "text": " just,"
+        },
+        {
+            "start": 1171.02,
+            "end": 1172.02,
+            "text": " we can always ignore the constant,"
+        },
+        {
+            "start": 1172.02,
+            "end": 1173.02,
+            "text": " so,"
+        },
+        {
+            "start": 1173.02,
+            "end": 1174.02,
+            "text": " time-gumlexery,"
+        },
+        {
+            "start": 1174.02,
+            "end": 1175.02,
+            "text": " our solution,"
+        },
+        {
+            "start": 1175.02,
+            "end": 1176.02,
+            "text": " is big of nk equal,"
+        },
+        {
+            "start": 1176.02,
+            "end": 1177.02,
+            "text": " and,"
+        },
+        {
+            "start": 1177.02,
+            "end": 1178.02,
+            "text": " if we consider the space-complexity,"
+        },
+        {
+            "start": 1178.02,
+            "end": 1180.02,
+            "text": " we have created this answer vector,"
+        },
+        {
+            "start": 1180.02,
+            "end": 1181.02,
+            "text": " created a stack,"
+        },
+        {
+            "start": 1181.02,
+            "end": 1182.02,
+            "text": " which adds max,"
+        },
+        {
+            "start": 1182.02,
+            "end": 1183.02,
+            "text": " we can store 2n elements,"
+        },
+        {
+            "start": 1183.02,
+            "end": 1184.02,
+            "text": " in those cases,"
+        },
+        {
+            "start": 1184.02,
+            "end": 1185.02,
+            "text": " our space-complexity"
+        },
+        {
+            "start": 1185.02,
+            "end": 1186.02,
+            "text": " will be the same,"
+        },
+        {
+            "start": 1186.02,
+            "end": 1187.02,
+            "text": " we have created a big of nk equal,"
+        },
+        {
+            "start": 1187.02,
+            "end": 1190.02,
+            "text": " so, this is the optimal time-space-complexity,"
+        },
+        {
+            "start": 1190.02,
+            "end": 1191.02,
+            "text": " which we have completed,"
+        },
+        {
+            "start": 1191.02,
+            "end": 1193.02,
+            "text": " in which we have completed this question."
+        },
+        {
+            "start": 1193.02,
+            "end": 1194.02,
+            "text": " So, if you have successfully completed this lecture,"
+        },
+        {
+            "start": 1194.02,
+            "end": 1196.02,
+            "text": " then, you can mark your dinners down in the comments."
+        },
+        {
+            "start": 1196.02,
+            "end": 1197.02,
+            "text": " Along with this,"
+        },
+        {
+            "start": 1197.02,
+            "end": 1198.02,
+            "text": " you can also share your progress with me on Twitter,"
+        },
+        {
+            "start": 1198.02,
+            "end": 1200.02,
+            "text": " which will be included in the description box,"
+        },
+        {
+            "start": 1200.02,
+            "end": 1201.02,
+            "text": " and,"
+        },
+        {
+            "start": 1201.02,
+            "end": 1202.02,
+            "text": " for today's time,"
+        },
+        {
+            "start": 1202.02,
+            "end": 1203.02,
+            "text": " we will meet you in the next video,"
+        },
+        {
+            "start": 1203.02,
+            "end": 1204.02,
+            "text": " until then, keep learning,"
+        },
+        {
+            "start": 1204.02,
+            "end": 1205.02,
+            "text": " and keep exploring."
+        }
+    ]
+}

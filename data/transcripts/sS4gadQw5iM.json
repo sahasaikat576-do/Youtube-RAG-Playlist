@@ -1,0 +1,4353 @@
+{
+    "video_id": "sS4gadQw5iM",
+    "title": "Lecture 12: ACID Properties && Transactions in DBMS",
+    "language": "hi",
+    "text": " Hello, how are you? Hello, how are you? I am here today at our DPMS lecture number 12 and today we are going to discuss about a very important topic called transaction. What are transactions in database? Transactions are in the form of properties. There are many famous interviews and what are the asset properties? What are the states of transactions? Actually, there is a need for a transfer. We will read this video about this. So, first of all, let us know what is the transaction? To understand this, you should understand that there is a banking system. This is a banking system. This is called ABC Bank. But in this bank, I have two accounts in my first suppose. This is the second account. This is your personal bank. This is your account. Your friends account is also there. Suppose you have 1000 rupees in your office. And you have 2000 rupees in your friend's office. Now tell me one thing. What do you want to do? You want to transfer. You want to transfer money. You want to transfer money from your bank to your friend's bank. You want to google it and you want to get 50 rupees. So, you want to get a transaction. 50 rupees. You want to transfer money from your bank account to your friend's bank account. You want to get 50 rupees from your bank account to your friend's bank account. Now, let us talk about the use of the bank account. This is the only thing. You want to debit 50 rupees from your bank account. If you have created a single operation, then you can do it. But for DB system, this is not a single operation. How? How to transfer money from your bank account? Let me give you a transition. First, I will read the bank account. How much money is there in the bank account? I will update the bank account and give you 50 rupees from your bank account. I will write it that the bank account is at the age of 50 rupees. Then I will read the account B. Then I will add 50 rupees in B account. Then I will write it in B. 1, 2, 3, 4, 5, 6 steps. Now I am saying that these are 6 steps. 6 steps. How are these 6 steps? These are logical steps. The first step is that I have read the bank account. I want to write it in B. First, I will check the balance of A. There is no need to check. I will also apply consistency and constraint. There is no need to check. I do not do the balance in B. I do not have a bank account. I have read it and checked. Then I will write it in B. After doing the balance of A, I will save the bank account. Then I will read it in B. I will add 50 rupees and write it in B. 6 steps. I will give you a cycle of 6. I can write it in B. Now I am saying that I have to do 6 operations in the database. Read operation. I am writing it in B. I am writing it in B. I am writing it in B. I am doing 6 steps. I have reached 6 logical steps. I will make a transaction. I will explain it. I will give you a transaction. I will put 6 steps in a particular sequence. I am putting it in 1 transaction. I will put 6 steps in 1 transaction. I will write in 6 steps. I will write it in this. s reart languages یا تو اسے اسٹrap ہو جائیں یا نی Transaction Complete Ho Varna, Aga Transition Complete نہیں ہوتی بیچ میں ہی کو یارا را جا دیا تھا ہے کہیں پیچھا ہی اوڑیژ نہیں کر باتے ہو یا کوئی ٹراظلاماتی ہے تو اسٹنیشٹن کو مد کر ہو تو user perspective سے یہ Transition ہونی چاہیے یا نہیں ہونی چاہیے ایسا نہیں ہونی چاہیے کہ فپٹھلپیز بے ری ایکانٹ سے چھلے گا گا ہے گا ہے گا ہے بھولے ایسا نہیں ہونی چاہی تو یہ کچھ ہوتا Transition اور AP لکھ دیا میں نے کہ فپٹھلپیز میں نے 950 روپیز ہو چکے ہیں اور آپ کو یارا را گیا بیچھا ایکانٹ کو لیژ کرنے میں کیا کچھ سرور رہا رہا ہے ہادوی فیلیر ہو گیا لوجکل رہا رہا وٹائور کوئی بھی یارا رہا گیا تو اس کس میں جو فپٹھلپیز ایکانٹ ایسے دیدکٹ ہونے ہیں دیبٹ ہونے ہیں وہ واپس سے واپس پر پر پر پر پر پر پر پر پر پر پر پر پر تو اس کس میں جو فپٹھلپیز سے بہلے ہم نے یہ Transaction لیے یہ میری Transition دیکھ سکسٹپ سے Transition بنیم یہ ایک بر دیسکس کر لیتے ہیں یہ رید رہا گیا اگر میں رید بھولتا ہون رید AP یہ ایکانٹ کو رید بھولتا ہون رید کا مطلب کیا ہے کی بھی یہ بھٹکلٹ دیبی ہے میرا اور سارا کامٹ جو پر پر گرام چل رہا وہ رہا ہوتا وہ رہا ہوتا تو میری ممری کے اندر یہ ایک بفر ہے بفر ہے آپ کیا کرتے ہو دیتابیس سے AK Corp. جو ایکانٹ بلیو ہے 1000 روپیز تھا ہم اریکے اس میں اس کو کوپی کر لیتے ہو یہاں 1000 آجہے گا DP کے اندر ابھی 1000 لکھا ہون DP کے اندر ابھی 1000 لکھا ہون آپ نے just local buffer میں لیا ہے 1000 اب سمس دے رہا ہوتا ہے رہا ہوتا ہے اگر میں رہا ہی ایکی بات کرتا ہون تو رہا ہی ایک او مطلب ہے کہ یہ جو local buffer آپ نے 950 روپیز کر دیتے ہو دیتکشن کر دیتے ہو اس local buffer سے جب آپ ایکچو لیتابیس کے اندر DP کے سیت دسک میں storage رہا ہون DP کے سیت دسک میں store کر کر رکھا ہون چی جو گو تو ایکچو لیتے ہو دیتابیس کے اندر ایکچو ترنسب کر دیتے ہو تو اس کو میں write operation بود رہا ہون اس کو write operation بود رہا ہون but normal اجکل کے advanced databases دریکٹلی آپ کا DB کے physical DB کے inger direct date write write operation بود رہا ہون buffer بود رہا ہون buffer بود رہا ہون temporary store دیتکم میں store commit operation commit commit operation بود رہا ہون commit commit commit operation جو بھی آپ سارے چینجس کر رہا ہون ہے یہ ساپنے 1000 basic 15 minus کر کے 950 buffer ملک دیا یہ سب آپ کا کر رہا ہون main memory جو یہ سا main memory کر رہا ہون فیر آپ commit operation کر دیتے ہو اس کو میں command بود رہا ہون آپ جا کہ google کر رہا ہون کنگونس کی command بود رہا ہون and transaction یہ سب بود رہا ہون یہ سب بود رہا ہون commit commit کے 950 buffer ملکہ آپ ایک چلی جا کہ تب استور کر دیا لیل دیتے ہو ملکہ کنگونس کی ایک چلی دیتے ہو بود رہا ہون ملکہ یہ سب بود رہا ہون ملکہ بود رہا ہون ملکہ بود رہا ہون ملکہ یہ سب بود رہا ہون ملکہ ہوتے کیا ہے تو سب سے پہلے کنسی چنسی کنسٹین میرا ہاتھ ہے اٹومیستی اٹومیستی آپ کو گام سے ہی ساما جا گیا ہو اٹومیستی ہے کیا اٹومیستی کیا ہے ایدر all operation of the transaction was reflective properly in the dv or none i.e. کہ we have talked about all 6 steps complete تو بھی جا کہ dv ke enda reflect og reflect og reflect ki ki تو any transaction Saxofo if i am a problem aati hai تو any transaction will be or a transaction or a digital 0 or 1 paaji nai paaji nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai nai 950-950-50 Rs. less total is not good 60-50 Rs. guy up so as i understand your system destroyed 50 Rs so it is very important so what will happen in consistency state in consistency state so when you implement db, you implement db so what will happen in consistency transaction success will be successful or fail in old state recover recovery what is the meaning 950-950 when you implement 2,000 rupees 50 rupees you fail now you need to system in db i will restore original state because in transaction success i will say this point is not good i will have to do roll back in old state db maintain old state and your intermediate state and your intermediate state what is the meaning of this if your transaction is not successful then what will happen if you do roll back in old state and we know what is the old state and what is the old state in this time in system, 3000 rupees you have to account in 1,000 this is what we have understood how important and how we manage db has a transaction and component is done in this, the old state maintain old state new state temporary failure is coming not in committ state it is not completed so i will say system will roll back and you will come back in old state this is your atomicity i have understood your consistency your consistency is related to the lag bug consistency your integrity you will come back in this system how many rupees before the transaction was done so before the transaction you should come back in this system it should come back in this system it should come back in this system the consistency of the transaction is related to the atomicity you have to come back in this system it should come back in this system it should come back in this system if my entire bank system is 1000 rupees because the bank could not be created by the transaction in consistency we will understand isolation isolation now in your banking system there will be no transaction by t1a t2 t3a t4a now you should think that you have a lot of transactions in this case you are also accessing your bank you are also accessing your bank and you are also accessing your bank and you are also accessing your bank and you have initiated your transaction in this case you have started your transaction where you started you will start your system will be in the database you will get the exact amount and the situation no data consistency you can do this for example you are discussing on google you are discussing netbank very good now you have started your redeoperation you have done your redeoperation after that you are doing your redeoperation from a to 50 what is your value? when you have done your redeoperation and you have also done your redeoperation and you have done your redeoperation and you have done your redeoperation but on another it is it is the tE-3. say that there is 50 to 5. hasил it can be어도 950 950 bq transfer t2 bq transfer t2 t2 bq bq t2 bq bq bq bq bq bq bq bq bq bq bq bq bq bq bq bq bq HEALTH GOWHAT SO 4th do-rability do-rability 1st do-rability after transaction complete when transaction complete successfully complete the changes has to be made in the database persistent changes that you are doing in the database will change change the process you have told the user has told the transaction complete but it has no money any failure and the transaction has 2,000 balance and it has not been done in your system it has been said that due to some error at the end state the error system failed and the database did not be persistent this durability issue should not be done basically I am saying that if a transaction has been successful it has been successful in other words all the six or any steps, the corresponding has been successful it has been completed now the changes that I have done in the DB update has been done in the past it has been done in the past it has been done in the past it has been done in the past it has been done in the past it has been done in the past even if there is a system failure the system failure after transaction after t complete execution I am saying that I have completed the six step دیربلٹنشور کرنے کی جننزاری ہوتی ہے وہ ریکبری میں نے جمینٹ کمپونٹ کی ہوتی ہے چکے اس کا ملگ جوپ کپریشان دار رید ایے پھر ایکوں میں کیا کر رہتا ایم اینسفکٹی پھر رائٹ ای کر رہتا چکے پھر رید بی کر رہتا بی کے اندر بی پلس فکٹی کر رہتا پھر رائٹ بی کر رہتا ایسا کچھ کر رہتا تو جب یہ چکے چیستان میں نے دن کر دیے تھے میں نے بول دیا تھے بی یہ چیستہ دن ہو گیا میں نے میین مریکے اندر میین مریکے اندر جو میں بول رہوں کی طرحیٹ دیٹمپریشٹوری جہے مابا میں نے ایکے کورسپونٹ کی ایکہ دیگ دیگ ابی کے کورسپونٹ کی ایر ٹیکہ دیگ دیگ دیگ اب یہ سپوص کر رہی کی دیگ رہتا یہ رہتا یہ رہتا یہ تو فلاش ہو جائیگی میں سی تو کچھنا کچھا سمکانیزم ہو کچھنا کو مکانے ہو سک بہتا کہ بہی جب یہ میں بیجوی چنجس کر رہوں تو ان کے لغس جنڈٹ کر دانوں کی کیا کیا اوپریشٹن ہو رہا اس کے لغس جنڈٹ کر رہوں کہ بہی 50 مینہز ہوا ہے فلس کے بعد رہیٹ ہوا ہے ایمے فلس کے بعد بول دوں بھریڈ ہوا تھا ایسا کو لغس جنڈٹ کر رہوں اللغس جنڈٹ کر رہی کہیں بے رکھیں سیستم پرند کر رہوں ایسا کوچھ کر رہوں یا فرم ایسا کوچھ کر سکتا ہوں کہ انتر مدیدلی дисپر ایت کر رہوں یا نکی میں یہ مین میں بھی صلاح کی نابنا ہوں ماکہ کر رہوں درجٹ رہٹ رہے درجٹ پر دیسپی لکتر ہوں درجٹ رہٹ رہٹ ولكن بے بہی یہ یہ بھی یہ آپ اللغ لوگ بناتے رہوں اللغ لوگ بناتے رہوں ھاکہ تو ریکھوvery ہوئی گی ھاکسٹھا مابا سے ریکھوور ہوگا ریکھوور کیا پہنے کو پڑھ سوگوں گی بھی کیا کیا ہوا تھا اور اس کو رپلکٹ کر کے ایکٹسٹڈی بھی میں کپی پیشٹ کر سکھو کیا تو یہ دیرے بلٹی ہے کہ دیرے بلٹی آپ کو کرنے پڑھتی ہے دیرے بلٹی بہزا رہے ہیں کہ ہم نے اسٹسٹھاں کو تو بھولڈی ہے ایوزر کو تو بھولڈی ہے کہ ویٹھاں شکم پڑھڑ ہوئی ہے پڑھا آپ کے بیکنٹ پے سرور کے اندے پے ایسا ہوں کچھ ہوا کیا آپہ دیوی جو افیل ہو گیا تو اس کس میں آپ کو ضرورت ہے کہ بھی آپ کیسے لیے کیا کیا ہوا تھا اس کو ریجنڈیٹ کر پہا ہو کیا دیرے کرنے کے لئے کیا کرتا ہوں جو پیٹرانچن چلڑری ہوتی ہے تو یہاں تو بھولڈیٹی дисکپی ٹانچن کرتا رہتا ہوں یا پھمیں کچھ ایسا لاز ایسا کوئی کپیڑیٹی انٹریوز کرتا ہوں اپنے سیستمرگندا ہوں سکتا ہوں چیک پائنچ لگا ہوں یا کوئی چھے سکھ کروں یا پڑھیں یا پڑھیں یا پڑھیں یا پڑھیں کیا تو کیا میں سیستمرگنگوں پھر سے دیکھو پر کر پہوں کیا کیا ہوں ہوں جان پہوں اور جان کے باب پسے دیوی میں ایکچوال چینج کر پہوں کیا بہت دیویٹیا کیا تو یہ تھی آپ کی چار ایس چار آپ کی ایسیٹ پروپٹیس کیا بہت دیویٹی ایسا ہوں کیا یہ آپ کی انتوگہ بوچی جازتی ہے بیٹرنزیشن میں کیا اسطمہ آپ کو پہت آہاں آجی ہے کیا اب ایک ایمپورٹنٹ طبعی کیا ہے کیا ہے ایسٹیٹ سوفٹرنزیشن کیا ہے کیا ترنزیشن جو ایک ترنزیشن ہوتی ہے کیا کیا کیا ایسٹیٹ سے ہوگے روزرتی ہے ہوں اس کو لائیپسائیگل بھی گولتاکھا کیا فرابت دیگرام سے اسمارلے ہیں دیگرام کوچھا کیا آپ ایدرکا کچھ میمتے کو starting کا دیکھو سب سے بلے جب بھی tranzaction شروع ہوگی جب بھی tranzaction شروع ہوگی کیا tranzaction دیگرام میں آپ کو پونچی رکنی ہے tranzaction دیگرام میں آپ کو یہ بلی رکنی ہے یہ بلی رکنی ہے کیا جب بھی tranzaction ہوگی تو ایک تیفیٹ پائیگی تیک تیفیٹ پیٹ کا مطلب ہے یہ پہلا سب سے ایسر ایسر ایسر ایسر سب very first state بلیو 1000 پیچھنی کارکہ رہا ہوں اسی point پہلا مطلب ہے تو سیدہی میں فیل شٹ پہلا سب سے پہلا جیتیڈ رسٹے پوچھنی کرتے چکھیں فیل کے بعد کیا کیا کرتے ہیں وہ دے میں پڑھتے ہیں تو ایسر ایسر ایسر دیگرام دیگرام پاسلی کمیٹر پاسلی کمیٹر کیا ہے پایچلی تیسکس کر لے اپر ترائیسر ایسر ایسر ایک سیدہ بھی ایک سیدہ بھی پوچھنی ممری تو سارا کامیٹر ممری مورا ہوتے کی دیگی تو اپسا سمجھو کسیٹوریز دیوائیس ہے اینپے ہاتیسک میں پڑا ہے ایسس دیگر بڑا ہے ایسر بر پے کامی ایسر سری سری بھی پڑا ہوا ہے تو بہا سیہ بھی ایک ممریم لاتے کیا کام جو پلس مائنیس کا کامے جو سیپی جو ایک سیپی ایک کر دو یعنی کی دیگن دیگی انتے ایک جنز پر مانےٹ کر دو ٹرنچن قبلٹ ہو چکی ہے ایسکیس میں پر مانٹلی سٹور کر دوگہ میں اور کامیٹ چیٹ پے چلا جاہوں گا کامیٹیٹ کامیٹ ایسر سپ کچھ ہو گیا اگر ایک پایسلی کامیٹر چیٹ پے کچھ آسا ہوتا ہے سپوز کرو اب جو رائتے کر رے ہو اس پائند کوئی ارر آ گیا now, we read that the committate state is understood that when the update is on wait, then the transaction is set to be committate state, rollback cannot be done i.e. when you come to the committate state or you have come to the committate then suppose from committate, before the active state, here db has a state i.e. state 1, i will tell you committate is on state 2, db has changed the permanent change db has changed the new values this account has been announced in 950, now it has been announced in 950 so, if the new values are not available, then the termination of this system is also on the termination of the intermediate state is also on if this state is on, then i will tell you that when the db has been changed then the transaction has been fully announced now, let's read that what is the failed state? when transaction is being executed and some various some things can be failed, hardware, software, communication issues how it can be done? if you interrupt, due to this, it is impossible to continue the execution of the transaction whenever there is a failed problem, we will go to the failed state now, let's take a few possible fail states now, we have come to the failed state and what is the second duty of the failed state? now, all the changes are done here as you can see, here, this point has been failed so, you can see, there is a right here so, i will have to recover recovery is necessary, i will tell you the role back so, i need to do the role back after doing the role back, all the changes are done after doing the undo, the abort state is done when transaction reaches the failed state, all the changes are made in the buffer and reverse whatever changes are made in buffer, whatever you have used, or whatever you have used in the system whatever you have used in the xyz, whatever changes are done, you will reverse them after that, the transaction is completely rolled back transaction reaches abort state after the roll back db state, prior to the t, i.e. the roll back after the roll back, when the abort is done, when the το, on the terminate state after that, you reach the state 1 or you reach the state 1 because, it was not reached until the state 1 because, the file is in the middle now, the formality is, what was the terminate state because, the transaction is set to be terminated if the commits are done here, or the abort are done or the success is done here the commits are done 10 min. nd nd nd nd nd nd nd nd nd nd nd nd nd nd nd",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 4.0,
+            "text": " Hello, how are you?"
+        },
+        {
+            "start": 4.0,
+            "end": 5.0,
+            "text": " Hello, how are you?"
+        },
+        {
+            "start": 5.0,
+            "end": 12.0,
+            "text": " I am here today at our DPMS lecture number 12 and today we are going to discuss about a very important topic called transaction."
+        },
+        {
+            "start": 12.0,
+            "end": 15.0,
+            "text": " What are transactions in database?"
+        },
+        {
+            "start": 15.0,
+            "end": 18.0,
+            "text": " Transactions are in the form of properties."
+        },
+        {
+            "start": 18.0,
+            "end": 21.0,
+            "text": " There are many famous interviews and what are the asset properties?"
+        },
+        {
+            "start": 21.0,
+            "end": 23.0,
+            "text": " What are the states of transactions?"
+        },
+        {
+            "start": 23.0,
+            "end": 25.0,
+            "text": " Actually, there is a need for a transfer."
+        },
+        {
+            "start": 25.0,
+            "end": 27.0,
+            "text": " We will read this video about this."
+        },
+        {
+            "start": 28.0,
+            "end": 31.0,
+            "text": " So, first of all, let us know what is the transaction?"
+        },
+        {
+            "start": 31.0,
+            "end": 37.0,
+            "text": " To understand this, you should understand that there is a banking system."
+        },
+        {
+            "start": 37.0,
+            "end": 40.0,
+            "text": " This is a banking system."
+        },
+        {
+            "start": 40.0,
+            "end": 42.0,
+            "text": " This is called ABC Bank."
+        },
+        {
+            "start": 42.0,
+            "end": 46.0,
+            "text": " But in this bank, I have two accounts in my first suppose."
+        },
+        {
+            "start": 46.0,
+            "end": 50.0,
+            "text": " This is the second account."
+        },
+        {
+            "start": 50.0,
+            "end": 52.0,
+            "text": " This is your personal bank."
+        },
+        {
+            "start": 52.0,
+            "end": 54.0,
+            "text": " This is your account."
+        },
+        {
+            "start": 55.0,
+            "end": 57.0,
+            "text": " Your friends account is also there."
+        },
+        {
+            "start": 57.0,
+            "end": 61.0,
+            "text": " Suppose you have 1000 rupees in your office."
+        },
+        {
+            "start": 61.0,
+            "end": 65.0,
+            "text": " And you have 2000 rupees in your friend's office."
+        },
+        {
+            "start": 67.0,
+            "end": 69.0,
+            "text": " Now tell me one thing."
+        },
+        {
+            "start": 69.0,
+            "end": 70.0,
+            "text": " What do you want to do?"
+        },
+        {
+            "start": 70.0,
+            "end": 71.0,
+            "text": " You want to transfer."
+        },
+        {
+            "start": 71.0,
+            "end": 73.0,
+            "text": " You want to transfer money."
+        },
+        {
+            "start": 73.0,
+            "end": 75.0,
+            "text": " You want to transfer money from your bank to your friend's bank."
+        },
+        {
+            "start": 75.0,
+            "end": 78.0,
+            "text": " You want to google it and you want to get 50 rupees."
+        },
+        {
+            "start": 78.0,
+            "end": 80.0,
+            "text": " So, you want to get a transaction."
+        },
+        {
+            "start": 80.0,
+            "end": 81.0,
+            "text": " 50 rupees."
+        },
+        {
+            "start": 82.0,
+            "end": 91.0,
+            "text": " You want to transfer money from your bank account to your friend's bank account."
+        },
+        {
+            "start": 91.0,
+            "end": 98.0,
+            "text": " You want to get 50 rupees from your bank account to your friend's bank account."
+        },
+        {
+            "start": 98.0,
+            "end": 102.0,
+            "text": " Now, let us talk about the use of the bank account."
+        },
+        {
+            "start": 102.0,
+            "end": 104.0,
+            "text": " This is the only thing."
+        },
+        {
+            "start": 104.0,
+            "end": 108.0,
+            "text": " You want to debit 50 rupees from your bank account."
+        },
+        {
+            "start": 108.0,
+            "end": 110.0,
+            "text": " If you have created a single operation, then you can do it."
+        },
+        {
+            "start": 110.0,
+            "end": 114.0,
+            "text": " But for DB system, this is not a single operation."
+        },
+        {
+            "start": 114.0,
+            "end": 115.0,
+            "text": " How?"
+        },
+        {
+            "start": 115.0,
+            "end": 118.0,
+            "text": " How to transfer money from your bank account?"
+        },
+        {
+            "start": 118.0,
+            "end": 120.0,
+            "text": " Let me give you a transition."
+        },
+        {
+            "start": 120.0,
+            "end": 123.0,
+            "text": " First, I will read the bank account."
+        },
+        {
+            "start": 123.0,
+            "end": 126.0,
+            "text": " How much money is there in the bank account?"
+        },
+        {
+            "start": 126.0,
+            "end": 132.0,
+            "text": " I will update the bank account and give you 50 rupees from your bank account."
+        },
+        {
+            "start": 133.0,
+            "end": 141.0,
+            "text": " I will write it that the bank account is at the age of 50 rupees."
+        },
+        {
+            "start": 141.0,
+            "end": 145.0,
+            "text": " Then I will read the account B."
+        },
+        {
+            "start": 145.0,
+            "end": 151.0,
+            "text": " Then I will add 50 rupees in B account."
+        },
+        {
+            "start": 151.0,
+            "end": 155.0,
+            "text": " Then I will write it in B."
+        },
+        {
+            "start": 156.0,
+            "end": 161.0,
+            "text": " 1, 2, 3, 4, 5, 6 steps."
+        },
+        {
+            "start": 161.0,
+            "end": 165.0,
+            "text": " Now I am saying that these are 6 steps."
+        },
+        {
+            "start": 165.0,
+            "end": 167.0,
+            "text": " 6 steps."
+        },
+        {
+            "start": 167.0,
+            "end": 169.0,
+            "text": " How are these 6 steps?"
+        },
+        {
+            "start": 169.0,
+            "end": 171.0,
+            "text": " These are logical steps."
+        },
+        {
+            "start": 171.0,
+            "end": 173.0,
+            "text": " The first step is that I have read the bank account."
+        },
+        {
+            "start": 173.0,
+            "end": 175.0,
+            "text": " I want to write it in B."
+        },
+        {
+            "start": 175.0,
+            "end": 177.0,
+            "text": " First, I will check the balance of A."
+        },
+        {
+            "start": 177.0,
+            "end": 178.0,
+            "text": " There is no need to check."
+        },
+        {
+            "start": 178.0,
+            "end": 180.0,
+            "text": " I will also apply consistency and constraint."
+        },
+        {
+            "start": 180.0,
+            "end": 182.0,
+            "text": " There is no need to check."
+        },
+        {
+            "start": 182.0,
+            "end": 184.0,
+            "text": " I do not do the balance in B."
+        },
+        {
+            "start": 184.0,
+            "end": 186.0,
+            "text": " I do not have a bank account."
+        },
+        {
+            "start": 186.0,
+            "end": 188.0,
+            "text": " I have read it and checked."
+        },
+        {
+            "start": 188.0,
+            "end": 190.0,
+            "text": " Then I will write it in B."
+        },
+        {
+            "start": 190.0,
+            "end": 194.0,
+            "text": " After doing the balance of A, I will save the bank account."
+        },
+        {
+            "start": 194.0,
+            "end": 196.0,
+            "text": " Then I will read it in B."
+        },
+        {
+            "start": 196.0,
+            "end": 199.0,
+            "text": " I will add 50 rupees and write it in B."
+        },
+        {
+            "start": 199.0,
+            "end": 201.0,
+            "text": " 6 steps."
+        },
+        {
+            "start": 201.0,
+            "end": 203.0,
+            "text": " I will give you a cycle of 6."
+        },
+        {
+            "start": 203.0,
+            "end": 205.0,
+            "text": " I can write it in B."
+        },
+        {
+            "start": 205.0,
+            "end": 209.0,
+            "text": " Now I am saying that I have to do 6 operations in the database."
+        },
+        {
+            "start": 209.0,
+            "end": 210.0,
+            "text": " Read operation."
+        },
+        {
+            "start": 210.0,
+            "end": 212.0,
+            "text": " I am writing it in B."
+        },
+        {
+            "start": 212.0,
+            "end": 214.0,
+            "text": " I am writing it in B."
+        },
+        {
+            "start": 214.0,
+            "end": 216.0,
+            "text": " I am writing it in B."
+        },
+        {
+            "start": 216.0,
+            "end": 218.0,
+            "text": " I am doing 6 steps."
+        },
+        {
+            "start": 218.0,
+            "end": 220.0,
+            "text": " I have reached 6 logical steps."
+        },
+        {
+            "start": 220.0,
+            "end": 222.0,
+            "text": " I will make a transaction."
+        },
+        {
+            "start": 222.0,
+            "end": 224.0,
+            "text": " I will explain it."
+        },
+        {
+            "start": 224.0,
+            "end": 226.0,
+            "text": " I will give you a transaction."
+        },
+        {
+            "start": 226.0,
+            "end": 228.0,
+            "text": " I will put 6 steps in a particular sequence."
+        },
+        {
+            "start": 228.0,
+            "end": 230.0,
+            "text": " I am putting it in 1 transaction."
+        },
+        {
+            "start": 230.0,
+            "end": 234.0,
+            "text": " I will put 6 steps in 1 transaction."
+        },
+        {
+            "start": 234.0,
+            "end": 236.0,
+            "text": " I will write in 6 steps."
+        },
+        {
+            "start": 236.0,
+            "end": 238.0,
+            "text": " I will write it in this."
+        },
+        {
+            "start": 238.0,
+            "end": 261.26,
+            "text": " s"
+        },
+        {
+            "start": 261.26,
+            "end": 278.5,
+            "text": " reart languages"
+        },
+        {
+            "start": 291.26,
+            "end": 294.26,
+            "text": " یا تو اسے اسٹrap ہو جائیں یا نی Transaction Complete Ho"
+        },
+        {
+            "start": 294.26,
+            "end": 297.26,
+            "text": " Varna, Aga Transition Complete نہیں ہوتی"
+        },
+        {
+            "start": 297.26,
+            "end": 299.26,
+            "text": " بیچ میں ہی کو یارا را جا دیا تھا ہے کہیں پیچھا ہی"
+        },
+        {
+            "start": 299.26,
+            "end": 301.26,
+            "text": " اوڑیژ نہیں کر باتے ہو یا کوئی ٹراظلاماتی ہے"
+        },
+        {
+            "start": 301.26,
+            "end": 302.26,
+            "text": " تو اسٹنیشٹن کو مد کر ہو"
+        },
+        {
+            "start": 302.26,
+            "end": 304.26,
+            "text": " تو user perspective سے یہ Transition"
+        },
+        {
+            "start": 304.26,
+            "end": 306.26,
+            "text": " ہونی چاہیے یا نہیں ہونی چاہیے"
+        },
+        {
+            "start": 306.26,
+            "end": 307.26,
+            "text": " ایسا نہیں ہونی چاہیے"
+        },
+        {
+            "start": 307.26,
+            "end": 309.26,
+            "text": " کہ فپٹھلپیز بے ری ایکانٹ سے چھلے گا گا ہے گا ہے"
+        },
+        {
+            "start": 309.26,
+            "end": 310.26,
+            "text": " گا ہے بھولے"
+        },
+        {
+            "start": 310.26,
+            "end": 311.26,
+            "text": " ایسا نہیں ہونی چاہی"
+        },
+        {
+            "start": 311.26,
+            "end": 313.26,
+            "text": " تو یہ کچھ ہوتا Transition"
+        },
+        {
+            "start": 373.26,
+            "end": 375.26,
+            "text": " اور AP لکھ دیا میں نے کہ فپٹھلپیز"
+        },
+        {
+            "start": 375.26,
+            "end": 377.26,
+            "text": " میں نے 950 روپیز ہو چکے ہیں"
+        },
+        {
+            "start": 377.26,
+            "end": 378.26,
+            "text": " اور آپ کو یارا را گیا بیچھا"
+        },
+        {
+            "start": 378.26,
+            "end": 379.26,
+            "text": " ایکانٹ کو لیژ کرنے میں"
+        },
+        {
+            "start": 379.26,
+            "end": 381.26,
+            "text": " کیا کچھ سرور رہا رہا ہے"
+        },
+        {
+            "start": 381.26,
+            "end": 382.26,
+            "text": " ہادوی فیلیر ہو گیا"
+        },
+        {
+            "start": 382.26,
+            "end": 383.26,
+            "text": " لوجکل رہا رہا"
+        },
+        {
+            "start": 383.26,
+            "end": 384.26,
+            "text": " وٹائور"
+        },
+        {
+            "start": 384.26,
+            "end": 385.26,
+            "text": " کوئی بھی یارا رہا گیا"
+        },
+        {
+            "start": 385.26,
+            "end": 387.26,
+            "text": " تو اس کس میں جو فپٹھلپیز"
+        },
+        {
+            "start": 387.26,
+            "end": 387.86,
+            "text": " ایکانٹ"
+        },
+        {
+            "start": 387.86,
+            "end": 388.26,
+            "text": " ایسے"
+        },
+        {
+            "start": 388.26,
+            "end": 389.26,
+            "text": " دیدکٹ ہونے ہیں"
+        },
+        {
+            "start": 389.26,
+            "end": 390.26,
+            "text": " دیبٹ ہونے ہیں"
+        },
+        {
+            "start": 390.26,
+            "end": 391.26,
+            "text": " وہ واپس سے واپس"
+        },
+        {
+            "start": 391.26,
+            "end": 393.26,
+            "text": " پر پر پر پر پر پر پر پر پر پر پر پر پر"
+        },
+        {
+            "start": 544.26,
+            "end": 546.26,
+            "text": " تو اس کس میں جو فپٹھلپیز"
+        },
+        {
+            "start": 546.26,
+            "end": 547.26,
+            "text": " سے بہلے"
+        },
+        {
+            "start": 547.26,
+            "end": 548.26,
+            "text": " ہم نے یہ Transaction لیے"
+        },
+        {
+            "start": 548.26,
+            "end": 549.26,
+            "text": " یہ میری Transition"
+        },
+        {
+            "start": 549.26,
+            "end": 550.26,
+            "text": " دیکھ سکسٹپ سے Transition"
+        },
+        {
+            "start": 550.26,
+            "end": 551.26,
+            "text": " بنیم یہ"
+        },
+        {
+            "start": 551.26,
+            "end": 552.26,
+            "text": " ایک بر"
+        },
+        {
+            "start": 552.26,
+            "end": 553.26,
+            "text": " دیسکس کر لیتے ہیں"
+        },
+        {
+            "start": 553.26,
+            "end": 554.26,
+            "text": " یہ رید رہا گیا"
+        },
+        {
+            "start": 554.26,
+            "end": 555.26,
+            "text": " اگر میں رید بھولتا ہون"
+        },
+        {
+            "start": 555.26,
+            "end": 556.26,
+            "text": " رید AP"
+        },
+        {
+            "start": 556.26,
+            "end": 557.26,
+            "text": " یہ ایکانٹ کو رید بھولتا ہون"
+        },
+        {
+            "start": 557.26,
+            "end": 558.26,
+            "text": " رید کا مطلب کیا ہے"
+        },
+        {
+            "start": 558.26,
+            "end": 559.26,
+            "text": " کی بھی یہ بھٹکلٹ"
+        },
+        {
+            "start": 559.26,
+            "end": 560.26,
+            "text": " دیبی ہے"
+        },
+        {
+            "start": 560.26,
+            "end": 561.26,
+            "text": " میرا"
+        },
+        {
+            "start": 561.26,
+            "end": 562.26,
+            "text": " اور"
+        },
+        {
+            "start": 562.26,
+            "end": 564.26,
+            "text": " سارا کامٹ جو پر پر گرام چل رہا"
+        },
+        {
+            "start": 564.26,
+            "end": 565.26,
+            "text": " وہ رہا ہوتا"
+        },
+        {
+            "start": 565.26,
+            "end": 566.26,
+            "text": " وہ رہا ہوتا"
+        },
+        {
+            "start": 566.26,
+            "end": 568.26,
+            "text": " تو میری ممری کے اندر یہ ایک بفر ہے"
+        },
+        {
+            "start": 568.26,
+            "end": 570.26,
+            "text": " بفر ہے"
+        },
+        {
+            "start": 570.26,
+            "end": 571.26,
+            "text": " آپ کیا کرتے ہو"
+        },
+        {
+            "start": 571.26,
+            "end": 572.26,
+            "text": " دیتابیس سے"
+        },
+        {
+            "start": 572.26,
+            "end": 574.26,
+            "text": " AK Corp."
+        },
+        {
+            "start": 574.26,
+            "end": 575.26,
+            "text": " جو ایکانٹ بلیو ہے"
+        },
+        {
+            "start": 575.26,
+            "end": 576.26,
+            "text": " 1000 روپیز"
+        },
+        {
+            "start": 576.26,
+            "end": 577.26,
+            "text": " تھا ہم اریکے اس میں"
+        },
+        {
+            "start": 577.26,
+            "end": 578.26,
+            "text": " اس کو"
+        },
+        {
+            "start": 578.26,
+            "end": 579.26,
+            "text": " کوپی کر لیتے ہو"
+        },
+        {
+            "start": 579.26,
+            "end": 580.26,
+            "text": " یہاں 1000 آجہے گا"
+        },
+        {
+            "start": 580.26,
+            "end": 581.26,
+            "text": " DP کے اندر ابھی"
+        },
+        {
+            "start": 581.26,
+            "end": 582.26,
+            "text": " 1000 لکھا ہون"
+        },
+        {
+            "start": 582.26,
+            "end": 584.26,
+            "text": " DP کے اندر ابھی 1000 لکھا ہون"
+        },
+        {
+            "start": 584.26,
+            "end": 585.26,
+            "text": " آپ نے just"
+        },
+        {
+            "start": 585.26,
+            "end": 586.26,
+            "text": " local buffer میں لیا ہے"
+        },
+        {
+            "start": 586.26,
+            "end": 587.26,
+            "text": " 1000"
+        },
+        {
+            "start": 587.26,
+            "end": 589.26,
+            "text": " اب سمس دے رہا ہوتا ہے"
+        },
+        {
+            "start": 591.26,
+            "end": 592.26,
+            "text": " رہا ہوتا ہے"
+        },
+        {
+            "start": 592.26,
+            "end": 593.26,
+            "text": " اگر میں رہا ہی"
+        },
+        {
+            "start": 593.26,
+            "end": 594.26,
+            "text": " ایکی بات کرتا ہون"
+        },
+        {
+            "start": 594.26,
+            "end": 595.26,
+            "text": " تو رہا ہی ایک او مطلب ہے"
+        },
+        {
+            "start": 595.26,
+            "end": 597.26,
+            "text": " کہ یہ جو local buffer"
+        },
+        {
+            "start": 597.26,
+            "end": 599.26,
+            "text": " آپ نے 950 روپیز کر دیتے ہو"
+        },
+        {
+            "start": 599.26,
+            "end": 600.26,
+            "text": " دیتکشن کر دیتے ہو"
+        },
+        {
+            "start": 600.26,
+            "end": 602.26,
+            "text": " اس local buffer سے"
+        },
+        {
+            "start": 602.26,
+            "end": 603.26,
+            "text": " جب آپ"
+        },
+        {
+            "start": 603.26,
+            "end": 605.26,
+            "text": " ایکچو لیتابیس کے"
+        },
+        {
+            "start": 605.26,
+            "end": 606.26,
+            "text": " اندر"
+        },
+        {
+            "start": 606.26,
+            "end": 607.26,
+            "text": " DP کے سیت دسک میں"
+        },
+        {
+            "start": 607.26,
+            "end": 608.26,
+            "text": " storage"
+        },
+        {
+            "start": 608.26,
+            "end": 609.26,
+            "text": " رہا ہون"
+        },
+        {
+            "start": 609.26,
+            "end": 610.26,
+            "text": " DP کے سیت دسک میں"
+        },
+        {
+            "start": 610.26,
+            "end": 611.26,
+            "text": " store کر کر رکھا ہون چی جو گو"
+        },
+        {
+            "start": 611.26,
+            "end": 613.26,
+            "text": " تو ایکچو لیتے ہو"
+        },
+        {
+            "start": 613.26,
+            "end": 614.26,
+            "text": " دیتابیس کے اندر"
+        },
+        {
+            "start": 614.26,
+            "end": 615.26,
+            "text": " ایکچو ترنسب کر دیتے ہو"
+        },
+        {
+            "start": 615.26,
+            "end": 616.26,
+            "text": " تو اس کو میں"
+        },
+        {
+            "start": 616.26,
+            "end": 617.26,
+            "text": " write operation بود رہا ہون"
+        },
+        {
+            "start": 617.26,
+            "end": 619.26,
+            "text": " اس کو write operation بود رہا ہون"
+        },
+        {
+            "start": 619.26,
+            "end": 620.26,
+            "text": " but"
+        },
+        {
+            "start": 620.26,
+            "end": 621.26,
+            "text": " normal"
+        },
+        {
+            "start": 621.26,
+            "end": 622.26,
+            "text": " اجکل کے"
+        },
+        {
+            "start": 622.26,
+            "end": 623.26,
+            "text": " advanced databases"
+        },
+        {
+            "start": 623.26,
+            "end": 625.26,
+            "text": " دریکٹلی آپ کا"
+        },
+        {
+            "start": 625.26,
+            "end": 626.26,
+            "text": " DB کے"
+        },
+        {
+            "start": 626.26,
+            "end": 627.26,
+            "text": " physical"
+        },
+        {
+            "start": 627.26,
+            "end": 628.26,
+            "text": " DB کے"
+        },
+        {
+            "start": 628.26,
+            "end": 629.26,
+            "text": " inger"
+        },
+        {
+            "start": 629.26,
+            "end": 631.26,
+            "text": " direct date"
+        },
+        {
+            "start": 631.26,
+            "end": 632.26,
+            "text": " write"
+        },
+        {
+            "start": 632.26,
+            "end": 633.26,
+            "text": " write operation"
+        },
+        {
+            "start": 633.26,
+            "end": 635.26,
+            "text": " بود رہا ہون"
+        },
+        {
+            "start": 635.26,
+            "end": 636.26,
+            "text": " buffer"
+        },
+        {
+            "start": 636.26,
+            "end": 637.26,
+            "text": " بود رہا ہون"
+        },
+        {
+            "start": 637.26,
+            "end": 638.26,
+            "text": " buffer"
+        },
+        {
+            "start": 638.26,
+            "end": 639.26,
+            "text": " بود رہا ہون"
+        },
+        {
+            "start": 639.26,
+            "end": 640.26,
+            "text": " temporary store"
+        },
+        {
+            "start": 640.26,
+            "end": 641.26,
+            "text": " دیتکم میں"
+        },
+        {
+            "start": 641.26,
+            "end": 642.26,
+            "text": " store"
+        },
+        {
+            "start": 642.26,
+            "end": 643.26,
+            "text": " commit operation"
+        },
+        {
+            "start": 643.26,
+            "end": 644.26,
+            "text": " commit"
+        },
+        {
+            "start": 644.26,
+            "end": 645.26,
+            "text": " commit operation"
+        },
+        {
+            "start": 645.26,
+            "end": 646.26,
+            "text": " بود رہا ہون"
+        },
+        {
+            "start": 646.26,
+            "end": 648.26,
+            "text": " commit"
+        },
+        {
+            "start": 648.26,
+            "end": 649.26,
+            "text": " commit"
+        },
+        {
+            "start": 649.26,
+            "end": 651.26,
+            "text": " commit operation"
+        },
+        {
+            "start": 651.26,
+            "end": 652.26,
+            "text": " جو بھی آپ"
+        },
+        {
+            "start": 652.26,
+            "end": 653.26,
+            "text": " سارے چینجس کر رہا ہون"
+        },
+        {
+            "start": 653.26,
+            "end": 654.26,
+            "text": " ہے یہ ساپنے"
+        },
+        {
+            "start": 654.26,
+            "end": 655.26,
+            "text": " 1000"
+        },
+        {
+            "start": 655.26,
+            "end": 656.26,
+            "text": " basic 15"
+        },
+        {
+            "start": 656.26,
+            "end": 657.26,
+            "text": " minus کر کے 950 buffer"
+        },
+        {
+            "start": 657.26,
+            "end": 658.26,
+            "text": " ملک دیا"
+        },
+        {
+            "start": 658.26,
+            "end": 659.26,
+            "text": " یہ سب آپ کا کر رہا ہون"
+        },
+        {
+            "start": 659.26,
+            "end": 660.26,
+            "text": " main memory"
+        },
+        {
+            "start": 660.26,
+            "end": 663.26,
+            "text": " جو یہ سا"
+        },
+        {
+            "start": 663.26,
+            "end": 664.26,
+            "text": " main memory کر رہا ہون"
+        },
+        {
+            "start": 664.26,
+            "end": 665.26,
+            "text": " فیر آپ commit operation"
+        },
+        {
+            "start": 665.26,
+            "end": 666.26,
+            "text": " کر دیتے ہو"
+        },
+        {
+            "start": 666.26,
+            "end": 667.26,
+            "text": " اس کو میں command"
+        },
+        {
+            "start": 667.26,
+            "end": 668.26,
+            "text": " بود رہا ہون"
+        },
+        {
+            "start": 668.26,
+            "end": 669.26,
+            "text": " آپ جا کہ google"
+        },
+        {
+            "start": 669.26,
+            "end": 670.26,
+            "text": " کر رہا ہون"
+        },
+        {
+            "start": 670.26,
+            "end": 671.26,
+            "text": " کنگونس کی command"
+        },
+        {
+            "start": 671.26,
+            "end": 672.26,
+            "text": " بود رہا ہون"
+        },
+        {
+            "start": 672.26,
+            "end": 673.26,
+            "text": " and transaction"
+        },
+        {
+            "start": 673.26,
+            "end": 675.26,
+            "text": " یہ سب بود رہا ہون"
+        },
+        {
+            "start": 675.26,
+            "end": 676.26,
+            "text": " یہ سب بود رہا ہون"
+        },
+        {
+            "start": 676.26,
+            "end": 677.26,
+            "text": " commit"
+        },
+        {
+            "start": 677.26,
+            "end": 678.26,
+            "text": " commit"
+        },
+        {
+            "start": 678.26,
+            "end": 681.26,
+            "text": " کے 950 buffer"
+        },
+        {
+            "start": 681.26,
+            "end": 683.26,
+            "text": " ملکہ"
+        },
+        {
+            "start": 683.26,
+            "end": 684.26,
+            "text": " آپ ایک چلی جا کہ"
+        },
+        {
+            "start": 684.26,
+            "end": 686.26,
+            "text": " تب استور کر دیا"
+        },
+        {
+            "start": 686.26,
+            "end": 687.26,
+            "text": " لیل دیتے ہو"
+        },
+        {
+            "start": 687.26,
+            "end": 688.26,
+            "text": " ملکہ"
+        },
+        {
+            "start": 688.26,
+            "end": 690.26,
+            "text": " کنگونس کی"
+        },
+        {
+            "start": 690.26,
+            "end": 692.26,
+            "text": " ایک چلی دیتے ہو"
+        },
+        {
+            "start": 692.26,
+            "end": 693.26,
+            "text": " بود رہا ہون"
+        },
+        {
+            "start": 693.26,
+            "end": 694.26,
+            "text": " ملکہ"
+        },
+        {
+            "start": 694.26,
+            "end": 696.26,
+            "text": " یہ سب بود رہا ہون"
+        },
+        {
+            "start": 696.26,
+            "end": 697.26,
+            "text": " ملکہ"
+        },
+        {
+            "start": 697.26,
+            "end": 698.26,
+            "text": " بود رہا ہون"
+        },
+        {
+            "start": 698.26,
+            "end": 700.26,
+            "text": " ملکہ"
+        },
+        {
+            "start": 700.26,
+            "end": 701.26,
+            "text": " بود رہا ہون"
+        },
+        {
+            "start": 701.26,
+            "end": 702.26,
+            "text": " ملکہ"
+        },
+        {
+            "start": 702.26,
+            "end": 704.26,
+            "text": " یہ سب بود"
+        },
+        {
+            "start": 704.26,
+            "end": 705.26,
+            "text": " رہا ہون"
+        },
+        {
+            "start": 705.26,
+            "end": 706.26,
+            "text": " ملکہ"
+        },
+        {
+            "start": 706.26,
+            "end": 707.26,
+            "text": " ہوتے کیا ہے"
+        },
+        {
+            "start": 707.26,
+            "end": 708.26,
+            "text": " تو سب سے پہلے"
+        },
+        {
+            "start": 708.26,
+            "end": 709.26,
+            "text": " کنسی چنسی کنسٹین"
+        },
+        {
+            "start": 709.26,
+            "end": 710.26,
+            "text": " میرا ہاتھ ہے"
+        },
+        {
+            "start": 710.26,
+            "end": 711.26,
+            "text": " اٹومیستی"
+        },
+        {
+            "start": 711.26,
+            "end": 712.26,
+            "text": " اٹومیستی"
+        },
+        {
+            "start": 712.26,
+            "end": 713.26,
+            "text": " آپ کو"
+        },
+        {
+            "start": 713.26,
+            "end": 714.26,
+            "text": " گام سے ہی"
+        },
+        {
+            "start": 714.26,
+            "end": 715.26,
+            "text": " ساما جا گیا ہو"
+        },
+        {
+            "start": 715.26,
+            "end": 716.26,
+            "text": " اٹومیستی ہے کیا"
+        },
+        {
+            "start": 716.26,
+            "end": 717.26,
+            "text": " اٹومیستی"
+        },
+        {
+            "start": 717.26,
+            "end": 718.26,
+            "text": " کیا ہے"
+        },
+        {
+            "start": 718.26,
+            "end": 719.26,
+            "text": " ایدر"
+        },
+        {
+            "start": 719.26,
+            "end": 720.26,
+            "text": " all operation of the transaction"
+        },
+        {
+            "start": 720.26,
+            "end": 721.26,
+            "text": " was reflective properly in the dv"
+        },
+        {
+            "start": 721.26,
+            "end": 722.26,
+            "text": " or none"
+        },
+        {
+            "start": 722.26,
+            "end": 723.26,
+            "text": " i.e."
+        },
+        {
+            "start": 723.26,
+            "end": 724.26,
+            "text": " کہ we have talked about"
+        },
+        {
+            "start": 724.26,
+            "end": 725.26,
+            "text": " all 6 steps"
+        },
+        {
+            "start": 725.26,
+            "end": 726.26,
+            "text": " complete"
+        },
+        {
+            "start": 726.26,
+            "end": 727.26,
+            "text": " تو بھی جا کہ dv"
+        },
+        {
+            "start": 727.26,
+            "end": 728.26,
+            "text": " ke enda reflect"
+        },
+        {
+            "start": 728.26,
+            "end": 729.26,
+            "text": " og reflect"
+        },
+        {
+            "start": 729.26,
+            "end": 730.26,
+            "text": " og reflect"
+        },
+        {
+            "start": 730.26,
+            "end": 731.26,
+            "text": " ki ki"
+        },
+        {
+            "start": 731.26,
+            "end": 732.26,
+            "text": " تو any transaction"
+        },
+        {
+            "start": 732.26,
+            "end": 733.26,
+            "text": " Saxofo"
+        },
+        {
+            "start": 733.26,
+            "end": 734.26,
+            "text": " if i am"
+        },
+        {
+            "start": 734.26,
+            "end": 735.26,
+            "text": " a problem"
+        },
+        {
+            "start": 735.26,
+            "end": 736.26,
+            "text": " aati hai"
+        },
+        {
+            "start": 736.26,
+            "end": 737.26,
+            "text": " تو any transaction"
+        },
+        {
+            "start": 737.26,
+            "end": 738.26,
+            "text": " will be"
+        },
+        {
+            "start": 738.26,
+            "end": 739.26,
+            "text": " or a transaction"
+        },
+        {
+            "start": 739.26,
+            "end": 740.26,
+            "text": " or a digital"
+        },
+        {
+            "start": 740.26,
+            "end": 741.26,
+            "text": " 0 or 1"
+        },
+        {
+            "start": 741.26,
+            "end": 742.26,
+            "text": " paaji"
+        },
+        {
+            "start": 742.26,
+            "end": 743.26,
+            "text": " nai"
+        },
+        {
+            "start": 743.26,
+            "end": 744.26,
+            "text": " paaji nai"
+        },
+        {
+            "start": 744.26,
+            "end": 745.26,
+            "text": " nai"
+        },
+        {
+            "start": 745.26,
+            "end": 746.26,
+            "text": " nai"
+        },
+        {
+            "start": 746.26,
+            "end": 747.26,
+            "text": " nai"
+        },
+        {
+            "start": 747.26,
+            "end": 748.26,
+            "text": " nai"
+        },
+        {
+            "start": 748.26,
+            "end": 749.26,
+            "text": " nai"
+        },
+        {
+            "start": 749.26,
+            "end": 750.26,
+            "text": " nai"
+        },
+        {
+            "start": 750.26,
+            "end": 751.26,
+            "text": " nai"
+        },
+        {
+            "start": 751.26,
+            "end": 752.26,
+            "text": " nai"
+        },
+        {
+            "start": 752.26,
+            "end": 753.26,
+            "text": " nai"
+        },
+        {
+            "start": 753.26,
+            "end": 754.26,
+            "text": " nai"
+        },
+        {
+            "start": 754.26,
+            "end": 755.26,
+            "text": " nai"
+        },
+        {
+            "start": 755.26,
+            "end": 756.26,
+            "text": " nai"
+        },
+        {
+            "start": 756.26,
+            "end": 757.26,
+            "text": " nai"
+        },
+        {
+            "start": 757.26,
+            "end": 758.26,
+            "text": " nai"
+        },
+        {
+            "start": 758.26,
+            "end": 759.26,
+            "text": " nai"
+        },
+        {
+            "start": 759.26,
+            "end": 760.26,
+            "text": " nai"
+        },
+        {
+            "start": 760.26,
+            "end": 761.26,
+            "text": " nai"
+        },
+        {
+            "start": 761.26,
+            "end": 762.26,
+            "text": " nai"
+        },
+        {
+            "start": 762.26,
+            "end": 763.26,
+            "text": " nai"
+        },
+        {
+            "start": 793.26,
+            "end": 794.26,
+            "text": " nai"
+        },
+        {
+            "start": 794.26,
+            "end": 795.26,
+            "text": " nai"
+        },
+        {
+            "start": 795.26,
+            "end": 796.26,
+            "text": " nai"
+        },
+        {
+            "start": 796.26,
+            "end": 797.26,
+            "text": " nai"
+        },
+        {
+            "start": 797.26,
+            "end": 798.26,
+            "text": " nai"
+        },
+        {
+            "start": 798.26,
+            "end": 799.26,
+            "text": " nai"
+        },
+        {
+            "start": 799.26,
+            "end": 800.26,
+            "text": " nai"
+        },
+        {
+            "start": 800.26,
+            "end": 801.26,
+            "text": " nai"
+        },
+        {
+            "start": 801.26,
+            "end": 802.26,
+            "text": " nai"
+        },
+        {
+            "start": 802.26,
+            "end": 803.26,
+            "text": " nai"
+        },
+        {
+            "start": 803.26,
+            "end": 804.26,
+            "text": " nai"
+        },
+        {
+            "start": 804.26,
+            "end": 805.26,
+            "text": " nai"
+        },
+        {
+            "start": 805.26,
+            "end": 806.26,
+            "text": " nai"
+        },
+        {
+            "start": 806.26,
+            "end": 807.26,
+            "text": " nai"
+        },
+        {
+            "start": 807.26,
+            "end": 808.26,
+            "text": " nai"
+        },
+        {
+            "start": 808.26,
+            "end": 809.26,
+            "text": " nai"
+        },
+        {
+            "start": 809.26,
+            "end": 810.26,
+            "text": " nai"
+        },
+        {
+            "start": 810.26,
+            "end": 811.26,
+            "text": " nai"
+        },
+        {
+            "start": 811.26,
+            "end": 812.26,
+            "text": " nai"
+        },
+        {
+            "start": 812.26,
+            "end": 813.26,
+            "text": " nai"
+        },
+        {
+            "start": 813.26,
+            "end": 814.26,
+            "text": " nai"
+        },
+        {
+            "start": 814.26,
+            "end": 815.22,
+            "text": " nai"
+        },
+        {
+            "start": 815.22,
+            "end": 816.26,
+            "text": " nai"
+        },
+        {
+            "start": 816.26,
+            "end": 818.26,
+            "text": " nai"
+        },
+        {
+            "start": 818.26,
+            "end": 819.26,
+            "text": " nai"
+        },
+        {
+            "start": 819.26,
+            "end": 820.26,
+            "text": " nai"
+        },
+        {
+            "start": 820.26,
+            "end": 821.46,
+            "text": " nai"
+        },
+        {
+            "start": 821.46,
+            "end": 822.26,
+            "text": " nai"
+        },
+        {
+            "start": 852.26,
+            "end": 856.26,
+            "text": " 950-950-50 Rs. less"
+        },
+        {
+            "start": 856.26,
+            "end": 858.26,
+            "text": " total is not good"
+        },
+        {
+            "start": 858.26,
+            "end": 860.26,
+            "text": " 60-50 Rs."
+        },
+        {
+            "start": 860.26,
+            "end": 862.26,
+            "text": " guy up"
+        },
+        {
+            "start": 862.26,
+            "end": 864.26,
+            "text": " so as i understand"
+        },
+        {
+            "start": 864.26,
+            "end": 866.26,
+            "text": " your system destroyed 50 Rs"
+        },
+        {
+            "start": 866.26,
+            "end": 868.26,
+            "text": " so it is very important"
+        },
+        {
+            "start": 868.26,
+            "end": 870.26,
+            "text": " so what will happen"
+        },
+        {
+            "start": 870.26,
+            "end": 872.26,
+            "text": " in consistency"
+        },
+        {
+            "start": 872.26,
+            "end": 874.26,
+            "text": " state"
+        },
+        {
+            "start": 874.26,
+            "end": 876.26,
+            "text": " in consistency state"
+        },
+        {
+            "start": 876.26,
+            "end": 878.26,
+            "text": " so when you implement"
+        },
+        {
+            "start": 878.26,
+            "end": 880.26,
+            "text": " db, you implement db"
+        },
+        {
+            "start": 880.26,
+            "end": 882.26,
+            "text": " so what will happen"
+        },
+        {
+            "start": 882.26,
+            "end": 884.26,
+            "text": " in consistency"
+        },
+        {
+            "start": 884.26,
+            "end": 886.26,
+            "text": " transaction"
+        },
+        {
+            "start": 886.26,
+            "end": 888.26,
+            "text": " success will be successful"
+        },
+        {
+            "start": 888.26,
+            "end": 892.26,
+            "text": " or"
+        },
+        {
+            "start": 892.26,
+            "end": 894.26,
+            "text": " fail"
+        },
+        {
+            "start": 894.26,
+            "end": 896.26,
+            "text": " in old state"
+        },
+        {
+            "start": 896.26,
+            "end": 898.26,
+            "text": " recover"
+        },
+        {
+            "start": 898.26,
+            "end": 900.26,
+            "text": " recovery"
+        },
+        {
+            "start": 900.26,
+            "end": 902.26,
+            "text": " what is the meaning"
+        },
+        {
+            "start": 902.26,
+            "end": 904.26,
+            "text": " 950-950"
+        },
+        {
+            "start": 904.26,
+            "end": 906.26,
+            "text": " when you implement 2,000 rupees"
+        },
+        {
+            "start": 906.26,
+            "end": 908.26,
+            "text": " 50 rupees"
+        },
+        {
+            "start": 908.26,
+            "end": 910.26,
+            "text": " you fail"
+        },
+        {
+            "start": 910.26,
+            "end": 912.26,
+            "text": " now you need to"
+        },
+        {
+            "start": 912.26,
+            "end": 914.26,
+            "text": " system in db"
+        },
+        {
+            "start": 914.26,
+            "end": 916.26,
+            "text": " i will restore"
+        },
+        {
+            "start": 916.26,
+            "end": 918.26,
+            "text": " original state"
+        },
+        {
+            "start": 918.26,
+            "end": 920.26,
+            "text": " because in transaction success"
+        },
+        {
+            "start": 920.26,
+            "end": 922.26,
+            "text": " i will say"
+        },
+        {
+            "start": 922.26,
+            "end": 924.26,
+            "text": " this point is not good"
+        },
+        {
+            "start": 924.26,
+            "end": 926.26,
+            "text": " i will have to do roll back"
+        },
+        {
+            "start": 926.26,
+            "end": 928.26,
+            "text": " in old state"
+        },
+        {
+            "start": 928.26,
+            "end": 930.26,
+            "text": " db"
+        },
+        {
+            "start": 930.26,
+            "end": 932.26,
+            "text": " maintain"
+        },
+        {
+            "start": 932.26,
+            "end": 934.26,
+            "text": " old state"
+        },
+        {
+            "start": 934.26,
+            "end": 936.26,
+            "text": " and your intermediate state"
+        },
+        {
+            "start": 936.26,
+            "end": 938.26,
+            "text": " and your intermediate state"
+        },
+        {
+            "start": 938.26,
+            "end": 940.26,
+            "text": " what is the meaning"
+        },
+        {
+            "start": 940.26,
+            "end": 942.26,
+            "text": " of this"
+        },
+        {
+            "start": 942.26,
+            "end": 944.26,
+            "text": " if your transaction"
+        },
+        {
+            "start": 944.26,
+            "end": 946.26,
+            "text": " is not successful"
+        },
+        {
+            "start": 946.26,
+            "end": 948.26,
+            "text": " then what will happen"
+        },
+        {
+            "start": 948.26,
+            "end": 950.26,
+            "text": " if you do roll back"
+        },
+        {
+            "start": 950.26,
+            "end": 952.26,
+            "text": " in old state"
+        },
+        {
+            "start": 952.26,
+            "end": 954.26,
+            "text": " and we know"
+        },
+        {
+            "start": 954.26,
+            "end": 956.26,
+            "text": " what is the old state"
+        },
+        {
+            "start": 956.26,
+            "end": 958.26,
+            "text": " and what is the old state"
+        },
+        {
+            "start": 958.26,
+            "end": 960.26,
+            "text": " in this time"
+        },
+        {
+            "start": 960.26,
+            "end": 962.26,
+            "text": " in system, 3000 rupees"
+        },
+        {
+            "start": 962.26,
+            "end": 964.26,
+            "text": " you have to"
+        },
+        {
+            "start": 964.26,
+            "end": 966.26,
+            "text": " account in 1,000"
+        },
+        {
+            "start": 966.26,
+            "end": 968.26,
+            "text": " this is what we have understood"
+        },
+        {
+            "start": 968.26,
+            "end": 970.26,
+            "text": " how important"
+        },
+        {
+            "start": 970.26,
+            "end": 972.26,
+            "text": " and how we manage"
+        },
+        {
+            "start": 972.26,
+            "end": 974.26,
+            "text": " db has a transaction"
+        },
+        {
+            "start": 974.26,
+            "end": 976.26,
+            "text": " and component is done"
+        },
+        {
+            "start": 976.26,
+            "end": 978.26,
+            "text": " in this, the old state"
+        },
+        {
+            "start": 978.26,
+            "end": 980.26,
+            "text": " maintain"
+        },
+        {
+            "start": 980.26,
+            "end": 982.26,
+            "text": " old state"
+        },
+        {
+            "start": 982.26,
+            "end": 984.26,
+            "text": " new state"
+        },
+        {
+            "start": 984.26,
+            "end": 986.26,
+            "text": " temporary"
+        },
+        {
+            "start": 986.26,
+            "end": 988.26,
+            "text": " failure"
+        },
+        {
+            "start": 988.26,
+            "end": 990.26,
+            "text": " is coming"
+        },
+        {
+            "start": 990.26,
+            "end": 992.26,
+            "text": " not in committ state"
+        },
+        {
+            "start": 992.26,
+            "end": 994.26,
+            "text": " it is not completed"
+        },
+        {
+            "start": 994.26,
+            "end": 996.26,
+            "text": " so"
+        },
+        {
+            "start": 996.26,
+            "end": 998.26,
+            "text": " i will say"
+        },
+        {
+            "start": 998.26,
+            "end": 1000.26,
+            "text": " system will roll back"
+        },
+        {
+            "start": 1000.26,
+            "end": 1002.26,
+            "text": " and you will come back"
+        },
+        {
+            "start": 1002.26,
+            "end": 1004.26,
+            "text": " in old state"
+        },
+        {
+            "start": 1004.26,
+            "end": 1006.26,
+            "text": " this is your atomicity"
+        },
+        {
+            "start": 1006.26,
+            "end": 1008.26,
+            "text": " i have understood"
+        },
+        {
+            "start": 1008.26,
+            "end": 1010.26,
+            "text": " your consistency"
+        },
+        {
+            "start": 1010.26,
+            "end": 1012.26,
+            "text": " your consistency"
+        },
+        {
+            "start": 1012.26,
+            "end": 1014.26,
+            "text": " is related to the lag bug"
+        },
+        {
+            "start": 1014.26,
+            "end": 1016.26,
+            "text": " consistency"
+        },
+        {
+            "start": 1016.26,
+            "end": 1018.26,
+            "text": " your integrity"
+        },
+        {
+            "start": 1018.26,
+            "end": 1020.26,
+            "text": " you will come back"
+        },
+        {
+            "start": 1020.26,
+            "end": 1022.26,
+            "text": " in this system"
+        },
+        {
+            "start": 1022.26,
+            "end": 1024.26,
+            "text": " how many rupees"
+        },
+        {
+            "start": 1024.26,
+            "end": 1026.26,
+            "text": " before the transaction"
+        },
+        {
+            "start": 1026.26,
+            "end": 1028.26,
+            "text": " was done"
+        },
+        {
+            "start": 1028.26,
+            "end": 1030.26,
+            "text": " so before the transaction"
+        },
+        {
+            "start": 1030.26,
+            "end": 1032.26,
+            "text": " you should come back"
+        },
+        {
+            "start": 1032.26,
+            "end": 1034.26,
+            "text": " in this system"
+        },
+        {
+            "start": 1034.26,
+            "end": 1036.26,
+            "text": " it should come back"
+        },
+        {
+            "start": 1036.26,
+            "end": 1038.26,
+            "text": " in this system"
+        },
+        {
+            "start": 1038.26,
+            "end": 1040.26,
+            "text": " it should come back"
+        },
+        {
+            "start": 1040.26,
+            "end": 1042.26,
+            "text": " in this system"
+        },
+        {
+            "start": 1042.26,
+            "end": 1044.26,
+            "text": " the consistency"
+        },
+        {
+            "start": 1044.26,
+            "end": 1046.26,
+            "text": " of the transaction"
+        },
+        {
+            "start": 1046.26,
+            "end": 1048.26,
+            "text": " is related to the atomicity"
+        },
+        {
+            "start": 1048.26,
+            "end": 1050.26,
+            "text": " you have to come back"
+        },
+        {
+            "start": 1050.26,
+            "end": 1052.26,
+            "text": " in this system"
+        },
+        {
+            "start": 1052.26,
+            "end": 1054.26,
+            "text": " it should come back"
+        },
+        {
+            "start": 1054.26,
+            "end": 1056.26,
+            "text": " in this system"
+        },
+        {
+            "start": 1056.26,
+            "end": 1058.26,
+            "text": " it should come back"
+        },
+        {
+            "start": 1058.26,
+            "end": 1060.26,
+            "text": " in this system"
+        },
+        {
+            "start": 1060.26,
+            "end": 1064.26,
+            "text": " if my entire bank system"
+        },
+        {
+            "start": 1064.26,
+            "end": 1066.26,
+            "text": " is 1000 rupees"
+        },
+        {
+            "start": 1066.26,
+            "end": 1068.26,
+            "text": " because the bank"
+        },
+        {
+            "start": 1068.26,
+            "end": 1070.26,
+            "text": " could not be created"
+        },
+        {
+            "start": 1070.26,
+            "end": 1072.26,
+            "text": " by the transaction"
+        },
+        {
+            "start": 1072.26,
+            "end": 1074.26,
+            "text": " in consistency"
+        },
+        {
+            "start": 1074.26,
+            "end": 1076.02,
+            "text": " we will understand"
+        },
+        {
+            "start": 1076.02,
+            "end": 1078.02,
+            "text": " isolation"
+        },
+        {
+            "start": 1078.02,
+            "end": 1080.02,
+            "text": " isolation"
+        },
+        {
+            "start": 1080.02,
+            "end": 1082.02,
+            "text": " now in your banking system"
+        },
+        {
+            "start": 1084.02,
+            "end": 1086.02,
+            "text": " there will be no transaction"
+        },
+        {
+            "start": 1086.02,
+            "end": 1088.02,
+            "text": " by t1a"
+        },
+        {
+            "start": 1088.02,
+            "end": 1090.02,
+            "text": " t2"
+        },
+        {
+            "start": 1090.02,
+            "end": 1092.02,
+            "text": " t3a"
+        },
+        {
+            "start": 1092.02,
+            "end": 1094.02,
+            "text": " t4a"
+        },
+        {
+            "start": 1094.02,
+            "end": 1096.02,
+            "text": " now you should think"
+        },
+        {
+            "start": 1096.02,
+            "end": 1098.02,
+            "text": " that you have a lot of transactions"
+        },
+        {
+            "start": 1098.02,
+            "end": 1100.02,
+            "text": " in this case"
+        },
+        {
+            "start": 1100.02,
+            "end": 1102.02,
+            "text": " you are also"
+        },
+        {
+            "start": 1102.02,
+            "end": 1104.02,
+            "text": " accessing your bank"
+        },
+        {
+            "start": 1104.02,
+            "end": 1106.02,
+            "text": " you are also accessing your bank"
+        },
+        {
+            "start": 1106.02,
+            "end": 1108.02,
+            "text": " and you are also accessing your bank"
+        },
+        {
+            "start": 1108.02,
+            "end": 1110.02,
+            "text": " and you are also accessing your bank"
+        },
+        {
+            "start": 1110.02,
+            "end": 1112.02,
+            "text": " and you have initiated"
+        },
+        {
+            "start": 1112.02,
+            "end": 1114.02,
+            "text": " your transaction"
+        },
+        {
+            "start": 1114.02,
+            "end": 1116.02,
+            "text": " in this case"
+        },
+        {
+            "start": 1116.02,
+            "end": 1118.02,
+            "text": " you have started"
+        },
+        {
+            "start": 1118.02,
+            "end": 1120.02,
+            "text": " your transaction"
+        },
+        {
+            "start": 1120.02,
+            "end": 1122.02,
+            "text": " where you started"
+        },
+        {
+            "start": 1122.02,
+            "end": 1124.02,
+            "text": " you will start"
+        },
+        {
+            "start": 1124.02,
+            "end": 1126.02,
+            "text": " your system"
+        },
+        {
+            "start": 1126.02,
+            "end": 1128.02,
+            "text": " will be in the database"
+        },
+        {
+            "start": 1128.02,
+            "end": 1130.02,
+            "text": " you will get the exact amount"
+        },
+        {
+            "start": 1130.02,
+            "end": 1132.02,
+            "text": " and the situation"
+        },
+        {
+            "start": 1132.02,
+            "end": 1134.02,
+            "text": " no data"
+        },
+        {
+            "start": 1134.02,
+            "end": 1136.02,
+            "text": " consistency"
+        },
+        {
+            "start": 1136.02,
+            "end": 1138.02,
+            "text": " you can do this"
+        },
+        {
+            "start": 1138.02,
+            "end": 1140.02,
+            "text": " for example"
+        },
+        {
+            "start": 1140.02,
+            "end": 1142.02,
+            "text": " you are discussing"
+        },
+        {
+            "start": 1142.02,
+            "end": 1144.02,
+            "text": " on google"
+        },
+        {
+            "start": 1144.02,
+            "end": 1146.02,
+            "text": " you are discussing"
+        },
+        {
+            "start": 1146.02,
+            "end": 1148.02,
+            "text": " netbank"
+        },
+        {
+            "start": 1150.02,
+            "end": 1152.02,
+            "text": " very good"
+        },
+        {
+            "start": 1152.02,
+            "end": 1154.02,
+            "text": " now"
+        },
+        {
+            "start": 1154.02,
+            "end": 1156.02,
+            "text": " you have started"
+        },
+        {
+            "start": 1156.02,
+            "end": 1158.02,
+            "text": " your redeoperation"
+        },
+        {
+            "start": 1158.02,
+            "end": 1160.02,
+            "text": " you have done"
+        },
+        {
+            "start": 1160.02,
+            "end": 1162.02,
+            "text": " your redeoperation"
+        },
+        {
+            "start": 1162.02,
+            "end": 1164.02,
+            "text": " after that"
+        },
+        {
+            "start": 1164.02,
+            "end": 1166.02,
+            "text": " you are doing"
+        },
+        {
+            "start": 1166.02,
+            "end": 1168.02,
+            "text": " your redeoperation"
+        },
+        {
+            "start": 1168.02,
+            "end": 1170.02,
+            "text": " from a"
+        },
+        {
+            "start": 1170.02,
+            "end": 1172.02,
+            "text": " to 50"
+        },
+        {
+            "start": 1172.02,
+            "end": 1174.02,
+            "text": " what is your value?"
+        },
+        {
+            "start": 1174.02,
+            "end": 1176.02,
+            "text": " when you have done your redeoperation"
+        },
+        {
+            "start": 1176.02,
+            "end": 1178.02,
+            "text": " and"
+        },
+        {
+            "start": 1178.02,
+            "end": 1180.02,
+            "text": " you have also"
+        },
+        {
+            "start": 1180.02,
+            "end": 1182.02,
+            "text": " done your redeoperation"
+        },
+        {
+            "start": 1182.02,
+            "end": 1184.02,
+            "text": " and you have done your redeoperation"
+        },
+        {
+            "start": 1184.02,
+            "end": 1186.02,
+            "text": " and you have done your redeoperation"
+        },
+        {
+            "start": 1186.02,
+            "end": 1188.02,
+            "text": " but"
+        },
+        {
+            "start": 1188.02,
+            "end": 1189.8,
+            "text": " on another"
+        },
+        {
+            "start": 1189.8,
+            "end": 1191.02,
+            "text": " it is"
+        },
+        {
+            "start": 1191.02,
+            "end": 1192.82,
+            "text": " it is"
+        },
+        {
+            "start": 1192.82,
+            "end": 1210.32,
+            "text": " the tE-3."
+        },
+        {
+            "start": 1210.32,
+            "end": 1211.84,
+            "text": " say that there is 50"
+        },
+        {
+            "start": 1211.84,
+            "end": 1214.5,
+            "text": " to 5."
+        },
+        {
+            "start": 1214.5,
+            "end": 1215.3799999999999,
+            "text": " hasил"
+        },
+        {
+            "start": 1215.3799999999999,
+            "end": 1217.3799999999999,
+            "text": " it can be어도"
+        },
+        {
+            "start": 1217.38,
+            "end": 1219.38,
+            "text": " 950"
+        },
+        {
+            "start": 1219.38,
+            "end": 1221.38,
+            "text": " 950"
+        },
+        {
+            "start": 1221.38,
+            "end": 1223.38,
+            "text": " bq"
+        },
+        {
+            "start": 1223.38,
+            "end": 1225.38,
+            "text": " transfer"
+        },
+        {
+            "start": 1225.38,
+            "end": 1227.38,
+            "text": " t2"
+        },
+        {
+            "start": 1227.38,
+            "end": 1229.38,
+            "text": " bq"
+        },
+        {
+            "start": 1229.38,
+            "end": 1231.38,
+            "text": " transfer"
+        },
+        {
+            "start": 1231.38,
+            "end": 1233.38,
+            "text": " t2"
+        },
+        {
+            "start": 1233.38,
+            "end": 1235.38,
+            "text": " t2"
+        },
+        {
+            "start": 1235.38,
+            "end": 1237.38,
+            "text": " bq"
+        },
+        {
+            "start": 1237.38,
+            "end": 1239.38,
+            "text": " bq"
+        },
+        {
+            "start": 1239.38,
+            "end": 1241.38,
+            "text": " t2"
+        },
+        {
+            "start": 1241.38,
+            "end": 1243.38,
+            "text": " bq"
+        },
+        {
+            "start": 1243.38,
+            "end": 1245.38,
+            "text": " bq"
+        },
+        {
+            "start": 1245.38,
+            "end": 1247.38,
+            "text": " bq"
+        },
+        {
+            "start": 1247.38,
+            "end": 1249.38,
+            "text": " bq"
+        },
+        {
+            "start": 1249.38,
+            "end": 1251.38,
+            "text": " bq"
+        },
+        {
+            "start": 1251.38,
+            "end": 1253.38,
+            "text": " bq"
+        },
+        {
+            "start": 1253.38,
+            "end": 1255.38,
+            "text": " bq"
+        },
+        {
+            "start": 1255.38,
+            "end": 1257.38,
+            "text": " bq"
+        },
+        {
+            "start": 1257.38,
+            "end": 1259.38,
+            "text": " bq"
+        },
+        {
+            "start": 1259.38,
+            "end": 1261.38,
+            "text": " bq"
+        },
+        {
+            "start": 1261.38,
+            "end": 1263.38,
+            "text": " bq"
+        },
+        {
+            "start": 1263.38,
+            "end": 1265.38,
+            "text": " bq"
+        },
+        {
+            "start": 1265.38,
+            "end": 1267.38,
+            "text": " bq"
+        },
+        {
+            "start": 1267.38,
+            "end": 1269.38,
+            "text": " bq"
+        },
+        {
+            "start": 1269.38,
+            "end": 1271.38,
+            "text": " bq"
+        },
+        {
+            "start": 1271.38,
+            "end": 1273.38,
+            "text": " bq"
+        },
+        {
+            "start": 1273.38,
+            "end": 1274.6200000000001,
+            "text": " bq"
+        },
+        {
+            "start": 1394.62,
+            "end": 1395.6,
+            "text": " HEALTH"
+        },
+        {
+            "start": 1395.6,
+            "end": 1396.34,
+            "text": " GOWHAT"
+        },
+        {
+            "start": 1396.34,
+            "end": 1422.12,
+            "text": " SO"
+        },
+        {
+            "start": 1422.12,
+            "end": 1424.12,
+            "text": " 4th do-rability"
+        },
+        {
+            "start": 1424.12,
+            "end": 1427.12,
+            "text": " do-rability"
+        },
+        {
+            "start": 1427.12,
+            "end": 1428.12,
+            "text": " 1st do-rability"
+        },
+        {
+            "start": 1428.12,
+            "end": 1430.12,
+            "text": " after transaction complete"
+        },
+        {
+            "start": 1430.12,
+            "end": 1431.12,
+            "text": " when transaction complete"
+        },
+        {
+            "start": 1431.12,
+            "end": 1432.12,
+            "text": " successfully complete"
+        },
+        {
+            "start": 1432.12,
+            "end": 1433.12,
+            "text": " the changes"
+        },
+        {
+            "start": 1433.12,
+            "end": 1434.12,
+            "text": " has to be made in the"
+        },
+        {
+            "start": 1434.12,
+            "end": 1436.12,
+            "text": " database persistent"
+        },
+        {
+            "start": 1436.12,
+            "end": 1438.12,
+            "text": " changes that you are doing in"
+        },
+        {
+            "start": 1438.12,
+            "end": 1439.12,
+            "text": " the database"
+        },
+        {
+            "start": 1439.12,
+            "end": 1440.12,
+            "text": " will change"
+        },
+        {
+            "start": 1440.12,
+            "end": 1441.12,
+            "text": " change the process"
+        },
+        {
+            "start": 1441.12,
+            "end": 1442.12,
+            "text": " you have told the"
+        },
+        {
+            "start": 1442.12,
+            "end": 1443.12,
+            "text": " user has told the"
+        },
+        {
+            "start": 1443.12,
+            "end": 1445.12,
+            "text": " transaction complete"
+        },
+        {
+            "start": 1445.12,
+            "end": 1446.12,
+            "text": " but"
+        },
+        {
+            "start": 1446.12,
+            "end": 1448.12,
+            "text": " it has no money"
+        },
+        {
+            "start": 1448.12,
+            "end": 1449.12,
+            "text": " any failure"
+        },
+        {
+            "start": 1449.12,
+            "end": 1451.12,
+            "text": " and the"
+        },
+        {
+            "start": 1451.12,
+            "end": 1453.12,
+            "text": " transaction has"
+        },
+        {
+            "start": 1453.12,
+            "end": 1455.12,
+            "text": " 2,000 balance"
+        },
+        {
+            "start": 1455.12,
+            "end": 1457.12,
+            "text": " and"
+        },
+        {
+            "start": 1457.12,
+            "end": 1458.12,
+            "text": " it has not been"
+        },
+        {
+            "start": 1458.12,
+            "end": 1460.12,
+            "text": " done in your system"
+        },
+        {
+            "start": 1460.12,
+            "end": 1461.12,
+            "text": " it has been said"
+        },
+        {
+            "start": 1461.12,
+            "end": 1462.12,
+            "text": " that due to"
+        },
+        {
+            "start": 1462.12,
+            "end": 1463.12,
+            "text": " some error"
+        },
+        {
+            "start": 1463.12,
+            "end": 1464.12,
+            "text": " at the end state"
+        },
+        {
+            "start": 1464.12,
+            "end": 1465.12,
+            "text": " the error"
+        },
+        {
+            "start": 1465.12,
+            "end": 1466.12,
+            "text": " system failed"
+        },
+        {
+            "start": 1466.12,
+            "end": 1467.12,
+            "text": " and the database"
+        },
+        {
+            "start": 1467.12,
+            "end": 1468.12,
+            "text": " did not"
+        },
+        {
+            "start": 1468.12,
+            "end": 1469.12,
+            "text": " be persistent"
+        },
+        {
+            "start": 1469.12,
+            "end": 1470.12,
+            "text": " this durability issue"
+        },
+        {
+            "start": 1470.12,
+            "end": 1472.12,
+            "text": " should not be"
+        },
+        {
+            "start": 1472.12,
+            "end": 1473.12,
+            "text": " done"
+        },
+        {
+            "start": 1473.12,
+            "end": 1474.12,
+            "text": " basically"
+        },
+        {
+            "start": 1474.12,
+            "end": 1476.12,
+            "text": " I am saying"
+        },
+        {
+            "start": 1476.12,
+            "end": 1477.12,
+            "text": " that"
+        },
+        {
+            "start": 1477.12,
+            "end": 1479.12,
+            "text": " if a"
+        },
+        {
+            "start": 1479.12,
+            "end": 1480.12,
+            "text": " transaction"
+        },
+        {
+            "start": 1480.12,
+            "end": 1481.12,
+            "text": " has been successful"
+        },
+        {
+            "start": 1481.12,
+            "end": 1483.12,
+            "text": " it has been successful"
+        },
+        {
+            "start": 1483.12,
+            "end": 1484.12,
+            "text": " in other words"
+        },
+        {
+            "start": 1484.12,
+            "end": 1486.12,
+            "text": " all the six"
+        },
+        {
+            "start": 1486.12,
+            "end": 1487.12,
+            "text": " or any"
+        },
+        {
+            "start": 1487.12,
+            "end": 1488.12,
+            "text": " steps, the"
+        },
+        {
+            "start": 1488.12,
+            "end": 1489.12,
+            "text": " corresponding"
+        },
+        {
+            "start": 1489.12,
+            "end": 1490.12,
+            "text": " has been successful"
+        },
+        {
+            "start": 1490.12,
+            "end": 1491.12,
+            "text": " it has been completed"
+        },
+        {
+            "start": 1491.12,
+            "end": 1493.12,
+            "text": " now"
+        },
+        {
+            "start": 1493.12,
+            "end": 1494.12,
+            "text": " the changes"
+        },
+        {
+            "start": 1494.12,
+            "end": 1495.12,
+            "text": " that I have done in the"
+        },
+        {
+            "start": 1495.12,
+            "end": 1496.12,
+            "text": " DB"
+        },
+        {
+            "start": 1496.12,
+            "end": 1497.12,
+            "text": " update"
+        },
+        {
+            "start": 1497.12,
+            "end": 1498.12,
+            "text": " has been"
+        },
+        {
+            "start": 1498.12,
+            "end": 1499.12,
+            "text": " done in the past"
+        },
+        {
+            "start": 1499.12,
+            "end": 1500.12,
+            "text": " it has been"
+        },
+        {
+            "start": 1500.12,
+            "end": 1501.12,
+            "text": " done in the past"
+        },
+        {
+            "start": 1501.12,
+            "end": 1502.12,
+            "text": " it has been"
+        },
+        {
+            "start": 1502.12,
+            "end": 1503.12,
+            "text": " done in the past"
+        },
+        {
+            "start": 1503.12,
+            "end": 1504.12,
+            "text": " it has been"
+        },
+        {
+            "start": 1504.12,
+            "end": 1505.12,
+            "text": " done in the past"
+        },
+        {
+            "start": 1505.12,
+            "end": 1506.12,
+            "text": " it has been"
+        },
+        {
+            "start": 1506.12,
+            "end": 1507.12,
+            "text": " done in the past"
+        },
+        {
+            "start": 1507.12,
+            "end": 1509.12,
+            "text": " it has been"
+        },
+        {
+            "start": 1509.12,
+            "end": 1510.12,
+            "text": " done in the past"
+        },
+        {
+            "start": 1510.12,
+            "end": 1512.12,
+            "text": " even if"
+        },
+        {
+            "start": 1512.12,
+            "end": 1514.12,
+            "text": " there is a"
+        },
+        {
+            "start": 1514.12,
+            "end": 1516.12,
+            "text": " system failure"
+        },
+        {
+            "start": 1516.12,
+            "end": 1520.12,
+            "text": " the system failure"
+        },
+        {
+            "start": 1520.12,
+            "end": 1521.12,
+            "text": " after"
+        },
+        {
+            "start": 1521.12,
+            "end": 1522.12,
+            "text": " transaction"
+        },
+        {
+            "start": 1522.12,
+            "end": 1523.12,
+            "text": " after"
+        },
+        {
+            "start": 1523.12,
+            "end": 1524.12,
+            "text": " t"
+        },
+        {
+            "start": 1524.12,
+            "end": 1525.12,
+            "text": " complete"
+        },
+        {
+            "start": 1525.12,
+            "end": 1526.12,
+            "text": " execution"
+        },
+        {
+            "start": 1526.12,
+            "end": 1528.12,
+            "text": " I am"
+        },
+        {
+            "start": 1528.12,
+            "end": 1530.12,
+            "text": " saying"
+        },
+        {
+            "start": 1530.12,
+            "end": 1531.12,
+            "text": " that"
+        },
+        {
+            "start": 1531.12,
+            "end": 1532.12,
+            "text": " I have"
+        },
+        {
+            "start": 1532.12,
+            "end": 1533.12,
+            "text": " completed the six"
+        },
+        {
+            "start": 1533.12,
+            "end": 1535.12,
+            "text": " step"
+        },
+        {
+            "start": 1595.12,
+            "end": 1598.6,
+            "text": " دیربلٹنشور کرنے کی جننزاری ہوتی ہے"
+        },
+        {
+            "start": 1598.6,
+            "end": 1599.9799999999998,
+            "text": " وہ ریکبری"
+        },
+        {
+            "start": 1599.9799999999998,
+            "end": 1602.7199999999998,
+            "text": " میں نے جمینٹ کمپونٹ کی ہوتی ہے"
+        },
+        {
+            "start": 1602.7199999999998,
+            "end": 1604.2399999999998,
+            "text": " چکے"
+        },
+        {
+            "start": 1604.2399999999998,
+            "end": 1605.12,
+            "text": " اس کا ملگ"
+        },
+        {
+            "start": 1605.12,
+            "end": 1607.12,
+            "text": " جوپ کپریشان دار رید"
+        },
+        {
+            "start": 1607.12,
+            "end": 1608.58,
+            "text": " ایے پھر ایکوں میں کیا کر رہتا"
+        },
+        {
+            "start": 1608.58,
+            "end": 1609.9799999999998,
+            "text": " ایم اینسفکٹی"
+        },
+        {
+            "start": 1609.9799999999998,
+            "end": 1611.9199999999998,
+            "text": " پھر رائٹ ای کر رہتا"
+        },
+        {
+            "start": 1611.9199999999998,
+            "end": 1614.4199999999998,
+            "text": " چکے پھر رید"
+        },
+        {
+            "start": 1614.4199999999998,
+            "end": 1616.32,
+            "text": " بی کر رہتا"
+        },
+        {
+            "start": 1616.32,
+            "end": 1617.7199999999998,
+            "text": " بی کے اندر"
+        },
+        {
+            "start": 1617.7199999999998,
+            "end": 1619.78,
+            "text": " بی پلس فکٹی کر رہتا"
+        },
+        {
+            "start": 1619.78,
+            "end": 1621.4199999999998,
+            "text": " پھر رائٹ بی کر رہتا"
+        },
+        {
+            "start": 1621.4199999999998,
+            "end": 1622.8999999999999,
+            "text": " ایسا کچھ کر رہتا"
+        },
+        {
+            "start": 1623.0,
+            "end": 1625.2,
+            "text": " تو جب یہ چکے چیستان میں نے دن کر دیے تھے"
+        },
+        {
+            "start": 1625.2,
+            "end": 1627.52,
+            "text": " میں نے بول دیا تھے بی یہ چیستہ دن ہو گیا"
+        },
+        {
+            "start": 1627.52,
+            "end": 1628.76,
+            "text": " میں نے میین مریکے اندر"
+        },
+        {
+            "start": 1628.76,
+            "end": 1629.5600000000002,
+            "text": " میین مریکے اندر"
+        },
+        {
+            "start": 1629.5600000000002,
+            "end": 1630.76,
+            "text": " جو میں بول رہوں کی طرحیٹ"
+        },
+        {
+            "start": 1630.76,
+            "end": 1631.9,
+            "text": " دیٹمپریشٹوری جہے"
+        },
+        {
+            "start": 1631.9,
+            "end": 1633.2800000000002,
+            "text": " مابا میں نے ایکے کورسپونٹ کی"
+        },
+        {
+            "start": 1633.2800000000002,
+            "end": 1634.1000000000001,
+            "text": " ایکہ دیگ"
+        },
+        {
+            "start": 1634.1000000000001,
+            "end": 1634.3400000000001,
+            "text": " دیگ"
+        },
+        {
+            "start": 1634.3400000000001,
+            "end": 1635.5,
+            "text": " ابی کے کورسپونٹ کی"
+        },
+        {
+            "start": 1635.5,
+            "end": 1636.52,
+            "text": " ایر ٹیکہ دیگ"
+        },
+        {
+            "start": 1636.52,
+            "end": 1637.2800000000002,
+            "text": " دیگ"
+        },
+        {
+            "start": 1637.2800000000002,
+            "end": 1638.2800000000002,
+            "text": " دیگ"
+        },
+        {
+            "start": 1638.2800000000002,
+            "end": 1639.2800000000002,
+            "text": " اب"
+        },
+        {
+            "start": 1639.2800000000002,
+            "end": 1640.52,
+            "text": " یہ"
+        },
+        {
+            "start": 1640.52,
+            "end": 1641.2800000000002,
+            "text": " سپوص کر رہی کی"
+        },
+        {
+            "start": 1641.2800000000002,
+            "end": 1641.76,
+            "text": " دیگ"
+        },
+        {
+            "start": 1641.76,
+            "end": 1642.76,
+            "text": " رہتا"
+        },
+        {
+            "start": 1642.76,
+            "end": 1644.3600000000001,
+            "text": " یہ رہتا"
+        },
+        {
+            "start": 1644.3600000000001,
+            "end": 1645.2,
+            "text": " یہ رہتا"
+        },
+        {
+            "start": 1675.2,
+            "end": 1676.2,
+            "text": " یہ تو فلاش ہو جائیگی"
+        },
+        {
+            "start": 1676.2,
+            "end": 1677.2,
+            "text": " میں سی"
+        },
+        {
+            "start": 1677.2,
+            "end": 1679.2,
+            "text": " تو کچھنا کچھا سمکانیزم ہو"
+        },
+        {
+            "start": 1679.2,
+            "end": 1680.5,
+            "text": " کچھنا کو مکانے ہو سک بہتا"
+        },
+        {
+            "start": 1680.5,
+            "end": 1682.3400000000001,
+            "text": " کہ بہی جب یہ میں بیجوی چنجس کر رہوں"
+        },
+        {
+            "start": 1682.3400000000001,
+            "end": 1683.82,
+            "text": " تو ان کے لغس جنڈٹ کر دانوں"
+        },
+        {
+            "start": 1683.82,
+            "end": 1684.98,
+            "text": " کی کیا کیا اوپریشٹن ہو رہا"
+        },
+        {
+            "start": 1684.98,
+            "end": 1685.98,
+            "text": " اس کے لغس جنڈٹ کر رہوں"
+        },
+        {
+            "start": 1685.98,
+            "end": 1686.6000000000001,
+            "text": " کہ بہی"
+        },
+        {
+            "start": 1686.6000000000001,
+            "end": 1687.74,
+            "text": " 50 مینہز ہوا ہے"
+        },
+        {
+            "start": 1687.74,
+            "end": 1688.5800000000002,
+            "text": " فلس کے بعد"
+        },
+        {
+            "start": 1688.5800000000002,
+            "end": 1689.38,
+            "text": " رہیٹ ہوا ہے"
+        },
+        {
+            "start": 1689.38,
+            "end": 1690.22,
+            "text": " ایمے"
+        },
+        {
+            "start": 1690.22,
+            "end": 1690.9,
+            "text": " فلس کے بعد"
+        },
+        {
+            "start": 1690.9,
+            "end": 1691.98,
+            "text": " بول دوں بھریڈ ہوا تھا"
+        },
+        {
+            "start": 1691.98,
+            "end": 1693.5800000000002,
+            "text": " ایسا کو لغس جنڈٹ کر رہوں"
+        },
+        {
+            "start": 1693.84,
+            "end": 1694.84,
+            "text": " اللغس جنڈٹ کر رہی"
+        },
+        {
+            "start": 1694.84,
+            "end": 1695.84,
+            "text": " کہیں بے رکھیں"
+        },
+        {
+            "start": 1695.84,
+            "end": 1697.06,
+            "text": " سیستم پرند کر رہوں"
+        },
+        {
+            "start": 1697.06,
+            "end": 1697.96,
+            "text": " ایسا کوچھ کر رہوں"
+        },
+        {
+            "start": 1697.96,
+            "end": 1699.54,
+            "text": " یا فرم ایسا کوچھ کر سکتا ہوں"
+        },
+        {
+            "start": 1699.54,
+            "end": 1700.1799999999998,
+            "text": " کہ"
+        },
+        {
+            "start": 1700.1799999999998,
+            "end": 1701.06,
+            "text": " انتر مدیدلی"
+        },
+        {
+            "start": 1701.06,
+            "end": 1702.06,
+            "text": " дисپر ایت کر رہوں"
+        },
+        {
+            "start": 1702.06,
+            "end": 1703.48,
+            "text": " یا نکی میں"
+        },
+        {
+            "start": 1703.48,
+            "end": 1704.78,
+            "text": " یہ مین میں"
+        },
+        {
+            "start": 1704.78,
+            "end": 1705.76,
+            "text": " بھی صلاح کی"
+        },
+        {
+            "start": 1705.76,
+            "end": 1706.72,
+            "text": " نابنا ہوں"
+        },
+        {
+            "start": 1706.72,
+            "end": 1707.28,
+            "text": " ماکہ کر رہوں"
+        },
+        {
+            "start": 1707.28,
+            "end": 1708.02,
+            "text": " درجٹ رہٹ رہے"
+        },
+        {
+            "start": 1708.02,
+            "end": 1708.78,
+            "text": " درجٹ پر دیسپی لکتر ہوں"
+        },
+        {
+            "start": 1708.78,
+            "end": 1709.96,
+            "text": " درجٹ رہٹ رہٹ"
+        },
+        {
+            "start": 1709.96,
+            "end": 1711.56,
+            "text": " ولكن بے"
+        },
+        {
+            "start": 1711.56,
+            "end": 1711.8999999999999,
+            "text": " بہی"
+        },
+        {
+            "start": 1711.8999999999999,
+            "end": 1712.24,
+            "text": " یہ یہ بھی یہ"
+        },
+        {
+            "start": 1712.24,
+            "end": 1713.52,
+            "text": " آپ اللغ لوگ بناتے رہوں"
+        },
+        {
+            "start": 1713.52,
+            "end": 1714.32,
+            "text": " اللغ لوگ بناتے رہوں"
+        },
+        {
+            "start": 1714.32,
+            "end": 1717.2,
+            "text": " ھاکہ تو ریکھوvery ہوئی گی ھاکسٹھا مابا سے ریکھوور ہوگا"
+        },
+        {
+            "start": 1717.2,
+            "end": 1719.76,
+            "text": " ریکھوور کیا پہنے کو پڑھ سوگوں گی بھی کیا کیا ہوا تھا"
+        },
+        {
+            "start": 1719.76,
+            "end": 1722.6,
+            "text": " اور اس کو رپلکٹ کر کے ایکٹسٹڈی بھی میں کپی پیشٹ کر سکھو"
+        },
+        {
+            "start": 1722.6,
+            "end": 1723.4399999999998,
+            "text": " کیا"
+        },
+        {
+            "start": 1723.4399999999998,
+            "end": 1726.4399999999998,
+            "text": " تو یہ دیرے بلٹی ہے کہ دیرے بلٹی آپ کو کرنے پڑھتی ہے"
+        },
+        {
+            "start": 1726.4399999999998,
+            "end": 1729.12,
+            "text": " دیرے بلٹی بہزا رہے ہیں کہ ہم نے اسٹسٹھاں کو تو بھولڈی ہے"
+        },
+        {
+            "start": 1729.12,
+            "end": 1731.12,
+            "text": " ایوزر کو تو بھولڈی ہے کہ ویٹھاں شکم پڑھڑ ہوئی ہے"
+        },
+        {
+            "start": 1731.12,
+            "end": 1734.1599999999999,
+            "text": " پڑھا آپ کے بیکنٹ پے سرور کے اندے پے ایسا ہوں کچھ ہوا"
+        },
+        {
+            "start": 1734.1599999999999,
+            "end": 1737.52,
+            "text": " کیا آپہ دیوی جو افیل ہو گیا تو اس کس میں آپ کو ضرورت ہے کہ"
+        },
+        {
+            "start": 1737.52,
+            "end": 1740.3999999999999,
+            "text": " بھی آپ کیسے لیے کیا کیا ہوا تھا اس کو ریجنڈیٹ کر پہا ہو"
+        },
+        {
+            "start": 1740.3999999999999,
+            "end": 1741.3999999999999,
+            "text": " کیا"
+        },
+        {
+            "start": 1741.3999999999999,
+            "end": 1742.9199999999998,
+            "text": " دیرے کرنے کے لئے"
+        },
+        {
+            "start": 1742.9199999999998,
+            "end": 1745.76,
+            "text": " کیا کرتا ہوں جو پیٹرانچن چلڑری ہوتی ہے"
+        },
+        {
+            "start": 1745.76,
+            "end": 1747.9199999999998,
+            "text": " تو یہاں تو بھولڈیٹی дисکپی ٹانچن کرتا رہتا ہوں"
+        },
+        {
+            "start": 1747.9199999999998,
+            "end": 1752.3999999999999,
+            "text": " یا پھمیں کچھ ایسا لاز ایسا کوئی کپیڑیٹی انٹریوز کرتا ہوں"
+        },
+        {
+            "start": 1752.4,
+            "end": 1755.68,
+            "text": " اپنے سیستمرگندا ہوں سکتا ہوں چیک پائنچ لگا ہوں یا"
+        },
+        {
+            "start": 1755.68,
+            "end": 1757.2,
+            "text": " کوئی چھے سکھ کروں یا پڑھیں یا پڑھیں یا پڑھیں یا پڑھیں"
+        },
+        {
+            "start": 1757.2,
+            "end": 1758.0,
+            "text": " کیا"
+        },
+        {
+            "start": 1758.0,
+            "end": 1760.68,
+            "text": " تو کیا میں سیستمرگنگوں پھر سے دیکھو پر کر پہوں"
+        },
+        {
+            "start": 1760.68,
+            "end": 1762.2,
+            "text": " کیا کیا ہوں ہوں"
+        },
+        {
+            "start": 1762.2,
+            "end": 1765.2,
+            "text": " جان پہوں اور جان کے باب پسے دیوی میں ایکچوال چینج کر پہوں"
+        },
+        {
+            "start": 1765.2,
+            "end": 1766.0,
+            "text": " کیا"
+        },
+        {
+            "start": 1766.0,
+            "end": 1767.0400000000002,
+            "text": " بہت دیویٹیا"
+        },
+        {
+            "start": 1767.0400000000002,
+            "end": 1768.0,
+            "text": " کیا"
+        },
+        {
+            "start": 1768.0,
+            "end": 1769.6000000000001,
+            "text": " تو یہ تھی آپ کی چار ایس"
+        },
+        {
+            "start": 1769.6000000000001,
+            "end": 1773.0400000000002,
+            "text": " چار آپ کی ایسیٹ پروپٹیس کیا بہت دیویٹی ایسا ہوں"
+        },
+        {
+            "start": 1773.04,
+            "end": 1776.6399999999999,
+            "text": " کیا یہ آپ کی انتوگہ بوچی جازتی ہے"
+        },
+        {
+            "start": 1776.6399999999999,
+            "end": 1779.44,
+            "text": " بیٹرنزیشن میں کیا اسطمہ آپ کو پہت آہاں آجی ہے"
+        },
+        {
+            "start": 1779.44,
+            "end": 1780.24,
+            "text": " کیا"
+        },
+        {
+            "start": 1780.24,
+            "end": 1782.84,
+            "text": " اب ایک ایمپورٹنٹ طبعی کیا ہے"
+        },
+        {
+            "start": 1784.44,
+            "end": 1785.04,
+            "text": " کیا ہے"
+        },
+        {
+            "start": 1785.04,
+            "end": 1786.6399999999999,
+            "text": " ایسٹیٹ سوفٹرنزیشن کیا ہے"
+        },
+        {
+            "start": 1787.84,
+            "end": 1788.32,
+            "text": " کیا"
+        },
+        {
+            "start": 1788.32,
+            "end": 1789.84,
+            "text": " ترنزیشن جو ایک ترنزیشن ہوتی ہے"
+        },
+        {
+            "start": 1789.84,
+            "end": 1790.8,
+            "text": " کیا کیا"
+        },
+        {
+            "start": 1790.8,
+            "end": 1790.8999999999999,
+            "text": " کیا"
+        },
+        {
+            "start": 1790.8999999999999,
+            "end": 1791.52,
+            "text": " ایسٹیٹ سے"
+        },
+        {
+            "start": 1791.52,
+            "end": 1792.24,
+            "text": " ہوگے روزرتی ہے"
+        },
+        {
+            "start": 1792.24,
+            "end": 1792.36,
+            "text": " ہوں"
+        },
+        {
+            "start": 1792.36,
+            "end": 1793.04,
+            "text": " اس کو"
+        },
+        {
+            "start": 1793.04,
+            "end": 1793.84,
+            "text": " لائیپسائیگل بھی گولتاکھا"
+        },
+        {
+            "start": 1794.3999999999999,
+            "end": 1795.04,
+            "text": " کیا"
+        },
+        {
+            "start": 1795.04,
+            "end": 1796.6399999999999,
+            "text": " فرابت دیگرام سے اسمارلے ہیں"
+        },
+        {
+            "start": 1796.6399999999999,
+            "end": 1797.84,
+            "text": " دیگرام کوچھا"
+        },
+        {
+            "start": 1797.84,
+            "end": 1800.24,
+            "text": " کیا آپ ایدرکا کچھ میمتے کو starting"
+        },
+        {
+            "start": 1800.24,
+            "end": 1800.6399999999999,
+            "text": " کا دیکھو"
+        },
+        {
+            "start": 1800.6399999999999,
+            "end": 1801.9199999999998,
+            "text": " سب سے بلے جب بھی tranzaction"
+        },
+        {
+            "start": 1801.9199999999998,
+            "end": 1802.6399999999999,
+            "text": " شروع ہوگی"
+        },
+        {
+            "start": 1802.6399999999999,
+            "end": 1803.36,
+            "text": " جب بھی tranzaction"
+        },
+        {
+            "start": 1803.36,
+            "end": 1804.0,
+            "text": " شروع ہوگی"
+        },
+        {
+            "start": 1804.0,
+            "end": 1804.6399999999999,
+            "text": " کیا"
+        },
+        {
+            "start": 1804.6399999999999,
+            "end": 1805.84,
+            "text": " tranzaction دیگرام میں آپ کو پونچی رکنی ہے"
+        },
+        {
+            "start": 1805.84,
+            "end": 1806.32,
+            "text": " tranzaction"
+        },
+        {
+            "start": 1806.32,
+            "end": 1807.04,
+            "text": " دیگرام میں آپ کو"
+        },
+        {
+            "start": 1808.56,
+            "end": 1809.52,
+            "text": " یہ بلی رکنی ہے"
+        },
+        {
+            "start": 1809.52,
+            "end": 1810.56,
+            "text": " یہ بلی رکنی ہے"
+        },
+        {
+            "start": 1810.56,
+            "end": 1810.84,
+            "text": " کیا"
+        },
+        {
+            "start": 1810.84,
+            "end": 1811.6,
+            "text": " جب بھی tranzaction"
+        },
+        {
+            "start": 1811.6,
+            "end": 1812.24,
+            "text": " ہوگی"
+        },
+        {
+            "start": 1812.24,
+            "end": 1813.84,
+            "text": " تو ایک تیفیٹ پائیگی"
+        },
+        {
+            "start": 1813.84,
+            "end": 1815.28,
+            "text": " تیک تیفیٹ پیٹ کا مطلب ہے"
+        },
+        {
+            "start": 1815.28,
+            "end": 1816.32,
+            "text": " یہ پہلا سب سے"
+        },
+        {
+            "start": 1816.32,
+            "end": 1817.04,
+            "text": " ایسر ایسر ایسر ایسر"
+        },
+        {
+            "start": 1817.04,
+            "end": 1818.08,
+            "text": " سب very first state"
+        },
+        {
+            "start": 1848.08,
+            "end": 1849.6799999999998,
+            "text": " بلیو 1000 پیچھنی کارکہ رہا ہوں"
+        },
+        {
+            "start": 1849.6799999999998,
+            "end": 1850.08,
+            "text": " اسی point"
+        },
+        {
+            "start": 1850.08,
+            "end": 1851.12,
+            "text": " پہلا مطلب ہے"
+        },
+        {
+            "start": 1851.12,
+            "end": 1851.6799999999998,
+            "text": " تو سیدہی میں"
+        },
+        {
+            "start": 1851.6799999999998,
+            "end": 1852.8799999999999,
+            "text": " فیل شٹ پہلا سب سے"
+        },
+        {
+            "start": 1852.8799999999999,
+            "end": 1853.9199999999998,
+            "text": " پہلا جیتیڈ رسٹے"
+        },
+        {
+            "start": 1853.9199999999998,
+            "end": 1855.28,
+            "text": " پوچھنی کرتے"
+        },
+        {
+            "start": 1855.28,
+            "end": 1855.84,
+            "text": " چکھیں"
+        },
+        {
+            "start": 1855.84,
+            "end": 1856.32,
+            "text": " فیل کے بعد"
+        },
+        {
+            "start": 1856.32,
+            "end": 1856.96,
+            "text": " کیا کیا کرتے ہیں"
+        },
+        {
+            "start": 1856.96,
+            "end": 1857.84,
+            "text": " وہ دے میں پڑھتے ہیں"
+        },
+        {
+            "start": 1857.84,
+            "end": 1859.52,
+            "text": " تو ایسر ایسر ایسر"
+        },
+        {
+            "start": 1859.52,
+            "end": 1860.24,
+            "text": " دیگرام"
+        },
+        {
+            "start": 1860.24,
+            "end": 1861.04,
+            "text": " دیگرام"
+        },
+        {
+            "start": 1861.04,
+            "end": 1862.72,
+            "text": " پاسلی کمیٹر"
+        },
+        {
+            "start": 1862.72,
+            "end": 1863.4399999999998,
+            "text": " پاسلی کمیٹر"
+        },
+        {
+            "start": 1863.4399999999998,
+            "end": 1864.32,
+            "text": " کیا ہے"
+        },
+        {
+            "start": 1864.32,
+            "end": 1865.04,
+            "text": " پایچلی"
+        },
+        {
+            "start": 1865.04,
+            "end": 1865.36,
+            "text": " تیسکس کر لے"
+        },
+        {
+            "start": 1865.36,
+            "end": 1866.3999999999999,
+            "text": " اپر ترائیسر"
+        },
+        {
+            "start": 1866.3999999999999,
+            "end": 1866.72,
+            "text": " ایسر ایسر"
+        },
+        {
+            "start": 1866.72,
+            "end": 1868.88,
+            "text": " ایک سیدہ بھی ایک سیدہ بھی"
+        },
+        {
+            "start": 1868.88,
+            "end": 1870.08,
+            "text": " پوچھنی ممری"
+        },
+        {
+            "start": 1870.08,
+            "end": 1871.52,
+            "text": " تو سارا کامیٹر ممری"
+        },
+        {
+            "start": 1871.52,
+            "end": 1872.24,
+            "text": " مورا ہوتے"
+        },
+        {
+            "start": 1872.24,
+            "end": 1873.2,
+            "text": " کی"
+        },
+        {
+            "start": 1873.2,
+            "end": 1873.92,
+            "text": " دیگی تو"
+        },
+        {
+            "start": 1873.92,
+            "end": 1874.72,
+            "text": " اپسا سمجھو کسیٹوریز"
+        },
+        {
+            "start": 1874.72,
+            "end": 1875.6000000000001,
+            "text": " دیوائیس ہے"
+        },
+        {
+            "start": 1875.6000000000001,
+            "end": 1876.24,
+            "text": " اینپے"
+        },
+        {
+            "start": 1876.24,
+            "end": 1877.3600000000001,
+            "text": " ہاتیسک میں پڑا ہے"
+        },
+        {
+            "start": 1877.3600000000001,
+            "end": 1878.16,
+            "text": " ایسس دیگر بڑا ہے"
+        },
+        {
+            "start": 1878.16,
+            "end": 1879.2,
+            "text": " ایسر بر پے کامی"
+        },
+        {
+            "start": 1879.2,
+            "end": 1880.88,
+            "text": " ایسر سری سری بھی پڑا ہوا ہے"
+        },
+        {
+            "start": 1881.3600000000001,
+            "end": 1881.84,
+            "text": " تو"
+        },
+        {
+            "start": 1881.84,
+            "end": 1882.56,
+            "text": " بہا سیہ بھی ایک"
+        },
+        {
+            "start": 1882.56,
+            "end": 1883.28,
+            "text": " ممریم لاتے"
+        },
+        {
+            "start": 1883.28,
+            "end": 1883.84,
+            "text": " کیا کام جو"
+        },
+        {
+            "start": 1883.84,
+            "end": 1884.64,
+            "text": " پلس مائنیس کا کامے"
+        },
+        {
+            "start": 1884.64,
+            "end": 1885.52,
+            "text": " جو سیپی جو"
+        },
+        {
+            "start": 1885.52,
+            "end": 1886.0,
+            "text": " ایک سیپی ایک"
+        },
+        {
+            "start": 1916.08,
+            "end": 1917.28,
+            "text": " کر دو"
+        },
+        {
+            "start": 1917.28,
+            "end": 1918.0,
+            "text": " یعنی کی"
+        },
+        {
+            "start": 1918.0,
+            "end": 1919.2,
+            "text": " دیگن دیگی انتے ایک جنز"
+        },
+        {
+            "start": 1919.2,
+            "end": 1920.16,
+            "text": " پر مانےٹ کر دو"
+        },
+        {
+            "start": 1920.16,
+            "end": 1921.12,
+            "text": " ٹرنچن قبلٹ ہو چکی ہے"
+        },
+        {
+            "start": 1921.12,
+            "end": 1922.88,
+            "text": " ایسکیس میں پر مانٹلی"
+        },
+        {
+            "start": 1922.88,
+            "end": 1924.24,
+            "text": " سٹور کر دوگہ میں"
+        },
+        {
+            "start": 1924.24,
+            "end": 1925.8,
+            "text": " اور کامیٹ"
+        },
+        {
+            "start": 1925.8,
+            "end": 1927.04,
+            "text": " چیٹ پے چلا جاہوں گا"
+        },
+        {
+            "start": 1927.04,
+            "end": 1928.16,
+            "text": " کامیٹیٹ کامیٹ"
+        },
+        {
+            "start": 1928.16,
+            "end": 1929.44,
+            "text": " ایسر سپ کچھ ہو گیا"
+        },
+        {
+            "start": 1929.44,
+            "end": 1930.0,
+            "text": " اگر ایک"
+        },
+        {
+            "start": 1930.0,
+            "end": 1930.64,
+            "text": " پایسلی کامیٹر"
+        },
+        {
+            "start": 1930.64,
+            "end": 1931.6,
+            "text": " چیٹ پے کچھ آسا ہوتا ہے"
+        },
+        {
+            "start": 1931.6,
+            "end": 1933.28,
+            "text": " سپوز کرو"
+        },
+        {
+            "start": 1933.28,
+            "end": 1934.64,
+            "text": " اب جو رائتے کر رے ہو"
+        },
+        {
+            "start": 1934.64,
+            "end": 1936.96,
+            "text": " اس پائند کوئی ارر آ گیا"
+        },
+        {
+            "start": 1966.96,
+            "end": 1970.96,
+            "text": " now, we read that the committate state is understood that when the update is on wait,"
+        },
+        {
+            "start": 1970.96,
+            "end": 1975.96,
+            "text": " then the transaction is set to be committate state, rollback cannot be done"
+        },
+        {
+            "start": 1975.96,
+            "end": 1981.96,
+            "text": " i.e. when you come to the committate state or you have come to the committate"
+        },
+        {
+            "start": 1981.96,
+            "end": 1987.96,
+            "text": " then suppose from committate, before the active state, here db has a state"
+        },
+        {
+            "start": 1987.96,
+            "end": 1991.96,
+            "text": " i.e. state 1, i will tell you"
+        },
+        {
+            "start": 1991.96,
+            "end": 2000.96,
+            "text": " committate is on state 2, db has changed the permanent change"
+        },
+        {
+            "start": 2000.96,
+            "end": 2004.96,
+            "text": " db has changed the new values"
+        },
+        {
+            "start": 2004.96,
+            "end": 2008.96,
+            "text": " this account has been announced in 950, now it has been announced in 950"
+        },
+        {
+            "start": 2008.96,
+            "end": 2014.96,
+            "text": " so, if the new values are not available, then the termination of this system is also on"
+        },
+        {
+            "start": 2014.96,
+            "end": 2017.96,
+            "text": " the termination of the intermediate state is also on"
+        },
+        {
+            "start": 2018.96,
+            "end": 2022.96,
+            "text": " if this state is on, then i will tell you that when the db has been changed"
+        },
+        {
+            "start": 2022.96,
+            "end": 2025.96,
+            "text": " then the transaction has been fully announced"
+        },
+        {
+            "start": 2025.96,
+            "end": 2028.96,
+            "text": " now, let's read that what is the failed state?"
+        },
+        {
+            "start": 2028.96,
+            "end": 2032.96,
+            "text": " when transaction is being executed and some various"
+        },
+        {
+            "start": 2032.96,
+            "end": 2035.96,
+            "text": " some things can be failed, hardware, software, communication issues"
+        },
+        {
+            "start": 2035.96,
+            "end": 2037.96,
+            "text": " how it can be done?"
+        },
+        {
+            "start": 2037.96,
+            "end": 2040.96,
+            "text": " if you interrupt,"
+        },
+        {
+            "start": 2040.96,
+            "end": 2045.96,
+            "text": " due to this, it is impossible to continue the execution of the transaction"
+        },
+        {
+            "start": 2045.96,
+            "end": 2049.96,
+            "text": " whenever there is a failed problem, we will go to the failed state"
+        },
+        {
+            "start": 2049.96,
+            "end": 2053.96,
+            "text": " now, let's take a few possible fail states"
+        },
+        {
+            "start": 2053.96,
+            "end": 2054.96,
+            "text": " now, we have come to the failed state"
+        },
+        {
+            "start": 2054.96,
+            "end": 2056.96,
+            "text": " and what is the second duty of the failed state?"
+        },
+        {
+            "start": 2056.96,
+            "end": 2058.96,
+            "text": " now, all the changes are done here"
+        },
+        {
+            "start": 2058.96,
+            "end": 2061.96,
+            "text": " as you can see, here, this point has been failed"
+        },
+        {
+            "start": 2061.96,
+            "end": 2063.96,
+            "text": " so, you can see, there is a right here"
+        },
+        {
+            "start": 2063.96,
+            "end": 2066.96,
+            "text": " so, i will have to recover"
+        },
+        {
+            "start": 2066.96,
+            "end": 2069.96,
+            "text": " recovery is necessary, i will tell you the role back"
+        },
+        {
+            "start": 2069.96,
+            "end": 2071.96,
+            "text": " so, i need to do the role back"
+        },
+        {
+            "start": 2071.96,
+            "end": 2074.96,
+            "text": " after doing the role back, all the changes are done"
+        },
+        {
+            "start": 2074.96,
+            "end": 2077.96,
+            "text": " after doing the undo, the abort state is done"
+        },
+        {
+            "start": 2077.96,
+            "end": 2080.96,
+            "text": " when transaction reaches the failed state, all the changes are made in the buffer and reverse"
+        },
+        {
+            "start": 2080.96,
+            "end": 2085.96,
+            "text": " whatever changes are made in buffer, whatever you have used, or whatever you have used in the system"
+        },
+        {
+            "start": 2085.96,
+            "end": 2088.96,
+            "text": " whatever you have used in the xyz, whatever changes are done, you will reverse them"
+        },
+        {
+            "start": 2088.96,
+            "end": 2091.96,
+            "text": " after that, the transaction is completely rolled back"
+        },
+        {
+            "start": 2091.96,
+            "end": 2094.96,
+            "text": " transaction reaches abort state after the roll back"
+        },
+        {
+            "start": 2094.96,
+            "end": 2098.96,
+            "text": " db state, prior to the t, i.e. the roll back"
+        },
+        {
+            "start": 2098.96,
+            "end": 2102.96,
+            "text": " after the roll back, when the abort is done, when the το, on the terminate state"
+        },
+        {
+            "start": 2102.96,
+            "end": 2106.96,
+            "text": " after that, you reach the state 1"
+        },
+        {
+            "start": 2106.96,
+            "end": 2108.96,
+            "text": " or you reach the state 1"
+        },
+        {
+            "start": 2108.96,
+            "end": 2110.96,
+            "text": " because, it was not reached until the state 1"
+        },
+        {
+            "start": 2110.96,
+            "end": 2112.96,
+            "text": " because, the file is in the middle"
+        },
+        {
+            "start": 2112.96,
+            "end": 2116.96,
+            "text": " now, the formality is, what was the terminate state"
+        },
+        {
+            "start": 2116.96,
+            "end": 2118.96,
+            "text": " because, the transaction is set to be terminated"
+        },
+        {
+            "start": 2118.96,
+            "end": 2120.96,
+            "text": " if the commits are done here, or the abort are done"
+        },
+        {
+            "start": 2120.96,
+            "end": 2122.96,
+            "text": " or the success is done here"
+        },
+        {
+            "start": 2123.96,
+            "end": 2125.96,
+            "text": " the commits are done"
+        },
+        {
+            "start": 2155.96,
+            "end": 2157.96,
+            "text": " 10 min."
+        },
+        {
+            "start": 2157.96,
+            "end": 2161.96,
+            "text": " nd"
+        },
+        {
+            "start": 2161.96,
+            "end": 2165.96,
+            "text": " nd"
+        },
+        {
+            "start": 2165.96,
+            "end": 2168.96,
+            "text": " nd"
+        },
+        {
+            "start": 2168.96,
+            "end": 2172.96,
+            "text": " nd"
+        },
+        {
+            "start": 2172.96,
+            "end": 2175.96,
+            "text": " nd"
+        },
+        {
+            "start": 2175.96,
+            "end": 2179.96,
+            "text": " nd"
+        },
+        {
+            "start": 2179.96,
+            "end": 2183.96,
+            "text": " nd"
+        },
+        {
+            "start": 2183.96,
+            "end": 2187.96,
+            "text": " nd"
+        },
+        {
+            "start": 2187.96,
+            "end": 2190.96,
+            "text": " nd"
+        },
+        {
+            "start": 2190.96,
+            "end": 2193.96,
+            "text": " nd"
+        },
+        {
+            "start": 2193.96,
+            "end": 2196.96,
+            "text": " nd"
+        },
+        {
+            "start": 2196.96,
+            "end": 2199.96,
+            "text": " nd"
+        },
+        {
+            "start": 2199.96,
+            "end": 2203.96,
+            "text": " nd"
+        },
+        {
+            "start": 2203.96,
+            "end": 2207.96,
+            "text": " nd"
+        },
+        {
+            "start": 2207.96,
+            "end": 2211.96,
+            "text": " nd"
+        }
+    ]
+}

@@ -1,0 +1,2248 @@
+{
+    "video_id": "rZsgWxodGmM",
+    "title": "Course Schedule II Problem | using Graph & Topological Sort",
+    "language": "hi",
+    "text": " Hi everyone, in the complete DSC series and today we are going to solve one more classical graph related problem which is called core schedule 2. Now if we want to question any other DSC player, then they will get the available in the game. Also the result for a company wise DSC sheet in the description box. So, start with the question, this problem is called core schedule 2. This is also problem 210 on lead code and this is actually a variation of another problem which is the name of a core schedule which we discussed in our last lecture. Now if you have already seen this lecture, then solving this problem should be very easy and in fact it should be a piece of cake because this is a direct variation of this question and logic is almost the same. In fact, in the last lecture, I had given a big hint to solve this particular problem. So it will be very easy to solve it. If we have not seen it, then I highly encourage you that first of all we will go to this first lecture and with that there is another lecture which is for topological sorting which we have done topological sorting using DFS algorithm. We will go to these two lectures once we see it. So solving this problem will be very very easy. So let's look at our problem. The question is basically given some end courses information. Now here the variable for end is called courses, but we will assume it as end. Here we have four courses which are subject to college and four courses are given. Plus with that information we have some prerequisite information. Pre-requisite means that if two courses have one, zero, we have given them. So basically, we have to complete the zero course before we complete the first course. Then we will have to enroll the one course. So if we have given a, b in the question, then b is going to be a dependency for a. So before doing a, we have to complete b. So in this way, we have dependency information in this prerequisite area. And as dependency information will be seen, we will easily understand that here in our question we have given an end directly. And this prerequisite information is actually the edges information of a graph. Here we have a directed graph of information which is given in prerequisite area. So in the question, we have to tell you what we have to do with all the courses. Keeping in mind this dependency, this prerequisite condition, all the courses can be enrolled or not. If we can enroll in this case, we need to enroll in the sequence of these courses. We need to return a vector. If we can't return it, we need to return an empty vector. Let's look at this particular example. Let's suppose we have this information given in the end courses. So basically, we have zero, one, two, three, four courses which are available. First of all, let's look at this information. There is a dependency from zero to one. Which means we have to enroll in one course before we enroll in zero course. Then we have zero to two. So before we enroll in two, we have to enroll in zero. Then we have one to three. Before we enroll in three, we have to enroll in one. Then we have two to three. That is, before we enroll in three, we have to enroll in two. So this information is basically the graph that is being created. Now, on this graph basis, we have to figure out whether all the courses are possible or not. All the courses are supposed to be enrolled in one course. What is the direction of this graph? We can visit all the nodes in any sequence of vertices. If we want to visit all the courses, we can also enroll in all the courses. But if it is not possible to visit all of the nodes, keeping this prerequisite condition in mind, we can't even enroll in all the courses in that case. If we start with zero, let's suppose we start with zero. If we complete zero course first, then we can complete one. Then we can complete two. And then we can complete three. So this is a possible order possible sequence, which we can enroll in all the courses. Before we enroll in zero, then two, then one, then three. In this sequence, we can also enroll in all the courses. So we can return this answer in answer or this one. The question is mentioned in this question, we can return any sequence. But let's suppose, if we have another graph, if we had, let's suppose, a graph like this, which has zero, is a dependency of one, and one is a dependency of zero. Now in this way, it is not possible to visit all of the vertices. Because if we want to visit zero, then we have to visit one before the prerequisite condition. If we want to visit one, then the dependency condition says that we have to visit zero before the condition is required. So we have a loop, a cycle, and a cycle. So the one in which we have a cycle of graphs, where we actually have to sort topological, not possible. This sequence, we have taken, to basically cover all of the vertices, keeping the dependency, the prerequisite condition in mind. This is actually called a topological sorting order. And topological sorted order, how we take it out of the way, for graphs, we already covered the data in our dedicated lecture, which I mentioned. But the one in which the graph exists in the cycle, is where this order is calculated. But the one in which the graph does not exist in the cycle, which is the graph that is the data. Directed A cycle graphs, where topological sorted order exists. How we calculate this order? So we have already discussed the logic of the DFS, which we will revise. But if we summarize our problem solution, so what we want to do from one side, in one side, we have this information, this is a graph information. Here, the n value, n is basically our number of vertices that we have. And this prerequisite information, prerequisite is basically, all of our directed edges' information. So in a way, we have a proper graph, which is given to us. Now, first of all, we have to figure out whether this order exists or not. So what we can do is check the cycle in the graph. If there is a cycle, which exists in the graph, in that case, we know that no order exists, we cannot complete the courses, keeping this prerequisite in mind, in that case, we will return empty area. But if our graph becomes a directed A cycle graph, that means no cycle exists. In that case, we basically have to sort the topological. That is, we have to sort the topological sorted order from our function to return. So we can also return that order, we can also return that. So this is actually how we are going to solve the problem. So there are two things, which we should already be on the tips before we start. First of all, we calculate the cycle in the graph. This is already something, which we have covered in the dedicated lecture. After that, we calculate some data directly for the cycle of the data. How we calculate the topological sorted order? This is also something, which we have covered in the details of our previous lectures. So once we see these two algorithms, we will see the basic logic, the core logic. And then, the logic that we have directly applied to our questions. First of all, we will discuss the logic of the cycle detection in the directed graph. Then we will discuss the topological sorting logic. If we have already completed these two lectures, then we can start coding directly. We can also jump into the code section. So let's look at the cycle detection logic first. We discussed the logic of the cycle detection. The directed graph. Basically, we make a cycle DFS name function, which is a Boolean function. In which we send our source node, we send our visited Boolean, plus we send something called the recursion path Boolean vector. When we perform the recursion path Boolean vector, we track the path of our path and the vertices in which we perform the recursion. Now, before the cycle DFS, we mark our source node as visited. So we will mark this true. Plus, we also add it to the recursion path. The recursion path we mark the source node in the recursion path. After that, we move all the neighbors of our source node loop for all the neighbors. So, the neighbors we call these neighbors V. The neighbors we call V. We will check them. If the neighbor is not visited, we have already discussed the logic. If the neighbor is not visited, we will call this cycle. We will call this cycle in the cycle, we will pass the V in the recursion path of our visit. And if we have a true return here, we will also return the true value in that case. So this is the logic for a non-visited neighbor. But if we get a visited neighbor, which is our recursion path, if we have a neighbor V, which is visited, plus it is also part of the recursion path. So, in that case, this is the back edge condition, where there is a cycle in the back edge condition, where we can check the cycle. So, we can check the condition for checking the neighbor. If the neighbor is visited, that is, plus if the recursion path value is also true, recursion path of V is also true, in that case, we will also return the true value, that there is a cycle that exists in the graph. So, in this way, this is our for loop, which will be completed here. If we don't detect any cycle in our for loop, in that case, we will go to the last recursion path, we will set our source node to remove it from there, and here, we will return the false value in the graph, we will not exist any cycle. So, this is the overall logic for detecting a cycle in the graph. Let's convert this logic into actual C plus code for this particular graph. And then we will talk about the topological sorting logic. So, the cycle detection logic is the function that we basically have to complete. First of all, we have to write the name courses in this function and write our prerequisites in our graph. We basically have to complete our function, which is a Boolean is the cycle DFS function, which we have a source node in which we have a vector Boolean visited, plus we will have another vector Boolean, which will be our recursion path. And then we will have all the edges information. Now, first of all, we will talk about the true mark of our visited source node that we are visiting the node, plus the recursion path in which we will add our source node. Then we are going to run a loop for all the neighbors. Now, we will run the loop directly on our neighbors, but because we do not know that in our prerequisite information, who is the exact neighbors of our source node? Because we have the information given in the edges, that is random information, all the edges are scattered. So, we have to first see the edges of the node that are the edge of which our source node exists. So, what we will do is, we will run all the edges on the loop, i equals 0 to edges dot size i plus plus. And all edges say we will extract the weak information. That is, we know that each edge inside this edge is 1, which is the edge of the node, which means that the weak is going to be the edge of the node. So, the first value is actually our v value and the second value is actually our u value. So, integer v is going to be edges of i comma 0. And integer u will be edges of i comma 1. Now, if we know that our source node is equal to this u, what will be v? If we find u, that means, we find all the source nodes in the edges, so v will be basically our neighbor. So, now we can check for our neighbor. If the neighbor is not visited, in that case, we will visit through this function. We will pass the weak in this function, we will pass the visited, we will pass the recursion path, plus we will pass the edges. And if this function is returned to any neighbor, then we will also return here. True value, that yes, there is a cycle that exists. But else, if there is a back edge condition, that is, recursion path of neighbor is true. This condition is, this is actually the condition of a back edge. Here, the back edge means, this is a cycle condition. So, we will return the true value here, that yes, there is a cycle that exists. So, in this way, our follow-up will be completed. After the follow-up, if we don't return the true value, then we will remove our source node from recursion path, so it will be false and we are going to return a false value from here, that there is no cycle that exists. So, the whole logic of the cycle detection is, it will look like this for this particular graph. Now, how will the logic of the cycle detection come? So, first of all, we are trying to solve so many parts. Here, if the cycle exists, then in that case, we will return empty area, and if not, it exists, then in that case, we will do topological sorting. So, for that, let us create a Boolean visited area. So, this was the logic that we have already done. Boolean visited area, we will initialize it with false values, plus we will also have a vector Boolean recursion path. We are also going to initialize it with false values. We will create another vector, which basically, we will answer, which we will return, it will be integer answer. We will do all our nodes for the loop, i less than n i plus plus. If not of visited of i, i, r, n, b, or r vertex is not visited, in that case, we will check from this cycle, that what is for us is a cycle that exists for i, so we will pass visited, we will pass our recursion path, and the edges information. If there is a cycle which exists, in that case, we will know, if the cycle exists, then we have to return empty vector. Answer is already empty, so we will return our answer from here. But if there is no cycle, then we will not do any cycle. So now we have to perform, now we have to take the topological sorted order, after doing topological sorting. To sort the topological sorting, that means, the exact order, the exact sequence of courses to get. We will make another function, let's call this topological sorted function, let's call this topo, or topological order. Now, topological order function, what information we need, first we need our source node, integer source node, and also require a Boolean visited array, and for topological sorting, we use a stack. So this is the basic information, plus we will require our graph information, that means, we will require our edges information. So this basic information we need, let's look at the general logic of topological sorting. In topological sorting, we will actually use a DFS, so we can reuse this function in a way. What does the function mean to reuse? Let's suppose if we have a DFS function, now we can name this function, topological sorted order, and what will the function return? Actually, this function will not return anything, this void value will return, and in this function, we need a recursion path, we are actually going to pass a stack. This stack, this is actually for us, our topological sorted order, will store in the reverse fashion. Now, how do we do topological sorting? As we enter our function in DFS, first of all, we visit our source, then we actually visit all the neighbors. So we need to visit the source node, and then we will run a loop on all our neighbors. If there is no neighbor unvisited, first of all, we will visit them. Visit the neighbor, let's remove all of this. Visit the neighbor, we are going to call the same function, for our neighbor, for visited and for the stack. So, our for loop is very small, we do not need to check the as such in this, and just go into the DFS, push the stack, and then we will do our source node. So this is the logic for topological sorting. So let's convert this logic into C++ code. So here, we have written all these variables, before the variables, we will mark the visited source, as true, and then we will run all the neighbors. Now, we will not get directly our neighbors, so basically, we will run all the graph on the edges, we will have to run the same loop, so let's copy this. So, we will run all the edges, we will figure out the UNV, as we will check that we are fine, we got our neighbor, so for the neighbor, instead of checking for all of these conditions, we are just going to directly call the topological sorting order function, where we will place a call for the neighbor, we will pass the visited stack, plus we will pass our edges. So this is going to be our for loop, and at the end of this, we will push our stack inside our source node. So this is the entire logic for topological sorting. So here, what we have to do, first of all, we have to create a stack, which will be empty. Plus, we will initialize our Boolean visited vector with false values, so we will assign the visited dot, and then we will assign all the end values to false values. After that, in the same manner, we will call our function, until we don't visit all the neighbors. And all the vertices we will visit, so here, if there is no vertex, if there is an unvisited, then for that, we will call the topological order function with i, with visited, and our stack along with r. So all the vertices we have here, will be visited. And at the end, the actual order, that is stored in the stack. So, to extract the order from the stack, we will run a loop, we will empty our stack, till the stack size is greater than zero. We will add the answer vector in it, and then we will push back, the top of the stack value, after that, we will pop up our values, and then we will pop up the values, and at the end, we are going to return our answer value. So, if we summarize our approach, what we basically did, we did the first cycle detection. The cycle exists, in that case, we have returned empty vector. If the cycle does not exist, then we have a directed A-Cyclic graph. To this case, we have actually found out the topological sorted order, and then we have returned that order to our answer vector, and then we have returned the store. This is the code logic of topological sorting, and this is the code logic for cycle detection and directed graphs. Already the old lectures have been discussed in this. And before we run the code, there is just this small thing that we need to fix in the code. This cycle DFS, our A-JU condition is this L-SIF condition, this will actually be after this. That means, here, this is the condition for the back edge. This means, this condition will be after this. When we are visited, that is true. That means, when we have L, plus that is also part of the recursion path. So, let's run our code, and we have successfully passed the test cases and submitted. So, in this case, we solve the problem of core schedule 2, and this is how we actually use multiple concepts in graph to solve a single problem. This question was fairly easy. So, for this question, there are two prerequisite, which is important. One is, we have to sort out the topological. The other is, we need to detect the cycle of the directed graphs. And the third is, the most important quality. We need to recognize this question that this is actually a graph problem. And we need to apply a concept of graph algorithms. But apart from that, if we have already seen the two or three lectures in the OLD, and we have seen the series in the series, then this question was actually a fairly easy question to solve. So, I hope that we have successfully completed today's lecture. You can mark it in the comments. This is what we can also share. Progress with me on Twitter, which is coming up on each description box. And then we will go in. Today, we will have a new lecture and then keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 9.06,
+            "text": " Hi everyone, in the complete DSC series and today we are going to solve one more classical"
+        },
+        {
+            "start": 9.06,
+            "end": 11.66,
+            "text": " graph related problem which is called core schedule 2."
+        },
+        {
+            "start": 11.66,
+            "end": 14.72,
+            "text": " Now if we want to question any other DSC player, then they will get the available"
+        },
+        {
+            "start": 14.72,
+            "end": 18.8,
+            "text": " in the game. Also the result for a company wise DSC sheet in the description box."
+        },
+        {
+            "start": 18.8,
+            "end": 23.06,
+            "text": " So, start with the question, this problem is called core schedule 2. This is also problem"
+        },
+        {
+            "start": 23.06,
+            "end": 27.94,
+            "text": " 210 on lead code and this is actually a variation of another problem which is the name"
+        },
+        {
+            "start": 27.94,
+            "end": 31.3,
+            "text": " of a core schedule which we discussed in our last lecture."
+        },
+        {
+            "start": 31.3,
+            "end": 36.660000000000004,
+            "text": " Now if you have already seen this lecture, then solving this problem should be very easy"
+        },
+        {
+            "start": 36.660000000000004,
+            "end": 40.900000000000006,
+            "text": " and in fact it should be a piece of cake because this is a direct variation of this question"
+        },
+        {
+            "start": 40.900000000000006,
+            "end": 46.260000000000005,
+            "text": " and logic is almost the same. In fact, in the last lecture, I had given a big hint"
+        },
+        {
+            "start": 46.260000000000005,
+            "end": 49.78,
+            "text": " to solve this particular problem. So it will be very easy to solve it."
+        },
+        {
+            "start": 49.78,
+            "end": 53.18000000000001,
+            "text": " If we have not seen it, then I highly encourage you that first of all we will go to this"
+        },
+        {
+            "start": 53.18,
+            "end": 58.82,
+            "text": " first lecture and with that there is another lecture which is for topological sorting"
+        },
+        {
+            "start": 58.82,
+            "end": 62.82,
+            "text": " which we have done topological sorting using DFS algorithm."
+        },
+        {
+            "start": 62.82,
+            "end": 67.22,
+            "text": " We will go to these two lectures once we see it. So solving this problem will be very"
+        },
+        {
+            "start": 67.22,
+            "end": 69.74,
+            "text": " very easy. So let's look at our problem."
+        },
+        {
+            "start": 69.74,
+            "end": 73.22,
+            "text": " The question is basically given some end courses information."
+        },
+        {
+            "start": 73.22,
+            "end": 77.62,
+            "text": " Now here the variable for end is called courses, but we will assume it as end."
+        },
+        {
+            "start": 77.62,
+            "end": 82.94,
+            "text": " Here we have four courses which are subject to college and four courses are given."
+        },
+        {
+            "start": 82.98,
+            "end": 86.3,
+            "text": " Plus with that information we have some prerequisite information."
+        },
+        {
+            "start": 86.3,
+            "end": 91.86,
+            "text": " Pre-requisite means that if two courses have one, zero, we have given them."
+        },
+        {
+            "start": 91.86,
+            "end": 95.82,
+            "text": " So basically, we have to complete the zero course before we complete the first course."
+        },
+        {
+            "start": 95.82,
+            "end": 99.02,
+            "text": " Then we will have to enroll the one course."
+        },
+        {
+            "start": 99.02,
+            "end": 105.9,
+            "text": " So if we have given a, b in the question, then b is going to be a dependency for a."
+        },
+        {
+            "start": 105.9,
+            "end": 108.97999999999999,
+            "text": " So before doing a, we have to complete b."
+        },
+        {
+            "start": 109.02000000000001,
+            "end": 113.5,
+            "text": " So in this way, we have dependency information in this prerequisite area."
+        },
+        {
+            "start": 113.5,
+            "end": 118.30000000000001,
+            "text": " And as dependency information will be seen, we will easily understand that here in our"
+        },
+        {
+            "start": 118.30000000000001,
+            "end": 121.18,
+            "text": " question we have given an end directly."
+        },
+        {
+            "start": 121.18,
+            "end": 126.30000000000001,
+            "text": " And this prerequisite information is actually the edges information of a graph."
+        },
+        {
+            "start": 126.30000000000001,
+            "end": 130.82,
+            "text": " Here we have a directed graph of information which is given in prerequisite area."
+        },
+        {
+            "start": 130.82,
+            "end": 134.86,
+            "text": " So in the question, we have to tell you what we have to do with all the courses."
+        },
+        {
+            "start": 134.86,
+            "end": 138.26,
+            "text": " Keeping in mind this dependency, this prerequisite condition,"
+        },
+        {
+            "start": 138.29999999999998,
+            "end": 141.62,
+            "text": " all the courses can be enrolled or not."
+        },
+        {
+            "start": 141.62,
+            "end": 146.62,
+            "text": " If we can enroll in this case, we need to enroll in the sequence of these courses."
+        },
+        {
+            "start": 146.62,
+            "end": 148.57999999999998,
+            "text": " We need to return a vector."
+        },
+        {
+            "start": 148.57999999999998,
+            "end": 152.14,
+            "text": " If we can't return it, we need to return an empty vector."
+        },
+        {
+            "start": 152.14,
+            "end": 154.34,
+            "text": " Let's look at this particular example."
+        },
+        {
+            "start": 154.34,
+            "end": 157.26,
+            "text": " Let's suppose we have this information given in the end courses."
+        },
+        {
+            "start": 157.26,
+            "end": 161.5,
+            "text": " So basically, we have zero, one, two, three, four courses which are available."
+        },
+        {
+            "start": 161.5,
+            "end": 163.5,
+            "text": " First of all, let's look at this information."
+        },
+        {
+            "start": 163.5,
+            "end": 166.1,
+            "text": " There is a dependency from zero to one."
+        },
+        {
+            "start": 166.14,
+            "end": 171.06,
+            "text": " Which means we have to enroll in one course before we enroll in zero course."
+        },
+        {
+            "start": 171.06,
+            "end": 172.57999999999998,
+            "text": " Then we have zero to two."
+        },
+        {
+            "start": 172.57999999999998,
+            "end": 175.9,
+            "text": " So before we enroll in two, we have to enroll in zero."
+        },
+        {
+            "start": 175.9,
+            "end": 177.18,
+            "text": " Then we have one to three."
+        },
+        {
+            "start": 177.18,
+            "end": 180.34,
+            "text": " Before we enroll in three, we have to enroll in one."
+        },
+        {
+            "start": 180.34,
+            "end": 181.62,
+            "text": " Then we have two to three."
+        },
+        {
+            "start": 181.62,
+            "end": 185.29999999999998,
+            "text": " That is, before we enroll in three, we have to enroll in two."
+        },
+        {
+            "start": 185.29999999999998,
+            "end": 189.85999999999999,
+            "text": " So this information is basically the graph that is being created."
+        },
+        {
+            "start": 189.85999999999999,
+            "end": 193.42,
+            "text": " Now, on this graph basis, we have to figure out whether all the courses"
+        },
+        {
+            "start": 193.42,
+            "end": 195.85999999999999,
+            "text": " are possible or not."
+        },
+        {
+            "start": 195.85999999999999,
+            "end": 197.98,
+            "text": " All the courses are supposed to be enrolled in one course."
+        },
+        {
+            "start": 197.98,
+            "end": 199.85999999999999,
+            "text": " What is the direction of this graph?"
+        },
+        {
+            "start": 199.85999999999999,
+            "end": 204.45999999999998,
+            "text": " We can visit all the nodes in any sequence of vertices."
+        },
+        {
+            "start": 204.45999999999998,
+            "end": 208.61999999999998,
+            "text": " If we want to visit all the courses, we can also enroll in all the courses."
+        },
+        {
+            "start": 208.61999999999998,
+            "end": 211.57999999999998,
+            "text": " But if it is not possible to visit all of the nodes,"
+        },
+        {
+            "start": 211.57999999999998,
+            "end": 213.7,
+            "text": " keeping this prerequisite condition in mind,"
+        },
+        {
+            "start": 213.7,
+            "end": 217.57999999999998,
+            "text": " we can't even enroll in all the courses in that case."
+        },
+        {
+            "start": 217.57999999999998,
+            "end": 221.14,
+            "text": " If we start with zero, let's suppose we start with zero."
+        },
+        {
+            "start": 221.14,
+            "end": 225.38,
+            "text": " If we complete zero course first, then we can complete one."
+        },
+        {
+            "start": 225.38,
+            "end": 227.14,
+            "text": " Then we can complete two."
+        },
+        {
+            "start": 227.14,
+            "end": 229.26,
+            "text": " And then we can complete three."
+        },
+        {
+            "start": 229.26,
+            "end": 231.57999999999998,
+            "text": " So this is a possible order possible sequence,"
+        },
+        {
+            "start": 231.57999999999998,
+            "end": 235.22,
+            "text": " which we can enroll in all the courses."
+        },
+        {
+            "start": 235.22,
+            "end": 239.57999999999998,
+            "text": " Before we enroll in zero, then two, then one, then three."
+        },
+        {
+            "start": 239.57999999999998,
+            "end": 242.57999999999998,
+            "text": " In this sequence, we can also enroll in all the courses."
+        },
+        {
+            "start": 242.57999999999998,
+            "end": 245.45999999999998,
+            "text": " So we can return this answer in answer or this one."
+        },
+        {
+            "start": 245.45999999999998,
+            "end": 248.89999999999998,
+            "text": " The question is mentioned in this question, we can return any sequence."
+        },
+        {
+            "start": 248.94,
+            "end": 252.42000000000002,
+            "text": " But let's suppose, if we have another graph,"
+        },
+        {
+            "start": 252.42000000000002,
+            "end": 254.98000000000002,
+            "text": " if we had, let's suppose, a graph like this,"
+        },
+        {
+            "start": 254.98000000000002,
+            "end": 257.3,
+            "text": " which has zero, is a dependency of one,"
+        },
+        {
+            "start": 257.3,
+            "end": 258.98,
+            "text": " and one is a dependency of zero."
+        },
+        {
+            "start": 258.98,
+            "end": 263.58,
+            "text": " Now in this way, it is not possible to visit all of the vertices."
+        },
+        {
+            "start": 263.58,
+            "end": 265.58,
+            "text": " Because if we want to visit zero,"
+        },
+        {
+            "start": 265.58,
+            "end": 269.58,
+            "text": " then we have to visit one before the prerequisite condition."
+        },
+        {
+            "start": 269.58,
+            "end": 271.78000000000003,
+            "text": " If we want to visit one, then the dependency condition"
+        },
+        {
+            "start": 271.78000000000003,
+            "end": 273.58,
+            "text": " says that we have to visit zero before the condition is required."
+        },
+        {
+            "start": 273.58,
+            "end": 275.58,
+            "text": " So we have a loop, a cycle, and a cycle."
+        },
+        {
+            "start": 275.58,
+            "end": 278.3,
+            "text": " So the one in which we have a cycle of graphs,"
+        },
+        {
+            "start": 278.34000000000003,
+            "end": 281.14,
+            "text": " where we actually have to sort topological,"
+        },
+        {
+            "start": 281.14,
+            "end": 282.66,
+            "text": " not possible."
+        },
+        {
+            "start": 282.66,
+            "end": 286.62,
+            "text": " This sequence, we have taken, to basically cover all of the vertices,"
+        },
+        {
+            "start": 286.62,
+            "end": 289.66,
+            "text": " keeping the dependency, the prerequisite condition in mind."
+        },
+        {
+            "start": 289.66,
+            "end": 292.58000000000004,
+            "text": " This is actually called a topological sorting order."
+        },
+        {
+            "start": 292.58000000000004,
+            "end": 295.18,
+            "text": " And topological sorted order, how we take it out of the way,"
+        },
+        {
+            "start": 295.18,
+            "end": 297.94,
+            "text": " for graphs, we already covered the data in our dedicated lecture,"
+        },
+        {
+            "start": 297.94,
+            "end": 299.54,
+            "text": " which I mentioned."
+        },
+        {
+            "start": 299.54,
+            "end": 301.66,
+            "text": " But the one in which the graph exists in the cycle,"
+        },
+        {
+            "start": 301.66,
+            "end": 303.54,
+            "text": " is where this order is calculated."
+        },
+        {
+            "start": 303.54,
+            "end": 305.58000000000004,
+            "text": " But the one in which the graph does not exist in the cycle,"
+        },
+        {
+            "start": 305.58,
+            "end": 307.5,
+            "text": " which is the graph that is the data."
+        },
+        {
+            "start": 307.5,
+            "end": 309.26,
+            "text": " Directed A cycle graphs,"
+        },
+        {
+            "start": 309.26,
+            "end": 312.3,
+            "text": " where topological sorted order exists."
+        },
+        {
+            "start": 312.3,
+            "end": 313.94,
+            "text": " How we calculate this order?"
+        },
+        {
+            "start": 313.94,
+            "end": 316.21999999999997,
+            "text": " So we have already discussed the logic of the DFS,"
+        },
+        {
+            "start": 316.21999999999997,
+            "end": 317.78,
+            "text": " which we will revise."
+        },
+        {
+            "start": 317.78,
+            "end": 320.62,
+            "text": " But if we summarize our problem solution,"
+        },
+        {
+            "start": 320.62,
+            "end": 322.46,
+            "text": " so what we want to do from one side,"
+        },
+        {
+            "start": 322.46,
+            "end": 325.41999999999996,
+            "text": " in one side, we have this information,"
+        },
+        {
+            "start": 325.41999999999996,
+            "end": 327.34,
+            "text": " this is a graph information."
+        },
+        {
+            "start": 327.34,
+            "end": 332.21999999999997,
+            "text": " Here, the n value, n is basically our number of vertices"
+        },
+        {
+            "start": 332.21999999999997,
+            "end": 333.18,
+            "text": " that we have."
+        },
+        {
+            "start": 333.18,
+            "end": 335.38,
+            "text": " And this prerequisite information,"
+        },
+        {
+            "start": 335.38,
+            "end": 336.98,
+            "text": " prerequisite is basically,"
+        },
+        {
+            "start": 336.98,
+            "end": 339.94,
+            "text": " all of our directed edges' information."
+        },
+        {
+            "start": 339.94,
+            "end": 342.94,
+            "text": " So in a way, we have a proper graph,"
+        },
+        {
+            "start": 342.94,
+            "end": 344.3,
+            "text": " which is given to us."
+        },
+        {
+            "start": 344.3,
+            "end": 346.98,
+            "text": " Now, first of all, we have to figure out"
+        },
+        {
+            "start": 346.98,
+            "end": 350.9,
+            "text": " whether this order exists or not."
+        },
+        {
+            "start": 350.9,
+            "end": 354.7,
+            "text": " So what we can do is check the cycle in the graph."
+        },
+        {
+            "start": 354.7,
+            "end": 357.42,
+            "text": " If there is a cycle, which exists in the graph,"
+        },
+        {
+            "start": 357.42,
+            "end": 360.26,
+            "text": " in that case, we know that no order exists,"
+        },
+        {
+            "start": 360.26,
+            "end": 362.3,
+            "text": " we cannot complete the courses,"
+        },
+        {
+            "start": 362.3,
+            "end": 363.86,
+            "text": " keeping this prerequisite in mind,"
+        },
+        {
+            "start": 363.86,
+            "end": 366.5,
+            "text": " in that case, we will return empty area."
+        },
+        {
+            "start": 366.5,
+            "end": 369.78000000000003,
+            "text": " But if our graph becomes a directed A cycle graph,"
+        },
+        {
+            "start": 369.78000000000003,
+            "end": 371.3,
+            "text": " that means no cycle exists."
+        },
+        {
+            "start": 371.3,
+            "end": 374.42,
+            "text": " In that case, we basically have to sort the topological."
+        },
+        {
+            "start": 374.42,
+            "end": 378.38,
+            "text": " That is, we have to sort the topological sorted order"
+        },
+        {
+            "start": 378.38,
+            "end": 379.94,
+            "text": " from our function to return."
+        },
+        {
+            "start": 379.94,
+            "end": 383.38,
+            "text": " So we can also return that order, we can also return that."
+        },
+        {
+            "start": 383.38,
+            "end": 386.14,
+            "text": " So this is actually how we are going to solve the problem."
+        },
+        {
+            "start": 386.14,
+            "end": 387.1,
+            "text": " So there are two things,"
+        },
+        {
+            "start": 387.1,
+            "end": 390.06,
+            "text": " which we should already be on the tips before we start."
+        },
+        {
+            "start": 390.06,
+            "end": 392.26,
+            "text": " First of all, we calculate the cycle"
+        },
+        {
+            "start": 392.26,
+            "end": 394.06,
+            "text": " in the graph."
+        },
+        {
+            "start": 394.06,
+            "end": 397.5,
+            "text": " This is already something, which we have covered in the dedicated lecture."
+        },
+        {
+            "start": 397.5,
+            "end": 400.82,
+            "text": " After that, we calculate some data directly for the cycle of the data."
+        },
+        {
+            "start": 400.82,
+            "end": 403.62,
+            "text": " How we calculate the topological sorted order?"
+        },
+        {
+            "start": 403.62,
+            "end": 407.62,
+            "text": " This is also something, which we have covered in the details of our previous lectures."
+        },
+        {
+            "start": 407.62,
+            "end": 409.21999999999997,
+            "text": " So once we see these two algorithms,"
+        },
+        {
+            "start": 409.21999999999997,
+            "end": 411.06,
+            "text": " we will see the basic logic, the core logic."
+        },
+        {
+            "start": 411.06,
+            "end": 414.26,
+            "text": " And then, the logic that we have directly applied to our questions."
+        },
+        {
+            "start": 414.26,
+            "end": 417.7,
+            "text": " First of all, we will discuss the logic of the cycle detection in the directed graph."
+        },
+        {
+            "start": 417.7,
+            "end": 420.09999999999997,
+            "text": " Then we will discuss the topological sorting logic."
+        },
+        {
+            "start": 420.14000000000004,
+            "end": 422.22,
+            "text": " If we have already completed these two lectures,"
+        },
+        {
+            "start": 422.22,
+            "end": 424.3,
+            "text": " then we can start coding directly."
+        },
+        {
+            "start": 424.3,
+            "end": 426.54,
+            "text": " We can also jump into the code section."
+        },
+        {
+            "start": 426.54,
+            "end": 429.38,
+            "text": " So let's look at the cycle detection logic first."
+        },
+        {
+            "start": 429.38,
+            "end": 432.18,
+            "text": " We discussed the logic of the cycle detection."
+        },
+        {
+            "start": 432.18,
+            "end": 434.42,
+            "text": " The directed graph."
+        },
+        {
+            "start": 434.42,
+            "end": 437.98,
+            "text": " Basically, we make a cycle DFS name function,"
+        },
+        {
+            "start": 437.98,
+            "end": 439.94,
+            "text": " which is a Boolean function."
+        },
+        {
+            "start": 439.94,
+            "end": 442.02000000000004,
+            "text": " In which we send our source node,"
+        },
+        {
+            "start": 442.02000000000004,
+            "end": 443.66,
+            "text": " we send our visited Boolean,"
+        },
+        {
+            "start": 443.66,
+            "end": 447.26000000000005,
+            "text": " plus we send something called the recursion path Boolean vector."
+        },
+        {
+            "start": 447.3,
+            "end": 450.14,
+            "text": " When we perform the recursion path Boolean vector,"
+        },
+        {
+            "start": 450.14,
+            "end": 455.34,
+            "text": " we track the path of our path and the vertices in which we perform the recursion."
+        },
+        {
+            "start": 455.34,
+            "end": 459.5,
+            "text": " Now, before the cycle DFS, we mark our source node as visited."
+        },
+        {
+            "start": 459.5,
+            "end": 461.06,
+            "text": " So we will mark this true."
+        },
+        {
+            "start": 461.06,
+            "end": 463.46,
+            "text": " Plus, we also add it to the recursion path."
+        },
+        {
+            "start": 463.46,
+            "end": 467.38,
+            "text": " The recursion path we mark the source node in the recursion path."
+        },
+        {
+            "start": 467.38,
+            "end": 471.42,
+            "text": " After that, we move all the neighbors of our source node loop for all the neighbors."
+        },
+        {
+            "start": 471.42,
+            "end": 475.21999999999997,
+            "text": " So, the neighbors we call these neighbors V."
+        },
+        {
+            "start": 475.21999999999997,
+            "end": 477.18,
+            "text": " The neighbors we call V."
+        },
+        {
+            "start": 477.18,
+            "end": 478.38,
+            "text": " We will check them."
+        },
+        {
+            "start": 478.38,
+            "end": 480.02,
+            "text": " If the neighbor is not visited,"
+        },
+        {
+            "start": 480.02,
+            "end": 481.5,
+            "text": " we have already discussed the logic."
+        },
+        {
+            "start": 481.5,
+            "end": 484.66,
+            "text": " If the neighbor is not visited, we will call this cycle."
+        },
+        {
+            "start": 484.66,
+            "end": 486.66,
+            "text": " We will call this cycle in the cycle,"
+        },
+        {
+            "start": 486.66,
+            "end": 491.06,
+            "text": " we will pass the V in the recursion path of our visit."
+        },
+        {
+            "start": 491.06,
+            "end": 493.46000000000004,
+            "text": " And if we have a true return here,"
+        },
+        {
+            "start": 493.46000000000004,
+            "end": 496.74,
+            "text": " we will also return the true value in that case."
+        },
+        {
+            "start": 496.74,
+            "end": 499.94,
+            "text": " So this is the logic for a non-visited neighbor."
+        },
+        {
+            "start": 499.94,
+            "end": 503.18,
+            "text": " But if we get a visited neighbor,"
+        },
+        {
+            "start": 503.18,
+            "end": 505.46000000000004,
+            "text": " which is our recursion path,"
+        },
+        {
+            "start": 505.46,
+            "end": 508.62,
+            "text": " if we have a neighbor V, which is visited,"
+        },
+        {
+            "start": 508.62,
+            "end": 511.97999999999996,
+            "text": " plus it is also part of the recursion path."
+        },
+        {
+            "start": 511.97999999999996,
+            "end": 514.54,
+            "text": " So, in that case, this is the back edge condition,"
+        },
+        {
+            "start": 514.54,
+            "end": 517.9,
+            "text": " where there is a cycle in the back edge condition,"
+        },
+        {
+            "start": 517.9,
+            "end": 519.14,
+            "text": " where we can check the cycle."
+        },
+        {
+            "start": 519.14,
+            "end": 521.42,
+            "text": " So, we can check the condition for checking the neighbor."
+        },
+        {
+            "start": 521.42,
+            "end": 522.6999999999999,
+            "text": " If the neighbor is visited,"
+        },
+        {
+            "start": 522.6999999999999,
+            "end": 526.8199999999999,
+            "text": " that is, plus if the recursion path value is also true,"
+        },
+        {
+            "start": 526.8199999999999,
+            "end": 529.02,
+            "text": " recursion path of V is also true,"
+        },
+        {
+            "start": 529.02,
+            "end": 531.98,
+            "text": " in that case, we will also return the true value,"
+        },
+        {
+            "start": 531.98,
+            "end": 535.02,
+            "text": " that there is a cycle that exists in the graph."
+        },
+        {
+            "start": 535.06,
+            "end": 537.18,
+            "text": " So, in this way, this is our for loop,"
+        },
+        {
+            "start": 537.18,
+            "end": 538.6999999999999,
+            "text": " which will be completed here."
+        },
+        {
+            "start": 538.6999999999999,
+            "end": 541.5,
+            "text": " If we don't detect any cycle in our for loop,"
+        },
+        {
+            "start": 541.5,
+            "end": 544.18,
+            "text": " in that case, we will go to the last recursion path,"
+        },
+        {
+            "start": 544.18,
+            "end": 548.06,
+            "text": " we will set our source node to remove it from there,"
+        },
+        {
+            "start": 548.06,
+            "end": 551.42,
+            "text": " and here, we will return the false value in the graph,"
+        },
+        {
+            "start": 551.42,
+            "end": 553.06,
+            "text": " we will not exist any cycle."
+        },
+        {
+            "start": 553.06,
+            "end": 556.78,
+            "text": " So, this is the overall logic for detecting a cycle in the graph."
+        },
+        {
+            "start": 556.78,
+            "end": 559.38,
+            "text": " Let's convert this logic into actual C plus code"
+        },
+        {
+            "start": 559.38,
+            "end": 561.1,
+            "text": " for this particular graph."
+        },
+        {
+            "start": 561.1,
+            "end": 564.54,
+            "text": " And then we will talk about the topological sorting logic."
+        },
+        {
+            "start": 564.5799999999999,
+            "end": 567.62,
+            "text": " So, the cycle detection logic is the function"
+        },
+        {
+            "start": 567.62,
+            "end": 569.38,
+            "text": " that we basically have to complete."
+        },
+        {
+            "start": 569.38,
+            "end": 572.02,
+            "text": " First of all, we have to write the name courses in this function"
+        },
+        {
+            "start": 572.02,
+            "end": 575.14,
+            "text": " and write our prerequisites in our graph."
+        },
+        {
+            "start": 575.14,
+            "end": 577.2199999999999,
+            "text": " We basically have to complete our function,"
+        },
+        {
+            "start": 577.2199999999999,
+            "end": 581.14,
+            "text": " which is a Boolean is the cycle DFS function,"
+        },
+        {
+            "start": 581.14,
+            "end": 587.38,
+            "text": " which we have a source node in which we have a vector Boolean visited,"
+        },
+        {
+            "start": 587.38,
+            "end": 590.3,
+            "text": " plus we will have another vector Boolean,"
+        },
+        {
+            "start": 590.3,
+            "end": 592.26,
+            "text": " which will be our recursion path."
+        },
+        {
+            "start": 592.3,
+            "end": 595.7,
+            "text": " And then we will have all the edges information."
+        },
+        {
+            "start": 596.7,
+            "end": 602.9,
+            "text": " Now, first of all, we will talk about the true mark of our visited source node"
+        },
+        {
+            "start": 603.54,
+            "end": 605.02,
+            "text": " that we are visiting the node,"
+        },
+        {
+            "start": 605.02,
+            "end": 609.58,
+            "text": " plus the recursion path in which we will add our source node."
+        },
+        {
+            "start": 609.58,
+            "end": 612.3,
+            "text": " Then we are going to run a loop for all the neighbors."
+        },
+        {
+            "start": 612.3,
+            "end": 615.14,
+            "text": " Now, we will run the loop directly on our neighbors,"
+        },
+        {
+            "start": 615.14,
+            "end": 618.38,
+            "text": " but because we do not know that in our prerequisite information,"
+        },
+        {
+            "start": 618.38,
+            "end": 620.9,
+            "text": " who is the exact neighbors of our source node?"
+        },
+        {
+            "start": 620.9399999999999,
+            "end": 623.4599999999999,
+            "text": " Because we have the information given in the edges,"
+        },
+        {
+            "start": 623.4599999999999,
+            "end": 626.54,
+            "text": " that is random information, all the edges are scattered."
+        },
+        {
+            "start": 626.54,
+            "end": 628.5799999999999,
+            "text": " So, we have to first see the edges of the node"
+        },
+        {
+            "start": 628.5799999999999,
+            "end": 632.3,
+            "text": " that are the edge of which our source node exists."
+        },
+        {
+            "start": 632.3,
+            "end": 635.9,
+            "text": " So, what we will do is, we will run all the edges on the loop,"
+        },
+        {
+            "start": 635.9,
+            "end": 640.06,
+            "text": " i equals 0 to edges dot size i plus plus."
+        },
+        {
+            "start": 640.06,
+            "end": 643.26,
+            "text": " And all edges say we will extract the weak information."
+        },
+        {
+            "start": 643.26,
+            "end": 648.34,
+            "text": " That is, we know that each edge inside this edge is 1,"
+        },
+        {
+            "start": 648.34,
+            "end": 650.14,
+            "text": " which is the edge of the node,"
+        },
+        {
+            "start": 650.18,
+            "end": 652.46,
+            "text": " which means that the weak is going to be the edge of the node."
+        },
+        {
+            "start": 652.46,
+            "end": 654.54,
+            "text": " So, the first value is actually our v value"
+        },
+        {
+            "start": 654.54,
+            "end": 657.8199999999999,
+            "text": " and the second value is actually our u value."
+        },
+        {
+            "start": 657.8199999999999,
+            "end": 663.86,
+            "text": " So, integer v is going to be edges of i comma 0."
+        },
+        {
+            "start": 663.86,
+            "end": 669.98,
+            "text": " And integer u will be edges of i comma 1."
+        },
+        {
+            "start": 669.98,
+            "end": 673.98,
+            "text": " Now, if we know that our source node is equal to this u,"
+        },
+        {
+            "start": 673.98,
+            "end": 675.98,
+            "text": " what will be v? If we find u,"
+        },
+        {
+            "start": 675.98,
+            "end": 677.78,
+            "text": " that means, we find all the source nodes in the edges,"
+        },
+        {
+            "start": 677.78,
+            "end": 680.6999999999999,
+            "text": " so v will be basically our neighbor."
+        },
+        {
+            "start": 680.6999999999999,
+            "end": 682.66,
+            "text": " So, now we can check for our neighbor."
+        },
+        {
+            "start": 682.66,
+            "end": 684.98,
+            "text": " If the neighbor is not visited,"
+        },
+        {
+            "start": 684.98,
+            "end": 688.38,
+            "text": " in that case, we will visit through this function."
+        },
+        {
+            "start": 688.38,
+            "end": 690.22,
+            "text": " We will pass the weak in this function,"
+        },
+        {
+            "start": 690.22,
+            "end": 692.66,
+            "text": " we will pass the visited, we will pass the recursion path,"
+        },
+        {
+            "start": 692.66,
+            "end": 694.5,
+            "text": " plus we will pass the edges."
+        },
+        {
+            "start": 694.5,
+            "end": 697.3399999999999,
+            "text": " And if this function is returned to any neighbor,"
+        },
+        {
+            "start": 697.3399999999999,
+            "end": 699.22,
+            "text": " then we will also return here."
+        },
+        {
+            "start": 699.22,
+            "end": 702.9399999999999,
+            "text": " True value, that yes, there is a cycle that exists."
+        },
+        {
+            "start": 702.9399999999999,
+            "end": 705.54,
+            "text": " But else, if there is a back edge condition,"
+        },
+        {
+            "start": 705.54,
+            "end": 709.3,
+            "text": " that is, recursion path of neighbor is true."
+        },
+        {
+            "start": 709.3,
+            "end": 713.98,
+            "text": " This condition is, this is actually the condition of a back edge."
+        },
+        {
+            "start": 713.98,
+            "end": 718.06,
+            "text": " Here, the back edge means, this is a cycle condition."
+        },
+        {
+            "start": 718.06,
+            "end": 721.62,
+            "text": " So, we will return the true value here,"
+        },
+        {
+            "start": 721.62,
+            "end": 723.6999999999999,
+            "text": " that yes, there is a cycle that exists."
+        },
+        {
+            "start": 723.6999999999999,
+            "end": 726.3399999999999,
+            "text": " So, in this way, our follow-up will be completed."
+        },
+        {
+            "start": 726.3399999999999,
+            "end": 729.9,
+            "text": " After the follow-up, if we don't return the true value,"
+        },
+        {
+            "start": 729.9,
+            "end": 734.86,
+            "text": " then we will remove our source node from recursion path,"
+        },
+        {
+            "start": 734.86,
+            "end": 738.54,
+            "text": " so it will be false and we are going to return a false value from here,"
+        },
+        {
+            "start": 738.54,
+            "end": 740.34,
+            "text": " that there is no cycle that exists."
+        },
+        {
+            "start": 740.34,
+            "end": 742.78,
+            "text": " So, the whole logic of the cycle detection is,"
+        },
+        {
+            "start": 742.78,
+            "end": 745.82,
+            "text": " it will look like this for this particular graph."
+        },
+        {
+            "start": 745.82,
+            "end": 747.78,
+            "text": " Now, how will the logic of the cycle detection come?"
+        },
+        {
+            "start": 747.78,
+            "end": 750.94,
+            "text": " So, first of all, we are trying to solve so many parts."
+        },
+        {
+            "start": 750.94,
+            "end": 752.7,
+            "text": " Here, if the cycle exists,"
+        },
+        {
+            "start": 752.7,
+            "end": 754.5,
+            "text": " then in that case, we will return empty area,"
+        },
+        {
+            "start": 754.5,
+            "end": 755.54,
+            "text": " and if not, it exists,"
+        },
+        {
+            "start": 755.54,
+            "end": 757.82,
+            "text": " then in that case, we will do topological sorting."
+        },
+        {
+            "start": 757.82,
+            "end": 764.1,
+            "text": " So, for that, let us create a Boolean visited area."
+        },
+        {
+            "start": 764.14,
+            "end": 766.38,
+            "text": " So, this was the logic that we have already done."
+        },
+        {
+            "start": 766.38,
+            "end": 770.5,
+            "text": " Boolean visited area, we will initialize it with false values,"
+        },
+        {
+            "start": 770.5,
+            "end": 775.58,
+            "text": " plus we will also have a vector Boolean recursion path."
+        },
+        {
+            "start": 775.58,
+            "end": 778.86,
+            "text": " We are also going to initialize it with false values."
+        },
+        {
+            "start": 778.86,
+            "end": 780.38,
+            "text": " We will create another vector,"
+        },
+        {
+            "start": 780.38,
+            "end": 781.74,
+            "text": " which basically, we will answer,"
+        },
+        {
+            "start": 781.74,
+            "end": 782.98,
+            "text": " which we will return,"
+        },
+        {
+            "start": 782.98,
+            "end": 785.78,
+            "text": " it will be integer answer."
+        },
+        {
+            "start": 785.78,
+            "end": 789.1,
+            "text": " We will do all our nodes for the loop,"
+        },
+        {
+            "start": 789.1,
+            "end": 791.82,
+            "text": " i less than n i plus plus."
+        },
+        {
+            "start": 791.82,
+            "end": 794.0600000000001,
+            "text": " If not of visited of i,"
+        },
+        {
+            "start": 794.0600000000001,
+            "end": 798.1,
+            "text": " i, r, n, b, or r vertex is not visited,"
+        },
+        {
+            "start": 798.1,
+            "end": 800.0200000000001,
+            "text": " in that case, we will check from this cycle,"
+        },
+        {
+            "start": 800.0200000000001,
+            "end": 802.7800000000001,
+            "text": " that what is for us is a cycle that exists for i,"
+        },
+        {
+            "start": 802.7800000000001,
+            "end": 804.5,
+            "text": " so we will pass visited,"
+        },
+        {
+            "start": 804.5,
+            "end": 806.7,
+            "text": " we will pass our recursion path,"
+        },
+        {
+            "start": 806.7,
+            "end": 809.1800000000001,
+            "text": " and the edges information."
+        },
+        {
+            "start": 809.1800000000001,
+            "end": 811.22,
+            "text": " If there is a cycle which exists,"
+        },
+        {
+            "start": 811.22,
+            "end": 812.34,
+            "text": " in that case, we will know,"
+        },
+        {
+            "start": 812.34,
+            "end": 815.38,
+            "text": " if the cycle exists, then we have to return empty vector."
+        },
+        {
+            "start": 815.38,
+            "end": 817.1400000000001,
+            "text": " Answer is already empty,"
+        },
+        {
+            "start": 817.1400000000001,
+            "end": 819.4200000000001,
+            "text": " so we will return our answer from here."
+        },
+        {
+            "start": 819.42,
+            "end": 821.02,
+            "text": " But if there is no cycle,"
+        },
+        {
+            "start": 821.02,
+            "end": 822.9799999999999,
+            "text": " then we will not do any cycle."
+        },
+        {
+            "start": 822.9799999999999,
+            "end": 824.54,
+            "text": " So now we have to perform,"
+        },
+        {
+            "start": 824.54,
+            "end": 828.8199999999999,
+            "text": " now we have to take the topological sorted order,"
+        },
+        {
+            "start": 828.8199999999999,
+            "end": 830.74,
+            "text": " after doing topological sorting."
+        },
+        {
+            "start": 830.74,
+            "end": 832.18,
+            "text": " To sort the topological sorting,"
+        },
+        {
+            "start": 832.18,
+            "end": 833.4599999999999,
+            "text": " that means, the exact order,"
+        },
+        {
+            "start": 833.4599999999999,
+            "end": 836.14,
+            "text": " the exact sequence of courses to get."
+        },
+        {
+            "start": 836.14,
+            "end": 837.4599999999999,
+            "text": " We will make another function,"
+        },
+        {
+            "start": 837.4599999999999,
+            "end": 841.02,
+            "text": " let's call this topological sorted function,"
+        },
+        {
+            "start": 841.02,
+            "end": 842.54,
+            "text": " let's call this topo,"
+        },
+        {
+            "start": 842.54,
+            "end": 845.14,
+            "text": " or topological order."
+        },
+        {
+            "start": 846.14,
+            "end": 848.06,
+            "text": " Now, topological order function,"
+        },
+        {
+            "start": 848.0999999999999,
+            "end": 849.66,
+            "text": " what information we need,"
+        },
+        {
+            "start": 849.66,
+            "end": 852.6199999999999,
+            "text": " first we need our source node,"
+        },
+        {
+            "start": 852.6199999999999,
+            "end": 854.2199999999999,
+            "text": " integer source node,"
+        },
+        {
+            "start": 854.2199999999999,
+            "end": 859.2199999999999,
+            "text": " and also require a Boolean visited array,"
+        },
+        {
+            "start": 859.2199999999999,
+            "end": 860.9799999999999,
+            "text": " and for topological sorting,"
+        },
+        {
+            "start": 860.9799999999999,
+            "end": 863.38,
+            "text": " we use a stack."
+        },
+        {
+            "start": 863.38,
+            "end": 865.06,
+            "text": " So this is the basic information,"
+        },
+        {
+            "start": 865.06,
+            "end": 867.9799999999999,
+            "text": " plus we will require our graph information,"
+        },
+        {
+            "start": 867.9799999999999,
+            "end": 871.4599999999999,
+            "text": " that means, we will require our edges information."
+        },
+        {
+            "start": 871.4599999999999,
+            "end": 873.26,
+            "text": " So this basic information we need,"
+        },
+        {
+            "start": 873.26,
+            "end": 876.14,
+            "text": " let's look at the general logic of topological sorting."
+        },
+        {
+            "start": 876.18,
+            "end": 877.38,
+            "text": " In topological sorting,"
+        },
+        {
+            "start": 877.38,
+            "end": 879.3,
+            "text": " we will actually use a DFS,"
+        },
+        {
+            "start": 879.3,
+            "end": 881.8199999999999,
+            "text": " so we can reuse this function in a way."
+        },
+        {
+            "start": 881.8199999999999,
+            "end": 883.9,
+            "text": " What does the function mean to reuse?"
+        },
+        {
+            "start": 883.9,
+            "end": 885.74,
+            "text": " Let's suppose if we have a DFS function,"
+        },
+        {
+            "start": 885.74,
+            "end": 888.26,
+            "text": " now we can name this function,"
+        },
+        {
+            "start": 888.26,
+            "end": 890.02,
+            "text": " topological sorted order,"
+        },
+        {
+            "start": 890.02,
+            "end": 891.34,
+            "text": " and what will the function return?"
+        },
+        {
+            "start": 891.34,
+            "end": 893.26,
+            "text": " Actually, this function will not return anything,"
+        },
+        {
+            "start": 893.26,
+            "end": 895.18,
+            "text": " this void value will return,"
+        },
+        {
+            "start": 895.18,
+            "end": 896.26,
+            "text": " and in this function,"
+        },
+        {
+            "start": 896.26,
+            "end": 897.78,
+            "text": " we need a recursion path,"
+        },
+        {
+            "start": 897.78,
+            "end": 900.3,
+            "text": " we are actually going to pass a stack."
+        },
+        {
+            "start": 900.3,
+            "end": 901.26,
+            "text": " This stack,"
+        },
+        {
+            "start": 901.26,
+            "end": 902.58,
+            "text": " this is actually for us,"
+        },
+        {
+            "start": 902.58,
+            "end": 904.22,
+            "text": " our topological sorted order,"
+        },
+        {
+            "start": 904.22,
+            "end": 906.74,
+            "text": " will store in the reverse fashion."
+        },
+        {
+            "start": 906.74,
+            "end": 908.74,
+            "text": " Now, how do we do topological sorting?"
+        },
+        {
+            "start": 908.74,
+            "end": 910.98,
+            "text": " As we enter our function in DFS,"
+        },
+        {
+            "start": 910.98,
+            "end": 913.02,
+            "text": " first of all, we visit our source,"
+        },
+        {
+            "start": 913.02,
+            "end": 915.22,
+            "text": " then we actually visit all the neighbors."
+        },
+        {
+            "start": 915.22,
+            "end": 916.74,
+            "text": " So we need to visit the source node,"
+        },
+        {
+            "start": 916.74,
+            "end": 919.7,
+            "text": " and then we will run a loop on all our neighbors."
+        },
+        {
+            "start": 919.7,
+            "end": 921.34,
+            "text": " If there is no neighbor unvisited,"
+        },
+        {
+            "start": 921.34,
+            "end": 923.3000000000001,
+            "text": " first of all, we will visit them."
+        },
+        {
+            "start": 923.3000000000001,
+            "end": 924.34,
+            "text": " Visit the neighbor,"
+        },
+        {
+            "start": 924.34,
+            "end": 927.02,
+            "text": " let's remove all of this."
+        },
+        {
+            "start": 927.02,
+            "end": 927.98,
+            "text": " Visit the neighbor,"
+        },
+        {
+            "start": 927.98,
+            "end": 930.02,
+            "text": " we are going to call the same function,"
+        },
+        {
+            "start": 930.02,
+            "end": 931.34,
+            "text": " for our neighbor,"
+        },
+        {
+            "start": 931.34,
+            "end": 933.38,
+            "text": " for visited and for the stack."
+        },
+        {
+            "start": 933.42,
+            "end": 935.3,
+            "text": " So, our for loop is very small,"
+        },
+        {
+            "start": 935.3,
+            "end": 938.42,
+            "text": " we do not need to check the as such in this,"
+        },
+        {
+            "start": 938.42,
+            "end": 940.5,
+            "text": " and just go into the DFS,"
+        },
+        {
+            "start": 940.5,
+            "end": 942.1,
+            "text": " push the stack,"
+        },
+        {
+            "start": 942.1,
+            "end": 944.7,
+            "text": " and then we will do our source node."
+        },
+        {
+            "start": 944.7,
+            "end": 947.34,
+            "text": " So this is the logic for topological sorting."
+        },
+        {
+            "start": 947.34,
+            "end": 949.7,
+            "text": " So let's convert this logic into C++ code."
+        },
+        {
+            "start": 949.7,
+            "end": 950.5,
+            "text": " So here,"
+        },
+        {
+            "start": 950.5,
+            "end": 952.46,
+            "text": " we have written all these variables,"
+        },
+        {
+            "start": 952.46,
+            "end": 953.66,
+            "text": " before the variables,"
+        },
+        {
+            "start": 953.66,
+            "end": 956.46,
+            "text": " we will mark the visited source,"
+        },
+        {
+            "start": 956.46,
+            "end": 957.46,
+            "text": " as true,"
+        },
+        {
+            "start": 957.46,
+            "end": 960.18,
+            "text": " and then we will run all the neighbors."
+        },
+        {
+            "start": 960.18,
+            "end": 962.58,
+            "text": " Now, we will not get directly our neighbors,"
+        },
+        {
+            "start": 962.62,
+            "end": 964.6600000000001,
+            "text": " so basically, we will run all the graph"
+        },
+        {
+            "start": 964.6600000000001,
+            "end": 966.14,
+            "text": " on the edges,"
+        },
+        {
+            "start": 966.14,
+            "end": 967.4200000000001,
+            "text": " we will have to run the same loop,"
+        },
+        {
+            "start": 967.4200000000001,
+            "end": 968.94,
+            "text": " so let's copy this."
+        },
+        {
+            "start": 968.94,
+            "end": 970.6600000000001,
+            "text": " So, we will run all the edges,"
+        },
+        {
+            "start": 970.6600000000001,
+            "end": 972.46,
+            "text": " we will figure out the UNV,"
+        },
+        {
+            "start": 972.46,
+            "end": 974.0200000000001,
+            "text": " as we will check that we are fine,"
+        },
+        {
+            "start": 974.0200000000001,
+            "end": 975.26,
+            "text": " we got our neighbor,"
+        },
+        {
+            "start": 975.26,
+            "end": 976.26,
+            "text": " so for the neighbor,"
+        },
+        {
+            "start": 976.26,
+            "end": 978.6600000000001,
+            "text": " instead of checking for all of these conditions,"
+        },
+        {
+            "start": 978.6600000000001,
+            "end": 983.94,
+            "text": " we are just going to directly call the topological sorting order function,"
+        },
+        {
+            "start": 983.94,
+            "end": 985.86,
+            "text": " where we will place a call for the neighbor,"
+        },
+        {
+            "start": 985.86,
+            "end": 988.1,
+            "text": " we will pass the visited stack,"
+        },
+        {
+            "start": 988.1,
+            "end": 991.26,
+            "text": " plus we will pass our edges."
+        },
+        {
+            "start": 991.26,
+            "end": 993.46,
+            "text": " So this is going to be our for loop,"
+        },
+        {
+            "start": 993.46,
+            "end": 994.46,
+            "text": " and at the end of this,"
+        },
+        {
+            "start": 994.46,
+            "end": 997.7,
+            "text": " we will push our stack inside our source node."
+        },
+        {
+            "start": 997.7,
+            "end": 1001.22,
+            "text": " So this is the entire logic for topological sorting."
+        },
+        {
+            "start": 1001.22,
+            "end": 1002.62,
+            "text": " So here, what we have to do,"
+        },
+        {
+            "start": 1002.62,
+            "end": 1005.14,
+            "text": " first of all, we have to create a stack,"
+        },
+        {
+            "start": 1005.14,
+            "end": 1007.14,
+            "text": " which will be empty."
+        },
+        {
+            "start": 1007.14,
+            "end": 1009.34,
+            "text": " Plus, we will initialize our Boolean visited vector"
+        },
+        {
+            "start": 1009.34,
+            "end": 1012.14,
+            "text": " with false values,"
+        },
+        {
+            "start": 1012.14,
+            "end": 1014.26,
+            "text": " so we will assign the visited dot,"
+        },
+        {
+            "start": 1014.26,
+            "end": 1017.9,
+            "text": " and then we will assign all the end values to false values."
+        },
+        {
+            "start": 1017.9,
+            "end": 1019.58,
+            "text": " After that, in the same manner,"
+        },
+        {
+            "start": 1019.58,
+            "end": 1021.14,
+            "text": " we will call our function,"
+        },
+        {
+            "start": 1021.18,
+            "end": 1023.86,
+            "text": " until we don't visit all the neighbors."
+        },
+        {
+            "start": 1023.86,
+            "end": 1026.42,
+            "text": " And all the vertices we will visit,"
+        },
+        {
+            "start": 1026.42,
+            "end": 1029.02,
+            "text": " so here, if there is no vertex, if there is an unvisited,"
+        },
+        {
+            "start": 1029.02,
+            "end": 1030.3,
+            "text": " then for that,"
+        },
+        {
+            "start": 1030.3,
+            "end": 1033.46,
+            "text": " we will call the topological order function with i,"
+        },
+        {
+            "start": 1033.46,
+            "end": 1034.3,
+            "text": " with visited,"
+        },
+        {
+            "start": 1034.3,
+            "end": 1037.06,
+            "text": " and our stack along with r."
+        },
+        {
+            "start": 1037.06,
+            "end": 1039.22,
+            "text": " So all the vertices we have here,"
+        },
+        {
+            "start": 1039.22,
+            "end": 1041.7,
+            "text": " will be visited."
+        },
+        {
+            "start": 1041.7,
+            "end": 1043.02,
+            "text": " And at the end,"
+        },
+        {
+            "start": 1043.02,
+            "end": 1044.02,
+            "text": " the actual order,"
+        },
+        {
+            "start": 1044.02,
+            "end": 1046.1,
+            "text": " that is stored in the stack."
+        },
+        {
+            "start": 1046.1,
+            "end": 1048.06,
+            "text": " So, to extract the order from the stack,"
+        },
+        {
+            "start": 1048.06,
+            "end": 1049.1399999999999,
+            "text": " we will run a loop,"
+        },
+        {
+            "start": 1049.1399999999999,
+            "end": 1051.1,
+            "text": " we will empty our stack,"
+        },
+        {
+            "start": 1051.1399999999999,
+            "end": 1053.1799999999998,
+            "text": " till the stack size is greater than zero."
+        },
+        {
+            "start": 1053.1799999999998,
+            "end": 1055.1,
+            "text": " We will add the answer vector in it,"
+        },
+        {
+            "start": 1055.1,
+            "end": 1056.86,
+            "text": " and then we will push back,"
+        },
+        {
+            "start": 1056.86,
+            "end": 1058.9399999999998,
+            "text": " the top of the stack value,"
+        },
+        {
+            "start": 1058.9399999999998,
+            "end": 1062.1799999999998,
+            "text": " after that, we will pop up our values,"
+        },
+        {
+            "start": 1062.1799999999998,
+            "end": 1063.82,
+            "text": " and then we will pop up the values,"
+        },
+        {
+            "start": 1063.82,
+            "end": 1067.3,
+            "text": " and at the end, we are going to return our answer value."
+        },
+        {
+            "start": 1067.3,
+            "end": 1069.1399999999999,
+            "text": " So, if we summarize our approach,"
+        },
+        {
+            "start": 1069.1399999999999,
+            "end": 1070.1799999999998,
+            "text": " what we basically did,"
+        },
+        {
+            "start": 1070.1799999999998,
+            "end": 1071.5,
+            "text": " we did the first cycle detection."
+        },
+        {
+            "start": 1071.5,
+            "end": 1072.62,
+            "text": " The cycle exists,"
+        },
+        {
+            "start": 1072.62,
+            "end": 1075.4199999999998,
+            "text": " in that case, we have returned empty vector."
+        },
+        {
+            "start": 1075.4199999999998,
+            "end": 1076.62,
+            "text": " If the cycle does not exist,"
+        },
+        {
+            "start": 1076.62,
+            "end": 1080.2199999999998,
+            "text": " then we have a directed A-Cyclic graph."
+        },
+        {
+            "start": 1080.26,
+            "end": 1082.18,
+            "text": " To this case, we have actually found out"
+        },
+        {
+            "start": 1082.18,
+            "end": 1083.78,
+            "text": " the topological sorted order,"
+        },
+        {
+            "start": 1083.78,
+            "end": 1086.18,
+            "text": " and then we have returned that order to our answer vector,"
+        },
+        {
+            "start": 1086.18,
+            "end": 1088.06,
+            "text": " and then we have returned the store."
+        },
+        {
+            "start": 1088.06,
+            "end": 1090.74,
+            "text": " This is the code logic of topological sorting,"
+        },
+        {
+            "start": 1090.74,
+            "end": 1092.78,
+            "text": " and this is the code logic for cycle detection"
+        },
+        {
+            "start": 1092.78,
+            "end": 1093.78,
+            "text": " and directed graphs."
+        },
+        {
+            "start": 1093.78,
+            "end": 1096.7,
+            "text": " Already the old lectures have been discussed in this."
+        },
+        {
+            "start": 1096.7,
+            "end": 1097.82,
+            "text": " And before we run the code,"
+        },
+        {
+            "start": 1097.82,
+            "end": 1099.3,
+            "text": " there is just this small thing"
+        },
+        {
+            "start": 1099.3,
+            "end": 1101.54,
+            "text": " that we need to fix in the code."
+        },
+        {
+            "start": 1101.54,
+            "end": 1102.94,
+            "text": " This cycle DFS,"
+        },
+        {
+            "start": 1102.94,
+            "end": 1105.8600000000001,
+            "text": " our A-JU condition is this L-SIF condition,"
+        },
+        {
+            "start": 1105.8600000000001,
+            "end": 1108.66,
+            "text": " this will actually be after this."
+        },
+        {
+            "start": 1108.7,
+            "end": 1110.22,
+            "text": " That means, here,"
+        },
+        {
+            "start": 1110.22,
+            "end": 1111.94,
+            "text": " this is the condition for the back edge."
+        },
+        {
+            "start": 1111.94,
+            "end": 1113.7,
+            "text": " This means, this condition will be after this."
+        },
+        {
+            "start": 1113.7,
+            "end": 1114.94,
+            "text": " When we are visited,"
+        },
+        {
+            "start": 1114.94,
+            "end": 1116.26,
+            "text": " that is true."
+        },
+        {
+            "start": 1116.26,
+            "end": 1119.02,
+            "text": " That means, when we have L,"
+        },
+        {
+            "start": 1119.02,
+            "end": 1121.66,
+            "text": " plus that is also part of the recursion path."
+        },
+        {
+            "start": 1121.66,
+            "end": 1124.22,
+            "text": " So, let's run our code,"
+        },
+        {
+            "start": 1124.22,
+            "end": 1127.5400000000002,
+            "text": " and we have successfully passed the test cases and submitted."
+        },
+        {
+            "start": 1127.5400000000002,
+            "end": 1130.5800000000002,
+            "text": " So, in this case, we solve the problem of core schedule 2,"
+        },
+        {
+            "start": 1130.5800000000002,
+            "end": 1133.6200000000001,
+            "text": " and this is how we actually use multiple concepts in graph"
+        },
+        {
+            "start": 1133.6200000000001,
+            "end": 1135.1000000000001,
+            "text": " to solve a single problem."
+        },
+        {
+            "start": 1135.1000000000001,
+            "end": 1136.5800000000002,
+            "text": " This question was fairly easy."
+        },
+        {
+            "start": 1136.58,
+            "end": 1137.58,
+            "text": " So, for this question,"
+        },
+        {
+            "start": 1137.58,
+            "end": 1138.58,
+            "text": " there are two prerequisite,"
+        },
+        {
+            "start": 1138.58,
+            "end": 1139.58,
+            "text": " which is important."
+        },
+        {
+            "start": 1139.58,
+            "end": 1141.46,
+            "text": " One is, we have to sort out the topological."
+        },
+        {
+            "start": 1141.46,
+            "end": 1144.8999999999999,
+            "text": " The other is, we need to detect the cycle of the directed graphs."
+        },
+        {
+            "start": 1144.8999999999999,
+            "end": 1145.8999999999999,
+            "text": " And the third is,"
+        },
+        {
+            "start": 1145.8999999999999,
+            "end": 1146.8999999999999,
+            "text": " the most important quality."
+        },
+        {
+            "start": 1146.8999999999999,
+            "end": 1149.3,
+            "text": " We need to recognize this question"
+        },
+        {
+            "start": 1149.3,
+            "end": 1151.22,
+            "text": " that this is actually a graph problem."
+        },
+        {
+            "start": 1151.22,
+            "end": 1155.02,
+            "text": " And we need to apply a concept of graph algorithms."
+        },
+        {
+            "start": 1155.02,
+            "end": 1156.06,
+            "text": " But apart from that,"
+        },
+        {
+            "start": 1156.06,
+            "end": 1157.62,
+            "text": " if we have already seen the two or three lectures in the OLD,"
+        },
+        {
+            "start": 1157.62,
+            "end": 1158.62,
+            "text": " and we have seen the series in the series,"
+        },
+        {
+            "start": 1158.62,
+            "end": 1161.4599999999998,
+            "text": " then this question was actually a fairly easy question to solve."
+        },
+        {
+            "start": 1161.4599999999998,
+            "end": 1163.5,
+            "text": " So, I hope that we have successfully completed today's lecture."
+        },
+        {
+            "start": 1163.5,
+            "end": 1165.1,
+            "text": " You can mark it in the comments."
+        },
+        {
+            "start": 1165.1,
+            "end": 1166.26,
+            "text": " This is what we can also share."
+        },
+        {
+            "start": 1166.26,
+            "end": 1167.1799999999998,
+            "text": " Progress with me on Twitter,"
+        },
+        {
+            "start": 1167.1799999999998,
+            "end": 1168.4599999999998,
+            "text": " which is coming up on each description box."
+        },
+        {
+            "start": 1168.4599999999998,
+            "end": 1169.4599999999998,
+            "text": " And then we will go in."
+        },
+        {
+            "start": 1169.4599999999998,
+            "end": 1170.6599999999999,
+            "text": " Today, we will have a new lecture"
+        },
+        {
+            "start": 1170.6599999999999,
+            "end": 1172.4599999999998,
+            "text": " and then keep learning and keep exploring."
+        }
+    ]
+}

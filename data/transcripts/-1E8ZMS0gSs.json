@@ -1,0 +1,2548 @@
+{
+    "video_id": "-1E8ZMS0gSs",
+    "title": "Detect & Remove Cycle in Linked List | DSA Series by @shradhaKD",
+    "language": "hi",
+    "text": " I have drawn in welcome to the complete DSC series and today we are going to learn about an important linked list concept which is to detect and remove a cycle or a loop in a linked list. Now if we want to concept any of the concepts, then we will get the list in the list. Also there is a link for a company wise DSC sheet in the description box. So first of all we will divide this problem into two parts. First of all we will solve the problem which is to detect a cycle or a loop in a linked list. After that we will explain how we can remove the loop from the cycle. So let's focus on the first part of the problem which is to detect cycle in a linked list. For example, we have this linked list. Now in question, we have some linked list given in this way. We know that our normal linked list is that is a linear data structure. That is, from this way our different nodes are connected and finally the last node is pointing to null. Now the twist in the question is that whatever the link list is given or it can be a normal plain linked list or it can be a loop in that linked list. The last node of the linked list is that it is getting connected to one of the nodes inside the linked list itself. Because of which our linked list is never ending linked and it gets a loop in it. So in question we will check that if we don't exist in the linked list then we will return it and if we exist in this way then we will return it in the true. This is also problem number 144 on lead code which is given in our linked list structure and we have to complete this function which is called has cycle which is given in our linked list and we have to return it as a true or true. So for example we have already created a linked list. To detect this linked list we want to detect whether it exists in this linked list or not. Now to solve this problem we use a very classical approach which is called the slow fast pointer approach. We covered the slow fast pointer approach in our last linked list lecture. Let's look at this again. Basically in this approach we take two pointers. One pointer is our slow pointer, one pointer is our first pointer. If this is the linked list head then both of us slow pointer and also initialize our fast pointer with the head value. So we initialize slow with the head value and fast with the head value. And we always try to move the slow pointer with plus 1 or plus 1. So if the slow pointer is here then it will update the next node with plus 1 and plus 1 and plus 1. Similarly we always update the fast pointer by 2. That is the fast pointer is here now then it will update the next time from plus 2 to 3. So we move the slow and fast pointer from this way. Now the slow fast pointer we use to detect a cycle in the linked list is we cover the mathematical proof in detail. So first we solve our problem and then we are going to analyze the approach we are using which is logically worked. So the slow pointer is here, the fast pointer is here. But we move the slow and fast pointers with plus 1 and plus 2. And if there is a cycle in our linked list which exists then we always think that the slow pointer value will become equal to my fast pointer value. For example these are my slow and fast pointers. If we have taken the slow and fast and we have taken 1 to 1. This time when we will update the slow and fast value, we will move the slow and fast update to 1, 2 and 2. Next time the slow will be here and fast update to 2 and 1 and 2. So as soon as the slow and fast moves, they are meeting at this point. So slow and fast means that our linked list is a cycle which exists. These slow and fast pointers will not move even then if we don't have any loop in the linked list. For example, let us create a cycle which is not in any loop. If we take an example of this linked list, so here our slow pointer will be here, here our fast pointer will be here. Slow pointer will move by 1, fast move by 2. Then our slow pointer will move by 1, fast pointer will move by 2. Then we cannot move the fast pointer as such, so we will stop here. Slow and fast will never meet where no loop is there. Because fast always moves with double speed, so slow will never be able to reach with fast. Slow and fast will never reach with fast, when our pointers move in a loop. And then we will discuss the mathematical proof in the next talk. So basically the approach is, we take two pointers and in both the pointers, we initialize the head value. Then we will move a loop. Basically we want to move our slow and fast pointers by 1 and by 2. So the slow means that every time the slow pointer value will be the slow, next and every time the fast pointer value will be the fast's next. So our loop should go up to the point, until we have the fast pointer, we have the next next value of the next. So we need to check the conditions within our while loop. First of all we will check the condition that what our fast is not equal to null. So we need to wait till we get the fast value of null. Which is the case for an even size linked list. Even size linked list means that let's suppose that our linked list looks like this, which is in the even number of nodes. If we start from here, from here to here, then we will move our slow by 1, fast move by 2, from here to here, we will move our slow by 1, fast move by 1 and 2. So we will point the null value now. So as soon as we get the null, we will get the loop from our loop. So first indicator is that fast should not be equal to null, so we need to run our loop. In the second case, we get an even size linked list. Which is that if I remove this, let's suppose we start with slow and fast. We will start with slow and then we will update fast and then we will move. Now we know that our fast value cannot move further. Because fast always moves from plus 2. So in this case, when the next fast becomes equal to null, we will get the loop from that case. Because if the next fast becomes null, then the null value of the next does not exist. So in our condition, we will check that fast is not equal to null and our fast is next. That should also be not equal to null. If these two conditions are true, then we will run our loop. That is, we will move from the slow to plus 1 and from the fast to plus 2. If both of them reach 1, that means if we have come out from this loop, that means that the fast is reached to the end of the linked list. That means that there is no loop in our linked list. That means if we have come out from this loop, we can directly return false value because there is no loop in our linked list. But if we look at this while loop, if there comes a point after we have updated slow and fast, where the slow and fast value is equal, like in this case, the slow and fast value is equal to that. That means the case in which we have a cycle, which is in the linked list. That means after updating both of them, we can check that if our slow becomes equal to our fast value, then this case will exist, that means we will catch up with the slow pointer fast when we have a loop in which we can directly return true as our final answer. So this is the entire logic to check if a linked list contains a cycle or not. So let us convert the pseudo code into actual code and then we will talk about the mathematical proof. So in the question of what we have to complete this function, to complete this function, we will make two pointers of this list node, one of our slow pointer, which we will initialize with the head, and in similar way, we will create one more pointer, which is the fast pointer also initialized with head. Here we will run our loop, until our fast is not equal to null, and until the fast is also not equal to null value. We will have to update the slow, that is slow, the slow is next, and we will have to update the fast by 2, that is fast, the next step of fast, next. After updating, we will check every time, if our slow value is equal to fast, then in that case, the loop exists, cycle exists, that is, we will return the true value from here, and if we come out of this wild loop, then we can return directly, because we have no cycle in which the linked list exists. Now let us run our code and submit it. So we have successfully completed the question, and this is how we find out if our linked list contains a cycle or not. Now this is the mathematical proof of the method, let us talk about it once, and then we will finally talk about how we can remove the cycle within our linked list. Now, before we prove the mathematical, the important disclaimer is that, generally, in interviews, no mathematical proof will be asked, detect and remove the cycle, but I will also advise you that, if we solve this important question, then we have to try to understand the proof by looking at the mathematical proof, because this is our fundamental understanding of the entire problem, it is going to be a lot of trouble. And this question is, many students are learning this question, and the approach of this question is going to be removed from it, and then we will look at the mathematical proof. So we will actually know that behind the seeds, which logic is it, which path is it, which reasoning is it is working on, behind this approach, which we use to solve the question. Basically, when we talk about the mathematical proof, we imagine a general linked list. Our general linked list, which exists within a loop, we can imagine that it starts from here, this is the head, and this is the end of the linked list. Now if someone exists within that loop, then our last node of our linked list will be attached to a middle node, so in this way, someone exists within that loop. Now assume that within our linked list, this node, where our connection is basically, this node, where our cycle exists in a way. Starting, that is, from head to this cycle, this cycle point, the distance, this distance is equal to some x distance. And our entire distance of the loop, this distance is equal to some d distance. We have used arbitrary values, which can be assumed by x. Like for this linked list, our x value is 1,2,3 nodes, or the connections, so this distance is equal to 2 connections. That value can be something. So this is sum value x, this is sum value d. We know that if we talk about a normal linked list, and if we take two pointers, slow and fast pointer, then in the beginning, our slow pointer is here, and here our fast pointer is here. So in the beginning, our slow and fast pointer distance is equal to 0. When we update one time, values, then this time, the distance between slow and fast pointer, will be updated and then we will update the values. So again, the distance between slow and fast pointer, this time, the distance will be 2k equal to 0. Similarly, if we update the values again, then this time, the distance between slow and fast pointer, will be 3. So every time, our slow and fast pointer distance, is increased with plus 1. Now, no cycle in linked list exists. So a point will come where our fast pointer will reach our end. And if no cycle does not exist, then the fast pointer, as soon as the end will reach, we will come out from the loop, and the slow and fast pointer value will never be equal. But if we take a case like this, in which we have a loop in linked list, then we will meet each other at any point, and then we will see an example. Let us suppose that this is our slow pointer, which exists at any point, when our slow pointer is here, then we will see that there will be a loop in the middle of the loop. Let us assume that the fast pointer is here, in the loop, then there is a distance between them, which can exist in K distance, which means starting point, where slow and fast pointer, now when both of them are part of their loop, then in between the initial distance, that is equal to K. Now we know, just like we have increased our slow and fast pointer, if the initial distance is equal to K value, then next time, we have a distance K plus 1, next time, we have a distance K plus 2, next time, we have a distance K plus 3, and if a point like this, when a distance is equal to D, then the distance between the two points, which are in the loop, and a total length of the loop is equal to K value D. And both of those values, in between the two points, if the distance is D, then by saying that, if my slow pointer is here, and the fast pointer is distance from D, then the slow pointer is the distance from D, that is exactly the same position. The slow pointer is here, và fast pointer, d distance & d, slow & fast pointer, kona, s point, d distance, kona, s point, s point, s point, s point, s point, s point, s point, Question is, if a link list is under cycle exists, so we have to remove the exact node where our cycle begins or starts. Like, if we take this link list example, so in this link list, this is the exact node where our cycle starts. Or we can say this is the node which is the cycle form. So we have two categories of questions. One category of questions is, in which we have the node which starts with the link list. We have to find out the node which starts with the cycle. The second question is, if we want to remove the cycle from the link list, that is, we want to remove the cycle. For both these questions, we should know how to figure out this node. Because if we take the starting node, then we should know how to remove this node. And to remove the cycle from the link list, we had to do something. Our starting node starts with the cycle node, just the first node. We simply have to point this node to the null value. Like, if we point the null to the 5th node, this connection will break. Connection will break, that is, we removed the cycle. So for both the cases, we should figure out this starting node. Now let us talk about how we figure out our starting node. To figure out the starting node, we first have to find out that there is a cycle in our link list that exists. So first of all, this is the only way to find if a cycle exists or not. And to find this, we use our slow fast approach. So slow fast point is important to find out this starting node. So slow fast point is the meaning of starting with the slow. We will start with the slow fast. Slow 1 to update, fast 1 to 2 to update. Slow 1 to update, fast 1 to 2 to update. Slow 1 to update, fast 1 to 2 to update. This is the meeting point where we are going to meet the slow and fast. Where we have figured out that there is a cycle in the link list that exists. As we know, there is a cycle in the link list. First of all, the next thing we have to do is initialize our slow pointer with the head value. That means we will take our slow pointer back. Where our head exists. So why we have done this and the steps we have to do in the approach are the mathematical proofs we will discuss. So first of all, let's look at the approach. We initialize the slow pointer with the head value. And this time we will update the slow and fast pointers. But this time we will move the slow from plus 1 to the plus 1. And we will move the fast from the plus 1 to the plus 1. Until the second value of both is equal to the equal. That is, we will run a loop. We will run a while loop. Until the slow is not equal to my fast pointer. What we will do every time. We will update the slow to the plus 1. That means the slow will become equal to the slow next. We will update the fast from the plus 1. That means the fast will become equal to the fast next. And they will update till the end. Until the same value of both is equal. They are pointing to the same node. So we will update the slow by 1. We will update the fast by 1. We will update the slow by 1. We will update the fast by 1. And finally, we will meet both of them. This meeting point is the starting point of the cycle. This mathematical proof is where both of these pointers meet where our cycle's starting point is. So we can return our starting point to our slow pointer. Or we can return our fast pointer as our answer. So basically the first task is to figure out if my linked list contains a cycle or not. As the cycle will be, we will initialize the slow pointer with the head value. And we will update the slow and fast by 1. And as we return the slow and fast by 1. As our starting point of the linked list. So we will start our linked list by figuring out the starting point. So once we convert the pseudo code to the actual code and then we will talk about the mathematical proof. So in the question, we have to complete this function. In this function, we have to detect the cycle first. So let us create two pointers. List node, slow, we will initialize the head. And list node, fast, we will initialize the head. Now we know the cycle detection is already in the description. So until our fast is not equal to null and until the fast is not equal to null. Till then we have to update the slow by 1. So the slow will be the slow next. The fast will be the fast to the next. And if both of them are same at any point, then we have the cycle existing. Now the cycle does not exist. We can make another extra Boolean variable to detect it. We can initialize the false value. If we have the same value of the slow, then we will do the cycle. And we have to break the loop from this loop. Break is important because we want to preserve this fast value. Where we have the slow first time equal. So we will break it. We will check here. If this cycle is from this loop, then we will come out. But the cycle is equal to false. So in this case, we have to return the null value from our question. If we do not do the cycle, then we will return the null value of the cycle. If we do not return null value, then we will return the null value of the cycle. If we do the cycle, then we will initialize the slow again. Till the slow is not equal to the fast pointer. Every time we are going to update the slow, we will update the fast. As both the updates are updated, we will always have the same point. When both the equal are equal, then the starting point of our cycle is the linked list. So we have returned the slow. So this is the entire logic to detect if our linked list has a cycle or not. And as such, we return the starting point of the cycle. So once again, we run and now let us submit it. So in this way, we have successfully figured out what is the starting point of the linked list. Now we are going to consider the mathematical logic behind the approach. So the mathematical logic takes the same old example, which exists in our linked list. And in this linked list, there is a connection form in the middle of which the cycle is created. Now let us assume some distance here. Let us suppose that this distance between the head and the starting point is our starting point. This distance is equal to some value x. Our loop distance is a total distance of a value dk. Now let us suppose that our slow and fast pointer is the linked list of a loop point. If the cycle exists, then we will meet it on a node. So the node that we meet at the point, we assume that starting point is equal to the value x. This is the starting value and this is the head pointer. Starting node of the linked list cycle is starting node of the starting point, where we are meeting. Here the distance is equal to some y distance. And here the distance of the cycle is equal to some d-y distance. So when we meet the slow and fast pointers, then they will cover some distance. If we take the slow pointer distance, then we can say that the slow pointer must have run this x distance. Then the loop will be placed on the other side of the circle. And finally when the distance of the cycle is travelling here, then the y distance will be travelled. So the slow pointer is the initial x distance. Then we will place the loop number of the circle here. That means, we have to travel this multiplied by d times the loop. Plus, we will be able to travel the y distance and reach the slow pointer. So we have to travel some y distance. Similarly, when we meet the slow and fast, the distance will be travelled. The fast also started from the head. The fast also travelled the x distance. Then we will place the loop number of the circle. Suppose we have placed the loop number of the circle. And after that, when the loop is placed on the circle, then the y distance will be travelled. So the slow pointer will travel the first time. So the slow pointer will travel the first time. We know that the fast pointer is always the slow pointer. Because the fast is going from double speed. So the distance will be travelled. The fast has travelled the distance. That means, x plus bd plus y. This is equal to 2 multiplied by the slow distance, which is x plus a d plus y. So what we will do is solve this equation. So this will be x plus bd plus y is equal to 2x plus 2 a d plus 2 y. We will take x to the right side. So this will get cut by the x. This will get cut by bd minus 2 a d minus y. We have this value. So what we can say is, x is equal to d b minus 2 a minus y. And this b and a, these were two constant values. Basically, a distance was travelled by a distance. b times a distance was travelled by b. So b minus 2 a will also have some constant value. So this b minus 2 a can be replaced with some constant value. So we have a very unique equation. And the unique equation is that x is equal to k d minus y. Now let's take a look at the equation. x is equal to k d minus y. Can we re-change and write this? This is equal to k minus 1 d plus d minus y. We have expanded the same expression and changed the expression to two different expressions. This is our value and this is our value. Now let's take a look at the equation. So what we can say is that the x distance that exists in our linked list is equal to some constant number of times. We are travelling our d distance. D distance is travelling the constant number of times in our loop. We are moving around the loop plus this d minus 1 distance is travelling the loop. So much that if we travel the loop that is equivalent to coming from the head value to this starting point. Basically we are saying that we are starting to re-initialize our own flow to the head value. The point of the point is that if the slope was first, then we would have to travel the slope to the head. Now the slope is taking the head value of the starting point. This will be the distance that will travel the second loop in the slope. The time that we travel the slope is the distance that will travel the next time. If we see logically, if we run the distance from the same speed, then the distance will travel the first point. If we travel the first point, then we would have to travel the first d minus y distance. D minus y distance means that the first point is on this node. D minus y distance will be travelling the starting node. That means we will move from here to here. That d minus y distance will travel and fast will now come to this starting point. Plus we would have to travel the constant times d. That means our fast pointer will be placed on the loop of some constant time. When the fast is placed on the starting point, then we would have to travel from here to here. We would have to travel from some x distance to some x distance. That means if we travel from one slope to the other, then we would have to travel from the starting to the head. So, the time that we travel the next time, then we would have to travel from the same time to the first point. Next time, when we will meet both the points, then we would have to meet the linked cycle. This is the mathematical logic behind this. This is not a question of such as the mathematical logic behind the fundamental understanding. The logic we wrote, why does it work for us? I hope that we will understand that the slow and fast time, when we meet the starting point of the linked cycle, then what is the mathematical reasoning behind it? We have covered the two variations of our questions. Basically, the first variation was to detect if a cycle exists. The second variation was to find out the starting node of the cycle. The third variation was to remove the cycle. To remove the cycle, we would have to find out the slow and fast point of the linked cycle. So, what we do is create a previous point of the fast. The code we wrote here, before we run this loop, we will give a new point of the previous name, and we will initialize it with a null value. This previous point is to store the old value of the fast. So, when we update the fast, before we update the previous one, we will store the old value of the fast. So, we always have the old value of the fast. This new node will always exist. So, when we go out of the loop, what we can do is to nullize the next one of the previous one. So, the cycle will be removed. So, this is the step that we can do to remove the cycle in the linked list. So, we have to create a previous, the previous, the second loop will store the old value of the fast. And the previous one will be equal to the null value. We can also see how we can drive it. Suppose we have taken a slow and fast pointer. We have a slow pointer here. Now, we already know that we will meet the slow and fast when we meet the cycle, so we will meet it on this node. So, what we do is, we will initialize the slow and fast. And we will create a previous pointer. Now, the previous point of the fast is pointing to the null value. So, what we have done is, first we will update the slow, slow, and then we will get the fast. We will save the fast before updating the fast value. So, we will point the previous one, and we will update the fast. So, the previous one is here. Now, we will update the slow. We will get the slow, the previous one will be here. Fast update will be by 1. So, we are pointing the last node here. We have met the two. We will get the next node from the loop. We will point the previous node to the null. We will point the last node to the last node of the linked list. We will point the next node to the null. We have broken this connection. This connection has been broken. As soon as this connection has been broken, our linked list has become a straight linked list without a cycle. So, we remove the cycle from our linked list. So, these are the three variations of the same problem that we have solved. So, I hope that today's lecture will be able to understand the entire approach as well as the mathematical proof. In this way, we can detect the cycle from our linked list and remove it. If you have successfully completed today's lecture, you can mark your 10s down in the comments. You can also share your progress with me on today's discussion. We will get the next lecture in the next lecture. Keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.24,
+            "text": " I have drawn in welcome to the complete DSC series and today we are going to learn about"
+        },
+        {
+            "start": 8.24,
+            "end": 12.76,
+            "text": " an important linked list concept which is to detect and remove a cycle or a loop in"
+        },
+        {
+            "start": 12.76,
+            "end": 13.76,
+            "text": " a linked list."
+        },
+        {
+            "start": 13.76,
+            "end": 18.2,
+            "text": " Now if we want to concept any of the concepts, then we will get the list in the list."
+        },
+        {
+            "start": 18.2,
+            "end": 21.32,
+            "text": " Also there is a link for a company wise DSC sheet in the description box."
+        },
+        {
+            "start": 21.32,
+            "end": 24.240000000000002,
+            "text": " So first of all we will divide this problem into two parts."
+        },
+        {
+            "start": 24.240000000000002,
+            "end": 29.28,
+            "text": " First of all we will solve the problem which is to detect a cycle or a loop in a linked"
+        },
+        {
+            "start": 29.28,
+            "end": 30.28,
+            "text": " list."
+        },
+        {
+            "start": 30.28,
+            "end": 35.120000000000005,
+            "text": " After that we will explain how we can remove the loop from the cycle."
+        },
+        {
+            "start": 35.120000000000005,
+            "end": 39.2,
+            "text": " So let's focus on the first part of the problem which is to detect cycle in a linked"
+        },
+        {
+            "start": 39.2,
+            "end": 40.2,
+            "text": " list."
+        },
+        {
+            "start": 40.2,
+            "end": 42.0,
+            "text": " For example, we have this linked list."
+        },
+        {
+            "start": 42.0,
+            "end": 45.24,
+            "text": " Now in question, we have some linked list given in this way."
+        },
+        {
+            "start": 45.24,
+            "end": 48.92,
+            "text": " We know that our normal linked list is that is a linear data structure."
+        },
+        {
+            "start": 48.92,
+            "end": 54.400000000000006,
+            "text": " That is, from this way our different nodes are connected and finally the last node is"
+        },
+        {
+            "start": 54.400000000000006,
+            "end": 55.400000000000006,
+            "text": " pointing to null."
+        },
+        {
+            "start": 55.64,
+            "end": 60.36,
+            "text": " Now the twist in the question is that whatever the link list is given or it can be a normal"
+        },
+        {
+            "start": 60.36,
+            "end": 65.4,
+            "text": " plain linked list or it can be a loop in that linked list."
+        },
+        {
+            "start": 65.4,
+            "end": 72.88,
+            "text": " The last node of the linked list is that it is getting connected to one of the nodes"
+        },
+        {
+            "start": 72.88,
+            "end": 74.88,
+            "text": " inside the linked list itself."
+        },
+        {
+            "start": 74.88,
+            "end": 79.44,
+            "text": " Because of which our linked list is never ending linked and it gets a loop in it."
+        },
+        {
+            "start": 79.44,
+            "end": 84.12,
+            "text": " So in question we will check that if we don't exist in the linked list then we will"
+        },
+        {
+            "start": 84.12,
+            "end": 89.80000000000001,
+            "text": " return it and if we exist in this way then we will return it in the true."
+        },
+        {
+            "start": 89.80000000000001,
+            "end": 95.92,
+            "text": " This is also problem number 144 on lead code which is given in our linked list structure"
+        },
+        {
+            "start": 95.92,
+            "end": 99.72,
+            "text": " and we have to complete this function which is called has cycle which is given in our"
+        },
+        {
+            "start": 99.72,
+            "end": 104.64,
+            "text": " linked list and we have to return it as a true or true."
+        },
+        {
+            "start": 104.64,
+            "end": 108.60000000000001,
+            "text": " So for example we have already created a linked list."
+        },
+        {
+            "start": 108.60000000000001,
+            "end": 113.80000000000001,
+            "text": " To detect this linked list we want to detect whether it exists in this linked list or not."
+        },
+        {
+            "start": 113.8,
+            "end": 117.96,
+            "text": " Now to solve this problem we use a very classical approach which is called the slow fast"
+        },
+        {
+            "start": 117.96,
+            "end": 118.96,
+            "text": " pointer approach."
+        },
+        {
+            "start": 118.96,
+            "end": 123.12,
+            "text": " We covered the slow fast pointer approach in our last linked list lecture."
+        },
+        {
+            "start": 123.12,
+            "end": 124.64,
+            "text": " Let's look at this again."
+        },
+        {
+            "start": 124.64,
+            "end": 127.32,
+            "text": " Basically in this approach we take two pointers."
+        },
+        {
+            "start": 127.32,
+            "end": 131.44,
+            "text": " One pointer is our slow pointer, one pointer is our first pointer."
+        },
+        {
+            "start": 131.44,
+            "end": 137.6,
+            "text": " If this is the linked list head then both of us slow pointer and also initialize our"
+        },
+        {
+            "start": 137.6,
+            "end": 141.07999999999998,
+            "text": " fast pointer with the head value."
+        },
+        {
+            "start": 141.08,
+            "end": 146.64000000000001,
+            "text": " So we initialize slow with the head value and fast with the head value."
+        },
+        {
+            "start": 146.64000000000001,
+            "end": 151.08,
+            "text": " And we always try to move the slow pointer with plus 1 or plus 1."
+        },
+        {
+            "start": 151.08,
+            "end": 156.08,
+            "text": " So if the slow pointer is here then it will update the next node with plus 1 and"
+        },
+        {
+            "start": 156.08,
+            "end": 158.08,
+            "text": " plus 1 and plus 1."
+        },
+        {
+            "start": 158.08,
+            "end": 161.92000000000002,
+            "text": " Similarly we always update the fast pointer by 2."
+        },
+        {
+            "start": 161.92000000000002,
+            "end": 167.76000000000002,
+            "text": " That is the fast pointer is here now then it will update the next time from plus 2 to"
+        },
+        {
+            "start": 167.76,
+            "end": 168.76,
+            "text": " 3."
+        },
+        {
+            "start": 168.76,
+            "end": 172.76,
+            "text": " So we move the slow and fast pointer from this way."
+        },
+        {
+            "start": 172.76,
+            "end": 179.0,
+            "text": " Now the slow fast pointer we use to detect a cycle in the linked list is we cover"
+        },
+        {
+            "start": 179.0,
+            "end": 181.76,
+            "text": " the mathematical proof in detail."
+        },
+        {
+            "start": 181.76,
+            "end": 186.95999999999998,
+            "text": " So first we solve our problem and then we are going to analyze the approach we are using"
+        },
+        {
+            "start": 186.95999999999998,
+            "end": 188.95999999999998,
+            "text": " which is logically worked."
+        },
+        {
+            "start": 188.95999999999998,
+            "end": 193.64,
+            "text": " So the slow pointer is here, the fast pointer is here."
+        },
+        {
+            "start": 193.64,
+            "end": 198.64,
+            "text": " But we move the slow and fast pointers with plus 1 and plus 2."
+        },
+        {
+            "start": 198.64,
+            "end": 204.64,
+            "text": " And if there is a cycle in our linked list which exists then we always think that"
+        },
+        {
+            "start": 204.64,
+            "end": 211.64,
+            "text": " the slow pointer value will become equal to my fast pointer value."
+        },
+        {
+            "start": 211.64,
+            "end": 214.64,
+            "text": " For example these are my slow and fast pointers."
+        },
+        {
+            "start": 214.64,
+            "end": 220.64,
+            "text": " If we have taken the slow and fast and we have taken 1 to 1."
+        },
+        {
+            "start": 220.64,
+            "end": 227.64,
+            "text": " This time when we will update the slow and fast value, we will move the slow and fast"
+        },
+        {
+            "start": 227.64,
+            "end": 229.64,
+            "text": " update to 1, 2 and 2."
+        },
+        {
+            "start": 229.64,
+            "end": 234.64,
+            "text": " Next time the slow will be here and fast update to 2 and 1 and 2."
+        },
+        {
+            "start": 234.64,
+            "end": 238.64,
+            "text": " So as soon as the slow and fast moves, they are meeting at this point."
+        },
+        {
+            "start": 238.64,
+            "end": 244.64,
+            "text": " So slow and fast means that our linked list is a cycle which exists."
+        },
+        {
+            "start": 244.64,
+            "end": 249.64,
+            "text": " These slow and fast pointers will not move even then if we don't have any loop in the linked list."
+        },
+        {
+            "start": 249.64,
+            "end": 252.64,
+            "text": " For example, let us create a cycle which is not in any loop."
+        },
+        {
+            "start": 252.64,
+            "end": 256.64,
+            "text": " If we take an example of this linked list, so here our slow pointer will be here,"
+        },
+        {
+            "start": 256.64,
+            "end": 258.64,
+            "text": " here our fast pointer will be here."
+        },
+        {
+            "start": 258.64,
+            "end": 261.64,
+            "text": " Slow pointer will move by 1, fast move by 2."
+        },
+        {
+            "start": 261.64,
+            "end": 266.64,
+            "text": " Then our slow pointer will move by 1, fast pointer will move by 2."
+        },
+        {
+            "start": 266.64,
+            "end": 270.64,
+            "text": " Then we cannot move the fast pointer as such, so we will stop here."
+        },
+        {
+            "start": 270.64,
+            "end": 274.64,
+            "text": " Slow and fast will never meet where no loop is there."
+        },
+        {
+            "start": 274.64,
+            "end": 279.64,
+            "text": " Because fast always moves with double speed, so slow will never be able to reach with fast."
+        },
+        {
+            "start": 279.64,
+            "end": 284.64,
+            "text": " Slow and fast will never reach with fast, when our pointers move in a loop."
+        },
+        {
+            "start": 284.64,
+            "end": 288.64,
+            "text": " And then we will discuss the mathematical proof in the next talk."
+        },
+        {
+            "start": 288.64,
+            "end": 292.64,
+            "text": " So basically the approach is, we take two pointers and in both the pointers,"
+        },
+        {
+            "start": 292.64,
+            "end": 294.64,
+            "text": " we initialize the head value."
+        },
+        {
+            "start": 294.64,
+            "end": 296.64,
+            "text": " Then we will move a loop."
+        },
+        {
+            "start": 296.64,
+            "end": 301.64,
+            "text": " Basically we want to move our slow and fast pointers by 1 and by 2."
+        },
+        {
+            "start": 301.64,
+            "end": 306.64,
+            "text": " So the slow means that every time the slow pointer value will be the slow,"
+        },
+        {
+            "start": 306.64,
+            "end": 314.64,
+            "text": " next and every time the fast pointer value will be the fast's next."
+        },
+        {
+            "start": 314.64,
+            "end": 319.64,
+            "text": " So our loop should go up to the point, until we have the fast pointer,"
+        },
+        {
+            "start": 319.64,
+            "end": 321.64,
+            "text": " we have the next next value of the next."
+        },
+        {
+            "start": 321.64,
+            "end": 324.64,
+            "text": " So we need to check the conditions within our while loop."
+        },
+        {
+            "start": 324.64,
+            "end": 330.64,
+            "text": " First of all we will check the condition that what our fast is not equal to null."
+        },
+        {
+            "start": 330.64,
+            "end": 333.64,
+            "text": " So we need to wait till we get the fast value of null."
+        },
+        {
+            "start": 333.64,
+            "end": 336.64,
+            "text": " Which is the case for an even size linked list."
+        },
+        {
+            "start": 336.64,
+            "end": 340.64,
+            "text": " Even size linked list means that let's suppose that our linked list looks like this,"
+        },
+        {
+            "start": 340.64,
+            "end": 342.64,
+            "text": " which is in the even number of nodes."
+        },
+        {
+            "start": 342.64,
+            "end": 345.64,
+            "text": " If we start from here, from here to here,"
+        },
+        {
+            "start": 345.64,
+            "end": 349.64,
+            "text": " then we will move our slow by 1, fast move by 2,"
+        },
+        {
+            "start": 349.64,
+            "end": 353.64,
+            "text": " from here to here, we will move our slow by 1, fast move by 1 and 2."
+        },
+        {
+            "start": 353.64,
+            "end": 356.64,
+            "text": " So we will point the null value now."
+        },
+        {
+            "start": 356.64,
+            "end": 359.64,
+            "text": " So as soon as we get the null, we will get the loop from our loop."
+        },
+        {
+            "start": 359.64,
+            "end": 363.64,
+            "text": " So first indicator is that fast should not be equal to null,"
+        },
+        {
+            "start": 363.64,
+            "end": 365.64,
+            "text": " so we need to run our loop."
+        },
+        {
+            "start": 365.64,
+            "end": 368.64,
+            "text": " In the second case, we get an even size linked list."
+        },
+        {
+            "start": 368.64,
+            "end": 371.64,
+            "text": " Which is that if I remove this,"
+        },
+        {
+            "start": 371.64,
+            "end": 374.64,
+            "text": " let's suppose we start with slow and fast."
+        },
+        {
+            "start": 374.64,
+            "end": 378.64,
+            "text": " We will start with slow and then we will update fast and then we will move."
+        },
+        {
+            "start": 378.64,
+            "end": 382.64,
+            "text": " Now we know that our fast value cannot move further."
+        },
+        {
+            "start": 382.64,
+            "end": 384.64,
+            "text": " Because fast always moves from plus 2."
+        },
+        {
+            "start": 384.64,
+            "end": 388.64,
+            "text": " So in this case, when the next fast becomes equal to null,"
+        },
+        {
+            "start": 388.64,
+            "end": 391.64,
+            "text": " we will get the loop from that case."
+        },
+        {
+            "start": 391.64,
+            "end": 393.64,
+            "text": " Because if the next fast becomes null,"
+        },
+        {
+            "start": 393.64,
+            "end": 396.64,
+            "text": " then the null value of the next does not exist."
+        },
+        {
+            "start": 396.64,
+            "end": 400.64,
+            "text": " So in our condition, we will check that fast is not equal to null"
+        },
+        {
+            "start": 400.64,
+            "end": 403.64,
+            "text": " and our fast is next."
+        },
+        {
+            "start": 403.64,
+            "end": 406.64,
+            "text": " That should also be not equal to null."
+        },
+        {
+            "start": 406.64,
+            "end": 409.64,
+            "text": " If these two conditions are true, then we will run our loop."
+        },
+        {
+            "start": 409.64,
+            "end": 412.64,
+            "text": " That is, we will move from the slow to plus 1 and from the fast to plus 2."
+        },
+        {
+            "start": 412.64,
+            "end": 415.64,
+            "text": " If both of them reach 1,"
+        },
+        {
+            "start": 415.64,
+            "end": 418.64,
+            "text": " that means if we have come out from this loop,"
+        },
+        {
+            "start": 418.64,
+            "end": 423.64,
+            "text": " that means that the fast is reached to the end of the linked list."
+        },
+        {
+            "start": 423.64,
+            "end": 426.64,
+            "text": " That means that there is no loop in our linked list."
+        },
+        {
+            "start": 426.64,
+            "end": 429.64,
+            "text": " That means if we have come out from this loop,"
+        },
+        {
+            "start": 429.64,
+            "end": 432.64,
+            "text": " we can directly return false value"
+        },
+        {
+            "start": 432.64,
+            "end": 434.64,
+            "text": " because there is no loop in our linked list."
+        },
+        {
+            "start": 434.64,
+            "end": 436.64,
+            "text": " But if we look at this while loop,"
+        },
+        {
+            "start": 436.64,
+            "end": 439.64,
+            "text": " if there comes a point after we have updated slow and fast,"
+        },
+        {
+            "start": 439.64,
+            "end": 441.64,
+            "text": " where the slow and fast value is equal,"
+        },
+        {
+            "start": 441.64,
+            "end": 443.64,
+            "text": " like in this case,"
+        },
+        {
+            "start": 443.64,
+            "end": 445.64,
+            "text": " the slow and fast value is equal to that."
+        },
+        {
+            "start": 445.64,
+            "end": 448.64,
+            "text": " That means the case in which we have a cycle,"
+        },
+        {
+            "start": 448.64,
+            "end": 450.64,
+            "text": " which is in the linked list."
+        },
+        {
+            "start": 450.64,
+            "end": 452.64,
+            "text": " That means after updating both of them,"
+        },
+        {
+            "start": 452.64,
+            "end": 457.64,
+            "text": " we can check that if our slow becomes equal to our fast value,"
+        },
+        {
+            "start": 457.64,
+            "end": 459.64,
+            "text": " then this case will exist,"
+        },
+        {
+            "start": 459.64,
+            "end": 462.64,
+            "text": " that means we will catch up with the slow pointer fast"
+        },
+        {
+            "start": 462.64,
+            "end": 469.64,
+            "text": " when we have a loop in which we can directly return true as our final answer."
+        },
+        {
+            "start": 469.64,
+            "end": 474.64,
+            "text": " So this is the entire logic to check if a linked list contains a cycle or not."
+        },
+        {
+            "start": 474.64,
+            "end": 476.64,
+            "text": " So let us convert the pseudo code into actual code"
+        },
+        {
+            "start": 476.64,
+            "end": 478.64,
+            "text": " and then we will talk about the mathematical proof."
+        },
+        {
+            "start": 478.64,
+            "end": 481.64,
+            "text": " So in the question of what we have to complete this function,"
+        },
+        {
+            "start": 481.64,
+            "end": 482.64,
+            "text": " to complete this function,"
+        },
+        {
+            "start": 482.64,
+            "end": 485.64,
+            "text": " we will make two pointers of this list node,"
+        },
+        {
+            "start": 485.64,
+            "end": 487.64,
+            "text": " one of our slow pointer,"
+        },
+        {
+            "start": 487.64,
+            "end": 489.64,
+            "text": " which we will initialize with the head,"
+        },
+        {
+            "start": 489.64,
+            "end": 491.64,
+            "text": " and in similar way, we will create one more pointer,"
+        },
+        {
+            "start": 491.64,
+            "end": 494.64,
+            "text": " which is the fast pointer also initialized with head."
+        },
+        {
+            "start": 494.64,
+            "end": 496.64,
+            "text": " Here we will run our loop,"
+        },
+        {
+            "start": 496.64,
+            "end": 501.64,
+            "text": " until our fast is not equal to null,"
+        },
+        {
+            "start": 501.64,
+            "end": 507.64,
+            "text": " and until the fast is also not equal to null value."
+        },
+        {
+            "start": 507.64,
+            "end": 510.64,
+            "text": " We will have to update the slow,"
+        },
+        {
+            "start": 510.64,
+            "end": 512.64,
+            "text": " that is slow, the slow is next,"
+        },
+        {
+            "start": 512.64,
+            "end": 515.64,
+            "text": " and we will have to update the fast by 2,"
+        },
+        {
+            "start": 515.64,
+            "end": 518.64,
+            "text": " that is fast, the next step of fast,"
+        },
+        {
+            "start": 518.64,
+            "end": 519.64,
+            "text": " next."
+        },
+        {
+            "start": 519.64,
+            "end": 521.64,
+            "text": " After updating, we will check every time,"
+        },
+        {
+            "start": 521.64,
+            "end": 523.64,
+            "text": " if our slow value is equal to fast,"
+        },
+        {
+            "start": 523.64,
+            "end": 525.64,
+            "text": " then in that case, the loop exists,"
+        },
+        {
+            "start": 525.64,
+            "end": 526.64,
+            "text": " cycle exists,"
+        },
+        {
+            "start": 526.64,
+            "end": 528.64,
+            "text": " that is, we will return the true value from here,"
+        },
+        {
+            "start": 528.64,
+            "end": 530.64,
+            "text": " and if we come out of this wild loop,"
+        },
+        {
+            "start": 530.64,
+            "end": 531.64,
+            "text": " then we can return directly,"
+        },
+        {
+            "start": 531.64,
+            "end": 534.64,
+            "text": " because we have no cycle in which the linked list exists."
+        },
+        {
+            "start": 534.64,
+            "end": 537.64,
+            "text": " Now let us run our code and submit it."
+        },
+        {
+            "start": 537.64,
+            "end": 540.64,
+            "text": " So we have successfully completed the question,"
+        },
+        {
+            "start": 540.64,
+            "end": 544.64,
+            "text": " and this is how we find out if our linked list contains a cycle or not."
+        },
+        {
+            "start": 544.64,
+            "end": 547.64,
+            "text": " Now this is the mathematical proof of the method,"
+        },
+        {
+            "start": 547.64,
+            "end": 548.64,
+            "text": " let us talk about it once,"
+        },
+        {
+            "start": 548.64,
+            "end": 550.64,
+            "text": " and then we will finally talk about"
+        },
+        {
+            "start": 550.64,
+            "end": 553.64,
+            "text": " how we can remove the cycle within our linked list."
+        },
+        {
+            "start": 553.64,
+            "end": 555.64,
+            "text": " Now, before we prove the mathematical,"
+        },
+        {
+            "start": 555.64,
+            "end": 557.64,
+            "text": " the important disclaimer is that, generally,"
+        },
+        {
+            "start": 557.64,
+            "end": 560.64,
+            "text": " in interviews, no mathematical proof will be asked,"
+        },
+        {
+            "start": 560.64,
+            "end": 562.64,
+            "text": " detect and remove the cycle,"
+        },
+        {
+            "start": 562.64,
+            "end": 564.64,
+            "text": " but I will also advise you that,"
+        },
+        {
+            "start": 564.64,
+            "end": 566.64,
+            "text": " if we solve this important question,"
+        },
+        {
+            "start": 566.64,
+            "end": 568.64,
+            "text": " then we have to try to understand the proof"
+        },
+        {
+            "start": 568.64,
+            "end": 570.64,
+            "text": " by looking at the mathematical proof,"
+        },
+        {
+            "start": 570.64,
+            "end": 573.64,
+            "text": " because this is our fundamental understanding of the entire problem,"
+        },
+        {
+            "start": 573.64,
+            "end": 575.64,
+            "text": " it is going to be a lot of trouble."
+        },
+        {
+            "start": 575.64,
+            "end": 576.64,
+            "text": " And this question is,"
+        },
+        {
+            "start": 576.64,
+            "end": 578.64,
+            "text": " many students are learning this question,"
+        },
+        {
+            "start": 578.64,
+            "end": 581.64,
+            "text": " and the approach of this question is going to be removed from it,"
+        },
+        {
+            "start": 581.64,
+            "end": 584.64,
+            "text": " and then we will look at the mathematical proof."
+        },
+        {
+            "start": 584.64,
+            "end": 587.64,
+            "text": " So we will actually know that behind the seeds,"
+        },
+        {
+            "start": 587.64,
+            "end": 589.64,
+            "text": " which logic is it, which path is it,"
+        },
+        {
+            "start": 589.64,
+            "end": 591.64,
+            "text": " which reasoning is it is working on,"
+        },
+        {
+            "start": 591.64,
+            "end": 594.64,
+            "text": " behind this approach, which we use to solve the question."
+        },
+        {
+            "start": 594.64,
+            "end": 597.64,
+            "text": " Basically, when we talk about the mathematical proof,"
+        },
+        {
+            "start": 597.64,
+            "end": 599.64,
+            "text": " we imagine a general linked list."
+        },
+        {
+            "start": 599.64,
+            "end": 602.64,
+            "text": " Our general linked list, which exists within a loop,"
+        },
+        {
+            "start": 602.64,
+            "end": 605.64,
+            "text": " we can imagine that it starts from here, this is the head,"
+        },
+        {
+            "start": 605.64,
+            "end": 607.64,
+            "text": " and this is the end of the linked list."
+        },
+        {
+            "start": 607.64,
+            "end": 609.64,
+            "text": " Now if someone exists within that loop,"
+        },
+        {
+            "start": 609.64,
+            "end": 613.64,
+            "text": " then our last node of our linked list will be attached to a middle node,"
+        },
+        {
+            "start": 613.64,
+            "end": 617.64,
+            "text": " so in this way, someone exists within that loop."
+        },
+        {
+            "start": 617.64,
+            "end": 620.64,
+            "text": " Now assume that within our linked list,"
+        },
+        {
+            "start": 620.64,
+            "end": 623.64,
+            "text": " this node, where our connection is basically,"
+        },
+        {
+            "start": 623.64,
+            "end": 626.64,
+            "text": " this node, where our cycle exists in a way."
+        },
+        {
+            "start": 626.64,
+            "end": 629.64,
+            "text": " Starting, that is, from head to this cycle,"
+        },
+        {
+            "start": 629.64,
+            "end": 631.64,
+            "text": " this cycle point, the distance,"
+        },
+        {
+            "start": 631.64,
+            "end": 633.64,
+            "text": " this distance is equal to some x distance."
+        },
+        {
+            "start": 633.64,
+            "end": 636.64,
+            "text": " And our entire distance of the loop,"
+        },
+        {
+            "start": 636.64,
+            "end": 639.64,
+            "text": " this distance is equal to some d distance."
+        },
+        {
+            "start": 639.64,
+            "end": 643.64,
+            "text": " We have used arbitrary values, which can be assumed by x."
+        },
+        {
+            "start": 643.64,
+            "end": 648.64,
+            "text": " Like for this linked list, our x value is 1,2,3 nodes,"
+        },
+        {
+            "start": 648.64,
+            "end": 652.64,
+            "text": " or the connections, so this distance is equal to 2 connections."
+        },
+        {
+            "start": 652.64,
+            "end": 654.64,
+            "text": " That value can be something."
+        },
+        {
+            "start": 654.64,
+            "end": 657.64,
+            "text": " So this is sum value x, this is sum value d."
+        },
+        {
+            "start": 657.64,
+            "end": 660.64,
+            "text": " We know that if we talk about a normal linked list,"
+        },
+        {
+            "start": 660.64,
+            "end": 663.64,
+            "text": " and if we take two pointers, slow and fast pointer,"
+        },
+        {
+            "start": 663.64,
+            "end": 666.64,
+            "text": " then in the beginning, our slow pointer is here,"
+        },
+        {
+            "start": 666.64,
+            "end": 668.64,
+            "text": " and here our fast pointer is here."
+        },
+        {
+            "start": 668.64,
+            "end": 672.64,
+            "text": " So in the beginning, our slow and fast pointer distance is equal to 0."
+        },
+        {
+            "start": 672.64,
+            "end": 675.64,
+            "text": " When we update one time, values,"
+        },
+        {
+            "start": 675.64,
+            "end": 678.64,
+            "text": " then this time, the distance between slow and fast pointer,"
+        },
+        {
+            "start": 678.64,
+            "end": 682.64,
+            "text": " will be updated and then we will update the values."
+        },
+        {
+            "start": 682.64,
+            "end": 685.64,
+            "text": " So again, the distance between slow and fast pointer,"
+        },
+        {
+            "start": 685.64,
+            "end": 687.64,
+            "text": " this time, the distance will be 2k equal to 0."
+        },
+        {
+            "start": 687.64,
+            "end": 690.64,
+            "text": " Similarly, if we update the values again,"
+        },
+        {
+            "start": 690.64,
+            "end": 693.64,
+            "text": " then this time, the distance between slow and fast pointer,"
+        },
+        {
+            "start": 693.64,
+            "end": 695.64,
+            "text": " will be 3."
+        },
+        {
+            "start": 695.64,
+            "end": 698.64,
+            "text": " So every time, our slow and fast pointer distance,"
+        },
+        {
+            "start": 698.64,
+            "end": 701.64,
+            "text": " is increased with plus 1."
+        },
+        {
+            "start": 701.64,
+            "end": 704.64,
+            "text": " Now, no cycle in linked list exists."
+        },
+        {
+            "start": 704.64,
+            "end": 708.64,
+            "text": " So a point will come where our fast pointer will reach our end."
+        },
+        {
+            "start": 708.64,
+            "end": 711.64,
+            "text": " And if no cycle does not exist, then the fast pointer,"
+        },
+        {
+            "start": 711.64,
+            "end": 714.64,
+            "text": " as soon as the end will reach, we will come out from the loop,"
+        },
+        {
+            "start": 714.64,
+            "end": 717.64,
+            "text": " and the slow and fast pointer value will never be equal."
+        },
+        {
+            "start": 717.64,
+            "end": 719.64,
+            "text": " But if we take a case like this,"
+        },
+        {
+            "start": 719.64,
+            "end": 722.64,
+            "text": " in which we have a loop in linked list,"
+        },
+        {
+            "start": 722.64,
+            "end": 726.64,
+            "text": " then we will meet each other at any point,"
+        },
+        {
+            "start": 726.64,
+            "end": 729.64,
+            "text": " and then we will see an example."
+        },
+        {
+            "start": 729.64,
+            "end": 731.64,
+            "text": " Let us suppose that this is our slow pointer,"
+        },
+        {
+            "start": 731.64,
+            "end": 734.64,
+            "text": " which exists at any point,"
+        },
+        {
+            "start": 734.64,
+            "end": 736.64,
+            "text": " when our slow pointer is here,"
+        },
+        {
+            "start": 736.64,
+            "end": 739.64,
+            "text": " then we will see that there will be a loop in the middle of the loop."
+        },
+        {
+            "start": 739.64,
+            "end": 743.64,
+            "text": " Let us assume that the fast pointer is here,"
+        },
+        {
+            "start": 743.64,
+            "end": 745.64,
+            "text": " in the loop,"
+        },
+        {
+            "start": 745.64,
+            "end": 747.64,
+            "text": " then there is a distance between them,"
+        },
+        {
+            "start": 747.64,
+            "end": 749.64,
+            "text": " which can exist in K distance,"
+        },
+        {
+            "start": 749.64,
+            "end": 752.64,
+            "text": " which means starting point, where slow and fast pointer,"
+        },
+        {
+            "start": 752.64,
+            "end": 755.64,
+            "text": " now when both of them are part of their loop,"
+        },
+        {
+            "start": 755.64,
+            "end": 758.64,
+            "text": " then in between the initial distance, that is equal to K."
+        },
+        {
+            "start": 758.64,
+            "end": 763.64,
+            "text": " Now we know, just like we have increased our slow and fast pointer,"
+        },
+        {
+            "start": 763.64,
+            "end": 766.64,
+            "text": " if the initial distance is equal to K value,"
+        },
+        {
+            "start": 766.64,
+            "end": 768.64,
+            "text": " then next time, we have a distance K plus 1,"
+        },
+        {
+            "start": 768.64,
+            "end": 770.64,
+            "text": " next time, we have a distance K plus 2,"
+        },
+        {
+            "start": 770.64,
+            "end": 772.64,
+            "text": " next time, we have a distance K plus 3,"
+        },
+        {
+            "start": 772.64,
+            "end": 774.64,
+            "text": " and if a point like this,"
+        },
+        {
+            "start": 774.64,
+            "end": 776.64,
+            "text": " when a distance is equal to D,"
+        },
+        {
+            "start": 776.64,
+            "end": 779.64,
+            "text": " then the distance between the two points,"
+        },
+        {
+            "start": 779.64,
+            "end": 781.64,
+            "text": " which are in the loop,"
+        },
+        {
+            "start": 781.64,
+            "end": 784.64,
+            "text": " and a total length of the loop is equal to K value D."
+        },
+        {
+            "start": 784.64,
+            "end": 786.64,
+            "text": " And both of those values,"
+        },
+        {
+            "start": 786.64,
+            "end": 787.64,
+            "text": " in between the two points,"
+        },
+        {
+            "start": 787.64,
+            "end": 789.64,
+            "text": " if the distance is D,"
+        },
+        {
+            "start": 789.64,
+            "end": 790.64,
+            "text": " then by saying that,"
+        },
+        {
+            "start": 790.64,
+            "end": 792.64,
+            "text": " if my slow pointer is here,"
+        },
+        {
+            "start": 792.64,
+            "end": 794.64,
+            "text": " and the fast pointer is distance from D,"
+        },
+        {
+            "start": 794.64,
+            "end": 797.64,
+            "text": " then the slow pointer is the distance from D,"
+        },
+        {
+            "start": 797.64,
+            "end": 799.64,
+            "text": " that is exactly the same position."
+        },
+        {
+            "start": 799.64,
+            "end": 801.64,
+            "text": " The slow pointer is here,"
+        },
+        {
+            "start": 801.64,
+            "end": 807.64,
+            "text": " và fast pointer, d distance & d,"
+        },
+        {
+            "start": 807.64,
+            "end": 810.64,
+            "text": " slow & fast pointer,"
+        },
+        {
+            "start": 810.64,
+            "end": 813.64,
+            "text": " kona, s point,"
+        },
+        {
+            "start": 813.64,
+            "end": 816.64,
+            "text": " d distance,"
+        },
+        {
+            "start": 816.64,
+            "end": 819.64,
+            "text": " kona, s point,"
+        },
+        {
+            "start": 819.64,
+            "end": 821.64,
+            "text": " s point,"
+        },
+        {
+            "start": 821.64,
+            "end": 824.64,
+            "text": " s point,"
+        },
+        {
+            "start": 824.64,
+            "end": 826.64,
+            "text": " s point,"
+        },
+        {
+            "start": 826.64,
+            "end": 828.64,
+            "text": " s point,"
+        },
+        {
+            "start": 828.64,
+            "end": 830.64,
+            "text": " s point,"
+        },
+        {
+            "start": 830.64,
+            "end": 857.64,
+            "text": " s point,"
+        },
+        {
+            "start": 857.64,
+            "end": 861.14,
+            "text": " Question is, if a link list is under cycle exists,"
+        },
+        {
+            "start": 861.14,
+            "end": 867.64,
+            "text": " so we have to remove the exact node where our cycle begins or starts."
+        },
+        {
+            "start": 867.64,
+            "end": 870.64,
+            "text": " Like, if we take this link list example,"
+        },
+        {
+            "start": 870.64,
+            "end": 878.64,
+            "text": " so in this link list, this is the exact node where our cycle starts."
+        },
+        {
+            "start": 878.64,
+            "end": 882.64,
+            "text": " Or we can say this is the node which is the cycle form."
+        },
+        {
+            "start": 882.64,
+            "end": 885.64,
+            "text": " So we have two categories of questions."
+        },
+        {
+            "start": 885.64,
+            "end": 890.64,
+            "text": " One category of questions is, in which we have the node which starts with the link list."
+        },
+        {
+            "start": 890.64,
+            "end": 894.64,
+            "text": " We have to find out the node which starts with the cycle."
+        },
+        {
+            "start": 894.64,
+            "end": 899.64,
+            "text": " The second question is, if we want to remove the cycle from the link list,"
+        },
+        {
+            "start": 899.64,
+            "end": 901.64,
+            "text": " that is, we want to remove the cycle."
+        },
+        {
+            "start": 901.64,
+            "end": 906.64,
+            "text": " For both these questions, we should know how to figure out this node."
+        },
+        {
+            "start": 906.64,
+            "end": 910.64,
+            "text": " Because if we take the starting node, then we should know how to remove this node."
+        },
+        {
+            "start": 910.64,
+            "end": 913.64,
+            "text": " And to remove the cycle from the link list, we had to do something."
+        },
+        {
+            "start": 913.64,
+            "end": 917.64,
+            "text": " Our starting node starts with the cycle node,"
+        },
+        {
+            "start": 917.64,
+            "end": 919.64,
+            "text": " just the first node."
+        },
+        {
+            "start": 919.64,
+            "end": 922.64,
+            "text": " We simply have to point this node to the null value."
+        },
+        {
+            "start": 922.64,
+            "end": 925.64,
+            "text": " Like, if we point the null to the 5th node,"
+        },
+        {
+            "start": 925.64,
+            "end": 927.64,
+            "text": " this connection will break."
+        },
+        {
+            "start": 927.64,
+            "end": 929.64,
+            "text": " Connection will break, that is, we removed the cycle."
+        },
+        {
+            "start": 929.64,
+            "end": 933.64,
+            "text": " So for both the cases, we should figure out this starting node."
+        },
+        {
+            "start": 933.64,
+            "end": 937.64,
+            "text": " Now let us talk about how we figure out our starting node."
+        },
+        {
+            "start": 937.64,
+            "end": 940.64,
+            "text": " To figure out the starting node, we first have to find out"
+        },
+        {
+            "start": 940.64,
+            "end": 943.64,
+            "text": " that there is a cycle in our link list that exists."
+        },
+        {
+            "start": 943.64,
+            "end": 949.64,
+            "text": " So first of all, this is the only way to find if a cycle exists or not."
+        },
+        {
+            "start": 949.64,
+            "end": 954.64,
+            "text": " And to find this, we use our slow fast approach."
+        },
+        {
+            "start": 954.64,
+            "end": 958.64,
+            "text": " So slow fast point is important to find out this starting node."
+        },
+        {
+            "start": 958.64,
+            "end": 961.64,
+            "text": " So slow fast point is the meaning of starting with the slow."
+        },
+        {
+            "start": 961.64,
+            "end": 964.64,
+            "text": " We will start with the slow fast."
+        },
+        {
+            "start": 964.64,
+            "end": 967.64,
+            "text": " Slow 1 to update, fast 1 to 2 to update."
+        },
+        {
+            "start": 967.64,
+            "end": 970.64,
+            "text": " Slow 1 to update, fast 1 to 2 to update."
+        },
+        {
+            "start": 970.64,
+            "end": 974.64,
+            "text": " Slow 1 to update, fast 1 to 2 to update."
+        },
+        {
+            "start": 974.64,
+            "end": 978.64,
+            "text": " This is the meeting point where we are going to meet the slow and fast."
+        },
+        {
+            "start": 978.64,
+            "end": 982.64,
+            "text": " Where we have figured out that there is a cycle in the link list that exists."
+        },
+        {
+            "start": 982.64,
+            "end": 985.64,
+            "text": " As we know, there is a cycle in the link list."
+        },
+        {
+            "start": 985.64,
+            "end": 989.64,
+            "text": " First of all, the next thing we have to do is"
+        },
+        {
+            "start": 989.64,
+            "end": 994.64,
+            "text": " initialize our slow pointer with the head value."
+        },
+        {
+            "start": 994.64,
+            "end": 997.64,
+            "text": " That means we will take our slow pointer back."
+        },
+        {
+            "start": 997.64,
+            "end": 999.64,
+            "text": " Where our head exists."
+        },
+        {
+            "start": 999.64,
+            "end": 1003.64,
+            "text": " So why we have done this and the steps we have to do in the approach"
+        },
+        {
+            "start": 1003.64,
+            "end": 1006.64,
+            "text": " are the mathematical proofs we will discuss."
+        },
+        {
+            "start": 1006.64,
+            "end": 1008.64,
+            "text": " So first of all, let's look at the approach."
+        },
+        {
+            "start": 1008.64,
+            "end": 1011.64,
+            "text": " We initialize the slow pointer with the head value."
+        },
+        {
+            "start": 1011.64,
+            "end": 1015.64,
+            "text": " And this time we will update the slow and fast pointers."
+        },
+        {
+            "start": 1015.64,
+            "end": 1018.64,
+            "text": " But this time we will move the slow from plus 1 to the plus 1."
+        },
+        {
+            "start": 1018.64,
+            "end": 1021.64,
+            "text": " And we will move the fast from the plus 1 to the plus 1."
+        },
+        {
+            "start": 1021.64,
+            "end": 1025.6399999999999,
+            "text": " Until the second value of both is equal to the equal."
+        },
+        {
+            "start": 1025.6399999999999,
+            "end": 1027.6399999999999,
+            "text": " That is, we will run a loop."
+        },
+        {
+            "start": 1027.6399999999999,
+            "end": 1028.6399999999999,
+            "text": " We will run a while loop."
+        },
+        {
+            "start": 1028.6399999999999,
+            "end": 1031.6399999999999,
+            "text": " Until the slow is not equal to my fast pointer."
+        },
+        {
+            "start": 1031.6399999999999,
+            "end": 1033.6399999999999,
+            "text": " What we will do every time."
+        },
+        {
+            "start": 1033.6399999999999,
+            "end": 1036.6399999999999,
+            "text": " We will update the slow to the plus 1."
+        },
+        {
+            "start": 1036.6399999999999,
+            "end": 1039.6399999999999,
+            "text": " That means the slow will become equal to the slow next."
+        },
+        {
+            "start": 1039.6399999999999,
+            "end": 1041.6399999999999,
+            "text": " We will update the fast from the plus 1."
+        },
+        {
+            "start": 1041.6399999999999,
+            "end": 1044.6399999999999,
+            "text": " That means the fast will become equal to the fast next."
+        },
+        {
+            "start": 1044.6399999999999,
+            "end": 1046.6399999999999,
+            "text": " And they will update till the end."
+        },
+        {
+            "start": 1046.6399999999999,
+            "end": 1049.6399999999999,
+            "text": " Until the same value of both is equal."
+        },
+        {
+            "start": 1049.64,
+            "end": 1052.64,
+            "text": " They are pointing to the same node."
+        },
+        {
+            "start": 1052.64,
+            "end": 1054.64,
+            "text": " So we will update the slow by 1."
+        },
+        {
+            "start": 1054.64,
+            "end": 1056.64,
+            "text": " We will update the fast by 1."
+        },
+        {
+            "start": 1056.64,
+            "end": 1058.64,
+            "text": " We will update the slow by 1."
+        },
+        {
+            "start": 1058.64,
+            "end": 1060.64,
+            "text": " We will update the fast by 1."
+        },
+        {
+            "start": 1060.64,
+            "end": 1063.64,
+            "text": " And finally, we will meet both of them."
+        },
+        {
+            "start": 1063.64,
+            "end": 1067.64,
+            "text": " This meeting point is the starting point of the cycle."
+        },
+        {
+            "start": 1067.64,
+            "end": 1071.64,
+            "text": " This mathematical proof is where both of these pointers"
+        },
+        {
+            "start": 1071.64,
+            "end": 1074.64,
+            "text": " meet where our cycle's starting point is."
+        },
+        {
+            "start": 1074.64,
+            "end": 1078.64,
+            "text": " So we can return our starting point to our slow pointer."
+        },
+        {
+            "start": 1078.64,
+            "end": 1081.64,
+            "text": " Or we can return our fast pointer as our answer."
+        },
+        {
+            "start": 1081.64,
+            "end": 1085.64,
+            "text": " So basically the first task is to figure out if my linked list contains a cycle or not."
+        },
+        {
+            "start": 1085.64,
+            "end": 1090.64,
+            "text": " As the cycle will be, we will initialize the slow pointer with the head value."
+        },
+        {
+            "start": 1090.64,
+            "end": 1095.64,
+            "text": " And we will update the slow and fast by 1."
+        },
+        {
+            "start": 1095.64,
+            "end": 1100.64,
+            "text": " And as we return the slow and fast by 1."
+        },
+        {
+            "start": 1100.64,
+            "end": 1102.64,
+            "text": " As our starting point of the linked list."
+        },
+        {
+            "start": 1102.64,
+            "end": 1105.64,
+            "text": " So we will start our linked list by figuring out the starting point."
+        },
+        {
+            "start": 1106.64,
+            "end": 1111.64,
+            "text": " So once we convert the pseudo code to the actual code and then we will talk about the mathematical proof."
+        },
+        {
+            "start": 1111.64,
+            "end": 1115.64,
+            "text": " So in the question, we have to complete this function."
+        },
+        {
+            "start": 1115.64,
+            "end": 1118.64,
+            "text": " In this function, we have to detect the cycle first."
+        },
+        {
+            "start": 1118.64,
+            "end": 1121.64,
+            "text": " So let us create two pointers."
+        },
+        {
+            "start": 1121.64,
+            "end": 1124.64,
+            "text": " List node, slow, we will initialize the head."
+        },
+        {
+            "start": 1124.64,
+            "end": 1129.64,
+            "text": " And list node, fast, we will initialize the head."
+        },
+        {
+            "start": 1129.64,
+            "end": 1132.64,
+            "text": " Now we know the cycle detection is already in the description."
+        },
+        {
+            "start": 1132.64,
+            "end": 1140.64,
+            "text": " So until our fast is not equal to null and until the fast is not equal to null."
+        },
+        {
+            "start": 1140.64,
+            "end": 1144.64,
+            "text": " Till then we have to update the slow by 1."
+        },
+        {
+            "start": 1144.64,
+            "end": 1146.64,
+            "text": " So the slow will be the slow next."
+        },
+        {
+            "start": 1146.64,
+            "end": 1151.64,
+            "text": " The fast will be the fast to the next."
+        },
+        {
+            "start": 1151.64,
+            "end": 1156.64,
+            "text": " And if both of them are same at any point, then we have the cycle existing."
+        },
+        {
+            "start": 1156.64,
+            "end": 1158.64,
+            "text": " Now the cycle does not exist."
+        },
+        {
+            "start": 1158.64,
+            "end": 1161.64,
+            "text": " We can make another extra Boolean variable to detect it."
+        },
+        {
+            "start": 1161.64,
+            "end": 1163.64,
+            "text": " We can initialize the false value."
+        },
+        {
+            "start": 1163.64,
+            "end": 1170.64,
+            "text": " If we have the same value of the slow, then we will do the cycle."
+        },
+        {
+            "start": 1170.64,
+            "end": 1173.64,
+            "text": " And we have to break the loop from this loop."
+        },
+        {
+            "start": 1173.64,
+            "end": 1177.64,
+            "text": " Break is important because we want to preserve this fast value."
+        },
+        {
+            "start": 1177.64,
+            "end": 1180.64,
+            "text": " Where we have the slow first time equal."
+        },
+        {
+            "start": 1180.64,
+            "end": 1182.64,
+            "text": " So we will break it."
+        },
+        {
+            "start": 1182.64,
+            "end": 1183.64,
+            "text": " We will check here."
+        },
+        {
+            "start": 1183.64,
+            "end": 1186.64,
+            "text": " If this cycle is from this loop, then we will come out."
+        },
+        {
+            "start": 1186.64,
+            "end": 1188.64,
+            "text": " But the cycle is equal to false."
+        },
+        {
+            "start": 1188.64,
+            "end": 1194.64,
+            "text": " So in this case, we have to return the null value from our question."
+        },
+        {
+            "start": 1194.64,
+            "end": 1199.64,
+            "text": " If we do not do the cycle, then we will return the null value of the cycle."
+        },
+        {
+            "start": 1199.64,
+            "end": 1205.64,
+            "text": " If we do not return null value, then we will return the null value of the cycle."
+        },
+        {
+            "start": 1205.64,
+            "end": 1208.64,
+            "text": " If we do the cycle, then we will initialize the slow again."
+        },
+        {
+            "start": 1208.64,
+            "end": 1214.64,
+            "text": " Till the slow is not equal to the fast pointer."
+        },
+        {
+            "start": 1215.64,
+            "end": 1223.64,
+            "text": " Every time we are going to update the slow, we will update the fast."
+        },
+        {
+            "start": 1223.64,
+            "end": 1226.64,
+            "text": " As both the updates are updated, we will always have the same point."
+        },
+        {
+            "start": 1226.64,
+            "end": 1232.64,
+            "text": " When both the equal are equal, then the starting point of our cycle is the linked list."
+        },
+        {
+            "start": 1232.64,
+            "end": 1234.64,
+            "text": " So we have returned the slow."
+        },
+        {
+            "start": 1234.64,
+            "end": 1238.64,
+            "text": " So this is the entire logic to detect if our linked list has a cycle or not."
+        },
+        {
+            "start": 1238.64,
+            "end": 1241.64,
+            "text": " And as such, we return the starting point of the cycle."
+        },
+        {
+            "start": 1242.64,
+            "end": 1246.64,
+            "text": " So once again, we run and now let us submit it."
+        },
+        {
+            "start": 1246.64,
+            "end": 1250.64,
+            "text": " So in this way, we have successfully figured out what is the starting point of the linked list."
+        },
+        {
+            "start": 1250.64,
+            "end": 1254.64,
+            "text": " Now we are going to consider the mathematical logic behind the approach."
+        },
+        {
+            "start": 1254.64,
+            "end": 1259.64,
+            "text": " So the mathematical logic takes the same old example, which exists in our linked list."
+        },
+        {
+            "start": 1259.64,
+            "end": 1264.64,
+            "text": " And in this linked list, there is a connection form in the middle of which the cycle is created."
+        },
+        {
+            "start": 1264.64,
+            "end": 1266.64,
+            "text": " Now let us assume some distance here."
+        },
+        {
+            "start": 1267.64,
+            "end": 1273.64,
+            "text": " Let us suppose that this distance between the head and the starting point is our starting point."
+        },
+        {
+            "start": 1273.64,
+            "end": 1276.64,
+            "text": " This distance is equal to some value x."
+        },
+        {
+            "start": 1276.64,
+            "end": 1280.64,
+            "text": " Our loop distance is a total distance of a value dk."
+        },
+        {
+            "start": 1280.64,
+            "end": 1286.64,
+            "text": " Now let us suppose that our slow and fast pointer is the linked list of a loop point."
+        },
+        {
+            "start": 1286.64,
+            "end": 1289.64,
+            "text": " If the cycle exists, then we will meet it on a node."
+        },
+        {
+            "start": 1289.64,
+            "end": 1295.64,
+            "text": " So the node that we meet at the point, we assume that starting point is equal to the value x."
+        },
+        {
+            "start": 1295.64,
+            "end": 1300.64,
+            "text": " This is the starting value and this is the head pointer."
+        },
+        {
+            "start": 1300.64,
+            "end": 1306.64,
+            "text": " Starting node of the linked list cycle is starting node of the starting point, where we are meeting."
+        },
+        {
+            "start": 1306.64,
+            "end": 1309.64,
+            "text": " Here the distance is equal to some y distance."
+        },
+        {
+            "start": 1309.64,
+            "end": 1314.64,
+            "text": " And here the distance of the cycle is equal to some d-y distance."
+        },
+        {
+            "start": 1314.64,
+            "end": 1319.64,
+            "text": " So when we meet the slow and fast pointers, then they will cover some distance."
+        },
+        {
+            "start": 1319.64,
+            "end": 1322.64,
+            "text": " If we take the slow pointer distance,"
+        },
+        {
+            "start": 1323.64,
+            "end": 1327.64,
+            "text": " then we can say that the slow pointer must have run this x distance."
+        },
+        {
+            "start": 1327.64,
+            "end": 1330.64,
+            "text": " Then the loop will be placed on the other side of the circle."
+        },
+        {
+            "start": 1330.64,
+            "end": 1335.64,
+            "text": " And finally when the distance of the cycle is travelling here, then the y distance will be travelled."
+        },
+        {
+            "start": 1335.64,
+            "end": 1339.64,
+            "text": " So the slow pointer is the initial x distance."
+        },
+        {
+            "start": 1339.64,
+            "end": 1343.64,
+            "text": " Then we will place the loop number of the circle here."
+        },
+        {
+            "start": 1343.64,
+            "end": 1347.64,
+            "text": " That means, we have to travel this multiplied by d times the loop."
+        },
+        {
+            "start": 1347.64,
+            "end": 1352.64,
+            "text": " Plus, we will be able to travel the y distance and reach the slow pointer."
+        },
+        {
+            "start": 1352.64,
+            "end": 1354.64,
+            "text": " So we have to travel some y distance."
+        },
+        {
+            "start": 1354.64,
+            "end": 1360.64,
+            "text": " Similarly, when we meet the slow and fast, the distance will be travelled."
+        },
+        {
+            "start": 1360.64,
+            "end": 1362.64,
+            "text": " The fast also started from the head."
+        },
+        {
+            "start": 1362.64,
+            "end": 1364.64,
+            "text": " The fast also travelled the x distance."
+        },
+        {
+            "start": 1364.64,
+            "end": 1366.64,
+            "text": " Then we will place the loop number of the circle."
+        },
+        {
+            "start": 1366.64,
+            "end": 1369.64,
+            "text": " Suppose we have placed the loop number of the circle."
+        },
+        {
+            "start": 1369.64,
+            "end": 1376.64,
+            "text": " And after that, when the loop is placed on the circle, then the y distance will be travelled."
+        },
+        {
+            "start": 1376.64,
+            "end": 1380.64,
+            "text": " So the slow pointer will travel the first time."
+        },
+        {
+            "start": 1380.64,
+            "end": 1383.64,
+            "text": " So the slow pointer will travel the first time."
+        },
+        {
+            "start": 1383.64,
+            "end": 1389.64,
+            "text": " We know that the fast pointer is always the slow pointer."
+        },
+        {
+            "start": 1389.64,
+            "end": 1392.64,
+            "text": " Because the fast is going from double speed."
+        },
+        {
+            "start": 1392.64,
+            "end": 1394.64,
+            "text": " So the distance will be travelled."
+        },
+        {
+            "start": 1394.64,
+            "end": 1396.64,
+            "text": " The fast has travelled the distance."
+        },
+        {
+            "start": 1396.64,
+            "end": 1399.64,
+            "text": " That means, x plus bd plus y."
+        },
+        {
+            "start": 1399.64,
+            "end": 1405.64,
+            "text": " This is equal to 2 multiplied by the slow distance, which is x plus a d plus y."
+        },
+        {
+            "start": 1405.64,
+            "end": 1410.64,
+            "text": " So what we will do is solve this equation."
+        },
+        {
+            "start": 1410.64,
+            "end": 1417.64,
+            "text": " So this will be x plus bd plus y is equal to 2x plus 2 a d plus 2 y."
+        },
+        {
+            "start": 1417.64,
+            "end": 1420.64,
+            "text": " We will take x to the right side."
+        },
+        {
+            "start": 1420.64,
+            "end": 1422.64,
+            "text": " So this will get cut by the x."
+        },
+        {
+            "start": 1422.64,
+            "end": 1426.64,
+            "text": " This will get cut by bd minus 2 a d minus y."
+        },
+        {
+            "start": 1426.64,
+            "end": 1427.64,
+            "text": " We have this value."
+        },
+        {
+            "start": 1427.64,
+            "end": 1434.64,
+            "text": " So what we can say is, x is equal to d b minus 2 a minus y."
+        },
+        {
+            "start": 1434.64,
+            "end": 1437.64,
+            "text": " And this b and a, these were two constant values."
+        },
+        {
+            "start": 1437.64,
+            "end": 1441.64,
+            "text": " Basically, a distance was travelled by a distance."
+        },
+        {
+            "start": 1441.64,
+            "end": 1444.64,
+            "text": " b times a distance was travelled by b."
+        },
+        {
+            "start": 1444.64,
+            "end": 1447.64,
+            "text": " So b minus 2 a will also have some constant value."
+        },
+        {
+            "start": 1447.64,
+            "end": 1451.64,
+            "text": " So this b minus 2 a can be replaced with some constant value."
+        },
+        {
+            "start": 1451.64,
+            "end": 1454.64,
+            "text": " So we have a very unique equation."
+        },
+        {
+            "start": 1454.64,
+            "end": 1459.64,
+            "text": " And the unique equation is that x is equal to k d minus y."
+        },
+        {
+            "start": 1459.64,
+            "end": 1462.64,
+            "text": " Now let's take a look at the equation."
+        },
+        {
+            "start": 1462.64,
+            "end": 1464.64,
+            "text": " x is equal to k d minus y."
+        },
+        {
+            "start": 1464.64,
+            "end": 1467.64,
+            "text": " Can we re-change and write this?"
+        },
+        {
+            "start": 1467.64,
+            "end": 1471.64,
+            "text": " This is equal to k minus 1 d plus d minus y."
+        },
+        {
+            "start": 1471.64,
+            "end": 1477.64,
+            "text": " We have expanded the same expression and changed the expression to two different expressions."
+        },
+        {
+            "start": 1477.64,
+            "end": 1481.64,
+            "text": " This is our value and this is our value."
+        },
+        {
+            "start": 1481.64,
+            "end": 1483.64,
+            "text": " Now let's take a look at the equation."
+        },
+        {
+            "start": 1483.64,
+            "end": 1494.64,
+            "text": " So what we can say is that the x distance that exists in our linked list is equal to some constant number of times."
+        },
+        {
+            "start": 1494.64,
+            "end": 1497.64,
+            "text": " We are travelling our d distance."
+        },
+        {
+            "start": 1497.64,
+            "end": 1501.64,
+            "text": " D distance is travelling the constant number of times in our loop."
+        },
+        {
+            "start": 1501.64,
+            "end": 1506.64,
+            "text": " We are moving around the loop plus this d minus 1 distance is travelling the loop."
+        },
+        {
+            "start": 1506.64,
+            "end": 1515.64,
+            "text": " So much that if we travel the loop that is equivalent to coming from the head value to this starting point."
+        },
+        {
+            "start": 1515.64,
+            "end": 1521.64,
+            "text": " Basically we are saying that we are starting to re-initialize our own flow to the head value."
+        },
+        {
+            "start": 1521.64,
+            "end": 1528.64,
+            "text": " The point of the point is that if the slope was first, then we would have to travel the slope to the head."
+        },
+        {
+            "start": 1528.64,
+            "end": 1532.64,
+            "text": " Now the slope is taking the head value of the starting point."
+        },
+        {
+            "start": 1532.64,
+            "end": 1538.64,
+            "text": " This will be the distance that will travel the second loop in the slope."
+        },
+        {
+            "start": 1538.64,
+            "end": 1541.64,
+            "text": " The time that we travel the slope is the distance that will travel the next time."
+        },
+        {
+            "start": 1541.64,
+            "end": 1550.64,
+            "text": " If we see logically, if we run the distance from the same speed, then the distance will travel the first point."
+        },
+        {
+            "start": 1550.64,
+            "end": 1556.64,
+            "text": " If we travel the first point, then we would have to travel the first d minus y distance."
+        },
+        {
+            "start": 1556.64,
+            "end": 1561.64,
+            "text": " D minus y distance means that the first point is on this node."
+        },
+        {
+            "start": 1561.64,
+            "end": 1564.64,
+            "text": " D minus y distance will be travelling the starting node."
+        },
+        {
+            "start": 1564.64,
+            "end": 1566.64,
+            "text": " That means we will move from here to here."
+        },
+        {
+            "start": 1566.64,
+            "end": 1571.64,
+            "text": " That d minus y distance will travel and fast will now come to this starting point."
+        },
+        {
+            "start": 1571.64,
+            "end": 1575.64,
+            "text": " Plus we would have to travel the constant times d."
+        },
+        {
+            "start": 1575.64,
+            "end": 1582.64,
+            "text": " That means our fast pointer will be placed on the loop of some constant time."
+        },
+        {
+            "start": 1582.64,
+            "end": 1590.64,
+            "text": " When the fast is placed on the starting point, then we would have to travel from here to here."
+        },
+        {
+            "start": 1590.64,
+            "end": 1593.64,
+            "text": " We would have to travel from some x distance to some x distance."
+        },
+        {
+            "start": 1593.64,
+            "end": 1600.64,
+            "text": " That means if we travel from one slope to the other, then we would have to travel from the starting to the head."
+        },
+        {
+            "start": 1600.64,
+            "end": 1607.64,
+            "text": " So, the time that we travel the next time, then we would have to travel from the same time to the first point."
+        },
+        {
+            "start": 1607.64,
+            "end": 1614.64,
+            "text": " Next time, when we will meet both the points, then we would have to meet the linked cycle."
+        },
+        {
+            "start": 1614.64,
+            "end": 1617.64,
+            "text": " This is the mathematical logic behind this."
+        },
+        {
+            "start": 1617.64,
+            "end": 1624.64,
+            "text": " This is not a question of such as the mathematical logic behind the fundamental understanding."
+        },
+        {
+            "start": 1625.64,
+            "end": 1628.64,
+            "text": " The logic we wrote, why does it work for us?"
+        },
+        {
+            "start": 1628.64,
+            "end": 1635.64,
+            "text": " I hope that we will understand that the slow and fast time, when we meet the starting point of the linked cycle,"
+        },
+        {
+            "start": 1635.64,
+            "end": 1637.64,
+            "text": " then what is the mathematical reasoning behind it?"
+        },
+        {
+            "start": 1637.64,
+            "end": 1640.64,
+            "text": " We have covered the two variations of our questions."
+        },
+        {
+            "start": 1640.64,
+            "end": 1644.64,
+            "text": " Basically, the first variation was to detect if a cycle exists."
+        },
+        {
+            "start": 1644.64,
+            "end": 1650.64,
+            "text": " The second variation was to find out the starting node of the cycle."
+        },
+        {
+            "start": 1650.64,
+            "end": 1654.64,
+            "text": " The third variation was to remove the cycle."
+        },
+        {
+            "start": 1654.64,
+            "end": 1661.64,
+            "text": " To remove the cycle, we would have to find out the slow and fast point of the linked cycle."
+        },
+        {
+            "start": 1661.64,
+            "end": 1664.64,
+            "text": " So, what we do is create a previous point of the fast."
+        },
+        {
+            "start": 1664.64,
+            "end": 1674.64,
+            "text": " The code we wrote here, before we run this loop, we will give a new point of the previous name,"
+        },
+        {
+            "start": 1674.64,
+            "end": 1676.64,
+            "text": " and we will initialize it with a null value."
+        },
+        {
+            "start": 1677.64,
+            "end": 1681.64,
+            "text": " This previous point is to store the old value of the fast."
+        },
+        {
+            "start": 1681.64,
+            "end": 1685.64,
+            "text": " So, when we update the fast, before we update the previous one,"
+        },
+        {
+            "start": 1685.64,
+            "end": 1689.64,
+            "text": " we will store the old value of the fast."
+        },
+        {
+            "start": 1689.64,
+            "end": 1692.64,
+            "text": " So, we always have the old value of the fast."
+        },
+        {
+            "start": 1692.64,
+            "end": 1694.64,
+            "text": " This new node will always exist."
+        },
+        {
+            "start": 1694.64,
+            "end": 1701.64,
+            "text": " So, when we go out of the loop, what we can do is to nullize the next one of the previous one."
+        },
+        {
+            "start": 1701.64,
+            "end": 1704.64,
+            "text": " So, the cycle will be removed."
+        },
+        {
+            "start": 1704.64,
+            "end": 1708.64,
+            "text": " So, this is the step that we can do to remove the cycle in the linked list."
+        },
+        {
+            "start": 1708.64,
+            "end": 1713.64,
+            "text": " So, we have to create a previous, the previous, the second loop will store the old value of the fast."
+        },
+        {
+            "start": 1713.64,
+            "end": 1715.64,
+            "text": " And the previous one will be equal to the null value."
+        },
+        {
+            "start": 1715.64,
+            "end": 1718.64,
+            "text": " We can also see how we can drive it."
+        },
+        {
+            "start": 1718.64,
+            "end": 1721.64,
+            "text": " Suppose we have taken a slow and fast pointer."
+        },
+        {
+            "start": 1721.64,
+            "end": 1723.64,
+            "text": " We have a slow pointer here."
+        },
+        {
+            "start": 1723.64,
+            "end": 1727.64,
+            "text": " Now, we already know that we will meet the slow and fast when we meet the cycle,"
+        },
+        {
+            "start": 1727.64,
+            "end": 1729.64,
+            "text": " so we will meet it on this node."
+        },
+        {
+            "start": 1729.64,
+            "end": 1733.64,
+            "text": " So, what we do is, we will initialize the slow and fast."
+        },
+        {
+            "start": 1733.64,
+            "end": 1736.64,
+            "text": " And we will create a previous pointer."
+        },
+        {
+            "start": 1736.64,
+            "end": 1739.64,
+            "text": " Now, the previous point of the fast is pointing to the null value."
+        },
+        {
+            "start": 1739.64,
+            "end": 1744.64,
+            "text": " So, what we have done is, first we will update the slow, slow, and then we will get the fast."
+        },
+        {
+            "start": 1744.64,
+            "end": 1748.64,
+            "text": " We will save the fast before updating the fast value."
+        },
+        {
+            "start": 1748.64,
+            "end": 1753.64,
+            "text": " So, we will point the previous one, and we will update the fast."
+        },
+        {
+            "start": 1753.64,
+            "end": 1756.64,
+            "text": " So, the previous one is here."
+        },
+        {
+            "start": 1756.64,
+            "end": 1759.64,
+            "text": " Now, we will update the slow."
+        },
+        {
+            "start": 1759.64,
+            "end": 1762.64,
+            "text": " We will get the slow, the previous one will be here."
+        },
+        {
+            "start": 1762.64,
+            "end": 1765.64,
+            "text": " Fast update will be by 1."
+        },
+        {
+            "start": 1765.64,
+            "end": 1768.64,
+            "text": " So, we are pointing the last node here."
+        },
+        {
+            "start": 1768.64,
+            "end": 1770.64,
+            "text": " We have met the two."
+        },
+        {
+            "start": 1770.64,
+            "end": 1773.64,
+            "text": " We will get the next node from the loop."
+        },
+        {
+            "start": 1773.64,
+            "end": 1776.64,
+            "text": " We will point the previous node to the null."
+        },
+        {
+            "start": 1776.64,
+            "end": 1780.64,
+            "text": " We will point the last node to the last node of the linked list."
+        },
+        {
+            "start": 1780.64,
+            "end": 1783.64,
+            "text": " We will point the next node to the null."
+        },
+        {
+            "start": 1783.64,
+            "end": 1786.64,
+            "text": " We have broken this connection."
+        },
+        {
+            "start": 1786.64,
+            "end": 1788.64,
+            "text": " This connection has been broken."
+        },
+        {
+            "start": 1788.64,
+            "end": 1793.64,
+            "text": " As soon as this connection has been broken, our linked list has become a straight linked list without a cycle."
+        },
+        {
+            "start": 1793.64,
+            "end": 1797.64,
+            "text": " So, we remove the cycle from our linked list."
+        },
+        {
+            "start": 1797.64,
+            "end": 1801.64,
+            "text": " So, these are the three variations of the same problem that we have solved."
+        },
+        {
+            "start": 1801.64,
+            "end": 1806.64,
+            "text": " So, I hope that today's lecture will be able to understand the entire approach as well as the mathematical proof."
+        },
+        {
+            "start": 1806.64,
+            "end": 1811.64,
+            "text": " In this way, we can detect the cycle from our linked list and remove it."
+        },
+        {
+            "start": 1811.64,
+            "end": 1815.64,
+            "text": " If you have successfully completed today's lecture, you can mark your 10s down in the comments."
+        },
+        {
+            "start": 1815.64,
+            "end": 1818.64,
+            "text": " You can also share your progress with me on today's discussion."
+        },
+        {
+            "start": 1818.64,
+            "end": 1821.64,
+            "text": " We will get the next lecture in the next lecture."
+        },
+        {
+            "start": 1821.64,
+            "end": 1823.64,
+            "text": " Keep learning and keep exploring."
+        }
+    ]
+}

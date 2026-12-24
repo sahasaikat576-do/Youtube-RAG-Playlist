@@ -1,0 +1,1578 @@
+{
+    "video_id": "0WIINUY12Yg",
+    "title": "Topological Sorting in Graph | using DFS | Lecture 117",
+    "language": "hi",
+    "text": " Hi everyone, in return to the complete DSC series and today we are going to learn about topological sorting in graphs. This is called DSC, we have to ask someone else, so they will get the playlist available. Also there is a list for a company-wise DSC sheet in the description box. So, let's start with the question of, we are going to learn about topological sorting. So, first of all, let's understand what is the topological sorting exactly. When we talk about topological sorting, we can perform all the graphs in topological sorting. Topological sorting can be performed only for a-directed A-cyclic graphs, which are called Dags. Dags means that all the graphs that are directed should be directed, and there should be a direction near them. Plus, those graphs should be A-cyclic. So, there should be no cycles in them. All the undirected graphs, or any such graph that is called a cycle, or a loop, can be performed only for topological sorting. So, topological sorting is directly directed for a-circuit graphs. And what exactly does that mean? Basically, we have a graph example, which is not made for any cycle. So, this is a directed graph, which is made for each direction. Plus, here, no cycle exists. So, for this graph, topological sorting means linear ordering of all the vertices, vertices, and nodes. Such that every directed edge, where we have a V-like edge, where we have linear order, which means the topological sorting answer will come before V. Now, what exactly does that mean? Basically, if we analyze all the edges of this graph, first of all, we have this edge, where we have 5-6-0 edge. Second edge is where we have 4-6-0 edge. Third edge is this, we can take it from 5-2 edge, second edge is this, 2-3 edge, third is this, 3-2-1. And next is this, 4-4-1 edge. So, basically, all the edges of this graph are taken from U nodes, and we are going towards V node. Now, for topological sorting, how linear order is taken from all the vertices, where all the U values of this graph are coming before V. So, if we take edge from 1 to 2, this node should always come before V node, as compared to 0. So, these values can be possible for V node, then we have 4 node, and then we know that we should come before V node, 3-4-4. So, we will come before V node, then we will come before V node, Now, before V node, we should come before V node, so before V node, we should come before V node, we have to sort out the strings, we have to get a fixed answer from a sending or descending order, but topological sorting is not necessary in graphs, we have to get a fixed answer from a possible answer. So, what we have to ensure, we have to ensure that V vertex is a edge, so, in topological sorting, we should always come before V value, so, if we maintain this order, then all the topological sorting orders are valid. Now, why exactly do we need topological sorting? Topological sorting is used in graphs to solve dependency-based problems. Dependency-based problems means, we have some courses within our college, some prerequisites within our courses, for example, we have to complete our pre-requisites before the object-oriented programming course, or our Java course. So, what is the pre-requisite for one course? So, it is dependency. So, in this way, if we have a lot of courses, then we have to get a set of combinations. So, if we have to get out of the courses, we have to get out of the courses, so that we are able to complete all of the courses in a given order. So, to solve that problem, we can create a graph, and we can use topological sorting there. Similarly, in the operating system, or in our computers, even in software, we have some dependencies. So, to solve the software dependency problems, we can use topological sorting. So, where we have dependency-related problems, there is one thing, another thing, and there is a lot of combinations. So, how do we complete some work? As the task scheduling problem is there, we use topological sorting. So, how do we do topological sorting? To perform topological sorting, we will use the DFS-based approach. So, first of all, let's write the overall logic of our DFS. In DFS, we basically use a function, which we have our current node. Along with that, we have a Boolean-visited area, which we mark our nodes as well. As we come to any node, first of all, we mark our current node as well. After that, we traverse all the neighbors. So, this is V, and these are all of our neighbors. Sometimes, if we have any neighbor, which is not visited, then we will call our recursive function, which is DFS, which we will pass in V, and our visited Boolean area. So, from this way, we have our for loop, and this is our DFS code. Now, in this code, we have exactly what modifications we have to do, that we can take topological sorting. So, the basic logic of topological sorting is, we know that if we move from V to V, then we should first use our linear order, and then we should also use it. But generally, whenever we traverse the graph, whether we are doing DFS traversal, or BFS traversal. If this directed edge exists, then generally, we come to the first U, and then we see the neighbor of U, and we go to V, so first we traverse this node, and then we traverse this node. So, in a way, the order of topological sorting should be, we are visiting our nodes within the opposite order. Topological sorting should be in the first U, and then we should come to V, but for any vertex V, we do not know that we are just dependency here. Apart from that, we can also be dependencies, like if we take 0, for example. So, for 0, if we are going from 5 to 0, then we cannot say that 0 is dependency only 5. So, we cannot do this, that we push 5 first in our answer, and then, as we go to 0, we need to get the next answer. Because 0 is 5 and 4, both already sorted order should be arranged. So, in order of 5 and 4, or 4 and 5, we should add 0 in our topological sorted order. But whenever we go to a particular node, we do not have a guarantee that we do not have any other dependency. So, what do we do? We solve the problem in reverse order. Basically, first we have visited any neighbor, then we have all the neighbors in the sorted order, i.e. we have the topological order in it. And lastly, we push the current node in the last node. And because we are storing our answer in reverse order, we use a stack data structure. If we use a stack, then if we are getting a reverse order, and we push the stack inside, then when we pop the stack, then the answer will be in our original order. What I am basically trying to say is, that we will perform the topological sorted order for us to do. The normal DFS will perform it, but as soon as we have visited all the neighbors, we will take a stack data structure, and push the current node in the stack. And this is the stack data structure, which we will pass through our function. So, this will basically be a stack of integer numbers. And we will go and push the current node in the stack. And in this way, the order will come out from the stack. That will be a topological sorted order. But it is so simple that we can sort out the topological sorting. Let us look at the dry run, and we will clear the logic more clearly. Let us minimize this a bit. And let us suppose we have created a stack here. This is the stack, which we will be able to store in our answer. We can start with any node. We have no starting node. Let us suppose we have started with 0 as a node. If we have started with 0 as a node, we saw that no neighbor of 0 did not exist. So, we will never do this loop as such. And we will push the stack in the node. Next time, we will call for one for our recursive function. Here, we are going to send the order, for 1, 2, 3, 4, 5, in the sending order of our vertices. So, we will visit it once we have visited all the visited mark. Now, if we consider a visited array, which we use in the DFS, we have 0, 1, 2, 3, 4 and 5. So, we have already visited the node. Now, we have come to 1, this is already visited. We have visited 1, so we will mark this as well. And then we will see all the neighbors. There is no neighbor of 1, which exists. It means that no one is directly connected to each other. So, we will simply push the stack in the node. And then we will come back. Next, we will call for 2, 2. Now, we will mark 2 in the beginning. And if we look at 2 of the neighbors, then 2 is 1 neighbor, which is equal to 3. So, we have called 2, but before pushing the stack in the node, we will visit the neighbors. So, for 2, we will visit the next neighbor, which is equal to 3. As we go to 3, we have visited the node from 2 to 3. And then we will analyze the neighbors. 3 is the same neighbor, which is equal to 1. But 1 is already visited. If 1 is already visited, then we will call for 1. So, we will go to 3, as we wish. It is already visited. So, we will come back and come back to 3. And we will push the 3 in the stack. We will push the stack in the same way. We will come back and come back to 2. And we will push the stack in the same way. So, we came back to 3. And we will come back from here. Now, next time, we will call for 1. We have visited the node from the stack. We have pushed the stack in the stack. Next time, we will visit 4. If we will visit 4, then we will mark the same neighbor. And we will call for 4. 4 is 1 neighbor, which is already visited. The next neighbor is 1. That is already visited. So, all the dependents are here. This is the dependency. And who is dependent on 4? It is 1 and one dependent. So, the dependency has already been pushed in the stack. Now, we can push 4 in the stack. So, we will push 4 in the stack. And we are going to backtrack. Next time, we will call for 5 nodes. We will mark this as a visited node. Here as well as a visited node. 5 is already visited. Second neighbor is already visited. These are dependents of 5. The one who already visited. Finally, we can push 5 in the stack. And we will revert back to the main function. So, our all nodes are visited in this way. And our stack has the answer. This is our final answer. Now, when we pop out the values of the stack, then we have 5. Then we are going to have 4. Then we are going to have 2, 3, 1 and 0. And if we look carefully, this is the sequence, which is maintained by all the user and V values nodes. So, let us see some random edge. Let us suppose if we look at 2 to 3. So, 2 is already in order. And 3 is already in order. So, this is how we perform topological sorting. Now, this is our main function, which we have clicked on the DFS logic. And we can also use a disconnected graph. As we have not seen, if we reverse one node, then we have to reverse one node. The one in the recursion call, the entire node is visited. So, we have to revert back to every single node. We have to revert back to the recursion call. So, we have to revert back to the DFS call, which we do not use. So, we will use another function, which we will run a loop from i equals 0 to all the nodes, until all the nodes are visited, we will call this function, and we will store the topological sorted order in our stack. So, let us convert this logic into actual Cpliffs code. Cpliffs code is the graph that we have already created. We will use this list to store the adjacency list. And this is the add edge function, and we will add the graph in our graph. So, in this way, we have already created the same graph as we have already created. Here, we will write our main, if we write the DFS logic, then let us call this void DFS. Basically, we have our current node in DFS. We have a Boolean visited vector, which we will visit in nodes. Plus, we have a stack of integer values, which we will store in the value of the values. Let us mark our current as visited. Plus, we will run all the nodes for all our neighbors. So, the neighbors of the current are stored in a list at the current index. So, in this implementation, these are all the neighbors of our current node. If you have a different implementation of graph, then we can run all the neighbors on the same recording. So, here, if a neighbor is not visited, that is, visited of V is false, in that case, we will call our DFS for V visited and stack. And, in the last, we will push the stack inside, our current node. So, this is the simple change that we have to do in the logic of our DFS. Now, here, we will create another function here, which we are going to call topological sort. In fact, let us simply call it topo sort. We do not have any parameter inside this. We will call it DFS here. So, let us create a vector, we will initialize the V visited, with false values, plus, we will stack the integer values of S. We will run a loop. I equals 0 to V to I plus plus. Till all the nodes are not visited, if any node is un-visited, then, we will call it for the I visited. To the DFS function. We will pass the current, we will pass the V visited. This current is basically our I, and we will pass our stack. As all the functions are finished, our stack will be the topological sorted order. So, to print that order, till our stack size is greater than 0, till then, we are going to see out S.top, which is an element with some space, and we will pop up from the stack, and finally, we will set out the end offline. Let us save this code, and from here, from the main function, we will call our top-sort function. Let us save this and run. We have the same order print, 5, 4, 2, 3, 1, 0, which we have driven. So, this is how we do topological sorting for a graph. If we talk about time complexity, because we have used the same DFS logic, so, our time complexity is the same as our DFS algorithm, which is big of V+. After this, we will solve the topological sorting of the next lectures, which will be the implementation of this particular algorithm. So, if we have successfully completed today's lecture, then we can mark out the end-its down in the comments. This way, we can also share our progress with me on Twitter, which we will get in the description of the next lecture. Today, we will meet in this lecture, till then, keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 10.0,
+            "text": " Hi everyone, in return to the complete DSC series and today we are going to learn about topological sorting in graphs."
+        },
+        {
+            "start": 10.0,
+            "end": 14.0,
+            "text": " This is called DSC, we have to ask someone else, so they will get the playlist available."
+        },
+        {
+            "start": 14.0,
+            "end": 17.0,
+            "text": " Also there is a list for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 17.0,
+            "end": 21.0,
+            "text": " So, let's start with the question of, we are going to learn about topological sorting."
+        },
+        {
+            "start": 21.0,
+            "end": 25.0,
+            "text": " So, first of all, let's understand what is the topological sorting exactly."
+        },
+        {
+            "start": 25.0,
+            "end": 31.0,
+            "text": " When we talk about topological sorting, we can perform all the graphs in topological sorting."
+        },
+        {
+            "start": 31.0,
+            "end": 38.0,
+            "text": " Topological sorting can be performed only for a-directed A-cyclic graphs, which are called Dags."
+        },
+        {
+            "start": 38.0,
+            "end": 44.0,
+            "text": " Dags means that all the graphs that are directed should be directed, and there should be a direction near them."
+        },
+        {
+            "start": 44.0,
+            "end": 47.0,
+            "text": " Plus, those graphs should be A-cyclic."
+        },
+        {
+            "start": 47.0,
+            "end": 50.0,
+            "text": " So, there should be no cycles in them."
+        },
+        {
+            "start": 50.0,
+            "end": 57.0,
+            "text": " All the undirected graphs, or any such graph that is called a cycle, or a loop, can be performed only for topological sorting."
+        },
+        {
+            "start": 57.0,
+            "end": 61.0,
+            "text": " So, topological sorting is directly directed for a-circuit graphs."
+        },
+        {
+            "start": 61.0,
+            "end": 63.0,
+            "text": " And what exactly does that mean?"
+        },
+        {
+            "start": 63.0,
+            "end": 67.0,
+            "text": " Basically, we have a graph example, which is not made for any cycle."
+        },
+        {
+            "start": 67.0,
+            "end": 70.0,
+            "text": " So, this is a directed graph, which is made for each direction."
+        },
+        {
+            "start": 70.0,
+            "end": 73.0,
+            "text": " Plus, here, no cycle exists."
+        },
+        {
+            "start": 74.0,
+            "end": 80.0,
+            "text": " So, for this graph, topological sorting means linear ordering of all the vertices, vertices, and nodes."
+        },
+        {
+            "start": 80.0,
+            "end": 87.0,
+            "text": " Such that every directed edge, where we have a V-like edge, where we have linear order,"
+        },
+        {
+            "start": 87.0,
+            "end": 92.0,
+            "text": " which means the topological sorting answer will come before V."
+        },
+        {
+            "start": 92.0,
+            "end": 94.0,
+            "text": " Now, what exactly does that mean?"
+        },
+        {
+            "start": 94.0,
+            "end": 102.0,
+            "text": " Basically, if we analyze all the edges of this graph, first of all, we have this edge, where we have 5-6-0 edge."
+        },
+        {
+            "start": 102.0,
+            "end": 105.0,
+            "text": " Second edge is where we have 4-6-0 edge."
+        },
+        {
+            "start": 105.0,
+            "end": 112.0,
+            "text": " Third edge is this, we can take it from 5-2 edge, second edge is this, 2-3 edge, third is this, 3-2-1."
+        },
+        {
+            "start": 112.0,
+            "end": 115.0,
+            "text": " And next is this, 4-4-1 edge."
+        },
+        {
+            "start": 115.0,
+            "end": 120.0,
+            "text": " So, basically, all the edges of this graph are taken from U nodes, and we are going towards V node."
+        },
+        {
+            "start": 120.0,
+            "end": 124.0,
+            "text": " Now, for topological sorting, how linear order is taken from all the vertices,"
+        },
+        {
+            "start": 124.0,
+            "end": 128.0,
+            "text": " where all the U values of this graph are coming before V."
+        },
+        {
+            "start": 128.0,
+            "end": 134.0,
+            "text": " So, if we take edge from 1 to 2, this node should always come before V node, as compared to 0."
+        },
+        {
+            "start": 134.0,
+            "end": 140.0,
+            "text": " So, these values can be possible for V node, then we have 4 node,"
+        },
+        {
+            "start": 140.0,
+            "end": 144.0,
+            "text": " and then we know that we should come before V node, 3-4-4."
+        },
+        {
+            "start": 144.0,
+            "end": 147.0,
+            "text": " So, we will come before V node, then we will come before V node,"
+        },
+        {
+            "start": 147.0,
+            "end": 153.0,
+            "text": " Now, before V node, we should come before V node, so before V node, we should come before V node,"
+        },
+        {
+            "start": 183.0,
+            "end": 187.0,
+            "text": " we have to sort out the strings, we have to get a fixed answer from a sending or descending order,"
+        },
+        {
+            "start": 187.0,
+            "end": 193.0,
+            "text": " but topological sorting is not necessary in graphs, we have to get a fixed answer from a possible answer."
+        },
+        {
+            "start": 193.0,
+            "end": 198.0,
+            "text": " So, what we have to ensure, we have to ensure that V vertex is a edge,"
+        },
+        {
+            "start": 198.0,
+            "end": 203.0,
+            "text": " so, in topological sorting, we should always come before V value,"
+        },
+        {
+            "start": 203.0,
+            "end": 208.0,
+            "text": " so, if we maintain this order, then all the topological sorting orders are valid."
+        },
+        {
+            "start": 208.0,
+            "end": 211.0,
+            "text": " Now, why exactly do we need topological sorting?"
+        },
+        {
+            "start": 211.0,
+            "end": 218.0,
+            "text": " Topological sorting is used in graphs to solve dependency-based problems."
+        },
+        {
+            "start": 218.0,
+            "end": 222.0,
+            "text": " Dependency-based problems means, we have some courses within our college,"
+        },
+        {
+            "start": 222.0,
+            "end": 226.0,
+            "text": " some prerequisites within our courses, for example,"
+        },
+        {
+            "start": 226.0,
+            "end": 233.0,
+            "text": " we have to complete our pre-requisites before the object-oriented programming course,"
+        },
+        {
+            "start": 233.0,
+            "end": 234.0,
+            "text": " or our Java course."
+        },
+        {
+            "start": 234.0,
+            "end": 238.0,
+            "text": " So, what is the pre-requisite for one course?"
+        },
+        {
+            "start": 238.0,
+            "end": 239.0,
+            "text": " So, it is dependency."
+        },
+        {
+            "start": 239.0,
+            "end": 243.0,
+            "text": " So, in this way, if we have a lot of courses, then we have to get a set of combinations."
+        },
+        {
+            "start": 243.0,
+            "end": 246.0,
+            "text": " So, if we have to get out of the courses, we have to get out of the courses,"
+        },
+        {
+            "start": 246.0,
+            "end": 249.0,
+            "text": " so that we are able to complete all of the courses in a given order."
+        },
+        {
+            "start": 249.0,
+            "end": 252.0,
+            "text": " So, to solve that problem, we can create a graph,"
+        },
+        {
+            "start": 252.0,
+            "end": 254.0,
+            "text": " and we can use topological sorting there."
+        },
+        {
+            "start": 254.0,
+            "end": 257.0,
+            "text": " Similarly, in the operating system, or in our computers,"
+        },
+        {
+            "start": 257.0,
+            "end": 259.0,
+            "text": " even in software, we have some dependencies."
+        },
+        {
+            "start": 259.0,
+            "end": 263.0,
+            "text": " So, to solve the software dependency problems, we can use topological sorting."
+        },
+        {
+            "start": 264.0,
+            "end": 267.0,
+            "text": " So, where we have dependency-related problems,"
+        },
+        {
+            "start": 267.0,
+            "end": 272.0,
+            "text": " there is one thing, another thing, and there is a lot of combinations."
+        },
+        {
+            "start": 272.0,
+            "end": 274.0,
+            "text": " So, how do we complete some work?"
+        },
+        {
+            "start": 274.0,
+            "end": 278.0,
+            "text": " As the task scheduling problem is there, we use topological sorting."
+        },
+        {
+            "start": 278.0,
+            "end": 281.0,
+            "text": " So, how do we do topological sorting?"
+        },
+        {
+            "start": 281.0,
+            "end": 285.0,
+            "text": " To perform topological sorting, we will use the DFS-based approach."
+        },
+        {
+            "start": 285.0,
+            "end": 289.0,
+            "text": " So, first of all, let's write the overall logic of our DFS."
+        },
+        {
+            "start": 290.0,
+            "end": 294.0,
+            "text": " In DFS, we basically use a function, which we have our current node."
+        },
+        {
+            "start": 294.0,
+            "end": 297.0,
+            "text": " Along with that, we have a Boolean-visited area,"
+        },
+        {
+            "start": 297.0,
+            "end": 299.0,
+            "text": " which we mark our nodes as well."
+        },
+        {
+            "start": 299.0,
+            "end": 302.0,
+            "text": " As we come to any node, first of all,"
+        },
+        {
+            "start": 302.0,
+            "end": 305.0,
+            "text": " we mark our current node as well."
+        },
+        {
+            "start": 305.0,
+            "end": 310.0,
+            "text": " After that, we traverse all the neighbors."
+        },
+        {
+            "start": 310.0,
+            "end": 313.0,
+            "text": " So, this is V, and these are all of our neighbors."
+        },
+        {
+            "start": 313.0,
+            "end": 317.0,
+            "text": " Sometimes, if we have any neighbor, which is not visited,"
+        },
+        {
+            "start": 317.0,
+            "end": 320.0,
+            "text": " then we will call our recursive function, which is DFS,"
+        },
+        {
+            "start": 320.0,
+            "end": 325.0,
+            "text": " which we will pass in V, and our visited Boolean area."
+        },
+        {
+            "start": 325.0,
+            "end": 330.0,
+            "text": " So, from this way, we have our for loop, and this is our DFS code."
+        },
+        {
+            "start": 330.0,
+            "end": 333.0,
+            "text": " Now, in this code, we have exactly what modifications we have to do,"
+        },
+        {
+            "start": 333.0,
+            "end": 336.0,
+            "text": " that we can take topological sorting."
+        },
+        {
+            "start": 336.0,
+            "end": 338.0,
+            "text": " So, the basic logic of topological sorting is,"
+        },
+        {
+            "start": 338.0,
+            "end": 342.0,
+            "text": " we know that if we move from V to V,"
+        },
+        {
+            "start": 342.0,
+            "end": 346.0,
+            "text": " then we should first use our linear order, and then we should also use it."
+        },
+        {
+            "start": 346.0,
+            "end": 349.0,
+            "text": " But generally, whenever we traverse the graph,"
+        },
+        {
+            "start": 349.0,
+            "end": 352.0,
+            "text": " whether we are doing DFS traversal, or BFS traversal."
+        },
+        {
+            "start": 352.0,
+            "end": 356.0,
+            "text": " If this directed edge exists, then generally,"
+        },
+        {
+            "start": 356.0,
+            "end": 360.0,
+            "text": " we come to the first U, and then we see the neighbor of U,"
+        },
+        {
+            "start": 360.0,
+            "end": 365.0,
+            "text": " and we go to V, so first we traverse this node,"
+        },
+        {
+            "start": 365.0,
+            "end": 368.0,
+            "text": " and then we traverse this node."
+        },
+        {
+            "start": 368.0,
+            "end": 371.0,
+            "text": " So, in a way, the order of topological sorting should be,"
+        },
+        {
+            "start": 371.0,
+            "end": 375.0,
+            "text": " we are visiting our nodes within the opposite order."
+        },
+        {
+            "start": 375.0,
+            "end": 379.0,
+            "text": " Topological sorting should be in the first U, and then we should come to V,"
+        },
+        {
+            "start": 379.0,
+            "end": 383.0,
+            "text": " but for any vertex V, we do not know that we are just dependency here."
+        },
+        {
+            "start": 383.0,
+            "end": 386.0,
+            "text": " Apart from that, we can also be dependencies,"
+        },
+        {
+            "start": 386.0,
+            "end": 388.0,
+            "text": " like if we take 0, for example."
+        },
+        {
+            "start": 388.0,
+            "end": 391.0,
+            "text": " So, for 0, if we are going from 5 to 0,"
+        },
+        {
+            "start": 391.0,
+            "end": 394.0,
+            "text": " then we cannot say that 0 is dependency only 5."
+        },
+        {
+            "start": 394.0,
+            "end": 398.0,
+            "text": " So, we cannot do this, that we push 5 first in our answer,"
+        },
+        {
+            "start": 398.0,
+            "end": 401.0,
+            "text": " and then, as we go to 0, we need to get the next answer."
+        },
+        {
+            "start": 401.0,
+            "end": 407.0,
+            "text": " Because 0 is 5 and 4, both already sorted order should be arranged."
+        },
+        {
+            "start": 407.0,
+            "end": 411.0,
+            "text": " So, in order of 5 and 4, or 4 and 5,"
+        },
+        {
+            "start": 411.0,
+            "end": 415.0,
+            "text": " we should add 0 in our topological sorted order."
+        },
+        {
+            "start": 415.0,
+            "end": 418.0,
+            "text": " But whenever we go to a particular node,"
+        },
+        {
+            "start": 418.0,
+            "end": 422.0,
+            "text": " we do not have a guarantee that we do not have any other dependency."
+        },
+        {
+            "start": 422.0,
+            "end": 426.0,
+            "text": " So, what do we do? We solve the problem in reverse order."
+        },
+        {
+            "start": 426.0,
+            "end": 429.0,
+            "text": " Basically, first we have visited any neighbor,"
+        },
+        {
+            "start": 429.0,
+            "end": 433.0,
+            "text": " then we have all the neighbors in the sorted order,"
+        },
+        {
+            "start": 433.0,
+            "end": 435.0,
+            "text": " i.e. we have the topological order in it."
+        },
+        {
+            "start": 435.0,
+            "end": 439.0,
+            "text": " And lastly, we push the current node in the last node."
+        },
+        {
+            "start": 439.0,
+            "end": 442.0,
+            "text": " And because we are storing our answer in reverse order,"
+        },
+        {
+            "start": 442.0,
+            "end": 445.0,
+            "text": " we use a stack data structure."
+        },
+        {
+            "start": 445.0,
+            "end": 448.0,
+            "text": " If we use a stack, then if we are getting a reverse order,"
+        },
+        {
+            "start": 448.0,
+            "end": 451.0,
+            "text": " and we push the stack inside, then when we pop the stack,"
+        },
+        {
+            "start": 451.0,
+            "end": 454.0,
+            "text": " then the answer will be in our original order."
+        },
+        {
+            "start": 454.0,
+            "end": 456.0,
+            "text": " What I am basically trying to say is,"
+        },
+        {
+            "start": 456.0,
+            "end": 460.0,
+            "text": " that we will perform the topological sorted order for us to do."
+        },
+        {
+            "start": 460.0,
+            "end": 463.0,
+            "text": " The normal DFS will perform it,"
+        },
+        {
+            "start": 463.0,
+            "end": 466.0,
+            "text": " but as soon as we have visited all the neighbors,"
+        },
+        {
+            "start": 466.0,
+            "end": 469.0,
+            "text": " we will take a stack data structure,"
+        },
+        {
+            "start": 469.0,
+            "end": 474.0,
+            "text": " and push the current node in the stack."
+        },
+        {
+            "start": 474.0,
+            "end": 476.0,
+            "text": " And this is the stack data structure,"
+        },
+        {
+            "start": 476.0,
+            "end": 479.0,
+            "text": " which we will pass through our function."
+        },
+        {
+            "start": 479.0,
+            "end": 482.0,
+            "text": " So, this will basically be a stack of integer numbers."
+        },
+        {
+            "start": 482.0,
+            "end": 485.0,
+            "text": " And we will go and push the current node in the stack."
+        },
+        {
+            "start": 485.0,
+            "end": 488.0,
+            "text": " And in this way, the order will come out from the stack."
+        },
+        {
+            "start": 488.0,
+            "end": 491.0,
+            "text": " That will be a topological sorted order."
+        },
+        {
+            "start": 491.0,
+            "end": 494.0,
+            "text": " But it is so simple that we can sort out the topological sorting."
+        },
+        {
+            "start": 494.0,
+            "end": 496.0,
+            "text": " Let us look at the dry run,"
+        },
+        {
+            "start": 496.0,
+            "end": 498.0,
+            "text": " and we will clear the logic more clearly."
+        },
+        {
+            "start": 498.0,
+            "end": 502.0,
+            "text": " Let us minimize this a bit."
+        },
+        {
+            "start": 502.0,
+            "end": 506.0,
+            "text": " And let us suppose we have created a stack here."
+        },
+        {
+            "start": 506.0,
+            "end": 509.0,
+            "text": " This is the stack, which we will be able to store in our answer."
+        },
+        {
+            "start": 509.0,
+            "end": 512.0,
+            "text": " We can start with any node."
+        },
+        {
+            "start": 512.0,
+            "end": 514.0,
+            "text": " We have no starting node."
+        },
+        {
+            "start": 514.0,
+            "end": 517.0,
+            "text": " Let us suppose we have started with 0 as a node."
+        },
+        {
+            "start": 517.0,
+            "end": 519.0,
+            "text": " If we have started with 0 as a node,"
+        },
+        {
+            "start": 519.0,
+            "end": 522.0,
+            "text": " we saw that no neighbor of 0 did not exist."
+        },
+        {
+            "start": 522.0,
+            "end": 525.0,
+            "text": " So, we will never do this loop as such."
+        },
+        {
+            "start": 525.0,
+            "end": 528.0,
+            "text": " And we will push the stack in the node."
+        },
+        {
+            "start": 528.0,
+            "end": 531.0,
+            "text": " Next time, we will call for one for our recursive function."
+        },
+        {
+            "start": 531.0,
+            "end": 534.0,
+            "text": " Here, we are going to send the order,"
+        },
+        {
+            "start": 534.0,
+            "end": 536.0,
+            "text": " for 1, 2, 3, 4, 5,"
+        },
+        {
+            "start": 536.0,
+            "end": 539.0,
+            "text": " in the sending order of our vertices."
+        },
+        {
+            "start": 539.0,
+            "end": 542.0,
+            "text": " So, we will visit it once we have visited all the visited mark."
+        },
+        {
+            "start": 542.0,
+            "end": 545.0,
+            "text": " Now, if we consider a visited array,"
+        },
+        {
+            "start": 545.0,
+            "end": 547.0,
+            "text": " which we use in the DFS,"
+        },
+        {
+            "start": 547.0,
+            "end": 553.0,
+            "text": " we have 0, 1, 2, 3, 4 and 5."
+        },
+        {
+            "start": 553.0,
+            "end": 556.0,
+            "text": " So, we have already visited the node."
+        },
+        {
+            "start": 556.0,
+            "end": 560.0,
+            "text": " Now, we have come to 1, this is already visited."
+        },
+        {
+            "start": 560.0,
+            "end": 563.0,
+            "text": " We have visited 1, so we will mark this as well."
+        },
+        {
+            "start": 563.0,
+            "end": 566.0,
+            "text": " And then we will see all the neighbors."
+        },
+        {
+            "start": 566.0,
+            "end": 568.0,
+            "text": " There is no neighbor of 1, which exists."
+        },
+        {
+            "start": 568.0,
+            "end": 571.0,
+            "text": " It means that no one is directly connected to each other."
+        },
+        {
+            "start": 571.0,
+            "end": 574.0,
+            "text": " So, we will simply push the stack in the node."
+        },
+        {
+            "start": 574.0,
+            "end": 576.0,
+            "text": " And then we will come back."
+        },
+        {
+            "start": 576.0,
+            "end": 578.0,
+            "text": " Next, we will call for 2, 2."
+        },
+        {
+            "start": 578.0,
+            "end": 581.0,
+            "text": " Now, we will mark 2 in the beginning."
+        },
+        {
+            "start": 581.0,
+            "end": 583.0,
+            "text": " And if we look at 2 of the neighbors,"
+        },
+        {
+            "start": 583.0,
+            "end": 585.0,
+            "text": " then 2 is 1 neighbor, which is equal to 3."
+        },
+        {
+            "start": 585.0,
+            "end": 587.0,
+            "text": " So, we have called 2,"
+        },
+        {
+            "start": 587.0,
+            "end": 589.0,
+            "text": " but before pushing the stack in the node,"
+        },
+        {
+            "start": 589.0,
+            "end": 591.0,
+            "text": " we will visit the neighbors."
+        },
+        {
+            "start": 591.0,
+            "end": 594.0,
+            "text": " So, for 2, we will visit the next neighbor, which is equal to 3."
+        },
+        {
+            "start": 594.0,
+            "end": 596.0,
+            "text": " As we go to 3,"
+        },
+        {
+            "start": 596.0,
+            "end": 599.0,
+            "text": " we have visited the node from 2 to 3."
+        },
+        {
+            "start": 599.0,
+            "end": 602.0,
+            "text": " And then we will analyze the neighbors."
+        },
+        {
+            "start": 602.0,
+            "end": 605.0,
+            "text": " 3 is the same neighbor, which is equal to 1."
+        },
+        {
+            "start": 605.0,
+            "end": 606.0,
+            "text": " But 1 is already visited."
+        },
+        {
+            "start": 606.0,
+            "end": 610.0,
+            "text": " If 1 is already visited, then we will call for 1."
+        },
+        {
+            "start": 610.0,
+            "end": 612.0,
+            "text": " So, we will go to 3, as we wish."
+        },
+        {
+            "start": 612.0,
+            "end": 613.0,
+            "text": " It is already visited."
+        },
+        {
+            "start": 613.0,
+            "end": 616.0,
+            "text": " So, we will come back and come back to 3."
+        },
+        {
+            "start": 616.0,
+            "end": 619.0,
+            "text": " And we will push the 3 in the stack."
+        },
+        {
+            "start": 619.0,
+            "end": 622.0,
+            "text": " We will push the stack in the same way."
+        },
+        {
+            "start": 622.0,
+            "end": 624.0,
+            "text": " We will come back and come back to 2."
+        },
+        {
+            "start": 624.0,
+            "end": 626.0,
+            "text": " And we will push the stack in the same way."
+        },
+        {
+            "start": 626.0,
+            "end": 628.0,
+            "text": " So, we came back to 3."
+        },
+        {
+            "start": 628.0,
+            "end": 630.0,
+            "text": " And we will come back from here."
+        },
+        {
+            "start": 630.0,
+            "end": 632.0,
+            "text": " Now, next time, we will call for 1."
+        },
+        {
+            "start": 632.0,
+            "end": 634.0,
+            "text": " We have visited the node from the stack."
+        },
+        {
+            "start": 634.0,
+            "end": 636.0,
+            "text": " We have pushed the stack in the stack."
+        },
+        {
+            "start": 636.0,
+            "end": 638.0,
+            "text": " Next time, we will visit 4."
+        },
+        {
+            "start": 638.0,
+            "end": 641.0,
+            "text": " If we will visit 4, then we will mark the same neighbor."
+        },
+        {
+            "start": 641.0,
+            "end": 643.0,
+            "text": " And we will call for 4."
+        },
+        {
+            "start": 643.0,
+            "end": 646.0,
+            "text": " 4 is 1 neighbor, which is already visited."
+        },
+        {
+            "start": 646.0,
+            "end": 647.0,
+            "text": " The next neighbor is 1."
+        },
+        {
+            "start": 647.0,
+            "end": 649.0,
+            "text": " That is already visited."
+        },
+        {
+            "start": 649.0,
+            "end": 651.0,
+            "text": " So, all the dependents are here."
+        },
+        {
+            "start": 651.0,
+            "end": 653.0,
+            "text": " This is the dependency."
+        },
+        {
+            "start": 653.0,
+            "end": 655.0,
+            "text": " And who is dependent on 4?"
+        },
+        {
+            "start": 655.0,
+            "end": 657.0,
+            "text": " It is 1 and one dependent."
+        },
+        {
+            "start": 657.0,
+            "end": 659.0,
+            "text": " So, the dependency has already been pushed in the stack."
+        },
+        {
+            "start": 659.0,
+            "end": 661.0,
+            "text": " Now, we can push 4 in the stack."
+        },
+        {
+            "start": 661.0,
+            "end": 663.0,
+            "text": " So, we will push 4 in the stack."
+        },
+        {
+            "start": 663.0,
+            "end": 665.0,
+            "text": " And we are going to backtrack."
+        },
+        {
+            "start": 665.0,
+            "end": 669.0,
+            "text": " Next time, we will call for 5 nodes."
+        },
+        {
+            "start": 669.0,
+            "end": 671.0,
+            "text": " We will mark this as a visited node."
+        },
+        {
+            "start": 671.0,
+            "end": 673.0,
+            "text": " Here as well as a visited node."
+        },
+        {
+            "start": 673.0,
+            "end": 675.0,
+            "text": " 5 is already visited."
+        },
+        {
+            "start": 675.0,
+            "end": 677.0,
+            "text": " Second neighbor is already visited."
+        },
+        {
+            "start": 677.0,
+            "end": 679.0,
+            "text": " These are dependents of 5."
+        },
+        {
+            "start": 679.0,
+            "end": 680.0,
+            "text": " The one who already visited."
+        },
+        {
+            "start": 680.0,
+            "end": 683.0,
+            "text": " Finally, we can push 5 in the stack."
+        },
+        {
+            "start": 683.0,
+            "end": 685.0,
+            "text": " And we will revert back to the main function."
+        },
+        {
+            "start": 685.0,
+            "end": 687.0,
+            "text": " So, our all nodes are visited in this way."
+        },
+        {
+            "start": 687.0,
+            "end": 689.0,
+            "text": " And our stack has the answer."
+        },
+        {
+            "start": 689.0,
+            "end": 691.0,
+            "text": " This is our final answer."
+        },
+        {
+            "start": 691.0,
+            "end": 694.0,
+            "text": " Now, when we pop out the values of the stack,"
+        },
+        {
+            "start": 694.0,
+            "end": 696.0,
+            "text": " then we have 5."
+        },
+        {
+            "start": 696.0,
+            "end": 697.0,
+            "text": " Then we are going to have 4."
+        },
+        {
+            "start": 697.0,
+            "end": 699.0,
+            "text": " Then we are going to have 2,"
+        },
+        {
+            "start": 699.0,
+            "end": 700.0,
+            "text": " 3,"
+        },
+        {
+            "start": 700.0,
+            "end": 701.0,
+            "text": " 1"
+        },
+        {
+            "start": 701.0,
+            "end": 702.0,
+            "text": " and 0."
+        },
+        {
+            "start": 702.0,
+            "end": 703.0,
+            "text": " And if we look carefully,"
+        },
+        {
+            "start": 703.0,
+            "end": 705.0,
+            "text": " this is the sequence,"
+        },
+        {
+            "start": 705.0,
+            "end": 709.0,
+            "text": " which is maintained by all the user and V values nodes."
+        },
+        {
+            "start": 709.0,
+            "end": 711.0,
+            "text": " So, let us see some random edge."
+        },
+        {
+            "start": 711.0,
+            "end": 713.0,
+            "text": " Let us suppose if we look at 2 to 3."
+        },
+        {
+            "start": 713.0,
+            "end": 715.0,
+            "text": " So, 2 is already in order."
+        },
+        {
+            "start": 715.0,
+            "end": 717.0,
+            "text": " And 3 is already in order."
+        },
+        {
+            "start": 717.0,
+            "end": 719.0,
+            "text": " So, this is how we perform topological sorting."
+        },
+        {
+            "start": 719.0,
+            "end": 721.0,
+            "text": " Now, this is our main function,"
+        },
+        {
+            "start": 721.0,
+            "end": 723.0,
+            "text": " which we have clicked on the DFS logic."
+        },
+        {
+            "start": 723.0,
+            "end": 726.0,
+            "text": " And we can also use a disconnected graph."
+        },
+        {
+            "start": 726.0,
+            "end": 727.0,
+            "text": " As we have not seen,"
+        },
+        {
+            "start": 727.0,
+            "end": 729.0,
+            "text": " if we reverse one node,"
+        },
+        {
+            "start": 729.0,
+            "end": 731.0,
+            "text": " then we have to reverse one node."
+        },
+        {
+            "start": 731.0,
+            "end": 733.0,
+            "text": " The one in the recursion call,"
+        },
+        {
+            "start": 733.0,
+            "end": 735.0,
+            "text": " the entire node is visited."
+        },
+        {
+            "start": 735.0,
+            "end": 737.0,
+            "text": " So, we have to revert back to every single node."
+        },
+        {
+            "start": 737.0,
+            "end": 739.0,
+            "text": " We have to revert back to the recursion call."
+        },
+        {
+            "start": 739.0,
+            "end": 741.0,
+            "text": " So, we have to revert back to the DFS call,"
+        },
+        {
+            "start": 741.0,
+            "end": 743.0,
+            "text": " which we do not use."
+        },
+        {
+            "start": 743.0,
+            "end": 745.0,
+            "text": " So, we will use another function,"
+        },
+        {
+            "start": 745.0,
+            "end": 748.0,
+            "text": " which we will run a loop from i equals 0 to"
+        },
+        {
+            "start": 748.0,
+            "end": 750.0,
+            "text": " all the nodes,"
+        },
+        {
+            "start": 750.0,
+            "end": 752.0,
+            "text": " until all the nodes are visited,"
+        },
+        {
+            "start": 752.0,
+            "end": 754.0,
+            "text": " we will call this function,"
+        },
+        {
+            "start": 754.0,
+            "end": 757.0,
+            "text": " and we will store the topological sorted order in our stack."
+        },
+        {
+            "start": 757.0,
+            "end": 759.0,
+            "text": " So, let us convert this logic"
+        },
+        {
+            "start": 759.0,
+            "end": 761.0,
+            "text": " into actual Cpliffs code."
+        },
+        {
+            "start": 761.0,
+            "end": 764.0,
+            "text": " Cpliffs code is the graph that we have already created."
+        },
+        {
+            "start": 764.0,
+            "end": 767.0,
+            "text": " We will use this list to store the adjacency list."
+        },
+        {
+            "start": 767.0,
+            "end": 769.0,
+            "text": " And this is the add edge function,"
+        },
+        {
+            "start": 769.0,
+            "end": 771.0,
+            "text": " and we will add the graph in our graph."
+        },
+        {
+            "start": 771.0,
+            "end": 774.0,
+            "text": " So, in this way, we have already created the same graph"
+        },
+        {
+            "start": 774.0,
+            "end": 776.0,
+            "text": " as we have already created."
+        },
+        {
+            "start": 776.0,
+            "end": 778.0,
+            "text": " Here, we will write our main,"
+        },
+        {
+            "start": 778.0,
+            "end": 780.0,
+            "text": " if we write the DFS logic,"
+        },
+        {
+            "start": 780.0,
+            "end": 783.0,
+            "text": " then let us call this void DFS."
+        },
+        {
+            "start": 783.0,
+            "end": 787.0,
+            "text": " Basically, we have our current node in DFS."
+        },
+        {
+            "start": 787.0,
+            "end": 790.0,
+            "text": " We have a Boolean visited vector,"
+        },
+        {
+            "start": 790.0,
+            "end": 793.0,
+            "text": " which we will visit in nodes."
+        },
+        {
+            "start": 793.0,
+            "end": 796.0,
+            "text": " Plus, we have a stack of integer values,"
+        },
+        {
+            "start": 796.0,
+            "end": 798.0,
+            "text": " which we will store in the value of the values."
+        },
+        {
+            "start": 798.0,
+            "end": 801.0,
+            "text": " Let us mark our current as visited."
+        },
+        {
+            "start": 801.0,
+            "end": 804.0,
+            "text": " Plus, we will run all the nodes for all our neighbors."
+        },
+        {
+            "start": 804.0,
+            "end": 807.0,
+            "text": " So, the neighbors of the current are stored in a list"
+        },
+        {
+            "start": 807.0,
+            "end": 809.0,
+            "text": " at the current index."
+        },
+        {
+            "start": 809.0,
+            "end": 811.0,
+            "text": " So, in this implementation,"
+        },
+        {
+            "start": 811.0,
+            "end": 813.0,
+            "text": " these are all the neighbors of our current node."
+        },
+        {
+            "start": 813.0,
+            "end": 815.0,
+            "text": " If you have a different implementation of graph,"
+        },
+        {
+            "start": 815.0,
+            "end": 818.0,
+            "text": " then we can run all the neighbors on the same recording."
+        },
+        {
+            "start": 818.0,
+            "end": 819.0,
+            "text": " So, here,"
+        },
+        {
+            "start": 819.0,
+            "end": 822.0,
+            "text": " if a neighbor is not visited,"
+        },
+        {
+            "start": 822.0,
+            "end": 824.0,
+            "text": " that is, visited of V is false,"
+        },
+        {
+            "start": 824.0,
+            "end": 825.0,
+            "text": " in that case,"
+        },
+        {
+            "start": 825.0,
+            "end": 831.0,
+            "text": " we will call our DFS for V visited and stack."
+        },
+        {
+            "start": 831.0,
+            "end": 833.0,
+            "text": " And, in the last,"
+        },
+        {
+            "start": 833.0,
+            "end": 836.0,
+            "text": " we will push the stack inside,"
+        },
+        {
+            "start": 836.0,
+            "end": 838.0,
+            "text": " our current node."
+        },
+        {
+            "start": 838.0,
+            "end": 841.0,
+            "text": " So, this is the simple change that we have to do in the logic of our DFS."
+        },
+        {
+            "start": 841.0,
+            "end": 844.0,
+            "text": " Now, here, we will create another function here,"
+        },
+        {
+            "start": 844.0,
+            "end": 848.0,
+            "text": " which we are going to call topological sort."
+        },
+        {
+            "start": 848.0,
+            "end": 852.0,
+            "text": " In fact, let us simply call it topo sort."
+        },
+        {
+            "start": 852.0,
+            "end": 854.0,
+            "text": " We do not have any parameter inside this."
+        },
+        {
+            "start": 854.0,
+            "end": 856.0,
+            "text": " We will call it DFS here."
+        },
+        {
+            "start": 856.0,
+            "end": 858.0,
+            "text": " So, let us create a vector,"
+        },
+        {
+            "start": 858.0,
+            "end": 861.0,
+            "text": " we will initialize the V visited,"
+        },
+        {
+            "start": 861.0,
+            "end": 863.0,
+            "text": " with false values,"
+        },
+        {
+            "start": 863.0,
+            "end": 867.0,
+            "text": " plus, we will stack the integer values of S."
+        },
+        {
+            "start": 867.0,
+            "end": 869.0,
+            "text": " We will run a loop."
+        },
+        {
+            "start": 869.0,
+            "end": 871.0,
+            "text": " I equals 0 to V to I plus plus."
+        },
+        {
+            "start": 871.0,
+            "end": 874.0,
+            "text": " Till all the nodes are not visited,"
+        },
+        {
+            "start": 874.0,
+            "end": 876.0,
+            "text": " if any node is un-visited,"
+        },
+        {
+            "start": 876.0,
+            "end": 879.0,
+            "text": " then, we will call it for the I visited."
+        },
+        {
+            "start": 879.0,
+            "end": 881.0,
+            "text": " To the DFS function."
+        },
+        {
+            "start": 881.0,
+            "end": 882.0,
+            "text": " We will pass the current,"
+        },
+        {
+            "start": 882.0,
+            "end": 884.0,
+            "text": " we will pass the V visited."
+        },
+        {
+            "start": 884.0,
+            "end": 886.0,
+            "text": " This current is basically our I,"
+        },
+        {
+            "start": 886.0,
+            "end": 888.0,
+            "text": " and we will pass our stack."
+        },
+        {
+            "start": 888.0,
+            "end": 890.0,
+            "text": " As all the functions are finished,"
+        },
+        {
+            "start": 890.0,
+            "end": 893.0,
+            "text": " our stack will be the topological sorted order."
+        },
+        {
+            "start": 893.0,
+            "end": 895.0,
+            "text": " So, to print that order,"
+        },
+        {
+            "start": 895.0,
+            "end": 899.0,
+            "text": " till our stack size is greater than 0,"
+        },
+        {
+            "start": 899.0,
+            "end": 902.0,
+            "text": " till then, we are going to see out S.top,"
+        },
+        {
+            "start": 902.0,
+            "end": 904.0,
+            "text": " which is an element with some space,"
+        },
+        {
+            "start": 904.0,
+            "end": 906.0,
+            "text": " and we will pop up from the stack,"
+        },
+        {
+            "start": 906.0,
+            "end": 909.0,
+            "text": " and finally, we will set out the end offline."
+        },
+        {
+            "start": 909.0,
+            "end": 911.0,
+            "text": " Let us save this code, and from here,"
+        },
+        {
+            "start": 911.0,
+            "end": 913.0,
+            "text": " from the main function,"
+        },
+        {
+            "start": 913.0,
+            "end": 915.0,
+            "text": " we will call our top-sort function."
+        },
+        {
+            "start": 915.0,
+            "end": 919.0,
+            "text": " Let us save this and run."
+        },
+        {
+            "start": 919.0,
+            "end": 921.0,
+            "text": " We have the same order print,"
+        },
+        {
+            "start": 921.0,
+            "end": 923.0,
+            "text": " 5, 4, 2, 3, 1, 0,"
+        },
+        {
+            "start": 923.0,
+            "end": 925.0,
+            "text": " which we have driven."
+        },
+        {
+            "start": 925.0,
+            "end": 928.0,
+            "text": " So, this is how we do topological sorting for a graph."
+        },
+        {
+            "start": 928.0,
+            "end": 930.0,
+            "text": " If we talk about time complexity,"
+        },
+        {
+            "start": 930.0,
+            "end": 933.0,
+            "text": " because we have used the same DFS logic,"
+        },
+        {
+            "start": 933.0,
+            "end": 937.0,
+            "text": " so, our time complexity is the same as our DFS algorithm,"
+        },
+        {
+            "start": 937.0,
+            "end": 939.0,
+            "text": " which is big of V+."
+        },
+        {
+            "start": 939.0,
+            "end": 941.0,
+            "text": " After this, we will solve the topological sorting"
+        },
+        {
+            "start": 941.0,
+            "end": 943.0,
+            "text": " of the next lectures, which will be"
+        },
+        {
+            "start": 943.0,
+            "end": 946.0,
+            "text": " the implementation of this particular algorithm."
+        },
+        {
+            "start": 946.0,
+            "end": 948.0,
+            "text": " So, if we have successfully completed today's lecture,"
+        },
+        {
+            "start": 948.0,
+            "end": 950.0,
+            "text": " then we can mark out the end-its down in the comments."
+        },
+        {
+            "start": 950.0,
+            "end": 952.0,
+            "text": " This way, we can also share our progress with me on Twitter,"
+        },
+        {
+            "start": 952.0,
+            "end": 954.0,
+            "text": " which we will get in the description of the next lecture."
+        },
+        {
+            "start": 954.0,
+            "end": 955.0,
+            "text": " Today, we will meet in this lecture,"
+        },
+        {
+            "start": 955.0,
+            "end": 957.0,
+            "text": " till then, keep learning and keep exploring."
+        }
+    ]
+}

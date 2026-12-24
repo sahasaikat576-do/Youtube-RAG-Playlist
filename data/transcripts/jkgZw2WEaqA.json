@@ -1,0 +1,2103 @@
+{
+    "video_id": "jkgZw2WEaqA",
+    "title": "Combination Sum Problem | Recursion & Backtracking",
+    "language": "hi",
+    "text": " Hi, I am welcome to the complete DSS series and today we are going to solve one more important recursion and backtracking problem called combination sum. If we are going to learn a concept of a new DSS, then we will get the same channel that we have in the playlist and we will get the available one. Also, there is a link for a company-wise DSS sheet in the description box. Today we are going to solve an important problem which is called combination sum and it is quite important in terms of teaching us the concepts of recursion and backtracking. In this question, we have an array given. In this array, we have multiple numbers. We have to remove the combination of these numbers such that all the numbers are the numbers of our target. Now we will explain in detail. This is also a problem 39 on lead code which we have to complete in the function that we have to complete. This function's name is combination sum. In this, we have an array given. The name of the question is in the array, but we can also rename this as an array. Along with this, we have a target given. We have to return the vector and vector of integer which will store all the combinations in which we will store all the answers. Now, for example, suppose we have this array which has three elements, two, three and five. So, using these elements, the first combination is of numbers three and five which will be equal to eight. Now, interestingly, the word in the question is allowed to include a particular number in which we can include multiple times in the combination. So, we have another combination which will include two to four times in which we will include two to create a sum of eight. And along with that, we have one more combination which will include two and three to create the target eight. So, these three possible combinations which we have to exist in the three cases which are equal to all the numbers in our target. So, we have to return a vector of integer which will return three to the target as our final answer. Now, in this way, we will solve this problem. First of all, we will solve the problem in a very brute force approach in the direction of the direction of the approach. Basically, we have a question that we have multiple numbers. Now, we have to take some special combinations from the number that are equal to the combination of those combinations. Now, we have to try to achieve some target. Now, let's think about the simplest problem which is to create all possible combinations using this array. This array can calculate all the possible combinations in which infinite combinations are definitely the best. But how can we calculate all the possible combinations of all the infinite combinations? Now, we know that we have to create a combination from the array that you will have in you which we are adding some elements. Now, when we want to add these elements in this combination, we can say that each element has a choice. For example, if we take this example of 2, we have to have a choice that we do not want to add a combination in the combination. If we have a combination, we can get answers like these. If we do not want a combination, we can get an answer like this which is given as an element. If we have a number, let's call it area of I. So, if we have a choice that we want to include in our combination, or we want to exclude it. So, without adding that number in the combination, we can also get our possible combinations. And, there are two different types of choices in the inclusion. One is that we have to include one in our combination. One is that we have to include multiple times in our combination. If we include two in our combination, then we have to include two in the combination of the same way. If we include multiple times in the combination, then we will get something like this. So, in terms of the choice, there is one more choice, and one is inclusion by the same. And one is that inclusion is multiple times. So, every single element of the area has three different choices. That means, we can get a combination with multiple times. Or we will completely exclude one or two other purposes, and we will not include our area. These are the three possible cases. You can form your combinations, and we do not have any other case that exists. So let us start making the choices for each array element. Let us suppose we have array of our 2, 3 and 5. So in this way we can visualize our array. Now for the array of the array, let us start making a choice. Let us suppose we have chosen the first one. I is equal to 0 for the element. So here we have two choices. First choice is to include two in which we will include one time. One time we will include the combination in some of the combinations. The second choice is to include two in which we will include multiple times. We will include multiple times. Now we have two. So what we have done is to include the combination in some of the combinations. And the third choice is to include the combination in which we will include. In which case we have decided to include two in which we will not get an empty array of combinations. So here we are basically tracking the numbers with some index value. So we are basically going to choose the choice for the index value. Now because we want to solve the recursion by solving the question. So what is the recursion? The recursion says that whatever we do, we have to repeat every array of our array for an element. So we have to repeat every array for an element. So first we have to choose the three choices for the first element. Now let us talk about the first choice of these three choices. In which we want to include the element in which we include the first element. Now if we include two at once, we will not include the same two in the future. If we include two at once, but the same index element is not included. So in that case we will not get the choice of i equal to zero. So in this case we will move to the next element i equal to one. So where we have taken the single choice, the value of i in that case will be one for the next time. Because we will not include the previous element i equal to zero. If we talk about the second case, where we have decided, we will include the element in our combination. If we want to include the element in multiple times, if we want to include the two in multiple times, then we have to include multiple times. So when we talk about the multiple times, we will take the same choices for the same element. So once we have included two at once, but next time we will also include the same element in the next generation. So now we have included the choice of i equal to zero. But because multiple times we have to include, we will pass the same i to the next level. So next time we will take the choice of two at once, whether we have to include two at once or two at once. Does this mean that we have to include multiple times, in which two and two will be included, or we will not include one more time. So this multiple branch, we will not update the index because we are going to take the same choices for the same element. Third case, we have decided to include the element in which we will exclude. We are going to exclude the element and increment our index. So here we will pass the value of i to one equal. Now let's discuss another level. Let's suppose we reached here. We have reached here. We have included the choice of single, now we have i equal to one. Now we will take the same choice for these three. For three, we will include the first choice in which we will include three in which we will be included in single time. So our combination will be two and three. The second choice will be included in which we include multiple times. The third choice in which we will include three in which we will include the second one. The third one will not include the second one. If we talk about index, then we have included the single time in which we will include the third one. So next time index increases, then index will be i equal to two. Here we have taken multiple times' choice. It means that index will be the same element, and the same choice will be taken for the same three. So here i equal to one choice. This choice is our exclusion, so we will include the increase in this. So every level we have an element, we will take three different choices. Depending upon the combination that we want to make. Now what we discussed about the recursion logic, this is infinite recursion logic. This is the logic in which if we have caught such a branch, where i never updated. For example, i equal to zero, this is multiple choice. This is also a multiple choice, where i equal to zero. Then again we will get a multiple choice, which is also equal to zero. Then again multiple choices, which is also equal to zero. So this is infinite recursion. We will have to stop this recursion. And to stop this recursion, we are going to include this target condition. Target condition means that we know when we take the first element for the choice of i equal to zero. Then we know what our target should be. Our target should be eight equal to eight. So in the beginning we already are aware that what is given target value. Now what we can say is that in combination, if we include this two in the element, then next time our target value is basically decreased. Because the two in the target are here, now we need to save the element. Now we need to save six elements. So our single inclusion call will be given to the target value of the target. Or multiple inclusion calls will be given to the target value of the target. And this case will be the same in the target value of eight. So in the exclusion, because we have not included any element, then we still need to achieve our target, which is the help of these elements inside our combinations. So in this way, we will update our target every time. Now let's suppose we have chosen two choices here. So here if we include three in the target, then from target to six, we will reduce three. So here we will have a target of three k equals. Here we will have a target of three k equals. But here our target will be the same, which is equal to six. Because in combination, we only have two in the two and we need to find six values. Now let's take this branch example. Now what we have done in this branch is to include two in the choice of one. And to include three multiple times. Next time we will do, next time we are equal to one. We are talking about this level. Now we have included two and three in the target, which we need three k equals. We can take three choices for this three. Or we will include three in the same way. Or we will include multiple times. Or we will exclude it. We will include it in the same way. If we include it in the same way, then we will have two, three and three k equals. Here we will have a date in single time. To value i is equal to two. So our index will be five. And we will talk about the target. Because the target was already three. We have included three here. So the target will be reduced from three. So for the next time, the target will be zero value. That means whenever the target is zero, in combination, all the numbers exist inside. So this is basically a condition of hitting the base case. What is the condition of hitting the base case? Base case will basically be hit when our target value is zero. If the target is zero, then we have to keep the combination empty. Or we have to walk through the recursion. There is a level where the numbers are reached. That means we have got a possible answer. Which is two, three and three. The first is the base case. The second base case can be one more. The second base case is probably that our target was not eight, but eighteen. Now we have included three numbers. But we will have to get eighteen to reach the target. Two plus three plus five. We have maximum cases of ten to one. We cannot achieve eighteen numbers. So we will hit the second base case when we have traveled the entire area. But we cannot achieve the target. So this is another case. Let us summarize our approach in the form of a pseudo code. Basically we have to write a recursive function. Let us call it combination sum. Combination sum is in the first place we will need our array. So that we can track our elements. Along with that we know that we will get our index values to track our recursion. Along with that we have an array that we will store our combinations. So we will get some vector of integer, which we will basically use for our combination. And along with that we will get some vector of integer, which we will store in our unsus. And we will pass all the things by reference because we want the changes to persist. So this is our function to combine the combinations. Now we know that if we have any array of index, then we have three possible choices. Or we will include single time multiple time and exclude them. First of all we have to include single time in the choice. So single time is to include that we have to add the element within this combination. So basically we will have to push back our array of i value. And next time we will call the combination sum. Let us highlight it. This is our first recursive call, combination sum. Which we have passed the array. We will pass the i to i plus 1. Because we have to include single time. So next time index update will be. Along with that we will pass our combination. And we will also pass the answer. Along with the answer, we are also going to track the target value, which is also going to be with us. So whatever will be with us will be with the target. Basically what we will do in the next call. We will minus the target from the array of i value. So if the array of i is included, we will need to complete the value of the value of the value. So this is our call. This is basically the single inclusion call. Along with that the second call will be multiple inclusion. Single inclusion and multiple inclusion calls will be added within the element within the two calls. So here we have already added once. So we can simply put our next call directly. And this call is for multiple inclusions. Multiple inclusions means that the array will pass the same. And this time index will be here. We are not going to update the index because we want to make the same choices for the same element again. Because multiple times can be included. Next time we will pass the combination from the second time to the next time. We will pass the answer. The target will be the same. The target will be the same. The target will be the same. Now the third call that we have will be called. The third choice is the exclusion choice. Now when we are taking this exclusion choice. We want to ensure that we have not added the element within the combination. That is if this is our recursion tree. So here first branch will be the first one. Then the second branch will be the first one. Then the third branch will be the first one. Now when we have traveled within the first and second branch. We added the element to the element here. But when we are passing the combination here. So it is not the element within it. Which means when we are backtracking from these branches. And specifically from this second branch. So here we have added the second second branch in the second branch. We have to remove it. Because next time we have to send an empty combination. To the next call. Because before the exclusion call we should have a combination. That means from the combination. The element we added and then we have to remove it. So here when we are backtracking from this branch. So we will remove this two from here. And then we will pass the empty area. So here we have to track the back. That means that the exclusion value we will call. The exclusion value we have in the area. We will update the I plus 1 index. We will pass the combination. We will pass the answer. The target will be the same. Because we did not include an element. So the element we had included. We will have to exclude it. The combination means that from the combination. We will back the last value we had inserted here. And this is an important step which is my backtracking step. So we added the element in the combination. Single and multiple inclusion choice. We popped the element back and then excluded it. So this is the overall recursion and backtracking logic. Now if we want to write our base cases. Let us talk about our base cases. Let's create this function of void type. Because we don't really want to return any value. We can only see a base case that if our target value is zero. In that case we already know the answer. In that case we will back the answer. The combination that is still the combination. And we will do the return. So this is our base case. Basically we get a possible answer. How can we exist in other cases? First of all we can see that the value of the I is equal to n. Where n is the size of the area. So this means that all the indexes have already traversed. In that case we can simply do the return in that case. In addition to this we have to return it in the case of another possible base. Basically let's suppose we have an area that is 10, 2 and 3. We give a target to 5. So what we will do? We will take the choice of 10 to include a single time. If we include 10 once, then what will our target value be? Our target value will be minus 5. Now the target value will be minus 5. Does it make any sense to make future choices? It doesn't make sense if we already have given that our area has positive values. We will always have positive targets. So if the target value is negative, then in the future we will never be able to include any element in our target. So if we look at the question carefully, we have already given that all of the array values, the candidate values are going to be positive. And the target value is also going to be positive. So target value is positive. That means if the target is negative, then in that case, we will directly return the target value directly. That means there is no point in continuing the recursion. So this is the entire logic using which we are going to solve a problem of combination sum. So let us convert the pseudo code into the code. So before the code is created, we will create a answer. Let us call it answer. And we will create a vector of integer. Let us call it combination. We will write a function on the file and this function will work as a whole. Let us call it void get all combinations. Get all combinations. First of all, we will take our array and target. Let us take our index value along with it. Let us call it index. We will include our vector of vector answer. And we will include our combination. So these are the different parameters that we have. We will pass all parameters by reference. We want the changes to persist even in the calling function. Now, first of all, we will take our choices. First of all, we will take a single choice. The single choice means that we have basically put our combination in the array of index values. And here we are taking the single choice. Get all combinations. And then we will pass our array index plus one. Let us make a target. We will reduce our array of index values. And we will pass our answer and combination. We have to take multiple choices. So we are going to do the same thing. This time, we will not do index plus one. And if we take the choice of exclusion. The choice of exclusion means that we will pass the same values in the same format. So index plus one will be the target of our same value. And before taking the choice of exclusion, we have included the value. We will have to pop the value from the combination. If we talk about the base case, then if index value is equal to my array.size, which is equal to n, or if we have a target value less than zero, then we are simply going to return. We will not be continuing the recursion. If we have a target value, then we can push back our combination value. And we will do it. So this is the entire logic to solve the combination problem. So once we call our function, get all combinations. We will pass the array in the starting index value of zero. We will pass our target, our answer and the combination vector. So all the parameters that we have included. And after calling this function, we are going to return the answer. Before we run, we are going to fix one thing. This condition should actually be an OR condition. Because both of them have a condition of R. In this case, we will return it. So let us run it. We will run it. So there is a small error, which we will encounter, which was part of the problem. Basically, we have an answer, but some values are repeating. For example, if we have two, three and three cases, we have multiple times repeating. And according to the question, we only need the unique combinations. Now, we can track the combinations in a unique way. We can basically create a set of vector of integer, two track are unique combinations. So let us create a set of vectors of integers. Let us call it s. And in this set, we will store our values. Whenever we have an answer, when we have a combination, we will check the first thing before we do the pushback. Because we don't already exist in the set. So we will try to find the combination in the set. And if it doesn't exist, in the case of it, our iterator is equal to s.n. In that case, we will push back our combination in the answer. And we will insert the set in it. So we can insert our combination here. We can also remove the curly braces. So this is the way of tracking all of the unique combinations. So once again, we run it from this. And let us submit our code. So in this way, we have successfully completed the problem in exponential time complexity. So in this way, we solve our combination questions. And this is not just a standalone combination. Some people have been based on some of the questions that are different than the variations. They are going to discuss the series in the future. So I hope that we have understood the entire concept behind the combination. In any way, we have taken multiple choices for every element. In any way, the backtracking step is much more important. To be able to remove the element that we had already added. And with that, the usage of a set to track all of the unique combinations. So I hope that you have successfully completed today's problem. You can mark your tenders down in the comments. And you can also share your progress with me on Twitter, which will link up to the description box. Today, we will meet again in the next video. Until then, keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 9.0,
+            "text": " Hi, I am welcome to the complete DSS series and today we are going to solve one more important"
+        },
+        {
+            "start": 9.0,
+            "end": 11.56,
+            "text": " recursion and backtracking problem called combination sum."
+        },
+        {
+            "start": 11.56,
+            "end": 15.0,
+            "text": " If we are going to learn a concept of a new DSS, then we will get the same channel"
+        },
+        {
+            "start": 15.0,
+            "end": 17.0,
+            "text": " that we have in the playlist and we will get the available one."
+        },
+        {
+            "start": 17.0,
+            "end": 20.0,
+            "text": " Also, there is a link for a company-wise DSS sheet in the description box."
+        },
+        {
+            "start": 20.0,
+            "end": 24.5,
+            "text": " Today we are going to solve an important problem which is called combination sum and it"
+        },
+        {
+            "start": 24.5,
+            "end": 29.0,
+            "text": " is quite important in terms of teaching us the concepts of recursion and backtracking."
+        },
+        {
+            "start": 29.0,
+            "end": 31.0,
+            "text": " In this question, we have an array given."
+        },
+        {
+            "start": 31.0,
+            "end": 34.0,
+            "text": " In this array, we have multiple numbers."
+        },
+        {
+            "start": 34.0,
+            "end": 39.0,
+            "text": " We have to remove the combination of these numbers such that all the numbers are the"
+        },
+        {
+            "start": 39.0,
+            "end": 41.0,
+            "text": " numbers of our target."
+        },
+        {
+            "start": 41.0,
+            "end": 45.0,
+            "text": " Now we will explain in detail. This is also a problem 39 on lead code which"
+        },
+        {
+            "start": 45.0,
+            "end": 48.0,
+            "text": " we have to complete in the function that we have to complete."
+        },
+        {
+            "start": 48.0,
+            "end": 50.0,
+            "text": " This function's name is combination sum."
+        },
+        {
+            "start": 50.0,
+            "end": 52.0,
+            "text": " In this, we have an array given."
+        },
+        {
+            "start": 52.0,
+            "end": 56.0,
+            "text": " The name of the question is in the array, but we can also rename this as an array."
+        },
+        {
+            "start": 56.0,
+            "end": 58.0,
+            "text": " Along with this, we have a target given."
+        },
+        {
+            "start": 58.0,
+            "end": 62.0,
+            "text": " We have to return the vector and vector of integer which will store all the"
+        },
+        {
+            "start": 62.0,
+            "end": 64.0,
+            "text": " combinations in which we will store all the answers."
+        },
+        {
+            "start": 64.0,
+            "end": 68.0,
+            "text": " Now, for example, suppose we have this array which has three elements,"
+        },
+        {
+            "start": 68.0,
+            "end": 69.0,
+            "text": " two, three and five."
+        },
+        {
+            "start": 69.0,
+            "end": 74.0,
+            "text": " So, using these elements, the first combination is of numbers three and five which"
+        },
+        {
+            "start": 74.0,
+            "end": 75.0,
+            "text": " will be equal to eight."
+        },
+        {
+            "start": 75.0,
+            "end": 81.0,
+            "text": " Now, interestingly, the word in the question is allowed to include a particular number"
+        },
+        {
+            "start": 81.0,
+            "end": 83.0,
+            "text": " in which we can include multiple times in the combination."
+        },
+        {
+            "start": 83.0,
+            "end": 88.0,
+            "text": " So, we have another combination which will include two to four times in which we will"
+        },
+        {
+            "start": 88.0,
+            "end": 90.0,
+            "text": " include two to create a sum of eight."
+        },
+        {
+            "start": 90.0,
+            "end": 95.0,
+            "text": " And along with that, we have one more combination which will include two and three to"
+        },
+        {
+            "start": 95.0,
+            "end": 97.0,
+            "text": " create the target eight."
+        },
+        {
+            "start": 97.0,
+            "end": 102.0,
+            "text": " So, these three possible combinations which we have to exist in the three cases which"
+        },
+        {
+            "start": 102.0,
+            "end": 105.0,
+            "text": " are equal to all the numbers in our target."
+        },
+        {
+            "start": 105.0,
+            "end": 110.0,
+            "text": " So, we have to return a vector of integer which will return three"
+        },
+        {
+            "start": 110.0,
+            "end": 113.0,
+            "text": " to the target as our final answer."
+        },
+        {
+            "start": 113.0,
+            "end": 115.0,
+            "text": " Now, in this way, we will solve this problem."
+        },
+        {
+            "start": 115.0,
+            "end": 120.0,
+            "text": " First of all, we will solve the problem in a very brute force approach"
+        },
+        {
+            "start": 120.0,
+            "end": 122.0,
+            "text": " in the direction of the direction of the approach."
+        },
+        {
+            "start": 122.0,
+            "end": 124.0,
+            "text": " Basically, we have a question that we have multiple numbers."
+        },
+        {
+            "start": 124.0,
+            "end": 128.0,
+            "text": " Now, we have to take some special combinations from the number that are equal to the"
+        },
+        {
+            "start": 128.0,
+            "end": 130.0,
+            "text": " combination of those combinations."
+        },
+        {
+            "start": 130.0,
+            "end": 134.0,
+            "text": " Now, we have to try to achieve some target."
+        },
+        {
+            "start": 134.0,
+            "end": 138.0,
+            "text": " Now, let's think about the simplest problem which is to create all possible"
+        },
+        {
+            "start": 138.0,
+            "end": 140.0,
+            "text": " combinations using this array."
+        },
+        {
+            "start": 140.0,
+            "end": 143.0,
+            "text": " This array can calculate all the possible combinations in which infinite combinations"
+        },
+        {
+            "start": 143.0,
+            "end": 145.0,
+            "text": " are definitely the best."
+        },
+        {
+            "start": 145.0,
+            "end": 150.0,
+            "text": " But how can we calculate all the possible combinations of all the infinite combinations?"
+        },
+        {
+            "start": 150.0,
+            "end": 155.0,
+            "text": " Now, we know that we have to create a combination from the array that you"
+        },
+        {
+            "start": 155.0,
+            "end": 159.0,
+            "text": " will have in you which we are adding some elements."
+        },
+        {
+            "start": 159.0,
+            "end": 163.0,
+            "text": " Now, when we want to add these elements in this combination,"
+        },
+        {
+            "start": 163.0,
+            "end": 166.0,
+            "text": " we can say that each element has a choice."
+        },
+        {
+            "start": 166.0,
+            "end": 169.0,
+            "text": " For example, if we take this example of 2,"
+        },
+        {
+            "start": 169.0,
+            "end": 175.0,
+            "text": " we have to have a choice that we do not want to add a combination in the combination."
+        },
+        {
+            "start": 175.0,
+            "end": 179.0,
+            "text": " If we have a combination, we can get answers like these."
+        },
+        {
+            "start": 179.0,
+            "end": 183.0,
+            "text": " If we do not want a combination, we can get an answer like this"
+        },
+        {
+            "start": 183.0,
+            "end": 185.0,
+            "text": " which is given as an element."
+        },
+        {
+            "start": 185.0,
+            "end": 189.0,
+            "text": " If we have a number, let's call it area of I."
+        },
+        {
+            "start": 189.0,
+            "end": 194.0,
+            "text": " So, if we have a choice that we want to include in our combination,"
+        },
+        {
+            "start": 194.0,
+            "end": 196.0,
+            "text": " or we want to exclude it."
+        },
+        {
+            "start": 196.0,
+            "end": 199.0,
+            "text": " So, without adding that number in the combination,"
+        },
+        {
+            "start": 199.0,
+            "end": 201.0,
+            "text": " we can also get our possible combinations."
+        },
+        {
+            "start": 201.0,
+            "end": 205.0,
+            "text": " And, there are two different types of choices in the inclusion."
+        },
+        {
+            "start": 205.0,
+            "end": 209.0,
+            "text": " One is that we have to include one in our combination."
+        },
+        {
+            "start": 209.0,
+            "end": 213.0,
+            "text": " One is that we have to include multiple times in our combination."
+        },
+        {
+            "start": 213.0,
+            "end": 215.0,
+            "text": " If we include two in our combination,"
+        },
+        {
+            "start": 215.0,
+            "end": 217.0,
+            "text": " then we have to include two in the combination of the same way."
+        },
+        {
+            "start": 217.0,
+            "end": 219.0,
+            "text": " If we include multiple times in the combination,"
+        },
+        {
+            "start": 219.0,
+            "end": 221.0,
+            "text": " then we will get something like this."
+        },
+        {
+            "start": 221.0,
+            "end": 224.0,
+            "text": " So, in terms of the choice, there is one more choice,"
+        },
+        {
+            "start": 224.0,
+            "end": 227.0,
+            "text": " and one is inclusion by the same."
+        },
+        {
+            "start": 227.0,
+            "end": 230.0,
+            "text": " And one is that inclusion is multiple times."
+        },
+        {
+            "start": 230.0,
+            "end": 235.0,
+            "text": " So, every single element of the area has three different choices."
+        },
+        {
+            "start": 235.0,
+            "end": 239.0,
+            "text": " That means, we can get a combination with multiple times."
+        },
+        {
+            "start": 239.0,
+            "end": 242.0,
+            "text": " Or we will completely exclude one or two other purposes,"
+        },
+        {
+            "start": 242.0,
+            "end": 244.0,
+            "text": " and we will not include our area."
+        },
+        {
+            "start": 244.0,
+            "end": 246.0,
+            "text": " These are the three possible cases."
+        },
+        {
+            "start": 246.0,
+            "end": 248.0,
+            "text": " You can form your combinations,"
+        },
+        {
+            "start": 248.0,
+            "end": 250.0,
+            "text": " and we do not have any other case that exists."
+        },
+        {
+            "start": 250.0,
+            "end": 254.0,
+            "text": " So let us start making the choices for each array element."
+        },
+        {
+            "start": 254.0,
+            "end": 258.0,
+            "text": " Let us suppose we have array of our 2, 3 and 5."
+        },
+        {
+            "start": 258.0,
+            "end": 261.0,
+            "text": " So in this way we can visualize our array."
+        },
+        {
+            "start": 261.0,
+            "end": 264.0,
+            "text": " Now for the array of the array, let us start making a choice."
+        },
+        {
+            "start": 264.0,
+            "end": 266.0,
+            "text": " Let us suppose we have chosen the first one."
+        },
+        {
+            "start": 266.0,
+            "end": 268.0,
+            "text": " I is equal to 0 for the element."
+        },
+        {
+            "start": 268.0,
+            "end": 271.0,
+            "text": " So here we have two choices."
+        },
+        {
+            "start": 271.0,
+            "end": 274.0,
+            "text": " First choice is to include two in which we will include one time."
+        },
+        {
+            "start": 274.0,
+            "end": 279.0,
+            "text": " One time we will include the combination in some of the combinations."
+        },
+        {
+            "start": 279.0,
+            "end": 283.0,
+            "text": " The second choice is to include two in which we will include multiple times."
+        },
+        {
+            "start": 283.0,
+            "end": 285.0,
+            "text": " We will include multiple times."
+        },
+        {
+            "start": 285.0,
+            "end": 286.0,
+            "text": " Now we have two."
+        },
+        {
+            "start": 286.0,
+            "end": 289.0,
+            "text": " So what we have done is to include the combination in some of the combinations."
+        },
+        {
+            "start": 289.0,
+            "end": 293.0,
+            "text": " And the third choice is to include the combination in which we will include."
+        },
+        {
+            "start": 293.0,
+            "end": 298.0,
+            "text": " In which case we have decided to include two in which we will not get an empty array of combinations."
+        },
+        {
+            "start": 298.0,
+            "end": 305.0,
+            "text": " So here we are basically tracking the numbers with some index value."
+        },
+        {
+            "start": 305.0,
+            "end": 309.0,
+            "text": " So we are basically going to choose the choice for the index value."
+        },
+        {
+            "start": 309.0,
+            "end": 313.0,
+            "text": " Now because we want to solve the recursion by solving the question."
+        },
+        {
+            "start": 313.0,
+            "end": 315.0,
+            "text": " So what is the recursion?"
+        },
+        {
+            "start": 315.0,
+            "end": 319.0,
+            "text": " The recursion says that whatever we do, we have to repeat every array of our array for an element."
+        },
+        {
+            "start": 319.0,
+            "end": 322.0,
+            "text": " So we have to repeat every array for an element."
+        },
+        {
+            "start": 322.0,
+            "end": 325.0,
+            "text": " So first we have to choose the three choices for the first element."
+        },
+        {
+            "start": 325.0,
+            "end": 329.0,
+            "text": " Now let us talk about the first choice of these three choices."
+        },
+        {
+            "start": 329.0,
+            "end": 332.0,
+            "text": " In which we want to include the element in which we include the first element."
+        },
+        {
+            "start": 333.0,
+            "end": 339.0,
+            "text": " Now if we include two at once, we will not include the same two in the future."
+        },
+        {
+            "start": 339.0,
+            "end": 345.0,
+            "text": " If we include two at once, but the same index element is not included."
+        },
+        {
+            "start": 345.0,
+            "end": 349.0,
+            "text": " So in that case we will not get the choice of i equal to zero."
+        },
+        {
+            "start": 349.0,
+            "end": 355.0,
+            "text": " So in this case we will move to the next element i equal to one."
+        },
+        {
+            "start": 355.0,
+            "end": 361.0,
+            "text": " So where we have taken the single choice, the value of i in that case will be one for the next time."
+        },
+        {
+            "start": 361.0,
+            "end": 366.0,
+            "text": " Because we will not include the previous element i equal to zero."
+        },
+        {
+            "start": 366.0,
+            "end": 372.0,
+            "text": " If we talk about the second case, where we have decided, we will include the element in our combination."
+        },
+        {
+            "start": 372.0,
+            "end": 379.0,
+            "text": " If we want to include the element in multiple times, if we want to include the two in multiple times, then we have to include multiple times."
+        },
+        {
+            "start": 379.0,
+            "end": 385.0,
+            "text": " So when we talk about the multiple times, we will take the same choices for the same element."
+        },
+        {
+            "start": 386.0,
+            "end": 392.0,
+            "text": " So once we have included two at once, but next time we will also include the same element in the next generation."
+        },
+        {
+            "start": 392.0,
+            "end": 396.0,
+            "text": " So now we have included the choice of i equal to zero."
+        },
+        {
+            "start": 396.0,
+            "end": 403.0,
+            "text": " But because multiple times we have to include, we will pass the same i to the next level."
+        },
+        {
+            "start": 403.0,
+            "end": 410.0,
+            "text": " So next time we will take the choice of two at once, whether we have to include two at once or two at once."
+        },
+        {
+            "start": 411.0,
+            "end": 417.0,
+            "text": " Does this mean that we have to include multiple times, in which two and two will be included, or we will not include one more time."
+        },
+        {
+            "start": 417.0,
+            "end": 425.0,
+            "text": " So this multiple branch, we will not update the index because we are going to take the same choices for the same element."
+        },
+        {
+            "start": 425.0,
+            "end": 430.0,
+            "text": " Third case, we have decided to include the element in which we will exclude."
+        },
+        {
+            "start": 430.0,
+            "end": 435.0,
+            "text": " We are going to exclude the element and increment our index."
+        },
+        {
+            "start": 436.0,
+            "end": 439.0,
+            "text": " So here we will pass the value of i to one equal."
+        },
+        {
+            "start": 439.0,
+            "end": 441.0,
+            "text": " Now let's discuss another level."
+        },
+        {
+            "start": 441.0,
+            "end": 443.0,
+            "text": " Let's suppose we reached here."
+        },
+        {
+            "start": 443.0,
+            "end": 444.0,
+            "text": " We have reached here."
+        },
+        {
+            "start": 444.0,
+            "end": 448.0,
+            "text": " We have included the choice of single, now we have i equal to one."
+        },
+        {
+            "start": 448.0,
+            "end": 451.0,
+            "text": " Now we will take the same choice for these three."
+        },
+        {
+            "start": 451.0,
+            "end": 456.0,
+            "text": " For three, we will include the first choice in which we will include three in which we will be included in single time."
+        },
+        {
+            "start": 456.0,
+            "end": 458.0,
+            "text": " So our combination will be two and three."
+        },
+        {
+            "start": 458.0,
+            "end": 462.0,
+            "text": " The second choice will be included in which we include multiple times."
+        },
+        {
+            "start": 462.0,
+            "end": 469.0,
+            "text": " The third choice in which we will include three in which we will include the second one."
+        },
+        {
+            "start": 469.0,
+            "end": 471.0,
+            "text": " The third one will not include the second one."
+        },
+        {
+            "start": 471.0,
+            "end": 475.0,
+            "text": " If we talk about index, then we have included the single time in which we will include the third one."
+        },
+        {
+            "start": 475.0,
+            "end": 479.0,
+            "text": " So next time index increases, then index will be i equal to two."
+        },
+        {
+            "start": 479.0,
+            "end": 482.0,
+            "text": " Here we have taken multiple times' choice."
+        },
+        {
+            "start": 482.0,
+            "end": 486.0,
+            "text": " It means that index will be the same element, and the same choice will be taken for the same three."
+        },
+        {
+            "start": 486.0,
+            "end": 489.0,
+            "text": " So here i equal to one choice."
+        },
+        {
+            "start": 489.0,
+            "end": 494.0,
+            "text": " This choice is our exclusion, so we will include the increase in this."
+        },
+        {
+            "start": 494.0,
+            "end": 500.0,
+            "text": " So every level we have an element, we will take three different choices."
+        },
+        {
+            "start": 500.0,
+            "end": 503.0,
+            "text": " Depending upon the combination that we want to make."
+        },
+        {
+            "start": 503.0,
+            "end": 507.0,
+            "text": " Now what we discussed about the recursion logic, this is infinite recursion logic."
+        },
+        {
+            "start": 507.0,
+            "end": 513.0,
+            "text": " This is the logic in which if we have caught such a branch, where i never updated."
+        },
+        {
+            "start": 513.0,
+            "end": 516.0,
+            "text": " For example, i equal to zero, this is multiple choice."
+        },
+        {
+            "start": 516.0,
+            "end": 519.0,
+            "text": " This is also a multiple choice, where i equal to zero."
+        },
+        {
+            "start": 519.0,
+            "end": 522.0,
+            "text": " Then again we will get a multiple choice, which is also equal to zero."
+        },
+        {
+            "start": 522.0,
+            "end": 524.0,
+            "text": " Then again multiple choices, which is also equal to zero."
+        },
+        {
+            "start": 524.0,
+            "end": 526.0,
+            "text": " So this is infinite recursion."
+        },
+        {
+            "start": 526.0,
+            "end": 528.0,
+            "text": " We will have to stop this recursion."
+        },
+        {
+            "start": 528.0,
+            "end": 533.0,
+            "text": " And to stop this recursion, we are going to include this target condition."
+        },
+        {
+            "start": 533.0,
+            "end": 540.0,
+            "text": " Target condition means that we know when we take the first element for the choice of i equal to zero."
+        },
+        {
+            "start": 540.0,
+            "end": 542.0,
+            "text": " Then we know what our target should be."
+        },
+        {
+            "start": 542.0,
+            "end": 544.0,
+            "text": " Our target should be eight equal to eight."
+        },
+        {
+            "start": 544.0,
+            "end": 549.0,
+            "text": " So in the beginning we already are aware that what is given target value."
+        },
+        {
+            "start": 549.0,
+            "end": 555.0,
+            "text": " Now what we can say is that in combination, if we include this two in the element,"
+        },
+        {
+            "start": 555.0,
+            "end": 559.0,
+            "text": " then next time our target value is basically decreased."
+        },
+        {
+            "start": 559.0,
+            "end": 563.0,
+            "text": " Because the two in the target are here, now we need to save the element."
+        },
+        {
+            "start": 563.0,
+            "end": 565.0,
+            "text": " Now we need to save six elements."
+        },
+        {
+            "start": 565.0,
+            "end": 569.0,
+            "text": " So our single inclusion call will be given to the target value of the target."
+        },
+        {
+            "start": 569.0,
+            "end": 574.0,
+            "text": " Or multiple inclusion calls will be given to the target value of the target."
+        },
+        {
+            "start": 574.0,
+            "end": 578.0,
+            "text": " And this case will be the same in the target value of eight."
+        },
+        {
+            "start": 578.0,
+            "end": 581.0,
+            "text": " So in the exclusion, because we have not included any element,"
+        },
+        {
+            "start": 581.0,
+            "end": 587.0,
+            "text": " then we still need to achieve our target, which is the help of these elements inside our combinations."
+        },
+        {
+            "start": 587.0,
+            "end": 590.0,
+            "text": " So in this way, we will update our target every time."
+        },
+        {
+            "start": 590.0,
+            "end": 593.0,
+            "text": " Now let's suppose we have chosen two choices here."
+        },
+        {
+            "start": 593.0,
+            "end": 596.0,
+            "text": " So here if we include three in the target,"
+        },
+        {
+            "start": 596.0,
+            "end": 599.0,
+            "text": " then from target to six, we will reduce three."
+        },
+        {
+            "start": 599.0,
+            "end": 602.0,
+            "text": " So here we will have a target of three k equals."
+        },
+        {
+            "start": 602.0,
+            "end": 604.0,
+            "text": " Here we will have a target of three k equals."
+        },
+        {
+            "start": 604.0,
+            "end": 607.0,
+            "text": " But here our target will be the same, which is equal to six."
+        },
+        {
+            "start": 607.0,
+            "end": 611.0,
+            "text": " Because in combination, we only have two in the two and we need to find six values."
+        },
+        {
+            "start": 611.0,
+            "end": 614.0,
+            "text": " Now let's take this branch example."
+        },
+        {
+            "start": 614.0,
+            "end": 618.0,
+            "text": " Now what we have done in this branch is to include two in the choice of one."
+        },
+        {
+            "start": 618.0,
+            "end": 621.0,
+            "text": " And to include three multiple times."
+        },
+        {
+            "start": 621.0,
+            "end": 623.0,
+            "text": " Next time we will do,"
+        },
+        {
+            "start": 623.0,
+            "end": 626.0,
+            "text": " next time we are equal to one."
+        },
+        {
+            "start": 626.0,
+            "end": 628.0,
+            "text": " We are talking about this level."
+        },
+        {
+            "start": 628.0,
+            "end": 632.0,
+            "text": " Now we have included two and three in the target, which we need three k equals."
+        },
+        {
+            "start": 632.0,
+            "end": 635.0,
+            "text": " We can take three choices for this three."
+        },
+        {
+            "start": 635.0,
+            "end": 638.0,
+            "text": " Or we will include three in the same way."
+        },
+        {
+            "start": 638.0,
+            "end": 640.0,
+            "text": " Or we will include multiple times."
+        },
+        {
+            "start": 640.0,
+            "end": 642.0,
+            "text": " Or we will exclude it."
+        },
+        {
+            "start": 642.0,
+            "end": 645.0,
+            "text": " We will include it in the same way."
+        },
+        {
+            "start": 645.0,
+            "end": 650.0,
+            "text": " If we include it in the same way, then we will have two, three and three k equals."
+        },
+        {
+            "start": 651.0,
+            "end": 655.0,
+            "text": " Here we will have a date in single time."
+        },
+        {
+            "start": 655.0,
+            "end": 657.0,
+            "text": " To value i is equal to two."
+        },
+        {
+            "start": 657.0,
+            "end": 659.0,
+            "text": " So our index will be five."
+        },
+        {
+            "start": 659.0,
+            "end": 661.0,
+            "text": " And we will talk about the target."
+        },
+        {
+            "start": 661.0,
+            "end": 663.0,
+            "text": " Because the target was already three."
+        },
+        {
+            "start": 663.0,
+            "end": 665.0,
+            "text": " We have included three here."
+        },
+        {
+            "start": 665.0,
+            "end": 667.0,
+            "text": " So the target will be reduced from three."
+        },
+        {
+            "start": 667.0,
+            "end": 671.0,
+            "text": " So for the next time, the target will be zero value."
+        },
+        {
+            "start": 671.0,
+            "end": 674.0,
+            "text": " That means whenever the target is zero,"
+        },
+        {
+            "start": 674.0,
+            "end": 678.0,
+            "text": " in combination, all the numbers exist inside."
+        },
+        {
+            "start": 678.0,
+            "end": 685.0,
+            "text": " So this is basically a condition of hitting the base case."
+        },
+        {
+            "start": 685.0,
+            "end": 687.0,
+            "text": " What is the condition of hitting the base case?"
+        },
+        {
+            "start": 687.0,
+            "end": 691.0,
+            "text": " Base case will basically be hit when our target value is zero."
+        },
+        {
+            "start": 691.0,
+            "end": 696.0,
+            "text": " If the target is zero, then we have to keep the combination empty."
+        },
+        {
+            "start": 696.0,
+            "end": 699.0,
+            "text": " Or we have to walk through the recursion."
+        },
+        {
+            "start": 699.0,
+            "end": 703.0,
+            "text": " There is a level where the numbers are reached."
+        },
+        {
+            "start": 703.0,
+            "end": 705.0,
+            "text": " That means we have got a possible answer."
+        },
+        {
+            "start": 705.0,
+            "end": 707.0,
+            "text": " Which is two, three and three."
+        },
+        {
+            "start": 707.0,
+            "end": 709.0,
+            "text": " The first is the base case."
+        },
+        {
+            "start": 709.0,
+            "end": 711.0,
+            "text": " The second base case can be one more."
+        },
+        {
+            "start": 711.0,
+            "end": 716.0,
+            "text": " The second base case is probably that our target was not eight, but eighteen."
+        },
+        {
+            "start": 716.0,
+            "end": 718.0,
+            "text": " Now we have included three numbers."
+        },
+        {
+            "start": 718.0,
+            "end": 720.0,
+            "text": " But we will have to get eighteen to reach the target."
+        },
+        {
+            "start": 720.0,
+            "end": 722.0,
+            "text": " Two plus three plus five."
+        },
+        {
+            "start": 722.0,
+            "end": 724.0,
+            "text": " We have maximum cases of ten to one."
+        },
+        {
+            "start": 724.0,
+            "end": 726.0,
+            "text": " We cannot achieve eighteen numbers."
+        },
+        {
+            "start": 726.0,
+            "end": 730.0,
+            "text": " So we will hit the second base case when we have traveled the entire area."
+        },
+        {
+            "start": 730.0,
+            "end": 733.0,
+            "text": " But we cannot achieve the target."
+        },
+        {
+            "start": 733.0,
+            "end": 735.0,
+            "text": " So this is another case."
+        },
+        {
+            "start": 735.0,
+            "end": 738.0,
+            "text": " Let us summarize our approach in the form of a pseudo code."
+        },
+        {
+            "start": 738.0,
+            "end": 740.0,
+            "text": " Basically we have to write a recursive function."
+        },
+        {
+            "start": 740.0,
+            "end": 743.0,
+            "text": " Let us call it combination sum."
+        },
+        {
+            "start": 743.0,
+            "end": 748.0,
+            "text": " Combination sum is in the first place we will need our array."
+        },
+        {
+            "start": 748.0,
+            "end": 750.0,
+            "text": " So that we can track our elements."
+        },
+        {
+            "start": 750.0,
+            "end": 757.0,
+            "text": " Along with that we know that we will get our index values to track our recursion."
+        },
+        {
+            "start": 757.0,
+            "end": 762.0,
+            "text": " Along with that we have an array that we will store our combinations."
+        },
+        {
+            "start": 762.0,
+            "end": 768.0,
+            "text": " So we will get some vector of integer, which we will basically use for our combination."
+        },
+        {
+            "start": 768.0,
+            "end": 774.0,
+            "text": " And along with that we will get some vector of integer, which we will store in our unsus."
+        },
+        {
+            "start": 774.0,
+            "end": 778.0,
+            "text": " And we will pass all the things by reference because we want the changes to persist."
+        },
+        {
+            "start": 778.0,
+            "end": 781.0,
+            "text": " So this is our function to combine the combinations."
+        },
+        {
+            "start": 781.0,
+            "end": 788.0,
+            "text": " Now we know that if we have any array of index, then we have three possible choices."
+        },
+        {
+            "start": 788.0,
+            "end": 792.0,
+            "text": " Or we will include single time multiple time and exclude them."
+        },
+        {
+            "start": 792.0,
+            "end": 795.0,
+            "text": " First of all we have to include single time in the choice."
+        },
+        {
+            "start": 795.0,
+            "end": 800.0,
+            "text": " So single time is to include that we have to add the element within this combination."
+        },
+        {
+            "start": 800.0,
+            "end": 806.0,
+            "text": " So basically we will have to push back our array of i value."
+        },
+        {
+            "start": 806.0,
+            "end": 811.0,
+            "text": " And next time we will call the combination sum."
+        },
+        {
+            "start": 811.0,
+            "end": 813.0,
+            "text": " Let us highlight it."
+        },
+        {
+            "start": 813.0,
+            "end": 816.0,
+            "text": " This is our first recursive call, combination sum."
+        },
+        {
+            "start": 816.0,
+            "end": 818.0,
+            "text": " Which we have passed the array."
+        },
+        {
+            "start": 818.0,
+            "end": 820.0,
+            "text": " We will pass the i to i plus 1."
+        },
+        {
+            "start": 820.0,
+            "end": 822.0,
+            "text": " Because we have to include single time."
+        },
+        {
+            "start": 822.0,
+            "end": 823.0,
+            "text": " So next time index update will be."
+        },
+        {
+            "start": 823.0,
+            "end": 825.0,
+            "text": " Along with that we will pass our combination."
+        },
+        {
+            "start": 825.0,
+            "end": 827.0,
+            "text": " And we will also pass the answer."
+        },
+        {
+            "start": 827.0,
+            "end": 832.0,
+            "text": " Along with the answer, we are also going to track the target value, which is also going to be with us."
+        },
+        {
+            "start": 832.0,
+            "end": 834.0,
+            "text": " So whatever will be with us will be with the target."
+        },
+        {
+            "start": 834.0,
+            "end": 837.0,
+            "text": " Basically what we will do in the next call."
+        },
+        {
+            "start": 837.0,
+            "end": 840.0,
+            "text": " We will minus the target from the array of i value."
+        },
+        {
+            "start": 840.0,
+            "end": 845.0,
+            "text": " So if the array of i is included, we will need to complete the value of the value of the value."
+        },
+        {
+            "start": 845.0,
+            "end": 847.0,
+            "text": " So this is our call."
+        },
+        {
+            "start": 847.0,
+            "end": 849.0,
+            "text": " This is basically the single inclusion call."
+        },
+        {
+            "start": 849.0,
+            "end": 852.0,
+            "text": " Along with that the second call will be multiple inclusion."
+        },
+        {
+            "start": 852.0,
+            "end": 857.0,
+            "text": " Single inclusion and multiple inclusion calls will be added within the element within the two calls."
+        },
+        {
+            "start": 857.0,
+            "end": 859.0,
+            "text": " So here we have already added once."
+        },
+        {
+            "start": 859.0,
+            "end": 862.0,
+            "text": " So we can simply put our next call directly."
+        },
+        {
+            "start": 862.0,
+            "end": 865.0,
+            "text": " And this call is for multiple inclusions."
+        },
+        {
+            "start": 865.0,
+            "end": 868.0,
+            "text": " Multiple inclusions means that the array will pass the same."
+        },
+        {
+            "start": 868.0,
+            "end": 870.0,
+            "text": " And this time index will be here."
+        },
+        {
+            "start": 870.0,
+            "end": 874.0,
+            "text": " We are not going to update the index because we want to make the same choices for the same element again."
+        },
+        {
+            "start": 874.0,
+            "end": 876.0,
+            "text": " Because multiple times can be included."
+        },
+        {
+            "start": 876.0,
+            "end": 879.0,
+            "text": " Next time we will pass the combination from the second time to the next time."
+        },
+        {
+            "start": 879.0,
+            "end": 880.0,
+            "text": " We will pass the answer."
+        },
+        {
+            "start": 880.0,
+            "end": 881.0,
+            "text": " The target will be the same."
+        },
+        {
+            "start": 881.0,
+            "end": 882.0,
+            "text": " The target will be the same."
+        },
+        {
+            "start": 882.0,
+            "end": 883.0,
+            "text": " The target will be the same."
+        },
+        {
+            "start": 883.0,
+            "end": 885.0,
+            "text": " Now the third call that we have will be called."
+        },
+        {
+            "start": 885.0,
+            "end": 887.0,
+            "text": " The third choice is the exclusion choice."
+        },
+        {
+            "start": 887.0,
+            "end": 890.0,
+            "text": " Now when we are taking this exclusion choice."
+        },
+        {
+            "start": 890.0,
+            "end": 895.0,
+            "text": " We want to ensure that we have not added the element within the combination."
+        },
+        {
+            "start": 895.0,
+            "end": 897.0,
+            "text": " That is if this is our recursion tree."
+        },
+        {
+            "start": 897.0,
+            "end": 899.0,
+            "text": " So here first branch will be the first one."
+        },
+        {
+            "start": 899.0,
+            "end": 901.0,
+            "text": " Then the second branch will be the first one."
+        },
+        {
+            "start": 901.0,
+            "end": 903.0,
+            "text": " Then the third branch will be the first one."
+        },
+        {
+            "start": 903.0,
+            "end": 906.0,
+            "text": " Now when we have traveled within the first and second branch."
+        },
+        {
+            "start": 906.0,
+            "end": 909.0,
+            "text": " We added the element to the element here."
+        },
+        {
+            "start": 909.0,
+            "end": 912.0,
+            "text": " But when we are passing the combination here."
+        },
+        {
+            "start": 912.0,
+            "end": 914.0,
+            "text": " So it is not the element within it."
+        },
+        {
+            "start": 914.0,
+            "end": 917.0,
+            "text": " Which means when we are backtracking from these branches."
+        },
+        {
+            "start": 917.0,
+            "end": 920.0,
+            "text": " And specifically from this second branch."
+        },
+        {
+            "start": 920.0,
+            "end": 924.0,
+            "text": " So here we have added the second second branch in the second branch."
+        },
+        {
+            "start": 924.0,
+            "end": 926.0,
+            "text": " We have to remove it."
+        },
+        {
+            "start": 926.0,
+            "end": 930.0,
+            "text": " Because next time we have to send an empty combination."
+        },
+        {
+            "start": 930.0,
+            "end": 932.0,
+            "text": " To the next call."
+        },
+        {
+            "start": 932.0,
+            "end": 935.0,
+            "text": " Because before the exclusion call we should have a combination."
+        },
+        {
+            "start": 935.0,
+            "end": 937.0,
+            "text": " That means from the combination."
+        },
+        {
+            "start": 937.0,
+            "end": 940.0,
+            "text": " The element we added and then we have to remove it."
+        },
+        {
+            "start": 940.0,
+            "end": 943.0,
+            "text": " So here when we are backtracking from this branch."
+        },
+        {
+            "start": 943.0,
+            "end": 945.0,
+            "text": " So we will remove this two from here."
+        },
+        {
+            "start": 945.0,
+            "end": 947.0,
+            "text": " And then we will pass the empty area."
+        },
+        {
+            "start": 947.0,
+            "end": 949.0,
+            "text": " So here we have to track the back."
+        },
+        {
+            "start": 949.0,
+            "end": 953.0,
+            "text": " That means that the exclusion value we will call."
+        },
+        {
+            "start": 953.0,
+            "end": 955.0,
+            "text": " The exclusion value we have in the area."
+        },
+        {
+            "start": 955.0,
+            "end": 958.0,
+            "text": " We will update the I plus 1 index."
+        },
+        {
+            "start": 958.0,
+            "end": 959.0,
+            "text": " We will pass the combination."
+        },
+        {
+            "start": 959.0,
+            "end": 961.0,
+            "text": " We will pass the answer."
+        },
+        {
+            "start": 961.0,
+            "end": 963.0,
+            "text": " The target will be the same."
+        },
+        {
+            "start": 963.0,
+            "end": 965.0,
+            "text": " Because we did not include an element."
+        },
+        {
+            "start": 965.0,
+            "end": 967.0,
+            "text": " So the element we had included."
+        },
+        {
+            "start": 967.0,
+            "end": 969.0,
+            "text": " We will have to exclude it."
+        },
+        {
+            "start": 969.0,
+            "end": 972.0,
+            "text": " The combination means that from the combination."
+        },
+        {
+            "start": 972.0,
+            "end": 976.0,
+            "text": " We will back the last value we had inserted here."
+        },
+        {
+            "start": 976.0,
+            "end": 981.0,
+            "text": " And this is an important step which is my backtracking step."
+        },
+        {
+            "start": 982.0,
+            "end": 984.0,
+            "text": " So we added the element in the combination."
+        },
+        {
+            "start": 984.0,
+            "end": 987.0,
+            "text": " Single and multiple inclusion choice."
+        },
+        {
+            "start": 987.0,
+            "end": 991.0,
+            "text": " We popped the element back and then excluded it."
+        },
+        {
+            "start": 991.0,
+            "end": 994.0,
+            "text": " So this is the overall recursion and backtracking logic."
+        },
+        {
+            "start": 994.0,
+            "end": 998.0,
+            "text": " Now if we want to write our base cases."
+        },
+        {
+            "start": 998.0,
+            "end": 1000.0,
+            "text": " Let us talk about our base cases."
+        },
+        {
+            "start": 1000.0,
+            "end": 1003.0,
+            "text": " Let's create this function of void type."
+        },
+        {
+            "start": 1003.0,
+            "end": 1005.0,
+            "text": " Because we don't really want to return any value."
+        },
+        {
+            "start": 1005.0,
+            "end": 1010.0,
+            "text": " We can only see a base case that if our target value is zero."
+        },
+        {
+            "start": 1010.0,
+            "end": 1012.0,
+            "text": " In that case we already know the answer."
+        },
+        {
+            "start": 1012.0,
+            "end": 1015.0,
+            "text": " In that case we will back the answer."
+        },
+        {
+            "start": 1015.0,
+            "end": 1018.0,
+            "text": " The combination that is still the combination."
+        },
+        {
+            "start": 1018.0,
+            "end": 1020.0,
+            "text": " And we will do the return."
+        },
+        {
+            "start": 1020.0,
+            "end": 1022.0,
+            "text": " So this is our base case."
+        },
+        {
+            "start": 1022.0,
+            "end": 1024.0,
+            "text": " Basically we get a possible answer."
+        },
+        {
+            "start": 1024.0,
+            "end": 1026.0,
+            "text": " How can we exist in other cases?"
+        },
+        {
+            "start": 1026.0,
+            "end": 1031.0,
+            "text": " First of all we can see that the value of the I is equal to n."
+        },
+        {
+            "start": 1031.0,
+            "end": 1033.0,
+            "text": " Where n is the size of the area."
+        },
+        {
+            "start": 1033.0,
+            "end": 1036.0,
+            "text": " So this means that all the indexes have already traversed."
+        },
+        {
+            "start": 1036.0,
+            "end": 1039.0,
+            "text": " In that case we can simply do the return in that case."
+        },
+        {
+            "start": 1039.0,
+            "end": 1044.0,
+            "text": " In addition to this we have to return it in the case of another possible base."
+        },
+        {
+            "start": 1044.0,
+            "end": 1049.0,
+            "text": " Basically let's suppose we have an area that is 10, 2 and 3."
+        },
+        {
+            "start": 1049.0,
+            "end": 1051.0,
+            "text": " We give a target to 5."
+        },
+        {
+            "start": 1051.0,
+            "end": 1053.0,
+            "text": " So what we will do?"
+        },
+        {
+            "start": 1053.0,
+            "end": 1055.0,
+            "text": " We will take the choice of 10 to include a single time."
+        },
+        {
+            "start": 1055.0,
+            "end": 1059.0,
+            "text": " If we include 10 once, then what will our target value be?"
+        },
+        {
+            "start": 1059.0,
+            "end": 1061.0,
+            "text": " Our target value will be minus 5."
+        },
+        {
+            "start": 1061.0,
+            "end": 1064.0,
+            "text": " Now the target value will be minus 5."
+        },
+        {
+            "start": 1064.0,
+            "end": 1067.0,
+            "text": " Does it make any sense to make future choices?"
+        },
+        {
+            "start": 1067.0,
+            "end": 1072.0,
+            "text": " It doesn't make sense if we already have given that our area has positive values."
+        },
+        {
+            "start": 1072.0,
+            "end": 1074.0,
+            "text": " We will always have positive targets."
+        },
+        {
+            "start": 1074.0,
+            "end": 1080.0,
+            "text": " So if the target value is negative, then in the future we will never be able to include any element in our target."
+        },
+        {
+            "start": 1080.0,
+            "end": 1085.0,
+            "text": " So if we look at the question carefully, we have already given that all of the array values,"
+        },
+        {
+            "start": 1085.0,
+            "end": 1088.0,
+            "text": " the candidate values are going to be positive."
+        },
+        {
+            "start": 1088.0,
+            "end": 1090.0,
+            "text": " And the target value is also going to be positive."
+        },
+        {
+            "start": 1090.0,
+            "end": 1092.0,
+            "text": " So target value is positive."
+        },
+        {
+            "start": 1092.0,
+            "end": 1096.0,
+            "text": " That means if the target is negative, then in that case,"
+        },
+        {
+            "start": 1096.0,
+            "end": 1100.0,
+            "text": " we will directly return the target value directly."
+        },
+        {
+            "start": 1100.0,
+            "end": 1104.0,
+            "text": " That means there is no point in continuing the recursion."
+        },
+        {
+            "start": 1104.0,
+            "end": 1109.0,
+            "text": " So this is the entire logic using which we are going to solve a problem of combination sum."
+        },
+        {
+            "start": 1109.0,
+            "end": 1112.0,
+            "text": " So let us convert the pseudo code into the code."
+        },
+        {
+            "start": 1112.0,
+            "end": 1117.0,
+            "text": " So before the code is created, we will create a answer."
+        },
+        {
+            "start": 1117.0,
+            "end": 1119.0,
+            "text": " Let us call it answer."
+        },
+        {
+            "start": 1119.0,
+            "end": 1121.0,
+            "text": " And we will create a vector of integer."
+        },
+        {
+            "start": 1121.0,
+            "end": 1123.0,
+            "text": " Let us call it combination."
+        },
+        {
+            "start": 1123.0,
+            "end": 1128.0,
+            "text": " We will write a function on the file and this function will work as a whole."
+        },
+        {
+            "start": 1128.0,
+            "end": 1133.0,
+            "text": " Let us call it void get all combinations."
+        },
+        {
+            "start": 1133.0,
+            "end": 1135.0,
+            "text": " Get all combinations."
+        },
+        {
+            "start": 1135.0,
+            "end": 1138.0,
+            "text": " First of all, we will take our array and target."
+        },
+        {
+            "start": 1138.0,
+            "end": 1142.0,
+            "text": " Let us take our index value along with it."
+        },
+        {
+            "start": 1142.0,
+            "end": 1144.0,
+            "text": " Let us call it index."
+        },
+        {
+            "start": 1144.0,
+            "end": 1149.0,
+            "text": " We will include our vector of vector answer."
+        },
+        {
+            "start": 1149.0,
+            "end": 1153.0,
+            "text": " And we will include our combination."
+        },
+        {
+            "start": 1153.0,
+            "end": 1156.0,
+            "text": " So these are the different parameters that we have."
+        },
+        {
+            "start": 1156.0,
+            "end": 1159.0,
+            "text": " We will pass all parameters by reference."
+        },
+        {
+            "start": 1159.0,
+            "end": 1163.0,
+            "text": " We want the changes to persist even in the calling function."
+        },
+        {
+            "start": 1163.0,
+            "end": 1167.0,
+            "text": " Now, first of all, we will take our choices."
+        },
+        {
+            "start": 1167.0,
+            "end": 1169.0,
+            "text": " First of all, we will take a single choice."
+        },
+        {
+            "start": 1169.0,
+            "end": 1178.0,
+            "text": " The single choice means that we have basically put our combination in the array of index values."
+        },
+        {
+            "start": 1178.0,
+            "end": 1181.0,
+            "text": " And here we are taking the single choice."
+        },
+        {
+            "start": 1181.0,
+            "end": 1183.0,
+            "text": " Get all combinations."
+        },
+        {
+            "start": 1183.0,
+            "end": 1186.0,
+            "text": " And then we will pass our array index plus one."
+        },
+        {
+            "start": 1186.0,
+            "end": 1190.0,
+            "text": " Let us make a target."
+        },
+        {
+            "start": 1190.0,
+            "end": 1194.0,
+            "text": " We will reduce our array of index values."
+        },
+        {
+            "start": 1194.0,
+            "end": 1197.0,
+            "text": " And we will pass our answer and combination."
+        },
+        {
+            "start": 1197.0,
+            "end": 1200.0,
+            "text": " We have to take multiple choices."
+        },
+        {
+            "start": 1200.0,
+            "end": 1203.0,
+            "text": " So we are going to do the same thing."
+        },
+        {
+            "start": 1203.0,
+            "end": 1206.0,
+            "text": " This time, we will not do index plus one."
+        },
+        {
+            "start": 1206.0,
+            "end": 1210.0,
+            "text": " And if we take the choice of exclusion."
+        },
+        {
+            "start": 1210.0,
+            "end": 1215.0,
+            "text": " The choice of exclusion means that we will pass the same values in the same format."
+        },
+        {
+            "start": 1215.0,
+            "end": 1218.0,
+            "text": " So index plus one will be the target of our same value."
+        },
+        {
+            "start": 1218.0,
+            "end": 1222.0,
+            "text": " And before taking the choice of exclusion, we have included the value."
+        },
+        {
+            "start": 1222.0,
+            "end": 1225.0,
+            "text": " We will have to pop the value from the combination."
+        },
+        {
+            "start": 1225.0,
+            "end": 1232.0,
+            "text": " If we talk about the base case, then if index value is equal to my array.size, which is equal to n,"
+        },
+        {
+            "start": 1232.0,
+            "end": 1237.0,
+            "text": " or if we have a target value less than zero, then we are simply going to return."
+        },
+        {
+            "start": 1237.0,
+            "end": 1240.0,
+            "text": " We will not be continuing the recursion."
+        },
+        {
+            "start": 1240.0,
+            "end": 1250.0,
+            "text": " If we have a target value, then we can push back our combination value."
+        },
+        {
+            "start": 1250.0,
+            "end": 1252.0,
+            "text": " And we will do it."
+        },
+        {
+            "start": 1252.0,
+            "end": 1256.0,
+            "text": " So this is the entire logic to solve the combination problem."
+        },
+        {
+            "start": 1256.0,
+            "end": 1261.0,
+            "text": " So once we call our function, get all combinations."
+        },
+        {
+            "start": 1261.0,
+            "end": 1265.0,
+            "text": " We will pass the array in the starting index value of zero."
+        },
+        {
+            "start": 1265.0,
+            "end": 1272.0,
+            "text": " We will pass our target, our answer and the combination vector."
+        },
+        {
+            "start": 1272.0,
+            "end": 1275.0,
+            "text": " So all the parameters that we have included."
+        },
+        {
+            "start": 1275.0,
+            "end": 1279.0,
+            "text": " And after calling this function, we are going to return the answer."
+        },
+        {
+            "start": 1279.0,
+            "end": 1281.0,
+            "text": " Before we run, we are going to fix one thing."
+        },
+        {
+            "start": 1281.0,
+            "end": 1284.0,
+            "text": " This condition should actually be an OR condition."
+        },
+        {
+            "start": 1284.0,
+            "end": 1286.0,
+            "text": " Because both of them have a condition of R."
+        },
+        {
+            "start": 1286.0,
+            "end": 1288.0,
+            "text": " In this case, we will return it."
+        },
+        {
+            "start": 1288.0,
+            "end": 1290.0,
+            "text": " So let us run it."
+        },
+        {
+            "start": 1290.0,
+            "end": 1291.0,
+            "text": " We will run it."
+        },
+        {
+            "start": 1291.0,
+            "end": 1295.0,
+            "text": " So there is a small error, which we will encounter, which was part of the problem."
+        },
+        {
+            "start": 1295.0,
+            "end": 1299.0,
+            "text": " Basically, we have an answer, but some values are repeating."
+        },
+        {
+            "start": 1299.0,
+            "end": 1303.0,
+            "text": " For example, if we have two, three and three cases,"
+        },
+        {
+            "start": 1303.0,
+            "end": 1307.0,
+            "text": " we have multiple times repeating."
+        },
+        {
+            "start": 1307.0,
+            "end": 1311.0,
+            "text": " And according to the question, we only need the unique combinations."
+        },
+        {
+            "start": 1311.0,
+            "end": 1314.0,
+            "text": " Now, we can track the combinations in a unique way."
+        },
+        {
+            "start": 1314.0,
+            "end": 1318.0,
+            "text": " We can basically create a set of vector of integer, two track are unique combinations."
+        },
+        {
+            "start": 1318.0,
+            "end": 1322.0,
+            "text": " So let us create a set of vectors of integers."
+        },
+        {
+            "start": 1322.0,
+            "end": 1324.0,
+            "text": " Let us call it s."
+        },
+        {
+            "start": 1324.0,
+            "end": 1326.0,
+            "text": " And in this set, we will store our values."
+        },
+        {
+            "start": 1326.0,
+            "end": 1330.0,
+            "text": " Whenever we have an answer, when we have a combination,"
+        },
+        {
+            "start": 1330.0,
+            "end": 1333.0,
+            "text": " we will check the first thing before we do the pushback."
+        },
+        {
+            "start": 1333.0,
+            "end": 1336.0,
+            "text": " Because we don't already exist in the set."
+        },
+        {
+            "start": 1336.0,
+            "end": 1340.0,
+            "text": " So we will try to find the combination in the set."
+        },
+        {
+            "start": 1340.0,
+            "end": 1346.0,
+            "text": " And if it doesn't exist, in the case of it, our iterator is equal to s.n."
+        },
+        {
+            "start": 1346.0,
+            "end": 1349.0,
+            "text": " In that case, we will push back our combination in the answer."
+        },
+        {
+            "start": 1349.0,
+            "end": 1351.0,
+            "text": " And we will insert the set in it."
+        },
+        {
+            "start": 1351.0,
+            "end": 1356.0,
+            "text": " So we can insert our combination here."
+        },
+        {
+            "start": 1356.0,
+            "end": 1359.0,
+            "text": " We can also remove the curly braces."
+        },
+        {
+            "start": 1359.0,
+            "end": 1363.0,
+            "text": " So this is the way of tracking all of the unique combinations."
+        },
+        {
+            "start": 1363.0,
+            "end": 1365.0,
+            "text": " So once again, we run it from this."
+        },
+        {
+            "start": 1365.0,
+            "end": 1368.0,
+            "text": " And let us submit our code."
+        },
+        {
+            "start": 1368.0,
+            "end": 1373.0,
+            "text": " So in this way, we have successfully completed the problem in exponential time complexity."
+        },
+        {
+            "start": 1373.0,
+            "end": 1375.0,
+            "text": " So in this way, we solve our combination questions."
+        },
+        {
+            "start": 1375.0,
+            "end": 1378.0,
+            "text": " And this is not just a standalone combination."
+        },
+        {
+            "start": 1378.0,
+            "end": 1383.0,
+            "text": " Some people have been based on some of the questions that are different than the variations."
+        },
+        {
+            "start": 1383.0,
+            "end": 1386.0,
+            "text": " They are going to discuss the series in the future."
+        },
+        {
+            "start": 1386.0,
+            "end": 1390.0,
+            "text": " So I hope that we have understood the entire concept behind the combination."
+        },
+        {
+            "start": 1390.0,
+            "end": 1393.0,
+            "text": " In any way, we have taken multiple choices for every element."
+        },
+        {
+            "start": 1393.0,
+            "end": 1396.0,
+            "text": " In any way, the backtracking step is much more important."
+        },
+        {
+            "start": 1396.0,
+            "end": 1399.0,
+            "text": " To be able to remove the element that we had already added."
+        },
+        {
+            "start": 1399.0,
+            "end": 1402.0,
+            "text": " And with that, the usage of a set to track all of the unique combinations."
+        },
+        {
+            "start": 1402.0,
+            "end": 1405.0,
+            "text": " So I hope that you have successfully completed today's problem."
+        },
+        {
+            "start": 1405.0,
+            "end": 1407.0,
+            "text": " You can mark your tenders down in the comments."
+        },
+        {
+            "start": 1407.0,
+            "end": 1409.0,
+            "text": " And you can also share your progress with me on Twitter,"
+        },
+        {
+            "start": 1409.0,
+            "end": 1411.0,
+            "text": " which will link up to the description box."
+        },
+        {
+            "start": 1411.0,
+            "end": 1412.0,
+            "text": " Today, we will meet again in the next video."
+        },
+        {
+            "start": 1412.0,
+            "end": 1414.0,
+            "text": " Until then, keep learning and keep exploring."
+        }
+    ]
+}

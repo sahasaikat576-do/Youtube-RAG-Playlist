@@ -1,0 +1,1823 @@
+{
+    "video_id": "Pr-HFxp7npk",
+    "title": "Largest BST in Binary Tree | DSA Series : L.105",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSS series and today we are going to solve one more BST problem which is called largest BST in a binary tree. Now if anyone wants to solve any other questions, then we will get the playlist available. Also there is a link for a company-wise DSS sheet in the description box. So let's start with this problem which is called largest BST in a binary tree. In the question of whether a binary tree is given, which means we have a root of a tree. And in the tree we have to find out the size of the largest BST. If we look at the largest BST in the tree, we know that there is a 10 root. This cannot be a BST root because it is not followed by the BST property. The BST property says that all the smaller nodes in the node are below the right and greater nodes below. But the right node of 15 is smaller than it. So the right side is not a valid BST which means that the 10 root node is also not a valid BST. On the left side if we look at this tree, this sub tree, this sub tree is a valid BST and its size is equal to 3. The size means that our BST is exactly as long as the nodes exist. So 5 is the root of the BST and in its left and right there are 1 and 8 nodes. Similarly, in the right side there is a valid BST which is just the node 7 which is the size of one. Now both of them are the largest nodes, obviously this BST. So we have to return them to 3 as our answer. So this is the question which we have to solve. We will try to figure out the binary tree in the figure out. What is the largest sized BST that we can get in this tree? Now the question which is very similar to the question which we have already solved, which was validate BST. This question is very similar to validate BST. Validate BST was the question which we had in it. We had a BST and we had validated it that it is actually a BST. That means it follows its properties or not. From that question we will use the logic of the same logic in this question. So strongly advise you that if you have not solved this question, then once we solve this question again, we have to solve this question. Because this is a very important question, interview point of view. Now if we have to solve this question, then first of all the approach that we can get in our mind is the brute force approach. It is a brute force that we have to find out the largest BST. So why not we make every root node tree tree? We will find out that it is not a valid BST. So we can start in the top down approach. Basically what we will do is we will start with our roots. We can see it for 10. That means we can see it for this whole tree if this is a valid BST or not. Basically we have to validate BST. So we will use the logic of valid BST. So here we will find out that this tree is not a valid BST. Then we can check for left child. If this is a valid BST, yes this is a valid BST. Now we do not need to check for all other childs. And we do not need to check for all other childs. Because if we find another valid BST, then it will be smaller size. Similarly we will check for the right child. If this is a valid BST, no this is not a valid BST. We can check for the right child. Is this a valid BST? Yes this is a valid BST. So basically the largest size valid BST we will find here. Which is of size 3. So we will go to every node in the root force approach. And we will check for each node if that tree is a valid BST or not. In which we will find out for every node. And we will find out for each node if that means if we are on 10th. So to validate this BST we will have to traverse all the nodes of the subtrees. If we are on 5th, we will have to traverse all these nodes. So basically the time complexity will be in the root force approach that will be big of n-square. So we have discussed the logic of root force approach. The code we will discuss is not going to discuss as such. Because this is not something we will do in our interviews. In the interviews we will use the approach that will be a more optimal approach. In which we will figure out the size of the largest bb. And we will use our BST properties. Basically we already know that our BST properties are said to be that every root of our BST is a value. The value of the left subtrees is the maximum value. And the smaller the value of the right subtrees is the minimum value. In any tree, if the node satisfies this condition. Plus its left subtrees and right subtrees also satisfy its condition. That means that the BST is the same. So we can say that the node is the root of the right subtrees. For example if we are standing at 5. So if we are standing at 5, the maximum value of the left subtrees is the maximum value. And the minimum value of the right subtrees is the minimum value of the right subtrees. Which is going to be 8. That means the minimum value of the right subtrees. Now we know that the left subtrees is a single node. In our app, this is a valid BST. We know that this is a valid BST and this is also a valid BST. For 5, we simply need to check the left and right BSTs. For 5, we need to check the maximum value of the left subtrees. And the minimum value of the right subtrees is 5. And 5 is the minimum value of the left subtrees. Which means 5 is also a valid BSTs root. Which means if we have the left subtrees, the right subtrees, the one and the one. So we will know this valid BSTs size which is the left size plus the right size plus one for the root node. Which is equal to 3. So from here we can start thinking a little bit about our approach. Which is that for any node, for any root node, if we want to figure out if this is a BST node or not. We need some basic things. First of all, we need basic information that our left subtrees and right subtrees are not BSTs. So for the left and right, we have to figure out that they are BSTs or not. Both the left and right BSTs are BSTs. So that is why our root node can also be BSTs. Here we can satisfy 10 and 15 BSTs with a set of properties. But because there is a set of 7, 15 in the right subtrees, but it is smaller than 15. So this is not satisfying BSTs properties which can also not be BSTs and 10 BSTs. Second thing which we need is that is the left subtrees max and the right subtrees minimum value to figure out the right answer for the root node. But whenever we put in the tree calls, we don't know exactly if we are traversing to the right subtrees or if we are traversing to the left subtrees. So in that case we need to have as much subtrees as we have in that case, the left subtrees and the right subtrees. We can take the minimum and maximum value of that. If we have two-note tree minimum and maximum value, then I already know which value we should compare with. And third thing we need is that all our subtrees are their size. The size of the subtrees should be that if we have a valid BST node, then how will we take the total size? For that we have the left subtrees size, the right subtrees size, the plus one for the root node itself. So these three pieces of information we need, whenever we have to figure out the largest BST in a binary tree. So to solve our question, what are we going to do now? We will combine these three pieces of information and this information which will return each node in the bottom up manner. Means if we return the leaf node to the bottom up, this node will return the information to the bottom up manner. And in the bottom up manner we will figure out for every root node, if that root node is part of a valid BST or not. Now to do this, we are basically going to use a structure and a class which will create some basic information. Basically we can create an information called class which will create three pieces of information. First of all we need our minimum value and our maximum value which will return the upper level of our subtrees. So this is something that we have figured out. Along with that we are going to send our size to the bottom up. And here we are going to return the actual subtrees size to the bottom up. We will return the maximum BST size of the subtrees or maybe the tree whatever it is for each node. For each node, what is the size of the maximum BST? We will try to return the size to the bottom up. So here we have figured out the size. We need to increase the size of the value of the BST. So if we are looking for 5 here, we will have to get the size of the left and the right. We will do this in plus 1, so we will send the upper level to 3. But from the left to the right, we will have to get the right number to the right. It will have some value. Suppose it is some value. So for the 10, we don't need to plus the size of the left and right because the 10 is not a valid BST. So here we have to calculate the total size of the logic. So we have to return the same size to the main function. So we don't need to store the size of the subtrees. We need to store the maximum BST size because we need to store the BST. Other than the size of the subtrees, we don't have any such relevant collection. So these are the two pieces of information that we are going to store. Now we will ask many students about the problem that if we need these three pieces of information, then we are doing a BST of information. For any node, a valid BST will be made when we know that its subtrees are also BSTs. So how will we know without this extra variable that our subtrees are also valid BSTs? For that we will assign special values to our minimum and maximum values. So basically whenever we know that our subtrees are not valid BSTs. So we will return the minimum and maximum minimum values to the above node. So instead of using a third variable, we are going to reuse both of these variables to store and invalid value. How will we do that? We are going to see that. But basically these are the three pieces of information that will return the upper value of each node. And what we have to do is to get our subtrees to know that our subtrees are going to be given information from our subtrees. So for that we are going to make a helper function. Suppose this is my helper function that we have passed the root in which we have passed the root. So in this helper function, we will pass the root to the left. So we will have information from there and we will pass the right. In the same function, we will get information from the root. Based on these pieces of information, we have to create our root node for our information. So let's see how we will take an example of 5-valid node. This is the 5 node. Now we know what we should do with the left. We should get the minimum value of the left and maximum value of the left. Which is going to be 1,1. And the maximum base size is now 1,1 is the next node that is the base of our valid node. So the size of the right will be equal to 1. There will be some piece of information. The minimum value of 8 is the maximum value of 8 and the maximum base size of 1 is the equal. Because your individual node is a valid base. Now we will create a valid answer for 5. We should know before creating a valid answer for 5. If 5 is a valid base, the node or not. If 5 is a valid base, the node or not. If the root of the root is a data, if that data is greater than the minimum value of the left. And the root of the data, let us write it on the second line. And if the root of the root of the data is less than the maximum of the right. So in this case, we know that this is the valid base case. So in this case, we will also return our information. We also have to return information. Now we should have three parameters in our information. First of all, we need to take our current minimum value. We need to take our maximum value for a current node and we need to take our size. We need to take our size for a current node. We know that 5 is a valid base node. After the root of this condition, we will know. So what is the size of this full base? The size of the left plus the right plus one. So simply our current size is going to be the size of the left plus the right plus one. Let us put a line here. Let us add a line here. So the current size is already with us. So in the information, we will send our current minimum. We need to figure out the current maximum. And we are going to pass current size. Now to find out the current minimum, which is the minimum value in the current subtree. What we will do is, we are going to return the minimum of root and the minimum of the left. The minimum value of the left is the minimum value. And the current root value is the minimum value of the current minimum of this entire subtree. Similarly, the current maximum will be maximum of root and the maximum value of the right. So we will calculate the current minimum, maximum, size and the current. And we will return the returns. So this is how we are going to complete our first condition, which is the condition of being a valid BST. But this can be opposite. So we can also come to a node that node is not forming a valid BST. For example, for the top-need node 15, we have some information from the left. That left information is 7 and 7. That means, for 7, the minimum value is 7. And the size of this BST is the value of this BST. That is equal to 1. Now, we will check this information. Is 15 greater than is 15 less than the right maximum? No, it is not less than the right maximum. Which means, it is not a valid BST. For 15, we will send 3 pieces of information to the top. Let us minimize it once. If we resize this a bit, this is basically our L's case. This is the F case and this is the L's case. Which means, we have to return these 3 pieces of information. Minimum maximum and size. Now, here we know what is the top level? Maximum BST size of the subtree. That means, the maximum size of this subtree exists in the entire subtree. We have found out at the level of 15 that this is not a valid BST. That means, the value of BST can be used in the left subtree or in the right subtree. Here, the value of BST in the right subtree exists, which is equal to 1. But, it can be used in the left subtree or in the left subtree. That means, it can be used here in the 13th or 12th. Here in the 14th, it can be used in the left subtree. We have the value of BST size 3 and the value of BST size 1. So, the value of BST size, whenever we get an invalid BST, is the maximum of the left subtree and the value of the right subtree. Because, at the current level, we cannot make a maximum. So, the maximum answer from the left subtree is going to be R answer. So, in the answer's size, we basically return the maximum of the left subtree and the value of the right subtree. So, this is the size value that we return. Now, what we will return in the maximum and minimum? We will go to the minimum of 15 in the minimum maximum and return the value of the right subtree. Which is the upper and the upper node, which is also a valid BST name. Because, we already know that if BST is not followed here, then the upper and the upper level should not be followed. So, what we will do in the upper and the upper level, is to compare the value of BST, which is the same as the minimum. Basically, we can pass the value in minimum as Intmin. Intmin is the one that will give us the symbol minus infinity. We will give the upper and the upper level minus infinity because the value of the minus infinity cannot increase. So, if we look at this condition, this condition should slightly be different. The condition of the valid BST is basically that if our root data is raised from the maximum of the left to the maximum, and our root data is raised from the right to the minimum, then in that case, it is going to be a valid BST. So, here, if the minimum is minus infinity, then no value is minus infinity. So, the condition of the same thing will be invalid. Similarly, we will return the maximum into the max, which means plus infinity. So, here, if any value is compared, that is going to give an invalid value. Like, here, the maximum value of the right max is the maximum, so no value can increase by plus infinity. So, in that case, we cannot get a valid BST. So, these are the values that we are going to return if we ever get an invalid BST node. So, these two pieces of information, we will be recursively returning, then we will figure out where we have a valid BST, and how we don't do it. Along with that, we also need to figure out a base case. Base case will basically be for some null node, there is a null in the left and there is a null in the right. The null node is a valid BST, but its size is zero. Now, the null node is going to return the level above, that we will always get a valid BST at the top level. Because the single node is always a valid BST. So, for null node, we can pass the minimum plus infinity, and we can pass the maximum minus infinity. This is the minimum value, and this is the maximum value. So, 7B, in the right sub tree information, the minimum that will always be smaller, so it will become a valid BST. So, here we will have a base case, this is the function, and the base case will basically be, where we will return the information with plus infinity, minus infinity, that is, integer max and integer min, and here we will return the size as zero. And this is how we are going to solve our problem. If we look at it as dry run, so the dry run is going to be very easy. Basically, we know that for each node, the null value, for null values, our fixed object will be returned, fixed information. Every null value has to be returned to its minimum, maximum and size. So, the minimum value in every null value is, plus infinity, maximum and size, is going to be zero. When we compare the maximum left, it will be greater. When we compare the minimum right, it will be lesser. So, 1B will also be our valid BST. So, here we will have a triple one return, here we will have 8, 8, 1 return. Similarly, 7 will be the upper one, at the level 7, 7 and 1 return. Now, we already know that we have to figure out 5. Left and root will be 1, right and maximum and root will be 8, and size will be 3. So, the upper one will return this information. Here, 15 invalid BST will be. So, 15 will return this information to the upper one. Which is minus infinity plus infinity, and size will be the maximum of left and right sub tree. So, here, it is zero, and left is zero, and right is zero. So, here, it will return. So, with 2 pieces of information, I have 10. So, 10 will also be a valid BST. So, 10 will return the upper one to the upper one. Minus infinity plus infinity. And 3, so, we will have the final answer. That will be equal to 3. So, the final answer is the maximum size parameter of the information. Which is the final answer to the main function. So, this is how we solve our problem. And next, we are going to convert our pseudo code into actual C-pluses code. C-pluses code is already a tree, which we have created. And this is the function that we have to complete. Now, what we will do before completing this function? We will create a class, and we will call it information. Information class, we have some parameters. It will be 1 minimum, 1 maximum, and 1 will be our size. There will be some constructor. We have minimum value, we have maximum value, and we have the size. So, minimum is going to be equal to this. Maximum is going to be equal to this, and size is going to be equal to this value. This is the pieces of information, which we will pass. Now, this function is the return type, is integer. So, as such, we have integer value directly, and we have information. So, what we will do is, we will create a second utility function. We can also call this the helper function. We will pass the root inside, and this function will return all the information. Now, whatever information we have, from the helper function, when we pass the root, we will return the size of the information, as our final maximum BST size. We will click on the core logic inside the helper function. If we have the root value, we will have our base. In that case, we are going to return information. For minimum, we will pass the int max, for maximum, int min and size. Similarly, we will call the helper for the root for the left sub tree. And for the right sub tree, we will call the helper root for root. After that, we will check the current root data. Is that greater than our left sub maximum? The maximum value of the left sub is also greater than our root data. And the minimum value of the right sub is also greater than our root data. In that case, we will return, that this is a valid BST. This should be the right sub minimum. First of all, we need to calculate the current minimum, current maximum and current size. So, the information will be current minimum, current maximum and current size. Current minimum will be minimum of root data and minimum, maximum will be maximum of root data and right maximum. Current size will be left size plus right size plus one. We will return the three values, which we will return in the case of the same else. In which we will pass the minimum, int min, maximum will pass the maximum, int max and size. For that, we will pass the maximum of left size and right size. So, this is the entire core logic, which we will solve on our basis. Now, let us save it. This is the current tree, which we have driven. For that tree, if we see out, largest BST in BT and if we pass the root, we should answer this tree's equal. Which we have driven, let us save and run our code. So, the answer is equal to 3. In this way, we can find out the largest BST in our binary tree. Here, if I change this 7 to, let us suppose 50. In that case, our largest size will be the entire BST value and the largest size will be 6. Let us test this. In this case, the answer is going to be 6. If we talk about the time complexity of this code, we are doing one-one node once. This is basically post-audit reversal. In which we are doing the left sub-tree, then right sub-tree, then the root, then the information is returning. Here, we have to find out the time of the tree's node. And that is why the time complexity of this code is linear, which is big of n. So, this is how we solve the problem. And if you have successfully completed today's lecture, then you can mark it in the comments. In this case, you can also share your progress with me on Twitter, just coming up, you can get a description box. Today, we will see you in the next lecture, till then keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.5,
+            "text": " Hi everyone and welcome to the complete DSS series and today we are going to solve one more"
+        },
+        {
+            "start": 8.5,
+            "end": 11.8,
+            "text": " BST problem which is called largest BST in a binary tree."
+        },
+        {
+            "start": 11.8,
+            "end": 16.4,
+            "text": " Now if anyone wants to solve any other questions, then we will get the playlist available."
+        },
+        {
+            "start": 16.4,
+            "end": 19.2,
+            "text": " Also there is a link for a company-wise DSS sheet in the description box."
+        },
+        {
+            "start": 19.2,
+            "end": 24.2,
+            "text": " So let's start with this problem which is called largest BST in a binary tree."
+        },
+        {
+            "start": 24.2,
+            "end": 28.6,
+            "text": " In the question of whether a binary tree is given, which means we have a root of a tree."
+        },
+        {
+            "start": 28.6,
+            "end": 33.6,
+            "text": " And in the tree we have to find out the size of the largest BST."
+        },
+        {
+            "start": 33.6,
+            "end": 38.0,
+            "text": " If we look at the largest BST in the tree, we know that there is a 10 root."
+        },
+        {
+            "start": 38.0,
+            "end": 43.4,
+            "text": " This cannot be a BST root because it is not followed by the BST property."
+        },
+        {
+            "start": 43.4,
+            "end": 49.2,
+            "text": " The BST property says that all the smaller nodes in the node are below the right and greater nodes below."
+        },
+        {
+            "start": 49.2,
+            "end": 52.6,
+            "text": " But the right node of 15 is smaller than it."
+        },
+        {
+            "start": 52.6,
+            "end": 58.800000000000004,
+            "text": " So the right side is not a valid BST which means that the 10 root node is also not a valid BST."
+        },
+        {
+            "start": 58.800000000000004,
+            "end": 67.4,
+            "text": " On the left side if we look at this tree, this sub tree, this sub tree is a valid BST and its size is equal to 3."
+        },
+        {
+            "start": 67.4,
+            "end": 72.6,
+            "text": " The size means that our BST is exactly as long as the nodes exist."
+        },
+        {
+            "start": 72.6,
+            "end": 77.4,
+            "text": " So 5 is the root of the BST and in its left and right there are 1 and 8 nodes."
+        },
+        {
+            "start": 77.80000000000001,
+            "end": 85.0,
+            "text": " Similarly, in the right side there is a valid BST which is just the node 7 which is the size of one."
+        },
+        {
+            "start": 85.0,
+            "end": 87.80000000000001,
+            "text": " Now both of them are the largest nodes, obviously this BST."
+        },
+        {
+            "start": 87.80000000000001,
+            "end": 90.80000000000001,
+            "text": " So we have to return them to 3 as our answer."
+        },
+        {
+            "start": 90.80000000000001,
+            "end": 93.2,
+            "text": " So this is the question which we have to solve."
+        },
+        {
+            "start": 93.2,
+            "end": 96.60000000000001,
+            "text": " We will try to figure out the binary tree in the figure out."
+        },
+        {
+            "start": 96.60000000000001,
+            "end": 100.80000000000001,
+            "text": " What is the largest sized BST that we can get in this tree?"
+        },
+        {
+            "start": 100.80000000000001,
+            "end": 106.0,
+            "text": " Now the question which is very similar to the question which we have already solved, which was validate BST."
+        },
+        {
+            "start": 107.0,
+            "end": 109.6,
+            "text": " This question is very similar to validate BST."
+        },
+        {
+            "start": 109.6,
+            "end": 112.2,
+            "text": " Validate BST was the question which we had in it."
+        },
+        {
+            "start": 112.2,
+            "end": 116.6,
+            "text": " We had a BST and we had validated it that it is actually a BST."
+        },
+        {
+            "start": 116.6,
+            "end": 119.2,
+            "text": " That means it follows its properties or not."
+        },
+        {
+            "start": 119.2,
+            "end": 123.4,
+            "text": " From that question we will use the logic of the same logic in this question."
+        },
+        {
+            "start": 123.4,
+            "end": 125.8,
+            "text": " So strongly advise you that if you have not solved this question,"
+        },
+        {
+            "start": 125.8,
+            "end": 128.6,
+            "text": " then once we solve this question again, we have to solve this question."
+        },
+        {
+            "start": 128.6,
+            "end": 132.2,
+            "text": " Because this is a very important question, interview point of view."
+        },
+        {
+            "start": 132.2,
+            "end": 134.39999999999998,
+            "text": " Now if we have to solve this question,"
+        },
+        {
+            "start": 134.39999999999998,
+            "end": 138.39999999999998,
+            "text": " then first of all the approach that we can get in our mind is the brute force approach."
+        },
+        {
+            "start": 139.39999999999998,
+            "end": 143.0,
+            "text": " It is a brute force that we have to find out the largest BST."
+        },
+        {
+            "start": 143.0,
+            "end": 146.6,
+            "text": " So why not we make every root node tree tree?"
+        },
+        {
+            "start": 146.6,
+            "end": 149.79999999999998,
+            "text": " We will find out that it is not a valid BST."
+        },
+        {
+            "start": 149.79999999999998,
+            "end": 152.79999999999998,
+            "text": " So we can start in the top down approach."
+        },
+        {
+            "start": 152.79999999999998,
+            "end": 155.79999999999998,
+            "text": " Basically what we will do is we will start with our roots."
+        },
+        {
+            "start": 155.79999999999998,
+            "end": 157.2,
+            "text": " We can see it for 10."
+        },
+        {
+            "start": 157.2,
+            "end": 160.79999999999998,
+            "text": " That means we can see it for this whole tree if this is a valid BST or not."
+        },
+        {
+            "start": 160.8,
+            "end": 163.8,
+            "text": " Basically we have to validate BST."
+        },
+        {
+            "start": 163.8,
+            "end": 166.8,
+            "text": " So we will use the logic of valid BST."
+        },
+        {
+            "start": 166.8,
+            "end": 170.0,
+            "text": " So here we will find out that this tree is not a valid BST."
+        },
+        {
+            "start": 170.0,
+            "end": 172.0,
+            "text": " Then we can check for left child."
+        },
+        {
+            "start": 172.0,
+            "end": 175.0,
+            "text": " If this is a valid BST, yes this is a valid BST."
+        },
+        {
+            "start": 175.0,
+            "end": 178.0,
+            "text": " Now we do not need to check for all other childs."
+        },
+        {
+            "start": 178.0,
+            "end": 180.4,
+            "text": " And we do not need to check for all other childs."
+        },
+        {
+            "start": 180.4,
+            "end": 184.8,
+            "text": " Because if we find another valid BST, then it will be smaller size."
+        },
+        {
+            "start": 184.8,
+            "end": 187.8,
+            "text": " Similarly we will check for the right child."
+        },
+        {
+            "start": 187.8,
+            "end": 190.8,
+            "text": " If this is a valid BST, no this is not a valid BST."
+        },
+        {
+            "start": 190.8,
+            "end": 191.8,
+            "text": " We can check for the right child."
+        },
+        {
+            "start": 191.8,
+            "end": 194.8,
+            "text": " Is this a valid BST? Yes this is a valid BST."
+        },
+        {
+            "start": 194.8,
+            "end": 199.8,
+            "text": " So basically the largest size valid BST we will find here."
+        },
+        {
+            "start": 199.8,
+            "end": 201.8,
+            "text": " Which is of size 3."
+        },
+        {
+            "start": 201.8,
+            "end": 204.8,
+            "text": " So we will go to every node in the root force approach."
+        },
+        {
+            "start": 204.8,
+            "end": 208.8,
+            "text": " And we will check for each node if that tree is a valid BST or not."
+        },
+        {
+            "start": 208.8,
+            "end": 211.8,
+            "text": " In which we will find out for every node."
+        },
+        {
+            "start": 211.8,
+            "end": 216.8,
+            "text": " And we will find out for each node if that means if we are on 10th."
+        },
+        {
+            "start": 216.8,
+            "end": 220.8,
+            "text": " So to validate this BST we will have to traverse all the nodes of the subtrees."
+        },
+        {
+            "start": 220.8,
+            "end": 223.8,
+            "text": " If we are on 5th, we will have to traverse all these nodes."
+        },
+        {
+            "start": 223.8,
+            "end": 228.8,
+            "text": " So basically the time complexity will be in the root force approach that will be big of n-square."
+        },
+        {
+            "start": 228.8,
+            "end": 231.8,
+            "text": " So we have discussed the logic of root force approach."
+        },
+        {
+            "start": 231.8,
+            "end": 233.8,
+            "text": " The code we will discuss is not going to discuss as such."
+        },
+        {
+            "start": 233.8,
+            "end": 236.8,
+            "text": " Because this is not something we will do in our interviews."
+        },
+        {
+            "start": 236.8,
+            "end": 241.8,
+            "text": " In the interviews we will use the approach that will be a more optimal approach."
+        },
+        {
+            "start": 241.8,
+            "end": 245.8,
+            "text": " In which we will figure out the size of the largest bb."
+        },
+        {
+            "start": 245.8,
+            "end": 248.8,
+            "text": " And we will use our BST properties."
+        },
+        {
+            "start": 248.8,
+            "end": 256.8,
+            "text": " Basically we already know that our BST properties are said to be that every root of our BST is a value."
+        },
+        {
+            "start": 256.8,
+            "end": 261.8,
+            "text": " The value of the left subtrees is the maximum value."
+        },
+        {
+            "start": 261.8,
+            "end": 265.8,
+            "text": " And the smaller the value of the right subtrees is the minimum value."
+        },
+        {
+            "start": 265.8,
+            "end": 270.8,
+            "text": " In any tree, if the node satisfies this condition."
+        },
+        {
+            "start": 270.8,
+            "end": 277.8,
+            "text": " Plus its left subtrees and right subtrees also satisfy its condition."
+        },
+        {
+            "start": 277.8,
+            "end": 279.8,
+            "text": " That means that the BST is the same."
+        },
+        {
+            "start": 279.8,
+            "end": 283.8,
+            "text": " So we can say that the node is the root of the right subtrees."
+        },
+        {
+            "start": 283.8,
+            "end": 286.8,
+            "text": " For example if we are standing at 5."
+        },
+        {
+            "start": 286.8,
+            "end": 293.8,
+            "text": " So if we are standing at 5, the maximum value of the left subtrees is the maximum value."
+        },
+        {
+            "start": 293.8,
+            "end": 297.8,
+            "text": " And the minimum value of the right subtrees is the minimum value of the right subtrees."
+        },
+        {
+            "start": 297.8,
+            "end": 298.8,
+            "text": " Which is going to be 8."
+        },
+        {
+            "start": 298.8,
+            "end": 300.8,
+            "text": " That means the minimum value of the right subtrees."
+        },
+        {
+            "start": 300.8,
+            "end": 303.8,
+            "text": " Now we know that the left subtrees is a single node."
+        },
+        {
+            "start": 303.8,
+            "end": 305.8,
+            "text": " In our app, this is a valid BST."
+        },
+        {
+            "start": 305.8,
+            "end": 308.8,
+            "text": " We know that this is a valid BST and this is also a valid BST."
+        },
+        {
+            "start": 308.8,
+            "end": 312.8,
+            "text": " For 5, we simply need to check the left and right BSTs."
+        },
+        {
+            "start": 312.8,
+            "end": 318.8,
+            "text": " For 5, we need to check the maximum value of the left subtrees."
+        },
+        {
+            "start": 318.8,
+            "end": 321.8,
+            "text": " And the minimum value of the right subtrees is 5."
+        },
+        {
+            "start": 321.8,
+            "end": 324.8,
+            "text": " And 5 is the minimum value of the left subtrees."
+        },
+        {
+            "start": 324.8,
+            "end": 328.8,
+            "text": " Which means 5 is also a valid BSTs root."
+        },
+        {
+            "start": 328.8,
+            "end": 334.8,
+            "text": " Which means if we have the left subtrees, the right subtrees, the one and the one."
+        },
+        {
+            "start": 334.8,
+            "end": 341.8,
+            "text": " So we will know this valid BSTs size which is the left size plus the right size plus one for the root node."
+        },
+        {
+            "start": 341.8,
+            "end": 342.8,
+            "text": " Which is equal to 3."
+        },
+        {
+            "start": 342.8,
+            "end": 345.8,
+            "text": " So from here we can start thinking a little bit about our approach."
+        },
+        {
+            "start": 345.8,
+            "end": 353.8,
+            "text": " Which is that for any node, for any root node, if we want to figure out if this is a BST node or not."
+        },
+        {
+            "start": 353.8,
+            "end": 355.8,
+            "text": " We need some basic things."
+        },
+        {
+            "start": 355.8,
+            "end": 361.8,
+            "text": " First of all, we need basic information that our left subtrees and right subtrees are not BSTs."
+        },
+        {
+            "start": 361.8,
+            "end": 368.8,
+            "text": " So for the left and right, we have to figure out that they are BSTs or not."
+        },
+        {
+            "start": 368.8,
+            "end": 370.8,
+            "text": " Both the left and right BSTs are BSTs."
+        },
+        {
+            "start": 370.8,
+            "end": 372.8,
+            "text": " So that is why our root node can also be BSTs."
+        },
+        {
+            "start": 372.8,
+            "end": 375.8,
+            "text": " Here we can satisfy 10 and 15 BSTs with a set of properties."
+        },
+        {
+            "start": 375.8,
+            "end": 380.8,
+            "text": " But because there is a set of 7, 15 in the right subtrees, but it is smaller than 15."
+        },
+        {
+            "start": 380.8,
+            "end": 386.8,
+            "text": " So this is not satisfying BSTs properties which can also not be BSTs and 10 BSTs."
+        },
+        {
+            "start": 386.8,
+            "end": 395.8,
+            "text": " Second thing which we need is that is the left subtrees max and the right subtrees minimum value to figure out the right answer for the root node."
+        },
+        {
+            "start": 395.8,
+            "end": 402.8,
+            "text": " But whenever we put in the tree calls, we don't know exactly if we are traversing to the right subtrees or if we are traversing to the left subtrees."
+        },
+        {
+            "start": 402.8,
+            "end": 408.8,
+            "text": " So in that case we need to have as much subtrees as we have in that case, the left subtrees and the right subtrees."
+        },
+        {
+            "start": 408.8,
+            "end": 411.8,
+            "text": " We can take the minimum and maximum value of that."
+        },
+        {
+            "start": 411.8,
+            "end": 418.8,
+            "text": " If we have two-note tree minimum and maximum value, then I already know which value we should compare with."
+        },
+        {
+            "start": 418.8,
+            "end": 424.8,
+            "text": " And third thing we need is that all our subtrees are their size."
+        },
+        {
+            "start": 424.8,
+            "end": 431.8,
+            "text": " The size of the subtrees should be that if we have a valid BST node, then how will we take the total size?"
+        },
+        {
+            "start": 431.8,
+            "end": 436.8,
+            "text": " For that we have the left subtrees size, the right subtrees size, the plus one for the root node itself."
+        },
+        {
+            "start": 436.8,
+            "end": 443.8,
+            "text": " So these three pieces of information we need, whenever we have to figure out the largest BST in a binary tree."
+        },
+        {
+            "start": 443.8,
+            "end": 445.8,
+            "text": " So to solve our question, what are we going to do now?"
+        },
+        {
+            "start": 445.8,
+            "end": 454.8,
+            "text": " We will combine these three pieces of information and this information which will return each node in the bottom up manner."
+        },
+        {
+            "start": 454.8,
+            "end": 460.8,
+            "text": " Means if we return the leaf node to the bottom up, this node will return the information to the bottom up manner."
+        },
+        {
+            "start": 461.8,
+            "end": 469.8,
+            "text": " And in the bottom up manner we will figure out for every root node, if that root node is part of a valid BST or not."
+        },
+        {
+            "start": 469.8,
+            "end": 475.8,
+            "text": " Now to do this, we are basically going to use a structure and a class which will create some basic information."
+        },
+        {
+            "start": 475.8,
+            "end": 480.8,
+            "text": " Basically we can create an information called class which will create three pieces of information."
+        },
+        {
+            "start": 480.8,
+            "end": 487.8,
+            "text": " First of all we need our minimum value and our maximum value which will return the upper level of our subtrees."
+        },
+        {
+            "start": 488.8,
+            "end": 490.8,
+            "text": " So this is something that we have figured out."
+        },
+        {
+            "start": 490.8,
+            "end": 493.8,
+            "text": " Along with that we are going to send our size to the bottom up."
+        },
+        {
+            "start": 493.8,
+            "end": 497.8,
+            "text": " And here we are going to return the actual subtrees size to the bottom up."
+        },
+        {
+            "start": 497.8,
+            "end": 507.8,
+            "text": " We will return the maximum BST size of the subtrees or maybe the tree whatever it is for each node."
+        },
+        {
+            "start": 507.8,
+            "end": 511.8,
+            "text": " For each node, what is the size of the maximum BST?"
+        },
+        {
+            "start": 511.8,
+            "end": 514.8,
+            "text": " We will try to return the size to the bottom up."
+        },
+        {
+            "start": 515.8,
+            "end": 517.8,
+            "text": " So here we have figured out the size."
+        },
+        {
+            "start": 517.8,
+            "end": 520.8,
+            "text": " We need to increase the size of the value of the BST."
+        },
+        {
+            "start": 520.8,
+            "end": 524.8,
+            "text": " So if we are looking for 5 here, we will have to get the size of the left and the right."
+        },
+        {
+            "start": 524.8,
+            "end": 527.8,
+            "text": " We will do this in plus 1, so we will send the upper level to 3."
+        },
+        {
+            "start": 527.8,
+            "end": 532.8,
+            "text": " But from the left to the right, we will have to get the right number to the right."
+        },
+        {
+            "start": 532.8,
+            "end": 534.8,
+            "text": " It will have some value."
+        },
+        {
+            "start": 534.8,
+            "end": 535.8,
+            "text": " Suppose it is some value."
+        },
+        {
+            "start": 535.8,
+            "end": 541.8,
+            "text": " So for the 10, we don't need to plus the size of the left and right because the 10 is not a valid BST."
+        },
+        {
+            "start": 541.8,
+            "end": 544.8,
+            "text": " So here we have to calculate the total size of the logic."
+        },
+        {
+            "start": 544.8,
+            "end": 551.8,
+            "text": " So we have to return the same size to the main function."
+        },
+        {
+            "start": 551.8,
+            "end": 554.8,
+            "text": " So we don't need to store the size of the subtrees."
+        },
+        {
+            "start": 554.8,
+            "end": 560.8,
+            "text": " We need to store the maximum BST size because we need to store the BST."
+        },
+        {
+            "start": 560.8,
+            "end": 564.8,
+            "text": " Other than the size of the subtrees, we don't have any such relevant collection."
+        },
+        {
+            "start": 564.8,
+            "end": 567.8,
+            "text": " So these are the two pieces of information that we are going to store."
+        },
+        {
+            "start": 568.8,
+            "end": 573.8,
+            "text": " Now we will ask many students about the problem that if we need these three pieces of information,"
+        },
+        {
+            "start": 573.8,
+            "end": 576.8,
+            "text": " then we are doing a BST of information."
+        },
+        {
+            "start": 576.8,
+            "end": 582.8,
+            "text": " For any node, a valid BST will be made when we know that its subtrees are also BSTs."
+        },
+        {
+            "start": 582.8,
+            "end": 587.8,
+            "text": " So how will we know without this extra variable that our subtrees are also valid BSTs?"
+        },
+        {
+            "start": 587.8,
+            "end": 592.8,
+            "text": " For that we will assign special values to our minimum and maximum values."
+        },
+        {
+            "start": 592.8,
+            "end": 597.8,
+            "text": " So basically whenever we know that our subtrees are not valid BSTs."
+        },
+        {
+            "start": 597.8,
+            "end": 604.8,
+            "text": " So we will return the minimum and maximum minimum values to the above node."
+        },
+        {
+            "start": 604.8,
+            "end": 612.8,
+            "text": " So instead of using a third variable, we are going to reuse both of these variables to store and invalid value."
+        },
+        {
+            "start": 612.8,
+            "end": 615.8,
+            "text": " How will we do that? We are going to see that."
+        },
+        {
+            "start": 615.8,
+            "end": 621.8,
+            "text": " But basically these are the three pieces of information that will return the upper value of each node."
+        },
+        {
+            "start": 621.8,
+            "end": 630.8,
+            "text": " And what we have to do is to get our subtrees to know that our subtrees are going to be given information from our subtrees."
+        },
+        {
+            "start": 630.8,
+            "end": 634.8,
+            "text": " So for that we are going to make a helper function."
+        },
+        {
+            "start": 634.8,
+            "end": 638.8,
+            "text": " Suppose this is my helper function that we have passed the root in which we have passed the root."
+        },
+        {
+            "start": 638.8,
+            "end": 643.8,
+            "text": " So in this helper function, we will pass the root to the left."
+        },
+        {
+            "start": 643.8,
+            "end": 647.8,
+            "text": " So we will have information from there and we will pass the right."
+        },
+        {
+            "start": 648.8,
+            "end": 652.8,
+            "text": " In the same function, we will get information from the root."
+        },
+        {
+            "start": 652.8,
+            "end": 657.8,
+            "text": " Based on these pieces of information, we have to create our root node for our information."
+        },
+        {
+            "start": 657.8,
+            "end": 660.8,
+            "text": " So let's see how we will take an example of 5-valid node."
+        },
+        {
+            "start": 660.8,
+            "end": 664.8,
+            "text": " This is the 5 node."
+        },
+        {
+            "start": 664.8,
+            "end": 667.8,
+            "text": " Now we know what we should do with the left."
+        },
+        {
+            "start": 667.8,
+            "end": 670.8,
+            "text": " We should get the minimum value of the left and maximum value of the left."
+        },
+        {
+            "start": 670.8,
+            "end": 673.8,
+            "text": " Which is going to be 1,1."
+        },
+        {
+            "start": 674.8,
+            "end": 679.8,
+            "text": " And the maximum base size is now 1,1 is the next node that is the base of our valid node."
+        },
+        {
+            "start": 679.8,
+            "end": 682.8,
+            "text": " So the size of the right will be equal to 1."
+        },
+        {
+            "start": 682.8,
+            "end": 684.8,
+            "text": " There will be some piece of information."
+        },
+        {
+            "start": 684.8,
+            "end": 689.8,
+            "text": " The minimum value of 8 is the maximum value of 8 and the maximum base size of 1 is the equal."
+        },
+        {
+            "start": 689.8,
+            "end": 692.8,
+            "text": " Because your individual node is a valid base."
+        },
+        {
+            "start": 692.8,
+            "end": 696.8,
+            "text": " Now we will create a valid answer for 5."
+        },
+        {
+            "start": 696.8,
+            "end": 699.8,
+            "text": " We should know before creating a valid answer for 5."
+        },
+        {
+            "start": 699.8,
+            "end": 702.8,
+            "text": " If 5 is a valid base, the node or not."
+        },
+        {
+            "start": 702.8,
+            "end": 705.8,
+            "text": " If 5 is a valid base, the node or not."
+        },
+        {
+            "start": 705.8,
+            "end": 713.8,
+            "text": " If the root of the root is a data, if that data is greater than the minimum value of the left."
+        },
+        {
+            "start": 713.8,
+            "end": 719.8,
+            "text": " And the root of the data, let us write it on the second line."
+        },
+        {
+            "start": 719.8,
+            "end": 726.8,
+            "text": " And if the root of the root of the data is less than the maximum of the right."
+        },
+        {
+            "start": 726.8,
+            "end": 731.8,
+            "text": " So in this case, we know that this is the valid base case."
+        },
+        {
+            "start": 731.8,
+            "end": 734.8,
+            "text": " So in this case, we will also return our information."
+        },
+        {
+            "start": 734.8,
+            "end": 737.8,
+            "text": " We also have to return information."
+        },
+        {
+            "start": 737.8,
+            "end": 740.8,
+            "text": " Now we should have three parameters in our information."
+        },
+        {
+            "start": 740.8,
+            "end": 744.8,
+            "text": " First of all, we need to take our current minimum value."
+        },
+        {
+            "start": 744.8,
+            "end": 750.8,
+            "text": " We need to take our maximum value for a current node and we need to take our size."
+        },
+        {
+            "start": 750.8,
+            "end": 752.8,
+            "text": " We need to take our size for a current node."
+        },
+        {
+            "start": 752.8,
+            "end": 755.8,
+            "text": " We know that 5 is a valid base node."
+        },
+        {
+            "start": 755.8,
+            "end": 758.8,
+            "text": " After the root of this condition, we will know."
+        },
+        {
+            "start": 758.8,
+            "end": 761.8,
+            "text": " So what is the size of this full base?"
+        },
+        {
+            "start": 761.8,
+            "end": 764.8,
+            "text": " The size of the left plus the right plus one."
+        },
+        {
+            "start": 764.8,
+            "end": 772.8,
+            "text": " So simply our current size is going to be the size of the left plus the right plus one."
+        },
+        {
+            "start": 772.8,
+            "end": 775.8,
+            "text": " Let us put a line here."
+        },
+        {
+            "start": 775.8,
+            "end": 779.8,
+            "text": " Let us add a line here."
+        },
+        {
+            "start": 779.8,
+            "end": 782.8,
+            "text": " So the current size is already with us."
+        },
+        {
+            "start": 782.8,
+            "end": 786.8,
+            "text": " So in the information, we will send our current minimum."
+        },
+        {
+            "start": 786.8,
+            "end": 789.8,
+            "text": " We need to figure out the current maximum."
+        },
+        {
+            "start": 789.8,
+            "end": 793.8,
+            "text": " And we are going to pass current size."
+        },
+        {
+            "start": 793.8,
+            "end": 798.8,
+            "text": " Now to find out the current minimum, which is the minimum value in the current subtree."
+        },
+        {
+            "start": 798.8,
+            "end": 805.8,
+            "text": " What we will do is, we are going to return the minimum of root and the minimum of the left."
+        },
+        {
+            "start": 805.8,
+            "end": 808.8,
+            "text": " The minimum value of the left is the minimum value."
+        },
+        {
+            "start": 808.8,
+            "end": 815.8,
+            "text": " And the current root value is the minimum value of the current minimum of this entire subtree."
+        },
+        {
+            "start": 815.8,
+            "end": 823.8,
+            "text": " Similarly, the current maximum will be maximum of root and the maximum value of the right."
+        },
+        {
+            "start": 823.8,
+            "end": 828.8,
+            "text": " So we will calculate the current minimum, maximum, size and the current."
+        },
+        {
+            "start": 828.8,
+            "end": 830.8,
+            "text": " And we will return the returns."
+        },
+        {
+            "start": 830.8,
+            "end": 835.8,
+            "text": " So this is how we are going to complete our first condition, which is the condition of being a valid BST."
+        },
+        {
+            "start": 835.8,
+            "end": 837.8,
+            "text": " But this can be opposite."
+        },
+        {
+            "start": 837.8,
+            "end": 841.8,
+            "text": " So we can also come to a node that node is not forming a valid BST."
+        },
+        {
+            "start": 841.8,
+            "end": 846.8,
+            "text": " For example, for the top-need node 15, we have some information from the left."
+        },
+        {
+            "start": 846.8,
+            "end": 849.8,
+            "text": " That left information is 7 and 7."
+        },
+        {
+            "start": 849.8,
+            "end": 851.8,
+            "text": " That means, for 7, the minimum value is 7."
+        },
+        {
+            "start": 851.8,
+            "end": 854.8,
+            "text": " And the size of this BST is the value of this BST."
+        },
+        {
+            "start": 854.8,
+            "end": 856.8,
+            "text": " That is equal to 1."
+        },
+        {
+            "start": 856.8,
+            "end": 858.8,
+            "text": " Now, we will check this information."
+        },
+        {
+            "start": 858.8,
+            "end": 864.8,
+            "text": " Is 15 greater than is 15 less than the right maximum?"
+        },
+        {
+            "start": 864.8,
+            "end": 867.8,
+            "text": " No, it is not less than the right maximum."
+        },
+        {
+            "start": 867.8,
+            "end": 869.8,
+            "text": " Which means, it is not a valid BST."
+        },
+        {
+            "start": 869.8,
+            "end": 872.8,
+            "text": " For 15, we will send 3 pieces of information to the top."
+        },
+        {
+            "start": 872.8,
+            "end": 874.8,
+            "text": " Let us minimize it once."
+        },
+        {
+            "start": 874.8,
+            "end": 879.8,
+            "text": " If we resize this a bit, this is basically our L's case."
+        },
+        {
+            "start": 879.8,
+            "end": 882.8,
+            "text": " This is the F case and this is the L's case."
+        },
+        {
+            "start": 882.8,
+            "end": 886.8,
+            "text": " Which means, we have to return these 3 pieces of information."
+        },
+        {
+            "start": 886.8,
+            "end": 888.8,
+            "text": " Minimum maximum and size."
+        },
+        {
+            "start": 888.8,
+            "end": 891.8,
+            "text": " Now, here we know what is the top level?"
+        },
+        {
+            "start": 891.8,
+            "end": 894.8,
+            "text": " Maximum BST size of the subtree."
+        },
+        {
+            "start": 894.8,
+            "end": 898.8,
+            "text": " That means, the maximum size of this subtree exists in the entire subtree."
+        },
+        {
+            "start": 898.8,
+            "end": 902.8,
+            "text": " We have found out at the level of 15 that this is not a valid BST."
+        },
+        {
+            "start": 902.8,
+            "end": 906.8,
+            "text": " That means, the value of BST can be used in the left subtree or in the right subtree."
+        },
+        {
+            "start": 906.8,
+            "end": 910.8,
+            "text": " Here, the value of BST in the right subtree exists, which is equal to 1."
+        },
+        {
+            "start": 910.8,
+            "end": 913.8,
+            "text": " But, it can be used in the left subtree or in the left subtree."
+        },
+        {
+            "start": 913.8,
+            "end": 916.8,
+            "text": " That means, it can be used here in the 13th or 12th."
+        },
+        {
+            "start": 916.8,
+            "end": 919.8,
+            "text": " Here in the 14th, it can be used in the left subtree."
+        },
+        {
+            "start": 919.8,
+            "end": 922.8,
+            "text": " We have the value of BST size 3 and the value of BST size 1."
+        },
+        {
+            "start": 922.8,
+            "end": 926.8,
+            "text": " So, the value of BST size, whenever we get an invalid BST,"
+        },
+        {
+            "start": 926.8,
+            "end": 930.8,
+            "text": " is the maximum of the left subtree and the value of the right subtree."
+        },
+        {
+            "start": 930.8,
+            "end": 932.8,
+            "text": " Because, at the current level, we cannot make a maximum."
+        },
+        {
+            "start": 932.8,
+            "end": 936.8,
+            "text": " So, the maximum answer from the left subtree is going to be R answer."
+        },
+        {
+            "start": 936.8,
+            "end": 946.8,
+            "text": " So, in the answer's size, we basically return the maximum of the left subtree and the value of the right subtree."
+        },
+        {
+            "start": 946.8,
+            "end": 949.8,
+            "text": " So, this is the size value that we return."
+        },
+        {
+            "start": 949.8,
+            "end": 952.8,
+            "text": " Now, what we will return in the maximum and minimum?"
+        },
+        {
+            "start": 952.8,
+            "end": 957.8,
+            "text": " We will go to the minimum of 15 in the minimum maximum and return the value of the right subtree."
+        },
+        {
+            "start": 957.8,
+            "end": 960.8,
+            "text": " Which is the upper and the upper node, which is also a valid BST name."
+        },
+        {
+            "start": 960.8,
+            "end": 963.8,
+            "text": " Because, we already know that if BST is not followed here,"
+        },
+        {
+            "start": 963.8,
+            "end": 966.8,
+            "text": " then the upper and the upper level should not be followed."
+        },
+        {
+            "start": 966.8,
+            "end": 969.8,
+            "text": " So, what we will do in the upper and the upper level,"
+        },
+        {
+            "start": 969.8,
+            "end": 975.8,
+            "text": " is to compare the value of BST, which is the same as the minimum."
+        },
+        {
+            "start": 975.8,
+            "end": 980.8,
+            "text": " Basically, we can pass the value in minimum as Intmin."
+        },
+        {
+            "start": 981.8,
+            "end": 983.8,
+            "text": " Intmin is the one that will give us the symbol minus infinity."
+        },
+        {
+            "start": 983.8,
+            "end": 988.8,
+            "text": " We will give the upper and the upper level minus infinity because the value of the minus infinity cannot increase."
+        },
+        {
+            "start": 988.8,
+            "end": 993.8,
+            "text": " So, if we look at this condition, this condition should slightly be different."
+        },
+        {
+            "start": 993.8,
+            "end": 1003.8,
+            "text": " The condition of the valid BST is basically that if our root data is raised from the maximum of the left to the maximum,"
+        },
+        {
+            "start": 1003.8,
+            "end": 1010.8,
+            "text": " and our root data is raised from the right to the minimum,"
+        },
+        {
+            "start": 1010.8,
+            "end": 1013.8,
+            "text": " then in that case, it is going to be a valid BST."
+        },
+        {
+            "start": 1013.8,
+            "end": 1016.8,
+            "text": " So, here, if the minimum is minus infinity,"
+        },
+        {
+            "start": 1016.8,
+            "end": 1018.8,
+            "text": " then no value is minus infinity."
+        },
+        {
+            "start": 1018.8,
+            "end": 1021.8,
+            "text": " So, the condition of the same thing will be invalid."
+        },
+        {
+            "start": 1021.8,
+            "end": 1027.8,
+            "text": " Similarly, we will return the maximum into the max, which means plus infinity."
+        },
+        {
+            "start": 1028.8,
+            "end": 1034.8,
+            "text": " So, here, if any value is compared, that is going to give an invalid value."
+        },
+        {
+            "start": 1034.8,
+            "end": 1037.8,
+            "text": " Like, here, the maximum value of the right max is the maximum,"
+        },
+        {
+            "start": 1037.8,
+            "end": 1040.8,
+            "text": " so no value can increase by plus infinity."
+        },
+        {
+            "start": 1040.8,
+            "end": 1042.8,
+            "text": " So, in that case, we cannot get a valid BST."
+        },
+        {
+            "start": 1042.8,
+            "end": 1047.8,
+            "text": " So, these are the values that we are going to return if we ever get an invalid BST node."
+        },
+        {
+            "start": 1047.8,
+            "end": 1050.8,
+            "text": " So, these two pieces of information, we will be recursively returning,"
+        },
+        {
+            "start": 1050.8,
+            "end": 1053.8,
+            "text": " then we will figure out where we have a valid BST,"
+        },
+        {
+            "start": 1053.8,
+            "end": 1054.8,
+            "text": " and how we don't do it."
+        },
+        {
+            "start": 1054.8,
+            "end": 1057.8,
+            "text": " Along with that, we also need to figure out a base case."
+        },
+        {
+            "start": 1057.8,
+            "end": 1059.8,
+            "text": " Base case will basically be for some null node,"
+        },
+        {
+            "start": 1059.8,
+            "end": 1062.8,
+            "text": " there is a null in the left and there is a null in the right."
+        },
+        {
+            "start": 1062.8,
+            "end": 1066.8,
+            "text": " The null node is a valid BST, but its size is zero."
+        },
+        {
+            "start": 1066.8,
+            "end": 1069.8,
+            "text": " Now, the null node is going to return the level above,"
+        },
+        {
+            "start": 1069.8,
+            "end": 1072.8,
+            "text": " that we will always get a valid BST at the top level."
+        },
+        {
+            "start": 1072.8,
+            "end": 1075.8,
+            "text": " Because the single node is always a valid BST."
+        },
+        {
+            "start": 1075.8,
+            "end": 1078.8,
+            "text": " So, for null node, we can pass the minimum plus infinity,"
+        },
+        {
+            "start": 1078.8,
+            "end": 1081.8,
+            "text": " and we can pass the maximum minus infinity."
+        },
+        {
+            "start": 1081.8,
+            "end": 1084.8,
+            "text": " This is the minimum value, and this is the maximum value."
+        },
+        {
+            "start": 1084.8,
+            "end": 1087.8,
+            "text": " So, 7B, in the right sub tree information,"
+        },
+        {
+            "start": 1087.8,
+            "end": 1090.8,
+            "text": " the minimum that will always be smaller,"
+        },
+        {
+            "start": 1090.8,
+            "end": 1093.8,
+            "text": " so it will become a valid BST."
+        },
+        {
+            "start": 1093.8,
+            "end": 1096.8,
+            "text": " So, here we will have a base case, this is the function,"
+        },
+        {
+            "start": 1096.8,
+            "end": 1101.8,
+            "text": " and the base case will basically be,"
+        },
+        {
+            "start": 1101.8,
+            "end": 1107.8,
+            "text": " where we will return the information with plus infinity, minus infinity,"
+        },
+        {
+            "start": 1107.8,
+            "end": 1110.8,
+            "text": " that is, integer max and integer min,"
+        },
+        {
+            "start": 1110.8,
+            "end": 1112.8,
+            "text": " and here we will return the size as zero."
+        },
+        {
+            "start": 1112.8,
+            "end": 1115.8,
+            "text": " And this is how we are going to solve our problem."
+        },
+        {
+            "start": 1115.8,
+            "end": 1119.8,
+            "text": " If we look at it as dry run, so the dry run is going to be very easy."
+        },
+        {
+            "start": 1119.8,
+            "end": 1122.8,
+            "text": " Basically, we know that for each node,"
+        },
+        {
+            "start": 1122.8,
+            "end": 1124.8,
+            "text": " the null value, for null values,"
+        },
+        {
+            "start": 1124.8,
+            "end": 1128.8,
+            "text": " our fixed object will be returned, fixed information."
+        },
+        {
+            "start": 1128.8,
+            "end": 1132.8,
+            "text": " Every null value has to be returned to its minimum, maximum and size."
+        },
+        {
+            "start": 1132.8,
+            "end": 1134.8,
+            "text": " So, the minimum value in every null value is,"
+        },
+        {
+            "start": 1134.8,
+            "end": 1139.8,
+            "text": " plus infinity, maximum and size, is going to be zero."
+        },
+        {
+            "start": 1139.8,
+            "end": 1143.8,
+            "text": " When we compare the maximum left, it will be greater."
+        },
+        {
+            "start": 1143.8,
+            "end": 1146.8,
+            "text": " When we compare the minimum right, it will be lesser."
+        },
+        {
+            "start": 1146.8,
+            "end": 1149.8,
+            "text": " So, 1B will also be our valid BST."
+        },
+        {
+            "start": 1149.8,
+            "end": 1151.8,
+            "text": " So, here we will have a triple one return,"
+        },
+        {
+            "start": 1151.8,
+            "end": 1153.8,
+            "text": " here we will have 8, 8, 1 return."
+        },
+        {
+            "start": 1153.8,
+            "end": 1155.8,
+            "text": " Similarly, 7 will be the upper one,"
+        },
+        {
+            "start": 1155.8,
+            "end": 1157.8,
+            "text": " at the level 7, 7 and 1 return."
+        },
+        {
+            "start": 1157.8,
+            "end": 1160.8,
+            "text": " Now, we already know that we have to figure out 5."
+        },
+        {
+            "start": 1160.8,
+            "end": 1165.8,
+            "text": " Left and root will be 1, right and maximum and root will be 8,"
+        },
+        {
+            "start": 1165.8,
+            "end": 1167.8,
+            "text": " and size will be 3."
+        },
+        {
+            "start": 1167.8,
+            "end": 1169.8,
+            "text": " So, the upper one will return this information."
+        },
+        {
+            "start": 1169.8,
+            "end": 1172.8,
+            "text": " Here, 15 invalid BST will be."
+        },
+        {
+            "start": 1172.8,
+            "end": 1176.8,
+            "text": " So, 15 will return this information to the upper one."
+        },
+        {
+            "start": 1176.8,
+            "end": 1179.8,
+            "text": " Which is minus infinity plus infinity,"
+        },
+        {
+            "start": 1179.8,
+            "end": 1182.8,
+            "text": " and size will be the maximum of left and right sub tree."
+        },
+        {
+            "start": 1182.8,
+            "end": 1185.8,
+            "text": " So, here, it is zero, and left is zero, and right is zero."
+        },
+        {
+            "start": 1185.8,
+            "end": 1187.8,
+            "text": " So, here, it will return."
+        },
+        {
+            "start": 1187.8,
+            "end": 1189.8,
+            "text": " So, with 2 pieces of information, I have 10."
+        },
+        {
+            "start": 1189.8,
+            "end": 1191.8,
+            "text": " So, 10 will also be a valid BST."
+        },
+        {
+            "start": 1191.8,
+            "end": 1193.8,
+            "text": " So, 10 will return the upper one to the upper one."
+        },
+        {
+            "start": 1193.8,
+            "end": 1195.8,
+            "text": " Minus infinity plus infinity."
+        },
+        {
+            "start": 1195.8,
+            "end": 1198.8,
+            "text": " And 3, so, we will have the final answer."
+        },
+        {
+            "start": 1198.8,
+            "end": 1199.8,
+            "text": " That will be equal to 3."
+        },
+        {
+            "start": 1199.8,
+            "end": 1205.8,
+            "text": " So, the final answer is the maximum size parameter of the information."
+        },
+        {
+            "start": 1205.8,
+            "end": 1208.8,
+            "text": " Which is the final answer to the main function."
+        },
+        {
+            "start": 1208.8,
+            "end": 1210.8,
+            "text": " So, this is how we solve our problem."
+        },
+        {
+            "start": 1210.8,
+            "end": 1214.8,
+            "text": " And next, we are going to convert our pseudo code into actual C-pluses code."
+        },
+        {
+            "start": 1214.8,
+            "end": 1217.8,
+            "text": " C-pluses code is already a tree, which we have created."
+        },
+        {
+            "start": 1217.8,
+            "end": 1220.8,
+            "text": " And this is the function that we have to complete."
+        },
+        {
+            "start": 1220.8,
+            "end": 1222.8,
+            "text": " Now, what we will do before completing this function?"
+        },
+        {
+            "start": 1222.8,
+            "end": 1225.8,
+            "text": " We will create a class, and we will call it information."
+        },
+        {
+            "start": 1225.8,
+            "end": 1229.8,
+            "text": " Information class, we have some parameters."
+        },
+        {
+            "start": 1229.8,
+            "end": 1234.8,
+            "text": " It will be 1 minimum, 1 maximum, and 1 will be our size."
+        },
+        {
+            "start": 1234.8,
+            "end": 1238.8,
+            "text": " There will be some constructor."
+        },
+        {
+            "start": 1238.8,
+            "end": 1242.8,
+            "text": " We have minimum value, we have maximum value, and we have the size."
+        },
+        {
+            "start": 1243.8,
+            "end": 1247.8,
+            "text": " So, minimum is going to be equal to this."
+        },
+        {
+            "start": 1247.8,
+            "end": 1254.8,
+            "text": " Maximum is going to be equal to this, and size is going to be equal to this value."
+        },
+        {
+            "start": 1254.8,
+            "end": 1256.8,
+            "text": " This is the pieces of information, which we will pass."
+        },
+        {
+            "start": 1256.8,
+            "end": 1260.8,
+            "text": " Now, this function is the return type, is integer."
+        },
+        {
+            "start": 1260.8,
+            "end": 1264.8,
+            "text": " So, as such, we have integer value directly, and we have information."
+        },
+        {
+            "start": 1264.8,
+            "end": 1267.8,
+            "text": " So, what we will do is, we will create a second utility function."
+        },
+        {
+            "start": 1267.8,
+            "end": 1269.8,
+            "text": " We can also call this the helper function."
+        },
+        {
+            "start": 1269.8,
+            "end": 1274.8,
+            "text": " We will pass the root inside, and this function will return all the information."
+        },
+        {
+            "start": 1274.8,
+            "end": 1281.8,
+            "text": " Now, whatever information we have, from the helper function, when we pass the root,"
+        },
+        {
+            "start": 1281.8,
+            "end": 1290.8,
+            "text": " we will return the size of the information, as our final maximum BST size."
+        },
+        {
+            "start": 1290.8,
+            "end": 1293.8,
+            "text": " We will click on the core logic inside the helper function."
+        },
+        {
+            "start": 1293.8,
+            "end": 1296.8,
+            "text": " If we have the root value, we will have our base."
+        },
+        {
+            "start": 1297.8,
+            "end": 1299.8,
+            "text": " In that case, we are going to return information."
+        },
+        {
+            "start": 1299.8,
+            "end": 1307.8,
+            "text": " For minimum, we will pass the int max, for maximum, int min and size."
+        },
+        {
+            "start": 1307.8,
+            "end": 1315.8,
+            "text": " Similarly, we will call the helper for the root for the left sub tree."
+        },
+        {
+            "start": 1315.8,
+            "end": 1322.8,
+            "text": " And for the right sub tree, we will call the helper root for root."
+        },
+        {
+            "start": 1323.8,
+            "end": 1327.8,
+            "text": " After that, we will check the current root data."
+        },
+        {
+            "start": 1327.8,
+            "end": 1332.8,
+            "text": " Is that greater than our left sub maximum?"
+        },
+        {
+            "start": 1332.8,
+            "end": 1336.8,
+            "text": " The maximum value of the left sub is also greater than our root data."
+        },
+        {
+            "start": 1336.8,
+            "end": 1341.8,
+            "text": " And the minimum value of the right sub is also greater than our root data."
+        },
+        {
+            "start": 1341.8,
+            "end": 1345.8,
+            "text": " In that case, we will return, that this is a valid BST."
+        },
+        {
+            "start": 1345.8,
+            "end": 1348.8,
+            "text": " This should be the right sub minimum."
+        },
+        {
+            "start": 1349.8,
+            "end": 1359.8,
+            "text": " First of all, we need to calculate the current minimum, current maximum and current size."
+        },
+        {
+            "start": 1362.8,
+            "end": 1370.8,
+            "text": " So, the information will be current minimum, current maximum and current size."
+        },
+        {
+            "start": 1371.8,
+            "end": 1386.8,
+            "text": " Current minimum will be minimum of root data and minimum, maximum will be maximum of root data and right maximum."
+        },
+        {
+            "start": 1386.8,
+            "end": 1393.8,
+            "text": " Current size will be left size plus right size plus one."
+        },
+        {
+            "start": 1393.8,
+            "end": 1399.8,
+            "text": " We will return the three values, which we will return in the case of the same else."
+        },
+        {
+            "start": 1399.8,
+            "end": 1409.8,
+            "text": " In which we will pass the minimum, int min, maximum will pass the maximum, int max and size."
+        },
+        {
+            "start": 1409.8,
+            "end": 1417.8,
+            "text": " For that, we will pass the maximum of left size and right size."
+        },
+        {
+            "start": 1417.8,
+            "end": 1422.8,
+            "text": " So, this is the entire core logic, which we will solve on our basis."
+        },
+        {
+            "start": 1422.8,
+            "end": 1426.8,
+            "text": " Now, let us save it. This is the current tree, which we have driven."
+        },
+        {
+            "start": 1427.8,
+            "end": 1435.8,
+            "text": " For that tree, if we see out, largest BST in BT and if we pass the root, we should answer this tree's equal."
+        },
+        {
+            "start": 1435.8,
+            "end": 1438.8,
+            "text": " Which we have driven, let us save and run our code."
+        },
+        {
+            "start": 1438.8,
+            "end": 1440.8,
+            "text": " So, the answer is equal to 3."
+        },
+        {
+            "start": 1440.8,
+            "end": 1444.8,
+            "text": " In this way, we can find out the largest BST in our binary tree."
+        },
+        {
+            "start": 1444.8,
+            "end": 1449.8,
+            "text": " Here, if I change this 7 to, let us suppose 50."
+        },
+        {
+            "start": 1449.8,
+            "end": 1455.8,
+            "text": " In that case, our largest size will be the entire BST value and the largest size will be 6."
+        },
+        {
+            "start": 1455.8,
+            "end": 1459.8,
+            "text": " Let us test this. In this case, the answer is going to be 6."
+        },
+        {
+            "start": 1459.8,
+            "end": 1465.8,
+            "text": " If we talk about the time complexity of this code, we are doing one-one node once."
+        },
+        {
+            "start": 1465.8,
+            "end": 1467.8,
+            "text": " This is basically post-audit reversal."
+        },
+        {
+            "start": 1467.8,
+            "end": 1473.8,
+            "text": " In which we are doing the left sub-tree, then right sub-tree, then the root, then the information is returning."
+        },
+        {
+            "start": 1473.8,
+            "end": 1477.8,
+            "text": " Here, we have to find out the time of the tree's node."
+        },
+        {
+            "start": 1477.8,
+            "end": 1481.8,
+            "text": " And that is why the time complexity of this code is linear, which is big of n."
+        },
+        {
+            "start": 1481.8,
+            "end": 1483.8,
+            "text": " So, this is how we solve the problem."
+        },
+        {
+            "start": 1483.8,
+            "end": 1487.8,
+            "text": " And if you have successfully completed today's lecture, then you can mark it in the comments."
+        },
+        {
+            "start": 1487.8,
+            "end": 1490.8,
+            "text": " In this case, you can also share your progress with me on Twitter, just coming up,"
+        },
+        {
+            "start": 1490.8,
+            "end": 1492.8,
+            "text": " you can get a description box."
+        },
+        {
+            "start": 1492.8,
+            "end": 1495.8,
+            "text": " Today, we will see you in the next lecture, till then keep learning and keep exploring."
+        }
+    ]
+}

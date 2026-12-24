@@ -1,0 +1,4393 @@
+{
+    "video_id": "cn7pov3BEmg",
+    "title": "Articulation Point in Graph using Tarjan's Algorithm | Critical Points",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSS series and today we are going to learn about an important concept in graph which is called articulation point in a graph using Tarjan Zilkornam Now if we want to ask any other question about DSS, then we will get the available in this playlist Also there is a link for a company-wise DSS sheet in the description box So let's talk about what exactly is an articulation point in a graph In some graph, we call it the articulation point, we call it the node, we call it the subvertex which if we remove it, then our graph will disconnect or its number of connected components will increase For example, now we have a graph which is a completely connected graph which is the same as the one connected component Now suppose we will remove our vertex 0 The vertex 0 means that we will remove the edges of the related edges So our graph will also have a connected graph It will have the same number of connected components Similarly if we remove 2, then our graph will be completely connected But if we remove 1 from this graph then our graph will divide 2 different parts Because these two disconnected parts were the single vertex that we removed Similarly, the vertices we call it critical vertex or an articulation point So our articulation point is the node, the vertex will be removed from the graph or the number of connected components will increase Now to find the articulation point we use a special algorithm which is called Targins algorithm Targins algorithm also covered the last lecture where we used the graph to find the bridge The bridge is basically a edge of the graph which will be removed from the graph disconnect Similarly, the articulation point is a vertex which will be removed from the graph disconnect So Targins algorithm helps us find the edges and the points that we can disconnect In fact, Targins algorithm also find the connected components So Targins algorithm is an important algorithm when we want to solve hard level questions So Targins algorithm has already discussed the core logic in the previous lecture And in fact, I would strongly advise you if you have not seen the last lecture which I discussed in the bridge using Targins So we need to look at it to understand the core concept of Targins algorithm First of all, let's talk about how Targins algorithm works Basically, we have two important concepts which we use First important concept is the discovery time concept For each vertex we store a area in it Discovery time means whenever we perform DFS in Targins algorithm we perform DFS So when we come to DFS traversal when we come to the vertex at first time we can track the time value and when we reach the vertex at first time we will store the discovery time For example, for this particular graph if I start with time equals zero So here if we start with zero whenever we come to the node at first time we will increase the time by one and we will have time to come here Then if we go to 2 we will visit it we will increase the time and we will have time to come here Similarly, if we go to 2 we will have time to come here 2 of the neighbors are already visited So we will go back to track and when we come to track then our discovery time will be equal to 4 So this way the discovery time is updated and as soon as we reach the first time we will figure out the new value of discovery time and store it So this is the concept of discovery time which we store in DFS Second thing we use in Targins algorithm is called the low value For each vertex we compute the low value What is the low value Low value is the lowest discovery time for all reachable nodes So one node can be traveled to other nodes which can reach the nodes directly The lowest discovery time we will include the low value In fact we will also include the node itself which we are talking about As we talk about one one and in its neighbors including one which will be the lowest discovery time it will become the low value Similarly we figure out the lowest discovery time for all the nodes So we have three concepts Our time value Our discovery time value and our lowest discovery time value which we use in Targins algorithm Now what is the basic logic of Targins algorithm Targins algorithm in the discovery time and how to update the low time Targins algorithm we start with the time value Now we will discuss what is the point of articulation in Targins but the basic logic of Targins we will discuss first We will take a time value we will initialize it We can initialize the discovery time empty we can do it by 0 we can do it by minus 1 and similarly low value matrix or low vector Vector of Indieger value or array we will initialize it by 0 We write the DFS code and Targins will go to them and we get the U value and we get the U value for each U for each U for each node we will track the parent value which we start with DFS So for this, the parent value will be minus 1 for the first node but if we go to 0 to 1 then 1's parent will be 0 1 to 2 then 2's parent will be 1 So from the node we get the DFS that will be the immediate parent node So we track the U value we track the parent value We can have a visited Boolean to target the visited nodes So for this 3 important parameters first of all, we visit the nodes and let's mark the visited nodes So let's mark the 2 nodes and we visit the node first to get the discovery time and we will update the node which means that the discovery time of U will become equal to low of U Initially, both the values will be the same because we also come to the node itself When we come to the node at the beginning So we know the discovery time of the node but we don't know all the other reachable nodes because we didn't start any call of the DFS so when we initialize the node then we initialize the node's discovery time with low value This will become plus-time or time-plus-plus no value can be kept, it doesn't matter And for DFS, we apply all the neighbors' loops For all the neighbors, V in neighbors So whatever we have, we have graph representation and we will find out the V in the node basically, we are talking about the U in the undirected graph and we are talking about V in U So we will take out the neighbors' V and for V, for our neighbors we have three cases In Tajans, there are three cases in the node First of all, V is unvisited In Tajans, if V is unvisited which means not of visited of V So in this case, we will visit the node After that, after visiting V After visiting V After visiting V all the nodes of the subgraph can be found in the node which we have traversed and after that, V will be the lowest You will compare that lowest with your lowest and update your lowest Because for U, we have reachable node You can reach V as well and we also have to go to V which can be traversed and reach U by reaching U That is why We will check if not visited of V If the neighbor is not visited So first of all, we will visit V in DFS and we will be the parent And then we will update the low of V with the minimum value of the low of U and the low of V So we can reach the lowest point We will reach the lowest point and we will reach U by reaching U We will reach the lowest point and we will update that low with U So these are the two things that we do in Tajans algorithm Unvisited The second case is that the node is already visited As we go here, we start with 0 So 0 We will visit 1 and we will visit 1 already If 1 is seen from our neighbors then 1 will be seen again 0 already visited and 0 is the parent So if the node is visited then we have 2 cases or the parent is of U V is equal to parent of U So we have 2 cases We have 2 cases Either the node is unvisited or the one who is visited or the one who is visited or the one who is already visited or the one who is not or the one who is not Let's suppose We start with 0 Now we look at the neighbors So 0 is 1, 1 which is unvisited The one who is unvisited we simply do DFS and update the low value of the node So 1 is also visited If we see 1, then 1 is the first neighbor which is already visited and it is also the parent of 1 So in this case, we have to do something in the target zone and we simply ignore the node Then we will go to the second neighbor and we will go to 2 Now if we see 2, then 1 is a neighbor which is already visited but it is also the parent So we have to ignore the node here If we see 0, then 0 is the second neighbor which is also visited but it is not the parent 2 is 1, not 0 So in this case, what we are doing? In this case, we will go to the second neighbor but we will update the low value of 2 because 2 from 0, the direct connection of 0 Yes, we can't go to the next subgraph because DFS has already been visited but from 2 to from 0, we will compare the discovery time from 0 to In this particular case, we have to ignore the node but if the node is already visited and it is not the parent of V that is, for this particular if condition which will be the case of L if the case is visited if V is already true and V is not the parent of U So in this case, we compare with the minimum of low of U and DFS is the same with minimum of low of U and discovery time of V So this is the L-SIF condition and this is our for loop So this is the basic core logic which is our target of L-SIF Let us minimize this a bit and on this core logic we will set the point of articulation point to set the condition In this core logic, we will notice that when we visit the node we will go to the unvisited neighbor Then we will compare with our people but when we visit the node, which is not the parent we compare with our discovery time Let us suppose we are going to V We have not visited V We have already visited We have now visited So when we go to V we will explore all the V's subgraphs So when all the values and V's are the lowest then the low will be reachable That is why we are using that low value But if we have already visited then we will not visit V in DFS and that is why we are not going to compare it with the low value Because the subgraphs of the low value can be evaluated directly so that we can only go to V and we will not traverse the subgraphs in DFS That is why we are using this for already visited neighbor and low value for the unvisited neighbor because it will be visited Also this extra condition is visited in V Why? If we are only going to visit the L-sift then we will not visit in the case of the parent we simply ignore logic for the target Now we have seen through this algorithm how we can update the discovery time and how we can update the low value and here Now let's figure out how to find the location of the article using these conditions Now we have two cases to find the location of the article Our case 1 is basically the node we are checking for articulation point that node is the root node in DFS In DFS it is the first node that we are visiting in DFS which means the node is equal to minus 1 We visit the first node where we start the DFS and we will always take the parent and for other nodes we will go to 0-1 so we will only take the root node for the parent which is the root node The second case is for the node where node is not equal to root node So let's talk about the first case For the first case we will analyze these four graphs In the fourth graph we will see if the root node is an articulation point or not If the graph is connected then we will not be connected It will get divided into these two sub graphs and these two connected components So this means 0 is an articulation point Yes If we talk about this graph then 0 is connected Then 0 is not an articulation point If we remove this graph then we will see the entire graph is connected This is also an odd articulation point If we remove this graph then the entire graph is connected This is also not an articulation point So now we will see the examples we have seen Let's talk about the simplest example 0 is the same child The child means when we use the child word in this particular case we are talking about unvisited neighbors who are unvisited neighbors who are children and children For 0 is the only unvisited neighbor If there is only one unvisited children who are children who are children who are only single in this case we can never be unvisited If we start the DFS then the rest of the graph is already connected Basically this is a leaf node So we are interacting In any graph if we start from here and we have a common point of connection which is the only way if we remove this root node then the entire graph will always be connected That is why single child's root node is not an articulation point Now we know that children's value is that if we remove this node then the children are connected Here is an indirect connection Here the children are connected in both the direct and here the children are connected in both the direct Here a direct connection is connected here So where children are connected there is an articulation point Because when the parent remove this node will remain connected with the same number of the components But in this case the graph gets disconnected because the number of children is greater than 1 and with this our children are also disconnected So in a way we can say that children who are counting should be connected they should be disconnected and they should be connected So in case one there is a root node inside our DFS and the graph's articulation point is the right conditions For any root node the parent value is equal to 1 That becomes an articulation point only and only if the number of disconnected disconnected children becomes greater than 1 So this condition is the articulation point of root node Now let's talk about non root node becoming articulation point So we minimize this non root node when we meet this condition Basically if our low of any neighbor value becomes greater than or equal the condition of becoming an articulation point for a non root node the parent value is not equal to minus 1 So this is the condition Now what does this condition mean Let's suppose we have a U point and a V point V is the next sub graph and the next different connections is the form U is the next sub graph which has a different connection and a U and V is the particular edge for U We analyze the neighbor V So what is the lowest point The lowest point is the lowest discovery time which means we reach the lowest node so V or the most reachable nodes which is the lowest discovery time which node is the most reachable node which is greater than or equal then the discovery time of U means that if we reach U then we reach V and there is no other way to reach V Only through U we can reach V So the discovery time will be less compared to V and V where we can reach the lowest discovery time and V where we can reach the lowest discovery time and V and V and V and V and V and V and V and V and V and V and V and WE and WE and WE and WE and V and we reach V and us so zero and we reach V and V and we reach we reach V and V and we reach V and V کی lowest value just the V points reachable node just the V points that will be the discovery of you. But in that case if we remove U, then this graph will disconnect. So greater than condition we get because in that case we talk about single path. And equal to condition also because in that condition U is an alternate path exists. But we do not talk about that particular thing but we will not talk about U. Because that path will basically lead to this condition. But that is not the condition for articulation point. This is our articulation point condition and in this way we use the discovery time and lowest reachable time to find out the articulation point. So in the articulation point we will check this particular condition and the articulation point can exist there. Where we have V, this is an unvisited neighbor. This is an unvisited neighbor's case where we can exist in the non-root node. Why is that? That is because if we are already going to U, then we can say that we have seen V and we have already visited V. That means there is an alternate path that already has visited V. In this case we cannot reach U because if we remove U, then there is an alternate path that connects to other graphs. That is why articulation point for this U and this V can only exist if we are a unvisited neighbor. So these are two conditions for having an articulation point in the graph. Now how we will write the pseudo code in these two conditions? First of all, we have to track the number of children for each node. Because we do not know whether the node is root node or not. So we will track the number of disconnected children for each node. So let us have a children count which we can initialize with zero. And what does the number of children mean? Children means unvisited neighbors. So whenever any neighbor will be unvisited, that is in this particular if condition. Here we will plus our children count. So here we will plus our children count. And as soon as we track all the numbers of all the numbers of the node, we will track them. Last but not least, we can check if there is any node for U or if that is a root node. So that means if a parent of U was a minus, which means there was a root node. And for that, the value of children becomes greater than 1. That means greater than 1 children exist. So in that case, we will say that this is the condition of an articulation point. In that case, the U-valor node or U-valor vertex is going to become an articulation point. So this is our first case. Now come second case. Second case means that every non-root node, when unvisited neighbor satisfies this condition, that is the condition of the articulation point. So in the case of unvisited neighbor, we will check our second condition. Let us resize this. We can check for the articulation condition here. If our root node is unvisited, which means that parent of U is not equal to minus 1. And the second condition is that the low of V becomes greater than or equal to our discovery time of U. That means this is also the condition of articulation point, where U-valu will be an articulation point. That means, these are critical points, where U is removed, then our graph will be disconnected. And this is the entire logic for finding articulation points in a graph using Tajans algorithm. So, Tajans algorithm has nothing but discovery time and lowest discovery time logic. How Tajans update lowest discovery time? We have already seen that. We have to add two cases of articulation points in it. And we will add them logically. So this is the change that we get in normal Tajans algorithm code. Now let us convert this entire pseudo code into the S.H.I.P.L.A.S.S.C.D. of articulation point. So, for the code of articulation point, we will take an example problem. This problem is, which we will solve, and this problem will have a direct application of articulation point or a direct application of Tajans algorithm. Basically, the question is, in this way, generally, we have OAs. The question is, we have a telephone company, which has a telephone cable network. So, what are they doing? They are connecting different places via cable networks. So, one by one, they are integers, which are denoted by the number of places. There are two places of the same number. That means, if the value of n is 5, then this place will be 1, 2, 3, 4. So, these are five places, which will connect to different cables. Now, the question says, the lines are directly, which means, they can be transferred directly to the data. And we always connect together two places. And in each place, the lines end in our telephone exchange. This basically describes the condition of an undirected graph, which we apply to the articulation point. There is one telephone exchange in each place. From each place, it is possible to reach through lines every other place. However, it may not be a direct connection. It can go through several exchanges. Which means, within any graph, there are two vertices between them, which are direct connection and direct edge. Indirect edges can also be used. Basically, indirect connections. From time to time, power supply fails at a place, and then the exchange does not operate. Basically, there are some critical points, articulation points, which are failed. After which, the network breaks. Graph disconnects. So, the problem is, officials from TLC realize that in such a case, it can happen that besides the fact that the place with the failure is unreachable. This can also cause that some other places cannot connect to each other. In such a case, we will say the place where the failure occurred is critical. Now, the officials are trying to write a program for finding the number of all such critical points. Basically, the articulation point condition is the whole question, which is described in the whole problem. And in question, we have to find out the number of articulation points. And in articulation points, in question, we have critical points. Which is also another name for articulation point. So, how we will find out the critical points, particularly in the graph. If you want to read this problem in detail, then you can also pause. What we will do is, in this problem, the second graph example is given to us. For example, we will find out the number of articulation points for this graph. So, if we draw this graph, then in the graph, there is an end value given here. 6, you have described what is n, how it connects to. So, n value is given in this particular graph. Which means, we have zero vertex, one node, two, three, four and five. So, in this way, we have five different nodes. Now, the question in the question is created in this way, that our six vertices, they are actually marked from 1 to 6, not from 0 to 6. So, if we represent this graph in this way, then this will be vertex 1, 2, 3, 4, 5 and 6. So, in the input, we have given that 2 connection is 1 and 3. 2 connection is 1 and 3, 2 is 2 connection is 1 and 3. Which means, these two nodes are connected in the graph. Similarly, 5 connection is 4, 6 and 2. So, this is 5, this connection is 4, 6 and 2. Which means, this vertex is connected like this. So, the question is, we are not using one two three, we are starting our graph with zero. Once we start, then we will not be able to do much. But, we already know how to track our nodes from zero. So, we will take the representation and basically, we have given the example in this graph. This is the graph in which the n is equal to 6 vertices. Now, we have to return the total number of critical points or the total number of articulation points. If we remove this, this is not an articulation point, not an articulation point, not an articulation point, not an articulation point. One, our articulation point is because we removed it, then the graph will disconnect. Similarly, if we remove the four articulation points, then the graph will disconnect. So, our answer will be that it is going to be equal to 2. The same thing is given in the sample output. The second example is equal to 2. So, we will write the same graph as our articulation point as our code. In the code, I have already created the graph. I have created this class called graph. We are stored in the adjacency list of our graph edges. We are doing the total number of vertices, we are doing the graph from the initialize. We are adding all edges to the use and v and v. We are creating a undirector graph connection. This is our function, which we have to return the total number of articulation points. Similarly, we have created the graph. The connection of 1 and 0 is connected to 1 and 2. So, these connections are connected. The connection of 4 is connected to 3, 5 and 1. So, the connection of 4 is connected to 3, 5 and 1. So, this is the same graph that I have created. Now, let's complete the code for articulation points. Now, before completing the articulation points, let's write the whole logic of the Targins algorithm. In our DFS function. So, we will write the logic of the DFS in the Targins. Before that, let's also create some values that we will use for the Targins. We will need time for that. And we will also need a vector of integer values, which we will do our discovery time and our low time. So, these two values are initialized. Whenever we talk about any graph, we will need time to initialize it. And we will resize the discovery time with the vertex v values. Similarly, we will resize the low cobi with vertex v values. And let's come here. In the code of DFS, we have a UI. We will pass a parent value of u. Along with that, we will get the Boolean vector visited. So, these values are going to come to us. First of all, we will mark the view of u as true. And, we will initialize the discovery time with low of u equal to plus plus time. Then, we will create one more variable, which we will store in our current node. We will apply the loop on all the neighbors. Where all the neighbors of u will come from, we will come from the adjacency list. For integer i equal to 0, i less than adjacency list of u dot size i plus plus. Every neighbor v will come from adjacency list of u comma i. So, this will be the i-th neighbor of u. Now, we will check the conditions. If v is not visited. If v is not visited, in this case, first of all, we will visit the DFS. We will visit the V and who will be the parent? This time, the parent value will be u. So, this is the DFS logic. Parent value will be u for this time. Plus, we will visit it. Then, we will update our low. So, the low is going to be minimum of u and low of v. So, all the neighbors of v are reachable. That is why we are considering low of v. Then, our articulation point will be conditioned. When will the articulation point be? When we have non-root node. Which means parent of u is not equal to minus 1. And, the condition of articulation point is that low of v becomes greater than equal to discovery time of u. In this case, we are not storing the articulation point. So, let me just write your articulation point. Yes, let us give a critical point. This is the condition for critical point. Similarly, here, L-sip condition will come to us. If we have already visited it, but v is not the parent of u. So, in this case, we simply want to update our low. And, this time, we want to update our low. We will use the discovery time of v. Because, we cannot visit it. So, we cannot go to the neighbors. So, we will consider the discovery time of v. We will not consider the low value. So, this is the logic for the targets. And, in the last case, we will handle the root node case. Basically, if the parent of u equals minus 1, which means the root node case, and the children value becomes greater than 1. So, here, children are also doing plus plus. So, the children value becomes plus plus. So, here, if plus plus is, this is also the condition for articulation point or for critical point. So, in this whole logic, our visited Boolean vector can also be removed from this. This is a redundancy code. Basically, no node is visited or not. To track this, we can use the discovery time vector directly. What is the discovery time? We update the discovery time. When we visit the first time node, we cannot visit the same node. So, what if I use this discovery time to do the same work that we were visiting. How? We can initialize the discovery time with minus 1 value. So, for the node, the discovery time value is minus 1. What is that? It is an unvisited node. It is an unvisited node which is not visited. For others, the discovery time will be positive. Because when we update the discovery time, then the plus plus time value is the same. So, we can track the visited, using the visited node, with the help of this discovery time. How? Simply, we have to check that if discovery time of u equals to minus 1 means that it is unvisited. So, we will remove this visited node. And I do not think we are using our visited node. So, this is our articulation point condition. This is our entire target. Now, we have to send some data structures to actually store these articulation points. So, these are the points that come to the function. We initialize the values. So, to store the articulation points, we can create a set. And, in this, we will store the critical points. Set code includes, let's include. Set code includes the points that come to the DFS. How will the DFS call? The normal DFS calls. For all the end points or for all the vertices of the graph, V. What we will do? If we have any vertex unvisited node, which means that the discovery time of any vertex i, it becomes equal to minus 1. So, in this case, we will call the DFS. We will call it the DFS. For the vertex, we will initially use the parent to go to minus 1. Because it is the root node. And, we can pass our critical points to our set. And, in the last, as an answer, if we return critical points, then we will return the critical points size from this particular function. Here, we will handle the critical points. We are basically in the DFS code. We are basically going to get a set of integer values. So, we will call this critical points. And, as many critical points as we have, we will insert the new value in the set. As the critical point, we will do the same thing here. We will insert the new value in the critical points. So, this is our entire code. For our DFS, this is the complete code for articulation points function. We will use the DFS. And, here, we will print our number of articulation points. So, let us save this code once. Also, before we run the code, when we are calling the DFS, we also need to pass the critical points set. And, here, we are checking if V is visited or not. So, this should be discovery time of V, not discovery time of U. Similarly, here, we will check the discovery time of I. If I is visited or not. We will save this code once and let us run it. So, we have a number of critical points, a number of articulation points, I, equal to 2. And, in fact, we can also print in the print. So, before we return these points, let us also print the critical points. To print the critical points, let us have the values. The points we have here, from critical points, let us see how the value is with some space. And, let us do, end of, line. We will run it by saving it. So, we have two critical points, 1 and 4. And, if we look at our graph, we have two critical points, two articulation points, 1 and 4, which we have figured out with the margins of the algorithm. So, I hope that today's lecture will come to an end. We will come to an end. There is a very simple algorithm. We use the DFS, and we use the logic of local logic. And, similarly, we used the logic of the last lecture to find the bridge in which we used it to find out the bridge. With the margins of the algorithm. So, if we have successfully completed today's lecture, then we can mark our attendance down in the comments. And, we can also share our progress with me on Twitter, which we will get in the description box in the next video. We will meet in the next video. Today, we will meet in the next video. Till then, keep learning and keep practicing.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 2.0,
+            "text": " Hi everyone and welcome to the complete DSS series"
+        },
+        {
+            "start": 2.0,
+            "end": 4.6000000000000005,
+            "text": " and today we are going to learn about an important concept in graph"
+        },
+        {
+            "start": 4.6000000000000005,
+            "end": 8.16,
+            "text": " which is called articulation point in a graph using Tarjan Zilkornam"
+        },
+        {
+            "start": 8.5,
+            "end": 10.8,
+            "text": " Now if we want to ask any other question about DSS,"
+        },
+        {
+            "start": 10.8,
+            "end": 12.8,
+            "text": " then we will get the available in this playlist"
+        },
+        {
+            "start": 12.8,
+            "end": 15.9,
+            "text": " Also there is a link for a company-wise DSS sheet in the description box"
+        },
+        {
+            "start": 15.9,
+            "end": 20.400000000000002,
+            "text": " So let's talk about what exactly is an articulation point in a graph"
+        },
+        {
+            "start": 20.900000000000002,
+            "end": 23.0,
+            "text": " In some graph, we call it the articulation point,"
+        },
+        {
+            "start": 23.0,
+            "end": 25.3,
+            "text": " we call it the node, we call it the subvertex"
+        },
+        {
+            "start": 25.3,
+            "end": 28.900000000000002,
+            "text": " which if we remove it, then our graph will disconnect"
+        },
+        {
+            "start": 28.9,
+            "end": 32.0,
+            "text": " or its number of connected components will increase"
+        },
+        {
+            "start": 32.5,
+            "end": 36.3,
+            "text": " For example, now we have a graph which is a completely connected graph"
+        },
+        {
+            "start": 36.3,
+            "end": 38.3,
+            "text": " which is the same as the one connected component"
+        },
+        {
+            "start": 38.3,
+            "end": 41.8,
+            "text": " Now suppose we will remove our vertex 0"
+        },
+        {
+            "start": 41.8,
+            "end": 47.3,
+            "text": " The vertex 0 means that we will remove the edges of the related edges"
+        },
+        {
+            "start": 47.3,
+            "end": 50.599999999999994,
+            "text": " So our graph will also have a connected graph"
+        },
+        {
+            "start": 50.599999999999994,
+            "end": 53.099999999999994,
+            "text": " It will have the same number of connected components"
+        },
+        {
+            "start": 53.099999999999994,
+            "end": 57.3,
+            "text": " Similarly if we remove 2, then our graph will be completely connected"
+        },
+        {
+            "start": 57.699999999999996,
+            "end": 60.199999999999996,
+            "text": " But if we remove 1 from this graph"
+        },
+        {
+            "start": 60.199999999999996,
+            "end": 63.9,
+            "text": " then our graph will divide 2 different parts"
+        },
+        {
+            "start": 63.9,
+            "end": 66.89999999999999,
+            "text": " Because these two disconnected parts"
+        },
+        {
+            "start": 66.89999999999999,
+            "end": 70.7,
+            "text": " were the single vertex that we removed"
+        },
+        {
+            "start": 70.7,
+            "end": 76.2,
+            "text": " Similarly, the vertices we call it critical vertex"
+        },
+        {
+            "start": 76.2,
+            "end": 79.3,
+            "text": " or an articulation point"
+        },
+        {
+            "start": 79.3,
+            "end": 81.7,
+            "text": " So our articulation point is the node,"
+        },
+        {
+            "start": 81.7,
+            "end": 85.2,
+            "text": " the vertex will be removed from the graph"
+        },
+        {
+            "start": 85.2,
+            "end": 88.3,
+            "text": " or the number of connected components will increase"
+        },
+        {
+            "start": 88.3,
+            "end": 90.8,
+            "text": " Now to find the articulation point"
+        },
+        {
+            "start": 90.8,
+            "end": 94.60000000000001,
+            "text": " we use a special algorithm which is called Targins algorithm"
+        },
+        {
+            "start": 94.60000000000001,
+            "end": 97.60000000000001,
+            "text": " Targins algorithm also covered the last lecture"
+        },
+        {
+            "start": 97.60000000000001,
+            "end": 102.0,
+            "text": " where we used the graph to find the bridge"
+        },
+        {
+            "start": 102.0,
+            "end": 104.4,
+            "text": " The bridge is basically a edge of the graph"
+        },
+        {
+            "start": 104.4,
+            "end": 106.80000000000001,
+            "text": " which will be removed from the graph disconnect"
+        },
+        {
+            "start": 106.80000000000001,
+            "end": 110.0,
+            "text": " Similarly, the articulation point is a vertex"
+        },
+        {
+            "start": 110.0,
+            "end": 112.2,
+            "text": " which will be removed from the graph disconnect"
+        },
+        {
+            "start": 112.2,
+            "end": 115.10000000000001,
+            "text": " So Targins algorithm helps us find the edges"
+        },
+        {
+            "start": 115.10000000000001,
+            "end": 117.9,
+            "text": " and the points that we can disconnect"
+        },
+        {
+            "start": 117.9,
+            "end": 121.4,
+            "text": " In fact, Targins algorithm also find the connected components"
+        },
+        {
+            "start": 121.4,
+            "end": 123.4,
+            "text": " So Targins algorithm is an important algorithm"
+        },
+        {
+            "start": 123.4,
+            "end": 126.60000000000001,
+            "text": " when we want to solve hard level questions"
+        },
+        {
+            "start": 126.60000000000001,
+            "end": 129.4,
+            "text": " So Targins algorithm has already discussed the core logic"
+        },
+        {
+            "start": 129.4,
+            "end": 131.4,
+            "text": " in the previous lecture"
+        },
+        {
+            "start": 131.4,
+            "end": 133.8,
+            "text": " And in fact, I would strongly advise you"
+        },
+        {
+            "start": 133.8,
+            "end": 135.6,
+            "text": " if you have not seen the last lecture"
+        },
+        {
+            "start": 135.6,
+            "end": 137.8,
+            "text": " which I discussed in the bridge using Targins"
+        },
+        {
+            "start": 137.8,
+            "end": 139.2,
+            "text": " So we need to look at it"
+        },
+        {
+            "start": 139.2,
+            "end": 141.8,
+            "text": " to understand the core concept of Targins algorithm"
+        },
+        {
+            "start": 141.8,
+            "end": 144.70000000000002,
+            "text": " First of all, let's talk about how Targins algorithm works"
+        },
+        {
+            "start": 144.70000000000002,
+            "end": 148.20000000000002,
+            "text": " Basically, we have two important concepts"
+        },
+        {
+            "start": 148.20000000000002,
+            "end": 149.4,
+            "text": " which we use"
+        },
+        {
+            "start": 149.4,
+            "end": 153.4,
+            "text": " First important concept is the discovery time concept"
+        },
+        {
+            "start": 153.4,
+            "end": 155.4,
+            "text": " For each vertex"
+        },
+        {
+            "start": 155.4,
+            "end": 159.60000000000002,
+            "text": " we store a area in it"
+        },
+        {
+            "start": 159.60000000000002,
+            "end": 161.0,
+            "text": " Discovery time means"
+        },
+        {
+            "start": 161.0,
+            "end": 163.0,
+            "text": " whenever we perform DFS"
+        },
+        {
+            "start": 163.0,
+            "end": 165.20000000000002,
+            "text": " in Targins algorithm we perform DFS"
+        },
+        {
+            "start": 165.20000000000002,
+            "end": 167.20000000000002,
+            "text": " So when we come to DFS traversal"
+        },
+        {
+            "start": 167.20000000000002,
+            "end": 169.60000000000002,
+            "text": " when we come to the vertex at first time"
+        },
+        {
+            "start": 169.6,
+            "end": 172.0,
+            "text": " we can track the time value"
+        },
+        {
+            "start": 172.0,
+            "end": 174.0,
+            "text": " and when we reach the vertex at first time"
+        },
+        {
+            "start": 174.0,
+            "end": 176.0,
+            "text": " we will store the discovery time"
+        },
+        {
+            "start": 176.0,
+            "end": 178.4,
+            "text": " For example, for this particular graph"
+        },
+        {
+            "start": 178.4,
+            "end": 180.4,
+            "text": " if I start with time equals zero"
+        },
+        {
+            "start": 180.4,
+            "end": 181.4,
+            "text": " So here"
+        },
+        {
+            "start": 181.4,
+            "end": 183.4,
+            "text": " if we start with zero"
+        },
+        {
+            "start": 183.4,
+            "end": 185.0,
+            "text": " whenever we come to the node at first time"
+        },
+        {
+            "start": 185.0,
+            "end": 186.4,
+            "text": " we will increase the time by one"
+        },
+        {
+            "start": 186.4,
+            "end": 188.6,
+            "text": " and we will have time to come here"
+        },
+        {
+            "start": 188.6,
+            "end": 190.4,
+            "text": " Then if we go to 2"
+        },
+        {
+            "start": 190.4,
+            "end": 191.4,
+            "text": " we will visit it"
+        },
+        {
+            "start": 191.4,
+            "end": 192.4,
+            "text": " we will increase the time"
+        },
+        {
+            "start": 192.4,
+            "end": 194.2,
+            "text": " and we will have time to come here"
+        },
+        {
+            "start": 194.2,
+            "end": 195.79999999999998,
+            "text": " Similarly, if we go to 2"
+        },
+        {
+            "start": 195.79999999999998,
+            "end": 197.6,
+            "text": " we will have time to come here"
+        },
+        {
+            "start": 197.79999999999998,
+            "end": 200.2,
+            "text": " 2 of the neighbors are already visited"
+        },
+        {
+            "start": 200.2,
+            "end": 202.2,
+            "text": " So we will go back to track"
+        },
+        {
+            "start": 202.2,
+            "end": 203.2,
+            "text": " and when we come to track"
+        },
+        {
+            "start": 203.2,
+            "end": 205.2,
+            "text": " then our discovery time will be equal to 4"
+        },
+        {
+            "start": 205.2,
+            "end": 206.4,
+            "text": " So this way"
+        },
+        {
+            "start": 206.4,
+            "end": 208.4,
+            "text": " the discovery time is updated"
+        },
+        {
+            "start": 208.4,
+            "end": 210.4,
+            "text": " and as soon as we reach the first time"
+        },
+        {
+            "start": 210.4,
+            "end": 213.79999999999998,
+            "text": " we will figure out the new value of discovery time"
+        },
+        {
+            "start": 213.79999999999998,
+            "end": 214.79999999999998,
+            "text": " and store it"
+        },
+        {
+            "start": 214.79999999999998,
+            "end": 216.79999999999998,
+            "text": " So this is the concept of discovery time"
+        },
+        {
+            "start": 216.79999999999998,
+            "end": 218.79999999999998,
+            "text": " which we store in DFS"
+        },
+        {
+            "start": 218.79999999999998,
+            "end": 221.79999999999998,
+            "text": " Second thing we use in Targins algorithm"
+        },
+        {
+            "start": 221.79999999999998,
+            "end": 223.4,
+            "text": " is called the low value"
+        },
+        {
+            "start": 223.4,
+            "end": 224.79999999999998,
+            "text": " For each vertex"
+        },
+        {
+            "start": 224.79999999999998,
+            "end": 226.4,
+            "text": " we compute the low value"
+        },
+        {
+            "start": 226.4,
+            "end": 227.8,
+            "text": " What is the low value"
+        },
+        {
+            "start": 227.8,
+            "end": 230.8,
+            "text": " Low value is the lowest discovery time"
+        },
+        {
+            "start": 230.8,
+            "end": 233.8,
+            "text": " for all reachable nodes"
+        },
+        {
+            "start": 233.8,
+            "end": 237.6,
+            "text": " So one node can be traveled to other nodes"
+        },
+        {
+            "start": 237.6,
+            "end": 240.8,
+            "text": " which can reach the nodes directly"
+        },
+        {
+            "start": 240.8,
+            "end": 243.0,
+            "text": " The lowest discovery time"
+        },
+        {
+            "start": 243.0,
+            "end": 245.6,
+            "text": " we will include the low value"
+        },
+        {
+            "start": 245.6,
+            "end": 246.6,
+            "text": " In fact"
+        },
+        {
+            "start": 246.6,
+            "end": 249.6,
+            "text": " we will also include"
+        },
+        {
+            "start": 249.6,
+            "end": 252.0,
+            "text": " the node itself"
+        },
+        {
+            "start": 252.0,
+            "end": 253.8,
+            "text": " which we are talking about"
+        },
+        {
+            "start": 253.8,
+            "end": 255.0,
+            "text": " As we talk about one"
+        },
+        {
+            "start": 255.0,
+            "end": 255.60000000000002,
+            "text": " one"
+        },
+        {
+            "start": 255.60000000000002,
+            "end": 256.6,
+            "text": " and in its neighbors"
+        },
+        {
+            "start": 256.6,
+            "end": 257.6,
+            "text": " including one"
+        },
+        {
+            "start": 257.6,
+            "end": 259.6,
+            "text": " which will be the lowest discovery time"
+        },
+        {
+            "start": 259.6,
+            "end": 261.6,
+            "text": " it will become the low value"
+        },
+        {
+            "start": 261.6,
+            "end": 262.40000000000003,
+            "text": " Similarly"
+        },
+        {
+            "start": 262.40000000000003,
+            "end": 264.40000000000003,
+            "text": " we figure out the lowest discovery time"
+        },
+        {
+            "start": 264.40000000000003,
+            "end": 265.40000000000003,
+            "text": " for all the nodes"
+        },
+        {
+            "start": 265.40000000000003,
+            "end": 266.6,
+            "text": " So we have three concepts"
+        },
+        {
+            "start": 266.6,
+            "end": 267.6,
+            "text": " Our time value"
+        },
+        {
+            "start": 267.6,
+            "end": 269.0,
+            "text": " Our discovery time value"
+        },
+        {
+            "start": 269.0,
+            "end": 271.6,
+            "text": " and our lowest discovery time value"
+        },
+        {
+            "start": 271.6,
+            "end": 274.40000000000003,
+            "text": " which we use in Targins algorithm"
+        },
+        {
+            "start": 274.40000000000003,
+            "end": 276.8,
+            "text": " Now what is the basic logic of Targins algorithm"
+        },
+        {
+            "start": 276.8,
+            "end": 277.6,
+            "text": " Targins algorithm"
+        },
+        {
+            "start": 277.6,
+            "end": 278.40000000000003,
+            "text": " in the discovery time"
+        },
+        {
+            "start": 278.40000000000003,
+            "end": 280.40000000000003,
+            "text": " and how to update the low time"
+        },
+        {
+            "start": 280.40000000000003,
+            "end": 282.2,
+            "text": " Targins algorithm"
+        },
+        {
+            "start": 282.2,
+            "end": 284.0,
+            "text": " we start with the time value"
+        },
+        {
+            "start": 284.0,
+            "end": 285.0,
+            "text": " Now we will discuss"
+        },
+        {
+            "start": 285.0,
+            "end": 288.0,
+            "text": " what is the point of articulation in Targins"
+        },
+        {
+            "start": 288.0,
+            "end": 289.59999999999997,
+            "text": " but the basic logic of Targins"
+        },
+        {
+            "start": 289.59999999999997,
+            "end": 291.0,
+            "text": " we will discuss first"
+        },
+        {
+            "start": 291.0,
+            "end": 292.59999999999997,
+            "text": " We will take a time value"
+        },
+        {
+            "start": 292.59999999999997,
+            "end": 294.0,
+            "text": " we will initialize it"
+        },
+        {
+            "start": 294.0,
+            "end": 296.0,
+            "text": " We can initialize the discovery time"
+        },
+        {
+            "start": 296.0,
+            "end": 297.0,
+            "text": " empty"
+        },
+        {
+            "start": 297.0,
+            "end": 298.0,
+            "text": " we can do it by 0"
+        },
+        {
+            "start": 298.0,
+            "end": 299.2,
+            "text": " we can do it by minus 1"
+        },
+        {
+            "start": 299.2,
+            "end": 300.2,
+            "text": " and similarly"
+        },
+        {
+            "start": 300.2,
+            "end": 301.4,
+            "text": " low value matrix"
+        },
+        {
+            "start": 301.4,
+            "end": 302.4,
+            "text": " or low vector"
+        },
+        {
+            "start": 302.4,
+            "end": 303.59999999999997,
+            "text": " Vector of Indieger value"
+        },
+        {
+            "start": 303.59999999999997,
+            "end": 304.4,
+            "text": " or array"
+        },
+        {
+            "start": 304.4,
+            "end": 306.4,
+            "text": " we will initialize it by 0"
+        },
+        {
+            "start": 306.4,
+            "end": 308.2,
+            "text": " We write the DFS code"
+        },
+        {
+            "start": 308.2,
+            "end": 309.2,
+            "text": " and Targins will go to them"
+        },
+        {
+            "start": 309.2,
+            "end": 310.59999999999997,
+            "text": " and we get the U value"
+        },
+        {
+            "start": 310.6,
+            "end": 312.6,
+            "text": " and we get the U value for each U"
+        },
+        {
+            "start": 312.6,
+            "end": 313.6,
+            "text": " for each U"
+        },
+        {
+            "start": 313.6,
+            "end": 315.6,
+            "text": " for each node"
+        },
+        {
+            "start": 315.6,
+            "end": 317.6,
+            "text": " we will track the parent value"
+        },
+        {
+            "start": 317.6,
+            "end": 319.6,
+            "text": " which we start with DFS"
+        },
+        {
+            "start": 319.6,
+            "end": 321.6,
+            "text": " So for this, the parent value will be minus 1"
+        },
+        {
+            "start": 321.6,
+            "end": 322.6,
+            "text": " for the first node"
+        },
+        {
+            "start": 322.6,
+            "end": 324.6,
+            "text": " but if we go to 0 to 1"
+        },
+        {
+            "start": 324.6,
+            "end": 326.40000000000003,
+            "text": " then 1's parent will be 0"
+        },
+        {
+            "start": 326.40000000000003,
+            "end": 327.40000000000003,
+            "text": " 1 to 2"
+        },
+        {
+            "start": 327.40000000000003,
+            "end": 328.8,
+            "text": " then 2's parent will be 1"
+        },
+        {
+            "start": 328.8,
+            "end": 330.8,
+            "text": " So from the node we get the DFS"
+        },
+        {
+            "start": 330.8,
+            "end": 332.8,
+            "text": " that will be the immediate parent node"
+        },
+        {
+            "start": 332.8,
+            "end": 334.20000000000005,
+            "text": " So we track the U value"
+        },
+        {
+            "start": 334.20000000000005,
+            "end": 335.6,
+            "text": " we track the parent value"
+        },
+        {
+            "start": 335.6,
+            "end": 337.6,
+            "text": " We can have a visited Boolean"
+        },
+        {
+            "start": 337.6,
+            "end": 339.40000000000003,
+            "text": " to target the visited nodes"
+        },
+        {
+            "start": 339.4,
+            "end": 341.4,
+            "text": " So for this 3 important parameters"
+        },
+        {
+            "start": 341.4,
+            "end": 343.4,
+            "text": " first of all, we visit the nodes"
+        },
+        {
+            "start": 343.4,
+            "end": 345.4,
+            "text": " and let's mark the visited nodes"
+        },
+        {
+            "start": 345.4,
+            "end": 347.4,
+            "text": " So let's mark the 2 nodes"
+        },
+        {
+            "start": 347.4,
+            "end": 349.4,
+            "text": " and we visit the node first"
+        },
+        {
+            "start": 349.4,
+            "end": 351.4,
+            "text": " to get the discovery time"
+        },
+        {
+            "start": 351.4,
+            "end": 353.4,
+            "text": " and we will update the node"
+        },
+        {
+            "start": 353.4,
+            "end": 355.4,
+            "text": " which means that the discovery time of U"
+        },
+        {
+            "start": 355.4,
+            "end": 357.4,
+            "text": " will become equal to low of U"
+        },
+        {
+            "start": 357.4,
+            "end": 359.4,
+            "text": " Initially, both the values will be the same"
+        },
+        {
+            "start": 359.4,
+            "end": 361.4,
+            "text": " because we also come to the node itself"
+        },
+        {
+            "start": 361.4,
+            "end": 363.4,
+            "text": " When we come to the node at the beginning"
+        },
+        {
+            "start": 363.4,
+            "end": 365.4,
+            "text": " So we know the discovery time of the node"
+        },
+        {
+            "start": 365.4,
+            "end": 367.4,
+            "text": " but we don't know all the other reachable nodes"
+        },
+        {
+            "start": 367.4,
+            "end": 369.4,
+            "text": " because we didn't start any call of the DFS"
+        },
+        {
+            "start": 369.4,
+            "end": 371.4,
+            "text": " so when we initialize the node"
+        },
+        {
+            "start": 371.4,
+            "end": 373.4,
+            "text": " then we initialize the node's discovery time"
+        },
+        {
+            "start": 373.4,
+            "end": 375.4,
+            "text": " with low value"
+        },
+        {
+            "start": 375.4,
+            "end": 377.4,
+            "text": " This will become plus-time"
+        },
+        {
+            "start": 377.4,
+            "end": 379.4,
+            "text": " or time-plus-plus"
+        },
+        {
+            "start": 379.4,
+            "end": 381.4,
+            "text": " no value can be kept, it doesn't matter"
+        },
+        {
+            "start": 381.4,
+            "end": 383.4,
+            "text": " And for DFS, we apply all the neighbors' loops"
+        },
+        {
+            "start": 383.4,
+            "end": 385.4,
+            "text": " For all the neighbors, V in neighbors"
+        },
+        {
+            "start": 385.4,
+            "end": 387.4,
+            "text": " So whatever we have, we have graph representation"
+        },
+        {
+            "start": 387.4,
+            "end": 389.4,
+            "text": " and we will find out the V in the node"
+        },
+        {
+            "start": 389.4,
+            "end": 393.4,
+            "text": " basically, we are talking about the U in the undirected graph"
+        },
+        {
+            "start": 393.4,
+            "end": 395.4,
+            "text": " and we are talking about V in U"
+        },
+        {
+            "start": 395.4,
+            "end": 397.4,
+            "text": " So we will take out the neighbors' V"
+        },
+        {
+            "start": 397.4,
+            "end": 399.4,
+            "text": " and for V, for our neighbors"
+        },
+        {
+            "start": 399.4,
+            "end": 401.4,
+            "text": " we have three cases"
+        },
+        {
+            "start": 401.4,
+            "end": 403.4,
+            "text": " In Tajans, there are three cases in the node"
+        },
+        {
+            "start": 403.4,
+            "end": 405.4,
+            "text": " First of all, V is unvisited"
+        },
+        {
+            "start": 405.4,
+            "end": 407.4,
+            "text": " In Tajans, if V is unvisited"
+        },
+        {
+            "start": 407.4,
+            "end": 409.4,
+            "text": " which means not of visited of V"
+        },
+        {
+            "start": 409.4,
+            "end": 411.4,
+            "text": " So in this case, we will visit the node"
+        },
+        {
+            "start": 411.4,
+            "end": 413.4,
+            "text": " After that, after visiting V"
+        },
+        {
+            "start": 413.4,
+            "end": 415.4,
+            "text": " After visiting V"
+        },
+        {
+            "start": 415.4,
+            "end": 417.4,
+            "text": " After visiting V"
+        },
+        {
+            "start": 417.4,
+            "end": 419.4,
+            "text": " all the nodes of the subgraph"
+        },
+        {
+            "start": 419.4,
+            "end": 421.4,
+            "text": " can be found in the node"
+        },
+        {
+            "start": 421.4,
+            "end": 423.4,
+            "text": " which we have traversed"
+        },
+        {
+            "start": 423.4,
+            "end": 425.4,
+            "text": " and after that, V will be the lowest"
+        },
+        {
+            "start": 425.4,
+            "end": 427.4,
+            "text": " You will compare that lowest"
+        },
+        {
+            "start": 427.4,
+            "end": 429.4,
+            "text": " with your lowest"
+        },
+        {
+            "start": 429.4,
+            "end": 431.4,
+            "text": " and update your lowest"
+        },
+        {
+            "start": 431.4,
+            "end": 433.4,
+            "text": " Because for U, we have reachable node"
+        },
+        {
+            "start": 433.4,
+            "end": 435.4,
+            "text": " You can reach V as well"
+        },
+        {
+            "start": 435.4,
+            "end": 437.4,
+            "text": " and we also have to go to V"
+        },
+        {
+            "start": 437.4,
+            "end": 439.4,
+            "text": " which can be traversed"
+        },
+        {
+            "start": 439.4,
+            "end": 441.4,
+            "text": " and reach U by reaching U"
+        },
+        {
+            "start": 441.4,
+            "end": 443.4,
+            "text": " That is why"
+        },
+        {
+            "start": 443.4,
+            "end": 445.4,
+            "text": " We will check"
+        },
+        {
+            "start": 445.4,
+            "end": 447.4,
+            "text": " if not visited of V"
+        },
+        {
+            "start": 447.4,
+            "end": 449.4,
+            "text": " If the neighbor is not visited"
+        },
+        {
+            "start": 449.4,
+            "end": 451.4,
+            "text": " So first of all, we will visit V in DFS"
+        },
+        {
+            "start": 451.4,
+            "end": 453.4,
+            "text": " and we will be the parent"
+        },
+        {
+            "start": 453.4,
+            "end": 455.4,
+            "text": " And then"
+        },
+        {
+            "start": 455.4,
+            "end": 457.4,
+            "text": " we will update the low of V"
+        },
+        {
+            "start": 457.4,
+            "end": 459.4,
+            "text": " with the minimum value of"
+        },
+        {
+            "start": 459.4,
+            "end": 461.4,
+            "text": " the low of U"
+        },
+        {
+            "start": 461.4,
+            "end": 463.4,
+            "text": " and the low of V"
+        },
+        {
+            "start": 463.4,
+            "end": 465.4,
+            "text": " So we can reach the lowest point"
+        },
+        {
+            "start": 465.4,
+            "end": 467.4,
+            "text": " We will reach the lowest point"
+        },
+        {
+            "start": 467.4,
+            "end": 469.4,
+            "text": " and we will reach U by reaching U"
+        },
+        {
+            "start": 469.4,
+            "end": 471.4,
+            "text": " We will reach the lowest point"
+        },
+        {
+            "start": 471.4,
+            "end": 473.4,
+            "text": " and we will update that low"
+        },
+        {
+            "start": 473.4,
+            "end": 475.4,
+            "text": " with U"
+        },
+        {
+            "start": 475.4,
+            "end": 477.4,
+            "text": " So these are the two things"
+        },
+        {
+            "start": 477.4,
+            "end": 479.4,
+            "text": " that we do in Tajans algorithm"
+        },
+        {
+            "start": 479.4,
+            "end": 481.4,
+            "text": " Unvisited"
+        },
+        {
+            "start": 481.4,
+            "end": 483.4,
+            "text": " The second case is that the node is already visited"
+        },
+        {
+            "start": 483.4,
+            "end": 485.4,
+            "text": " As we go here, we start with 0"
+        },
+        {
+            "start": 485.4,
+            "end": 487.4,
+            "text": " So 0"
+        },
+        {
+            "start": 487.4,
+            "end": 489.4,
+            "text": " We will visit 1"
+        },
+        {
+            "start": 489.4,
+            "end": 491.4,
+            "text": " and we will visit 1 already"
+        },
+        {
+            "start": 491.4,
+            "end": 493.4,
+            "text": " If 1 is seen from our neighbors"
+        },
+        {
+            "start": 493.4,
+            "end": 495.4,
+            "text": " then 1 will be seen again"
+        },
+        {
+            "start": 495.4,
+            "end": 497.4,
+            "text": " 0 already visited"
+        },
+        {
+            "start": 497.4,
+            "end": 499.4,
+            "text": " and 0 is the parent"
+        },
+        {
+            "start": 499.4,
+            "end": 501.4,
+            "text": " So if the node is visited"
+        },
+        {
+            "start": 501.4,
+            "end": 503.4,
+            "text": " then we have 2 cases"
+        },
+        {
+            "start": 503.4,
+            "end": 505.4,
+            "text": " or the parent is of U"
+        },
+        {
+            "start": 505.4,
+            "end": 507.4,
+            "text": " V is equal to parent of U"
+        },
+        {
+            "start": 507.4,
+            "end": 509.4,
+            "text": " So we have 2 cases"
+        },
+        {
+            "start": 509.4,
+            "end": 511.4,
+            "text": " We have 2 cases"
+        },
+        {
+            "start": 511.4,
+            "end": 513.4,
+            "text": " Either the node is unvisited"
+        },
+        {
+            "start": 513.4,
+            "end": 515.4,
+            "text": " or the one who is visited"
+        },
+        {
+            "start": 515.4,
+            "end": 517.4,
+            "text": " or the one who is visited"
+        },
+        {
+            "start": 517.4,
+            "end": 519.4,
+            "text": " or the one who is already visited"
+        },
+        {
+            "start": 519.4,
+            "end": 521.4,
+            "text": " or the one who is not"
+        },
+        {
+            "start": 521.4,
+            "end": 523.4,
+            "text": " or the one who is not"
+        },
+        {
+            "start": 523.4,
+            "end": 525.4,
+            "text": " Let's suppose"
+        },
+        {
+            "start": 525.4,
+            "end": 527.4,
+            "text": " We start with 0"
+        },
+        {
+            "start": 527.4,
+            "end": 529.4,
+            "text": " Now we look at the neighbors"
+        },
+        {
+            "start": 529.4,
+            "end": 531.4,
+            "text": " So 0 is 1, 1 which is unvisited"
+        },
+        {
+            "start": 531.4,
+            "end": 533.4,
+            "text": " The one who is unvisited"
+        },
+        {
+            "start": 533.4,
+            "end": 535.4,
+            "text": " we simply do DFS"
+        },
+        {
+            "start": 535.4,
+            "end": 536.4,
+            "text": " and update the low value of the node"
+        },
+        {
+            "start": 536.4,
+            "end": 538.4,
+            "text": " So 1 is also visited"
+        },
+        {
+            "start": 538.4,
+            "end": 540.4,
+            "text": " If we see 1, then 1 is the first neighbor"
+        },
+        {
+            "start": 540.4,
+            "end": 542.4,
+            "text": " which is already visited"
+        },
+        {
+            "start": 542.4,
+            "end": 544.4,
+            "text": " and it is also the parent of 1"
+        },
+        {
+            "start": 544.4,
+            "end": 546.4,
+            "text": " So in this case, we have to do something"
+        },
+        {
+            "start": 546.4,
+            "end": 548.4,
+            "text": " in the target zone"
+        },
+        {
+            "start": 548.4,
+            "end": 550.4,
+            "text": " and we simply ignore the node"
+        },
+        {
+            "start": 550.4,
+            "end": 552.4,
+            "text": " Then we will go to the second neighbor"
+        },
+        {
+            "start": 552.4,
+            "end": 554.4,
+            "text": " and we will go to 2"
+        },
+        {
+            "start": 554.4,
+            "end": 556.4,
+            "text": " Now if we see 2, then 1 is a neighbor"
+        },
+        {
+            "start": 556.4,
+            "end": 558.4,
+            "text": " which is already visited"
+        },
+        {
+            "start": 558.4,
+            "end": 560.4,
+            "text": " but it is also the parent"
+        },
+        {
+            "start": 560.4,
+            "end": 562.4,
+            "text": " So we have to ignore the node here"
+        },
+        {
+            "start": 562.4,
+            "end": 564.4,
+            "text": " If we see 0, then 0 is the second neighbor"
+        },
+        {
+            "start": 564.4,
+            "end": 566.4,
+            "text": " which is also visited"
+        },
+        {
+            "start": 566.4,
+            "end": 568.4,
+            "text": " but it is not the parent"
+        },
+        {
+            "start": 568.4,
+            "end": 570.4,
+            "text": " 2 is 1, not 0"
+        },
+        {
+            "start": 570.4,
+            "end": 572.4,
+            "text": " So in this case, what we are doing?"
+        },
+        {
+            "start": 572.4,
+            "end": 574.4,
+            "text": " In this case, we will go to the second neighbor"
+        },
+        {
+            "start": 574.4,
+            "end": 576.4,
+            "text": " but we will update the low value of 2"
+        },
+        {
+            "start": 576.4,
+            "end": 578.4,
+            "text": " because 2"
+        },
+        {
+            "start": 578.4,
+            "end": 580.4,
+            "text": " from 0, the direct connection of 0"
+        },
+        {
+            "start": 580.4,
+            "end": 584.4,
+            "text": " Yes, we can't go to the next subgraph"
+        },
+        {
+            "start": 584.4,
+            "end": 586.4,
+            "text": " because DFS has already been visited"
+        },
+        {
+            "start": 586.4,
+            "end": 588.4,
+            "text": " but from 2 to"
+        },
+        {
+            "start": 588.4,
+            "end": 590.4,
+            "text": " from 0, we will compare the discovery time"
+        },
+        {
+            "start": 590.4,
+            "end": 592.4,
+            "text": " from 0 to"
+        },
+        {
+            "start": 592.4,
+            "end": 594.4,
+            "text": " In this particular case,"
+        },
+        {
+            "start": 594.4,
+            "end": 596.4,
+            "text": " we have to ignore the node"
+        },
+        {
+            "start": 596.4,
+            "end": 598.4,
+            "text": " but if the node is already visited"
+        },
+        {
+            "start": 598.4,
+            "end": 600.4,
+            "text": " and it is not the parent of V"
+        },
+        {
+            "start": 600.4,
+            "end": 602.4,
+            "text": " that is, for this particular if condition"
+        },
+        {
+            "start": 602.4,
+            "end": 604.4,
+            "text": " which will be the case of L"
+        },
+        {
+            "start": 604.4,
+            "end": 606.4,
+            "text": " if the case is visited"
+        },
+        {
+            "start": 606.4,
+            "end": 608.4,
+            "text": " if V is already true"
+        },
+        {
+            "start": 608.4,
+            "end": 610.4,
+            "text": " and V is not the parent of U"
+        },
+        {
+            "start": 610.4,
+            "end": 612.4,
+            "text": " So in this case, we compare"
+        },
+        {
+            "start": 612.4,
+            "end": 614.4,
+            "text": " with the minimum of"
+        },
+        {
+            "start": 614.4,
+            "end": 616.4,
+            "text": " low of U"
+        },
+        {
+            "start": 616.4,
+            "end": 618.4,
+            "text": " and DFS is the same"
+        },
+        {
+            "start": 618.4,
+            "end": 620.4,
+            "text": " with minimum of"
+        },
+        {
+            "start": 620.4,
+            "end": 622.4,
+            "text": " low of U"
+        },
+        {
+            "start": 622.4,
+            "end": 624.4,
+            "text": " and discovery time of V"
+        },
+        {
+            "start": 624.4,
+            "end": 626.4,
+            "text": " So this is the L-SIF condition"
+        },
+        {
+            "start": 626.4,
+            "end": 628.4,
+            "text": " and this is our for loop"
+        },
+        {
+            "start": 628.4,
+            "end": 630.4,
+            "text": " So this is the basic core logic"
+        },
+        {
+            "start": 630.4,
+            "end": 632.4,
+            "text": " which is our target of L-SIF"
+        },
+        {
+            "start": 632.4,
+            "end": 634.4,
+            "text": " Let us minimize this a bit"
+        },
+        {
+            "start": 634.4,
+            "end": 636.4,
+            "text": " and on this core logic"
+        },
+        {
+            "start": 636.4,
+            "end": 638.4,
+            "text": " we will set the point of articulation point"
+        },
+        {
+            "start": 638.4,
+            "end": 640.4,
+            "text": " to set the condition"
+        },
+        {
+            "start": 640.4,
+            "end": 642.4,
+            "text": " In this core logic,"
+        },
+        {
+            "start": 642.4,
+            "end": 644.4,
+            "text": " we will notice that"
+        },
+        {
+            "start": 644.4,
+            "end": 646.4,
+            "text": " when we visit the node"
+        },
+        {
+            "start": 646.4,
+            "end": 648.4,
+            "text": " we will go to the unvisited neighbor"
+        },
+        {
+            "start": 648.4,
+            "end": 650.4,
+            "text": " Then we will compare"
+        },
+        {
+            "start": 650.4,
+            "end": 652.4,
+            "text": " with our people"
+        },
+        {
+            "start": 652.4,
+            "end": 654.4,
+            "text": " but when we visit"
+        },
+        {
+            "start": 654.4,
+            "end": 656.4,
+            "text": " the node, which is not the parent"
+        },
+        {
+            "start": 656.4,
+            "end": 658.4,
+            "text": " we compare with our"
+        },
+        {
+            "start": 658.4,
+            "end": 660.4,
+            "text": " discovery time"
+        },
+        {
+            "start": 660.4,
+            "end": 662.4,
+            "text": " Let us suppose we are going to V"
+        },
+        {
+            "start": 662.4,
+            "end": 664.4,
+            "text": " We have not visited V"
+        },
+        {
+            "start": 664.4,
+            "end": 666.4,
+            "text": " We have already visited"
+        },
+        {
+            "start": 666.4,
+            "end": 668.4,
+            "text": " We have now visited"
+        },
+        {
+            "start": 668.4,
+            "end": 670.4,
+            "text": " So when we go to V"
+        },
+        {
+            "start": 670.4,
+            "end": 672.4,
+            "text": " we will explore all the V's subgraphs"
+        },
+        {
+            "start": 672.4,
+            "end": 674.4,
+            "text": " So when all the values"
+        },
+        {
+            "start": 674.4,
+            "end": 676.4,
+            "text": " and V's are the lowest"
+        },
+        {
+            "start": 676.4,
+            "end": 678.4,
+            "text": " then the low"
+        },
+        {
+            "start": 678.4,
+            "end": 680.4,
+            "text": " will be reachable"
+        },
+        {
+            "start": 680.4,
+            "end": 682.4,
+            "text": " That is why we are using that low value"
+        },
+        {
+            "start": 682.4,
+            "end": 684.4,
+            "text": " But if we have already visited"
+        },
+        {
+            "start": 684.4,
+            "end": 686.4,
+            "text": " then we will not visit V"
+        },
+        {
+            "start": 686.4,
+            "end": 688.4,
+            "text": " in DFS"
+        },
+        {
+            "start": 688.4,
+            "end": 690.4,
+            "text": " and that is why we are not going to compare it"
+        },
+        {
+            "start": 690.4,
+            "end": 692.4,
+            "text": " with the low value"
+        },
+        {
+            "start": 692.4,
+            "end": 694.4,
+            "text": " Because the subgraphs of the low value"
+        },
+        {
+            "start": 694.4,
+            "end": 696.4,
+            "text": " can be evaluated directly"
+        },
+        {
+            "start": 696.4,
+            "end": 698.4,
+            "text": " so that we can only go to V"
+        },
+        {
+            "start": 698.4,
+            "end": 700.4,
+            "text": " and we will not traverse the subgraphs"
+        },
+        {
+            "start": 700.4,
+            "end": 702.4,
+            "text": " in DFS"
+        },
+        {
+            "start": 702.4,
+            "end": 704.4,
+            "text": " That is why we are using this"
+        },
+        {
+            "start": 704.4,
+            "end": 706.4,
+            "text": " for already visited neighbor"
+        },
+        {
+            "start": 706.4,
+            "end": 708.4,
+            "text": " and low value"
+        },
+        {
+            "start": 708.4,
+            "end": 710.4,
+            "text": " for the unvisited neighbor"
+        },
+        {
+            "start": 710.4,
+            "end": 712.4,
+            "text": " because it will be visited"
+        },
+        {
+            "start": 712.4,
+            "end": 714.4,
+            "text": " Also this extra condition"
+        },
+        {
+            "start": 714.4,
+            "end": 716.4,
+            "text": " is visited"
+        },
+        {
+            "start": 716.4,
+            "end": 718.4,
+            "text": " in V"
+        },
+        {
+            "start": 718.4,
+            "end": 720.4,
+            "text": " Why?"
+        },
+        {
+            "start": 720.4,
+            "end": 722.4,
+            "text": " If we are only going to"
+        },
+        {
+            "start": 722.4,
+            "end": 724.4,
+            "text": " visit the L-sift"
+        },
+        {
+            "start": 724.4,
+            "end": 726.4,
+            "text": " then we will not visit"
+        },
+        {
+            "start": 726.4,
+            "end": 728.4,
+            "text": " in the case of the parent"
+        },
+        {
+            "start": 728.4,
+            "end": 730.4,
+            "text": " we simply ignore"
+        },
+        {
+            "start": 730.4,
+            "end": 732.4,
+            "text": " logic for the target"
+        },
+        {
+            "start": 732.4,
+            "end": 734.4,
+            "text": " Now we have seen"
+        },
+        {
+            "start": 734.4,
+            "end": 736.4,
+            "text": " through this algorithm"
+        },
+        {
+            "start": 736.4,
+            "end": 738.4,
+            "text": " how we can update the discovery time"
+        },
+        {
+            "start": 738.4,
+            "end": 740.4,
+            "text": " and how we can update the low value"
+        },
+        {
+            "start": 740.4,
+            "end": 742.4,
+            "text": " and here"
+        },
+        {
+            "start": 742.4,
+            "end": 744.4,
+            "text": " Now let's figure out"
+        },
+        {
+            "start": 744.4,
+            "end": 746.4,
+            "text": " how to find the location of the article"
+        },
+        {
+            "start": 746.4,
+            "end": 748.4,
+            "text": " using these conditions"
+        },
+        {
+            "start": 748.4,
+            "end": 750.4,
+            "text": " Now we have two cases"
+        },
+        {
+            "start": 750.4,
+            "end": 752.4,
+            "text": " to find the location of the article"
+        },
+        {
+            "start": 752.4,
+            "end": 754.4,
+            "text": " Our case 1 is"
+        },
+        {
+            "start": 754.4,
+            "end": 756.4,
+            "text": " basically"
+        },
+        {
+            "start": 756.4,
+            "end": 758.4,
+            "text": " the node we are checking"
+        },
+        {
+            "start": 758.4,
+            "end": 760.4,
+            "text": " for articulation point"
+        },
+        {
+            "start": 760.4,
+            "end": 762.4,
+            "text": " that node is the root node"
+        },
+        {
+            "start": 762.4,
+            "end": 764.4,
+            "text": " in DFS"
+        },
+        {
+            "start": 764.4,
+            "end": 766.4,
+            "text": " In DFS"
+        },
+        {
+            "start": 766.4,
+            "end": 768.4,
+            "text": " it is the first node"
+        },
+        {
+            "start": 768.4,
+            "end": 770.4,
+            "text": " that we are visiting in DFS"
+        },
+        {
+            "start": 770.4,
+            "end": 772.4,
+            "text": " which means the node is equal to minus 1"
+        },
+        {
+            "start": 772.4,
+            "end": 774.4,
+            "text": " We visit the first node"
+        },
+        {
+            "start": 774.4,
+            "end": 776.4,
+            "text": " where we start the DFS"
+        },
+        {
+            "start": 776.4,
+            "end": 778.4,
+            "text": " and we will always take the parent"
+        },
+        {
+            "start": 778.4,
+            "end": 780.4,
+            "text": " and for other nodes"
+        },
+        {
+            "start": 780.4,
+            "end": 782.4,
+            "text": " we will go to 0-1"
+        },
+        {
+            "start": 782.4,
+            "end": 784.4,
+            "text": " so we will only take the root node"
+        },
+        {
+            "start": 784.4,
+            "end": 786.4,
+            "text": " for the parent"
+        },
+        {
+            "start": 786.4,
+            "end": 788.4,
+            "text": " which is the root node"
+        },
+        {
+            "start": 788.4,
+            "end": 790.4,
+            "text": " The second case is"
+        },
+        {
+            "start": 790.4,
+            "end": 792.4,
+            "text": " for the node"
+        },
+        {
+            "start": 792.4,
+            "end": 794.4,
+            "text": " where node is not equal to"
+        },
+        {
+            "start": 794.4,
+            "end": 796.4,
+            "text": " root node"
+        },
+        {
+            "start": 796.4,
+            "end": 798.4,
+            "text": " So let's talk about the first case"
+        },
+        {
+            "start": 798.4,
+            "end": 800.4,
+            "text": " For the first case"
+        },
+        {
+            "start": 800.4,
+            "end": 802.4,
+            "text": " we will analyze these four graphs"
+        },
+        {
+            "start": 802.4,
+            "end": 804.4,
+            "text": " In the fourth graph"
+        },
+        {
+            "start": 804.4,
+            "end": 806.4,
+            "text": " we will see"
+        },
+        {
+            "start": 806.4,
+            "end": 808.4,
+            "text": " if the root node"
+        },
+        {
+            "start": 808.4,
+            "end": 810.4,
+            "text": " is an articulation point or not"
+        },
+        {
+            "start": 810.4,
+            "end": 812.4,
+            "text": " If the graph is connected"
+        },
+        {
+            "start": 812.4,
+            "end": 814.4,
+            "text": " then we will not be connected"
+        },
+        {
+            "start": 814.4,
+            "end": 816.4,
+            "text": " It will get divided into"
+        },
+        {
+            "start": 816.4,
+            "end": 818.4,
+            "text": " these two sub graphs"
+        },
+        {
+            "start": 818.4,
+            "end": 820.4,
+            "text": " and these two connected components"
+        },
+        {
+            "start": 820.4,
+            "end": 822.4,
+            "text": " So this means"
+        },
+        {
+            "start": 822.4,
+            "end": 824.4,
+            "text": " 0 is an articulation point"
+        },
+        {
+            "start": 824.4,
+            "end": 826.4,
+            "text": " Yes"
+        },
+        {
+            "start": 826.4,
+            "end": 828.4,
+            "text": " If we talk about this graph"
+        },
+        {
+            "start": 828.4,
+            "end": 830.4,
+            "text": " then 0 is connected"
+        },
+        {
+            "start": 830.4,
+            "end": 832.4,
+            "text": " Then 0 is not an articulation point"
+        },
+        {
+            "start": 832.4,
+            "end": 834.4,
+            "text": " If we remove this graph"
+        },
+        {
+            "start": 834.4,
+            "end": 836.4,
+            "text": " then we will see"
+        },
+        {
+            "start": 836.4,
+            "end": 838.4,
+            "text": " the entire graph is connected"
+        },
+        {
+            "start": 838.4,
+            "end": 840.4,
+            "text": " This is also an odd articulation point"
+        },
+        {
+            "start": 840.4,
+            "end": 842.4,
+            "text": " If we remove this graph"
+        },
+        {
+            "start": 842.4,
+            "end": 844.4,
+            "text": " then the entire graph is connected"
+        },
+        {
+            "start": 844.4,
+            "end": 846.4,
+            "text": " This is also not an articulation point"
+        },
+        {
+            "start": 846.4,
+            "end": 848.4,
+            "text": " So now we will see"
+        },
+        {
+            "start": 848.4,
+            "end": 850.4,
+            "text": " the examples we have seen"
+        },
+        {
+            "start": 850.4,
+            "end": 852.4,
+            "text": " Let's talk about"
+        },
+        {
+            "start": 852.4,
+            "end": 854.4,
+            "text": " the simplest example"
+        },
+        {
+            "start": 854.4,
+            "end": 856.4,
+            "text": " 0 is the same child"
+        },
+        {
+            "start": 856.4,
+            "end": 858.4,
+            "text": " The child means"
+        },
+        {
+            "start": 858.4,
+            "end": 860.4,
+            "text": " when we use the child word"
+        },
+        {
+            "start": 860.4,
+            "end": 862.4,
+            "text": " in this particular case"
+        },
+        {
+            "start": 862.4,
+            "end": 864.4,
+            "text": " we are talking about"
+        },
+        {
+            "start": 864.4,
+            "end": 866.4,
+            "text": " unvisited neighbors"
+        },
+        {
+            "start": 866.4,
+            "end": 868.4,
+            "text": " who are unvisited neighbors"
+        },
+        {
+            "start": 868.4,
+            "end": 870.4,
+            "text": " who are children and children"
+        },
+        {
+            "start": 870.4,
+            "end": 872.4,
+            "text": " For 0 is"
+        },
+        {
+            "start": 872.4,
+            "end": 874.4,
+            "text": " the only unvisited neighbor"
+        },
+        {
+            "start": 874.4,
+            "end": 876.4,
+            "text": " If there is only one unvisited"
+        },
+        {
+            "start": 876.4,
+            "end": 878.4,
+            "text": " children"
+        },
+        {
+            "start": 878.4,
+            "end": 880.4,
+            "text": " who are children"
+        },
+        {
+            "start": 880.4,
+            "end": 882.4,
+            "text": " who are children"
+        },
+        {
+            "start": 882.4,
+            "end": 884.4,
+            "text": " who are only single"
+        },
+        {
+            "start": 884.4,
+            "end": 886.4,
+            "text": " in this case"
+        },
+        {
+            "start": 886.4,
+            "end": 888.4,
+            "text": " we can never be"
+        },
+        {
+            "start": 888.4,
+            "end": 890.4,
+            "text": " unvisited"
+        },
+        {
+            "start": 890.4,
+            "end": 892.4,
+            "text": " If we start the DFS"
+        },
+        {
+            "start": 892.4,
+            "end": 894.4,
+            "text": " then the rest of the graph is already connected"
+        },
+        {
+            "start": 894.4,
+            "end": 896.4,
+            "text": " Basically this is"
+        },
+        {
+            "start": 896.4,
+            "end": 898.4,
+            "text": " a leaf node"
+        },
+        {
+            "start": 898.4,
+            "end": 900.4,
+            "text": " So we are interacting"
+        },
+        {
+            "start": 900.4,
+            "end": 902.4,
+            "text": " In any graph"
+        },
+        {
+            "start": 902.4,
+            "end": 904.4,
+            "text": " if we start from here"
+        },
+        {
+            "start": 904.4,
+            "end": 906.4,
+            "text": " and we have"
+        },
+        {
+            "start": 906.4,
+            "end": 908.4,
+            "text": " a common point of connection"
+        },
+        {
+            "start": 908.4,
+            "end": 910.4,
+            "text": " which is the only way"
+        },
+        {
+            "start": 910.4,
+            "end": 912.4,
+            "text": " if we remove this root node"
+        },
+        {
+            "start": 912.4,
+            "end": 914.4,
+            "text": " then the entire graph"
+        },
+        {
+            "start": 914.4,
+            "end": 916.4,
+            "text": " will always be connected"
+        },
+        {
+            "start": 916.4,
+            "end": 918.4,
+            "text": " That is why"
+        },
+        {
+            "start": 918.4,
+            "end": 920.4,
+            "text": " single child's root node"
+        },
+        {
+            "start": 920.4,
+            "end": 922.4,
+            "text": " is not an articulation point"
+        },
+        {
+            "start": 922.4,
+            "end": 924.4,
+            "text": " Now we know"
+        },
+        {
+            "start": 924.4,
+            "end": 926.4,
+            "text": " that children's value"
+        },
+        {
+            "start": 926.4,
+            "end": 928.4,
+            "text": " is that if we remove this node"
+        },
+        {
+            "start": 928.4,
+            "end": 930.4,
+            "text": " then the children"
+        },
+        {
+            "start": 930.4,
+            "end": 932.4,
+            "text": " are connected"
+        },
+        {
+            "start": 932.4,
+            "end": 934.4,
+            "text": " Here is an indirect connection"
+        },
+        {
+            "start": 934.4,
+            "end": 936.4,
+            "text": " Here the children"
+        },
+        {
+            "start": 936.4,
+            "end": 938.4,
+            "text": " are connected in both the direct"
+        },
+        {
+            "start": 938.4,
+            "end": 940.4,
+            "text": " and here the children"
+        },
+        {
+            "start": 940.4,
+            "end": 942.4,
+            "text": " are connected in both the direct"
+        },
+        {
+            "start": 942.4,
+            "end": 944.4,
+            "text": " Here a direct connection"
+        },
+        {
+            "start": 944.4,
+            "end": 946.4,
+            "text": " is connected here"
+        },
+        {
+            "start": 946.4,
+            "end": 948.4,
+            "text": " So where children"
+        },
+        {
+            "start": 948.4,
+            "end": 950.4,
+            "text": " are connected"
+        },
+        {
+            "start": 950.4,
+            "end": 952.4,
+            "text": " there is an articulation point"
+        },
+        {
+            "start": 952.4,
+            "end": 954.4,
+            "text": " Because when the parent"
+        },
+        {
+            "start": 954.4,
+            "end": 956.4,
+            "text": " remove this node"
+        },
+        {
+            "start": 956.4,
+            "end": 958.4,
+            "text": " will remain connected"
+        },
+        {
+            "start": 958.4,
+            "end": 960.4,
+            "text": " with the same number of the components"
+        },
+        {
+            "start": 960.4,
+            "end": 962.4,
+            "text": " But in this case"
+        },
+        {
+            "start": 962.4,
+            "end": 964.4,
+            "text": " the graph gets disconnected"
+        },
+        {
+            "start": 964.4,
+            "end": 966.4,
+            "text": " because the number of children"
+        },
+        {
+            "start": 966.4,
+            "end": 968.4,
+            "text": " is greater than 1"
+        },
+        {
+            "start": 968.4,
+            "end": 970.4,
+            "text": " and with this"
+        },
+        {
+            "start": 970.4,
+            "end": 972.4,
+            "text": " our children"
+        },
+        {
+            "start": 972.4,
+            "end": 974.4,
+            "text": " are also disconnected"
+        },
+        {
+            "start": 974.4,
+            "end": 976.4,
+            "text": " So in a way"
+        },
+        {
+            "start": 976.4,
+            "end": 978.4,
+            "text": " we can say that"
+        },
+        {
+            "start": 978.4,
+            "end": 980.4,
+            "text": " children who are counting"
+        },
+        {
+            "start": 980.4,
+            "end": 982.4,
+            "text": " should be connected"
+        },
+        {
+            "start": 982.4,
+            "end": 984.4,
+            "text": " they should be disconnected"
+        },
+        {
+            "start": 984.4,
+            "end": 986.4,
+            "text": " and they should be connected"
+        },
+        {
+            "start": 986.4,
+            "end": 988.4,
+            "text": " So in case one"
+        },
+        {
+            "start": 988.4,
+            "end": 990.4,
+            "text": " there is a root node"
+        },
+        {
+            "start": 990.4,
+            "end": 992.4,
+            "text": " inside our DFS"
+        },
+        {
+            "start": 992.4,
+            "end": 994.4,
+            "text": " and the graph's articulation point"
+        },
+        {
+            "start": 994.4,
+            "end": 996.4,
+            "text": " is the right conditions"
+        },
+        {
+            "start": 996.4,
+            "end": 998.4,
+            "text": " For any root node"
+        },
+        {
+            "start": 998.4,
+            "end": 1000.4,
+            "text": " the parent value"
+        },
+        {
+            "start": 1000.4,
+            "end": 1002.4,
+            "text": " is equal to 1"
+        },
+        {
+            "start": 1002.4,
+            "end": 1004.4,
+            "text": " That becomes an articulation point"
+        },
+        {
+            "start": 1004.4,
+            "end": 1006.4,
+            "text": " only and only"
+        },
+        {
+            "start": 1006.4,
+            "end": 1008.4,
+            "text": " if the number of disconnected"
+        },
+        {
+            "start": 1008.4,
+            "end": 1010.4,
+            "text": " disconnected"
+        },
+        {
+            "start": 1010.4,
+            "end": 1012.4,
+            "text": " children"
+        },
+        {
+            "start": 1012.4,
+            "end": 1014.4,
+            "text": " becomes greater than 1"
+        },
+        {
+            "start": 1014.4,
+            "end": 1016.4,
+            "text": " So this condition is"
+        },
+        {
+            "start": 1016.4,
+            "end": 1018.4,
+            "text": " the articulation point of root node"
+        },
+        {
+            "start": 1018.4,
+            "end": 1020.4,
+            "text": " Now let's talk about"
+        },
+        {
+            "start": 1020.4,
+            "end": 1022.4,
+            "text": " non root node becoming"
+        },
+        {
+            "start": 1022.4,
+            "end": 1024.4,
+            "text": " articulation point"
+        },
+        {
+            "start": 1024.4,
+            "end": 1026.4,
+            "text": " So we minimize this"
+        },
+        {
+            "start": 1026.4,
+            "end": 1028.4,
+            "text": " non root node"
+        },
+        {
+            "start": 1028.4,
+            "end": 1030.4,
+            "text": " when we meet this condition"
+        },
+        {
+            "start": 1030.4,
+            "end": 1032.4,
+            "text": " Basically"
+        },
+        {
+            "start": 1032.4,
+            "end": 1034.4,
+            "text": " if our low of"
+        },
+        {
+            "start": 1034.4,
+            "end": 1036.4,
+            "text": " any neighbor value"
+        },
+        {
+            "start": 1036.4,
+            "end": 1038.4,
+            "text": " becomes greater than or equal"
+        },
+        {
+            "start": 1038.4,
+            "end": 1040.4,
+            "text": " the condition of becoming"
+        },
+        {
+            "start": 1040.4,
+            "end": 1042.4,
+            "text": " an articulation point"
+        },
+        {
+            "start": 1042.4,
+            "end": 1044.4,
+            "text": " for a non root node"
+        },
+        {
+            "start": 1044.4,
+            "end": 1046.4,
+            "text": " the parent value"
+        },
+        {
+            "start": 1046.4,
+            "end": 1048.4,
+            "text": " is not equal to minus 1"
+        },
+        {
+            "start": 1048.4,
+            "end": 1050.4,
+            "text": " So this is the condition"
+        },
+        {
+            "start": 1050.4,
+            "end": 1052.4,
+            "text": " Now what does this condition mean"
+        },
+        {
+            "start": 1052.4,
+            "end": 1054.4,
+            "text": " Let's suppose we have"
+        },
+        {
+            "start": 1054.4,
+            "end": 1056.4,
+            "text": " a U point"
+        },
+        {
+            "start": 1056.4,
+            "end": 1058.4,
+            "text": " and a V point"
+        },
+        {
+            "start": 1058.4,
+            "end": 1060.4,
+            "text": " V is the next sub graph"
+        },
+        {
+            "start": 1060.4,
+            "end": 1062.4,
+            "text": " and the next different connections"
+        },
+        {
+            "start": 1062.4,
+            "end": 1064.4,
+            "text": " is the form"
+        },
+        {
+            "start": 1064.4,
+            "end": 1066.4,
+            "text": " U is the next sub graph"
+        },
+        {
+            "start": 1066.4,
+            "end": 1068.4,
+            "text": " which has a different connection"
+        },
+        {
+            "start": 1068.4,
+            "end": 1070.4,
+            "text": " and a U"
+        },
+        {
+            "start": 1070.4,
+            "end": 1072.4,
+            "text": " and V is the particular edge"
+        },
+        {
+            "start": 1072.4,
+            "end": 1074.4,
+            "text": " for U"
+        },
+        {
+            "start": 1074.4,
+            "end": 1076.4,
+            "text": " We analyze the neighbor V"
+        },
+        {
+            "start": 1076.4,
+            "end": 1078.4,
+            "text": " So what is the lowest point"
+        },
+        {
+            "start": 1078.4,
+            "end": 1080.4,
+            "text": " The lowest point is the lowest"
+        },
+        {
+            "start": 1080.4,
+            "end": 1082.4,
+            "text": " discovery time"
+        },
+        {
+            "start": 1082.4,
+            "end": 1084.4,
+            "text": " which means"
+        },
+        {
+            "start": 1084.4,
+            "end": 1086.4,
+            "text": " we reach the lowest node"
+        },
+        {
+            "start": 1086.4,
+            "end": 1088.4,
+            "text": " so V"
+        },
+        {
+            "start": 1088.4,
+            "end": 1090.4,
+            "text": " or the most reachable nodes"
+        },
+        {
+            "start": 1090.4,
+            "end": 1092.4,
+            "text": " which is the lowest discovery time"
+        },
+        {
+            "start": 1092.4,
+            "end": 1094.4,
+            "text": " which node is the most reachable node"
+        },
+        {
+            "start": 1094.4,
+            "end": 1096.4,
+            "text": " which is greater than or equal"
+        },
+        {
+            "start": 1096.4,
+            "end": 1098.4,
+            "text": " then the discovery time of U"
+        },
+        {
+            "start": 1098.4,
+            "end": 1100.4,
+            "text": " means that"
+        },
+        {
+            "start": 1100.4,
+            "end": 1102.4,
+            "text": " if we reach U"
+        },
+        {
+            "start": 1102.4,
+            "end": 1104.4,
+            "text": " then we reach V"
+        },
+        {
+            "start": 1104.4,
+            "end": 1106.4,
+            "text": " and there is no other way"
+        },
+        {
+            "start": 1106.4,
+            "end": 1108.4,
+            "text": " to reach V"
+        },
+        {
+            "start": 1108.4,
+            "end": 1110.4,
+            "text": " Only through U"
+        },
+        {
+            "start": 1110.4,
+            "end": 1112.4,
+            "text": " we can reach V"
+        },
+        {
+            "start": 1112.4,
+            "end": 1114.4,
+            "text": " So the discovery time"
+        },
+        {
+            "start": 1114.4,
+            "end": 1116.4,
+            "text": " will be less"
+        },
+        {
+            "start": 1116.4,
+            "end": 1118.4,
+            "text": " compared to V"
+        },
+        {
+            "start": 1118.4,
+            "end": 1120.4,
+            "text": " and V where"
+        },
+        {
+            "start": 1120.4,
+            "end": 1122.4,
+            "text": " we can reach the lowest"
+        },
+        {
+            "start": 1122.4,
+            "end": 1124.4,
+            "text": " discovery time"
+        },
+        {
+            "start": 1124.4,
+            "end": 1126.4,
+            "text": " and V where"
+        },
+        {
+            "start": 1126.4,
+            "end": 1128.4,
+            "text": " we can reach the lowest discovery time"
+        },
+        {
+            "start": 1128.4,
+            "end": 1130.4,
+            "text": " and V"
+        },
+        {
+            "start": 1130.4,
+            "end": 1132.4,
+            "text": " and V"
+        },
+        {
+            "start": 1132.4,
+            "end": 1134.4,
+            "text": " and V"
+        },
+        {
+            "start": 1134.4,
+            "end": 1136.4,
+            "text": " and V"
+        },
+        {
+            "start": 1136.4,
+            "end": 1138.4,
+            "text": " and V"
+        },
+        {
+            "start": 1138.4,
+            "end": 1140.4,
+            "text": " and V"
+        },
+        {
+            "start": 1140.4,
+            "end": 1142.4,
+            "text": " and V"
+        },
+        {
+            "start": 1142.4,
+            "end": 1144.4,
+            "text": " and V"
+        },
+        {
+            "start": 1144.4,
+            "end": 1146.4,
+            "text": " and V"
+        },
+        {
+            "start": 1146.4,
+            "end": 1148.4,
+            "text": " and V"
+        },
+        {
+            "start": 1148.4,
+            "end": 1150.4,
+            "text": " and V"
+        },
+        {
+            "start": 1150.4,
+            "end": 1152.4,
+            "text": " and WE"
+        },
+        {
+            "start": 1152.4,
+            "end": 1154.4,
+            "text": " and WE"
+        },
+        {
+            "start": 1154.4,
+            "end": 1156.4,
+            "text": " and WE"
+        },
+        {
+            "start": 1156.4,
+            "end": 1158.4,
+            "text": " and WE"
+        },
+        {
+            "start": 1158.4,
+            "end": 1160.4,
+            "text": " and V"
+        },
+        {
+            "start": 1160.4,
+            "end": 1162.4,
+            "text": " and we reach V"
+        },
+        {
+            "start": 1162.4,
+            "end": 1163.4,
+            "text": " and us"
+        },
+        {
+            "start": 1163.4,
+            "end": 1165.4,
+            "text": " so zero"
+        },
+        {
+            "start": 1165.4,
+            "end": 1166.4,
+            "text": " and we reach V"
+        },
+        {
+            "start": 1166.4,
+            "end": 1168.4,
+            "text": " and V"
+        },
+        {
+            "start": 1168.4,
+            "end": 1172.4,
+            "text": " and we reach we reach V"
+        },
+        {
+            "start": 1172.4,
+            "end": 1174.4,
+            "text": " and V"
+        },
+        {
+            "start": 1174.4,
+            "end": 1176.4,
+            "text": " and we reach V"
+        },
+        {
+            "start": 1176.4,
+            "end": 1178.4,
+            "text": " and V"
+        },
+        {
+            "start": 1178.4,
+            "end": 1184.4,
+            "text": " کی lowest value just the V points reachable node just the V points that will be the discovery of you."
+        },
+        {
+            "start": 1184.4,
+            "end": 1189.4,
+            "text": " But in that case if we remove U, then this graph will disconnect."
+        },
+        {
+            "start": 1189.4,
+            "end": 1194.4,
+            "text": " So greater than condition we get because in that case we talk about single path."
+        },
+        {
+            "start": 1194.4,
+            "end": 1199.4,
+            "text": " And equal to condition also because in that condition U is an alternate path exists."
+        },
+        {
+            "start": 1199.4,
+            "end": 1205.4,
+            "text": " But we do not talk about that particular thing but we will not talk about U."
+        },
+        {
+            "start": 1205.4,
+            "end": 1210.4,
+            "text": " Because that path will basically lead to this condition."
+        },
+        {
+            "start": 1210.4,
+            "end": 1214.4,
+            "text": " But that is not the condition for articulation point."
+        },
+        {
+            "start": 1214.4,
+            "end": 1223.4,
+            "text": " This is our articulation point condition and in this way we use the discovery time and lowest reachable time to find out the articulation point."
+        },
+        {
+            "start": 1223.4,
+            "end": 1230.4,
+            "text": " So in the articulation point we will check this particular condition and the articulation point can exist there."
+        },
+        {
+            "start": 1230.4,
+            "end": 1235.4,
+            "text": " Where we have V, this is an unvisited neighbor."
+        },
+        {
+            "start": 1235.4,
+            "end": 1240.4,
+            "text": " This is an unvisited neighbor's case where we can exist in the non-root node."
+        },
+        {
+            "start": 1240.4,
+            "end": 1254.4,
+            "text": " Why is that? That is because if we are already going to U, then we can say that we have seen V and we have already visited V."
+        },
+        {
+            "start": 1254.4,
+            "end": 1259.4,
+            "text": " That means there is an alternate path that already has visited V."
+        },
+        {
+            "start": 1259.4,
+            "end": 1268.4,
+            "text": " In this case we cannot reach U because if we remove U, then there is an alternate path that connects to other graphs."
+        },
+        {
+            "start": 1268.4,
+            "end": 1277.4,
+            "text": " That is why articulation point for this U and this V can only exist if we are a unvisited neighbor."
+        },
+        {
+            "start": 1277.4,
+            "end": 1282.4,
+            "text": " So these are two conditions for having an articulation point in the graph."
+        },
+        {
+            "start": 1282.4,
+            "end": 1285.4,
+            "text": " Now how we will write the pseudo code in these two conditions?"
+        },
+        {
+            "start": 1285.4,
+            "end": 1291.4,
+            "text": " First of all, we have to track the number of children for each node."
+        },
+        {
+            "start": 1291.4,
+            "end": 1293.4,
+            "text": " Because we do not know whether the node is root node or not."
+        },
+        {
+            "start": 1293.4,
+            "end": 1297.4,
+            "text": " So we will track the number of disconnected children for each node."
+        },
+        {
+            "start": 1297.4,
+            "end": 1302.4,
+            "text": " So let us have a children count which we can initialize with zero."
+        },
+        {
+            "start": 1302.4,
+            "end": 1303.4,
+            "text": " And what does the number of children mean?"
+        },
+        {
+            "start": 1303.4,
+            "end": 1306.4,
+            "text": " Children means unvisited neighbors."
+        },
+        {
+            "start": 1306.4,
+            "end": 1310.4,
+            "text": " So whenever any neighbor will be unvisited, that is in this particular if condition."
+        },
+        {
+            "start": 1311.4,
+            "end": 1314.4,
+            "text": " Here we will plus our children count."
+        },
+        {
+            "start": 1314.4,
+            "end": 1319.4,
+            "text": " So here we will plus our children count."
+        },
+        {
+            "start": 1319.4,
+            "end": 1325.4,
+            "text": " And as soon as we track all the numbers of all the numbers of the node, we will track them."
+        },
+        {
+            "start": 1325.4,
+            "end": 1330.4,
+            "text": " Last but not least, we can check if there is any node for U or if that is a root node."
+        },
+        {
+            "start": 1330.4,
+            "end": 1335.4,
+            "text": " So that means if a parent of U was a minus, which means there was a root node."
+        },
+        {
+            "start": 1335.4,
+            "end": 1339.4,
+            "text": " And for that, the value of children becomes greater than 1."
+        },
+        {
+            "start": 1339.4,
+            "end": 1342.4,
+            "text": " That means greater than 1 children exist."
+        },
+        {
+            "start": 1342.4,
+            "end": 1347.4,
+            "text": " So in that case, we will say that this is the condition of an articulation point."
+        },
+        {
+            "start": 1347.4,
+            "end": 1352.4,
+            "text": " In that case, the U-valor node or U-valor vertex is going to become an articulation point."
+        },
+        {
+            "start": 1352.4,
+            "end": 1354.4,
+            "text": " So this is our first case."
+        },
+        {
+            "start": 1354.4,
+            "end": 1355.4,
+            "text": " Now come second case."
+        },
+        {
+            "start": 1355.4,
+            "end": 1362.4,
+            "text": " Second case means that every non-root node, when unvisited neighbor satisfies this condition,"
+        },
+        {
+            "start": 1362.4,
+            "end": 1364.4,
+            "text": " that is the condition of the articulation point."
+        },
+        {
+            "start": 1364.4,
+            "end": 1368.4,
+            "text": " So in the case of unvisited neighbor, we will check our second condition."
+        },
+        {
+            "start": 1368.4,
+            "end": 1371.4,
+            "text": " Let us resize this."
+        },
+        {
+            "start": 1373.4,
+            "end": 1375.4,
+            "text": " We can check for the articulation condition here."
+        },
+        {
+            "start": 1375.4,
+            "end": 1381.4,
+            "text": " If our root node is unvisited, which means that parent of U is not equal to minus 1."
+        },
+        {
+            "start": 1381.4,
+            "end": 1391.4,
+            "text": " And the second condition is that the low of V becomes greater than or equal to our discovery time of U."
+        },
+        {
+            "start": 1391.4,
+            "end": 1398.4,
+            "text": " That means this is also the condition of articulation point, where U-valu will be an articulation point."
+        },
+        {
+            "start": 1398.4,
+            "end": 1403.4,
+            "text": " That means, these are critical points, where U is removed, then our graph will be disconnected."
+        },
+        {
+            "start": 1403.4,
+            "end": 1409.4,
+            "text": " And this is the entire logic for finding articulation points in a graph using Tajans algorithm."
+        },
+        {
+            "start": 1409.4,
+            "end": 1414.4,
+            "text": " So, Tajans algorithm has nothing but discovery time and lowest discovery time logic."
+        },
+        {
+            "start": 1414.4,
+            "end": 1416.4,
+            "text": " How Tajans update lowest discovery time?"
+        },
+        {
+            "start": 1416.4,
+            "end": 1418.4,
+            "text": " We have already seen that."
+        },
+        {
+            "start": 1418.4,
+            "end": 1422.4,
+            "text": " We have to add two cases of articulation points in it."
+        },
+        {
+            "start": 1422.4,
+            "end": 1424.4,
+            "text": " And we will add them logically."
+        },
+        {
+            "start": 1424.4,
+            "end": 1428.4,
+            "text": " So this is the change that we get in normal Tajans algorithm code."
+        },
+        {
+            "start": 1428.4,
+            "end": 1433.4,
+            "text": " Now let us convert this entire pseudo code into the S.H.I.P.L.A.S.S.C.D. of articulation point."
+        },
+        {
+            "start": 1433.4,
+            "end": 1436.4,
+            "text": " So, for the code of articulation point, we will take an example problem."
+        },
+        {
+            "start": 1436.4,
+            "end": 1444.4,
+            "text": " This problem is, which we will solve, and this problem will have a direct application of articulation point or a direct application of Tajans algorithm."
+        },
+        {
+            "start": 1445.4,
+            "end": 1449.4,
+            "text": " Basically, the question is, in this way, generally, we have OAs."
+        },
+        {
+            "start": 1449.4,
+            "end": 1453.4,
+            "text": " The question is, we have a telephone company, which has a telephone cable network."
+        },
+        {
+            "start": 1453.4,
+            "end": 1457.4,
+            "text": " So, what are they doing? They are connecting different places via cable networks."
+        },
+        {
+            "start": 1457.4,
+            "end": 1461.4,
+            "text": " So, one by one, they are integers, which are denoted by the number of places."
+        },
+        {
+            "start": 1461.4,
+            "end": 1464.4,
+            "text": " There are two places of the same number."
+        },
+        {
+            "start": 1464.4,
+            "end": 1470.4,
+            "text": " That means, if the value of n is 5, then this place will be 1, 2, 3, 4."
+        },
+        {
+            "start": 1470.4,
+            "end": 1473.4,
+            "text": " So, these are five places, which will connect to different cables."
+        },
+        {
+            "start": 1473.4,
+            "end": 1478.4,
+            "text": " Now, the question says, the lines are directly, which means, they can be transferred directly to the data."
+        },
+        {
+            "start": 1478.4,
+            "end": 1481.4,
+            "text": " And we always connect together two places."
+        },
+        {
+            "start": 1481.4,
+            "end": 1485.4,
+            "text": " And in each place, the lines end in our telephone exchange."
+        },
+        {
+            "start": 1485.4,
+            "end": 1492.4,
+            "text": " This basically describes the condition of an undirected graph, which we apply to the articulation point."
+        },
+        {
+            "start": 1492.4,
+            "end": 1495.4,
+            "text": " There is one telephone exchange in each place."
+        },
+        {
+            "start": 1495.4,
+            "end": 1499.4,
+            "text": " From each place, it is possible to reach through lines every other place."
+        },
+        {
+            "start": 1499.4,
+            "end": 1503.4,
+            "text": " However, it may not be a direct connection. It can go through several exchanges."
+        },
+        {
+            "start": 1503.4,
+            "end": 1507.4,
+            "text": " Which means, within any graph, there are two vertices between them,"
+        },
+        {
+            "start": 1507.4,
+            "end": 1509.4,
+            "text": " which are direct connection and direct edge."
+        },
+        {
+            "start": 1509.4,
+            "end": 1511.4,
+            "text": " Indirect edges can also be used."
+        },
+        {
+            "start": 1511.4,
+            "end": 1512.4,
+            "text": " Basically, indirect connections."
+        },
+        {
+            "start": 1512.4,
+            "end": 1516.4,
+            "text": " From time to time, power supply fails at a place, and then the exchange does not operate."
+        },
+        {
+            "start": 1516.4,
+            "end": 1519.4,
+            "text": " Basically, there are some critical points, articulation points, which are failed."
+        },
+        {
+            "start": 1519.4,
+            "end": 1523.4,
+            "text": " After which, the network breaks. Graph disconnects."
+        },
+        {
+            "start": 1523.4,
+            "end": 1526.4,
+            "text": " So, the problem is, officials from TLC realize that in such a case,"
+        },
+        {
+            "start": 1526.4,
+            "end": 1529.4,
+            "text": " it can happen that besides the fact that the place with the failure is unreachable."
+        },
+        {
+            "start": 1529.4,
+            "end": 1532.4,
+            "text": " This can also cause that some other places cannot connect to each other."
+        },
+        {
+            "start": 1532.4,
+            "end": 1535.4,
+            "text": " In such a case, we will say the place where the failure occurred is critical."
+        },
+        {
+            "start": 1535.4,
+            "end": 1539.4,
+            "text": " Now, the officials are trying to write a program for finding the number of all such critical points."
+        },
+        {
+            "start": 1539.4,
+            "end": 1545.4,
+            "text": " Basically, the articulation point condition is the whole question, which is described in the whole problem."
+        },
+        {
+            "start": 1545.4,
+            "end": 1550.4,
+            "text": " And in question, we have to find out the number of articulation points."
+        },
+        {
+            "start": 1550.4,
+            "end": 1554.4,
+            "text": " And in articulation points, in question, we have critical points."
+        },
+        {
+            "start": 1554.4,
+            "end": 1557.4,
+            "text": " Which is also another name for articulation point."
+        },
+        {
+            "start": 1557.4,
+            "end": 1560.4,
+            "text": " So, how we will find out the critical points, particularly in the graph."
+        },
+        {
+            "start": 1560.4,
+            "end": 1564.4,
+            "text": " If you want to read this problem in detail, then you can also pause."
+        },
+        {
+            "start": 1564.4,
+            "end": 1569.4,
+            "text": " What we will do is, in this problem, the second graph example is given to us."
+        },
+        {
+            "start": 1569.4,
+            "end": 1572.4,
+            "text": " For example, we will find out the number of articulation points for this graph."
+        },
+        {
+            "start": 1572.4,
+            "end": 1577.4,
+            "text": " So, if we draw this graph, then in the graph, there is an end value given here."
+        },
+        {
+            "start": 1577.4,
+            "end": 1580.4,
+            "text": " 6, you have described what is n, how it connects to."
+        },
+        {
+            "start": 1581.4,
+            "end": 1584.4,
+            "text": " So, n value is given in this particular graph."
+        },
+        {
+            "start": 1584.4,
+            "end": 1590.4,
+            "text": " Which means, we have zero vertex, one node, two, three, four and five."
+        },
+        {
+            "start": 1590.4,
+            "end": 1592.4,
+            "text": " So, in this way, we have five different nodes."
+        },
+        {
+            "start": 1592.4,
+            "end": 1598.4,
+            "text": " Now, the question in the question is created in this way, that our six vertices, they are actually marked from 1 to 6, not from 0 to 6."
+        },
+        {
+            "start": 1598.4,
+            "end": 1605.4,
+            "text": " So, if we represent this graph in this way, then this will be vertex 1, 2, 3, 4, 5 and 6."
+        },
+        {
+            "start": 1605.4,
+            "end": 1609.4,
+            "text": " So, in the input, we have given that 2 connection is 1 and 3."
+        },
+        {
+            "start": 1609.4,
+            "end": 1614.4,
+            "text": " 2 connection is 1 and 3, 2 is 2 connection is 1 and 3."
+        },
+        {
+            "start": 1614.4,
+            "end": 1619.4,
+            "text": " Which means, these two nodes are connected in the graph."
+        },
+        {
+            "start": 1619.4,
+            "end": 1622.4,
+            "text": " Similarly, 5 connection is 4, 6 and 2."
+        },
+        {
+            "start": 1622.4,
+            "end": 1627.4,
+            "text": " So, this is 5, this connection is 4, 6 and 2."
+        },
+        {
+            "start": 1627.4,
+            "end": 1631.4,
+            "text": " Which means, this vertex is connected like this."
+        },
+        {
+            "start": 1631.4,
+            "end": 1635.4,
+            "text": " So, the question is, we are not using one two three, we are starting our graph with zero."
+        },
+        {
+            "start": 1635.4,
+            "end": 1638.4,
+            "text": " Once we start, then we will not be able to do much."
+        },
+        {
+            "start": 1638.4,
+            "end": 1641.4,
+            "text": " But, we already know how to track our nodes from zero."
+        },
+        {
+            "start": 1641.4,
+            "end": 1646.4,
+            "text": " So, we will take the representation and basically, we have given the example in this graph."
+        },
+        {
+            "start": 1646.4,
+            "end": 1649.4,
+            "text": " This is the graph in which the n is equal to 6 vertices."
+        },
+        {
+            "start": 1649.4,
+            "end": 1655.4,
+            "text": " Now, we have to return the total number of critical points or the total number of articulation points."
+        },
+        {
+            "start": 1655.4,
+            "end": 1661.4,
+            "text": " If we remove this, this is not an articulation point, not an articulation point, not an articulation point, not an articulation point."
+        },
+        {
+            "start": 1661.4,
+            "end": 1666.4,
+            "text": " One, our articulation point is because we removed it, then the graph will disconnect."
+        },
+        {
+            "start": 1666.4,
+            "end": 1669.4,
+            "text": " Similarly, if we remove the four articulation points, then the graph will disconnect."
+        },
+        {
+            "start": 1669.4,
+            "end": 1672.4,
+            "text": " So, our answer will be that it is going to be equal to 2."
+        },
+        {
+            "start": 1672.4,
+            "end": 1675.4,
+            "text": " The same thing is given in the sample output."
+        },
+        {
+            "start": 1675.4,
+            "end": 1677.4,
+            "text": " The second example is equal to 2."
+        },
+        {
+            "start": 1677.4,
+            "end": 1681.4,
+            "text": " So, we will write the same graph as our articulation point as our code."
+        },
+        {
+            "start": 1681.4,
+            "end": 1684.4,
+            "text": " In the code, I have already created the graph."
+        },
+        {
+            "start": 1684.4,
+            "end": 1686.4,
+            "text": " I have created this class called graph."
+        },
+        {
+            "start": 1686.4,
+            "end": 1690.4,
+            "text": " We are stored in the adjacency list of our graph edges."
+        },
+        {
+            "start": 1690.4,
+            "end": 1694.4,
+            "text": " We are doing the total number of vertices, we are doing the graph from the initialize."
+        },
+        {
+            "start": 1694.4,
+            "end": 1697.4,
+            "text": " We are adding all edges to the use and v and v."
+        },
+        {
+            "start": 1697.4,
+            "end": 1701.4,
+            "text": " We are creating a undirector graph connection."
+        },
+        {
+            "start": 1701.4,
+            "end": 1706.4,
+            "text": " This is our function, which we have to return the total number of articulation points."
+        },
+        {
+            "start": 1706.4,
+            "end": 1708.4,
+            "text": " Similarly, we have created the graph."
+        },
+        {
+            "start": 1708.4,
+            "end": 1711.4,
+            "text": " The connection of 1 and 0 is connected to 1 and 2."
+        },
+        {
+            "start": 1711.4,
+            "end": 1713.4,
+            "text": " So, these connections are connected."
+        },
+        {
+            "start": 1713.4,
+            "end": 1715.4,
+            "text": " The connection of 4 is connected to 3, 5 and 1."
+        },
+        {
+            "start": 1715.4,
+            "end": 1718.4,
+            "text": " So, the connection of 4 is connected to 3, 5 and 1."
+        },
+        {
+            "start": 1718.4,
+            "end": 1720.4,
+            "text": " So, this is the same graph that I have created."
+        },
+        {
+            "start": 1720.4,
+            "end": 1723.4,
+            "text": " Now, let's complete the code for articulation points."
+        },
+        {
+            "start": 1723.4,
+            "end": 1729.4,
+            "text": " Now, before completing the articulation points, let's write the whole logic of the Targins algorithm."
+        },
+        {
+            "start": 1729.4,
+            "end": 1732.4,
+            "text": " In our DFS function."
+        },
+        {
+            "start": 1732.4,
+            "end": 1735.4,
+            "text": " So, we will write the logic of the DFS in the Targins."
+        },
+        {
+            "start": 1735.4,
+            "end": 1740.4,
+            "text": " Before that, let's also create some values that we will use for the Targins."
+        },
+        {
+            "start": 1740.4,
+            "end": 1741.4,
+            "text": " We will need time for that."
+        },
+        {
+            "start": 1741.4,
+            "end": 1749.4,
+            "text": " And we will also need a vector of integer values, which we will do our discovery time and our low time."
+        },
+        {
+            "start": 1750.4,
+            "end": 1752.4,
+            "text": " So, these two values are initialized."
+        },
+        {
+            "start": 1752.4,
+            "end": 1756.4,
+            "text": " Whenever we talk about any graph, we will need time to initialize it."
+        },
+        {
+            "start": 1756.4,
+            "end": 1761.4,
+            "text": " And we will resize the discovery time with the vertex v values."
+        },
+        {
+            "start": 1761.4,
+            "end": 1766.4,
+            "text": " Similarly, we will resize the low cobi with vertex v values."
+        },
+        {
+            "start": 1766.4,
+            "end": 1767.4,
+            "text": " And let's come here."
+        },
+        {
+            "start": 1767.4,
+            "end": 1770.4,
+            "text": " In the code of DFS, we have a UI."
+        },
+        {
+            "start": 1770.4,
+            "end": 1773.4,
+            "text": " We will pass a parent value of u."
+        },
+        {
+            "start": 1773.4,
+            "end": 1778.4,
+            "text": " Along with that, we will get the Boolean vector visited."
+        },
+        {
+            "start": 1778.4,
+            "end": 1780.4,
+            "text": " So, these values are going to come to us."
+        },
+        {
+            "start": 1780.4,
+            "end": 1783.4,
+            "text": " First of all, we will mark the view of u as true."
+        },
+        {
+            "start": 1783.4,
+            "end": 1791.4,
+            "text": " And, we will initialize the discovery time with low of u equal to plus plus time."
+        },
+        {
+            "start": 1791.4,
+            "end": 1797.4,
+            "text": " Then, we will create one more variable, which we will store in our current node."
+        },
+        {
+            "start": 1797.4,
+            "end": 1799.4,
+            "text": " We will apply the loop on all the neighbors."
+        },
+        {
+            "start": 1799.4,
+            "end": 1804.4,
+            "text": " Where all the neighbors of u will come from, we will come from the adjacency list."
+        },
+        {
+            "start": 1804.4,
+            "end": 1811.4,
+            "text": " For integer i equal to 0, i less than adjacency list of u dot size i plus plus."
+        },
+        {
+            "start": 1811.4,
+            "end": 1816.4,
+            "text": " Every neighbor v will come from adjacency list of u comma i."
+        },
+        {
+            "start": 1816.4,
+            "end": 1818.4,
+            "text": " So, this will be the i-th neighbor of u."
+        },
+        {
+            "start": 1818.4,
+            "end": 1820.4,
+            "text": " Now, we will check the conditions."
+        },
+        {
+            "start": 1820.4,
+            "end": 1822.4,
+            "text": " If v is not visited."
+        },
+        {
+            "start": 1822.4,
+            "end": 1827.4,
+            "text": " If v is not visited, in this case, first of all, we will visit the DFS."
+        },
+        {
+            "start": 1827.4,
+            "end": 1830.4,
+            "text": " We will visit the V and who will be the parent?"
+        },
+        {
+            "start": 1830.4,
+            "end": 1832.4,
+            "text": " This time, the parent value will be u."
+        },
+        {
+            "start": 1832.4,
+            "end": 1834.4,
+            "text": " So, this is the DFS logic."
+        },
+        {
+            "start": 1834.4,
+            "end": 1836.4,
+            "text": " Parent value will be u for this time."
+        },
+        {
+            "start": 1836.4,
+            "end": 1838.4,
+            "text": " Plus, we will visit it."
+        },
+        {
+            "start": 1838.4,
+            "end": 1840.4,
+            "text": " Then, we will update our low."
+        },
+        {
+            "start": 1840.4,
+            "end": 1849.4,
+            "text": " So, the low is going to be minimum of u and low of v."
+        },
+        {
+            "start": 1849.4,
+            "end": 1852.4,
+            "text": " So, all the neighbors of v are reachable."
+        },
+        {
+            "start": 1852.4,
+            "end": 1854.4,
+            "text": " That is why we are considering low of v."
+        },
+        {
+            "start": 1854.4,
+            "end": 1857.4,
+            "text": " Then, our articulation point will be conditioned."
+        },
+        {
+            "start": 1857.4,
+            "end": 1859.4,
+            "text": " When will the articulation point be?"
+        },
+        {
+            "start": 1859.4,
+            "end": 1861.4,
+            "text": " When we have non-root node."
+        },
+        {
+            "start": 1861.4,
+            "end": 1864.4,
+            "text": " Which means parent of u is not equal to minus 1."
+        },
+        {
+            "start": 1864.4,
+            "end": 1871.4,
+            "text": " And, the condition of articulation point is that low of v becomes greater than equal to discovery time of u."
+        },
+        {
+            "start": 1871.4,
+            "end": 1876.4,
+            "text": " In this case, we are not storing the articulation point."
+        },
+        {
+            "start": 1876.4,
+            "end": 1880.4,
+            "text": " So, let me just write your articulation point."
+        },
+        {
+            "start": 1880.4,
+            "end": 1883.4,
+            "text": " Yes, let us give a critical point."
+        },
+        {
+            "start": 1883.4,
+            "end": 1886.4,
+            "text": " This is the condition for critical point."
+        },
+        {
+            "start": 1886.4,
+            "end": 1889.4,
+            "text": " Similarly, here, L-sip condition will come to us."
+        },
+        {
+            "start": 1889.4,
+            "end": 1891.4,
+            "text": " If we have already visited it,"
+        },
+        {
+            "start": 1891.4,
+            "end": 1895.4,
+            "text": " but v is not the parent of u."
+        },
+        {
+            "start": 1895.4,
+            "end": 1897.4,
+            "text": " So, in this case, we simply want to update our low."
+        },
+        {
+            "start": 1897.4,
+            "end": 1899.4,
+            "text": " And, this time, we want to update our low."
+        },
+        {
+            "start": 1899.4,
+            "end": 1901.4,
+            "text": " We will use the discovery time of v."
+        },
+        {
+            "start": 1901.4,
+            "end": 1902.4,
+            "text": " Because, we cannot visit it."
+        },
+        {
+            "start": 1902.4,
+            "end": 1904.4,
+            "text": " So, we cannot go to the neighbors."
+        },
+        {
+            "start": 1904.4,
+            "end": 1906.4,
+            "text": " So, we will consider the discovery time of v."
+        },
+        {
+            "start": 1906.4,
+            "end": 1908.4,
+            "text": " We will not consider the low value."
+        },
+        {
+            "start": 1908.4,
+            "end": 1910.4,
+            "text": " So, this is the logic for the targets."
+        },
+        {
+            "start": 1910.4,
+            "end": 1914.4,
+            "text": " And, in the last case, we will handle the root node case."
+        },
+        {
+            "start": 1914.4,
+            "end": 1917.4,
+            "text": " Basically, if the parent of u equals minus 1,"
+        },
+        {
+            "start": 1917.4,
+            "end": 1919.4,
+            "text": " which means the root node case,"
+        },
+        {
+            "start": 1919.4,
+            "end": 1921.4,
+            "text": " and the children value becomes greater than 1."
+        },
+        {
+            "start": 1921.4,
+            "end": 1924.4,
+            "text": " So, here, children are also doing plus plus."
+        },
+        {
+            "start": 1924.4,
+            "end": 1928.4,
+            "text": " So, the children value becomes plus plus."
+        },
+        {
+            "start": 1928.4,
+            "end": 1930.4,
+            "text": " So, here, if plus plus is,"
+        },
+        {
+            "start": 1930.4,
+            "end": 1934.4,
+            "text": " this is also the condition for articulation point or for critical point."
+        },
+        {
+            "start": 1934.4,
+            "end": 1936.4,
+            "text": " So, in this whole logic,"
+        },
+        {
+            "start": 1936.4,
+            "end": 1941.4,
+            "text": " our visited Boolean vector can also be removed from this."
+        },
+        {
+            "start": 1941.4,
+            "end": 1943.4,
+            "text": " This is a redundancy code."
+        },
+        {
+            "start": 1943.4,
+            "end": 1945.4,
+            "text": " Basically, no node is visited or not."
+        },
+        {
+            "start": 1945.4,
+            "end": 1951.4,
+            "text": " To track this, we can use the discovery time vector directly."
+        },
+        {
+            "start": 1951.4,
+            "end": 1953.4,
+            "text": " What is the discovery time?"
+        },
+        {
+            "start": 1953.4,
+            "end": 1955.4,
+            "text": " We update the discovery time."
+        },
+        {
+            "start": 1955.4,
+            "end": 1958.4,
+            "text": " When we visit the first time node,"
+        },
+        {
+            "start": 1958.4,
+            "end": 1960.4,
+            "text": " we cannot visit the same node."
+        },
+        {
+            "start": 1960.4,
+            "end": 1965.4,
+            "text": " So, what if I use this discovery time to do the same work"
+        },
+        {
+            "start": 1965.4,
+            "end": 1967.4,
+            "text": " that we were visiting."
+        },
+        {
+            "start": 1967.4,
+            "end": 1968.4,
+            "text": " How?"
+        },
+        {
+            "start": 1968.4,
+            "end": 1971.4,
+            "text": " We can initialize the discovery time with minus 1 value."
+        },
+        {
+            "start": 1972.4,
+            "end": 1976.4,
+            "text": " So, for the node, the discovery time value is minus 1."
+        },
+        {
+            "start": 1976.4,
+            "end": 1977.4,
+            "text": " What is that?"
+        },
+        {
+            "start": 1977.4,
+            "end": 1979.4,
+            "text": " It is an unvisited node."
+        },
+        {
+            "start": 1979.4,
+            "end": 1981.4,
+            "text": " It is an unvisited node which is not visited."
+        },
+        {
+            "start": 1981.4,
+            "end": 1983.4,
+            "text": " For others, the discovery time will be positive."
+        },
+        {
+            "start": 1983.4,
+            "end": 1985.4,
+            "text": " Because when we update the discovery time,"
+        },
+        {
+            "start": 1985.4,
+            "end": 1987.4,
+            "text": " then the plus plus time value is the same."
+        },
+        {
+            "start": 1987.4,
+            "end": 1989.4,
+            "text": " So, we can track the visited,"
+        },
+        {
+            "start": 1989.4,
+            "end": 1991.4,
+            "text": " using the visited node,"
+        },
+        {
+            "start": 1991.4,
+            "end": 1993.4,
+            "text": " with the help of this discovery time."
+        },
+        {
+            "start": 1993.4,
+            "end": 1994.4,
+            "text": " How?"
+        },
+        {
+            "start": 1994.4,
+            "end": 1999.4,
+            "text": " Simply, we have to check that if discovery time of u equals to minus 1"
+        },
+        {
+            "start": 1999.4,
+            "end": 2001.4,
+            "text": " means that it is unvisited."
+        },
+        {
+            "start": 2001.4,
+            "end": 2003.4,
+            "text": " So, we will remove this visited node."
+        },
+        {
+            "start": 2003.4,
+            "end": 2007.4,
+            "text": " And I do not think we are using our visited node."
+        },
+        {
+            "start": 2007.4,
+            "end": 2009.4,
+            "text": " So, this is our articulation point condition."
+        },
+        {
+            "start": 2009.4,
+            "end": 2011.4,
+            "text": " This is our entire target."
+        },
+        {
+            "start": 2011.4,
+            "end": 2014.4,
+            "text": " Now, we have to send some data structures"
+        },
+        {
+            "start": 2014.4,
+            "end": 2017.4,
+            "text": " to actually store these articulation points."
+        },
+        {
+            "start": 2017.4,
+            "end": 2019.4,
+            "text": " So, these are the points that come to the function."
+        },
+        {
+            "start": 2019.4,
+            "end": 2021.4,
+            "text": " We initialize the values."
+        },
+        {
+            "start": 2021.4,
+            "end": 2023.4,
+            "text": " So, to store the articulation points,"
+        },
+        {
+            "start": 2023.4,
+            "end": 2025.4,
+            "text": " we can create a set."
+        },
+        {
+            "start": 2025.4,
+            "end": 2031.4,
+            "text": " And, in this, we will store the critical points."
+        },
+        {
+            "start": 2031.4,
+            "end": 2035.4,
+            "text": " Set code includes, let's include."
+        },
+        {
+            "start": 2035.4,
+            "end": 2039.4,
+            "text": " Set code includes the points that come to the DFS."
+        },
+        {
+            "start": 2039.4,
+            "end": 2041.4,
+            "text": " How will the DFS call?"
+        },
+        {
+            "start": 2041.4,
+            "end": 2043.4,
+            "text": " The normal DFS calls."
+        },
+        {
+            "start": 2043.4,
+            "end": 2047.4,
+            "text": " For all the end points or for all the vertices of the graph, V."
+        },
+        {
+            "start": 2047.4,
+            "end": 2049.4,
+            "text": " What we will do?"
+        },
+        {
+            "start": 2049.4,
+            "end": 2051.4,
+            "text": " If we have any vertex unvisited node,"
+        },
+        {
+            "start": 2051.4,
+            "end": 2054.4,
+            "text": " which means that the discovery time of any vertex i,"
+        },
+        {
+            "start": 2054.4,
+            "end": 2056.4,
+            "text": " it becomes equal to minus 1."
+        },
+        {
+            "start": 2056.4,
+            "end": 2058.4,
+            "text": " So, in this case, we will call the DFS."
+        },
+        {
+            "start": 2058.4,
+            "end": 2059.4,
+            "text": " We will call it the DFS."
+        },
+        {
+            "start": 2059.4,
+            "end": 2062.4,
+            "text": " For the vertex, we will initially use the parent to go to minus 1."
+        },
+        {
+            "start": 2062.4,
+            "end": 2063.4,
+            "text": " Because it is the root node."
+        },
+        {
+            "start": 2063.4,
+            "end": 2067.4,
+            "text": " And, we can pass our critical points to our set."
+        },
+        {
+            "start": 2067.4,
+            "end": 2070.4,
+            "text": " And, in the last, as an answer,"
+        },
+        {
+            "start": 2070.4,
+            "end": 2072.4,
+            "text": " if we return critical points,"
+        },
+        {
+            "start": 2072.4,
+            "end": 2077.4,
+            "text": " then we will return the critical points size from this particular function."
+        },
+        {
+            "start": 2077.4,
+            "end": 2079.4,
+            "text": " Here, we will handle the critical points."
+        },
+        {
+            "start": 2079.4,
+            "end": 2082.4,
+            "text": " We are basically in the DFS code."
+        },
+        {
+            "start": 2082.4,
+            "end": 2086.4,
+            "text": " We are basically going to get a set of integer values."
+        },
+        {
+            "start": 2086.4,
+            "end": 2089.4,
+            "text": " So, we will call this critical points."
+        },
+        {
+            "start": 2089.4,
+            "end": 2091.4,
+            "text": " And, as many critical points as we have,"
+        },
+        {
+            "start": 2091.4,
+            "end": 2095.4,
+            "text": " we will insert the new value in the set."
+        },
+        {
+            "start": 2095.4,
+            "end": 2098.4,
+            "text": " As the critical point, we will do the same thing here."
+        },
+        {
+            "start": 2098.4,
+            "end": 2101.4,
+            "text": " We will insert the new value in the critical points."
+        },
+        {
+            "start": 2101.4,
+            "end": 2103.4,
+            "text": " So, this is our entire code."
+        },
+        {
+            "start": 2103.4,
+            "end": 2105.4,
+            "text": " For our DFS,"
+        },
+        {
+            "start": 2105.4,
+            "end": 2108.4,
+            "text": " this is the complete code for articulation points function."
+        },
+        {
+            "start": 2108.4,
+            "end": 2109.4,
+            "text": " We will use the DFS."
+        },
+        {
+            "start": 2109.4,
+            "end": 2112.4,
+            "text": " And, here, we will print our number of articulation points."
+        },
+        {
+            "start": 2112.4,
+            "end": 2114.4,
+            "text": " So, let us save this code once."
+        },
+        {
+            "start": 2114.4,
+            "end": 2115.4,
+            "text": " Also, before we run the code,"
+        },
+        {
+            "start": 2115.4,
+            "end": 2117.4,
+            "text": " when we are calling the DFS,"
+        },
+        {
+            "start": 2117.4,
+            "end": 2121.4,
+            "text": " we also need to pass the critical points set."
+        },
+        {
+            "start": 2121.4,
+            "end": 2125.4,
+            "text": " And, here, we are checking if V is visited or not."
+        },
+        {
+            "start": 2125.4,
+            "end": 2128.4,
+            "text": " So, this should be discovery time of V,"
+        },
+        {
+            "start": 2128.4,
+            "end": 2130.4,
+            "text": " not discovery time of U."
+        },
+        {
+            "start": 2130.4,
+            "end": 2133.4,
+            "text": " Similarly, here, we will check the discovery time of I."
+        },
+        {
+            "start": 2133.4,
+            "end": 2135.4,
+            "text": " If I is visited or not."
+        },
+        {
+            "start": 2135.4,
+            "end": 2137.4,
+            "text": " We will save this code once and let us run it."
+        },
+        {
+            "start": 2137.4,
+            "end": 2139.4,
+            "text": " So, we have a number of critical points,"
+        },
+        {
+            "start": 2139.4,
+            "end": 2141.4,
+            "text": " a number of articulation points, I, equal to 2."
+        },
+        {
+            "start": 2141.4,
+            "end": 2143.4,
+            "text": " And, in fact, we can also print in the print."
+        },
+        {
+            "start": 2143.4,
+            "end": 2147.4,
+            "text": " So, before we return these points,"
+        },
+        {
+            "start": 2147.4,
+            "end": 2152.4,
+            "text": " let us also print the critical points."
+        },
+        {
+            "start": 2152.4,
+            "end": 2154.4,
+            "text": " To print the critical points,"
+        },
+        {
+            "start": 2154.4,
+            "end": 2156.4,
+            "text": " let us have the values."
+        },
+        {
+            "start": 2156.4,
+            "end": 2159.4,
+            "text": " The points we have here,"
+        },
+        {
+            "start": 2159.4,
+            "end": 2161.4,
+            "text": " from critical points,"
+        },
+        {
+            "start": 2161.4,
+            "end": 2165.4,
+            "text": " let us see how the value"
+        },
+        {
+            "start": 2165.4,
+            "end": 2167.4,
+            "text": " is with some space."
+        },
+        {
+            "start": 2167.4,
+            "end": 2169.4,
+            "text": " And, let us do,"
+        },
+        {
+            "start": 2169.4,
+            "end": 2171.4,
+            "text": " end of,"
+        },
+        {
+            "start": 2171.4,
+            "end": 2172.4,
+            "text": " line."
+        },
+        {
+            "start": 2172.4,
+            "end": 2174.4,
+            "text": " We will run it by saving it."
+        },
+        {
+            "start": 2174.4,
+            "end": 2176.4,
+            "text": " So, we have two critical points, 1 and 4."
+        },
+        {
+            "start": 2176.4,
+            "end": 2178.4,
+            "text": " And, if we look at our graph,"
+        },
+        {
+            "start": 2178.4,
+            "end": 2180.4,
+            "text": " we have two critical points,"
+        },
+        {
+            "start": 2180.4,
+            "end": 2182.4,
+            "text": " two articulation points, 1 and 4,"
+        },
+        {
+            "start": 2182.4,
+            "end": 2185.4,
+            "text": " which we have figured out with the margins of the algorithm."
+        },
+        {
+            "start": 2185.4,
+            "end": 2188.4,
+            "text": " So, I hope that today's lecture will come to an end."
+        },
+        {
+            "start": 2188.4,
+            "end": 2189.4,
+            "text": " We will come to an end."
+        },
+        {
+            "start": 2189.4,
+            "end": 2191.4,
+            "text": " There is a very simple algorithm."
+        },
+        {
+            "start": 2191.4,
+            "end": 2193.4,
+            "text": " We use the DFS,"
+        },
+        {
+            "start": 2193.4,
+            "end": 2195.4,
+            "text": " and we use the logic of local logic."
+        },
+        {
+            "start": 2195.4,
+            "end": 2197.4,
+            "text": " And, similarly, we used the logic of the last lecture"
+        },
+        {
+            "start": 2197.4,
+            "end": 2199.4,
+            "text": " to find the bridge in which we used it to find out the bridge."
+        },
+        {
+            "start": 2199.4,
+            "end": 2200.4,
+            "text": " With the margins of the algorithm."
+        },
+        {
+            "start": 2200.4,
+            "end": 2202.4,
+            "text": " So, if we have successfully completed today's lecture,"
+        },
+        {
+            "start": 2202.4,
+            "end": 2204.4,
+            "text": " then we can mark our attendance down in the comments."
+        },
+        {
+            "start": 2204.4,
+            "end": 2206.4,
+            "text": " And, we can also share our progress with me on Twitter,"
+        },
+        {
+            "start": 2206.4,
+            "end": 2208.4,
+            "text": " which we will get in the description box in the next video."
+        },
+        {
+            "start": 2208.4,
+            "end": 2209.4,
+            "text": " We will meet in the next video."
+        },
+        {
+            "start": 2209.4,
+            "end": 2210.4,
+            "text": " Today, we will meet in the next video."
+        },
+        {
+            "start": 2210.4,
+            "end": 2212.4,
+            "text": " Till then, keep learning and keep practicing."
+        }
+    ]
+}

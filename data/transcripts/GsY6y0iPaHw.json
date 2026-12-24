@@ -1,0 +1,4393 @@
+{
+    "video_id": "GsY6y0iPaHw",
+    "title": "L76. Implement LRU Cache | Linked List",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve an interesting DSC problem which is to design and implement an LRU cache. Now, if you have any other concept in this video, then we will get the latest data available also there is a link for a company-wise DSC sheet in the description box. To start, first of all, this is to design a least recently used cache and this is also problem number 146 on lead code. Now, first of all, we will discuss the solution in detail about the questions we have in detail. The questions we have already discussed in the clarity of the questions, they can also see the time stamps and they can also directly jump to the most optimal solution of the problem. So, the question is given to us, the cache is basically like a temporary storage for data which we store in it. We can imagine a part of the memory which we store in a small data which is used for fast retrieval and fast access. So, generally, our cache is limited or some capacity. So, the question given to us is given to us as well as some capacity. So, when we create our cache, we create some capacity with it. Now, in this cache, we will store data in the form of key value pairs. So, the data which we will put in the cache, we will first have the data in it and then we will store some value corresponding to it as well. Now, this cache is a special type of cache which is least recently used. LRU in the problem stands for least recently used. Which means, this is the cache of that type which we will use in the priority of that data which is used the most. So, the most recently used data which is used recently, now it is used. Its priority must be the cache to store because the probability of that data will be reused again and again so we will have to access it fast. And the least recently used data, which means the data is old, we will have to remove it from the cache and we will insert the new data in it. So, this is what a least recently used cache stands for. Now, in the problem of LRU cache, we have to complete two functions in the cache. So, basically, we have an LRU cache called a class which is in which we have the constructor. The constructor will have a capacity defined within us and these are the two functions that we have to complete. This is our gate function which if we give any key to it, then we want to get its value corresponding to it. This is our port function which we want to store on a new key value pair in our cache. Now, whenever we want to store on a new key value pair in the cache, if the capacity of the cache is already re-reached, then we will delete the latest recently used items and then we will store on a new item in the cache. And when we are talking about the usage of data, whenever we are talking about a new data or a new data is getting it. In both these operations, we believe that our pair is using it. So, if we consider this an example, then we will be crystal clear that what we are going to do. So, first of all, we have to create a least recently used cache with a capacity of two. A capacity of two means that we have two spaces which we can allocate to our two key value pairs. We can assume that the most recent data is the latest recent data which has been pasted. So, first of all, we will put one and one in the cache. So, we will put this pair in the cache. So, this is definitely our most recent data and the least recent use data is still missing. After that, we will put two and two pairs in the cache. Now, when we put two and two pairs in the cache, this will become our most recent data. So, what we will do is, we will remove the old data from here and put the least recent data in the cache. And here we will store our most recent data. After that, we want to get the value of one. So, what is the value of one? The value of one is equal to one. So, we have to answer this one. Now, when we are printing the value of one, then we have used this data again. So, this will be used in most recent. So, we will shift two and two here. One and one will become most recent, two and two will become our least recent. Then, we want to store one more value pair, which is 3.3 in our cache. Now, to store three, we will need to delete the least recent. First, we will make a place because this cache is already in the cache. Which is two. So, to make a place here, we used the least recent data. We used the first one. The old one is already missing. Because after two, we have used one. So, one is missing. The old one is missing. So, we will delete this data and store our new pair here. Now, because this is the new pair, then we will make most recent. The most recent means that three, three, most recent will come. One, one, our least will be used. Then, we want to get the value of two. Now, two, because we don't exist in the cache, then we will print it minus one. Then, we want to put a new pair of four, four. To put four, four, four, we need to delete the least recent data again. So, we will need to delete the least recent data again. Now, three, three, least recently will be used. And here, we will add a new pair of four. Then, we want to get the value of one. Because one doesn't exist. So, here, we will have to answer this again minus one. Then, we want to get the value of three. The value of three is equal to three. So, three is here. As soon as we get the value of three, we use this data. The value of three is used. This means that, this is the second time we have come to our most recent. And four by four, we have come to the least recent. Then, we want to get the value of four. So, the value of four is equal to four to four. And now, this data is the most recent in the second time. So, this way, we will have to answer this print. And these two important functions are put and get. We have to complete the get. And the requirement of the question is that we want to complete these functions. With the time complexity of big of one. And we want to complete these functions in constant time. Now, let us talk in detail about the way we design our lru cache. We will design our cache with the help of two data structures. One of them is our doubly linked list. And one of them is our map. Or our hash map. We will take an unordered map here for the sake of simplicity. Because we will not need to maintain such order. To maintain the data, we will use our doubly linked list. Now, how will we store the doubly linked data inside the doubly linked list? Our doubly linked list is, it looks something like this. Which is, inside us, there are different nodes. And all of these nodes are connected with each other. We have two pointers inside the doubly linked list. One is our next pointer, the other is our previous pointer. And in the deal, we will maintain two special pointers inside the doubly linked list. One is our head pointer. And the other will be the tail pointer. So, in this way, our doubly linked list will be seen. Now, we will design our lru cache. Priority is given to the doubly linked list. Which is the least recently used data. Means, whatever the old data will be. We will try to push it at the end of the doubly linked list. And the most recently used data, the most recent data, like the fresh one, is get. Or the search is inserted inside the doubly linked list. We will insert it at the start of the doubly linked list. So, basically, the tail pointer will be used as our least recently used data. And the head pointer will be used as our most recently used data. So, in this way, we will maintain that where we have to delete the data. So, at least recently, when we delete the data, we will delete the tail. And when we will insert the new data, we will insert it at the head of the linked list. So, in this way, we will maintain the order of data. And that is how we are going to track the concept of the first insert, which part should be deleted from the outside. Now, we have to store the key value of doubly linked list inside the doubly linked list. So, in the doubly linked list, our node star pointers should be in the next and previous. And also, we have to have key value of the integer. So, this is four information, which we have to store in every class node. Which class node will create our doubly linked list. So, this is the basic structure of what the doubly linked list is going to look like. If we want, we can directly create this structure in the code. So, basically, in our LRU cache class, we are going to create a public class. We call it node. In the node, we create the public. All the properties will be created with one of our key values. Along with that, we have node star, previous pointer. And a node star, next pointer. We can make a constructor of this class, which will get the key and will get the value. So, we will assign the key value and the value value. And all the previous and next pointers, we will initialize them with null. So, this is what the basic structure of the doubly linked list node is going to look like. In fact, we will also indentate here a little bit. And we will create this class by using two pointers. One is our head pointer and the second is our tail pointer. Now, what we will do to create a head and tail? We will create a dummy tail with the value of minus 1 and minus 1. We are creating a queue. Because when we insert the new data in our linked list, we will delete the old data. So, it can be that we have to handle a lot of the null points or the null points. So, what we will do to delete the null points and the dummy tail. We will ensure that there is no null node in our linked list. So, we will always have a valid value in the tail. Because of which, we will have to check many extra special cases in the code. We will have to check that. So, we are going to initialize a new node with values minus 1 and minus 1. In similar manner, we will initialize our tail. New node with values minus 1 and minus 1. So, we have created a head and tail. Now, we will create a unordered map with the doubly linked list. Unordered map will basically work. Make this get operation smooth. Get operation tells us that any key corresponding to it has its value in constant time. To get value in constant time, we can't get value in constant time. Because we have to traverse the linked list. So, whenever we have to search for value in constant time, we always prefer using a map. Specifically, an unordered map. So, we will create that unordered map here. So, we can visualize the map in this way. Where we will store key value pairs. Now, here we can store key. What we will do is, we can store the entire node in this way. So, we can have the doubly linked list with the doubly linked list. Which node is the key corresponding to it? We can search the direct node via this map. So, this is a map that we will create. We can write this in the code. We will create an unordered map which will store integer and node star. And node star key value pairs. So, we will initialize the data structures in this way. First of all, we will talk about the first operation which is the put operation. Put operation means, when we start doing it, we will show the doubly linked list in which we have a dummy head under dummy tail. So, we will show the doubly linked list in this way. And now, the capacity of this linked list is 2k. We can store the capacity in some variable. Let us call this variable limit. So, now, our doubly linked list is the limit or maximum possible size is 2k. First of all, we will do our put operation. So, we have to put a new node in the DLL. Now, whenever we want to push a new node, we will prefer to push it at the start of the doubly linked list. So, first of all, we will create a new node of 1 comma 1. So, we will create a new node with values 1 comma 1. And we will push it in the next head. Because, head will always be dummy node, tail will always be dummy node. Start of the linked list means, head will now be the new node for us. We can also call this new node. So, basically, if we talk about the pseudo code, then we have a put function in which we have a key value pair. And first of all, what we can do? First of all, we can create a new node with a node star. And we will pass the key value pair. So, we have a node here which will be initialized. Now, we have to create this node in the head. Now, to create this node in the head, suppose we have already created a function, let us call this function add node or insert node, we can also call it as same. And we will pass the new node in this. What does this function do? This function inserts at head next. So, the position of head is in the head, we have to insert the new node in the head. So, this function creates a very easy, we have already read the W link list. We have to create a function to make it simple. We have to change these connections. So, basically, whenever we want to insert a new node in the head, what we will do is the current next to the head, where we are now pointing out the point, we can store it in a temporary variable. Let us suppose, we have stored it. Let us call this old next. This is the old next. Who is the new next? We do not need. After that, we can break this connection. We can break this connection and we will establish the new connection here. So, the next head will be the old next. Now, it will point to the new node. So, we can simply do a new pointer here. Let us call it old next. The old next head that is in the old next. We will store it. And now, the head of this new next, that will be equal to the new node. So, we have established one connection here. How to establish the second connection? Basically, we have to break this connection. To break this connection, simply, the old next previous, we will place it there, and then the previous, now, we will point it to the new node. So, the old next, previous, is now going to point to the new node. And the previous and next, we will change the new node. The next node, we will point it to the old next. And the previous node, we will point it to the head. So, we can write the same thing, that the new node, next, is going to point to, hold the next, and the new node, kept previous, is going to point to the head node. So, these four connections, which we have to change, to be able to insert or add a node, at the head's next. So, in this way, we can create a whole function, which is our work, to insert the head's next. And this is the function that we have created. We can call a new node, simply a function, which is called add node. And we will pass the new node in the node, and for us, the node, is going to insert the head's next. Now, if we want to re-imagine these connections, we can simply imagine this, where we have three different nodes, which are interconnected, with each other. We have a dummy data in the first node, and the last node also has dummy data. We have a new data insert, one and one, which is the same. And our tail, and the tail will never change, because we are always inserting in the middle of the doubly linked list. So, as we inserted the doubly linked list, we have a deal change, and now it looks something like this. And as we insert the data, with it, the key value of our node, which is the node, which is the node, which is the node that is the node, which is the node. And now, the key value of the node, is going to be a new node. And these nodes will also be stored here. In the form of this pointer, we have to insert these values. So, what to insert the map? For the map, the key to the map is now pointing to new node. When we insert the data at the same time, 1 1, nd we have the same operation with the same key and we have put 1 with the key of 3. Now the question regarding when we have pairs where key is the same, so we have to override the old value with the new value. So what we will do is, we will do the new node, we will do the insert, map and store. So what we will do is, whenever we have the same key data, we will delete the old data from the map and from the double-lead list. So what we will do is, first of all we will find out the node where we have 1, 1 stored and then we will delete this node. Then we will insert a new node of 1, 3 in this place. So what we will basically do is, before we insert the new value, we will have to put some checks, which we have before all of them, that if the data already exists, that is if the key in the map exists, this is not equal to map.end, that is, it already exists. In that case, we have our old node, which is in the stored in the map, in that corresponding key, that is, we have this value, the value of this node. So we now have to delete this node. To delete this node, we can make a new function, let us call it delete node. And in the node of delete, we will pass the old node in the node, so it will be deleted and we will erase the maps from the node, and then we will insert the new node of 1, 3 in this place. And here we will insert the address of 1, 3 in this place. Now before we insert the new node of the node of the node, which will be very similar to this add node, like our add node function, where we have our delete node function. So let us remove this function from here and paste this function here, and here we have the new node of the node of the node, paste this function here, and here we will write our new function, which we will name it, delete node. In the node of the delete node, we have no other node, which we want to delete, let us call this old node, which we want to delete. Now to delete any node, what we have to do in the W link list, we have to do the same thing, all the connections we have, we have to transform them, change them. Let us suppose this is our old node, which we want to delete. We want to delete this node, so what we have to do to delete it? First of all, we have to do this previous node and this next node of the node. So we can call this old previous node as old, next node as old, next as old, and basically to delete this node, we have to point the old previous node as old, the old previous node as old, then we have to point it as old, so this is our new connections, we will break them. To delete the node, first of all, we will create this old previous node, which we will store our old node as old, and then we will store our old node as old, and then we will store our old node as old, and to change the connections, we have to point the old previous node as old, to the old next node, which means that our new connections will break, and this node will now start pointing to T. And then we will point the old next node as old, to old previous node, which means that our new connection will break, and old next will now start pointing to old previous node. After which, now we have no connection of old node, no data, there is only old node, which is the point of the other node, but now we can simply delete it from our memory. So in this way, this new node automatically deleted from memory, because now our connections are reversed. So these are the four operations, which basically we have to do, let us cut them, and paste them here. So in the delete node function, we have to do these four things, which will be the old node, which we will delete from our memory. So whenever any old node is the same, and before that we will erase it, then we will erase the data from the map. And then what we will do, we will create a new node with the new value, and insert it in the map. So with 1 and 3, we will start by creating a new node here, with the values 1 and 3, and from the second, for our function, we will call the add node function, what will we add? We will establish these connections, delete old connections, and 1,3 valid data will be inserted now, with which we will insert the map. So in this way, we will handle a special case, where the same data is inserted. Now, there is another corner case, which exists. And the corner case, if the capacity of our cache is reached, then what we have to do in that case? For example, let us come to the previous example. We have already stored 1 comma 1 here, so we have 1 comma 1, we will enter the link list. After that, we will store 2 comma 2, so when the next node is inserted, where the next node is inserted, most recently used at the start of the doubly link list, so the next node that is inserted, here it will be inserted, with 2 comma 2, and in this way, the link list we have, will see after inserting 2 nodes. Where 2 is most recently used data, and 1 is least recently used data. Now, as we will get 1, we will know that 1 comma 1, we will use most recently in the data, and 2 comma 2 is least recently used data. Then when we will put 3 comma 3, which means, we have to insert a new node, which is 3 comma 3. Now, before inserting this node, we need to remove the least recently used node, from this doubly link list, which is 2 comma 2. So, we will delete the least recently used node, from the end of the doubly link list. Basically, the tail node, which is previous node, is the tail's previous node. This is our least recently used node, which we have to delete, before inserting a new node, if we have already removed our cache's capacity or limit. Let us reduce this. And here, the corner case is basically, if our capacity is removed, which means, already, the size of the map, that is equal to, the capacity of the map, or the limit of the map, we will have to delete the previous tail's previous node. The previous tail's previous node, which means, we can call our delete node function again. We will call this delete node function for which we will call, for the tail's previous node. So, for the tail's previous node, we will call this delete node function again. So, for the tail's previous node, we will delete this node from here. And then, we can delete it from the map. And then, the two of our maps, which will already be stored inside the map, we can delete it from the map. So, here, we will also erase the map from the map, before deleting the node, we will erase it from the map, then we will erase it from the map. For the tail's previous node, we will erase the map from the map, and then, we will delete the node. So, basically, here, we will delete the map from the map, then delete the two nodes from the map, and then, the node from the map, we will insert it in the beginning of the doubly list. Because, what will happen now? This will be the most recently used data, which we will always start with the doubly list. So, in this way, we will show our doubly list, and then, we will insert it in the third node, with a 3.3 node. So, this is how we are going to execute the put function with the help of two helper methods. Basically, we will check the first step, if the woke already exists, then, we will delete the node from the map. If the passaday is re-choted, then, what will we do in that case? The last, the least recently used node is to delete it. And, after that, next, we have also written the function. Now, we will convert these two nodes into actual code. So, let us start by creating a variable called limit, which we will store in the cache capacity. So, first of all, we will initialize our constructor with the capacity. And, after that, we will connect the head with the tail, in the doubly list. So, the head that is next to the time of initialization, will connect with the tail, and the tail's previous will get connected to the head node. So, we have established a two-way connection, which we have established. First of all, we will complete our output function, which is to insert a new key value pair. Now, before inserting a new key value pair, we will have to check that it already doesn't exist. So, we will check the map, if map is equal to, or is not equal to m.n, in that case, it already exists, in which case, it already exists. First of all, we will have to delete it. We will have to delete the node, which is available in the address we have. So, to delete it, we will call a function, delete node, which will pass the node inside. And, after calling the delete node, we will erase the map from the key, and then, we can exist another corner, which has a capacity of our cache, which basically means, the size of the map, which is in total keys, we are tracking. That becomes equal to the limit. So, we will have to delete, we will have to delete the list recently used data. We have to use the list recently used data, which is on the previous table of our tail, then we will call the delete node again, for the previous node of the tail. In fact, before we erase the map, we will erase the map, the key of the tail, which is the previous node, we have erased the map, after that, we have deleted the node, to call the function. And, at the end, what we will do? We will create a new node, it will be a new node of key and value. After that, we will add this new node, in the linked list, we will pass this new node here, and we will store the map, the address of the new node, corresponding to this key. So, in this way, we can complete our put function. Now, in this function, delete node and add node, which we have used two functions, we will complete them once. So, to write these helper functions, we can write the top of the cache of the new node, first, we will write the add node function, the void add node. Basically, we have a new node, which we will add. To insert the new node, the old next node, i.e. the head of the node, we will save it. Head will now start pointing to the new node, and the old next node, will also start pointing to the new node. New node's next will become equal to old next, and new node's previous will become equal to the head node. So, these are four connections, which we have to establish to add a node. Similarly, we can create another function, called delete node, which we will have, node will come, which is the old node, which we have to delete. To delete the node, we have to track the next and previous node, so, old previous will be, old node's previous, and old next will become, old node's next. Then, we will point the old previous, to the old next, and old next, to the old previous, to the old previous. And this is how we delete a node, by reestablishing the connections between the previous and the next node. And if we talk about time complexity, then we know that our add node function, because there is no loop in it, so, this is our constant time complexity function, delete node function, there is no loop in it, simple instructions, this is also constant time complexity function. If we talk about the put, this is a simple condition, this is a simple operation, so, put function, we have implemented the input function with constant time complexity. Basically, the function function is to get the keys value, and we have to get the corresponding value of the key, plus, the node we are getting, we have to use it most recently in the category. For example, when we started with this LRU cache, we are completely clearing it once. Here, we had this linked list, let us copy this, and paste it here. So, when we created a new linked list, with two capacity, we put one and one in it, and then we put two and two in it. So, we have some connections, which are already established in the linked list. So, the corresponding one and one node was stored, two k corresponding to two and two nodes. Because, we have put two and two in the last one, so, we have to implement the function of the front of the W. Now, we have to implement our get function. To implement the function of the get function, first of all, the value of the get, which is stored inside the map, we have to fetch it, and then we will get the map available. So, the corresponding node in the map, which is the node, which is the value of the node, that is basically the answer we want to return to our function. So, let us make a function, which we will say, put function. So, this is our put function, which is the key inside of us, which is the corresponding answer, which is the value of the corresponding key inside the map. And at the end, we will return this answer. If the map does not exist in the key, in that case, we are going to return minus 1. So, here, let us suppose, if the get 5 was there, then the 5 would not exist in the key, so, in that case, we will return minus 1 in that case. So, a small base case, which we can write in the beginning, it is very simple, that if we want to find the map in the key, and this becomes equal to map dot n, which means, we do not exist. So, in that case, we will return the key, minus 1, which basically means, the key does not exist. In fact, we will also change the code, here, map dot find key, we need to write, we need to call the find function of the unordered map. Now, if the key exists here, in that case, the answer is stored, we will return the answer, we already know. Now, before returning the answer, let us suppose, if we want to get 1, then where is the 1, where is the 1, we need to use the least recently. This 1 node, we need to get the start of the link list. Now, we need to get the start of the link list, which is very simple, that we do not do anything, just make a new node, and insert it, and insert it, if we insert a new node, then we will know, that we will always enter the link list, insert it, so, what we will do is, we will make a new node, with the same value, that is, here, we will make a key value, and insert it, at the start of the link list. But before inserting it, we will need to delete the old node. So, for this node, first of all, we will call the delete node function, to delete this node, and for this node, we will call the add node function, to add this node. So, in two function calls, we will delete this node from here, so, this connection, here, will completely break, and there will be a new connection, which will be established here, with this particular node. This node, will be inserted, here, and the new node will be inserted, with the new connections, and the old address, we will add a new address, which will be stored here. So, this way, we will use the node, which we have used, with Get1, we will re-insert it, at the start of the link list. So, whatever our answer node is, let us call this answer node, so, answer node is basically available, in the map. If we first delete this answer node, then we will call the delete node, for this answer node, and before deleting the node, we can erase the value from the map, so, we will erase the value, which is the current of our current, and we will re-insert it, that is, we will add the same answer node, in the same way, in the link list. And in the map, we will add the key corresponding, in the new node, that is, we will re-insert the answer node, so, this is how we are going to make the least recently used item, as the most recently used item. We will delete that node, we will re-insert it, so that it will start of the link list. Now, we will convert this entire pseudo code, once we actually convert it, in the Get function, first of all, we can check, if m.find, for the key is equal to map.end. So, in this case, the key doesn't exist, we will return the minus one. In the second case, we will store our answer, the answer is going to be, the map, which is the key, or, in fact, first of all, we will create our answer, node star, answer node, and this will be equal to map, key, corresponding, which is the value, and the answer node, which is the value, that is equal to the answer. In the last case, we will return this answer. Now, before returning the answer, we will have to make our most recent item, which is the most recent item, to get the most recent item, we can erase the answer node from the map. And, after that, we are going to delete this node, with the delete node function. So, here, we have deleted the node. Now, we will insert this node, with add node, in add node, we will pass the answer node, so we will add this node. And, in the map, we will insert the key value, the new connection, which will be formed, so, in this case, we are going to complete the get function, and in this get function, we have general operations, we have used the delete node, add node function, so, overall, here, the time complexity will come, that will be big of one. So, once we run this code, in the map.arrays, we simply want to erase the key corresponding value, so, we can do a change, and let us now run this code, and submit it. So, in this way, we complete the problem of designing an LRU cache. And, in this way, we are designing our least recently used cache. Now, the question, this is an interesting and an important problem, because, first of all, this is a design question. This is not a general DASA question, it is a question, we have a practical thing, a cache, which we are designing, which is used in the real-life systems, and, to design it, we are using multiple data structures. We are using our linked data structure, we are using our map data structure, so, we have multiple data structures, we have knowledge, we are designing this system, and, second thing, which is interesting about this question, is that, we only have to complete our put and get function, and, with that, we have a lot of helpers, who need to write, and that is why, the fundamental knowledge of data structure is important. Because, when we know, which data structure is used for the work, for the work, for the use, for solving the problem. Now, we can solve the questions in this way. So, this is a really crucial and an important problem, when we talk about DASA problems, and, from this question, we get to learn a lot. It can be, it is not a very popular coding test problem, but, this question, we learn a lot about data structures, in which we can use, a single problem, to solve the problem. If you have successfully completed the lecture, you can market and is down the comments. Also, we can share your progress with me on Twitter, which will be available in the next few weeks. Today, I will meet you in the next lecture, and, till then, keep learning, and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.72,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve an interesting"
+        },
+        {
+            "start": 8.72,
+            "end": 12.76,
+            "text": " DSC problem which is to design and implement an LRU cache."
+        },
+        {
+            "start": 12.76,
+            "end": 16.56,
+            "text": " Now, if you have any other concept in this video, then we will get the latest data available"
+        },
+        {
+            "start": 16.56,
+            "end": 19.6,
+            "text": " also there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 19.6,
+            "end": 24.84,
+            "text": " To start, first of all, this is to design a least recently used cache and this is also"
+        },
+        {
+            "start": 24.84,
+            "end": 26.92,
+            "text": " problem number 146 on lead code."
+        },
+        {
+            "start": 26.92,
+            "end": 30.92,
+            "text": " Now, first of all, we will discuss the solution in detail about the questions we have"
+        },
+        {
+            "start": 30.92,
+            "end": 31.92,
+            "text": " in detail."
+        },
+        {
+            "start": 31.92,
+            "end": 34.92,
+            "text": " The questions we have already discussed in the clarity of the questions, they can also"
+        },
+        {
+            "start": 34.92,
+            "end": 37.92,
+            "text": " see the time stamps and they can also directly jump to the most optimal solution of the"
+        },
+        {
+            "start": 37.92,
+            "end": 38.92,
+            "text": " problem."
+        },
+        {
+            "start": 38.92,
+            "end": 44.92,
+            "text": " So, the question is given to us, the cache is basically like a temporary storage for data"
+        },
+        {
+            "start": 44.92,
+            "end": 45.92,
+            "text": " which we store in it."
+        },
+        {
+            "start": 45.92,
+            "end": 50.92,
+            "text": " We can imagine a part of the memory which we store in a small data which is used for"
+        },
+        {
+            "start": 50.92,
+            "end": 53.92,
+            "text": " fast retrieval and fast access."
+        },
+        {
+            "start": 53.92,
+            "end": 57.92,
+            "text": " So, generally, our cache is limited or some capacity."
+        },
+        {
+            "start": 57.92,
+            "end": 61.92,
+            "text": " So, the question given to us is given to us as well as some capacity."
+        },
+        {
+            "start": 61.92,
+            "end": 66.92,
+            "text": " So, when we create our cache, we create some capacity with it."
+        },
+        {
+            "start": 66.92,
+            "end": 72.92,
+            "text": " Now, in this cache, we will store data in the form of key value pairs."
+        },
+        {
+            "start": 72.92,
+            "end": 77.92,
+            "text": " So, the data which we will put in the cache, we will first have the data in it and"
+        },
+        {
+            "start": 77.92,
+            "end": 81.92,
+            "text": " then we will store some value corresponding to it as well."
+        },
+        {
+            "start": 82.92,
+            "end": 87.92,
+            "text": " Now, this cache is a special type of cache which is least recently used."
+        },
+        {
+            "start": 87.92,
+            "end": 93.92,
+            "text": " LRU in the problem stands for least recently used."
+        },
+        {
+            "start": 93.92,
+            "end": 97.92,
+            "text": " Which means, this is the cache of that type which we will use in the priority of that data"
+        },
+        {
+            "start": 97.92,
+            "end": 99.92,
+            "text": " which is used the most."
+        },
+        {
+            "start": 99.92,
+            "end": 103.92,
+            "text": " So, the most recently used data which is used recently, now it is used."
+        },
+        {
+            "start": 103.92,
+            "end": 107.92,
+            "text": " Its priority must be the cache to store because the probability of that data"
+        },
+        {
+            "start": 107.92,
+            "end": 110.92,
+            "text": " will be reused again and again so we will have to access it fast."
+        },
+        {
+            "start": 110.92,
+            "end": 114.92,
+            "text": " And the least recently used data, which means the data is old,"
+        },
+        {
+            "start": 114.92,
+            "end": 119.92,
+            "text": " we will have to remove it from the cache and we will insert the new data in it."
+        },
+        {
+            "start": 119.92,
+            "end": 123.92,
+            "text": " So, this is what a least recently used cache stands for."
+        },
+        {
+            "start": 123.92,
+            "end": 128.92000000000002,
+            "text": " Now, in the problem of LRU cache, we have to complete two functions in the cache."
+        },
+        {
+            "start": 128.92000000000002,
+            "end": 133.92000000000002,
+            "text": " So, basically, we have an LRU cache called a class which is in which we have the constructor."
+        },
+        {
+            "start": 133.92000000000002,
+            "end": 138.92000000000002,
+            "text": " The constructor will have a capacity defined within us and these are the two functions that we have to complete."
+        },
+        {
+            "start": 138.92,
+            "end": 142.92,
+            "text": " This is our gate function which if we give any key to it,"
+        },
+        {
+            "start": 142.92,
+            "end": 145.92,
+            "text": " then we want to get its value corresponding to it."
+        },
+        {
+            "start": 145.92,
+            "end": 149.92,
+            "text": " This is our port function which we want to store on a new key value pair in our cache."
+        },
+        {
+            "start": 149.92,
+            "end": 152.92,
+            "text": " Now, whenever we want to store on a new key value pair in the cache,"
+        },
+        {
+            "start": 152.92,
+            "end": 158.92,
+            "text": " if the capacity of the cache is already re-reached, then we will delete the latest recently used items"
+        },
+        {
+            "start": 158.92,
+            "end": 161.92,
+            "text": " and then we will store on a new item in the cache."
+        },
+        {
+            "start": 161.92,
+            "end": 163.92,
+            "text": " And when we are talking about the usage of data,"
+        },
+        {
+            "start": 164.92,
+            "end": 168.92,
+            "text": " whenever we are talking about a new data or a new data is getting it."
+        },
+        {
+            "start": 168.92,
+            "end": 172.92,
+            "text": " In both these operations, we believe that our pair is using it."
+        },
+        {
+            "start": 172.92,
+            "end": 176.92,
+            "text": " So, if we consider this an example, then we will be crystal clear that what we are going to do."
+        },
+        {
+            "start": 176.92,
+            "end": 180.92,
+            "text": " So, first of all, we have to create a least recently used cache with a capacity of two."
+        },
+        {
+            "start": 180.92,
+            "end": 187.92,
+            "text": " A capacity of two means that we have two spaces which we can allocate to our two key value pairs."
+        },
+        {
+            "start": 188.92,
+            "end": 193.92,
+            "text": " We can assume that the most recent data is the latest recent data which has been pasted."
+        },
+        {
+            "start": 193.92,
+            "end": 196.92,
+            "text": " So, first of all, we will put one and one in the cache."
+        },
+        {
+            "start": 196.92,
+            "end": 198.92,
+            "text": " So, we will put this pair in the cache."
+        },
+        {
+            "start": 198.92,
+            "end": 202.92,
+            "text": " So, this is definitely our most recent data and the least recent use data is still missing."
+        },
+        {
+            "start": 202.92,
+            "end": 205.92,
+            "text": " After that, we will put two and two pairs in the cache."
+        },
+        {
+            "start": 205.92,
+            "end": 209.92,
+            "text": " Now, when we put two and two pairs in the cache, this will become our most recent data."
+        },
+        {
+            "start": 209.92,
+            "end": 214.92,
+            "text": " So, what we will do is, we will remove the old data from here and put the least recent data in the cache."
+        },
+        {
+            "start": 215.92,
+            "end": 218.92,
+            "text": " And here we will store our most recent data."
+        },
+        {
+            "start": 218.92,
+            "end": 220.92,
+            "text": " After that, we want to get the value of one."
+        },
+        {
+            "start": 220.92,
+            "end": 221.92,
+            "text": " So, what is the value of one?"
+        },
+        {
+            "start": 221.92,
+            "end": 222.92,
+            "text": " The value of one is equal to one."
+        },
+        {
+            "start": 222.92,
+            "end": 225.92,
+            "text": " So, we have to answer this one."
+        },
+        {
+            "start": 225.92,
+            "end": 229.92,
+            "text": " Now, when we are printing the value of one, then we have used this data again."
+        },
+        {
+            "start": 229.92,
+            "end": 231.92,
+            "text": " So, this will be used in most recent."
+        },
+        {
+            "start": 231.92,
+            "end": 234.92,
+            "text": " So, we will shift two and two here."
+        },
+        {
+            "start": 234.92,
+            "end": 238.92,
+            "text": " One and one will become most recent, two and two will become our least recent."
+        },
+        {
+            "start": 239.92,
+            "end": 244.92,
+            "text": " Then, we want to store one more value pair, which is 3.3 in our cache."
+        },
+        {
+            "start": 244.92,
+            "end": 248.92,
+            "text": " Now, to store three, we will need to delete the least recent."
+        },
+        {
+            "start": 248.92,
+            "end": 251.92,
+            "text": " First, we will make a place because this cache is already in the cache."
+        },
+        {
+            "start": 251.92,
+            "end": 252.92,
+            "text": " Which is two."
+        },
+        {
+            "start": 252.92,
+            "end": 256.91999999999996,
+            "text": " So, to make a place here, we used the least recent data."
+        },
+        {
+            "start": 256.91999999999996,
+            "end": 258.91999999999996,
+            "text": " We used the first one."
+        },
+        {
+            "start": 258.91999999999996,
+            "end": 259.91999999999996,
+            "text": " The old one is already missing."
+        },
+        {
+            "start": 259.91999999999996,
+            "end": 261.91999999999996,
+            "text": " Because after two, we have used one."
+        },
+        {
+            "start": 261.91999999999996,
+            "end": 262.91999999999996,
+            "text": " So, one is missing."
+        },
+        {
+            "start": 262.91999999999996,
+            "end": 263.91999999999996,
+            "text": " The old one is missing."
+        },
+        {
+            "start": 263.91999999999996,
+            "end": 267.91999999999996,
+            "text": " So, we will delete this data and store our new pair here."
+        },
+        {
+            "start": 268.92,
+            "end": 271.92,
+            "text": " Now, because this is the new pair, then we will make most recent."
+        },
+        {
+            "start": 271.92,
+            "end": 275.92,
+            "text": " The most recent means that three, three, most recent will come."
+        },
+        {
+            "start": 275.92,
+            "end": 278.92,
+            "text": " One, one, our least will be used."
+        },
+        {
+            "start": 278.92,
+            "end": 280.92,
+            "text": " Then, we want to get the value of two."
+        },
+        {
+            "start": 280.92,
+            "end": 284.92,
+            "text": " Now, two, because we don't exist in the cache, then we will print it minus one."
+        },
+        {
+            "start": 284.92,
+            "end": 287.92,
+            "text": " Then, we want to put a new pair of four, four."
+        },
+        {
+            "start": 287.92,
+            "end": 291.92,
+            "text": " To put four, four, four, we need to delete the least recent data again."
+        },
+        {
+            "start": 291.92,
+            "end": 293.92,
+            "text": " So, we will need to delete the least recent data again."
+        },
+        {
+            "start": 294.92,
+            "end": 296.92,
+            "text": " Now, three, three, least recently will be used."
+        },
+        {
+            "start": 296.92,
+            "end": 299.92,
+            "text": " And here, we will add a new pair of four."
+        },
+        {
+            "start": 299.92,
+            "end": 301.92,
+            "text": " Then, we want to get the value of one."
+        },
+        {
+            "start": 301.92,
+            "end": 303.92,
+            "text": " Because one doesn't exist."
+        },
+        {
+            "start": 303.92,
+            "end": 305.92,
+            "text": " So, here, we will have to answer this again minus one."
+        },
+        {
+            "start": 305.92,
+            "end": 307.92,
+            "text": " Then, we want to get the value of three."
+        },
+        {
+            "start": 307.92,
+            "end": 309.92,
+            "text": " The value of three is equal to three."
+        },
+        {
+            "start": 309.92,
+            "end": 310.92,
+            "text": " So, three is here."
+        },
+        {
+            "start": 310.92,
+            "end": 313.92,
+            "text": " As soon as we get the value of three, we use this data."
+        },
+        {
+            "start": 313.92,
+            "end": 314.92,
+            "text": " The value of three is used."
+        },
+        {
+            "start": 314.92,
+            "end": 317.92,
+            "text": " This means that, this is the second time we have come to our most recent."
+        },
+        {
+            "start": 317.92,
+            "end": 319.92,
+            "text": " And four by four, we have come to the least recent."
+        },
+        {
+            "start": 320.92,
+            "end": 322.92,
+            "text": " Then, we want to get the value of four."
+        },
+        {
+            "start": 322.92,
+            "end": 324.92,
+            "text": " So, the value of four is equal to four to four."
+        },
+        {
+            "start": 324.92,
+            "end": 327.92,
+            "text": " And now, this data is the most recent in the second time."
+        },
+        {
+            "start": 327.92,
+            "end": 330.92,
+            "text": " So, this way, we will have to answer this print."
+        },
+        {
+            "start": 330.92,
+            "end": 333.92,
+            "text": " And these two important functions are put and get."
+        },
+        {
+            "start": 333.92,
+            "end": 334.92,
+            "text": " We have to complete the get."
+        },
+        {
+            "start": 334.92,
+            "end": 337.92,
+            "text": " And the requirement of the question is that we want to complete these functions."
+        },
+        {
+            "start": 337.92,
+            "end": 340.92,
+            "text": " With the time complexity of big of one."
+        },
+        {
+            "start": 340.92,
+            "end": 343.92,
+            "text": " And we want to complete these functions in constant time."
+        },
+        {
+            "start": 343.92,
+            "end": 348.92,
+            "text": " Now, let us talk in detail about the way we design our lru cache."
+        },
+        {
+            "start": 348.92,
+            "end": 351.92,
+            "text": " We will design our cache with the help of two data structures."
+        },
+        {
+            "start": 351.92,
+            "end": 354.92,
+            "text": " One of them is our doubly linked list."
+        },
+        {
+            "start": 354.92,
+            "end": 357.92,
+            "text": " And one of them is our map."
+        },
+        {
+            "start": 357.92,
+            "end": 358.92,
+            "text": " Or our hash map."
+        },
+        {
+            "start": 358.92,
+            "end": 361.92,
+            "text": " We will take an unordered map here for the sake of simplicity."
+        },
+        {
+            "start": 361.92,
+            "end": 363.92,
+            "text": " Because we will not need to maintain such order."
+        },
+        {
+            "start": 363.92,
+            "end": 367.92,
+            "text": " To maintain the data, we will use our doubly linked list."
+        },
+        {
+            "start": 367.92,
+            "end": 370.92,
+            "text": " Now, how will we store the doubly linked data inside the doubly linked list?"
+        },
+        {
+            "start": 370.92,
+            "end": 374.92,
+            "text": " Our doubly linked list is, it looks something like this."
+        },
+        {
+            "start": 374.92,
+            "end": 376.92,
+            "text": " Which is, inside us, there are different nodes."
+        },
+        {
+            "start": 377.92,
+            "end": 379.92,
+            "text": " And all of these nodes are connected with each other."
+        },
+        {
+            "start": 379.92,
+            "end": 382.92,
+            "text": " We have two pointers inside the doubly linked list."
+        },
+        {
+            "start": 382.92,
+            "end": 385.92,
+            "text": " One is our next pointer, the other is our previous pointer."
+        },
+        {
+            "start": 385.92,
+            "end": 389.92,
+            "text": " And in the deal, we will maintain two special pointers inside the doubly linked list."
+        },
+        {
+            "start": 389.92,
+            "end": 391.92,
+            "text": " One is our head pointer."
+        },
+        {
+            "start": 391.92,
+            "end": 393.92,
+            "text": " And the other will be the tail pointer."
+        },
+        {
+            "start": 393.92,
+            "end": 395.92,
+            "text": " So, in this way, our doubly linked list will be seen."
+        },
+        {
+            "start": 395.92,
+            "end": 397.92,
+            "text": " Now, we will design our lru cache."
+        },
+        {
+            "start": 397.92,
+            "end": 400.92,
+            "text": " Priority is given to the doubly linked list."
+        },
+        {
+            "start": 400.92,
+            "end": 403.92,
+            "text": " Which is the least recently used data."
+        },
+        {
+            "start": 404.92,
+            "end": 406.92,
+            "text": " Means, whatever the old data will be."
+        },
+        {
+            "start": 406.92,
+            "end": 411.92,
+            "text": " We will try to push it at the end of the doubly linked list."
+        },
+        {
+            "start": 411.92,
+            "end": 416.92,
+            "text": " And the most recently used data, the most recent data, like the fresh one, is get."
+        },
+        {
+            "start": 416.92,
+            "end": 420.92,
+            "text": " Or the search is inserted inside the doubly linked list."
+        },
+        {
+            "start": 420.92,
+            "end": 424.92,
+            "text": " We will insert it at the start of the doubly linked list."
+        },
+        {
+            "start": 424.92,
+            "end": 427.92,
+            "text": " So, basically, the tail pointer will be used as our least recently used data."
+        },
+        {
+            "start": 427.92,
+            "end": 430.92,
+            "text": " And the head pointer will be used as our most recently used data."
+        },
+        {
+            "start": 431.92,
+            "end": 435.92,
+            "text": " So, in this way, we will maintain that where we have to delete the data."
+        },
+        {
+            "start": 435.92,
+            "end": 440.92,
+            "text": " So, at least recently, when we delete the data, we will delete the tail."
+        },
+        {
+            "start": 440.92,
+            "end": 444.92,
+            "text": " And when we will insert the new data, we will insert it at the head of the linked list."
+        },
+        {
+            "start": 444.92,
+            "end": 448.92,
+            "text": " So, in this way, we will maintain the order of data."
+        },
+        {
+            "start": 448.92,
+            "end": 453.92,
+            "text": " And that is how we are going to track the concept of the first insert, which part should be deleted from the outside."
+        },
+        {
+            "start": 453.92,
+            "end": 457.92,
+            "text": " Now, we have to store the key value of doubly linked list inside the doubly linked list."
+        },
+        {
+            "start": 458.92,
+            "end": 462.92,
+            "text": " So, in the doubly linked list, our node star pointers should be in the next and previous."
+        },
+        {
+            "start": 462.92,
+            "end": 467.92,
+            "text": " And also, we have to have key value of the integer."
+        },
+        {
+            "start": 467.92,
+            "end": 472.92,
+            "text": " So, this is four information, which we have to store in every class node."
+        },
+        {
+            "start": 472.92,
+            "end": 475.92,
+            "text": " Which class node will create our doubly linked list."
+        },
+        {
+            "start": 475.92,
+            "end": 479.92,
+            "text": " So, this is the basic structure of what the doubly linked list is going to look like."
+        },
+        {
+            "start": 479.92,
+            "end": 481.92,
+            "text": " If we want, we can directly create this structure in the code."
+        },
+        {
+            "start": 481.92,
+            "end": 486.92,
+            "text": " So, basically, in our LRU cache class, we are going to create a public class."
+        },
+        {
+            "start": 486.92,
+            "end": 488.92,
+            "text": " We call it node."
+        },
+        {
+            "start": 488.92,
+            "end": 491.92,
+            "text": " In the node, we create the public."
+        },
+        {
+            "start": 491.92,
+            "end": 494.92,
+            "text": " All the properties will be created with one of our key values."
+        },
+        {
+            "start": 494.92,
+            "end": 497.92,
+            "text": " Along with that, we have node star, previous pointer."
+        },
+        {
+            "start": 497.92,
+            "end": 500.92,
+            "text": " And a node star, next pointer."
+        },
+        {
+            "start": 500.92,
+            "end": 505.92,
+            "text": " We can make a constructor of this class, which will get the key and will get the value."
+        },
+        {
+            "start": 505.92,
+            "end": 510.92,
+            "text": " So, we will assign the key value and the value value."
+        },
+        {
+            "start": 510.92,
+            "end": 515.9200000000001,
+            "text": " And all the previous and next pointers, we will initialize them with null."
+        },
+        {
+            "start": 515.92,
+            "end": 520.92,
+            "text": " So, this is what the basic structure of the doubly linked list node is going to look like."
+        },
+        {
+            "start": 520.92,
+            "end": 524.92,
+            "text": " In fact, we will also indentate here a little bit."
+        },
+        {
+            "start": 524.92,
+            "end": 527.92,
+            "text": " And we will create this class by using two pointers."
+        },
+        {
+            "start": 527.92,
+            "end": 532.92,
+            "text": " One is our head pointer and the second is our tail pointer."
+        },
+        {
+            "start": 532.92,
+            "end": 535.92,
+            "text": " Now, what we will do to create a head and tail?"
+        },
+        {
+            "start": 535.92,
+            "end": 540.92,
+            "text": " We will create a dummy tail with the value of minus 1 and minus 1."
+        },
+        {
+            "start": 540.92,
+            "end": 542.92,
+            "text": " We are creating a queue."
+        },
+        {
+            "start": 542.92,
+            "end": 547.92,
+            "text": " Because when we insert the new data in our linked list, we will delete the old data."
+        },
+        {
+            "start": 547.92,
+            "end": 553.92,
+            "text": " So, it can be that we have to handle a lot of the null points or the null points."
+        },
+        {
+            "start": 553.92,
+            "end": 558.92,
+            "text": " So, what we will do to delete the null points and the dummy tail."
+        },
+        {
+            "start": 558.92,
+            "end": 563.92,
+            "text": " We will ensure that there is no null node in our linked list."
+        },
+        {
+            "start": 563.92,
+            "end": 567.92,
+            "text": " So, we will always have a valid value in the tail."
+        },
+        {
+            "start": 567.92,
+            "end": 572.92,
+            "text": " Because of which, we will have to check many extra special cases in the code."
+        },
+        {
+            "start": 572.92,
+            "end": 574.92,
+            "text": " We will have to check that."
+        },
+        {
+            "start": 574.92,
+            "end": 579.92,
+            "text": " So, we are going to initialize a new node with values minus 1 and minus 1."
+        },
+        {
+            "start": 579.92,
+            "end": 582.92,
+            "text": " In similar manner, we will initialize our tail."
+        },
+        {
+            "start": 582.92,
+            "end": 585.92,
+            "text": " New node with values minus 1 and minus 1."
+        },
+        {
+            "start": 585.92,
+            "end": 587.92,
+            "text": " So, we have created a head and tail."
+        },
+        {
+            "start": 587.92,
+            "end": 593.92,
+            "text": " Now, we will create a unordered map with the doubly linked list."
+        },
+        {
+            "start": 593.92,
+            "end": 595.92,
+            "text": " Unordered map will basically work."
+        },
+        {
+            "start": 595.92,
+            "end": 598.92,
+            "text": " Make this get operation smooth."
+        },
+        {
+            "start": 598.92,
+            "end": 603.92,
+            "text": " Get operation tells us that any key corresponding to it has its value in constant time."
+        },
+        {
+            "start": 603.92,
+            "end": 608.92,
+            "text": " To get value in constant time, we can't get value in constant time."
+        },
+        {
+            "start": 608.92,
+            "end": 610.92,
+            "text": " Because we have to traverse the linked list."
+        },
+        {
+            "start": 610.92,
+            "end": 616.92,
+            "text": " So, whenever we have to search for value in constant time,"
+        },
+        {
+            "start": 616.92,
+            "end": 618.92,
+            "text": " we always prefer using a map."
+        },
+        {
+            "start": 618.92,
+            "end": 620.92,
+            "text": " Specifically, an unordered map."
+        },
+        {
+            "start": 620.92,
+            "end": 622.92,
+            "text": " So, we will create that unordered map here."
+        },
+        {
+            "start": 622.92,
+            "end": 625.92,
+            "text": " So, we can visualize the map in this way."
+        },
+        {
+            "start": 625.92,
+            "end": 628.92,
+            "text": " Where we will store key value pairs."
+        },
+        {
+            "start": 628.92,
+            "end": 630.92,
+            "text": " Now, here we can store key."
+        },
+        {
+            "start": 630.92,
+            "end": 633.92,
+            "text": " What we will do is, we can store the entire node in this way."
+        },
+        {
+            "start": 633.92,
+            "end": 637.92,
+            "text": " So, we can have the doubly linked list with the doubly linked list."
+        },
+        {
+            "start": 637.92,
+            "end": 639.92,
+            "text": " Which node is the key corresponding to it?"
+        },
+        {
+            "start": 639.92,
+            "end": 643.92,
+            "text": " We can search the direct node via this map."
+        },
+        {
+            "start": 643.92,
+            "end": 645.92,
+            "text": " So, this is a map that we will create."
+        },
+        {
+            "start": 645.92,
+            "end": 647.92,
+            "text": " We can write this in the code."
+        },
+        {
+            "start": 647.92,
+            "end": 651.92,
+            "text": " We will create an unordered map which will store integer and node star."
+        },
+        {
+            "start": 651.92,
+            "end": 654.92,
+            "text": " And node star key value pairs."
+        },
+        {
+            "start": 654.92,
+            "end": 657.92,
+            "text": " So, we will initialize the data structures in this way."
+        },
+        {
+            "start": 657.92,
+            "end": 661.92,
+            "text": " First of all, we will talk about the first operation which is the put operation."
+        },
+        {
+            "start": 661.92,
+            "end": 664.92,
+            "text": " Put operation means, when we start doing it,"
+        },
+        {
+            "start": 664.92,
+            "end": 670.92,
+            "text": " we will show the doubly linked list in which we have a dummy head under dummy tail."
+        },
+        {
+            "start": 670.92,
+            "end": 672.92,
+            "text": " So, we will show the doubly linked list in this way."
+        },
+        {
+            "start": 672.92,
+            "end": 675.92,
+            "text": " And now, the capacity of this linked list is 2k."
+        },
+        {
+            "start": 675.92,
+            "end": 678.92,
+            "text": " We can store the capacity in some variable."
+        },
+        {
+            "start": 678.92,
+            "end": 679.92,
+            "text": " Let us call this variable limit."
+        },
+        {
+            "start": 679.92,
+            "end": 684.92,
+            "text": " So, now, our doubly linked list is the limit or maximum possible size is 2k."
+        },
+        {
+            "start": 684.92,
+            "end": 686.92,
+            "text": " First of all, we will do our put operation."
+        },
+        {
+            "start": 686.92,
+            "end": 689.92,
+            "text": " So, we have to put a new node in the DLL."
+        },
+        {
+            "start": 689.92,
+            "end": 692.92,
+            "text": " Now, whenever we want to push a new node,"
+        },
+        {
+            "start": 692.92,
+            "end": 696.92,
+            "text": " we will prefer to push it at the start of the doubly linked list."
+        },
+        {
+            "start": 696.92,
+            "end": 700.92,
+            "text": " So, first of all, we will create a new node of 1 comma 1."
+        },
+        {
+            "start": 700.92,
+            "end": 704.92,
+            "text": " So, we will create a new node with values 1 comma 1."
+        },
+        {
+            "start": 704.92,
+            "end": 708.92,
+            "text": " And we will push it in the next head."
+        },
+        {
+            "start": 708.92,
+            "end": 711.92,
+            "text": " Because, head will always be dummy node, tail will always be dummy node."
+        },
+        {
+            "start": 711.92,
+            "end": 715.92,
+            "text": " Start of the linked list means, head will now be the new node for us."
+        },
+        {
+            "start": 715.92,
+            "end": 718.92,
+            "text": " We can also call this new node."
+        },
+        {
+            "start": 718.92,
+            "end": 720.92,
+            "text": " So, basically, if we talk about the pseudo code,"
+        },
+        {
+            "start": 720.92,
+            "end": 723.92,
+            "text": " then we have a put function in which we have a key value pair."
+        },
+        {
+            "start": 723.92,
+            "end": 725.92,
+            "text": " And first of all, what we can do?"
+        },
+        {
+            "start": 725.92,
+            "end": 729.92,
+            "text": " First of all, we can create a new node with a node star."
+        },
+        {
+            "start": 729.92,
+            "end": 734.92,
+            "text": " And we will pass the key value pair."
+        },
+        {
+            "start": 734.92,
+            "end": 737.92,
+            "text": " So, we have a node here which will be initialized."
+        },
+        {
+            "start": 737.92,
+            "end": 740.92,
+            "text": " Now, we have to create this node in the head."
+        },
+        {
+            "start": 740.92,
+            "end": 742.92,
+            "text": " Now, to create this node in the head,"
+        },
+        {
+            "start": 742.92,
+            "end": 745.92,
+            "text": " suppose we have already created a function,"
+        },
+        {
+            "start": 745.92,
+            "end": 748.92,
+            "text": " let us call this function add node or insert node,"
+        },
+        {
+            "start": 748.92,
+            "end": 750.92,
+            "text": " we can also call it as same."
+        },
+        {
+            "start": 750.92,
+            "end": 752.92,
+            "text": " And we will pass the new node in this."
+        },
+        {
+            "start": 752.92,
+            "end": 754.92,
+            "text": " What does this function do?"
+        },
+        {
+            "start": 754.92,
+            "end": 758.92,
+            "text": " This function inserts at head next."
+        },
+        {
+            "start": 758.92,
+            "end": 760.92,
+            "text": " So, the position of head is in the head,"
+        },
+        {
+            "start": 760.92,
+            "end": 763.92,
+            "text": " we have to insert the new node in the head."
+        },
+        {
+            "start": 763.92,
+            "end": 765.92,
+            "text": " So, this function creates a very easy,"
+        },
+        {
+            "start": 765.92,
+            "end": 767.92,
+            "text": " we have already read the W link list."
+        },
+        {
+            "start": 767.92,
+            "end": 769.92,
+            "text": " We have to create a function to make it simple."
+        },
+        {
+            "start": 769.92,
+            "end": 771.92,
+            "text": " We have to change these connections."
+        },
+        {
+            "start": 771.92,
+            "end": 774.92,
+            "text": " So, basically, whenever we want to insert a new node in the head,"
+        },
+        {
+            "start": 774.92,
+            "end": 776.92,
+            "text": " what we will do is the current next to the head,"
+        },
+        {
+            "start": 776.92,
+            "end": 778.92,
+            "text": " where we are now pointing out the point,"
+        },
+        {
+            "start": 778.92,
+            "end": 781.92,
+            "text": " we can store it in a temporary variable."
+        },
+        {
+            "start": 781.92,
+            "end": 783.92,
+            "text": " Let us suppose, we have stored it."
+        },
+        {
+            "start": 783.92,
+            "end": 785.92,
+            "text": " Let us call this old next."
+        },
+        {
+            "start": 785.92,
+            "end": 786.92,
+            "text": " This is the old next."
+        },
+        {
+            "start": 786.92,
+            "end": 787.92,
+            "text": " Who is the new next?"
+        },
+        {
+            "start": 787.92,
+            "end": 788.92,
+            "text": " We do not need."
+        },
+        {
+            "start": 788.92,
+            "end": 790.92,
+            "text": " After that, we can break this connection."
+        },
+        {
+            "start": 790.92,
+            "end": 792.92,
+            "text": " We can break this connection and"
+        },
+        {
+            "start": 792.92,
+            "end": 795.92,
+            "text": " we will establish the new connection here."
+        },
+        {
+            "start": 795.92,
+            "end": 798.92,
+            "text": " So, the next head will be the old next."
+        },
+        {
+            "start": 798.92,
+            "end": 801.92,
+            "text": " Now, it will point to the new node."
+        },
+        {
+            "start": 801.92,
+            "end": 805.92,
+            "text": " So, we can simply do a new pointer here."
+        },
+        {
+            "start": 805.92,
+            "end": 807.92,
+            "text": " Let us call it old next."
+        },
+        {
+            "start": 807.92,
+            "end": 809.92,
+            "text": " The old next head that is in the old next."
+        },
+        {
+            "start": 809.92,
+            "end": 811.92,
+            "text": " We will store it."
+        },
+        {
+            "start": 811.92,
+            "end": 813.92,
+            "text": " And now, the head of this new next,"
+        },
+        {
+            "start": 813.92,
+            "end": 816.92,
+            "text": " that will be equal to the new node."
+        },
+        {
+            "start": 816.92,
+            "end": 818.92,
+            "text": " So, we have established one connection here."
+        },
+        {
+            "start": 818.92,
+            "end": 820.92,
+            "text": " How to establish the second connection?"
+        },
+        {
+            "start": 820.92,
+            "end": 822.92,
+            "text": " Basically, we have to break this connection."
+        },
+        {
+            "start": 822.92,
+            "end": 824.92,
+            "text": " To break this connection,"
+        },
+        {
+            "start": 824.92,
+            "end": 826.92,
+            "text": " simply, the old next previous,"
+        },
+        {
+            "start": 826.92,
+            "end": 828.92,
+            "text": " we will place it there,"
+        },
+        {
+            "start": 828.92,
+            "end": 829.92,
+            "text": " and then the previous,"
+        },
+        {
+            "start": 829.92,
+            "end": 831.92,
+            "text": " now, we will point it to the new node."
+        },
+        {
+            "start": 831.92,
+            "end": 833.92,
+            "text": " So, the old next,"
+        },
+        {
+            "start": 833.92,
+            "end": 835.92,
+            "text": " previous,"
+        },
+        {
+            "start": 835.92,
+            "end": 838.92,
+            "text": " is now going to point to the new node."
+        },
+        {
+            "start": 838.92,
+            "end": 839.92,
+            "text": " And the previous and next,"
+        },
+        {
+            "start": 839.92,
+            "end": 841.92,
+            "text": " we will change the new node."
+        },
+        {
+            "start": 841.92,
+            "end": 843.92,
+            "text": " The next node, we will point it to the old next."
+        },
+        {
+            "start": 843.92,
+            "end": 845.92,
+            "text": " And the previous node,"
+        },
+        {
+            "start": 845.92,
+            "end": 847.92,
+            "text": " we will point it to the head."
+        },
+        {
+            "start": 847.92,
+            "end": 849.92,
+            "text": " So, we can write the same thing,"
+        },
+        {
+            "start": 849.92,
+            "end": 851.92,
+            "text": " that the new node,"
+        },
+        {
+            "start": 851.92,
+            "end": 853.92,
+            "text": " next, is going to point to,"
+        },
+        {
+            "start": 853.92,
+            "end": 855.92,
+            "text": " hold the next,"
+        },
+        {
+            "start": 855.92,
+            "end": 857.92,
+            "text": " and the new node,"
+        },
+        {
+            "start": 857.92,
+            "end": 859.92,
+            "text": " kept previous,"
+        },
+        {
+            "start": 859.92,
+            "end": 861.92,
+            "text": " is going to point to the head node."
+        },
+        {
+            "start": 861.92,
+            "end": 863.92,
+            "text": " So, these four connections,"
+        },
+        {
+            "start": 863.92,
+            "end": 865.92,
+            "text": " which we have to change,"
+        },
+        {
+            "start": 865.92,
+            "end": 867.92,
+            "text": " to be able to insert or add a node,"
+        },
+        {
+            "start": 867.92,
+            "end": 869.92,
+            "text": " at the head's next."
+        },
+        {
+            "start": 869.92,
+            "end": 872.92,
+            "text": " So, in this way, we can create a whole function,"
+        },
+        {
+            "start": 872.92,
+            "end": 874.92,
+            "text": " which is our work,"
+        },
+        {
+            "start": 874.92,
+            "end": 876.92,
+            "text": " to insert the head's next."
+        },
+        {
+            "start": 876.92,
+            "end": 878.92,
+            "text": " And this is the function that we have created."
+        },
+        {
+            "start": 878.92,
+            "end": 880.92,
+            "text": " We can call a new node,"
+        },
+        {
+            "start": 880.92,
+            "end": 882.92,
+            "text": " simply a function,"
+        },
+        {
+            "start": 882.92,
+            "end": 884.92,
+            "text": " which is called add node."
+        },
+        {
+            "start": 884.92,
+            "end": 886.92,
+            "text": " And we will pass the new node in the node,"
+        },
+        {
+            "start": 886.92,
+            "end": 888.92,
+            "text": " and for us,"
+        },
+        {
+            "start": 888.92,
+            "end": 890.92,
+            "text": " the node,"
+        },
+        {
+            "start": 890.92,
+            "end": 892.92,
+            "text": " is going to insert the head's next."
+        },
+        {
+            "start": 892.92,
+            "end": 894.92,
+            "text": " Now, if we want to re-imagine these connections,"
+        },
+        {
+            "start": 894.92,
+            "end": 896.92,
+            "text": " we can simply imagine this,"
+        },
+        {
+            "start": 896.92,
+            "end": 898.92,
+            "text": " where we have three different nodes,"
+        },
+        {
+            "start": 898.92,
+            "end": 900.92,
+            "text": " which are interconnected,"
+        },
+        {
+            "start": 900.92,
+            "end": 902.92,
+            "text": " with each other."
+        },
+        {
+            "start": 902.92,
+            "end": 904.92,
+            "text": " We have a dummy data in the first node,"
+        },
+        {
+            "start": 904.92,
+            "end": 906.92,
+            "text": " and the last node also has dummy data."
+        },
+        {
+            "start": 906.92,
+            "end": 908.92,
+            "text": " We have a new data insert,"
+        },
+        {
+            "start": 908.92,
+            "end": 910.92,
+            "text": " one and one,"
+        },
+        {
+            "start": 910.92,
+            "end": 912.92,
+            "text": " which is the same."
+        },
+        {
+            "start": 912.92,
+            "end": 914.92,
+            "text": " And our tail,"
+        },
+        {
+            "start": 914.92,
+            "end": 916.92,
+            "text": " and the tail will never change,"
+        },
+        {
+            "start": 916.92,
+            "end": 918.92,
+            "text": " because we are always inserting in the middle of the doubly linked list."
+        },
+        {
+            "start": 918.92,
+            "end": 920.92,
+            "text": " So, as we inserted the doubly linked list,"
+        },
+        {
+            "start": 920.92,
+            "end": 922.92,
+            "text": " we have a deal change,"
+        },
+        {
+            "start": 922.92,
+            "end": 924.92,
+            "text": " and now it looks something like this."
+        },
+        {
+            "start": 924.92,
+            "end": 926.92,
+            "text": " And as we insert the data,"
+        },
+        {
+            "start": 926.92,
+            "end": 928.92,
+            "text": " with it,"
+        },
+        {
+            "start": 928.92,
+            "end": 930.92,
+            "text": " the key value of our node,"
+        },
+        {
+            "start": 930.92,
+            "end": 932.92,
+            "text": " which is the node,"
+        },
+        {
+            "start": 932.92,
+            "end": 934.92,
+            "text": " which is the node,"
+        },
+        {
+            "start": 934.92,
+            "end": 936.92,
+            "text": " which is the node that is the node,"
+        },
+        {
+            "start": 936.92,
+            "end": 938.92,
+            "text": " which is the node."
+        },
+        {
+            "start": 938.92,
+            "end": 940.92,
+            "text": " And now,"
+        },
+        {
+            "start": 940.92,
+            "end": 942.92,
+            "text": " the key value of the node,"
+        },
+        {
+            "start": 942.92,
+            "end": 944.92,
+            "text": " is going to be a new node."
+        },
+        {
+            "start": 944.92,
+            "end": 946.92,
+            "text": " And these nodes"
+        },
+        {
+            "start": 946.92,
+            "end": 948.92,
+            "text": " will also be stored here."
+        },
+        {
+            "start": 948.92,
+            "end": 950.92,
+            "text": " In the form of this pointer,"
+        },
+        {
+            "start": 950.92,
+            "end": 952.92,
+            "text": " we have to insert these values."
+        },
+        {
+            "start": 952.92,
+            "end": 954.92,
+            "text": " So, what to insert the map?"
+        },
+        {
+            "start": 954.92,
+            "end": 956.92,
+            "text": " For the map,"
+        },
+        {
+            "start": 956.92,
+            "end": 958.92,
+            "text": " the key to the map"
+        },
+        {
+            "start": 958.92,
+            "end": 960.92,
+            "text": " is now pointing to new node."
+        },
+        {
+            "start": 960.92,
+            "end": 962.92,
+            "text": " When we insert the data at the same time,"
+        },
+        {
+            "start": 962.92,
+            "end": 968.92,
+            "text": " 1 1, nd we have the same operation with the same key and we have put 1 with the key of 3."
+        },
+        {
+            "start": 968.92,
+            "end": 972.92,
+            "text": " Now the question regarding when we have pairs where key is the same,"
+        },
+        {
+            "start": 972.92,
+            "end": 976.92,
+            "text": " so we have to override the old value with the new value."
+        },
+        {
+            "start": 976.92,
+            "end": 981.92,
+            "text": " So what we will do is, we will do the new node,"
+        },
+        {
+            "start": 981.92,
+            "end": 983.92,
+            "text": " we will do the insert, map and store."
+        },
+        {
+            "start": 983.92,
+            "end": 986.92,
+            "text": " So what we will do is, whenever we have the same key data,"
+        },
+        {
+            "start": 986.92,
+            "end": 990.92,
+            "text": " we will delete the old data from the map and from the double-lead list."
+        },
+        {
+            "start": 991.92,
+            "end": 998.92,
+            "text": " So what we will do is, first of all we will find out the node where we have 1, 1 stored and then we will delete this node."
+        },
+        {
+            "start": 998.92,
+            "end": 1003.92,
+            "text": " Then we will insert a new node of 1, 3 in this place."
+        },
+        {
+            "start": 1003.92,
+            "end": 1007.92,
+            "text": " So what we will basically do is, before we insert the new value,"
+        },
+        {
+            "start": 1007.92,
+            "end": 1011.92,
+            "text": " we will have to put some checks, which we have before all of them,"
+        },
+        {
+            "start": 1011.92,
+            "end": 1017.92,
+            "text": " that if the data already exists, that is if the key in the map exists,"
+        },
+        {
+            "start": 1017.92,
+            "end": 1021.92,
+            "text": " this is not equal to map.end, that is, it already exists."
+        },
+        {
+            "start": 1021.92,
+            "end": 1026.92,
+            "text": " In that case, we have our old node, which is in the stored in the map,"
+        },
+        {
+            "start": 1026.92,
+            "end": 1029.92,
+            "text": " in that corresponding key, that is, we have this value, the value of this node."
+        },
+        {
+            "start": 1029.92,
+            "end": 1032.92,
+            "text": " So we now have to delete this node."
+        },
+        {
+            "start": 1032.92,
+            "end": 1036.92,
+            "text": " To delete this node, we can make a new function, let us call it delete node."
+        },
+        {
+            "start": 1036.92,
+            "end": 1039.92,
+            "text": " And in the node of delete, we will pass the old node in the node,"
+        },
+        {
+            "start": 1039.92,
+            "end": 1042.92,
+            "text": " so it will be deleted and we will erase the maps from the node,"
+        },
+        {
+            "start": 1042.92,
+            "end": 1047.92,
+            "text": " and then we will insert the new node of 1, 3 in this place."
+        },
+        {
+            "start": 1047.92,
+            "end": 1051.92,
+            "text": " And here we will insert the address of 1, 3 in this place."
+        },
+        {
+            "start": 1051.92,
+            "end": 1055.92,
+            "text": " Now before we insert the new node of the node of the node,"
+        },
+        {
+            "start": 1055.92,
+            "end": 1058.92,
+            "text": " which will be very similar to this add node,"
+        },
+        {
+            "start": 1058.92,
+            "end": 1062.92,
+            "text": " like our add node function, where we have our delete node function."
+        },
+        {
+            "start": 1062.92,
+            "end": 1066.92,
+            "text": " So let us remove this function from here and paste this function here,"
+        },
+        {
+            "start": 1066.92,
+            "end": 1070.92,
+            "text": " and here we have the new node of the node of the node,"
+        },
+        {
+            "start": 1070.92,
+            "end": 1074.92,
+            "text": " paste this function here, and here we will write our new function,"
+        },
+        {
+            "start": 1074.92,
+            "end": 1076.92,
+            "text": " which we will name it, delete node."
+        },
+        {
+            "start": 1076.92,
+            "end": 1079.92,
+            "text": " In the node of the delete node, we have no other node,"
+        },
+        {
+            "start": 1079.92,
+            "end": 1083.92,
+            "text": " which we want to delete, let us call this old node,"
+        },
+        {
+            "start": 1083.92,
+            "end": 1084.92,
+            "text": " which we want to delete."
+        },
+        {
+            "start": 1084.92,
+            "end": 1087.92,
+            "text": " Now to delete any node, what we have to do in the W link list,"
+        },
+        {
+            "start": 1087.92,
+            "end": 1090.92,
+            "text": " we have to do the same thing, all the connections we have,"
+        },
+        {
+            "start": 1090.92,
+            "end": 1092.92,
+            "text": " we have to transform them, change them."
+        },
+        {
+            "start": 1092.92,
+            "end": 1096.92,
+            "text": " Let us suppose this is our old node, which we want to delete."
+        },
+        {
+            "start": 1096.92,
+            "end": 1099.92,
+            "text": " We want to delete this node, so what we have to do to delete it?"
+        },
+        {
+            "start": 1099.92,
+            "end": 1103.92,
+            "text": " First of all, we have to do this previous node and this next node of the node."
+        },
+        {
+            "start": 1103.92,
+            "end": 1106.92,
+            "text": " So we can call this old previous node as old,"
+        },
+        {
+            "start": 1106.92,
+            "end": 1109.92,
+            "text": " next node as old, next as old,"
+        },
+        {
+            "start": 1109.92,
+            "end": 1112.92,
+            "text": " and basically to delete this node,"
+        },
+        {
+            "start": 1112.92,
+            "end": 1115.92,
+            "text": " we have to point the old previous node as old,"
+        },
+        {
+            "start": 1115.92,
+            "end": 1118.92,
+            "text": " the old previous node as old, then we have to point it as old,"
+        },
+        {
+            "start": 1118.92,
+            "end": 1120.92,
+            "text": " so this is our new connections, we will break them."
+        },
+        {
+            "start": 1120.92,
+            "end": 1124.92,
+            "text": " To delete the node, first of all, we will create this old previous node,"
+        },
+        {
+            "start": 1124.92,
+            "end": 1128.92,
+            "text": " which we will store our old node as old,"
+        },
+        {
+            "start": 1128.92,
+            "end": 1132.92,
+            "text": " and then we will store our old node as old,"
+        },
+        {
+            "start": 1132.92,
+            "end": 1136.92,
+            "text": " and then we will store our old node as old,"
+        },
+        {
+            "start": 1136.92,
+            "end": 1139.92,
+            "text": " and to change the connections,"
+        },
+        {
+            "start": 1139.92,
+            "end": 1143.92,
+            "text": " we have to point the old previous node as old,"
+        },
+        {
+            "start": 1143.92,
+            "end": 1145.92,
+            "text": " to the old next node,"
+        },
+        {
+            "start": 1145.92,
+            "end": 1148.92,
+            "text": " which means that our new connections will break,"
+        },
+        {
+            "start": 1148.92,
+            "end": 1151.92,
+            "text": " and this node will now start pointing to T."
+        },
+        {
+            "start": 1151.92,
+            "end": 1155.92,
+            "text": " And then we will point the old next node as old,"
+        },
+        {
+            "start": 1155.92,
+            "end": 1158.92,
+            "text": " to old previous node,"
+        },
+        {
+            "start": 1158.92,
+            "end": 1161.92,
+            "text": " which means that our new connection will break,"
+        },
+        {
+            "start": 1161.92,
+            "end": 1164.92,
+            "text": " and old next will now start pointing to old previous node."
+        },
+        {
+            "start": 1164.92,
+            "end": 1168.92,
+            "text": " After which, now we have no connection of old node,"
+        },
+        {
+            "start": 1168.92,
+            "end": 1169.92,
+            "text": " no data,"
+        },
+        {
+            "start": 1169.92,
+            "end": 1172.92,
+            "text": " there is only old node, which is the point of the other node,"
+        },
+        {
+            "start": 1172.92,
+            "end": 1175.92,
+            "text": " but now we can simply delete it from our memory."
+        },
+        {
+            "start": 1175.92,
+            "end": 1178.92,
+            "text": " So in this way, this new node automatically deleted from memory,"
+        },
+        {
+            "start": 1178.92,
+            "end": 1180.92,
+            "text": " because now our connections are reversed."
+        },
+        {
+            "start": 1180.92,
+            "end": 1183.92,
+            "text": " So these are the four operations,"
+        },
+        {
+            "start": 1183.92,
+            "end": 1185.92,
+            "text": " which basically we have to do, let us cut them,"
+        },
+        {
+            "start": 1185.92,
+            "end": 1187.92,
+            "text": " and paste them here."
+        },
+        {
+            "start": 1187.92,
+            "end": 1189.92,
+            "text": " So in the delete node function,"
+        },
+        {
+            "start": 1189.92,
+            "end": 1191.92,
+            "text": " we have to do these four things,"
+        },
+        {
+            "start": 1191.92,
+            "end": 1194.92,
+            "text": " which will be the old node, which we will delete from our memory."
+        },
+        {
+            "start": 1194.92,
+            "end": 1196.92,
+            "text": " So whenever any old node is the same,"
+        },
+        {
+            "start": 1196.92,
+            "end": 1198.92,
+            "text": " and before that we will erase it,"
+        },
+        {
+            "start": 1198.92,
+            "end": 1201.92,
+            "text": " then we will erase the data from the map."
+        },
+        {
+            "start": 1201.92,
+            "end": 1203.92,
+            "text": " And then what we will do,"
+        },
+        {
+            "start": 1203.92,
+            "end": 1205.92,
+            "text": " we will create a new node with the new value,"
+        },
+        {
+            "start": 1205.92,
+            "end": 1207.92,
+            "text": " and insert it in the map."
+        },
+        {
+            "start": 1207.92,
+            "end": 1209.92,
+            "text": " So with 1 and 3,"
+        },
+        {
+            "start": 1209.92,
+            "end": 1212.92,
+            "text": " we will start by creating a new node here,"
+        },
+        {
+            "start": 1212.92,
+            "end": 1214.92,
+            "text": " with the values 1 and 3,"
+        },
+        {
+            "start": 1214.92,
+            "end": 1216.92,
+            "text": " and from the second, for our function,"
+        },
+        {
+            "start": 1216.92,
+            "end": 1218.92,
+            "text": " we will call the add node function,"
+        },
+        {
+            "start": 1218.92,
+            "end": 1219.92,
+            "text": " what will we add?"
+        },
+        {
+            "start": 1219.92,
+            "end": 1221.92,
+            "text": " We will establish these connections,"
+        },
+        {
+            "start": 1221.92,
+            "end": 1223.92,
+            "text": " delete old connections,"
+        },
+        {
+            "start": 1223.92,
+            "end": 1226.92,
+            "text": " and 1,3 valid data will be inserted now,"
+        },
+        {
+            "start": 1226.92,
+            "end": 1229.92,
+            "text": " with which we will insert the map."
+        },
+        {
+            "start": 1229.92,
+            "end": 1231.92,
+            "text": " So in this way, we will handle a special case,"
+        },
+        {
+            "start": 1231.92,
+            "end": 1234.92,
+            "text": " where the same data is inserted."
+        },
+        {
+            "start": 1234.92,
+            "end": 1236.92,
+            "text": " Now, there is another corner case,"
+        },
+        {
+            "start": 1236.92,
+            "end": 1237.92,
+            "text": " which exists."
+        },
+        {
+            "start": 1237.92,
+            "end": 1238.92,
+            "text": " And the corner case,"
+        },
+        {
+            "start": 1238.92,
+            "end": 1240.92,
+            "text": " if the capacity of our cache is reached,"
+        },
+        {
+            "start": 1240.92,
+            "end": 1242.92,
+            "text": " then what we have to do in that case?"
+        },
+        {
+            "start": 1242.92,
+            "end": 1244.92,
+            "text": " For example, let us come to the previous example."
+        },
+        {
+            "start": 1244.92,
+            "end": 1247.92,
+            "text": " We have already stored 1 comma 1 here,"
+        },
+        {
+            "start": 1247.92,
+            "end": 1249.92,
+            "text": " so we have 1 comma 1,"
+        },
+        {
+            "start": 1249.92,
+            "end": 1250.92,
+            "text": " we will enter the link list."
+        },
+        {
+            "start": 1250.92,
+            "end": 1253.92,
+            "text": " After that, we will store 2 comma 2,"
+        },
+        {
+            "start": 1253.92,
+            "end": 1254.92,
+            "text": " so when the next node is inserted,"
+        },
+        {
+            "start": 1254.92,
+            "end": 1256.92,
+            "text": " where the next node is inserted,"
+        },
+        {
+            "start": 1256.92,
+            "end": 1258.92,
+            "text": " most recently used at the start of the doubly link list,"
+        },
+        {
+            "start": 1258.92,
+            "end": 1260.92,
+            "text": " so the next node that is inserted,"
+        },
+        {
+            "start": 1260.92,
+            "end": 1262.92,
+            "text": " here it will be inserted,"
+        },
+        {
+            "start": 1262.92,
+            "end": 1265.92,
+            "text": " with 2 comma 2,"
+        },
+        {
+            "start": 1265.92,
+            "end": 1267.92,
+            "text": " and in this way, the link list we have,"
+        },
+        {
+            "start": 1267.92,
+            "end": 1269.92,
+            "text": " will see after inserting 2 nodes."
+        },
+        {
+            "start": 1269.92,
+            "end": 1272.92,
+            "text": " Where 2 is most recently used data,"
+        },
+        {
+            "start": 1272.92,
+            "end": 1274.92,
+            "text": " and 1 is least recently used data."
+        },
+        {
+            "start": 1274.92,
+            "end": 1276.92,
+            "text": " Now, as we will get 1,"
+        },
+        {
+            "start": 1276.92,
+            "end": 1278.92,
+            "text": " we will know that 1 comma 1,"
+        },
+        {
+            "start": 1278.92,
+            "end": 1280.92,
+            "text": " we will use most recently in the data,"
+        },
+        {
+            "start": 1280.92,
+            "end": 1282.92,
+            "text": " and 2 comma 2 is least recently used data."
+        },
+        {
+            "start": 1282.92,
+            "end": 1285.92,
+            "text": " Then when we will put 3 comma 3,"
+        },
+        {
+            "start": 1285.92,
+            "end": 1289.92,
+            "text": " which means, we have to insert a new node,"
+        },
+        {
+            "start": 1289.92,
+            "end": 1290.92,
+            "text": " which is 3 comma 3."
+        },
+        {
+            "start": 1290.92,
+            "end": 1292.92,
+            "text": " Now, before inserting this node,"
+        },
+        {
+            "start": 1292.92,
+            "end": 1295.92,
+            "text": " we need to remove the least recently used node,"
+        },
+        {
+            "start": 1295.92,
+            "end": 1297.92,
+            "text": " from this doubly link list,"
+        },
+        {
+            "start": 1297.92,
+            "end": 1298.92,
+            "text": " which is 2 comma 2."
+        },
+        {
+            "start": 1298.92,
+            "end": 1301.92,
+            "text": " So, we will delete the least recently used node,"
+        },
+        {
+            "start": 1301.92,
+            "end": 1304.92,
+            "text": " from the end of the doubly link list."
+        },
+        {
+            "start": 1304.92,
+            "end": 1306.92,
+            "text": " Basically, the tail node,"
+        },
+        {
+            "start": 1306.92,
+            "end": 1308.92,
+            "text": " which is previous node,"
+        },
+        {
+            "start": 1308.92,
+            "end": 1309.92,
+            "text": " is the tail's previous node."
+        },
+        {
+            "start": 1309.92,
+            "end": 1311.92,
+            "text": " This is our least recently used node,"
+        },
+        {
+            "start": 1311.92,
+            "end": 1312.92,
+            "text": " which we have to delete,"
+        },
+        {
+            "start": 1312.92,
+            "end": 1314.92,
+            "text": " before inserting a new node,"
+        },
+        {
+            "start": 1314.92,
+            "end": 1318.92,
+            "text": " if we have already removed our cache's capacity or limit."
+        },
+        {
+            "start": 1318.92,
+            "end": 1320.92,
+            "text": " Let us reduce this."
+        },
+        {
+            "start": 1320.92,
+            "end": 1322.92,
+            "text": " And here, the corner case is basically,"
+        },
+        {
+            "start": 1322.92,
+            "end": 1325.92,
+            "text": " if our capacity is removed,"
+        },
+        {
+            "start": 1325.92,
+            "end": 1327.92,
+            "text": " which means, already,"
+        },
+        {
+            "start": 1327.92,
+            "end": 1329.92,
+            "text": " the size of the map,"
+        },
+        {
+            "start": 1329.92,
+            "end": 1331.92,
+            "text": " that is equal to,"
+        },
+        {
+            "start": 1331.92,
+            "end": 1333.92,
+            "text": " the capacity of the map,"
+        },
+        {
+            "start": 1333.92,
+            "end": 1335.92,
+            "text": " or the limit of the map,"
+        },
+        {
+            "start": 1335.92,
+            "end": 1337.92,
+            "text": " we will have to delete the previous tail's previous node."
+        },
+        {
+            "start": 1337.92,
+            "end": 1339.92,
+            "text": " The previous tail's previous node,"
+        },
+        {
+            "start": 1339.92,
+            "end": 1340.92,
+            "text": " which means,"
+        },
+        {
+            "start": 1340.92,
+            "end": 1342.92,
+            "text": " we can call our delete node function again."
+        },
+        {
+            "start": 1342.92,
+            "end": 1345.92,
+            "text": " We will call this delete node function for which we will call,"
+        },
+        {
+            "start": 1345.92,
+            "end": 1347.92,
+            "text": " for the tail's previous node."
+        },
+        {
+            "start": 1347.92,
+            "end": 1349.92,
+            "text": " So, for the tail's previous node,"
+        },
+        {
+            "start": 1349.92,
+            "end": 1351.92,
+            "text": " we will call this delete node function again."
+        },
+        {
+            "start": 1351.92,
+            "end": 1353.92,
+            "text": " So, for the tail's previous node,"
+        },
+        {
+            "start": 1353.92,
+            "end": 1355.92,
+            "text": " we will delete this node from here."
+        },
+        {
+            "start": 1355.92,
+            "end": 1357.92,
+            "text": " And then, we can delete it from the map."
+        },
+        {
+            "start": 1357.92,
+            "end": 1359.92,
+            "text": " And then, the two of our maps,"
+        },
+        {
+            "start": 1359.92,
+            "end": 1361.92,
+            "text": " which will already be stored inside the map,"
+        },
+        {
+            "start": 1361.92,
+            "end": 1363.92,
+            "text": " we can delete it from the map."
+        },
+        {
+            "start": 1363.92,
+            "end": 1366.92,
+            "text": " So, here, we will also erase the map from the map,"
+        },
+        {
+            "start": 1366.92,
+            "end": 1368.92,
+            "text": " before deleting the node,"
+        },
+        {
+            "start": 1368.92,
+            "end": 1371.92,
+            "text": " we will erase it from the map,"
+        },
+        {
+            "start": 1371.92,
+            "end": 1373.92,
+            "text": " then we will erase it from the map."
+        },
+        {
+            "start": 1373.92,
+            "end": 1376.92,
+            "text": " For the tail's previous node,"
+        },
+        {
+            "start": 1376.92,
+            "end": 1379.92,
+            "text": " we will erase the map from the map,"
+        },
+        {
+            "start": 1379.92,
+            "end": 1381.92,
+            "text": " and then, we will delete the node."
+        },
+        {
+            "start": 1381.92,
+            "end": 1382.92,
+            "text": " So, basically, here,"
+        },
+        {
+            "start": 1382.92,
+            "end": 1385.92,
+            "text": " we will delete the map from the map,"
+        },
+        {
+            "start": 1385.92,
+            "end": 1388.92,
+            "text": " then delete the two nodes from the map,"
+        },
+        {
+            "start": 1388.92,
+            "end": 1390.92,
+            "text": " and then, the node from the map,"
+        },
+        {
+            "start": 1390.92,
+            "end": 1394.92,
+            "text": " we will insert it in the beginning of the doubly list."
+        },
+        {
+            "start": 1394.92,
+            "end": 1396.92,
+            "text": " Because, what will happen now?"
+        },
+        {
+            "start": 1396.92,
+            "end": 1398.92,
+            "text": " This will be the most recently used data,"
+        },
+        {
+            "start": 1398.92,
+            "end": 1400.92,
+            "text": " which we will always start with the doubly list."
+        },
+        {
+            "start": 1400.92,
+            "end": 1402.92,
+            "text": " So, in this way,"
+        },
+        {
+            "start": 1402.92,
+            "end": 1404.92,
+            "text": " we will show our doubly list,"
+        },
+        {
+            "start": 1404.92,
+            "end": 1407.92,
+            "text": " and then, we will insert it in the third node,"
+        },
+        {
+            "start": 1407.92,
+            "end": 1409.92,
+            "text": " with a 3.3 node."
+        },
+        {
+            "start": 1409.92,
+            "end": 1413.92,
+            "text": " So, this is how we are going to execute the put function with the help of two helper methods."
+        },
+        {
+            "start": 1413.92,
+            "end": 1416.92,
+            "text": " Basically, we will check the first step,"
+        },
+        {
+            "start": 1416.92,
+            "end": 1419.92,
+            "text": " if the woke already exists,"
+        },
+        {
+            "start": 1419.92,
+            "end": 1422.92,
+            "text": " then, we will delete the node from the map."
+        },
+        {
+            "start": 1422.92,
+            "end": 1425.92,
+            "text": " If the passaday is re-choted,"
+        },
+        {
+            "start": 1425.92,
+            "end": 1427.92,
+            "text": " then, what will we do in that case?"
+        },
+        {
+            "start": 1427.92,
+            "end": 1430.92,
+            "text": " The last, the least recently used node is to delete it."
+        },
+        {
+            "start": 1430.92,
+            "end": 1432.92,
+            "text": " And, after that,"
+        },
+        {
+            "start": 1432.92,
+            "end": 1434.92,
+            "text": " next, we have also written the function."
+        },
+        {
+            "start": 1434.92,
+            "end": 1437.92,
+            "text": " Now, we will convert these two nodes into actual code."
+        },
+        {
+            "start": 1437.92,
+            "end": 1440.92,
+            "text": " So, let us start by creating a variable called limit,"
+        },
+        {
+            "start": 1440.92,
+            "end": 1442.92,
+            "text": " which we will store in the cache capacity."
+        },
+        {
+            "start": 1442.92,
+            "end": 1444.92,
+            "text": " So, first of all,"
+        },
+        {
+            "start": 1444.92,
+            "end": 1448.92,
+            "text": " we will initialize our constructor with the capacity."
+        },
+        {
+            "start": 1448.92,
+            "end": 1451.92,
+            "text": " And, after that, we will connect the head with the tail,"
+        },
+        {
+            "start": 1451.92,
+            "end": 1452.92,
+            "text": " in the doubly list."
+        },
+        {
+            "start": 1452.92,
+            "end": 1455.92,
+            "text": " So, the head that is next to the time of initialization,"
+        },
+        {
+            "start": 1455.92,
+            "end": 1457.92,
+            "text": " will connect with the tail,"
+        },
+        {
+            "start": 1457.92,
+            "end": 1460.92,
+            "text": " and the tail's previous will get connected to the head node."
+        },
+        {
+            "start": 1460.92,
+            "end": 1462.92,
+            "text": " So, we have established a two-way connection,"
+        },
+        {
+            "start": 1462.92,
+            "end": 1463.92,
+            "text": " which we have established."
+        },
+        {
+            "start": 1463.92,
+            "end": 1465.92,
+            "text": " First of all, we will complete our output function,"
+        },
+        {
+            "start": 1465.92,
+            "end": 1467.92,
+            "text": " which is to insert a new key value pair."
+        },
+        {
+            "start": 1467.92,
+            "end": 1470.92,
+            "text": " Now, before inserting a new key value pair,"
+        },
+        {
+            "start": 1470.92,
+            "end": 1473.92,
+            "text": " we will have to check that it already doesn't exist."
+        },
+        {
+            "start": 1473.92,
+            "end": 1475.92,
+            "text": " So, we will check the map,"
+        },
+        {
+            "start": 1475.92,
+            "end": 1478.92,
+            "text": " if map is equal to,"
+        },
+        {
+            "start": 1478.92,
+            "end": 1481.92,
+            "text": " or is not equal to m.n,"
+        },
+        {
+            "start": 1481.92,
+            "end": 1483.92,
+            "text": " in that case, it already exists,"
+        },
+        {
+            "start": 1483.92,
+            "end": 1485.92,
+            "text": " in which case, it already exists."
+        },
+        {
+            "start": 1485.92,
+            "end": 1487.92,
+            "text": " First of all, we will have to delete it."
+        },
+        {
+            "start": 1487.92,
+            "end": 1489.92,
+            "text": " We will have to delete the node,"
+        },
+        {
+            "start": 1489.92,
+            "end": 1492.92,
+            "text": " which is available in the address we have."
+        },
+        {
+            "start": 1492.92,
+            "end": 1495.92,
+            "text": " So, to delete it, we will call a function,"
+        },
+        {
+            "start": 1495.92,
+            "end": 1498.92,
+            "text": " delete node, which will pass the node inside."
+        },
+        {
+            "start": 1498.92,
+            "end": 1500.92,
+            "text": " And, after calling the delete node,"
+        },
+        {
+            "start": 1500.92,
+            "end": 1503.92,
+            "text": " we will erase the map from the key,"
+        },
+        {
+            "start": 1503.92,
+            "end": 1507.92,
+            "text": " and then, we can exist another corner,"
+        },
+        {
+            "start": 1507.92,
+            "end": 1509.92,
+            "text": " which has a capacity of our cache,"
+        },
+        {
+            "start": 1509.92,
+            "end": 1510.92,
+            "text": " which basically means,"
+        },
+        {
+            "start": 1510.92,
+            "end": 1511.92,
+            "text": " the size of the map,"
+        },
+        {
+            "start": 1511.92,
+            "end": 1512.92,
+            "text": " which is in total keys,"
+        },
+        {
+            "start": 1512.92,
+            "end": 1513.92,
+            "text": " we are tracking."
+        },
+        {
+            "start": 1513.92,
+            "end": 1515.92,
+            "text": " That becomes equal to the limit."
+        },
+        {
+            "start": 1515.92,
+            "end": 1517.92,
+            "text": " So, we will have to delete,"
+        },
+        {
+            "start": 1517.92,
+            "end": 1520.92,
+            "text": " we will have to delete the list recently used data."
+        },
+        {
+            "start": 1520.92,
+            "end": 1522.92,
+            "text": " We have to use the list recently used data,"
+        },
+        {
+            "start": 1522.92,
+            "end": 1524.92,
+            "text": " which is on the previous table of our tail,"
+        },
+        {
+            "start": 1524.92,
+            "end": 1526.92,
+            "text": " then we will call the delete node again,"
+        },
+        {
+            "start": 1526.92,
+            "end": 1529.92,
+            "text": " for the previous node of the tail."
+        },
+        {
+            "start": 1529.92,
+            "end": 1531.92,
+            "text": " In fact, before we erase the map,"
+        },
+        {
+            "start": 1531.92,
+            "end": 1533.92,
+            "text": " we will erase the map,"
+        },
+        {
+            "start": 1533.92,
+            "end": 1536.92,
+            "text": " the key of the tail,"
+        },
+        {
+            "start": 1536.92,
+            "end": 1537.92,
+            "text": " which is the previous node,"
+        },
+        {
+            "start": 1537.92,
+            "end": 1539.92,
+            "text": " we have erased the map,"
+        },
+        {
+            "start": 1539.92,
+            "end": 1541.92,
+            "text": " after that, we have deleted the node,"
+        },
+        {
+            "start": 1541.92,
+            "end": 1542.92,
+            "text": " to call the function."
+        },
+        {
+            "start": 1542.92,
+            "end": 1543.92,
+            "text": " And, at the end,"
+        },
+        {
+            "start": 1543.92,
+            "end": 1544.92,
+            "text": " what we will do?"
+        },
+        {
+            "start": 1544.92,
+            "end": 1546.92,
+            "text": " We will create a new node,"
+        },
+        {
+            "start": 1546.92,
+            "end": 1551.92,
+            "text": " it will be a new node of key and value."
+        },
+        {
+            "start": 1551.92,
+            "end": 1554.92,
+            "text": " After that, we will add this new node,"
+        },
+        {
+            "start": 1554.92,
+            "end": 1555.92,
+            "text": " in the linked list,"
+        },
+        {
+            "start": 1555.92,
+            "end": 1557.92,
+            "text": " we will pass this new node here,"
+        },
+        {
+            "start": 1557.92,
+            "end": 1559.92,
+            "text": " and we will store the map,"
+        },
+        {
+            "start": 1559.92,
+            "end": 1561.92,
+            "text": " the address of the new node,"
+        },
+        {
+            "start": 1561.92,
+            "end": 1563.92,
+            "text": " corresponding to this key."
+        },
+        {
+            "start": 1563.92,
+            "end": 1564.92,
+            "text": " So, in this way,"
+        },
+        {
+            "start": 1564.92,
+            "end": 1566.92,
+            "text": " we can complete our put function."
+        },
+        {
+            "start": 1566.92,
+            "end": 1567.92,
+            "text": " Now, in this function,"
+        },
+        {
+            "start": 1567.92,
+            "end": 1569.92,
+            "text": " delete node and add node,"
+        },
+        {
+            "start": 1569.92,
+            "end": 1570.92,
+            "text": " which we have used two functions,"
+        },
+        {
+            "start": 1570.92,
+            "end": 1571.92,
+            "text": " we will complete them once."
+        },
+        {
+            "start": 1571.92,
+            "end": 1573.92,
+            "text": " So, to write these helper functions,"
+        },
+        {
+            "start": 1573.92,
+            "end": 1577.92,
+            "text": " we can write the top of the cache of the new node,"
+        },
+        {
+            "start": 1577.92,
+            "end": 1579.92,
+            "text": " first, we will write the add node function,"
+        },
+        {
+            "start": 1579.92,
+            "end": 1581.92,
+            "text": " the void add node."
+        },
+        {
+            "start": 1581.92,
+            "end": 1583.92,
+            "text": " Basically, we have a new node,"
+        },
+        {
+            "start": 1583.92,
+            "end": 1585.92,
+            "text": " which we will add."
+        },
+        {
+            "start": 1585.92,
+            "end": 1587.92,
+            "text": " To insert the new node,"
+        },
+        {
+            "start": 1587.92,
+            "end": 1588.92,
+            "text": " the old next node,"
+        },
+        {
+            "start": 1588.92,
+            "end": 1590.92,
+            "text": " i.e. the head of the node,"
+        },
+        {
+            "start": 1590.92,
+            "end": 1591.92,
+            "text": " we will save it."
+        },
+        {
+            "start": 1591.92,
+            "end": 1594.92,
+            "text": " Head will now start pointing to the new node,"
+        },
+        {
+            "start": 1594.92,
+            "end": 1597.92,
+            "text": " and the old next node,"
+        },
+        {
+            "start": 1597.92,
+            "end": 1600.92,
+            "text": " will also start pointing to the new node."
+        },
+        {
+            "start": 1601.92,
+            "end": 1605.92,
+            "text": " New node's next will become equal to old next,"
+        },
+        {
+            "start": 1605.92,
+            "end": 1610.92,
+            "text": " and new node's previous will become equal to the head node."
+        },
+        {
+            "start": 1610.92,
+            "end": 1612.92,
+            "text": " So, these are four connections,"
+        },
+        {
+            "start": 1612.92,
+            "end": 1614.92,
+            "text": " which we have to establish to add a node."
+        },
+        {
+            "start": 1614.92,
+            "end": 1616.92,
+            "text": " Similarly, we can create another function,"
+        },
+        {
+            "start": 1616.92,
+            "end": 1618.92,
+            "text": " called delete node,"
+        },
+        {
+            "start": 1618.92,
+            "end": 1620.92,
+            "text": " which we will have,"
+        },
+        {
+            "start": 1620.92,
+            "end": 1621.92,
+            "text": " node will come,"
+        },
+        {
+            "start": 1621.92,
+            "end": 1622.92,
+            "text": " which is the old node,"
+        },
+        {
+            "start": 1622.92,
+            "end": 1623.92,
+            "text": " which we have to delete."
+        },
+        {
+            "start": 1623.92,
+            "end": 1624.92,
+            "text": " To delete the node,"
+        },
+        {
+            "start": 1624.92,
+            "end": 1627.92,
+            "text": " we have to track the next and previous node,"
+        },
+        {
+            "start": 1627.92,
+            "end": 1629.92,
+            "text": " so, old previous will be,"
+        },
+        {
+            "start": 1629.92,
+            "end": 1631.92,
+            "text": " old node's previous,"
+        },
+        {
+            "start": 1631.92,
+            "end": 1633.92,
+            "text": " and old next will become,"
+        },
+        {
+            "start": 1633.92,
+            "end": 1636.92,
+            "text": " old node's next."
+        },
+        {
+            "start": 1636.92,
+            "end": 1639.92,
+            "text": " Then, we will point the old previous,"
+        },
+        {
+            "start": 1639.92,
+            "end": 1642.92,
+            "text": " to the old next,"
+        },
+        {
+            "start": 1642.92,
+            "end": 1645.92,
+            "text": " and old next,"
+        },
+        {
+            "start": 1645.92,
+            "end": 1647.92,
+            "text": " to the old previous,"
+        },
+        {
+            "start": 1647.92,
+            "end": 1649.92,
+            "text": " to the old previous."
+        },
+        {
+            "start": 1649.92,
+            "end": 1651.92,
+            "text": " And this is how we delete a node,"
+        },
+        {
+            "start": 1651.92,
+            "end": 1654.92,
+            "text": " by reestablishing the connections between the previous and the next node."
+        },
+        {
+            "start": 1654.92,
+            "end": 1656.92,
+            "text": " And if we talk about time complexity,"
+        },
+        {
+            "start": 1656.92,
+            "end": 1658.92,
+            "text": " then we know that our add node function,"
+        },
+        {
+            "start": 1658.92,
+            "end": 1660.92,
+            "text": " because there is no loop in it,"
+        },
+        {
+            "start": 1660.92,
+            "end": 1662.92,
+            "text": " so, this is our constant time complexity function,"
+        },
+        {
+            "start": 1662.92,
+            "end": 1664.92,
+            "text": " delete node function,"
+        },
+        {
+            "start": 1664.92,
+            "end": 1666.92,
+            "text": " there is no loop in it,"
+        },
+        {
+            "start": 1666.92,
+            "end": 1668.92,
+            "text": " simple instructions,"
+        },
+        {
+            "start": 1668.92,
+            "end": 1670.92,
+            "text": " this is also constant time complexity function."
+        },
+        {
+            "start": 1670.92,
+            "end": 1672.92,
+            "text": " If we talk about the put,"
+        },
+        {
+            "start": 1672.92,
+            "end": 1674.92,
+            "text": " this is a simple condition,"
+        },
+        {
+            "start": 1674.92,
+            "end": 1676.92,
+            "text": " this is a simple operation,"
+        },
+        {
+            "start": 1676.92,
+            "end": 1678.92,
+            "text": " so, put function,"
+        },
+        {
+            "start": 1678.92,
+            "end": 1682.92,
+            "text": " we have implemented the input function with constant time complexity."
+        },
+        {
+            "start": 1682.92,
+            "end": 1686.92,
+            "text": " Basically, the function function is to get the keys value,"
+        },
+        {
+            "start": 1686.92,
+            "end": 1689.92,
+            "text": " and we have to get the corresponding value of the key,"
+        },
+        {
+            "start": 1689.92,
+            "end": 1690.92,
+            "text": " plus,"
+        },
+        {
+            "start": 1690.92,
+            "end": 1692.92,
+            "text": " the node we are getting,"
+        },
+        {
+            "start": 1692.92,
+            "end": 1695.92,
+            "text": " we have to use it most recently in the category."
+        },
+        {
+            "start": 1695.92,
+            "end": 1696.92,
+            "text": " For example,"
+        },
+        {
+            "start": 1696.92,
+            "end": 1699.92,
+            "text": " when we started with this LRU cache,"
+        },
+        {
+            "start": 1699.92,
+            "end": 1701.92,
+            "text": " we are completely clearing it once."
+        },
+        {
+            "start": 1701.92,
+            "end": 1703.92,
+            "text": " Here, we had this linked list,"
+        },
+        {
+            "start": 1703.92,
+            "end": 1705.92,
+            "text": " let us copy this,"
+        },
+        {
+            "start": 1705.92,
+            "end": 1706.92,
+            "text": " and paste it here."
+        },
+        {
+            "start": 1706.92,
+            "end": 1708.92,
+            "text": " So, when we created a new linked list,"
+        },
+        {
+            "start": 1708.92,
+            "end": 1710.92,
+            "text": " with two capacity,"
+        },
+        {
+            "start": 1710.92,
+            "end": 1712.92,
+            "text": " we put one and one in it,"
+        },
+        {
+            "start": 1712.92,
+            "end": 1714.92,
+            "text": " and then we put two and two in it."
+        },
+        {
+            "start": 1714.92,
+            "end": 1716.92,
+            "text": " So, we have some connections,"
+        },
+        {
+            "start": 1716.92,
+            "end": 1719.92,
+            "text": " which are already established in the linked list."
+        },
+        {
+            "start": 1719.92,
+            "end": 1722.92,
+            "text": " So, the corresponding one and one node was stored,"
+        },
+        {
+            "start": 1722.92,
+            "end": 1724.92,
+            "text": " two k corresponding to two and two nodes."
+        },
+        {
+            "start": 1724.92,
+            "end": 1727.92,
+            "text": " Because, we have put two and two in the last one,"
+        },
+        {
+            "start": 1727.92,
+            "end": 1730.92,
+            "text": " so, we have to implement the function of the front of the W."
+        },
+        {
+            "start": 1730.92,
+            "end": 1732.92,
+            "text": " Now, we have to implement our get function."
+        },
+        {
+            "start": 1732.92,
+            "end": 1734.92,
+            "text": " To implement the function of the get function,"
+        },
+        {
+            "start": 1734.92,
+            "end": 1736.92,
+            "text": " first of all,"
+        },
+        {
+            "start": 1736.92,
+            "end": 1738.92,
+            "text": " the value of the get,"
+        },
+        {
+            "start": 1738.92,
+            "end": 1740.92,
+            "text": " which is stored inside the map,"
+        },
+        {
+            "start": 1740.92,
+            "end": 1742.92,
+            "text": " we have to fetch it,"
+        },
+        {
+            "start": 1742.92,
+            "end": 1744.92,
+            "text": " and then we will get the map available."
+        },
+        {
+            "start": 1744.92,
+            "end": 1746.92,
+            "text": " So, the corresponding node in the map,"
+        },
+        {
+            "start": 1746.92,
+            "end": 1748.92,
+            "text": " which is the node,"
+        },
+        {
+            "start": 1748.92,
+            "end": 1750.92,
+            "text": " which is the value of the node,"
+        },
+        {
+            "start": 1750.92,
+            "end": 1753.92,
+            "text": " that is basically the answer we want to return to our function."
+        },
+        {
+            "start": 1753.92,
+            "end": 1755.92,
+            "text": " So, let us make a function,"
+        },
+        {
+            "start": 1755.92,
+            "end": 1757.92,
+            "text": " which we will say,"
+        },
+        {
+            "start": 1757.92,
+            "end": 1759.92,
+            "text": " put function."
+        },
+        {
+            "start": 1759.92,
+            "end": 1761.92,
+            "text": " So, this is our put function,"
+        },
+        {
+            "start": 1761.92,
+            "end": 1763.92,
+            "text": " which is the key inside of us,"
+        },
+        {
+            "start": 1763.92,
+            "end": 1765.92,
+            "text": " which is the corresponding answer,"
+        },
+        {
+            "start": 1765.92,
+            "end": 1769.92,
+            "text": " which is the value of the corresponding key inside the map."
+        },
+        {
+            "start": 1769.92,
+            "end": 1773.92,
+            "text": " And at the end, we will return this answer."
+        },
+        {
+            "start": 1773.92,
+            "end": 1775.92,
+            "text": " If the map does not exist in the key,"
+        },
+        {
+            "start": 1775.92,
+            "end": 1777.92,
+            "text": " in that case, we are going to return minus 1."
+        },
+        {
+            "start": 1777.92,
+            "end": 1778.92,
+            "text": " So, here, let us suppose,"
+        },
+        {
+            "start": 1778.92,
+            "end": 1779.92,
+            "text": " if the get 5 was there,"
+        },
+        {
+            "start": 1779.92,
+            "end": 1781.92,
+            "text": " then the 5 would not exist in the key,"
+        },
+        {
+            "start": 1781.92,
+            "end": 1784.92,
+            "text": " so, in that case, we will return minus 1 in that case."
+        },
+        {
+            "start": 1784.92,
+            "end": 1785.92,
+            "text": " So, a small base case,"
+        },
+        {
+            "start": 1785.92,
+            "end": 1787.92,
+            "text": " which we can write in the beginning,"
+        },
+        {
+            "start": 1787.92,
+            "end": 1788.92,
+            "text": " it is very simple,"
+        },
+        {
+            "start": 1788.92,
+            "end": 1791.92,
+            "text": " that if we want to find the map in the key,"
+        },
+        {
+            "start": 1791.92,
+            "end": 1794.92,
+            "text": " and this becomes equal to map dot n,"
+        },
+        {
+            "start": 1794.92,
+            "end": 1796.92,
+            "text": " which means, we do not exist."
+        },
+        {
+            "start": 1796.92,
+            "end": 1798.92,
+            "text": " So, in that case, we will return the key,"
+        },
+        {
+            "start": 1798.92,
+            "end": 1800.92,
+            "text": " minus 1, which basically means,"
+        },
+        {
+            "start": 1800.92,
+            "end": 1803.92,
+            "text": " the key does not exist."
+        },
+        {
+            "start": 1803.92,
+            "end": 1805.92,
+            "text": " In fact, we will also change the code,"
+        },
+        {
+            "start": 1805.92,
+            "end": 1806.92,
+            "text": " here,"
+        },
+        {
+            "start": 1806.92,
+            "end": 1809.92,
+            "text": " map dot find key,"
+        },
+        {
+            "start": 1809.92,
+            "end": 1810.92,
+            "text": " we need to write,"
+        },
+        {
+            "start": 1810.92,
+            "end": 1813.92,
+            "text": " we need to call the find function of the unordered map."
+        },
+        {
+            "start": 1813.92,
+            "end": 1815.92,
+            "text": " Now, if the key exists here,"
+        },
+        {
+            "start": 1815.92,
+            "end": 1816.92,
+            "text": " in that case, the answer is stored,"
+        },
+        {
+            "start": 1816.92,
+            "end": 1817.92,
+            "text": " we will return the answer,"
+        },
+        {
+            "start": 1817.92,
+            "end": 1819.92,
+            "text": " we already know."
+        },
+        {
+            "start": 1819.92,
+            "end": 1821.92,
+            "text": " Now, before returning the answer,"
+        },
+        {
+            "start": 1821.92,
+            "end": 1822.92,
+            "text": " let us suppose,"
+        },
+        {
+            "start": 1822.92,
+            "end": 1823.92,
+            "text": " if we want to get 1,"
+        },
+        {
+            "start": 1823.92,
+            "end": 1824.92,
+            "text": " then where is the 1,"
+        },
+        {
+            "start": 1824.92,
+            "end": 1825.92,
+            "text": " where is the 1,"
+        },
+        {
+            "start": 1825.92,
+            "end": 1826.92,
+            "text": " we need to use the least recently."
+        },
+        {
+            "start": 1826.92,
+            "end": 1827.92,
+            "text": " This 1 node,"
+        },
+        {
+            "start": 1827.92,
+            "end": 1830.92,
+            "text": " we need to get the start of the link list."
+        },
+        {
+            "start": 1830.92,
+            "end": 1832.92,
+            "text": " Now, we need to get the start of the link list,"
+        },
+        {
+            "start": 1832.92,
+            "end": 1834.92,
+            "text": " which is very simple,"
+        },
+        {
+            "start": 1834.92,
+            "end": 1835.92,
+            "text": " that we do not do anything,"
+        },
+        {
+            "start": 1835.92,
+            "end": 1837.92,
+            "text": " just make a new node,"
+        },
+        {
+            "start": 1837.92,
+            "end": 1838.92,
+            "text": " and insert it,"
+        },
+        {
+            "start": 1838.92,
+            "end": 1839.92,
+            "text": " and insert it,"
+        },
+        {
+            "start": 1839.92,
+            "end": 1840.92,
+            "text": " if we insert a new node,"
+        },
+        {
+            "start": 1840.92,
+            "end": 1841.92,
+            "text": " then we will know,"
+        },
+        {
+            "start": 1841.92,
+            "end": 1843.92,
+            "text": " that we will always enter the link list,"
+        },
+        {
+            "start": 1843.92,
+            "end": 1844.92,
+            "text": " insert it,"
+        },
+        {
+            "start": 1844.92,
+            "end": 1845.92,
+            "text": " so, what we will do is,"
+        },
+        {
+            "start": 1845.92,
+            "end": 1846.92,
+            "text": " we will make a new node,"
+        },
+        {
+            "start": 1846.92,
+            "end": 1848.92,
+            "text": " with the same value,"
+        },
+        {
+            "start": 1848.92,
+            "end": 1849.92,
+            "text": " that is, here,"
+        },
+        {
+            "start": 1849.92,
+            "end": 1852.92,
+            "text": " we will make a key value,"
+        },
+        {
+            "start": 1852.92,
+            "end": 1854.92,
+            "text": " and insert it,"
+        },
+        {
+            "start": 1854.92,
+            "end": 1855.92,
+            "text": " at the start of the link list."
+        },
+        {
+            "start": 1855.92,
+            "end": 1857.92,
+            "text": " But before inserting it,"
+        },
+        {
+            "start": 1857.92,
+            "end": 1859.92,
+            "text": " we will need to delete the old node."
+        },
+        {
+            "start": 1859.92,
+            "end": 1860.92,
+            "text": " So, for this node,"
+        },
+        {
+            "start": 1860.92,
+            "end": 1861.92,
+            "text": " first of all,"
+        },
+        {
+            "start": 1861.92,
+            "end": 1863.92,
+            "text": " we will call the delete node function,"
+        },
+        {
+            "start": 1863.92,
+            "end": 1865.92,
+            "text": " to delete this node,"
+        },
+        {
+            "start": 1865.92,
+            "end": 1866.92,
+            "text": " and for this node,"
+        },
+        {
+            "start": 1866.92,
+            "end": 1868.92,
+            "text": " we will call the add node function,"
+        },
+        {
+            "start": 1868.92,
+            "end": 1869.92,
+            "text": " to add this node."
+        },
+        {
+            "start": 1869.92,
+            "end": 1870.92,
+            "text": " So, in two function calls,"
+        },
+        {
+            "start": 1870.92,
+            "end": 1873.92,
+            "text": " we will delete this node from here,"
+        },
+        {
+            "start": 1873.92,
+            "end": 1874.92,
+            "text": " so, this connection,"
+        },
+        {
+            "start": 1874.92,
+            "end": 1875.92,
+            "text": " here,"
+        },
+        {
+            "start": 1875.92,
+            "end": 1876.92,
+            "text": " will completely break,"
+        },
+        {
+            "start": 1876.92,
+            "end": 1878.92,
+            "text": " and there will be a new connection,"
+        },
+        {
+            "start": 1878.92,
+            "end": 1880.92,
+            "text": " which will be established here,"
+        },
+        {
+            "start": 1880.92,
+            "end": 1882.92,
+            "text": " with this particular node."
+        },
+        {
+            "start": 1882.92,
+            "end": 1883.92,
+            "text": " This node,"
+        },
+        {
+            "start": 1883.92,
+            "end": 1884.92,
+            "text": " will be inserted,"
+        },
+        {
+            "start": 1884.92,
+            "end": 1885.92,
+            "text": " here,"
+        },
+        {
+            "start": 1885.92,
+            "end": 1886.92,
+            "text": " and the new node will be inserted,"
+        },
+        {
+            "start": 1886.92,
+            "end": 1887.92,
+            "text": " with the new connections,"
+        },
+        {
+            "start": 1887.92,
+            "end": 1889.92,
+            "text": " and the old address,"
+        },
+        {
+            "start": 1889.92,
+            "end": 1891.92,
+            "text": " we will add a new address,"
+        },
+        {
+            "start": 1891.92,
+            "end": 1893.92,
+            "text": " which will be stored here."
+        },
+        {
+            "start": 1893.92,
+            "end": 1894.92,
+            "text": " So, this way,"
+        },
+        {
+            "start": 1894.92,
+            "end": 1895.92,
+            "text": " we will use the node,"
+        },
+        {
+            "start": 1895.92,
+            "end": 1896.92,
+            "text": " which we have used,"
+        },
+        {
+            "start": 1896.92,
+            "end": 1897.92,
+            "text": " with Get1,"
+        },
+        {
+            "start": 1897.92,
+            "end": 1898.92,
+            "text": " we will re-insert it,"
+        },
+        {
+            "start": 1898.92,
+            "end": 1899.92,
+            "text": " at the start of the link list."
+        },
+        {
+            "start": 1899.92,
+            "end": 1901.92,
+            "text": " So, whatever our answer node is,"
+        },
+        {
+            "start": 1901.92,
+            "end": 1903.92,
+            "text": " let us call this answer node,"
+        },
+        {
+            "start": 1903.92,
+            "end": 1905.92,
+            "text": " so, answer node is basically available,"
+        },
+        {
+            "start": 1905.92,
+            "end": 1906.92,
+            "text": " in the map."
+        },
+        {
+            "start": 1906.92,
+            "end": 1908.92,
+            "text": " If we first delete this answer node,"
+        },
+        {
+            "start": 1908.92,
+            "end": 1910.92,
+            "text": " then we will call the delete node,"
+        },
+        {
+            "start": 1910.92,
+            "end": 1912.92,
+            "text": " for this answer node,"
+        },
+        {
+            "start": 1912.92,
+            "end": 1914.92,
+            "text": " and before deleting the node,"
+        },
+        {
+            "start": 1914.92,
+            "end": 1916.92,
+            "text": " we can erase the value from the map,"
+        },
+        {
+            "start": 1916.92,
+            "end": 1918.92,
+            "text": " so, we will erase the value,"
+        },
+        {
+            "start": 1918.92,
+            "end": 1920.92,
+            "text": " which is the current of our current,"
+        },
+        {
+            "start": 1920.92,
+            "end": 1922.92,
+            "text": " and we will re-insert it,"
+        },
+        {
+            "start": 1922.92,
+            "end": 1925.92,
+            "text": " that is, we will add the same answer node,"
+        },
+        {
+            "start": 1925.92,
+            "end": 1927.92,
+            "text": " in the same way,"
+        },
+        {
+            "start": 1927.92,
+            "end": 1929.92,
+            "text": " in the link list."
+        },
+        {
+            "start": 1929.92,
+            "end": 1931.92,
+            "text": " And in the map,"
+        },
+        {
+            "start": 1931.92,
+            "end": 1933.92,
+            "text": " we will add the key corresponding,"
+        },
+        {
+            "start": 1933.92,
+            "end": 1934.92,
+            "text": " in the new node,"
+        },
+        {
+            "start": 1934.92,
+            "end": 1935.92,
+            "text": " that is,"
+        },
+        {
+            "start": 1935.92,
+            "end": 1937.92,
+            "text": " we will re-insert the answer node,"
+        },
+        {
+            "start": 1937.92,
+            "end": 1940.92,
+            "text": " so, this is how we are going to make"
+        },
+        {
+            "start": 1940.92,
+            "end": 1942.92,
+            "text": " the least recently used item,"
+        },
+        {
+            "start": 1942.92,
+            "end": 1944.92,
+            "text": " as the most recently used item."
+        },
+        {
+            "start": 1944.92,
+            "end": 1945.92,
+            "text": " We will delete that node,"
+        },
+        {
+            "start": 1945.92,
+            "end": 1946.92,
+            "text": " we will re-insert it,"
+        },
+        {
+            "start": 1946.92,
+            "end": 1948.92,
+            "text": " so that it will start of the link list."
+        },
+        {
+            "start": 1948.92,
+            "end": 1950.92,
+            "text": " Now, we will convert this entire pseudo code,"
+        },
+        {
+            "start": 1950.92,
+            "end": 1952.92,
+            "text": " once we actually convert it,"
+        },
+        {
+            "start": 1952.92,
+            "end": 1953.92,
+            "text": " in the Get function,"
+        },
+        {
+            "start": 1953.92,
+            "end": 1954.92,
+            "text": " first of all, we can check,"
+        },
+        {
+            "start": 1954.92,
+            "end": 1956.92,
+            "text": " if m.find,"
+        },
+        {
+            "start": 1956.92,
+            "end": 1959.92,
+            "text": " for the key is equal to map.end."
+        },
+        {
+            "start": 1959.92,
+            "end": 1960.92,
+            "text": " So, in this case,"
+        },
+        {
+            "start": 1960.92,
+            "end": 1961.92,
+            "text": " the key doesn't exist,"
+        },
+        {
+            "start": 1961.92,
+            "end": 1963.92,
+            "text": " we will return the minus one."
+        },
+        {
+            "start": 1963.92,
+            "end": 1964.92,
+            "text": " In the second case,"
+        },
+        {
+            "start": 1964.92,
+            "end": 1965.92,
+            "text": " we will store our answer,"
+        },
+        {
+            "start": 1965.92,
+            "end": 1967.92,
+            "text": " the answer is going to be,"
+        },
+        {
+            "start": 1967.92,
+            "end": 1968.92,
+            "text": " the map,"
+        },
+        {
+            "start": 1968.92,
+            "end": 1969.92,
+            "text": " which is the key,"
+        },
+        {
+            "start": 1969.92,
+            "end": 1970.92,
+            "text": " or, in fact,"
+        },
+        {
+            "start": 1970.92,
+            "end": 1971.92,
+            "text": " first of all,"
+        },
+        {
+            "start": 1971.92,
+            "end": 1973.92,
+            "text": " we will create our answer,"
+        },
+        {
+            "start": 1973.92,
+            "end": 1974.92,
+            "text": " node star,"
+        },
+        {
+            "start": 1974.92,
+            "end": 1976.92,
+            "text": " answer node,"
+        },
+        {
+            "start": 1976.92,
+            "end": 1978.92,
+            "text": " and this will be equal to map,"
+        },
+        {
+            "start": 1978.92,
+            "end": 1979.92,
+            "text": " key,"
+        },
+        {
+            "start": 1979.92,
+            "end": 1980.92,
+            "text": " corresponding,"
+        },
+        {
+            "start": 1980.92,
+            "end": 1981.92,
+            "text": " which is the value,"
+        },
+        {
+            "start": 1981.92,
+            "end": 1983.92,
+            "text": " and the answer node,"
+        },
+        {
+            "start": 1983.92,
+            "end": 1985.92,
+            "text": " which is the value,"
+        },
+        {
+            "start": 1985.92,
+            "end": 1986.92,
+            "text": " that is equal to the answer."
+        },
+        {
+            "start": 1986.92,
+            "end": 1987.92,
+            "text": " In the last case,"
+        },
+        {
+            "start": 1987.92,
+            "end": 1989.92,
+            "text": " we will return this answer."
+        },
+        {
+            "start": 1989.92,
+            "end": 1991.92,
+            "text": " Now, before returning the answer,"
+        },
+        {
+            "start": 1991.92,
+            "end": 1994.92,
+            "text": " we will have to make our most recent item,"
+        },
+        {
+            "start": 1994.92,
+            "end": 1996.92,
+            "text": " which is the most recent item,"
+        },
+        {
+            "start": 1996.92,
+            "end": 1997.92,
+            "text": " to get the most recent item,"
+        },
+        {
+            "start": 1997.92,
+            "end": 1999.92,
+            "text": " we can erase the answer node from the map."
+        },
+        {
+            "start": 1999.92,
+            "end": 2001.92,
+            "text": " And, after that,"
+        },
+        {
+            "start": 2001.92,
+            "end": 2002.92,
+            "text": " we are going to delete this node,"
+        },
+        {
+            "start": 2002.92,
+            "end": 2004.92,
+            "text": " with the delete node function."
+        },
+        {
+            "start": 2004.92,
+            "end": 2007.92,
+            "text": " So, here, we have deleted the node."
+        },
+        {
+            "start": 2007.92,
+            "end": 2009.92,
+            "text": " Now, we will insert this node,"
+        },
+        {
+            "start": 2009.92,
+            "end": 2010.92,
+            "text": " with add node,"
+        },
+        {
+            "start": 2010.92,
+            "end": 2011.92,
+            "text": " in add node,"
+        },
+        {
+            "start": 2011.92,
+            "end": 2013.92,
+            "text": " we will pass the answer node,"
+        },
+        {
+            "start": 2013.92,
+            "end": 2014.92,
+            "text": " so we will add this node."
+        },
+        {
+            "start": 2014.92,
+            "end": 2015.92,
+            "text": " And, in the map,"
+        },
+        {
+            "start": 2015.92,
+            "end": 2017.92,
+            "text": " we will insert the key value,"
+        },
+        {
+            "start": 2017.92,
+            "end": 2019.92,
+            "text": " the new connection,"
+        },
+        {
+            "start": 2019.92,
+            "end": 2021.92,
+            "text": " which will be formed,"
+        },
+        {
+            "start": 2021.92,
+            "end": 2022.92,
+            "text": " so, in this case,"
+        },
+        {
+            "start": 2022.92,
+            "end": 2024.92,
+            "text": " we are going to complete the get function,"
+        },
+        {
+            "start": 2024.92,
+            "end": 2025.92,
+            "text": " and in this get function,"
+        },
+        {
+            "start": 2025.92,
+            "end": 2026.92,
+            "text": " we have general operations,"
+        },
+        {
+            "start": 2026.92,
+            "end": 2027.92,
+            "text": " we have used the delete node,"
+        },
+        {
+            "start": 2027.92,
+            "end": 2028.92,
+            "text": " add node function,"
+        },
+        {
+            "start": 2028.92,
+            "end": 2029.92,
+            "text": " so, overall,"
+        },
+        {
+            "start": 2029.92,
+            "end": 2031.92,
+            "text": " here, the time complexity will come,"
+        },
+        {
+            "start": 2031.92,
+            "end": 2032.92,
+            "text": " that will be big of one."
+        },
+        {
+            "start": 2032.92,
+            "end": 2034.92,
+            "text": " So, once we run this code,"
+        },
+        {
+            "start": 2034.92,
+            "end": 2035.92,
+            "text": " in the map.arrays,"
+        },
+        {
+            "start": 2035.92,
+            "end": 2038.92,
+            "text": " we simply want to erase the key corresponding value,"
+        },
+        {
+            "start": 2038.92,
+            "end": 2040.92,
+            "text": " so, we can do a change,"
+        },
+        {
+            "start": 2040.92,
+            "end": 2042.92,
+            "text": " and let us now run this code,"
+        },
+        {
+            "start": 2042.92,
+            "end": 2043.92,
+            "text": " and submit it."
+        },
+        {
+            "start": 2043.92,
+            "end": 2044.92,
+            "text": " So, in this way,"
+        },
+        {
+            "start": 2044.92,
+            "end": 2047.92,
+            "text": " we complete the problem of designing an LRU cache."
+        },
+        {
+            "start": 2047.92,
+            "end": 2048.92,
+            "text": " And, in this way,"
+        },
+        {
+            "start": 2048.92,
+            "end": 2050.92,
+            "text": " we are designing our least recently used cache."
+        },
+        {
+            "start": 2050.92,
+            "end": 2051.92,
+            "text": " Now, the question,"
+        },
+        {
+            "start": 2051.92,
+            "end": 2052.92,
+            "text": " this is an interesting"
+        },
+        {
+            "start": 2052.92,
+            "end": 2054.92,
+            "text": " and an important problem,"
+        },
+        {
+            "start": 2054.92,
+            "end": 2055.92,
+            "text": " because,"
+        },
+        {
+            "start": 2055.92,
+            "end": 2056.92,
+            "text": " first of all,"
+        },
+        {
+            "start": 2056.92,
+            "end": 2058.92,
+            "text": " this is a design question."
+        },
+        {
+            "start": 2058.92,
+            "end": 2060.92,
+            "text": " This is not a general DASA question,"
+        },
+        {
+            "start": 2060.92,
+            "end": 2061.92,
+            "text": " it is a question,"
+        },
+        {
+            "start": 2061.92,
+            "end": 2063.92,
+            "text": " we have a practical thing,"
+        },
+        {
+            "start": 2063.92,
+            "end": 2064.92,
+            "text": " a cache,"
+        },
+        {
+            "start": 2064.92,
+            "end": 2065.92,
+            "text": " which we are designing,"
+        },
+        {
+            "start": 2065.92,
+            "end": 2067.92,
+            "text": " which is used in the real-life systems,"
+        },
+        {
+            "start": 2067.92,
+            "end": 2069.92,
+            "text": " and, to design it,"
+        },
+        {
+            "start": 2069.92,
+            "end": 2071.92,
+            "text": " we are using multiple data structures."
+        },
+        {
+            "start": 2071.92,
+            "end": 2073.92,
+            "text": " We are using our linked data structure,"
+        },
+        {
+            "start": 2073.92,
+            "end": 2076.92,
+            "text": " we are using our map data structure,"
+        },
+        {
+            "start": 2076.92,
+            "end": 2078.92,
+            "text": " so, we have multiple data structures,"
+        },
+        {
+            "start": 2078.92,
+            "end": 2079.92,
+            "text": " we have knowledge,"
+        },
+        {
+            "start": 2079.92,
+            "end": 2080.92,
+            "text": " we are designing this system,"
+        },
+        {
+            "start": 2080.92,
+            "end": 2081.92,
+            "text": " and, second thing,"
+        },
+        {
+            "start": 2081.92,
+            "end": 2082.92,
+            "text": " which is interesting about this question,"
+        },
+        {
+            "start": 2082.92,
+            "end": 2083.92,
+            "text": " is that,"
+        },
+        {
+            "start": 2083.92,
+            "end": 2085.92,
+            "text": " we only have to complete our put and get function,"
+        },
+        {
+            "start": 2085.92,
+            "end": 2086.92,
+            "text": " and, with that,"
+        },
+        {
+            "start": 2086.92,
+            "end": 2088.92,
+            "text": " we have a lot of helpers,"
+        },
+        {
+            "start": 2088.92,
+            "end": 2090.92,
+            "text": " who need to write,"
+        },
+        {
+            "start": 2090.92,
+            "end": 2091.92,
+            "text": " and that is why,"
+        },
+        {
+            "start": 2091.92,
+            "end": 2093.92,
+            "text": " the fundamental knowledge of data structure is important."
+        },
+        {
+            "start": 2093.92,
+            "end": 2095.92,
+            "text": " Because, when we know,"
+        },
+        {
+            "start": 2095.92,
+            "end": 2096.92,
+            "text": " which data structure"
+        },
+        {
+            "start": 2096.92,
+            "end": 2097.92,
+            "text": " is used for the work,"
+        },
+        {
+            "start": 2097.92,
+            "end": 2098.92,
+            "text": " for the work,"
+        },
+        {
+            "start": 2098.92,
+            "end": 2099.92,
+            "text": " for the use,"
+        },
+        {
+            "start": 2099.92,
+            "end": 2100.92,
+            "text": " for solving the problem."
+        },
+        {
+            "start": 2100.92,
+            "end": 2102.92,
+            "text": " Now, we can solve the questions in this way."
+        },
+        {
+            "start": 2102.92,
+            "end": 2104.92,
+            "text": " So, this is a really crucial"
+        },
+        {
+            "start": 2104.92,
+            "end": 2105.92,
+            "text": " and an important problem,"
+        },
+        {
+            "start": 2105.92,
+            "end": 2106.92,
+            "text": " when we talk about DASA problems,"
+        },
+        {
+            "start": 2106.92,
+            "end": 2107.92,
+            "text": " and, from this question,"
+        },
+        {
+            "start": 2107.92,
+            "end": 2108.92,
+            "text": " we get to learn a lot."
+        },
+        {
+            "start": 2108.92,
+            "end": 2109.92,
+            "text": " It can be,"
+        },
+        {
+            "start": 2109.92,
+            "end": 2112.92,
+            "text": " it is not a very popular coding test problem,"
+        },
+        {
+            "start": 2112.92,
+            "end": 2113.92,
+            "text": " but, this question,"
+        },
+        {
+            "start": 2113.92,
+            "end": 2115.92,
+            "text": " we learn a lot about data structures,"
+        },
+        {
+            "start": 2115.92,
+            "end": 2117.92,
+            "text": " in which we can use,"
+        },
+        {
+            "start": 2117.92,
+            "end": 2119.92,
+            "text": " a single problem,"
+        },
+        {
+            "start": 2119.92,
+            "end": 2120.92,
+            "text": " to solve the problem."
+        },
+        {
+            "start": 2120.92,
+            "end": 2122.92,
+            "text": " If you have successfully completed the lecture,"
+        },
+        {
+            "start": 2122.92,
+            "end": 2124.92,
+            "text": " you can market and is down the comments."
+        },
+        {
+            "start": 2124.92,
+            "end": 2126.92,
+            "text": " Also, we can share your progress with me on Twitter,"
+        },
+        {
+            "start": 2126.92,
+            "end": 2128.92,
+            "text": " which will be available in the next few weeks."
+        },
+        {
+            "start": 2128.92,
+            "end": 2129.92,
+            "text": " Today,"
+        },
+        {
+            "start": 2129.92,
+            "end": 2130.92,
+            "text": " I will meet you in the next lecture,"
+        },
+        {
+            "start": 2130.92,
+            "end": 2131.92,
+            "text": " and, till then, keep learning,"
+        },
+        {
+            "start": 2131.92,
+            "end": 2132.92,
+            "text": " and keep exploring."
+        }
+    ]
+}

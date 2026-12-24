@@ -1,0 +1,1523 @@
+{
+    "video_id": "oX5D0uKOMck",
+    "title": "Lowest Common Ancestor in Binary Tree | DSA Series : L.89",
+    "language": "hi",
+    "text": " Hi everyone, we welcome to the complete DSC series and today we are going to solve an important binary tree problem which is called lowest common ancestor. Now if we want to concept some of the DSEC's, then we will get the value of the spray list also there is a link for a company-wise DSC sheet in the description box. So let's start with our question. This problem is called lowest common ancestor which is given in our binary tree and in our tree there are two nodes given as P and Q. P and Q can be both nodes. For example, this tree can be equal to 5 and Q can be equal to 7. For these two nodes, we have to find out the lowest common ancestor which is equal to 1 in this example. Now this is also problem number 236 on lead code which we can read in detail. Now before solving the question, let us try to understand what exactly is an LC. When we talk about lowest common ancestor, first of all we understand what is an ancestor. It means that the core of the ancestor is in Hindi. So whenever we take a node example, for example, this 5, we know that the parent node is equal to 2. So for the ancestors, we have parent, parent's parent and in this way, the node of the upper level is also the same. We call all the ancestors as the root of this particular node as well as the root of this particular node. Similarly, for 5, we have 2 and 1. Similarly, if we look at the 9 ancestors, then we have 5, 2 and 1. So the root of this node will exist in the same path. The question here is given that a node can also be its own ancestor. We can say that the 9 is the ancestor of the ancestor. It is a specific condition that is already given in our question. And why is this given? We will now understand. So whenever we talk about the lowest common ancestor, it means that there are two nodes in each aspect. For example, if we drink 5 and 7, then why do we drink 7? So for both of these, 2 and 1 and 3 and 1 will be the ancestors of this node. So in these ancestors, we have to take the lowest common ancestor because P and Q are the same common ancestor which is equal to 1. So 1 is going to become the lowest common ancestor. Similarly, if our P is equal to 6 and Q is equal to 7, then these are the two common ancestors. There are 3 common ancestor and 1 is also common ancestor. But because the lowest common ancestor is 3, so the answer is going to be equal to 3. 3 will be our LCO for this particular example. If we consider another example, which is equal to 6 and Q is equal to 3. In this case, for 6, the ancestors of the 6 are equal to 3 and 1. For 3, the ancestors of the 3 are equal to 3 and 1. So in this case, we will say 3 is also going to be the lowest common ancestor. So here, it becomes important to note that a node can also be an ancestor to itself. So that is why, if one node becomes the parent of the other node, or the ancestor node becomes the answer. So whatever P and Q nodes are given, they can be an answer to both of them. Also, the question is that there will be no value of P value. There are both going to be different nodes and we will always do a valid lowest common ancestor for two nodes. So, the question is how we will solve this? If we notice carefully, then all the examples we have seen, basically, LCA comes out to be the first node, where P and Q are in the sub-tree, or in fact, exist in sub-tree. If we talk about this example, then P and Q are in LCA. So, 3 is the first node in which the sub-tree and Q are in P and Q are in the sub-tree. If we talk about Q, then Q is the node and P exists in the sub-tree. So, this is the first node in which the sub-tree and Q are in P and Q are in the sub-tree. Yes, one is the node in which the sub-tree and Q are in the sub-tree. But if we look up from the bottom, then this is not the lowest node. This is not the first node. 3 is the first node and that is why this is LCA. Let us take another example. Let us suppose we are trying to calculate for 4 which is P and for 9 which is Q. So, 4 and 9 are the first nodes in which the sub-tree exists. That first node is equal to 2, so 2 is going to be the LCA. Yes, 1 is not the first node in the sub-tree, but 1 is the first node. The first node is 2, which exists in the sub-tree, right sub-tree, Q exists. And that is why 2 is going to become the LCA. So, basically we have to try to find out such a node which is the first time for the sub-tree for the first time we are going to do the given P and Q nodes. What we can do is we can travel our entire tree recursively. And we can see that what is the left sub-tree in which we can find some P and Q value in it. Similarly, we can check that there is no value in the right sub-tree in the P and Q value. If there is a node like here, which exists in the left sub-tree, right sub-tree, that means that this node is going to become the lowest common ancestor. And we will try to try to try to return the lowest common ancestor value. So, basically if we have a function which is called LCA, which has P value in it. In fact, we have a root value, we have the value of P, we have the value of Q. And we have to return the LCA from this function. So, we will try to return the LCA to our LCA from every level of this function. Now, to return the LCA, let us take two examples. Here, P value of 4 is equal to P value of Q is equal. Now, whenever we start our route, we have to try to find out the P and Q in our left sub-tree and our right sub-tree. Which means we are going to start from the root. First, we will go to the root, we are on one, we will try to find out the P and Q in our left sub-tree. So, one will call the left child. Then, two will do the same thing that we will try to find out the P and Q in our right sub-tree. So, two will call the left child. If we call the left child, then we have our P value here. As we have P and Q, we will return the same value from here. Why we are choosing to return that value? Because whenever P and Q are given a node, then we have two cases. First case is that we have two cases of P and Q in our right sub-tree. And, we have two other cases of P and Q in our left sub-tree. In this case, P has already been given and Q is given another one. So, we need to search more below this. We can directly return P from here. Secondly, we have already been given two cases of P and Q in our right sub-tree. And, P is given another sub-tree. Where, we have a lot of different nodes and Q in our right sub-tree. So, if we can ask our search to be given a lot of time, then we can ask our question here. If we return it from here, then we will never be able to search Q. But, our point is that once we get this P, because this P is inside our Q's insisters. So, why we don't need to search any way? Because, for LCA, we have the value of our P. Which means, P and Q are given a node from each of the two cases. Or, the second node is in the second branch. In this case, we need to search below and return it from here. Or, the second node exists in any branch of our first node. In this case, we need to search the second node. Because, we don't search it from the tea or tea. The first node is found. This is our answer. This is our LCA. So, this respective of our second node is in the lower part of P. This is the same on the side of P. We directly assume the value of P. So, we can return it on our LCA level. So, basically, what we mean to say is, On any level, if our root value is equal to P, Or, the root value becomes equal to Q. So, in that case, we will assume that it can be a QAC. But, we don't need to search it from here. Because, for us, this is our LCA level. So, we will return that same value, That is, we will return the root to P. Assuming that this is going to become the LCA. We don't know whether the LCA will be on the upper level or not. But, we have assumed that this is our LCA. So, here, as we have found P, We will return the upper level to 4 as our LCA. So, we will return it to our 2 level. And, on the 2 level, we have the value of 4 from left to the sub tree. As the left LCA. So, basically, what we are doing on every level? We are calling our LCA function on every level. For root, the left, P and Q. We are taking the LCA value from left to the sub tree. Similarly, we will take the LCA value from right to the sub tree. So, here, we will call for the right. So, we will pass the root, P and Q values. We will calculate the LCA and the right LCA on every level. So, when we return the 2, the left LCA is 4. Similarly, we will calculate the right LCA to 5. We will get 5. We will get 5 from left to the sub tree. We will get 8 from left to the sub tree. Which is going to be null and null. Similarly, we will get 8 from left to the sub tree. We will get null from here. We can travel further from here. We will come back to the back. So, we can write our approach in another base case. Which is, if our root value is null. In that case, we cannot search our LCA. We will return our null value from here. So, we have discussed the approach. Similarly, we will get 8 from right to the sub tree. We will get 9 from here. We will get 9 from here. We will get 9 from here. We will return the 9 from here. This is the value of 9 from here. We are choosing to return 9 from here. We will get 5 from left to the sub tree. We will get 5 from left to the sub tree. We will get 9 from right to the sub tree. We will get 1 node from 5. Which means that 5 LCA is not possible. LCA is the first node. The P and Q are both in sub trees. The P does not exist in sub trees. The 5 will return the value of the upper level. The P and Q are both in sub trees. This becomes the first node. The 2 will be the LCA. The 2 will be the LCA. The 2 will be the LCA. The 2 will be the LCA. The 2 will be the LCA. The 2 will be the final value of LCA. We will figure this out. We will try to calculate the value of the LCA. There are 4 possible cases. Let us analyze the 4 possible cases. The first case is that the value of the LCA is equal to 0. The value of the LCA is equal to 0. If we stand on 8. We will get 0 from left to the sub tree. We have to return the upper level to 0. If we do not get any value of LCA. We will return the value of 0. We will exist for the second and third case. There will be a valid value of the left LCA. Or we will have a valid value of the right LCA. The value of the left LCA is equal to the final answer. For example, we will get 5. We will not get any value of LCA. We will get 9. The 9 is the valid value of the 2. We will return the 9 to the upper level. The valid value of the LCA is the valid value of the LCA. We will return the valid value of the LCA. The 4th case will be the same. We will have a valid value of the left and right. The left LCA is also not null. The right LCA is also not null. In this case, we will see an example of this. This is the case of node 2. If we talk about 2 values, we have a valid value of the left and right. We have a valid value of the right and right. If we exist a node of the left and right. We have a valid value of the left and right. This is the node for us for the lowest common ancestor. Whenever we have this case, this is basically our jackpot. In this case, we will return the root node because we have found our final valid LCA value. We will check the 4 conditions in the pseudo code. To check the 4 conditions, let us paste our code here. This is the code of our pseudo code, which we have already written. In this case, we have the value of the left and right LCA value. We can check the code here. We can check the code here. If we have a valid value of the left and right LCA value, we can also return the value of the right and right LCA value. In this case, we can return the root node. This is the fourth case, which we are handling here. In this case, we can also see that if the left and right LCA is not equal to null, we can also return the LCA value of the left and right LCA value. Basically, we have combined these 4 conditions in these 3 statements. These are the values that we will return in this case. Or the left LCA node, which means the right LCA is equal to null. In this case, we will return the left LCA value of the left and right LCA value. In this case, we will return the root node. Or the left LCA node, which means the right LCA is equal to null. In that case, we will return the left LCA and the case of the LCA value of the left LCA is equal to null. In this case, we will not return the right LCA value of the left and right LCA value. These are the LCA values. In this case, based on the left LCA and right LCA, we will calculate the lowest common ancestor value and return the function of the right LCA value. Let us convert this entire pseudo code into actual C++ code. For this, we have to complete this function. The function has a root given, P node given and Q node given. First of all, we will write down the base case that if we have the root value, we can not find the LCA value and return the null value in that case. Second case is that if the root value is equal to P, or the value of the root, that becomes equal to Q value. In that case, whatever node we have, we will return it as the LCA. So, we will return the root node here. In other cases, we will try to find the right nodes in every node for our left, the left, the right and the right nodes for our left nodes. First of all, 3 node star. We will calculate the value of our left LCA value. Within the left subtree, we will pass P and Q. We will copy this and we will try to find the right LCA. Within the right subtree, we will pass P and Q. Based upon the left and right subtree, we can exist in 4 cases. First case is that if we have the left LCA value, and we have the right LCA value, in that case, the root is the answer, which we will return. Else, if the left LCA is not equal to null, which means the right LCA null will always be null, or the first case will be the same. In this case, we will return the value of the left LCA value, and the two cases that we will return to our right LCA value. So, this is how we complete the function of finding the lowest common ancestor for 2 nodes. Let us now run it and submit our solution. So, this is how we successfully complete our solution to the problem. If we try to analyze the time complexity of this code, then basically, what we have done is, we have recorded the recursively, in this function, we have gone on every single node. We have calculated the right LCA value from the left LCA value, and we have performed the constant logic of this way. So, basically, within the entire code of our entire code, we are visiting each node once and trying to find the recursively LCA value. So, if we enter the binary tree, then the end nodes exist. So, that worst case time complexity is going to be big of n. And this is how we solve the LCA problem in linear time complexity. Let us talk about the space complexity. Because we are using the recursion, then our recursion stack will be used. In the worst case, we can have a skewed binary tree. Which means, our tree will show something like this, which will be the end nodes inside of it. So, the recursion stack will be the end levels inside it. Which means, the space complexity in the worst case is also going to be linear, which means, big of n. This is the most optimal approach to solving this problem. And it is a better time and space complexity than the LCA value of the LCA value can be solved. So, if you have successfully completed today's lecture, then you can market and is down in the comments. And also share your progress with me on Twitter. Just calling up your next description box, and then we will get to know about it. Today, we will meet in a lecture, and keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.5,
+            "text": " Hi everyone, we welcome to the complete DSC series and today we are going to solve an important"
+        },
+        {
+            "start": 8.5,
+            "end": 11.5,
+            "text": " binary tree problem which is called lowest common ancestor."
+        },
+        {
+            "start": 11.5,
+            "end": 15.5,
+            "text": " Now if we want to concept some of the DSEC's, then we will get the value of the spray list"
+        },
+        {
+            "start": 15.5,
+            "end": 18.5,
+            "text": " also there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 18.5,
+            "end": 20.0,
+            "text": " So let's start with our question."
+        },
+        {
+            "start": 20.0,
+            "end": 25.5,
+            "text": " This problem is called lowest common ancestor which is given in our binary tree and"
+        },
+        {
+            "start": 25.5,
+            "end": 30.0,
+            "text": " in our tree there are two nodes given as P and Q. P and Q can be both nodes."
+        },
+        {
+            "start": 30.0,
+            "end": 35.0,
+            "text": " For example, this tree can be equal to 5 and Q can be equal to 7."
+        },
+        {
+            "start": 35.0,
+            "end": 42.5,
+            "text": " For these two nodes, we have to find out the lowest common ancestor which is equal to 1 in this example."
+        },
+        {
+            "start": 42.5,
+            "end": 47.0,
+            "text": " Now this is also problem number 236 on lead code which we can read in detail."
+        },
+        {
+            "start": 47.0,
+            "end": 51.0,
+            "text": " Now before solving the question, let us try to understand what exactly is an LC."
+        },
+        {
+            "start": 51.5,
+            "end": 55.5,
+            "text": " When we talk about lowest common ancestor, first of all we understand what is an ancestor."
+        },
+        {
+            "start": 55.5,
+            "end": 57.5,
+            "text": " It means that the core of the ancestor is in Hindi."
+        },
+        {
+            "start": 57.5,
+            "end": 65.5,
+            "text": " So whenever we take a node example, for example, this 5, we know that the parent node is equal to 2."
+        },
+        {
+            "start": 65.5,
+            "end": 69.5,
+            "text": " So for the ancestors, we have parent, parent's parent and in this way,"
+        },
+        {
+            "start": 69.5,
+            "end": 72.5,
+            "text": " the node of the upper level is also the same."
+        },
+        {
+            "start": 72.5,
+            "end": 78.5,
+            "text": " We call all the ancestors as the root of this particular node as well as the root of this particular node."
+        },
+        {
+            "start": 78.5,
+            "end": 81.5,
+            "text": " Similarly, for 5, we have 2 and 1."
+        },
+        {
+            "start": 81.5,
+            "end": 86.5,
+            "text": " Similarly, if we look at the 9 ancestors, then we have 5, 2 and 1."
+        },
+        {
+            "start": 86.5,
+            "end": 90.5,
+            "text": " So the root of this node will exist in the same path."
+        },
+        {
+            "start": 90.5,
+            "end": 99.0,
+            "text": " The question here is given that a node can also be its own ancestor."
+        },
+        {
+            "start": 99.0,
+            "end": 105.0,
+            "text": " We can say that the 9 is the ancestor of the ancestor."
+        },
+        {
+            "start": 105.0,
+            "end": 108.0,
+            "text": " It is a specific condition that is already given in our question."
+        },
+        {
+            "start": 108.0,
+            "end": 109.0,
+            "text": " And why is this given?"
+        },
+        {
+            "start": 109.0,
+            "end": 110.0,
+            "text": " We will now understand."
+        },
+        {
+            "start": 110.0,
+            "end": 114.0,
+            "text": " So whenever we talk about the lowest common ancestor, it means that"
+        },
+        {
+            "start": 114.0,
+            "end": 117.0,
+            "text": " there are two nodes in each aspect."
+        },
+        {
+            "start": 117.0,
+            "end": 121.0,
+            "text": " For example, if we drink 5 and 7, then why do we drink 7?"
+        },
+        {
+            "start": 121.0,
+            "end": 126.0,
+            "text": " So for both of these, 2 and 1 and 3 and 1 will be the ancestors of this node."
+        },
+        {
+            "start": 126.0,
+            "end": 130.0,
+            "text": " So in these ancestors, we have to take the lowest common ancestor because"
+        },
+        {
+            "start": 130.0,
+            "end": 135.0,
+            "text": " P and Q are the same common ancestor which is equal to 1."
+        },
+        {
+            "start": 135.0,
+            "end": 138.0,
+            "text": " So 1 is going to become the lowest common ancestor."
+        },
+        {
+            "start": 138.0,
+            "end": 145.0,
+            "text": " Similarly, if our P is equal to 6 and Q is equal to 7, then these are the two common ancestors."
+        },
+        {
+            "start": 145.0,
+            "end": 149.0,
+            "text": " There are 3 common ancestor and 1 is also common ancestor."
+        },
+        {
+            "start": 149.0,
+            "end": 154.0,
+            "text": " But because the lowest common ancestor is 3, so the answer is going to be equal to 3."
+        },
+        {
+            "start": 154.0,
+            "end": 157.0,
+            "text": " 3 will be our LCO for this particular example."
+        },
+        {
+            "start": 157.0,
+            "end": 162.0,
+            "text": " If we consider another example, which is equal to 6 and Q is equal to 3."
+        },
+        {
+            "start": 162.0,
+            "end": 167.0,
+            "text": " In this case, for 6, the ancestors of the 6 are equal to 3 and 1."
+        },
+        {
+            "start": 167.0,
+            "end": 170.0,
+            "text": " For 3, the ancestors of the 3 are equal to 3 and 1."
+        },
+        {
+            "start": 170.0,
+            "end": 175.0,
+            "text": " So in this case, we will say 3 is also going to be the lowest common ancestor."
+        },
+        {
+            "start": 175.0,
+            "end": 180.0,
+            "text": " So here, it becomes important to note that a node can also be an ancestor to itself."
+        },
+        {
+            "start": 180.0,
+            "end": 183.0,
+            "text": " So that is why, if one node becomes the parent of the other node,"
+        },
+        {
+            "start": 183.0,
+            "end": 187.0,
+            "text": " or the ancestor node becomes the answer."
+        },
+        {
+            "start": 187.0,
+            "end": 192.0,
+            "text": " So whatever P and Q nodes are given, they can be an answer to both of them."
+        },
+        {
+            "start": 192.0,
+            "end": 196.0,
+            "text": " Also, the question is that there will be no value of P value."
+        },
+        {
+            "start": 196.0,
+            "end": 202.0,
+            "text": " There are both going to be different nodes and we will always do a valid lowest common ancestor for two nodes."
+        },
+        {
+            "start": 202.0,
+            "end": 204.0,
+            "text": " So, the question is how we will solve this?"
+        },
+        {
+            "start": 204.0,
+            "end": 208.0,
+            "text": " If we notice carefully, then all the examples we have seen,"
+        },
+        {
+            "start": 208.0,
+            "end": 214.0,
+            "text": " basically, LCA comes out to be the first node,"
+        },
+        {
+            "start": 214.0,
+            "end": 224.0,
+            "text": " where P and Q are in the sub-tree, or in fact, exist in sub-tree."
+        },
+        {
+            "start": 224.0,
+            "end": 229.0,
+            "text": " If we talk about this example, then P and Q are in LCA."
+        },
+        {
+            "start": 229.0,
+            "end": 234.0,
+            "text": " So, 3 is the first node in which the sub-tree and Q are in P and Q are in the sub-tree."
+        },
+        {
+            "start": 234.0,
+            "end": 239.0,
+            "text": " If we talk about Q, then Q is the node and P exists in the sub-tree."
+        },
+        {
+            "start": 239.0,
+            "end": 244.0,
+            "text": " So, this is the first node in which the sub-tree and Q are in P and Q are in the sub-tree."
+        },
+        {
+            "start": 244.0,
+            "end": 249.0,
+            "text": " Yes, one is the node in which the sub-tree and Q are in the sub-tree."
+        },
+        {
+            "start": 249.0,
+            "end": 252.0,
+            "text": " But if we look up from the bottom, then this is not the lowest node."
+        },
+        {
+            "start": 252.0,
+            "end": 254.0,
+            "text": " This is not the first node."
+        },
+        {
+            "start": 254.0,
+            "end": 257.0,
+            "text": " 3 is the first node and that is why this is LCA."
+        },
+        {
+            "start": 257.0,
+            "end": 259.0,
+            "text": " Let us take another example."
+        },
+        {
+            "start": 259.0,
+            "end": 265.0,
+            "text": " Let us suppose we are trying to calculate for 4 which is P and for 9 which is Q."
+        },
+        {
+            "start": 265.0,
+            "end": 270.0,
+            "text": " So, 4 and 9 are the first nodes in which the sub-tree exists."
+        },
+        {
+            "start": 270.0,
+            "end": 274.0,
+            "text": " That first node is equal to 2, so 2 is going to be the LCA."
+        },
+        {
+            "start": 274.0,
+            "end": 279.0,
+            "text": " Yes, 1 is not the first node in the sub-tree, but 1 is the first node."
+        },
+        {
+            "start": 279.0,
+            "end": 284.0,
+            "text": " The first node is 2, which exists in the sub-tree, right sub-tree, Q exists."
+        },
+        {
+            "start": 284.0,
+            "end": 286.0,
+            "text": " And that is why 2 is going to become the LCA."
+        },
+        {
+            "start": 287.0,
+            "end": 293.0,
+            "text": " So, basically we have to try to find out such a node which is the first time for the sub-tree"
+        },
+        {
+            "start": 293.0,
+            "end": 296.0,
+            "text": " for the first time we are going to do the given P and Q nodes."
+        },
+        {
+            "start": 296.0,
+            "end": 300.0,
+            "text": " What we can do is we can travel our entire tree recursively."
+        },
+        {
+            "start": 300.0,
+            "end": 307.0,
+            "text": " And we can see that what is the left sub-tree in which we can find some P and Q value in it."
+        },
+        {
+            "start": 307.0,
+            "end": 312.0,
+            "text": " Similarly, we can check that there is no value in the right sub-tree in the P and Q value."
+        },
+        {
+            "start": 313.0,
+            "end": 320.0,
+            "text": " If there is a node like here, which exists in the left sub-tree, right sub-tree,"
+        },
+        {
+            "start": 320.0,
+            "end": 325.0,
+            "text": " that means that this node is going to become the lowest common ancestor."
+        },
+        {
+            "start": 325.0,
+            "end": 331.0,
+            "text": " And we will try to try to try to return the lowest common ancestor value."
+        },
+        {
+            "start": 331.0,
+            "end": 338.0,
+            "text": " So, basically if we have a function which is called LCA, which has P value in it."
+        },
+        {
+            "start": 339.0,
+            "end": 344.0,
+            "text": " In fact, we have a root value, we have the value of P, we have the value of Q."
+        },
+        {
+            "start": 344.0,
+            "end": 347.0,
+            "text": " And we have to return the LCA from this function."
+        },
+        {
+            "start": 347.0,
+            "end": 352.0,
+            "text": " So, we will try to return the LCA to our LCA from every level of this function."
+        },
+        {
+            "start": 352.0,
+            "end": 355.0,
+            "text": " Now, to return the LCA, let us take two examples."
+        },
+        {
+            "start": 355.0,
+            "end": 359.0,
+            "text": " Here, P value of 4 is equal to P value of Q is equal."
+        },
+        {
+            "start": 359.0,
+            "end": 366.0,
+            "text": " Now, whenever we start our route, we have to try to find out the P and Q in our left sub-tree"
+        },
+        {
+            "start": 366.0,
+            "end": 368.0,
+            "text": " and our right sub-tree."
+        },
+        {
+            "start": 368.0,
+            "end": 370.0,
+            "text": " Which means we are going to start from the root."
+        },
+        {
+            "start": 370.0,
+            "end": 378.0,
+            "text": " First, we will go to the root, we are on one, we will try to find out the P and Q in our left sub-tree."
+        },
+        {
+            "start": 378.0,
+            "end": 381.0,
+            "text": " So, one will call the left child."
+        },
+        {
+            "start": 381.0,
+            "end": 386.0,
+            "text": " Then, two will do the same thing that we will try to find out the P and Q in our right sub-tree."
+        },
+        {
+            "start": 386.0,
+            "end": 389.0,
+            "text": " So, two will call the left child."
+        },
+        {
+            "start": 389.0,
+            "end": 393.0,
+            "text": " If we call the left child, then we have our P value here."
+        },
+        {
+            "start": 393.0,
+            "end": 399.0,
+            "text": " As we have P and Q, we will return the same value from here."
+        },
+        {
+            "start": 399.0,
+            "end": 401.0,
+            "text": " Why we are choosing to return that value?"
+        },
+        {
+            "start": 401.0,
+            "end": 405.0,
+            "text": " Because whenever P and Q are given a node, then we have two cases."
+        },
+        {
+            "start": 405.0,
+            "end": 413.0,
+            "text": " First case is that we have two cases of P and Q in our right sub-tree."
+        },
+        {
+            "start": 413.0,
+            "end": 416.0,
+            "text": " And, we have two other cases of P and Q in our left sub-tree."
+        },
+        {
+            "start": 416.0,
+            "end": 420.0,
+            "text": " In this case, P has already been given and Q is given another one."
+        },
+        {
+            "start": 420.0,
+            "end": 423.0,
+            "text": " So, we need to search more below this."
+        },
+        {
+            "start": 423.0,
+            "end": 425.0,
+            "text": " We can directly return P from here."
+        },
+        {
+            "start": 425.0,
+            "end": 431.0,
+            "text": " Secondly, we have already been given two cases of P and Q in our right sub-tree."
+        },
+        {
+            "start": 431.0,
+            "end": 434.0,
+            "text": " And, P is given another sub-tree."
+        },
+        {
+            "start": 434.0,
+            "end": 439.0,
+            "text": " Where, we have a lot of different nodes and Q in our right sub-tree."
+        },
+        {
+            "start": 439.0,
+            "end": 444.0,
+            "text": " So, if we can ask our search to be given a lot of time, then we can ask our question here."
+        },
+        {
+            "start": 444.0,
+            "end": 448.0,
+            "text": " If we return it from here, then we will never be able to search Q."
+        },
+        {
+            "start": 448.0,
+            "end": 452.0,
+            "text": " But, our point is that once we get this P,"
+        },
+        {
+            "start": 452.0,
+            "end": 457.0,
+            "text": " because this P is inside our Q's insisters."
+        },
+        {
+            "start": 457.0,
+            "end": 460.0,
+            "text": " So, why we don't need to search any way?"
+        },
+        {
+            "start": 460.0,
+            "end": 464.0,
+            "text": " Because, for LCA, we have the value of our P."
+        },
+        {
+            "start": 464.0,
+            "end": 469.0,
+            "text": " Which means, P and Q are given a node from each of the two cases."
+        },
+        {
+            "start": 469.0,
+            "end": 472.0,
+            "text": " Or, the second node is in the second branch."
+        },
+        {
+            "start": 472.0,
+            "end": 476.0,
+            "text": " In this case, we need to search below and return it from here."
+        },
+        {
+            "start": 476.0,
+            "end": 480.0,
+            "text": " Or, the second node exists in any branch of our first node."
+        },
+        {
+            "start": 480.0,
+            "end": 483.0,
+            "text": " In this case, we need to search the second node."
+        },
+        {
+            "start": 483.0,
+            "end": 485.0,
+            "text": " Because, we don't search it from the tea or tea."
+        },
+        {
+            "start": 485.0,
+            "end": 489.0,
+            "text": " The first node is found. This is our answer."
+        },
+        {
+            "start": 489.0,
+            "end": 491.0,
+            "text": " This is our LCA."
+        },
+        {
+            "start": 491.0,
+            "end": 494.0,
+            "text": " So, this respective of our second node is in the lower part of P."
+        },
+        {
+            "start": 494.0,
+            "end": 496.0,
+            "text": " This is the same on the side of P."
+        },
+        {
+            "start": 496.0,
+            "end": 498.0,
+            "text": " We directly assume the value of P."
+        },
+        {
+            "start": 498.0,
+            "end": 503.0,
+            "text": " So, we can return it on our LCA level."
+        },
+        {
+            "start": 503.0,
+            "end": 505.0,
+            "text": " So, basically, what we mean to say is,"
+        },
+        {
+            "start": 505.0,
+            "end": 511.0,
+            "text": " On any level, if our root value is equal to P,"
+        },
+        {
+            "start": 511.0,
+            "end": 514.0,
+            "text": " Or, the root value becomes equal to Q."
+        },
+        {
+            "start": 514.0,
+            "end": 517.0,
+            "text": " So, in that case, we will assume that it can be a QAC."
+        },
+        {
+            "start": 517.0,
+            "end": 519.0,
+            "text": " But, we don't need to search it from here."
+        },
+        {
+            "start": 519.0,
+            "end": 522.0,
+            "text": " Because, for us, this is our LCA level."
+        },
+        {
+            "start": 522.0,
+            "end": 524.0,
+            "text": " So, we will return that same value,"
+        },
+        {
+            "start": 524.0,
+            "end": 526.0,
+            "text": " That is, we will return the root to P."
+        },
+        {
+            "start": 526.0,
+            "end": 530.0,
+            "text": " Assuming that this is going to become the LCA."
+        },
+        {
+            "start": 530.0,
+            "end": 532.0,
+            "text": " We don't know whether the LCA will be on the upper level or not."
+        },
+        {
+            "start": 532.0,
+            "end": 535.0,
+            "text": " But, we have assumed that this is our LCA."
+        },
+        {
+            "start": 535.0,
+            "end": 537.0,
+            "text": " So, here, as we have found P,"
+        },
+        {
+            "start": 537.0,
+            "end": 541.0,
+            "text": " We will return the upper level to 4 as our LCA."
+        },
+        {
+            "start": 541.0,
+            "end": 543.0,
+            "text": " So, we will return it to our 2 level."
+        },
+        {
+            "start": 543.0,
+            "end": 547.0,
+            "text": " And, on the 2 level, we have the value of 4 from left to the sub tree."
+        },
+        {
+            "start": 547.0,
+            "end": 549.0,
+            "text": " As the left LCA."
+        },
+        {
+            "start": 549.0,
+            "end": 551.0,
+            "text": " So, basically, what we are doing on every level?"
+        },
+        {
+            "start": 551.0,
+            "end": 554.0,
+            "text": " We are calling our LCA function on every level."
+        },
+        {
+            "start": 554.0,
+            "end": 559.0,
+            "text": " For root, the left, P and Q."
+        },
+        {
+            "start": 560.0,
+            "end": 563.0,
+            "text": " We are taking the LCA value from left to the sub tree."
+        },
+        {
+            "start": 563.0,
+            "end": 567.0,
+            "text": " Similarly, we will take the LCA value from right to the sub tree."
+        },
+        {
+            "start": 567.0,
+            "end": 570.0,
+            "text": " So, here, we will call for the right."
+        },
+        {
+            "start": 570.0,
+            "end": 573.0,
+            "text": " So, we will pass the root, P and Q values."
+        },
+        {
+            "start": 573.0,
+            "end": 577.0,
+            "text": " We will calculate the LCA and the right LCA on every level."
+        },
+        {
+            "start": 577.0,
+            "end": 581.0,
+            "text": " So, when we return the 2, the left LCA is 4."
+        },
+        {
+            "start": 581.0,
+            "end": 584.0,
+            "text": " Similarly, we will calculate the right LCA to 5."
+        },
+        {
+            "start": 584.0,
+            "end": 586.0,
+            "text": " We will get 5."
+        },
+        {
+            "start": 586.0,
+            "end": 589.0,
+            "text": " We will get 5 from left to the sub tree."
+        },
+        {
+            "start": 589.0,
+            "end": 592.0,
+            "text": " We will get 8 from left to the sub tree."
+        },
+        {
+            "start": 592.0,
+            "end": 594.0,
+            "text": " Which is going to be null and null."
+        },
+        {
+            "start": 594.0,
+            "end": 597.0,
+            "text": " Similarly, we will get 8 from left to the sub tree."
+        },
+        {
+            "start": 597.0,
+            "end": 599.0,
+            "text": " We will get null from here."
+        },
+        {
+            "start": 599.0,
+            "end": 601.0,
+            "text": " We can travel further from here."
+        },
+        {
+            "start": 601.0,
+            "end": 603.0,
+            "text": " We will come back to the back."
+        },
+        {
+            "start": 603.0,
+            "end": 607.0,
+            "text": " So, we can write our approach in another base case."
+        },
+        {
+            "start": 607.0,
+            "end": 611.0,
+            "text": " Which is, if our root value is null."
+        },
+        {
+            "start": 611.0,
+            "end": 613.0,
+            "text": " In that case, we cannot search our LCA."
+        },
+        {
+            "start": 613.0,
+            "end": 616.0,
+            "text": " We will return our null value from here."
+        },
+        {
+            "start": 616.0,
+            "end": 619.0,
+            "text": " So, we have discussed the approach."
+        },
+        {
+            "start": 619.0,
+            "end": 622.0,
+            "text": " Similarly, we will get 8 from right to the sub tree."
+        },
+        {
+            "start": 622.0,
+            "end": 625.0,
+            "text": " We will get 9 from here."
+        },
+        {
+            "start": 625.0,
+            "end": 627.0,
+            "text": " We will get 9 from here."
+        },
+        {
+            "start": 627.0,
+            "end": 631.0,
+            "text": " We will get 9 from here."
+        },
+        {
+            "start": 631.0,
+            "end": 634.0,
+            "text": " We will return the 9 from here."
+        },
+        {
+            "start": 634.0,
+            "end": 636.0,
+            "text": " This is the value of 9 from here."
+        },
+        {
+            "start": 636.0,
+            "end": 640.0,
+            "text": " We are choosing to return 9 from here."
+        },
+        {
+            "start": 640.0,
+            "end": 643.0,
+            "text": " We will get 5 from left to the sub tree."
+        },
+        {
+            "start": 643.0,
+            "end": 646.0,
+            "text": " We will get 5 from left to the sub tree."
+        },
+        {
+            "start": 646.0,
+            "end": 649.0,
+            "text": " We will get 9 from right to the sub tree."
+        },
+        {
+            "start": 649.0,
+            "end": 651.0,
+            "text": " We will get 1 node from 5."
+        },
+        {
+            "start": 651.0,
+            "end": 654.0,
+            "text": " Which means that 5 LCA is not possible."
+        },
+        {
+            "start": 654.0,
+            "end": 657.0,
+            "text": " LCA is the first node."
+        },
+        {
+            "start": 657.0,
+            "end": 660.0,
+            "text": " The P and Q are both in sub trees."
+        },
+        {
+            "start": 660.0,
+            "end": 663.0,
+            "text": " The P does not exist in sub trees."
+        },
+        {
+            "start": 663.0,
+            "end": 668.0,
+            "text": " The 5 will return the value of the upper level."
+        },
+        {
+            "start": 668.0,
+            "end": 671.0,
+            "text": " The P and Q are both in sub trees."
+        },
+        {
+            "start": 671.0,
+            "end": 674.0,
+            "text": " This becomes the first node."
+        },
+        {
+            "start": 674.0,
+            "end": 677.0,
+            "text": " The 2 will be the LCA."
+        },
+        {
+            "start": 677.0,
+            "end": 680.0,
+            "text": " The 2 will be the LCA."
+        },
+        {
+            "start": 680.0,
+            "end": 683.0,
+            "text": " The 2 will be the LCA."
+        },
+        {
+            "start": 683.0,
+            "end": 686.0,
+            "text": " The 2 will be the LCA."
+        },
+        {
+            "start": 686.0,
+            "end": 689.0,
+            "text": " The 2 will be the LCA."
+        },
+        {
+            "start": 689.0,
+            "end": 692.0,
+            "text": " The 2 will be the final value of LCA."
+        },
+        {
+            "start": 692.0,
+            "end": 695.0,
+            "text": " We will figure this out."
+        },
+        {
+            "start": 695.0,
+            "end": 700.0,
+            "text": " We will try to calculate the value of the LCA."
+        },
+        {
+            "start": 700.0,
+            "end": 703.0,
+            "text": " There are 4 possible cases."
+        },
+        {
+            "start": 703.0,
+            "end": 707.0,
+            "text": " Let us analyze the 4 possible cases."
+        },
+        {
+            "start": 707.0,
+            "end": 713.0,
+            "text": " The first case is that the value of the LCA is equal to 0."
+        },
+        {
+            "start": 713.0,
+            "end": 716.0,
+            "text": " The value of the LCA is equal to 0."
+        },
+        {
+            "start": 716.0,
+            "end": 719.0,
+            "text": " If we stand on 8."
+        },
+        {
+            "start": 719.0,
+            "end": 722.0,
+            "text": " We will get 0 from left to the sub tree."
+        },
+        {
+            "start": 722.0,
+            "end": 726.0,
+            "text": " We have to return the upper level to 0."
+        },
+        {
+            "start": 726.0,
+            "end": 729.0,
+            "text": " If we do not get any value of LCA."
+        },
+        {
+            "start": 729.0,
+            "end": 733.0,
+            "text": " We will return the value of 0."
+        },
+        {
+            "start": 733.0,
+            "end": 736.0,
+            "text": " We will exist for the second and third case."
+        },
+        {
+            "start": 736.0,
+            "end": 739.0,
+            "text": " There will be a valid value of the left LCA."
+        },
+        {
+            "start": 739.0,
+            "end": 744.0,
+            "text": " Or we will have a valid value of the right LCA."
+        },
+        {
+            "start": 744.0,
+            "end": 748.0,
+            "text": " The value of the left LCA is equal to the final answer."
+        },
+        {
+            "start": 749.0,
+            "end": 751.0,
+            "text": " For example, we will get 5."
+        },
+        {
+            "start": 751.0,
+            "end": 754.0,
+            "text": " We will not get any value of LCA."
+        },
+        {
+            "start": 754.0,
+            "end": 756.0,
+            "text": " We will get 9."
+        },
+        {
+            "start": 756.0,
+            "end": 758.0,
+            "text": " The 9 is the valid value of the 2."
+        },
+        {
+            "start": 758.0,
+            "end": 761.0,
+            "text": " We will return the 9 to the upper level."
+        },
+        {
+            "start": 761.0,
+            "end": 766.0,
+            "text": " The valid value of the LCA is the valid value of the LCA."
+        },
+        {
+            "start": 766.0,
+            "end": 769.0,
+            "text": " We will return the valid value of the LCA."
+        },
+        {
+            "start": 769.0,
+            "end": 772.0,
+            "text": " The 4th case will be the same."
+        },
+        {
+            "start": 772.0,
+            "end": 775.0,
+            "text": " We will have a valid value of the left and right."
+        },
+        {
+            "start": 776.0,
+            "end": 780.0,
+            "text": " The left LCA is also not null."
+        },
+        {
+            "start": 780.0,
+            "end": 784.0,
+            "text": " The right LCA is also not null."
+        },
+        {
+            "start": 784.0,
+            "end": 787.0,
+            "text": " In this case, we will see an example of this."
+        },
+        {
+            "start": 787.0,
+            "end": 789.0,
+            "text": " This is the case of node 2."
+        },
+        {
+            "start": 789.0,
+            "end": 791.0,
+            "text": " If we talk about 2 values,"
+        },
+        {
+            "start": 791.0,
+            "end": 794.0,
+            "text": " we have a valid value of the left and right."
+        },
+        {
+            "start": 794.0,
+            "end": 796.0,
+            "text": " We have a valid value of the right and right."
+        },
+        {
+            "start": 796.0,
+            "end": 799.0,
+            "text": " If we exist a node of the left and right."
+        },
+        {
+            "start": 799.0,
+            "end": 802.0,
+            "text": " We have a valid value of the left and right."
+        },
+        {
+            "start": 802.0,
+            "end": 806.0,
+            "text": " This is the node for us for the lowest common ancestor."
+        },
+        {
+            "start": 806.0,
+            "end": 808.0,
+            "text": " Whenever we have this case,"
+        },
+        {
+            "start": 808.0,
+            "end": 810.0,
+            "text": " this is basically our jackpot."
+        },
+        {
+            "start": 810.0,
+            "end": 812.0,
+            "text": " In this case, we will return the root node"
+        },
+        {
+            "start": 812.0,
+            "end": 816.0,
+            "text": " because we have found our final valid LCA value."
+        },
+        {
+            "start": 816.0,
+            "end": 820.0,
+            "text": " We will check the 4 conditions in the pseudo code."
+        },
+        {
+            "start": 820.0,
+            "end": 822.0,
+            "text": " To check the 4 conditions,"
+        },
+        {
+            "start": 822.0,
+            "end": 824.0,
+            "text": " let us paste our code here."
+        },
+        {
+            "start": 824.0,
+            "end": 826.0,
+            "text": " This is the code of our pseudo code,"
+        },
+        {
+            "start": 826.0,
+            "end": 828.0,
+            "text": " which we have already written."
+        },
+        {
+            "start": 828.0,
+            "end": 832.0,
+            "text": " In this case, we have the value of the left and right LCA value."
+        },
+        {
+            "start": 832.0,
+            "end": 834.0,
+            "text": " We can check the code here."
+        },
+        {
+            "start": 834.0,
+            "end": 836.0,
+            "text": " We can check the code here."
+        },
+        {
+            "start": 836.0,
+            "end": 840.0,
+            "text": " If we have a valid value of the left and right LCA value,"
+        },
+        {
+            "start": 840.0,
+            "end": 844.0,
+            "text": " we can also return the value of the right and right LCA value."
+        },
+        {
+            "start": 844.0,
+            "end": 847.0,
+            "text": " In this case, we can return the root node."
+        },
+        {
+            "start": 847.0,
+            "end": 850.0,
+            "text": " This is the fourth case, which we are handling here."
+        },
+        {
+            "start": 850.0,
+            "end": 857.0,
+            "text": " In this case, we can also see that if the left and right LCA is not equal to null,"
+        },
+        {
+            "start": 857.0,
+            "end": 861.0,
+            "text": " we can also return the LCA value of the left and right LCA value."
+        },
+        {
+            "start": 861.0,
+            "end": 867.0,
+            "text": " Basically, we have combined these 4 conditions in these 3 statements."
+        },
+        {
+            "start": 867.0,
+            "end": 871.0,
+            "text": " These are the values that we will return in this case."
+        },
+        {
+            "start": 871.0,
+            "end": 875.0,
+            "text": " Or the left LCA node, which means the right LCA is equal to null."
+        },
+        {
+            "start": 875.0,
+            "end": 879.0,
+            "text": " In this case, we will return the left LCA value of the left and right LCA value."
+        },
+        {
+            "start": 879.0,
+            "end": 881.0,
+            "text": " In this case, we will return the root node."
+        },
+        {
+            "start": 881.0,
+            "end": 885.0,
+            "text": " Or the left LCA node, which means the right LCA is equal to null."
+        },
+        {
+            "start": 885.0,
+            "end": 893.0,
+            "text": " In that case, we will return the left LCA and the case of the LCA value of the left LCA is equal to null."
+        },
+        {
+            "start": 893.0,
+            "end": 897.0,
+            "text": " In this case, we will not return the right LCA value of the left and right LCA value."
+        },
+        {
+            "start": 897.0,
+            "end": 899.0,
+            "text": " These are the LCA values."
+        },
+        {
+            "start": 899.0,
+            "end": 902.0,
+            "text": " In this case, based on the left LCA and right LCA,"
+        },
+        {
+            "start": 902.0,
+            "end": 906.0,
+            "text": " we will calculate the lowest common ancestor value and return the function of the right LCA value."
+        },
+        {
+            "start": 906.0,
+            "end": 910.0,
+            "text": " Let us convert this entire pseudo code into actual C++ code."
+        },
+        {
+            "start": 911.0,
+            "end": 914.0,
+            "text": " For this, we have to complete this function."
+        },
+        {
+            "start": 914.0,
+            "end": 918.0,
+            "text": " The function has a root given, P node given and Q node given."
+        },
+        {
+            "start": 918.0,
+            "end": 923.0,
+            "text": " First of all, we will write down the base case that if we have the root value,"
+        },
+        {
+            "start": 923.0,
+            "end": 928.0,
+            "text": " we can not find the LCA value and return the null value in that case."
+        },
+        {
+            "start": 928.0,
+            "end": 934.0,
+            "text": " Second case is that if the root value is equal to P,"
+        },
+        {
+            "start": 934.0,
+            "end": 938.0,
+            "text": " or the value of the root, that becomes equal to Q value."
+        },
+        {
+            "start": 938.0,
+            "end": 942.0,
+            "text": " In that case, whatever node we have, we will return it as the LCA."
+        },
+        {
+            "start": 942.0,
+            "end": 945.0,
+            "text": " So, we will return the root node here."
+        },
+        {
+            "start": 945.0,
+            "end": 948.0,
+            "text": " In other cases, we will try to find the right nodes in every node for our left,"
+        },
+        {
+            "start": 948.0,
+            "end": 951.0,
+            "text": " the left, the right and the right nodes for our left nodes."
+        },
+        {
+            "start": 951.0,
+            "end": 953.0,
+            "text": " First of all,"
+        },
+        {
+            "start": 954.0,
+            "end": 956.0,
+            "text": " 3 node star."
+        },
+        {
+            "start": 957.0,
+            "end": 961.0,
+            "text": " We will calculate the value of our left LCA value."
+        },
+        {
+            "start": 962.0,
+            "end": 966.0,
+            "text": " Within the left subtree, we will pass P and Q."
+        },
+        {
+            "start": 966.0,
+            "end": 971.0,
+            "text": " We will copy this and we will try to find the right LCA."
+        },
+        {
+            "start": 971.0,
+            "end": 975.0,
+            "text": " Within the right subtree, we will pass P and Q."
+        },
+        {
+            "start": 975.0,
+            "end": 980.0,
+            "text": " Based upon the left and right subtree, we can exist in 4 cases."
+        },
+        {
+            "start": 980.0,
+            "end": 984.0,
+            "text": " First case is that if we have the left LCA value,"
+        },
+        {
+            "start": 984.0,
+            "end": 987.0,
+            "text": " and we have the right LCA value,"
+        },
+        {
+            "start": 987.0,
+            "end": 990.0,
+            "text": " in that case, the root is the answer, which we will return."
+        },
+        {
+            "start": 990.0,
+            "end": 995.0,
+            "text": " Else, if the left LCA is not equal to null,"
+        },
+        {
+            "start": 995.0,
+            "end": 998.0,
+            "text": " which means the right LCA null will always be null,"
+        },
+        {
+            "start": 998.0,
+            "end": 1000.0,
+            "text": " or the first case will be the same."
+        },
+        {
+            "start": 1000.0,
+            "end": 1003.0,
+            "text": " In this case, we will return the value of the left LCA value,"
+        },
+        {
+            "start": 1003.0,
+            "end": 1008.0,
+            "text": " and the two cases that we will return to our right LCA value."
+        },
+        {
+            "start": 1008.0,
+            "end": 1013.0,
+            "text": " So, this is how we complete the function of finding the lowest common ancestor for 2 nodes."
+        },
+        {
+            "start": 1013.0,
+            "end": 1016.0,
+            "text": " Let us now run it and submit our solution."
+        },
+        {
+            "start": 1016.0,
+            "end": 1020.0,
+            "text": " So, this is how we successfully complete our solution to the problem."
+        },
+        {
+            "start": 1020.0,
+            "end": 1023.0,
+            "text": " If we try to analyze the time complexity of this code,"
+        },
+        {
+            "start": 1023.0,
+            "end": 1025.0,
+            "text": " then basically, what we have done is,"
+        },
+        {
+            "start": 1025.0,
+            "end": 1027.0,
+            "text": " we have recorded the recursively,"
+        },
+        {
+            "start": 1027.0,
+            "end": 1029.0,
+            "text": " in this function, we have gone on every single node."
+        },
+        {
+            "start": 1029.0,
+            "end": 1032.0,
+            "text": " We have calculated the right LCA value from the left LCA value,"
+        },
+        {
+            "start": 1032.0,
+            "end": 1035.0,
+            "text": " and we have performed the constant logic of this way."
+        },
+        {
+            "start": 1035.0,
+            "end": 1038.0,
+            "text": " So, basically, within the entire code of our entire code,"
+        },
+        {
+            "start": 1038.0,
+            "end": 1045.0,
+            "text": " we are visiting each node once and trying to find the recursively LCA value."
+        },
+        {
+            "start": 1045.0,
+            "end": 1047.0,
+            "text": " So, if we enter the binary tree,"
+        },
+        {
+            "start": 1047.0,
+            "end": 1049.0,
+            "text": " then the end nodes exist."
+        },
+        {
+            "start": 1049.0,
+            "end": 1052.0,
+            "text": " So, that worst case time complexity is going to be big of n."
+        },
+        {
+            "start": 1052.0,
+            "end": 1055.0,
+            "text": " And this is how we solve the LCA problem in linear time complexity."
+        },
+        {
+            "start": 1055.0,
+            "end": 1057.0,
+            "text": " Let us talk about the space complexity."
+        },
+        {
+            "start": 1057.0,
+            "end": 1059.0,
+            "text": " Because we are using the recursion,"
+        },
+        {
+            "start": 1059.0,
+            "end": 1061.0,
+            "text": " then our recursion stack will be used."
+        },
+        {
+            "start": 1061.0,
+            "end": 1064.0,
+            "text": " In the worst case, we can have a skewed binary tree."
+        },
+        {
+            "start": 1064.0,
+            "end": 1067.0,
+            "text": " Which means, our tree will show something like this,"
+        },
+        {
+            "start": 1067.0,
+            "end": 1069.0,
+            "text": " which will be the end nodes inside of it."
+        },
+        {
+            "start": 1069.0,
+            "end": 1072.0,
+            "text": " So, the recursion stack will be the end levels inside it."
+        },
+        {
+            "start": 1072.0,
+            "end": 1076.0,
+            "text": " Which means, the space complexity in the worst case"
+        },
+        {
+            "start": 1076.0,
+            "end": 1078.0,
+            "text": " is also going to be linear,"
+        },
+        {
+            "start": 1078.0,
+            "end": 1079.0,
+            "text": " which means, big of n."
+        },
+        {
+            "start": 1079.0,
+            "end": 1082.0,
+            "text": " This is the most optimal approach to solving this problem."
+        },
+        {
+            "start": 1082.0,
+            "end": 1084.0,
+            "text": " And it is a better time and space complexity"
+        },
+        {
+            "start": 1084.0,
+            "end": 1087.0,
+            "text": " than the LCA value of the LCA value can be solved."
+        },
+        {
+            "start": 1087.0,
+            "end": 1089.0,
+            "text": " So, if you have successfully completed today's lecture,"
+        },
+        {
+            "start": 1089.0,
+            "end": 1091.0,
+            "text": " then you can market and is down in the comments."
+        },
+        {
+            "start": 1091.0,
+            "end": 1093.0,
+            "text": " And also share your progress with me on Twitter."
+        },
+        {
+            "start": 1093.0,
+            "end": 1095.0,
+            "text": " Just calling up your next description box,"
+        },
+        {
+            "start": 1095.0,
+            "end": 1096.0,
+            "text": " and then we will get to know about it."
+        },
+        {
+            "start": 1096.0,
+            "end": 1097.0,
+            "text": " Today, we will meet in a lecture,"
+        },
+        {
+            "start": 1097.0,
+            "end": 1099.0,
+            "text": " and keep learning and keep exploring."
+        }
+    ]
+}

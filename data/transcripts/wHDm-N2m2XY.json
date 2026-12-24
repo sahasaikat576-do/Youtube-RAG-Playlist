@@ -1,0 +1,3418 @@
+{
+    "video_id": "wHDm-N2m2XY",
+    "title": "Design a Min Stack | Optimal Solution & Code",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve one more important question which is to design a minstack. Now if we want to concept some of the DSC, then we will get the playlist available. Also there is a link for a company-wise DSC sheet in the description box. So let's start with the problem called design a minstack and this is also a problem number 155 on lead code. Now the question is about two different approaches. Both approaches in terms of time complexity are going to be optimized. But first approach we will use big off to into end space complexity. Second approach we will optimize this space complexity. But both approaches will be applied on our platform so we will not be able to issue them. First of all let's talk about our first approach which is going to be pretty simple. Basically we have to design a stack like this which has general functions like pop, top, and these functions are working. But we have another additional function which is getmin. Getmin function is available in our stack and all the elements are available. They all give us minimum element to return. So for a stack data structure we have to implement these four functions and all the four functions should be implemented with a constant time complexity. So we will add some loop in some function and all operations are constant time operations. So basically we have to complete this class and this class is basically a minstack data structure. This is stack data structure but it will get to min function which is going to implement. If we are going to change the original stack then we can change the top and top functions. So this is the problem that we want to solve. So let us take an example of this sample case. Let us suppose we have to design a minstack which has different instructions given. So for example this will have a minstack. Now when we execute the first instruction which is to push minus 2 then we will push minus 2 in a stack. Now we are understanding how we are going to work in minstack. Then we are going to push 0, then we are going to push minus 3. After that we have to get minimum then we have to complete the entire stack and the minimum value is minus 3. So we will return here minus 3. After that we need to pop one value. So from here we have popped the minus 3. Now we will check our top of the stack. So then we are going to print 0 and then finally we are going to get minimum. So what is the minimum value in the stack? Minimum value is minus 2. So we will print the next step minus 2. So in this way our output should be minus 3, 0 and minus 2. But we do not have to see this output. We basically implement these four functions. Basically the first approach, the first logic that we are going to use is this. We implement a normal stack whenever we want. We know that we push the single value in the normal stack and then we get the top of the value. But this time we need to have some logic in this way that the value in the stack is pushing us. So we also need to track the minimum value. Whatever our stack has to be in the minimum value, we also need to track it. So we need to get minimum function in constant time. We need to return the minimum value in constant time. To return in constant time, we need to get the minimum value already available. We cannot calculate it by loop. So we can not satisfy the requirement of constant time. So what we are going to do? We will take a stack data structure in which we can store these two values. So we can create a stack which basically stores the pair of two values. We will store our normal value and we will store the same stack in the minimum. So we can create a pair of integers and integers values. So we will push the single value in the stack and then we will push the minimum value. Basically the dry run is going to look something like this. First of all we have pushed the minus two in the stack. The meaning of pushing the minus two is that the one value is minus two. And the pair of integers is the minimum in the stack. So we will push the second instruction in the stack. But we still need to push the stack minimum. So how will the minimum be? The current that we are pushing is the 0 compared to this minus two. The minimum from both the two is the minimum in the stack minimum. So the minimum is the minimum 1st to the right. Then we will push the minus three. The minus three will be the minus three. The minimum is the minimum. So that is going to be minus three. So when we will get the minimum, the minimum means the stack is the top of the element. اس کی minimum value qu into return so here we have answer to the minus 3 k equal we have executed this pop jup kumplete pair kumap kumap kumap kumap kumap kumap kumap kumap kumap kumap kumap kumap kumap kumap kumap kumap kumap kumap kumap however starting the value des milestone extremly parameterwe multiple object which a parameter we an integer s taw mt dh b g 是 because it is the first element of the stack else in the case where our stack is non-empty so what will our minimum value be? we evaluate it once minimum value is going to be minimum of whatever our current value is we want to push for example when we were going to push minus 3 so we compared minus 3 to the previous minimum value from both of them whatever minimum will be with minus 3 as the minimum so stack top whatever the second value is that means our minimum value when we store the pair then basically our value our first value will be and the minimum value of the current value will be our second so stack top will be paired and that will be our minimum so whatever minimum will be the minimum value so we will push the stack a pair of value and the minimum value so from this way our push operation will work in pop operation we have to pop in top operation we have to return from the stack top to the first value and in the minimum we have to return from the stack top to the second value so this is the entire logic this function is also in constant time complexity and in this way we can solve our entire question so before we run let us just fix this and now let us run this code and submit it so from this way our solution will be successfully submitted now we are going to talk about the alternate or second approach of the question now we have used the approach within our functional time complexity it is constant but if we talk about the space complexity then we know that if we are pushing the end elements within our stack then we are storing the minimum value with every element so if we have end elements or in a way we have end push operations in that case our space complexity will be big off 2 into n k equal because in every push operation we are pushing double data within the stack the second approach which we are going to discuss within that we will optimize this space complexity to big off n so in the second approach we are going to store our data to use a simple stack which will be a stack of integer values and our stack will be a minimum value which will be the minimum element of our stack we can also say that to store this minimum value we will use a separate variable that means this variable will be stored with our global minimum value for example if we have pushed minus 2 then our minimum value is minus 2 if we push 0 then we have minus 2 then minus 3 is push then this minimum value will be changed in the same way so from this way we have a global minimum value which will store our answer so from this way we have to complete 4 functions first will be our integer get minimum function which returns our minimum value within this function whatever our minimum value is variable we will return that variable so we have implemented this with big off one time complexity but the problem here is that the other functions like our push function which will have value inside how we will implement this our void pop function how we will implement this and how we will implement our top function this is a problem basically the problem with creating a single global minimum value variable is that it can be used in our stack only minus 2 and 0 value so at this point our minimum value is minus 2 then after that we pushed the stack into minus 3 so minus 2 changed our minimum value and minus 3 is gone so till now there is no problem when we return our minimum value it is going to be minus 3 but as we have popped the stack we want that our minimum value is revert back to the previous minimum value basically if the minus 3 does not exist then the old minimum value was minus 2 so we want to go back to the answer but that is not possible with the plain logic of just using this one variable so in our approach we need some kind of a trick and some kind of a way to go from this new minimum value to the old minimum value if we get new minimum value from our old minimum value then we will not have any problem because as we will get minus 3 pop we will go back to the new minimum value so this new minimum value is going to be the way to get the old minimum value in the second approach we are going to use a specific formula and what is that formula? basically the formula is whenever we push the new value inside our stack and the new value our current minimum value the current minimum value is less so this means we have to change the new minimum value to the new minimum value so to change we will not have any problem with the new value when we were storing minus 3 we had minus 2 we had minus 3 but we will not have any problem with the stack we will have a problem with the new value which will be the stack and the new minimum value is 2 into the new minimum value for example if we have minus 3 we have to store the new minimum value which is minus 2 this will be minus 6 plus 2 we will store the new minimum value minus 4 we have done this basically we will store the new minimum value and we will store a combination of the new value and the previous minimum value so that when we have to pop when we have to pop the new minimum value in the future and we will use a formula which is a formula basically when the situation will come we will push the value dash in the stack and then we will update the new value which is the same value which means we will change the current value which is basically minus 3 we pushed the stack and now the minimum value will be minus 2 and then we will pop when we have pop operation we have to pop but we have store so whenever we pop our value we need some kind of formula to convert this minimum value to the old minimum value we want to go to the minus 3 and then we will reverse the formula in this formula what is the value basically we will make the new minimum value this value is the new minimum value because we have the minus 3 we made the new minimum value and the second minimum value this was the old minimum value this was the old minimum value which we will change so this formula if we have to get this old minimum value we can say that we have a value dash which we have in the new minimum value we can reverse the formula and then we can say that our old minimum value will be equal to the new value the new value we will write the new minimum value minus the new minimum value is minus 3 so 2 into minus 3 minus our value dash which was pushed in the stack which is minus 4 we will have the answer minus 6 plus 4 which is equal to minus 2 so what was the minus 2 we should reverse the formula and then we should actually push the stack this is the magical formula which we will use to get this new minimum value and the old minimum value is binding to the second one so if we change this to the new minimum value we will use the new minimum value when we will pop the stack so this will be the last one so to get this value we have integrated both the values the trick and the magical formula we will retain in the same stack so what we are going to do is to get a new minimum value and return it when we talk whenever we push the new value if the value is greater than or equal to then we will not change let's push the stack in 5 we can push the stack because it is a bigger value we will not affect the minimum value and we don't need to apply the formula we will only apply the formula which is the current minimum value we will only apply the formula we can check the time if the value is less than the current minimum value in that case we have to push the stack to get the value minus the current minimum value and then we will update the current minimum value and if the value is less than or equal to the current minimum value then we will push the stack in that case we will push the stack in this case we can see the same thing if the stack is empty we will push the value if we push the stack if we push the stack we will push the stack and the value we will assign the value if the stack is empty in that case we can push the value and the other the minimum value is equal to the value this is our base case which we can create if we talk about the pop function then what we have to do in pop function if we push the stack we push the zero and then we push the stack and then we push the stack and then the five when we pop the stack then we don't need to assign the action because the five will not affect the minimum value which value will affect the minimum value minus four which we changed the minimum value which we changed we will reset the previous value so the values are changed to the minimum values like minus four these are the values which are always less than the current minimum value and the logic is when we pushed the value dash the value dash was 2 into the value now we are changing the minimum value the minimum value was bigger the new value was smaller than the minimum value so mathematically we can say that this is equal to value plus value minus minimum value so we have one value so when we will minus the previous value then we know the previous value is bigger so we have some net negative so when we will make the minimum value here, we will add some net negative value so we have the overall value which will be less than minimum value and we will push the value in our stack if we understand this as an example then basically we have minus three to push the value but what we have pushed in the stack minus four which was the result of this formula so whatever the stack has the value it has the same value this is the whole methodical so whenever the value is pop it has the same value so we have to apply the same formula to change our minimum value basically if our stack has the same value as the top which is less than the minimum value in that case, we will change our minimum value we will change our minimum value and it will be changed to our current minimum value minus the top of the stack which is the top of the stack so if we can do this and then the stack has the same value so this is the get minimum function this is our push function this is our pop function and if we talk about top function then whenever we have to take the top of the stack then we have two cases one is that the stack's top is the same value which is not defined as the minimum value in that case, we can see this here the second case is when our stack's top is applied from the formula and changed the minimum value which means that our stack's top is minus three but because we applied the formula then the stack's top is minus four in which we have to do the return we have to do minus three so in that case, we do not return the top value whenever the top value of the stack is less than minimum value that means we have changed the top value in that case, we are going to return the minimum value and not the stack top value here we have two cases basically the first case when our stack's top value is less than minimum value in that case, we will return the minimum value because minimum value holds the right answer and the case of the else we will return the case the top value of the stack's top is the same value so this is how we are going to implement all of the four functions now let us convert the pseudo code into actual code and then we will look at the space complexity so we will come here we have to create the stack first, we have to create a stack of integer type in fact, the type of this we can take as long long int we have to create a stack to get the value of the stack and then we will multiply it in any case, if we get int max then our integer value will multiply and the integer will go out so this is basically a precaution for some corner cases where the stack type or the integer values will flow over the stack so we will go to take long long int and return the main value in the get min, we can simply return the main value so constant time operation when we are pushing the values the first case is that our stack is empty if the stack is empty then we know that we have to push the value and the minimum value will also be equal to the value the other case the stack is in element exists in element the first case is that if this becomes less than the minimum value then we will have to change the minimum the minimum is to change we will push the stack to into value minus the minimum value and the minimum value will update the new value because this value can overflow and we can type to long long int in fact, from long long and in the else case we will push the stack the normal value and we do not need minimum value so this is how we are going to implement the push function which we have done in constant time complexity then we will go to pop function we can check the pop the stack's top value is if that is less than the minimum value in this case we want to change the minimum value to to to to to minimum value minus the top of stack the value is the top of the stack and then we will pop all of these operations are also done in constant time complexity we can check the top function in the top of the stack if that is less than the minimum value in this case we have to return the minimum value and in the else case we will return the stack's top which is the same value this is also implemented in constant time complexity so once we run and let us submit it in this way we have successfully completed the problem and this time we have used a stack data structure which we are doing in the element we are doing to push the elements we are doing to push the operations so we can say that our space complexity is used in a stack data structure and we have used a additional variable global variable this time is going to be big we have two approaches and the two optimal approaches to design this min stack if you have successfully completed today's lecture you can mark your 10th down in the comments you can also share your progress and then we will select a link to keep learning and keep exploring",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 11.0,
+            "text": " Hi everyone and welcome to the complete DSC series and today we are going to solve one more important question which is to design a minstack."
+        },
+        {
+            "start": 11.0,
+            "end": 19.0,
+            "text": " Now if we want to concept some of the DSC, then we will get the playlist available. Also there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 19.0,
+            "end": 26.0,
+            "text": " So let's start with the problem called design a minstack and this is also a problem number 155 on lead code."
+        },
+        {
+            "start": 26.0,
+            "end": 33.0,
+            "text": " Now the question is about two different approaches. Both approaches in terms of time complexity are going to be optimized."
+        },
+        {
+            "start": 33.0,
+            "end": 38.0,
+            "text": " But first approach we will use big off to into end space complexity."
+        },
+        {
+            "start": 38.0,
+            "end": 47.0,
+            "text": " Second approach we will optimize this space complexity. But both approaches will be applied on our platform so we will not be able to issue them."
+        },
+        {
+            "start": 47.0,
+            "end": 51.0,
+            "text": " First of all let's talk about our first approach which is going to be pretty simple."
+        },
+        {
+            "start": 51.0,
+            "end": 63.0,
+            "text": " Basically we have to design a stack like this which has general functions like pop, top, and these functions are working."
+        },
+        {
+            "start": 63.0,
+            "end": 68.0,
+            "text": " But we have another additional function which is getmin."
+        },
+        {
+            "start": 68.0,
+            "end": 72.0,
+            "text": " Getmin function is available in our stack and all the elements are available."
+        },
+        {
+            "start": 72.0,
+            "end": 83.0,
+            "text": " They all give us minimum element to return. So for a stack data structure we have to implement these four functions and all the four functions should be implemented with a constant time complexity."
+        },
+        {
+            "start": 83.0,
+            "end": 90.0,
+            "text": " So we will add some loop in some function and all operations are constant time operations."
+        },
+        {
+            "start": 90.0,
+            "end": 97.0,
+            "text": " So basically we have to complete this class and this class is basically a minstack data structure."
+        },
+        {
+            "start": 97.0,
+            "end": 101.0,
+            "text": " This is stack data structure but it will get to min function which is going to implement."
+        },
+        {
+            "start": 101.0,
+            "end": 108.0,
+            "text": " If we are going to change the original stack then we can change the top and top functions."
+        },
+        {
+            "start": 108.0,
+            "end": 110.0,
+            "text": " So this is the problem that we want to solve."
+        },
+        {
+            "start": 110.0,
+            "end": 112.0,
+            "text": " So let us take an example of this sample case."
+        },
+        {
+            "start": 112.0,
+            "end": 117.0,
+            "text": " Let us suppose we have to design a minstack which has different instructions given."
+        },
+        {
+            "start": 118.0,
+            "end": 121.0,
+            "text": " So for example this will have a minstack."
+        },
+        {
+            "start": 121.0,
+            "end": 128.0,
+            "text": " Now when we execute the first instruction which is to push minus 2 then we will push minus 2 in a stack."
+        },
+        {
+            "start": 128.0,
+            "end": 132.0,
+            "text": " Now we are understanding how we are going to work in minstack."
+        },
+        {
+            "start": 132.0,
+            "end": 136.0,
+            "text": " Then we are going to push 0, then we are going to push minus 3."
+        },
+        {
+            "start": 136.0,
+            "end": 142.0,
+            "text": " After that we have to get minimum then we have to complete the entire stack and the minimum value is minus 3."
+        },
+        {
+            "start": 143.0,
+            "end": 145.0,
+            "text": " So we will return here minus 3."
+        },
+        {
+            "start": 145.0,
+            "end": 147.0,
+            "text": " After that we need to pop one value."
+        },
+        {
+            "start": 147.0,
+            "end": 149.0,
+            "text": " So from here we have popped the minus 3."
+        },
+        {
+            "start": 149.0,
+            "end": 152.0,
+            "text": " Now we will check our top of the stack."
+        },
+        {
+            "start": 152.0,
+            "end": 156.0,
+            "text": " So then we are going to print 0 and then finally we are going to get minimum."
+        },
+        {
+            "start": 156.0,
+            "end": 158.0,
+            "text": " So what is the minimum value in the stack?"
+        },
+        {
+            "start": 158.0,
+            "end": 159.0,
+            "text": " Minimum value is minus 2."
+        },
+        {
+            "start": 159.0,
+            "end": 161.0,
+            "text": " So we will print the next step minus 2."
+        },
+        {
+            "start": 161.0,
+            "end": 164.0,
+            "text": " So in this way our output should be minus 3, 0 and minus 2."
+        },
+        {
+            "start": 164.0,
+            "end": 166.0,
+            "text": " But we do not have to see this output."
+        },
+        {
+            "start": 166.0,
+            "end": 169.0,
+            "text": " We basically implement these four functions."
+        },
+        {
+            "start": 169.0,
+            "end": 175.0,
+            "text": " Basically the first approach, the first logic that we are going to use is this."
+        },
+        {
+            "start": 175.0,
+            "end": 178.0,
+            "text": " We implement a normal stack whenever we want."
+        },
+        {
+            "start": 178.0,
+            "end": 185.0,
+            "text": " We know that we push the single value in the normal stack and then we get the top of the value."
+        },
+        {
+            "start": 185.0,
+            "end": 190.0,
+            "text": " But this time we need to have some logic in this way that the value in the stack is pushing us."
+        },
+        {
+            "start": 190.0,
+            "end": 195.0,
+            "text": " So we also need to track the minimum value."
+        },
+        {
+            "start": 196.0,
+            "end": 201.0,
+            "text": " Whatever our stack has to be in the minimum value, we also need to track it."
+        },
+        {
+            "start": 201.0,
+            "end": 204.0,
+            "text": " So we need to get minimum function in constant time."
+        },
+        {
+            "start": 204.0,
+            "end": 207.0,
+            "text": " We need to return the minimum value in constant time."
+        },
+        {
+            "start": 207.0,
+            "end": 214.0,
+            "text": " To return in constant time, we need to get the minimum value already available."
+        },
+        {
+            "start": 214.0,
+            "end": 216.0,
+            "text": " We cannot calculate it by loop."
+        },
+        {
+            "start": 216.0,
+            "end": 219.0,
+            "text": " So we can not satisfy the requirement of constant time."
+        },
+        {
+            "start": 219.0,
+            "end": 221.0,
+            "text": " So what we are going to do?"
+        },
+        {
+            "start": 221.0,
+            "end": 226.0,
+            "text": " We will take a stack data structure in which we can store these two values."
+        },
+        {
+            "start": 226.0,
+            "end": 235.0,
+            "text": " So we can create a stack which basically stores the pair of two values."
+        },
+        {
+            "start": 235.0,
+            "end": 242.0,
+            "text": " We will store our normal value and we will store the same stack in the minimum."
+        },
+        {
+            "start": 242.0,
+            "end": 247.0,
+            "text": " So we can create a pair of integers and integers values."
+        },
+        {
+            "start": 247.0,
+            "end": 253.0,
+            "text": " So we will push the single value in the stack and then we will push the minimum value."
+        },
+        {
+            "start": 253.0,
+            "end": 256.0,
+            "text": " Basically the dry run is going to look something like this."
+        },
+        {
+            "start": 256.0,
+            "end": 259.0,
+            "text": " First of all we have pushed the minus two in the stack."
+        },
+        {
+            "start": 259.0,
+            "end": 262.0,
+            "text": " The meaning of pushing the minus two is that the one value is minus two."
+        },
+        {
+            "start": 262.0,
+            "end": 267.0,
+            "text": " And the pair of integers is the minimum in the stack."
+        },
+        {
+            "start": 267.0,
+            "end": 272.0,
+            "text": " So we will push the second instruction in the stack."
+        },
+        {
+            "start": 272.0,
+            "end": 275.0,
+            "text": " But we still need to push the stack minimum."
+        },
+        {
+            "start": 275.0,
+            "end": 277.0,
+            "text": " So how will the minimum be?"
+        },
+        {
+            "start": 277.0,
+            "end": 281.0,
+            "text": " The current that we are pushing is the 0 compared to this minus two."
+        },
+        {
+            "start": 281.0,
+            "end": 285.0,
+            "text": " The minimum from both the two is the minimum in the stack minimum."
+        },
+        {
+            "start": 285.0,
+            "end": 287.0,
+            "text": " So the minimum is the minimum 1st to the right."
+        },
+        {
+            "start": 287.0,
+            "end": 289.0,
+            "text": " Then we will push the minus three."
+        },
+        {
+            "start": 289.0,
+            "end": 292.0,
+            "text": " The minus three will be the minus three."
+        },
+        {
+            "start": 292.0,
+            "end": 293.0,
+            "text": " The minimum is the minimum."
+        },
+        {
+            "start": 293.0,
+            "end": 296.0,
+            "text": " So that is going to be minus three."
+        },
+        {
+            "start": 296.0,
+            "end": 301.0,
+            "text": " So when we will get the minimum, the minimum means the stack is the top of the element."
+        },
+        {
+            "start": 301.0,
+            "end": 303.0,
+            "text": " اس کی minimum value qu into return"
+        },
+        {
+            "start": 303.0,
+            "end": 305.0,
+            "text": " so here we have answer to the minus 3"
+        },
+        {
+            "start": 305.0,
+            "end": 306.0,
+            "text": " k equal"
+        },
+        {
+            "start": 306.0,
+            "end": 307.0,
+            "text": " we have executed this"
+        },
+        {
+            "start": 307.0,
+            "end": 308.0,
+            "text": " pop"
+        },
+        {
+            "start": 308.0,
+            "end": 309.0,
+            "text": " jup"
+        },
+        {
+            "start": 309.0,
+            "end": 310.0,
+            "text": " kumplete"
+        },
+        {
+            "start": 310.0,
+            "end": 311.0,
+            "text": " pair"
+        },
+        {
+            "start": 311.0,
+            "end": 312.0,
+            "text": " kumap"
+        },
+        {
+            "start": 312.0,
+            "end": 313.0,
+            "text": " kumap"
+        },
+        {
+            "start": 313.0,
+            "end": 314.0,
+            "text": " kumap"
+        },
+        {
+            "start": 314.0,
+            "end": 315.0,
+            "text": " kumap"
+        },
+        {
+            "start": 315.0,
+            "end": 316.0,
+            "text": " kumap"
+        },
+        {
+            "start": 316.0,
+            "end": 317.0,
+            "text": " kumap"
+        },
+        {
+            "start": 317.0,
+            "end": 318.0,
+            "text": " kumap"
+        },
+        {
+            "start": 318.0,
+            "end": 319.0,
+            "text": " kumap"
+        },
+        {
+            "start": 319.0,
+            "end": 320.0,
+            "text": " kumap"
+        },
+        {
+            "start": 320.0,
+            "end": 321.0,
+            "text": " kumap"
+        },
+        {
+            "start": 321.0,
+            "end": 322.0,
+            "text": " kumap"
+        },
+        {
+            "start": 322.0,
+            "end": 323.0,
+            "text": " kumap"
+        },
+        {
+            "start": 323.0,
+            "end": 324.0,
+            "text": " kumap"
+        },
+        {
+            "start": 324.0,
+            "end": 325.0,
+            "text": " kumap"
+        },
+        {
+            "start": 325.0,
+            "end": 326.0,
+            "text": " kumap"
+        },
+        {
+            "start": 326.0,
+            "end": 327.0,
+            "text": " kumap"
+        },
+        {
+            "start": 327.0,
+            "end": 328.0,
+            "text": " kumap"
+        },
+        {
+            "start": 328.0,
+            "end": 329.0,
+            "text": " kumap"
+        },
+        {
+            "start": 329.0,
+            "end": 330.0,
+            "text": " kumap"
+        },
+        {
+            "start": 330.0,
+            "end": 331.82,
+            "text": " however"
+        },
+        {
+            "start": 331.82,
+            "end": 332.4,
+            "text": " starting"
+        },
+        {
+            "start": 332.4,
+            "end": 333.68,
+            "text": " the"
+        },
+        {
+            "start": 333.68,
+            "end": 336.68,
+            "text": " value"
+        },
+        {
+            "start": 336.68,
+            "end": 337.68,
+            "text": " des milestone"
+        },
+        {
+            "start": 337.68,
+            "end": 339.68,
+            "text": " extremly"
+        },
+        {
+            "start": 342.88,
+            "end": 347.12,
+            "text": " parameter"
+        },
+        {
+            "start": 347.12,
+            "end": 347.66,
+            "text": "we"
+        },
+        {
+            "start": 347.66,
+            "end": 348.88,
+            "text": " multiple"
+        },
+        {
+            "start": 348.88,
+            "end": 349.96,
+            "text": " object"
+        },
+        {
+            "start": 349.96,
+            "end": 350.16,
+            "text": " which"
+        },
+        {
+            "start": 350.16,
+            "end": 352.22,
+            "text": " a"
+        },
+        {
+            "start": 352.22,
+            "end": 353.26,
+            "text": " parameter"
+        },
+        {
+            "start": 353.26,
+            "end": 353.64,
+            "text": " we"
+        },
+        {
+            "start": 353.64,
+            "end": 354.4,
+            "text": " an integer"
+        },
+        {
+            "start": 354.4,
+            "end": 355.2,
+            "text": " s"
+        },
+        {
+            "start": 355.2,
+            "end": 355.4,
+            "text": " taw"
+        },
+        {
+            "start": 355.4,
+            "end": 356.74,
+            "text": " mt"
+        },
+        {
+            "start": 356.74,
+            "end": 357.74,
+            "text": " dh"
+        },
+        {
+            "start": 357.74,
+            "end": 358.68,
+            "text": " b"
+        },
+        {
+            "start": 358.68,
+            "end": 359.48,
+            "text": " g"
+        },
+        {
+            "start": 359.48,
+            "end": 359.96,
+            "text": " 是"
+        },
+        {
+            "start": 359.96,
+            "end": 361.96,
+            "text": " because it is the first element of the stack"
+        },
+        {
+            "start": 361.96,
+            "end": 364.96,
+            "text": " else in the case where our stack is non-empty"
+        },
+        {
+            "start": 364.96,
+            "end": 366.96,
+            "text": " so what will our minimum value be?"
+        },
+        {
+            "start": 366.96,
+            "end": 368.96,
+            "text": " we evaluate it once"
+        },
+        {
+            "start": 368.96,
+            "end": 370.96,
+            "text": " minimum value is going to be"
+        },
+        {
+            "start": 370.96,
+            "end": 372.96,
+            "text": " minimum of whatever our current value is"
+        },
+        {
+            "start": 372.96,
+            "end": 374.96,
+            "text": " we want to push"
+        },
+        {
+            "start": 374.96,
+            "end": 377.96,
+            "text": " for example when we were going to push minus 3"
+        },
+        {
+            "start": 377.96,
+            "end": 380.96,
+            "text": " so we compared minus 3 to the previous"
+        },
+        {
+            "start": 380.96,
+            "end": 381.96,
+            "text": " minimum value"
+        },
+        {
+            "start": 381.96,
+            "end": 382.96,
+            "text": " from both of them"
+        },
+        {
+            "start": 382.96,
+            "end": 383.96,
+            "text": " whatever minimum will be"
+        },
+        {
+            "start": 383.96,
+            "end": 386.96,
+            "text": " with minus 3 as the minimum"
+        },
+        {
+            "start": 387.96,
+            "end": 389.96,
+            "text": " so stack top"
+        },
+        {
+            "start": 389.96,
+            "end": 391.96,
+            "text": " whatever the second value is"
+        },
+        {
+            "start": 391.96,
+            "end": 393.96,
+            "text": " that means our minimum value"
+        },
+        {
+            "start": 393.96,
+            "end": 394.96,
+            "text": " when we store the pair"
+        },
+        {
+            "start": 394.96,
+            "end": 396.96,
+            "text": " then basically our value"
+        },
+        {
+            "start": 396.96,
+            "end": 397.96,
+            "text": " our first value will be"
+        },
+        {
+            "start": 397.96,
+            "end": 399.96,
+            "text": " and the minimum value of the current value"
+        },
+        {
+            "start": 399.96,
+            "end": 400.96,
+            "text": " will be our second"
+        },
+        {
+            "start": 400.96,
+            "end": 401.96,
+            "text": " so stack top will be paired"
+        },
+        {
+            "start": 401.96,
+            "end": 402.96,
+            "text": " and that will be our minimum"
+        },
+        {
+            "start": 402.96,
+            "end": 404.96,
+            "text": " so whatever minimum will be"
+        },
+        {
+            "start": 404.96,
+            "end": 406.96,
+            "text": " the minimum value"
+        },
+        {
+            "start": 406.96,
+            "end": 407.96,
+            "text": " so we will push the stack"
+        },
+        {
+            "start": 407.96,
+            "end": 410.96,
+            "text": " a pair of value and the minimum value"
+        },
+        {
+            "start": 410.96,
+            "end": 411.96,
+            "text": " so from this way"
+        },
+        {
+            "start": 411.96,
+            "end": 413.96,
+            "text": " our push operation will work"
+        },
+        {
+            "start": 413.96,
+            "end": 416.96,
+            "text": " in pop operation we have to pop"
+        },
+        {
+            "start": 416.96,
+            "end": 419.96,
+            "text": " in top operation we have to return"
+        },
+        {
+            "start": 419.96,
+            "end": 422.96,
+            "text": " from the stack top to the first value"
+        },
+        {
+            "start": 422.96,
+            "end": 425.96,
+            "text": " and in the minimum we have to return"
+        },
+        {
+            "start": 425.96,
+            "end": 429.96,
+            "text": " from the stack top to the second value"
+        },
+        {
+            "start": 429.96,
+            "end": 431.96,
+            "text": " so this is the entire logic"
+        },
+        {
+            "start": 431.96,
+            "end": 434.96,
+            "text": " this function is also in constant time complexity"
+        },
+        {
+            "start": 434.96,
+            "end": 436.96,
+            "text": " and in this way we can solve our entire question"
+        },
+        {
+            "start": 436.96,
+            "end": 437.96,
+            "text": " so before we run"
+        },
+        {
+            "start": 437.96,
+            "end": 439.96,
+            "text": " let us just fix this"
+        },
+        {
+            "start": 439.96,
+            "end": 441.96,
+            "text": " and now let us run this code"
+        },
+        {
+            "start": 443.96,
+            "end": 444.96,
+            "text": " and submit it"
+        },
+        {
+            "start": 446.96,
+            "end": 447.96,
+            "text": " so from this way our solution"
+        },
+        {
+            "start": 447.96,
+            "end": 449.96,
+            "text": " will be successfully submitted"
+        },
+        {
+            "start": 449.96,
+            "end": 451.96,
+            "text": " now we are going to talk about the alternate"
+        },
+        {
+            "start": 451.96,
+            "end": 453.96,
+            "text": " or second approach of the question"
+        },
+        {
+            "start": 453.96,
+            "end": 455.96,
+            "text": " now we have used the approach"
+        },
+        {
+            "start": 455.96,
+            "end": 457.96,
+            "text": " within our functional time complexity"
+        },
+        {
+            "start": 457.96,
+            "end": 459.96,
+            "text": " it is constant but if we talk about the space complexity"
+        },
+        {
+            "start": 459.96,
+            "end": 461.96,
+            "text": " then we know that if we are pushing"
+        },
+        {
+            "start": 461.96,
+            "end": 464.96,
+            "text": " the end elements within our stack"
+        },
+        {
+            "start": 464.96,
+            "end": 466.96,
+            "text": " then we are storing the minimum value"
+        },
+        {
+            "start": 466.96,
+            "end": 468.96,
+            "text": " with every element"
+        },
+        {
+            "start": 468.96,
+            "end": 470.96,
+            "text": " so if we have end elements"
+        },
+        {
+            "start": 470.96,
+            "end": 471.96,
+            "text": " or in a way"
+        },
+        {
+            "start": 471.96,
+            "end": 473.96,
+            "text": " we have end push operations"
+        },
+        {
+            "start": 473.96,
+            "end": 475.96,
+            "text": " in that case our space complexity"
+        },
+        {
+            "start": 475.96,
+            "end": 476.96,
+            "text": " will be big off"
+        },
+        {
+            "start": 476.96,
+            "end": 477.96,
+            "text": " 2 into n k equal"
+        },
+        {
+            "start": 477.96,
+            "end": 479.96,
+            "text": " because in every push operation"
+        },
+        {
+            "start": 479.96,
+            "end": 480.96,
+            "text": " we are pushing double data"
+        },
+        {
+            "start": 480.96,
+            "end": 481.96,
+            "text": " within the stack"
+        },
+        {
+            "start": 481.96,
+            "end": 482.96,
+            "text": " the second approach"
+        },
+        {
+            "start": 482.96,
+            "end": 483.96,
+            "text": " which we are going to discuss"
+        },
+        {
+            "start": 483.96,
+            "end": 484.96,
+            "text": " within that"
+        },
+        {
+            "start": 484.96,
+            "end": 486.96,
+            "text": " we will optimize this space complexity"
+        },
+        {
+            "start": 486.96,
+            "end": 487.96,
+            "text": " to big off n"
+        },
+        {
+            "start": 487.96,
+            "end": 488.96,
+            "text": " so in the second approach"
+        },
+        {
+            "start": 488.96,
+            "end": 490.96,
+            "text": " we are going to store our data"
+        },
+        {
+            "start": 490.96,
+            "end": 492.96,
+            "text": " to use a simple stack"
+        },
+        {
+            "start": 492.96,
+            "end": 495.96,
+            "text": " which will be a stack of integer values"
+        },
+        {
+            "start": 495.96,
+            "end": 497.96,
+            "text": " and our stack"
+        },
+        {
+            "start": 497.96,
+            "end": 499.96,
+            "text": " will be a minimum value"
+        },
+        {
+            "start": 499.96,
+            "end": 502.96,
+            "text": " which will be the minimum element of our stack"
+        },
+        {
+            "start": 502.96,
+            "end": 504.96,
+            "text": " we can also say that"
+        },
+        {
+            "start": 504.96,
+            "end": 506.96,
+            "text": " to store this minimum value"
+        },
+        {
+            "start": 506.96,
+            "end": 508.96,
+            "text": " we will use a separate variable"
+        },
+        {
+            "start": 508.96,
+            "end": 510.96,
+            "text": " that means"
+        },
+        {
+            "start": 510.96,
+            "end": 511.96,
+            "text": " this variable will be stored"
+        },
+        {
+            "start": 511.96,
+            "end": 514.96,
+            "text": " with our global minimum value"
+        },
+        {
+            "start": 514.96,
+            "end": 515.96,
+            "text": " for example"
+        },
+        {
+            "start": 515.96,
+            "end": 517.96,
+            "text": " if we have pushed minus 2"
+        },
+        {
+            "start": 517.96,
+            "end": 519.96,
+            "text": " then our minimum value is minus 2"
+        },
+        {
+            "start": 519.96,
+            "end": 520.96,
+            "text": " if we push 0"
+        },
+        {
+            "start": 520.96,
+            "end": 521.96,
+            "text": " then we have minus 2"
+        },
+        {
+            "start": 521.96,
+            "end": 522.96,
+            "text": " then minus 3 is push"
+        },
+        {
+            "start": 522.96,
+            "end": 524.96,
+            "text": " then this minimum value will be changed"
+        },
+        {
+            "start": 524.96,
+            "end": 525.96,
+            "text": " in the same way"
+        },
+        {
+            "start": 525.96,
+            "end": 526.96,
+            "text": " so from this way"
+        },
+        {
+            "start": 526.96,
+            "end": 528.96,
+            "text": " we have a global minimum value"
+        },
+        {
+            "start": 528.96,
+            "end": 529.96,
+            "text": " which will store our answer"
+        },
+        {
+            "start": 529.96,
+            "end": 530.96,
+            "text": " so from this way"
+        },
+        {
+            "start": 530.96,
+            "end": 532.96,
+            "text": " we have to complete 4 functions"
+        },
+        {
+            "start": 532.96,
+            "end": 533.96,
+            "text": " first will be"
+        },
+        {
+            "start": 533.96,
+            "end": 534.96,
+            "text": " our integer"
+        },
+        {
+            "start": 534.96,
+            "end": 536.96,
+            "text": " get minimum function"
+        },
+        {
+            "start": 536.96,
+            "end": 538.96,
+            "text": " which returns our minimum value"
+        },
+        {
+            "start": 538.96,
+            "end": 540.96,
+            "text": " within this function"
+        },
+        {
+            "start": 540.96,
+            "end": 543.96,
+            "text": " whatever our minimum value is variable"
+        },
+        {
+            "start": 543.96,
+            "end": 545.96,
+            "text": " we will return that variable"
+        },
+        {
+            "start": 545.96,
+            "end": 546.96,
+            "text": " so we have implemented this"
+        },
+        {
+            "start": 546.96,
+            "end": 548.96,
+            "text": " with big off one time complexity"
+        },
+        {
+            "start": 548.96,
+            "end": 550.96,
+            "text": " but the problem here"
+        },
+        {
+            "start": 550.96,
+            "end": 551.96,
+            "text": " is that the other functions"
+        },
+        {
+            "start": 551.96,
+            "end": 552.96,
+            "text": " like"
+        },
+        {
+            "start": 552.96,
+            "end": 554.96,
+            "text": " our push function"
+        },
+        {
+            "start": 554.96,
+            "end": 556.96,
+            "text": " which will have value inside"
+        },
+        {
+            "start": 556.96,
+            "end": 558.96,
+            "text": " how we will implement this"
+        },
+        {
+            "start": 558.96,
+            "end": 561.96,
+            "text": " our void pop function"
+        },
+        {
+            "start": 561.96,
+            "end": 563.96,
+            "text": " how we will implement this"
+        },
+        {
+            "start": 563.96,
+            "end": 566.96,
+            "text": " and how we will implement our top function"
+        },
+        {
+            "start": 566.96,
+            "end": 568.96,
+            "text": " this is a problem"
+        },
+        {
+            "start": 568.96,
+            "end": 569.96,
+            "text": " basically the problem"
+        },
+        {
+            "start": 569.96,
+            "end": 572.96,
+            "text": " with creating a single global minimum value"
+        },
+        {
+            "start": 572.96,
+            "end": 573.96,
+            "text": " variable is"
+        },
+        {
+            "start": 573.96,
+            "end": 575.96,
+            "text": " that it can be used in our stack"
+        },
+        {
+            "start": 575.96,
+            "end": 577.96,
+            "text": " only minus 2 and 0 value"
+        },
+        {
+            "start": 577.96,
+            "end": 578.96,
+            "text": " so at this point"
+        },
+        {
+            "start": 578.96,
+            "end": 580.96,
+            "text": " our minimum value is minus 2"
+        },
+        {
+            "start": 580.96,
+            "end": 581.96,
+            "text": " then"
+        },
+        {
+            "start": 581.96,
+            "end": 583.96,
+            "text": " after that we pushed the stack"
+        },
+        {
+            "start": 583.96,
+            "end": 584.96,
+            "text": " into minus 3"
+        },
+        {
+            "start": 584.96,
+            "end": 585.96,
+            "text": " so minus 2"
+        },
+        {
+            "start": 585.96,
+            "end": 586.96,
+            "text": " changed our minimum value"
+        },
+        {
+            "start": 586.96,
+            "end": 587.96,
+            "text": " and minus 3 is gone"
+        },
+        {
+            "start": 587.96,
+            "end": 588.96,
+            "text": " so till now"
+        },
+        {
+            "start": 588.96,
+            "end": 589.96,
+            "text": " there is no problem"
+        },
+        {
+            "start": 589.96,
+            "end": 591.96,
+            "text": " when we return our minimum value"
+        },
+        {
+            "start": 591.96,
+            "end": 592.96,
+            "text": " it is going to be minus 3"
+        },
+        {
+            "start": 592.96,
+            "end": 594.96,
+            "text": " but as we have"
+        },
+        {
+            "start": 594.96,
+            "end": 595.96,
+            "text": " popped the stack"
+        },
+        {
+            "start": 595.96,
+            "end": 597.96,
+            "text": " we want"
+        },
+        {
+            "start": 597.96,
+            "end": 599.96,
+            "text": " that our minimum value"
+        },
+        {
+            "start": 599.96,
+            "end": 600.96,
+            "text": " is revert back"
+        },
+        {
+            "start": 600.96,
+            "end": 602.96,
+            "text": " to the previous minimum value"
+        },
+        {
+            "start": 602.96,
+            "end": 603.96,
+            "text": " basically if the minus 3"
+        },
+        {
+            "start": 603.96,
+            "end": 604.96,
+            "text": " does not exist"
+        },
+        {
+            "start": 604.96,
+            "end": 605.96,
+            "text": " then the old minimum value"
+        },
+        {
+            "start": 605.96,
+            "end": 606.96,
+            "text": " was minus 2"
+        },
+        {
+            "start": 606.96,
+            "end": 608.96,
+            "text": " so we want to go back to the answer"
+        },
+        {
+            "start": 608.96,
+            "end": 609.96,
+            "text": " but"
+        },
+        {
+            "start": 609.96,
+            "end": 611.96,
+            "text": " that is not possible"
+        },
+        {
+            "start": 611.96,
+            "end": 613.96,
+            "text": " with the plain logic of"
+        },
+        {
+            "start": 613.96,
+            "end": 615.96,
+            "text": " just using this one variable"
+        },
+        {
+            "start": 615.96,
+            "end": 616.96,
+            "text": " so in our approach"
+        },
+        {
+            "start": 616.96,
+            "end": 618.96,
+            "text": " we need some kind of a trick"
+        },
+        {
+            "start": 618.96,
+            "end": 620.96,
+            "text": " and some kind of a way"
+        },
+        {
+            "start": 620.96,
+            "end": 622.96,
+            "text": " to go from this new"
+        },
+        {
+            "start": 622.96,
+            "end": 623.96,
+            "text": " minimum value"
+        },
+        {
+            "start": 623.96,
+            "end": 625.96,
+            "text": " to the old minimum value"
+        },
+        {
+            "start": 625.96,
+            "end": 627.96,
+            "text": " if we"
+        },
+        {
+            "start": 627.96,
+            "end": 629.96,
+            "text": " get new minimum value"
+        },
+        {
+            "start": 629.96,
+            "end": 631.96,
+            "text": " from our old minimum value"
+        },
+        {
+            "start": 631.96,
+            "end": 633.96,
+            "text": " then we will not have any problem"
+        },
+        {
+            "start": 633.96,
+            "end": 635.96,
+            "text": " because as we will"
+        },
+        {
+            "start": 635.96,
+            "end": 637.96,
+            "text": " get minus 3 pop"
+        },
+        {
+            "start": 637.96,
+            "end": 639.96,
+            "text": " we will go back to the new minimum value"
+        },
+        {
+            "start": 639.96,
+            "end": 641.96,
+            "text": " so this new minimum value"
+        },
+        {
+            "start": 641.96,
+            "end": 643.96,
+            "text": " is going to be the way"
+        },
+        {
+            "start": 643.96,
+            "end": 645.96,
+            "text": " to get the old minimum value"
+        },
+        {
+            "start": 645.96,
+            "end": 647.96,
+            "text": " in the second approach"
+        },
+        {
+            "start": 647.96,
+            "end": 649.96,
+            "text": " we are going to use a specific formula"
+        },
+        {
+            "start": 649.96,
+            "end": 651.96,
+            "text": " and what is that formula?"
+        },
+        {
+            "start": 651.96,
+            "end": 653.96,
+            "text": " basically the formula is"
+        },
+        {
+            "start": 653.96,
+            "end": 654.96,
+            "text": " whenever we push"
+        },
+        {
+            "start": 654.96,
+            "end": 656.96,
+            "text": " the new value inside our stack"
+        },
+        {
+            "start": 656.96,
+            "end": 658.96,
+            "text": " and the new value"
+        },
+        {
+            "start": 658.96,
+            "end": 660.96,
+            "text": " our current minimum value"
+        },
+        {
+            "start": 660.96,
+            "end": 662.96,
+            "text": " the current minimum value"
+        },
+        {
+            "start": 662.96,
+            "end": 664.96,
+            "text": " is less"
+        },
+        {
+            "start": 664.96,
+            "end": 665.96,
+            "text": " so this means"
+        },
+        {
+            "start": 665.96,
+            "end": 667.96,
+            "text": " we have to change the new minimum value"
+        },
+        {
+            "start": 667.96,
+            "end": 669.96,
+            "text": " to the new minimum value"
+        },
+        {
+            "start": 669.96,
+            "end": 671.96,
+            "text": " so to change"
+        },
+        {
+            "start": 671.96,
+            "end": 673.96,
+            "text": " we will not have any problem"
+        },
+        {
+            "start": 673.96,
+            "end": 675.96,
+            "text": " with the new value"
+        },
+        {
+            "start": 675.96,
+            "end": 677.96,
+            "text": " when we were storing"
+        },
+        {
+            "start": 677.96,
+            "end": 679.96,
+            "text": " minus 3"
+        },
+        {
+            "start": 679.96,
+            "end": 681.96,
+            "text": " we had minus 2"
+        },
+        {
+            "start": 681.96,
+            "end": 683.96,
+            "text": " we had minus 3"
+        },
+        {
+            "start": 683.96,
+            "end": 685.96,
+            "text": " but we will not have any problem"
+        },
+        {
+            "start": 685.96,
+            "end": 687.96,
+            "text": " with the stack"
+        },
+        {
+            "start": 687.96,
+            "end": 689.96,
+            "text": " we will have a problem"
+        },
+        {
+            "start": 689.96,
+            "end": 691.96,
+            "text": " with the new value"
+        },
+        {
+            "start": 691.96,
+            "end": 693.96,
+            "text": " which will be the stack"
+        },
+        {
+            "start": 693.96,
+            "end": 695.96,
+            "text": " and the new minimum value"
+        },
+        {
+            "start": 695.96,
+            "end": 697.96,
+            "text": " is 2 into"
+        },
+        {
+            "start": 697.96,
+            "end": 699.96,
+            "text": " the new minimum value"
+        },
+        {
+            "start": 699.96,
+            "end": 701.96,
+            "text": " for example"
+        },
+        {
+            "start": 701.96,
+            "end": 703.96,
+            "text": " if we have minus 3"
+        },
+        {
+            "start": 703.96,
+            "end": 705.96,
+            "text": " we have to store"
+        },
+        {
+            "start": 705.96,
+            "end": 707.96,
+            "text": " the new minimum value"
+        },
+        {
+            "start": 707.96,
+            "end": 709.96,
+            "text": " which is"
+        },
+        {
+            "start": 709.96,
+            "end": 711.96,
+            "text": " minus 2"
+        },
+        {
+            "start": 711.96,
+            "end": 713.96,
+            "text": " this will be"
+        },
+        {
+            "start": 713.96,
+            "end": 715.96,
+            "text": " minus 6 plus 2"
+        },
+        {
+            "start": 715.96,
+            "end": 717.96,
+            "text": " we will store"
+        },
+        {
+            "start": 717.96,
+            "end": 719.96,
+            "text": " the new minimum value"
+        },
+        {
+            "start": 719.96,
+            "end": 721.96,
+            "text": " minus 4"
+        },
+        {
+            "start": 721.96,
+            "end": 723.96,
+            "text": " we have done this"
+        },
+        {
+            "start": 723.96,
+            "end": 725.96,
+            "text": " basically we will store"
+        },
+        {
+            "start": 725.96,
+            "end": 727.96,
+            "text": " the new minimum value"
+        },
+        {
+            "start": 727.96,
+            "end": 729.96,
+            "text": " and we will store"
+        },
+        {
+            "start": 729.96,
+            "end": 731.96,
+            "text": " a combination of the new value"
+        },
+        {
+            "start": 731.96,
+            "end": 733.96,
+            "text": " and the previous minimum value"
+        },
+        {
+            "start": 733.96,
+            "end": 735.96,
+            "text": " so that when we have to pop"
+        },
+        {
+            "start": 735.96,
+            "end": 737.96,
+            "text": " when we have to pop"
+        },
+        {
+            "start": 737.96,
+            "end": 739.96,
+            "text": " the new minimum value"
+        },
+        {
+            "start": 739.96,
+            "end": 741.96,
+            "text": " in the future"
+        },
+        {
+            "start": 741.96,
+            "end": 743.96,
+            "text": " and we will use"
+        },
+        {
+            "start": 743.96,
+            "end": 745.96,
+            "text": " a formula"
+        },
+        {
+            "start": 745.96,
+            "end": 747.96,
+            "text": " which is a formula"
+        },
+        {
+            "start": 747.96,
+            "end": 749.96,
+            "text": " basically when the situation"
+        },
+        {
+            "start": 749.96,
+            "end": 751.96,
+            "text": " will come"
+        },
+        {
+            "start": 751.96,
+            "end": 753.96,
+            "text": " we will push"
+        },
+        {
+            "start": 753.96,
+            "end": 755.96,
+            "text": " the value dash"
+        },
+        {
+            "start": 755.96,
+            "end": 757.96,
+            "text": " in the stack"
+        },
+        {
+            "start": 757.96,
+            "end": 759.96,
+            "text": " and then"
+        },
+        {
+            "start": 759.96,
+            "end": 761.96,
+            "text": " we will update"
+        },
+        {
+            "start": 761.96,
+            "end": 763.96,
+            "text": " the new value"
+        },
+        {
+            "start": 763.96,
+            "end": 765.96,
+            "text": " which is"
+        },
+        {
+            "start": 765.96,
+            "end": 767.96,
+            "text": " the same value"
+        },
+        {
+            "start": 767.96,
+            "end": 769.96,
+            "text": " which means"
+        },
+        {
+            "start": 769.96,
+            "end": 771.96,
+            "text": " we will change"
+        },
+        {
+            "start": 771.96,
+            "end": 773.96,
+            "text": " the current value"
+        },
+        {
+            "start": 773.96,
+            "end": 775.96,
+            "text": " which is"
+        },
+        {
+            "start": 775.96,
+            "end": 777.96,
+            "text": " basically minus 3"
+        },
+        {
+            "start": 777.96,
+            "end": 779.96,
+            "text": " we pushed the stack"
+        },
+        {
+            "start": 779.96,
+            "end": 781.96,
+            "text": " and now"
+        },
+        {
+            "start": 781.96,
+            "end": 783.96,
+            "text": " the minimum value"
+        },
+        {
+            "start": 783.96,
+            "end": 785.96,
+            "text": " will be"
+        },
+        {
+            "start": 785.96,
+            "end": 787.96,
+            "text": " minus 2"
+        },
+        {
+            "start": 787.96,
+            "end": 789.96,
+            "text": " and then"
+        },
+        {
+            "start": 789.96,
+            "end": 791.96,
+            "text": " we will pop"
+        },
+        {
+            "start": 791.96,
+            "end": 793.96,
+            "text": " when we have"
+        },
+        {
+            "start": 793.96,
+            "end": 795.96,
+            "text": " pop operation"
+        },
+        {
+            "start": 795.96,
+            "end": 797.96,
+            "text": " we have to pop"
+        },
+        {
+            "start": 797.96,
+            "end": 799.96,
+            "text": " but"
+        },
+        {
+            "start": 799.96,
+            "end": 801.96,
+            "text": " we have store"
+        },
+        {
+            "start": 801.96,
+            "end": 803.96,
+            "text": " so whenever we pop"
+        },
+        {
+            "start": 803.96,
+            "end": 805.96,
+            "text": " our value"
+        },
+        {
+            "start": 805.96,
+            "end": 807.96,
+            "text": " we need some kind of formula"
+        },
+        {
+            "start": 807.96,
+            "end": 809.96,
+            "text": " to convert"
+        },
+        {
+            "start": 809.96,
+            "end": 811.96,
+            "text": " this minimum value"
+        },
+        {
+            "start": 811.96,
+            "end": 813.96,
+            "text": " to the old minimum value"
+        },
+        {
+            "start": 813.96,
+            "end": 815.96,
+            "text": " we want to go"
+        },
+        {
+            "start": 815.96,
+            "end": 817.96,
+            "text": " to the minus 3"
+        },
+        {
+            "start": 817.96,
+            "end": 819.96,
+            "text": " and then we will reverse the formula"
+        },
+        {
+            "start": 819.96,
+            "end": 821.96,
+            "text": " in this formula"
+        },
+        {
+            "start": 821.96,
+            "end": 823.96,
+            "text": " what is the value"
+        },
+        {
+            "start": 823.96,
+            "end": 825.96,
+            "text": " basically"
+        },
+        {
+            "start": 825.96,
+            "end": 827.96,
+            "text": " we will make the new minimum value"
+        },
+        {
+            "start": 827.96,
+            "end": 829.96,
+            "text": " this value"
+        },
+        {
+            "start": 829.96,
+            "end": 831.96,
+            "text": " is the new minimum value"
+        },
+        {
+            "start": 831.96,
+            "end": 833.96,
+            "text": " because we have"
+        },
+        {
+            "start": 833.96,
+            "end": 835.96,
+            "text": " the minus 3"
+        },
+        {
+            "start": 835.96,
+            "end": 837.96,
+            "text": " we made the new minimum value"
+        },
+        {
+            "start": 837.96,
+            "end": 839.96,
+            "text": " and the second minimum value"
+        },
+        {
+            "start": 839.96,
+            "end": 841.96,
+            "text": " this was the old minimum value"
+        },
+        {
+            "start": 841.96,
+            "end": 843.96,
+            "text": " this was the old minimum value"
+        },
+        {
+            "start": 843.96,
+            "end": 845.96,
+            "text": " which we will change"
+        },
+        {
+            "start": 845.96,
+            "end": 847.96,
+            "text": " so this formula"
+        },
+        {
+            "start": 847.96,
+            "end": 849.96,
+            "text": " if we have to"
+        },
+        {
+            "start": 849.96,
+            "end": 851.96,
+            "text": " get this old minimum value"
+        },
+        {
+            "start": 851.96,
+            "end": 853.96,
+            "text": " we can say that we have"
+        },
+        {
+            "start": 853.96,
+            "end": 855.96,
+            "text": " a value dash"
+        },
+        {
+            "start": 855.96,
+            "end": 857.96,
+            "text": " which we have"
+        },
+        {
+            "start": 857.96,
+            "end": 859.96,
+            "text": " in the new minimum value"
+        },
+        {
+            "start": 859.96,
+            "end": 861.96,
+            "text": " we can"
+        },
+        {
+            "start": 861.96,
+            "end": 863.96,
+            "text": " reverse the formula"
+        },
+        {
+            "start": 863.96,
+            "end": 865.96,
+            "text": " and then we can say"
+        },
+        {
+            "start": 865.96,
+            "end": 867.96,
+            "text": " that our old"
+        },
+        {
+            "start": 867.96,
+            "end": 869.96,
+            "text": " minimum value"
+        },
+        {
+            "start": 869.96,
+            "end": 871.96,
+            "text": " will be equal to"
+        },
+        {
+            "start": 871.96,
+            "end": 873.96,
+            "text": " the new value"
+        },
+        {
+            "start": 873.96,
+            "end": 875.96,
+            "text": " the new value"
+        },
+        {
+            "start": 875.96,
+            "end": 877.96,
+            "text": " we will write"
+        },
+        {
+            "start": 877.96,
+            "end": 879.96,
+            "text": " the new minimum value"
+        },
+        {
+            "start": 879.96,
+            "end": 881.96,
+            "text": " minus"
+        },
+        {
+            "start": 881.96,
+            "end": 883.96,
+            "text": " the new minimum value"
+        },
+        {
+            "start": 883.96,
+            "end": 885.96,
+            "text": " is minus 3"
+        },
+        {
+            "start": 885.96,
+            "end": 887.96,
+            "text": " so 2 into minus 3"
+        },
+        {
+            "start": 887.96,
+            "end": 889.96,
+            "text": " minus"
+        },
+        {
+            "start": 889.96,
+            "end": 891.96,
+            "text": " our value dash"
+        },
+        {
+            "start": 891.96,
+            "end": 893.96,
+            "text": " which was pushed in the stack"
+        },
+        {
+            "start": 893.96,
+            "end": 895.96,
+            "text": " which is minus 4"
+        },
+        {
+            "start": 895.96,
+            "end": 897.96,
+            "text": " we will have the answer"
+        },
+        {
+            "start": 897.96,
+            "end": 899.96,
+            "text": " minus 6 plus 4"
+        },
+        {
+            "start": 899.96,
+            "end": 901.96,
+            "text": " which is equal to minus 2"
+        },
+        {
+            "start": 901.96,
+            "end": 903.96,
+            "text": " so what was the minus 2"
+        },
+        {
+            "start": 903.96,
+            "end": 905.96,
+            "text": " we should reverse the formula"
+        },
+        {
+            "start": 905.96,
+            "end": 907.96,
+            "text": " and then we should"
+        },
+        {
+            "start": 907.96,
+            "end": 909.96,
+            "text": " actually push the stack"
+        },
+        {
+            "start": 909.96,
+            "end": 911.96,
+            "text": " this is the magical formula"
+        },
+        {
+            "start": 911.96,
+            "end": 913.96,
+            "text": " which we will use"
+        },
+        {
+            "start": 913.96,
+            "end": 915.96,
+            "text": " to get this new minimum value"
+        },
+        {
+            "start": 915.96,
+            "end": 917.96,
+            "text": " and the old minimum value"
+        },
+        {
+            "start": 917.96,
+            "end": 919.96,
+            "text": " is binding to the second one"
+        },
+        {
+            "start": 919.96,
+            "end": 921.96,
+            "text": " so if we change this"
+        },
+        {
+            "start": 921.96,
+            "end": 923.96,
+            "text": " to the new minimum value"
+        },
+        {
+            "start": 923.96,
+            "end": 925.96,
+            "text": " we will use the new minimum value"
+        },
+        {
+            "start": 925.96,
+            "end": 927.96,
+            "text": " when we will pop"
+        },
+        {
+            "start": 927.96,
+            "end": 929.96,
+            "text": " the stack"
+        },
+        {
+            "start": 929.96,
+            "end": 931.96,
+            "text": " so this will be the last one"
+        },
+        {
+            "start": 931.96,
+            "end": 933.96,
+            "text": " so to get this value"
+        },
+        {
+            "start": 933.96,
+            "end": 935.96,
+            "text": " we have integrated both"
+        },
+        {
+            "start": 935.96,
+            "end": 937.96,
+            "text": " the values"
+        },
+        {
+            "start": 937.96,
+            "end": 939.96,
+            "text": " the trick"
+        },
+        {
+            "start": 939.96,
+            "end": 941.96,
+            "text": " and the magical formula"
+        },
+        {
+            "start": 941.96,
+            "end": 943.96,
+            "text": " we will retain"
+        },
+        {
+            "start": 943.96,
+            "end": 945.96,
+            "text": " in the same stack"
+        },
+        {
+            "start": 945.96,
+            "end": 947.96,
+            "text": " so what we are going to do"
+        },
+        {
+            "start": 947.96,
+            "end": 949.96,
+            "text": " is to get a new minimum value"
+        },
+        {
+            "start": 949.96,
+            "end": 951.96,
+            "text": " and return it"
+        },
+        {
+            "start": 951.96,
+            "end": 953.96,
+            "text": " when we talk"
+        },
+        {
+            "start": 953.96,
+            "end": 955.96,
+            "text": " whenever we push the new value"
+        },
+        {
+            "start": 955.96,
+            "end": 957.96,
+            "text": " if the value"
+        },
+        {
+            "start": 957.96,
+            "end": 959.96,
+            "text": " is greater than or equal to"
+        },
+        {
+            "start": 959.96,
+            "end": 961.96,
+            "text": " then we will not change"
+        },
+        {
+            "start": 961.96,
+            "end": 963.96,
+            "text": " let's push the stack"
+        },
+        {
+            "start": 963.96,
+            "end": 965.96,
+            "text": " in 5"
+        },
+        {
+            "start": 965.96,
+            "end": 967.96,
+            "text": " we can push the stack"
+        },
+        {
+            "start": 967.96,
+            "end": 969.96,
+            "text": " because it is a bigger value"
+        },
+        {
+            "start": 969.96,
+            "end": 971.96,
+            "text": " we will not affect the minimum value"
+        },
+        {
+            "start": 971.96,
+            "end": 973.96,
+            "text": " and we don't need to apply the formula"
+        },
+        {
+            "start": 973.96,
+            "end": 975.96,
+            "text": " we will only apply the formula"
+        },
+        {
+            "start": 975.96,
+            "end": 977.96,
+            "text": " which is the current minimum value"
+        },
+        {
+            "start": 977.96,
+            "end": 979.96,
+            "text": " we will only apply the formula"
+        },
+        {
+            "start": 979.96,
+            "end": 981.96,
+            "text": " we can check the time"
+        },
+        {
+            "start": 981.96,
+            "end": 983.96,
+            "text": " if the value is less than"
+        },
+        {
+            "start": 983.96,
+            "end": 985.96,
+            "text": " the current minimum value"
+        },
+        {
+            "start": 985.96,
+            "end": 987.96,
+            "text": " in that case"
+        },
+        {
+            "start": 987.96,
+            "end": 989.96,
+            "text": " we have to push the stack"
+        },
+        {
+            "start": 989.96,
+            "end": 991.96,
+            "text": " to get the value"
+        },
+        {
+            "start": 991.96,
+            "end": 993.96,
+            "text": " minus the current minimum value"
+        },
+        {
+            "start": 993.96,
+            "end": 995.96,
+            "text": " and then"
+        },
+        {
+            "start": 995.96,
+            "end": 997.96,
+            "text": " we will update the current minimum value"
+        },
+        {
+            "start": 997.96,
+            "end": 1001.96,
+            "text": " and if the value is less than or equal to the current minimum value"
+        },
+        {
+            "start": 1001.96,
+            "end": 1005.96,
+            "text": " then we will push the stack"
+        },
+        {
+            "start": 1005.96,
+            "end": 1007.96,
+            "text": " in that case"
+        },
+        {
+            "start": 1007.96,
+            "end": 1009.96,
+            "text": " we will push the stack"
+        },
+        {
+            "start": 1009.96,
+            "end": 1011.96,
+            "text": " in this case"
+        },
+        {
+            "start": 1011.96,
+            "end": 1013.96,
+            "text": " we can see the same thing"
+        },
+        {
+            "start": 1013.96,
+            "end": 1015.96,
+            "text": " if the stack is empty"
+        },
+        {
+            "start": 1015.96,
+            "end": 1017.96,
+            "text": " we will push the value"
+        },
+        {
+            "start": 1017.96,
+            "end": 1019.96,
+            "text": " if we push the stack"
+        },
+        {
+            "start": 1019.96,
+            "end": 1021.96,
+            "text": " if we push the stack"
+        },
+        {
+            "start": 1021.96,
+            "end": 1023.96,
+            "text": " we will push the stack"
+        },
+        {
+            "start": 1023.96,
+            "end": 1025.96,
+            "text": " and the value"
+        },
+        {
+            "start": 1025.96,
+            "end": 1027.96,
+            "text": " we will assign the value"
+        },
+        {
+            "start": 1027.96,
+            "end": 1029.96,
+            "text": " if the stack is empty"
+        },
+        {
+            "start": 1029.96,
+            "end": 1031.96,
+            "text": " in that case"
+        },
+        {
+            "start": 1031.96,
+            "end": 1033.96,
+            "text": " we can push the value"
+        },
+        {
+            "start": 1033.96,
+            "end": 1035.96,
+            "text": " and the other"
+        },
+        {
+            "start": 1035.96,
+            "end": 1037.96,
+            "text": " the minimum value"
+        },
+        {
+            "start": 1037.96,
+            "end": 1039.96,
+            "text": " is equal to the value"
+        },
+        {
+            "start": 1039.96,
+            "end": 1041.96,
+            "text": " this is our base case"
+        },
+        {
+            "start": 1041.96,
+            "end": 1043.96,
+            "text": " which we can create"
+        },
+        {
+            "start": 1043.96,
+            "end": 1045.96,
+            "text": " if we talk about the pop function"
+        },
+        {
+            "start": 1045.96,
+            "end": 1047.96,
+            "text": " then what we have to do"
+        },
+        {
+            "start": 1047.96,
+            "end": 1049.96,
+            "text": " in pop function"
+        },
+        {
+            "start": 1049.96,
+            "end": 1051.96,
+            "text": " if we push the stack"
+        },
+        {
+            "start": 1051.96,
+            "end": 1053.96,
+            "text": " we push the zero"
+        },
+        {
+            "start": 1053.96,
+            "end": 1055.96,
+            "text": " and then we push the stack"
+        },
+        {
+            "start": 1055.96,
+            "end": 1057.96,
+            "text": " and then we push the stack"
+        },
+        {
+            "start": 1057.96,
+            "end": 1059.96,
+            "text": " and then the five"
+        },
+        {
+            "start": 1059.96,
+            "end": 1061.96,
+            "text": " when we pop the stack"
+        },
+        {
+            "start": 1061.96,
+            "end": 1063.96,
+            "text": " then we don't need to assign the action"
+        },
+        {
+            "start": 1063.96,
+            "end": 1065.96,
+            "text": " because the five"
+        },
+        {
+            "start": 1065.96,
+            "end": 1067.96,
+            "text": " will not affect the minimum value"
+        },
+        {
+            "start": 1067.96,
+            "end": 1069.96,
+            "text": " which value will affect the minimum value"
+        },
+        {
+            "start": 1069.96,
+            "end": 1071.96,
+            "text": " minus four"
+        },
+        {
+            "start": 1071.96,
+            "end": 1073.96,
+            "text": " which we changed"
+        },
+        {
+            "start": 1073.96,
+            "end": 1075.96,
+            "text": " the minimum value"
+        },
+        {
+            "start": 1075.96,
+            "end": 1077.96,
+            "text": " which we changed"
+        },
+        {
+            "start": 1077.96,
+            "end": 1079.96,
+            "text": " we will reset the previous value"
+        },
+        {
+            "start": 1079.96,
+            "end": 1081.96,
+            "text": " so the values"
+        },
+        {
+            "start": 1081.96,
+            "end": 1083.96,
+            "text": " are changed"
+        },
+        {
+            "start": 1083.96,
+            "end": 1085.96,
+            "text": " to the minimum values"
+        },
+        {
+            "start": 1085.96,
+            "end": 1087.96,
+            "text": " like minus four"
+        },
+        {
+            "start": 1087.96,
+            "end": 1089.96,
+            "text": " these are the values"
+        },
+        {
+            "start": 1089.96,
+            "end": 1091.96,
+            "text": " which are always"
+        },
+        {
+            "start": 1091.96,
+            "end": 1093.96,
+            "text": " less than the current minimum value"
+        },
+        {
+            "start": 1093.96,
+            "end": 1095.96,
+            "text": " and the logic is"
+        },
+        {
+            "start": 1095.96,
+            "end": 1097.96,
+            "text": " when we pushed the value dash"
+        },
+        {
+            "start": 1097.96,
+            "end": 1099.96,
+            "text": " the value dash"
+        },
+        {
+            "start": 1099.96,
+            "end": 1101.96,
+            "text": " was 2 into the value"
+        },
+        {
+            "start": 1101.96,
+            "end": 1103.96,
+            "text": " now we are changing the minimum value"
+        },
+        {
+            "start": 1103.96,
+            "end": 1105.96,
+            "text": " the minimum value"
+        },
+        {
+            "start": 1105.96,
+            "end": 1107.96,
+            "text": " was bigger"
+        },
+        {
+            "start": 1107.96,
+            "end": 1109.96,
+            "text": " the new value was smaller than the minimum value"
+        },
+        {
+            "start": 1109.96,
+            "end": 1111.96,
+            "text": " so mathematically"
+        },
+        {
+            "start": 1111.96,
+            "end": 1113.96,
+            "text": " we can say that this is equal to"
+        },
+        {
+            "start": 1113.96,
+            "end": 1115.96,
+            "text": " value plus value minus minimum value"
+        },
+        {
+            "start": 1115.96,
+            "end": 1117.96,
+            "text": " so we have one value"
+        },
+        {
+            "start": 1117.96,
+            "end": 1119.96,
+            "text": " so when we will"
+        },
+        {
+            "start": 1119.96,
+            "end": 1121.96,
+            "text": " minus the previous value"
+        },
+        {
+            "start": 1121.96,
+            "end": 1123.96,
+            "text": " then we know the previous value is bigger"
+        },
+        {
+            "start": 1123.96,
+            "end": 1125.96,
+            "text": " so we have some net negative"
+        },
+        {
+            "start": 1125.96,
+            "end": 1127.96,
+            "text": " so when we will"
+        },
+        {
+            "start": 1127.96,
+            "end": 1129.96,
+            "text": " make the minimum value"
+        },
+        {
+            "start": 1129.96,
+            "end": 1131.96,
+            "text": " here, we will add some net negative value"
+        },
+        {
+            "start": 1131.96,
+            "end": 1133.96,
+            "text": " so we have the overall value"
+        },
+        {
+            "start": 1133.96,
+            "end": 1135.96,
+            "text": " which will be less than minimum value"
+        },
+        {
+            "start": 1135.96,
+            "end": 1137.96,
+            "text": " and we will push the value in our stack"
+        },
+        {
+            "start": 1137.96,
+            "end": 1139.96,
+            "text": " if we understand this as an example"
+        },
+        {
+            "start": 1139.96,
+            "end": 1141.96,
+            "text": " then basically we have"
+        },
+        {
+            "start": 1141.96,
+            "end": 1143.96,
+            "text": " minus three to push the value"
+        },
+        {
+            "start": 1143.96,
+            "end": 1145.96,
+            "text": " but what we have pushed in the stack"
+        },
+        {
+            "start": 1145.96,
+            "end": 1147.96,
+            "text": " minus four"
+        },
+        {
+            "start": 1147.96,
+            "end": 1149.96,
+            "text": " which was the result of this formula"
+        },
+        {
+            "start": 1149.96,
+            "end": 1151.96,
+            "text": " so whatever the stack has the value"
+        },
+        {
+            "start": 1151.96,
+            "end": 1153.96,
+            "text": " it has the same value"
+        },
+        {
+            "start": 1153.96,
+            "end": 1155.96,
+            "text": " this is the whole methodical"
+        },
+        {
+            "start": 1155.96,
+            "end": 1157.96,
+            "text": " so whenever the value is pop"
+        },
+        {
+            "start": 1157.96,
+            "end": 1159.96,
+            "text": " it has the same value"
+        },
+        {
+            "start": 1159.96,
+            "end": 1161.96,
+            "text": " so we have to apply the same formula"
+        },
+        {
+            "start": 1161.96,
+            "end": 1163.96,
+            "text": " to change our minimum value"
+        },
+        {
+            "start": 1163.96,
+            "end": 1165.96,
+            "text": " basically if our stack"
+        },
+        {
+            "start": 1165.96,
+            "end": 1167.96,
+            "text": " has the same value as the top"
+        },
+        {
+            "start": 1167.96,
+            "end": 1169.96,
+            "text": " which is less than the minimum value"
+        },
+        {
+            "start": 1169.96,
+            "end": 1171.96,
+            "text": " in that case, we will change our minimum value"
+        },
+        {
+            "start": 1171.96,
+            "end": 1173.96,
+            "text": " we will change our minimum value"
+        },
+        {
+            "start": 1173.96,
+            "end": 1175.96,
+            "text": " and it will be changed to"
+        },
+        {
+            "start": 1175.96,
+            "end": 1177.96,
+            "text": " our current minimum value"
+        },
+        {
+            "start": 1177.96,
+            "end": 1179.96,
+            "text": " minus the top of the stack"
+        },
+        {
+            "start": 1179.96,
+            "end": 1181.96,
+            "text": " which is the top of the stack"
+        },
+        {
+            "start": 1181.96,
+            "end": 1183.96,
+            "text": " so if we can do this"
+        },
+        {
+            "start": 1183.96,
+            "end": 1185.96,
+            "text": " and then the stack"
+        },
+        {
+            "start": 1185.96,
+            "end": 1187.96,
+            "text": " has the same value"
+        },
+        {
+            "start": 1187.96,
+            "end": 1189.96,
+            "text": " so this is the get minimum function"
+        },
+        {
+            "start": 1189.96,
+            "end": 1191.96,
+            "text": " this is our push function"
+        },
+        {
+            "start": 1191.96,
+            "end": 1193.96,
+            "text": " this is our pop function"
+        },
+        {
+            "start": 1193.96,
+            "end": 1195.96,
+            "text": " and if we talk about top function"
+        },
+        {
+            "start": 1195.96,
+            "end": 1197.96,
+            "text": " then whenever we have to take the top of the stack"
+        },
+        {
+            "start": 1197.96,
+            "end": 1199.96,
+            "text": " then we have two cases"
+        },
+        {
+            "start": 1199.96,
+            "end": 1201.96,
+            "text": " one is that the stack's top is the same value"
+        },
+        {
+            "start": 1201.96,
+            "end": 1203.96,
+            "text": " which is not defined as the minimum value"
+        },
+        {
+            "start": 1203.96,
+            "end": 1205.96,
+            "text": " in that case, we can see this here"
+        },
+        {
+            "start": 1205.96,
+            "end": 1207.96,
+            "text": " the second case is"
+        },
+        {
+            "start": 1207.96,
+            "end": 1209.96,
+            "text": " when our stack's top is applied"
+        },
+        {
+            "start": 1209.96,
+            "end": 1211.96,
+            "text": " from the formula and changed"
+        },
+        {
+            "start": 1211.96,
+            "end": 1213.96,
+            "text": " the minimum value"
+        },
+        {
+            "start": 1213.96,
+            "end": 1215.96,
+            "text": " which means that our stack's top is minus three"
+        },
+        {
+            "start": 1215.96,
+            "end": 1217.96,
+            "text": " but because we applied the formula"
+        },
+        {
+            "start": 1217.96,
+            "end": 1219.96,
+            "text": " then the stack's top is minus four"
+        },
+        {
+            "start": 1219.96,
+            "end": 1221.96,
+            "text": " in which we have to do the return"
+        },
+        {
+            "start": 1221.96,
+            "end": 1223.96,
+            "text": " we have to do minus three"
+        },
+        {
+            "start": 1223.96,
+            "end": 1225.96,
+            "text": " so in that case, we do not return the top value"
+        },
+        {
+            "start": 1225.96,
+            "end": 1227.96,
+            "text": " whenever the top value of the stack"
+        },
+        {
+            "start": 1227.96,
+            "end": 1229.96,
+            "text": " is less than minimum value"
+        },
+        {
+            "start": 1229.96,
+            "end": 1231.96,
+            "text": " that means we have changed the top value"
+        },
+        {
+            "start": 1231.96,
+            "end": 1233.96,
+            "text": " in that case, we are going to return the minimum value"
+        },
+        {
+            "start": 1233.96,
+            "end": 1235.96,
+            "text": " and not the stack top value"
+        },
+        {
+            "start": 1235.96,
+            "end": 1237.96,
+            "text": " here we have two cases"
+        },
+        {
+            "start": 1237.96,
+            "end": 1239.96,
+            "text": " basically the first case"
+        },
+        {
+            "start": 1239.96,
+            "end": 1241.96,
+            "text": " when our stack's top value"
+        },
+        {
+            "start": 1241.96,
+            "end": 1243.96,
+            "text": " is less than minimum value"
+        },
+        {
+            "start": 1243.96,
+            "end": 1245.96,
+            "text": " in that case, we will return the minimum value"
+        },
+        {
+            "start": 1245.96,
+            "end": 1247.96,
+            "text": " because minimum value"
+        },
+        {
+            "start": 1247.96,
+            "end": 1249.46,
+            "text": " holds the right answer"
+        },
+        {
+            "start": 1249.46,
+            "end": 1251.46,
+            "text": " and the case of the else"
+        },
+        {
+            "start": 1251.46,
+            "end": 1253.46,
+            "text": " we will return the case"
+        },
+        {
+            "start": 1253.46,
+            "end": 1255.46,
+            "text": " the top value of the stack's top is the same value"
+        },
+        {
+            "start": 1255.46,
+            "end": 1259.46,
+            "text": " so this is how we are going to implement all of the four functions"
+        },
+        {
+            "start": 1259.46,
+            "end": 1261.46,
+            "text": " now let us convert the pseudo code into actual code"
+        },
+        {
+            "start": 1261.46,
+            "end": 1263.46,
+            "text": " and then we will look at the space complexity"
+        },
+        {
+            "start": 1263.46,
+            "end": 1265.46,
+            "text": " so we will come here"
+        },
+        {
+            "start": 1265.46,
+            "end": 1267.46,
+            "text": " we have to create the stack"
+        },
+        {
+            "start": 1267.46,
+            "end": 1269.46,
+            "text": " first, we have to create a stack"
+        },
+        {
+            "start": 1269.46,
+            "end": 1271.46,
+            "text": " of integer type"
+        },
+        {
+            "start": 1271.46,
+            "end": 1273.46,
+            "text": " in fact, the type of this"
+        },
+        {
+            "start": 1273.46,
+            "end": 1275.46,
+            "text": " we can take"
+        },
+        {
+            "start": 1275.46,
+            "end": 1277.46,
+            "text": " as long long int"
+        },
+        {
+            "start": 1277.46,
+            "end": 1279.46,
+            "text": " we have to create a stack"
+        },
+        {
+            "start": 1279.46,
+            "end": 1281.46,
+            "text": " to get the value of the stack"
+        },
+        {
+            "start": 1281.46,
+            "end": 1283.46,
+            "text": " and then we will multiply it"
+        },
+        {
+            "start": 1283.46,
+            "end": 1285.46,
+            "text": " in any case, if we get"
+        },
+        {
+            "start": 1285.46,
+            "end": 1287.46,
+            "text": " int max"
+        },
+        {
+            "start": 1287.46,
+            "end": 1289.46,
+            "text": " then our integer value"
+        },
+        {
+            "start": 1289.46,
+            "end": 1291.46,
+            "text": " will multiply"
+        },
+        {
+            "start": 1291.46,
+            "end": 1293.46,
+            "text": " and the integer will go out"
+        },
+        {
+            "start": 1293.46,
+            "end": 1295.46,
+            "text": " so this is basically a precaution"
+        },
+        {
+            "start": 1295.46,
+            "end": 1297.46,
+            "text": " for some corner cases"
+        },
+        {
+            "start": 1297.46,
+            "end": 1299.46,
+            "text": " where the stack type"
+        },
+        {
+            "start": 1299.46,
+            "end": 1301.46,
+            "text": " or the integer values"
+        },
+        {
+            "start": 1301.46,
+            "end": 1303.46,
+            "text": " will flow over the stack"
+        },
+        {
+            "start": 1303.46,
+            "end": 1305.46,
+            "text": " so we will go to take"
+        },
+        {
+            "start": 1305.46,
+            "end": 1307.46,
+            "text": " long long int"
+        },
+        {
+            "start": 1307.46,
+            "end": 1309.46,
+            "text": " and return the main value"
+        },
+        {
+            "start": 1309.46,
+            "end": 1313.46,
+            "text": " in the get min, we can simply return the main value"
+        },
+        {
+            "start": 1313.46,
+            "end": 1315.46,
+            "text": " so constant time operation"
+        },
+        {
+            "start": 1315.46,
+            "end": 1317.46,
+            "text": " when we are pushing the values"
+        },
+        {
+            "start": 1317.46,
+            "end": 1321.46,
+            "text": " the first case is that our stack is empty"
+        },
+        {
+            "start": 1321.46,
+            "end": 1323.46,
+            "text": " if the stack is empty"
+        },
+        {
+            "start": 1323.46,
+            "end": 1325.46,
+            "text": " then we know that we have to push the value"
+        },
+        {
+            "start": 1325.46,
+            "end": 1327.46,
+            "text": " and the minimum value"
+        },
+        {
+            "start": 1327.46,
+            "end": 1329.46,
+            "text": " will also be equal to the value"
+        },
+        {
+            "start": 1329.46,
+            "end": 1331.46,
+            "text": " the other case"
+        },
+        {
+            "start": 1331.46,
+            "end": 1333.46,
+            "text": " the stack is in element"
+        },
+        {
+            "start": 1333.46,
+            "end": 1335.46,
+            "text": " exists in element"
+        },
+        {
+            "start": 1335.46,
+            "end": 1337.46,
+            "text": " the first case is that"
+        },
+        {
+            "start": 1337.46,
+            "end": 1339.46,
+            "text": " if this becomes"
+        },
+        {
+            "start": 1339.46,
+            "end": 1341.46,
+            "text": " less than the minimum value"
+        },
+        {
+            "start": 1341.46,
+            "end": 1343.46,
+            "text": " then we will have to change the minimum"
+        },
+        {
+            "start": 1343.46,
+            "end": 1345.46,
+            "text": " the minimum is to change"
+        },
+        {
+            "start": 1345.46,
+            "end": 1347.46,
+            "text": " we will push the stack"
+        },
+        {
+            "start": 1347.46,
+            "end": 1349.46,
+            "text": " to into value"
+        },
+        {
+            "start": 1349.46,
+            "end": 1351.46,
+            "text": " minus the minimum value"
+        },
+        {
+            "start": 1351.46,
+            "end": 1353.46,
+            "text": " and the minimum value"
+        },
+        {
+            "start": 1353.46,
+            "end": 1355.46,
+            "text": " will update the"
+        },
+        {
+            "start": 1355.46,
+            "end": 1357.46,
+            "text": " new value"
+        },
+        {
+            "start": 1357.46,
+            "end": 1359.46,
+            "text": " because this value can overflow"
+        },
+        {
+            "start": 1359.46,
+            "end": 1361.46,
+            "text": " and we can type"
+        },
+        {
+            "start": 1361.46,
+            "end": 1363.46,
+            "text": " to long long int"
+        },
+        {
+            "start": 1363.46,
+            "end": 1365.46,
+            "text": " in fact, from long long"
+        },
+        {
+            "start": 1365.46,
+            "end": 1367.46,
+            "text": " and in the else case"
+        },
+        {
+            "start": 1367.46,
+            "end": 1369.46,
+            "text": " we will push the stack"
+        },
+        {
+            "start": 1369.46,
+            "end": 1371.46,
+            "text": " the normal value"
+        },
+        {
+            "start": 1371.46,
+            "end": 1373.46,
+            "text": " and we do not need minimum value"
+        },
+        {
+            "start": 1373.46,
+            "end": 1375.46,
+            "text": " so this is how we are going to implement the push function"
+        },
+        {
+            "start": 1375.46,
+            "end": 1377.46,
+            "text": " which we have done in constant time complexity"
+        },
+        {
+            "start": 1377.46,
+            "end": 1379.46,
+            "text": " then we will go to pop function"
+        },
+        {
+            "start": 1379.46,
+            "end": 1381.46,
+            "text": " we can check the pop"
+        },
+        {
+            "start": 1381.46,
+            "end": 1383.46,
+            "text": " the stack's top"
+        },
+        {
+            "start": 1383.46,
+            "end": 1385.46,
+            "text": " value is"
+        },
+        {
+            "start": 1385.46,
+            "end": 1387.46,
+            "text": " if that is less than the minimum value"
+        },
+        {
+            "start": 1387.46,
+            "end": 1389.46,
+            "text": " in this case"
+        },
+        {
+            "start": 1389.46,
+            "end": 1391.46,
+            "text": " we want to change"
+        },
+        {
+            "start": 1391.46,
+            "end": 1393.46,
+            "text": " the minimum value"
+        },
+        {
+            "start": 1393.46,
+            "end": 1395.46,
+            "text": " to to to to to minimum value"
+        },
+        {
+            "start": 1395.46,
+            "end": 1397.46,
+            "text": " minus the top of stack"
+        },
+        {
+            "start": 1397.46,
+            "end": 1399.46,
+            "text": " the value is the top of the stack"
+        },
+        {
+            "start": 1399.46,
+            "end": 1401.46,
+            "text": " and then we will pop"
+        },
+        {
+            "start": 1401.46,
+            "end": 1405.46,
+            "text": " all of these operations are also done in constant time complexity"
+        },
+        {
+            "start": 1405.46,
+            "end": 1407.46,
+            "text": " we can check the top function"
+        },
+        {
+            "start": 1407.46,
+            "end": 1409.46,
+            "text": " in the top of the stack"
+        },
+        {
+            "start": 1409.46,
+            "end": 1411.46,
+            "text": " if that is less than the minimum value"
+        },
+        {
+            "start": 1411.46,
+            "end": 1413.46,
+            "text": " in this case"
+        },
+        {
+            "start": 1413.46,
+            "end": 1415.46,
+            "text": " we have to return the minimum value"
+        },
+        {
+            "start": 1415.46,
+            "end": 1417.46,
+            "text": " and in the else case"
+        },
+        {
+            "start": 1417.46,
+            "end": 1419.46,
+            "text": " we will return the stack's top"
+        },
+        {
+            "start": 1419.46,
+            "end": 1421.46,
+            "text": " which is the same value"
+        },
+        {
+            "start": 1421.46,
+            "end": 1423.46,
+            "text": " this is also implemented in constant time complexity"
+        },
+        {
+            "start": 1423.46,
+            "end": 1425.46,
+            "text": " so once we run"
+        },
+        {
+            "start": 1425.46,
+            "end": 1429.46,
+            "text": " and let us submit it"
+        },
+        {
+            "start": 1431.46,
+            "end": 1433.46,
+            "text": " in this way"
+        },
+        {
+            "start": 1433.46,
+            "end": 1435.46,
+            "text": " we have successfully completed the problem"
+        },
+        {
+            "start": 1435.46,
+            "end": 1437.46,
+            "text": " and this time"
+        },
+        {
+            "start": 1437.46,
+            "end": 1439.46,
+            "text": " we have used a stack data structure"
+        },
+        {
+            "start": 1439.46,
+            "end": 1441.46,
+            "text": " which we are doing in the element"
+        },
+        {
+            "start": 1441.46,
+            "end": 1443.46,
+            "text": " we are doing to push the elements"
+        },
+        {
+            "start": 1443.46,
+            "end": 1445.46,
+            "text": " we are doing to push the operations"
+        },
+        {
+            "start": 1445.46,
+            "end": 1447.46,
+            "text": " so we can say that"
+        },
+        {
+            "start": 1447.46,
+            "end": 1449.46,
+            "text": " our space complexity"
+        },
+        {
+            "start": 1449.46,
+            "end": 1451.46,
+            "text": " is used in a stack data structure"
+        },
+        {
+            "start": 1451.46,
+            "end": 1453.46,
+            "text": " and we have used a additional"
+        },
+        {
+            "start": 1453.46,
+            "end": 1455.46,
+            "text": " variable global variable"
+        },
+        {
+            "start": 1455.46,
+            "end": 1457.46,
+            "text": " this time is going to be big"
+        },
+        {
+            "start": 1457.46,
+            "end": 1459.46,
+            "text": " we have two approaches"
+        },
+        {
+            "start": 1459.46,
+            "end": 1461.46,
+            "text": " and the two optimal approaches"
+        },
+        {
+            "start": 1461.46,
+            "end": 1463.46,
+            "text": " to design this min stack"
+        },
+        {
+            "start": 1463.46,
+            "end": 1465.46,
+            "text": " if you have successfully completed"
+        },
+        {
+            "start": 1465.46,
+            "end": 1467.46,
+            "text": " today's lecture"
+        },
+        {
+            "start": 1467.46,
+            "end": 1469.46,
+            "text": " you can mark your 10th down in the comments"
+        },
+        {
+            "start": 1469.46,
+            "end": 1471.46,
+            "text": " you can also share your progress"
+        },
+        {
+            "start": 1471.46,
+            "end": 1473.46,
+            "text": " and then we will select a link to keep learning"
+        },
+        {
+            "start": 1473.46,
+            "end": 1475.46,
+            "text": " and keep exploring"
+        }
+    ]
+}

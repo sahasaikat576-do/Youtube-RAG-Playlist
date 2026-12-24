@@ -1,0 +1,2873 @@
+{
+    "video_id": "8MNB0Mba_Dc",
+    "title": "Quick Sort Algorithm - Lecture 51 of Complete DSA Placement Series",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSS series. So, today's chapter we are going to cover in a very important recursion based sorting algorithm called quicksort algorithm. So, by the end of this lecture, quicksort is related to our co-ebi doubt because we are going to cover quicksort algorithm in detail. Today's lecture will be covering the approach for quicksort, the time and space complexity, the code of quicksort and we will also dry run the entire algorithm on an area. So, this is going to be an in-depth lecture about the quicksort algorithm. Now, if we want to do some more chapter of DSS, then we will get a well-known in this channel. Also, there is a link for a company-wise DSS sheet in the description box. Now, let's start with the algorithm. This algorithm is called quicksort. In this algorithm, basically, we have an area given, vector of integer, given of which we have to sort the ascending order in the first simple city. We assume that we have this given area which is the ascending order in the first place. Now, the quicksort algorithm is based on a unique concept called pivot and partition. Basically, we perform two steps in our quicksort algorithm, which we find out first of which we find the pivot and then we partition our area on the basis of pivot. Now, this concept is very similar to the divide and conquer concept, which we discussed in the Moorth Sort. Basically, let's talk about pivot. Pivot is a special index, which is going to sort the entire area around us. There are different implementations of quicksort which exist. In some implementations, we choose our first element as pivot. In some implementations, we choose our last element as pivot. In some implementations, pivot is always the median of the area or we choose a random element as pivot. So, quicksort will go to multiple implementations and variations, but in time complexity and space complexity, there is no difference in the asset. So, we can pick any implementation. We will always pick our last element as pivot. So, in the first step of quicksort algorithm, that is to pick the pivot. Once we pick the pivot, then we partition our area of the entire area of the entire area. Basically, let's suppose in this area, we picked the pivot as the third. So, in the quicksort algorithm, we pick the pivot. We try to choose the same element as the other element or equal to the other element. So, the same element value is less than the pivot. We try to assign the pivot to the left. And the same element is greater than the pivot value. We try to keep it on the right side of the pivot. So, once we picked the third as our pivot. So, the three elements that we choose are the lesser values. The one on the left is greater values that will be the area of the right. So, if we talk about this area, we choose the two and one. So, the two and one will be the left. And the greater values are 5, 6 and 4. So, the four and the six and four will be the right. Here, the important thing is, that in the two and one, we have to keep in the left. It is not necessary to keep in the right. It is not necessary to keep in the left. So, the small values which we are keeping in the left hand, greater values which we are keeping in the right hand, they don't necessarily need to be in the sorted order there. But, we only ensure that the pivot centre should be in the left hand, greater values should be in the left hand. And next step, the final step we have to repeatedly call quicksort for the left and right hand. So, in the left hand of the pivot, we will also have the same values we will do this on our left hand, and the right hand will have the same values in the right hand, and we will do this on our right hand. And then, recursively, we will call the same quicksort for the left hand and right hand. And then, in the next step, we will find our pivot in the left hand, and place the elements correctly. And we will find the pivot in the right hand and place the elements correctly around the pivot. So, the third step in this entire process would be to call quicksort further left hand and call quicksort further right hand. So, recursively, if we talk about, let us place it on the right hand side. So, basically, our entire process will start with three being chosen as the pivot. Three, when we choose the pivot, then we have to partition our area around this three. So, we have chosen the pivot, and we will have two elements in the left hand, two and one in the right hand, we have five, six and four elements. So, these larger values will be in our right hand. So, this means, it is the purpose of partitioning. Partition means that basically, this pivot is the smaller values left, this is the smaller values left, this is the greater values right. And, within the area, we will place our pivot element in its right hand. So, basically, the partition step is, this partition will actually be an entire separate function which will pass within our area. And this function will return our area from this way, and then we will return it. And then we will place the pivot in the right position. That means, we will place this back in the right hand, and then we will place the pivot in the right index. So, this partition function is going to be a separate function, which is not a recursive function, but a partition's exact logic, which we will discuss in a little while. So, we have partitioned here. Now, from the second, we will call our left hand, which means, we will start with this area, which is within the two and one. So, we will call this a quick sort here. Here, we will choose the pivot as a pivot, and we will choose the pivot as a pivot. So, we will sort out the elements of the one, there is no element in the left hand, there is no greater element in the two. So, here we have one and two, sorting. There is only single element in the right hand, so we need to choose the pivot. We will talk about this right hand, so here also recursively, we have a small area, which is within the elements, we will repeat this for 5, 6 and 4. We will repeat this for a quick sort. So, we will choose the pivot, we will not come to the left, we will come to the right, so we will have 5 and 6. So, we will call the pivot from the right hand, so this time, we will have an area, 5 and 6. We will choose the pivot as a pivot, so we will have 6 pivot. There is no element in the right hand, we will have 5. So, here we have 5 and 6, sorted. Before 5 and 6, we already had 4, so we will have 4, 5 and 6. Here, 1 and 2 are here. When we go back tracking, we will go back to the reverse. So, here, 2 and 1 and 2 will be replaced. Here, 5, 6, 4, 4, 5, 6 will be replaced. Eventually, our area will be 1, 2, 3, 4, 5 and 6. So, the area we have is going to be sorted in sending order. So, first of all, let's talk about quick sort recursively. Basically, to write quick sort, we will have to make a recursive function. Let us call this function quick sort. In the quick sort function, we have an area, which is a parameter. With that, we have to track every recursion level what our area is. Basically, in the beginning, we call our quick sort for the entire area. But, in the next step, we call the quick sort for the left half and for the right half. So, every time, our area size is changing and we track the changing size. We pass our area start and ending index to the quick sort algorithm. So, here, we have a start, this will end. Basically, our area is starting and ending index. Now, in the quick sort algorithm, first of all, we have to pick the pivot and partition the area. These two are the functions we have to do for our partition function. This function will be discussed in logic. But, for now, let's assume that there is a partition function that already exists. So, if we pass the area start and end to the area, then we will choose our pivot from our area and we will shift the small elements to the left, like the larger elements, like the right, like the shift. And, this will return to the point where the pivot index is called. Pivot index is the correct index which should be the actual position of pivot. In the sorted area. Now, the next step is to reach the pivot on the right position. We have reached the right position. Now, we should call the left half and right half for the quick sort. Now, we should exist in the terms of the right half and right half in the index terms. Let us talk about that. Basically, we know that this is our index. This is pivot index. So, what can we say? Where is the left half ending? Left half pivot index minus one on the right half. The right half is where the start is at pivot index plus one. So, the left half of the starting position is start and pivot index is minus one. The right half of the pivot index is start at the end plus one. And, the end is the start and end position of the pivot index. On the left and right half. So, when the first step of the left half is called, we will call the quick sort only for the area start from the pivot index minus one. And, for the quick sort, we will call for the area pivot index plus one on the right and the end. This is basically our left half call and this is basically our right half call. And, recursively, this way, our quick sort call will be the end. Finally, when we implement the quick sort, we are eventually going to hit a base case. How can we track the base case? Basically, our area size determines our starting and ending index. We will start our quick sort with this area. We will know that our starting will be equal to zero. Our ending will be equal to five. Then, we will choose three as the pivot. So, if we choose three as the pivot, we will get the correct position. Three smaller values are left, and three larger values are left. And, these changes will be the original area in the area. Then, we will call for the left half and for the right half. So, the next call that we will call is only pass to two and one. Now, when two and one pass will pass, our starting index will be zero. The ending index will be one. From the second, we will pick the one as the pivot. And, we will reach the right of the one. That means, one will come here and the greater values will be in the right side. Now, we don't have any elements left in this half, so we don't need to call. And, if we talk about the right half, then we will call for a single element. Where, starting index and ending index will be the same, which is equal to one. Now, we are going to see that in the different levels of quicksort, our area is divided into two different sizes. And, eventually, the size of the area will be one. When our starting index will become equal to the ending index. Now, starting index and ending index are equal. That means, we have a single element, which is not needed for such quicksort. Because, a single element already is sorted. Starting index, if greater than ending index, then we need to perform quicksort. Because, we need to work in a invalid condition. Our starting value is less than my ending value. That means, when our area is greater than one element, then we need to perform quicksort. So, we will apply this condition in our entire recursion. That means, the entire process of the recursion is only if our starting value is less than my ending value. So, we will perform the whole quicksort recursively. So, eventually, if start becomes greater than equal to end, in that case, we will simply return in that case. So, we have an implicit base case, which we have created logically for ourselves. So, this is the recursive logic to perform quicksort. So, this is our pseudo code's first part. But, in the quicksort, we have discussed so much that we will apply the left and right calls. And, eventually, we will partition the area that we are going to be sorted. But, how does the partition model exactly perform? Let's think about it in detail. For the partition step, we will use two iterators. In this first iterator is our index. Index iterator is the work of our pivot, which is equal to the element of the pivot. They have to assign their correct position. That means, the pivot is in the middle of the area. But, in the left, this two and one, which is the lesser values, or equal to values that we should have. They have to assign their position to the index iterator. And, the index iterator is initialized with the value start-minus-1. So, if we start here, we are pointing at the point. So, our index iterator will start from here, or minus-1. Basically, imagine here, there is some empty position, which is minus-1. And, our index iterator is starting from here. And, we take another iterator, which is myj, which is basically our index, which is the value of the index, which is equal to the end-minus-1. What is the end? The end-minus-1 is our pivot. So, basically, we know that our pivot is always equal to array of ending index. So, we take our j-iterator from the start, and then, the second-last position, and minus-1. So, let's create this j-iterator. Now, we know that our pivot should be placed in our center, we should go to the left, and we should go to the right, and the greater elements should go to the right. So, who are the elements? To recognize that, we have to compare our single element to our pivot. That means, we should compare this pivot with 5, and 2, and 6, and 4, and 1. And, the elements that are small, that is, 2 and 1, for them, we will make this index place. So, j-iterator is the whole array of iterators, and we should compare all the elements with the pivot. The index is the work of the element, and we should make this place for lesser elements. So, we start our comparison with the first element. First, we compare the pivot with 5. 5 is greater than pivot, so we don't have to do anything, we simply have to do j-iterator plus plus. After that, we compare 2 to our pivot, 2 is less than pivot. Whenever we get an element like this, the array of j, which is equal to our pivot, is the value of the pivot. So, that means, we need to make this array of j-iterator for the element, and for this, our index will be placed in this. Now, the index, where we are pointing, that is an invalid position. So, we need to get the first index in the valid position, so we will do the first index in the first place. Index plus plus will be in the 0th position. And after that, we swap array of j with my array of index. So, basically, index is the first place, where our smaller value, lesser value, should come down. So, here, there is already a 5, which can exist, so what we will do is, we will take the smaller element of 5 and then we will move the smaller element to the left. Because we want to move the smaller element to the left. So, here, we work with swapping, where 2, which is the smaller element, we will take it to the left, and the greater element of 5, we will take it to the right. In fact, let's highlight that both of us have swaps. So, when we get the smaller element, we will use this index to push the left side and swap the left side. Then, we are going to increase j again. Now, we will compare 6 to 3, 6 to 3, no swapping will happen. We will update j again, we will compare 4 to 3, 4 to 4, no swapping will happen. Then, we will update j again, and this time, when we compare 1 to 3, we know 1 is smaller than 3. So, 1 should come to our pivot left, before 3 to 3, we should come to the left. So, which place will we make, which one will we make, and which one will we make for index. First of all, we have to make the index plus plus plus, which means, we will come to index position. And then, we will swap with the area of j, the area of index. This means, we will have 5 here, and we will have to come to our point. So, from here, we can write 5 to 1, or we can write 5 to 1 to our point. And finally, as the value of j is minus 1, we will stop our loop. So, basically, we have to run a loop, our outer loop, which will start from j equal to start. Where j will be less than equal to n minus 1, how can we say, less than n to the point. And, every time, we will increase our j by 1. So, this is the entire loop for the partition. Now, we have got lesser values here, we have got greater values like right, but we have missing one thing. Which is to correctly position this pivot element. Now, we have got the pivot element, which will be the correct position, and index. Basically, index is given in the smaller values, where we have given them. Now, we have got all the values of our pivot. So, next, we should get this pivot element here. So, basically, we should get a pivot element. So, the same thing we have done for the smaller values, we will repeat the same thing for our pivot. After the loop is finished, let us minimize this. ب tas ek gk اب اگر ام دیان سے دیکھیں تو ہمارے یہ جو 3 ہے یہ کریکлипوزیشن ہو گیا ہے اس سے چھوٹی values left کی طرف چلی گئیں اس سے بڑی values right کی طرف چلی گئیں اور recursively اب next time ہم اس کے لی بھی pivot and partition کریں گے ہم اس small array ke li b pivot and partition کریں گے اور وہی same kam repeat hoga جو ابھی ہم نے اس 3 کے لے کیا ہے پورے array ke ender تو ہمیں basically اپنے لیے ایک partition name کا function create کرنا ہے let us create that function ہمارے function کا name ہے partition اس کا return type ہم integer ھکیں گے کیوں کی partition function ہمارے pivot key correct position return کرتا ہے یہاں پر pseudo code ke ender it is returning the pivot index اس partition function ke ender ہم اپنا array بھی جیں گے ہم 7 میں اریکہ size بھیجنے والے ہیں start and end جنگی ہمیں ضرورت ہوگی ہم شروعات کریں گے اپنی index value ke saat جسے initialize karengi start minus 1 سے and ایک pivot value ke saat جس کے ساتھ ہم اپنے ساری کے ساری کم باریزنس کریں گے pivot homey already پتا ہے ہمارے array of end کو ہم اپنے pivot assign karengi اس کے بعد ساری کی ساری smaller values کو left کی طرف پش کریں گے پھر pivot کو اس کی correct position پر assign karengi اپ pivot جسے ہم اپنی correct position پر آگیا last میں ہم اپنے اس کا index return karengi اور pivot karengi کیا ہے pivot karengi index ہے this index value تو یہاں سے simply last میں ہم return کر سکنے اپنی index value which is my pivot index so this is the entire logic for my partition step so this is the second part of my pseudo code یہاں our first part ہے quixot ka یہ our second part ہے quixot ka اور انی both of our parts ho combine کر کے ہماری پوری quixot algorithm work کر دیئے so iqbar let us write the code for the quixot algorithm and then we will also analyze the time-gum lexity. تو سوال گے اندر ہماری پس already given ہے یہ vector let us create a function called void quixot quixot ke اندر ایک تو ہماری پس ہماری vector of integer area ayagah جسے ہم بائی reference parts karengi because we are going to make changes to this area جام جاتے میں in function ke اس کے ساتھ میں ہم integer start and ending value ko pass karengi the main function sejap quixot call hoga array pass hoga starting value zero pass hogi and ending value array dot size minus one i.e. n minus one ko hemme as the ending value pass karengi quixot algorithm ke andar japtaq my start is less than my end taptak hum assume karengi ki quip partition nam ka function hai jo already exist karengi jasme array pass karengi start end pass karengi karengi to yeh humme our pivot index return karengi karengi quixot karengi rikardzavly hoga call karengi for the left half left half just start saikaar pivot index minus manta kjata karengi to use my left half call karengi to use similar call karengi rite half karengi karengi karengi to use sate array pass karengi to use our pivot index plus one pass karengi and the ending value to use the call for my rite half now let us complete we will compare array of j with the pivot array of j if less than equal to my pivot value so we will use index for the right place to assign and we will swap array of j with the array of index value and as this is our loop complete then in the last we will assign pivot to the right position and we will also swap index plus plus and array of end which is the pivot value with array of index in the last we will return the right position and we will return index from this function so this is how our partition function works this is how our entire quicksort algorithm works after calling quicksort let us create a for each loop for the array and print our sorted elements let us see out end of line save and run in this way our entire array is sorted in the form if we consider the array we have dry run 5264 1 and 3 save it and clear and run in this way we will have all the elements in this array we have to sort the order in the descending order so we have to change the comparison statement if we simply create greater than the array then our entire array will be sorted in the descending order so for the ascending we have to add less than equal to the condition and for descending we have to add greater than equal to the condition because we want to add greater elements in the left whatever order we want we can modify our condition so this is how the entire quicksort algorithm works once we talk about time and space complexity the average or practical cases is basically time complexity it is the end login i.e. the time complexity is the best, average and worst case scenario and the average of all the time and space complexity like this the average and practical cases are equal in the end login but the catch is the worst case our time complexity is the best login and this is the big off n square اب this is also an important interview problem ki kond se wo cases hootin jambhama rha quick sort hume worst time complexity raidai, which is big of n square. BASICALLY, ye case tab hootin jamb repeatedly huma ra jo pivot element hai. wo repeatedly ya to our array ka smallest element hootin ya for our array ka largest element hootin. Example kele let us suppose huma re pas ek array hai. Jiske an dhar we have elements 1, 2, 3, 4, 5 and 6. Abh here, agar amne 6 ko as the pivot pick karlia. To hume pata hai ki ye saare kisare elements ke jo comparisons hoongi wo 6 ke saat hoongi. To agar amare array ka size n hai. To first level me, huma re pas on average n operations hoongi jo performu ne wale. Use ke baat hume pata hai pivot ki sahi position already ye ye ye ye. Mata pivot already apne sahi position pa re hai. To hume quick sort ko call karene for the left half and right half. Right half ke under kui element to hai ni. To left half ke le jambh ama karene kui sort ko call karene. To dobara se huma re pas same element sahi inge. 1,2,3,4 and 5. Isbar hama ra pivot hoga 5 ke ekul. To isbar dobara se saare kisare elements ka comparison 5 ke saat hoga for partition. Abh even do hama ra jo array hai. Ola re de karakli place hai. Par fir bhi yeha par. Hame on average n minus 1 operations karene pa re. An dobara se jo array ka left half hai iske le dobara se quick sort ko call kia jai ka. To next time hama re quick sort ko hama call karene. For 1,2,3,4 elements, jambh e for ko as the pivot pick karene. An dobara se yeh same cheeserepe toge aur yeh taptak repi tote rege. Jyapta kha maare pas finally. Last miss single operation ni yata. Single operation kiane ka matla be. Jyapta kha maare pas single element ni yata. To hai baar agar am notice karene. Hame aare kik sort ke anar korn hame aar pivot ban rai. Her baar hama ra largest element hamaaripas pivot ban rai. Nia pa total number of operations ko agar am analyz karene. To first step mai jabha maare erika saiz n hai. Hame aar i to total number of operations n hai. Nia pa total number of operations n hai. Next time mait total number of operations n minus one hai. These are average operations. Yen n minus one hai n plus one bhi osakta hai. Yapar n minus two plus n minus three. And is ther e ke se last me hamaaripas ik single operation o gah. In sarei numbers ka jabha maam samlingi. So these numbers are forming an erhythmatik progression. Jyapra bhaas ikali hama maan se lekar n taksarei kisarei nambus ka sam calculat karene. An that is equal to n in to n plus one divided by two. Which is equal to big of n square. So big of n square hamaar i worst case time complexity aati a quicksort ke anthar. And i worst case time complexity tab aati a jabha maare el goradham ko kui aisa test case diya jah tha hai. Jis me bailak aur mebi bhai design. Her baar hamaar aaju pivoto tha hai. It is either the smallest element or the largest element. To quicksort ki time complexity ki terms me hamai do important cheezen hai jo yadrakne hai. Ki quicksort ki average yap praktikl generali jo time complexity azum ki jati hai wo n log in uthi hai. Par worst cases mein kuch kuch cases mein n square biya asakti hai. Spays complexity ki agar baat karene to quicksort ki anthar. Kui ekstra as such auxiliary space ko use nahi kiya. To space complexity ki terms me bi consider the space complexity of quicksort to be big of one. Jis ke anthar hama pne recursion call stack ki space ko ignore karene. So this is the space complexity for quicksort. And yeh ek one of the major factors hai jis ki vajse hamaam quicksort ko use karene. Bheasakali merge sort ki anthar aal rhe di hamaar i pas ek better time complexity aati hai. But because merge sort ki anthar ek extra space occupaiy ho ti hai big of n ke equal. Dat is vai jabi hamaaripas kui asi situation aati hai jis mein hamaaripas bhooth large data hai. And our priority hai hamaar i space complexity ki. Waapar merge sort ki kumparizen mein hama quicksort ko zahada prifar karene. To i hope that we have successfully understood everything regarding the quicksort algorithm and we have completed our chapter of our chapter. If you have completed the lecture you can mark your tenets down in the comments. Iske lava you kuna also share your progress with me on twitter jis ka link up ko niche your description box canter mil jayega. Aaj ke leit naim miltenek selekture canter till in keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 7.08,
+            "text": " Hi everyone and welcome to the complete DSS series."
+        },
+        {
+            "start": 7.08,
+            "end": 11.4,
+            "text": " So, today's chapter we are going to cover in a very important recursion based sorting algorithm"
+        },
+        {
+            "start": 11.4,
+            "end": 12.72,
+            "text": " called quicksort algorithm."
+        },
+        {
+            "start": 12.72,
+            "end": 17.76,
+            "text": " So, by the end of this lecture, quicksort is related to our co-ebi doubt because we"
+        },
+        {
+            "start": 17.76,
+            "end": 19.72,
+            "text": " are going to cover quicksort algorithm in detail."
+        },
+        {
+            "start": 19.72,
+            "end": 24.04,
+            "text": " Today's lecture will be covering the approach for quicksort, the time and space complexity,"
+        },
+        {
+            "start": 24.04,
+            "end": 28.52,
+            "text": " the code of quicksort and we will also dry run the entire algorithm on an area."
+        },
+        {
+            "start": 28.52,
+            "end": 31.6,
+            "text": " So, this is going to be an in-depth lecture about the quicksort algorithm."
+        },
+        {
+            "start": 31.6,
+            "end": 37.04,
+            "text": " Now, if we want to do some more chapter of DSS, then we will get a well-known"
+        },
+        {
+            "start": 37.04,
+            "end": 38.04,
+            "text": " in this channel."
+        },
+        {
+            "start": 38.04,
+            "end": 40.04,
+            "text": " Also, there is a link for a company-wise DSS sheet in the description box."
+        },
+        {
+            "start": 40.04,
+            "end": 41.64,
+            "text": " Now, let's start with the algorithm."
+        },
+        {
+            "start": 41.64,
+            "end": 43.64,
+            "text": " This algorithm is called quicksort."
+        },
+        {
+            "start": 43.64,
+            "end": 47.480000000000004,
+            "text": " In this algorithm, basically, we have an area given, vector of integer, given"
+        },
+        {
+            "start": 47.480000000000004,
+            "end": 51.480000000000004,
+            "text": " of which we have to sort the ascending order in the first simple city."
+        },
+        {
+            "start": 51.480000000000004,
+            "end": 56.760000000000005,
+            "text": " We assume that we have this given area which is the ascending order in the first place."
+        },
+        {
+            "start": 56.839999999999996,
+            "end": 62.96,
+            "text": " Now, the quicksort algorithm is based on a unique concept called pivot and partition."
+        },
+        {
+            "start": 62.96,
+            "end": 67.96,
+            "text": " Basically, we perform two steps in our quicksort algorithm, which we find out first"
+        },
+        {
+            "start": 67.96,
+            "end": 72.24,
+            "text": " of which we find the pivot and then we partition our area on the basis of pivot."
+        },
+        {
+            "start": 72.24,
+            "end": 75.75999999999999,
+            "text": " Now, this concept is very similar to the divide and conquer concept, which we discussed in the"
+        },
+        {
+            "start": 75.75999999999999,
+            "end": 77.28,
+            "text": " Moorth Sort."
+        },
+        {
+            "start": 77.28,
+            "end": 79.68,
+            "text": " Basically, let's talk about pivot."
+        },
+        {
+            "start": 79.68,
+            "end": 86.4,
+            "text": " Pivot is a special index, which is going to sort the entire area around us."
+        },
+        {
+            "start": 86.48,
+            "end": 90.04,
+            "text": " There are different implementations of quicksort which exist."
+        },
+        {
+            "start": 90.04,
+            "end": 94.08000000000001,
+            "text": " In some implementations, we choose our first element as pivot."
+        },
+        {
+            "start": 94.08000000000001,
+            "end": 97.08000000000001,
+            "text": " In some implementations, we choose our last element as pivot."
+        },
+        {
+            "start": 97.08000000000001,
+            "end": 102.60000000000001,
+            "text": " In some implementations, pivot is always the median of the area or we choose a random element as pivot."
+        },
+        {
+            "start": 102.60000000000001,
+            "end": 107.16000000000001,
+            "text": " So, quicksort will go to multiple implementations and variations, but in time complexity"
+        },
+        {
+            "start": 107.16000000000001,
+            "end": 109.96000000000001,
+            "text": " and space complexity, there is no difference in the asset."
+        },
+        {
+            "start": 109.96000000000001,
+            "end": 112.4,
+            "text": " So, we can pick any implementation."
+        },
+        {
+            "start": 112.44000000000001,
+            "end": 119.12,
+            "text": " We will always pick our last element as pivot."
+        },
+        {
+            "start": 119.12,
+            "end": 125.12,
+            "text": " So, in the first step of quicksort algorithm, that is to pick the pivot."
+        },
+        {
+            "start": 125.12,
+            "end": 133.44,
+            "text": " Once we pick the pivot, then we partition our area of the entire area of the entire area."
+        },
+        {
+            "start": 133.44,
+            "end": 138.56,
+            "text": " Basically, let's suppose in this area, we picked the pivot as the third."
+        },
+        {
+            "start": 138.6,
+            "end": 142.6,
+            "text": " So, in the quicksort algorithm, we pick the pivot."
+        },
+        {
+            "start": 142.6,
+            "end": 147.12,
+            "text": " We try to choose the same element as the other element or equal to the other element."
+        },
+        {
+            "start": 147.12,
+            "end": 149.88,
+            "text": " So, the same element value is less than the pivot."
+        },
+        {
+            "start": 149.88,
+            "end": 153.0,
+            "text": " We try to assign the pivot to the left."
+        },
+        {
+            "start": 153.0,
+            "end": 156.64000000000001,
+            "text": " And the same element is greater than the pivot value."
+        },
+        {
+            "start": 156.64000000000001,
+            "end": 159.92000000000002,
+            "text": " We try to keep it on the right side of the pivot."
+        },
+        {
+            "start": 159.92000000000002,
+            "end": 163.88,
+            "text": " So, once we picked the third as our pivot."
+        },
+        {
+            "start": 163.88,
+            "end": 166.72,
+            "text": " So, the three elements that we choose are the lesser values."
+        },
+        {
+            "start": 166.88,
+            "end": 171.44,
+            "text": " The one on the left is greater values that will be the area of the right."
+        },
+        {
+            "start": 171.44,
+            "end": 175.8,
+            "text": " So, if we talk about this area, we choose the two and one."
+        },
+        {
+            "start": 175.8,
+            "end": 178.6,
+            "text": " So, the two and one will be the left."
+        },
+        {
+            "start": 178.6,
+            "end": 181.07999999999998,
+            "text": " And the greater values are 5, 6 and 4."
+        },
+        {
+            "start": 181.07999999999998,
+            "end": 184.44,
+            "text": " So, the four and the six and four will be the right."
+        },
+        {
+            "start": 184.44,
+            "end": 188.68,
+            "text": " Here, the important thing is, that in the two and one, we have to keep in the left."
+        },
+        {
+            "start": 188.68,
+            "end": 190.6,
+            "text": " It is not necessary to keep in the right."
+        },
+        {
+            "start": 190.6,
+            "end": 193.2,
+            "text": " It is not necessary to keep in the left."
+        },
+        {
+            "start": 193.2,
+            "end": 195.2,
+            "text": " So, the small values which we are keeping in the left hand,"
+        },
+        {
+            "start": 195.2,
+            "end": 197.2,
+            "text": " greater values which we are keeping in the right hand,"
+        },
+        {
+            "start": 197.2,
+            "end": 200.2,
+            "text": " they don't necessarily need to be in the sorted order there."
+        },
+        {
+            "start": 200.2,
+            "end": 205.2,
+            "text": " But, we only ensure that the pivot centre should be in the left hand,"
+        },
+        {
+            "start": 205.2,
+            "end": 207.2,
+            "text": " greater values should be in the left hand."
+        },
+        {
+            "start": 207.2,
+            "end": 211.2,
+            "text": " And next step, the final step we have to repeatedly call"
+        },
+        {
+            "start": 211.2,
+            "end": 214.2,
+            "text": " quicksort for the left and right hand."
+        },
+        {
+            "start": 214.2,
+            "end": 216.2,
+            "text": " So, in the left hand of the pivot, we will also have the same values"
+        },
+        {
+            "start": 216.2,
+            "end": 218.2,
+            "text": " we will do this on our left hand,"
+        },
+        {
+            "start": 218.2,
+            "end": 220.2,
+            "text": " and the right hand will have the same values in the right hand,"
+        },
+        {
+            "start": 220.2,
+            "end": 222.2,
+            "text": " and we will do this on our right hand."
+        },
+        {
+            "start": 222.2,
+            "end": 227.2,
+            "text": " And then, recursively, we will call the same quicksort for the left hand and right hand."
+        },
+        {
+            "start": 227.2,
+            "end": 231.2,
+            "text": " And then, in the next step, we will find our pivot in the left hand,"
+        },
+        {
+            "start": 231.2,
+            "end": 233.2,
+            "text": " and place the elements correctly."
+        },
+        {
+            "start": 233.2,
+            "end": 237.2,
+            "text": " And we will find the pivot in the right hand and place the elements correctly around the pivot."
+        },
+        {
+            "start": 237.2,
+            "end": 243.2,
+            "text": " So, the third step in this entire process would be to call quicksort"
+        },
+        {
+            "start": 243.2,
+            "end": 248.2,
+            "text": " further left hand and call quicksort further right hand."
+        },
+        {
+            "start": 248.2,
+            "end": 252.2,
+            "text": " So, recursively, if we talk about, let us place it on the right hand side."
+        },
+        {
+            "start": 252.2,
+            "end": 256.2,
+            "text": " So, basically, our entire process will start with three being chosen as the pivot."
+        },
+        {
+            "start": 256.2,
+            "end": 261.2,
+            "text": " Three, when we choose the pivot, then we have to partition our area around this three."
+        },
+        {
+            "start": 261.2,
+            "end": 265.2,
+            "text": " So, we have chosen the pivot, and we will have two elements in the left hand,"
+        },
+        {
+            "start": 265.2,
+            "end": 269.2,
+            "text": " two and one in the right hand, we have five, six and four elements."
+        },
+        {
+            "start": 269.2,
+            "end": 272.2,
+            "text": " So, these larger values will be in our right hand."
+        },
+        {
+            "start": 272.2,
+            "end": 274.2,
+            "text": " So, this means, it is the purpose of partitioning."
+        },
+        {
+            "start": 274.2,
+            "end": 277.2,
+            "text": " Partition means that basically, this pivot is the smaller values left,"
+        },
+        {
+            "start": 277.2,
+            "end": 280.2,
+            "text": " this is the smaller values left, this is the greater values right."
+        },
+        {
+            "start": 280.2,
+            "end": 285.2,
+            "text": " And, within the area, we will place our pivot element in its right hand."
+        },
+        {
+            "start": 285.2,
+            "end": 292.2,
+            "text": " So, basically, the partition step is, this partition will actually be an entire separate function"
+        },
+        {
+            "start": 292.2,
+            "end": 294.2,
+            "text": " which will pass within our area."
+        },
+        {
+            "start": 294.2,
+            "end": 298.2,
+            "text": " And this function will return our area from this way, and then we will return it."
+        },
+        {
+            "start": 298.2,
+            "end": 302.2,
+            "text": " And then we will place the pivot in the right position."
+        },
+        {
+            "start": 302.2,
+            "end": 306.2,
+            "text": " That means, we will place this back in the right hand, and then we will place the pivot in the right index."
+        },
+        {
+            "start": 306.2,
+            "end": 309.2,
+            "text": " So, this partition function is going to be a separate function,"
+        },
+        {
+            "start": 309.2,
+            "end": 311.2,
+            "text": " which is not a recursive function, but a partition's exact logic,"
+        },
+        {
+            "start": 311.2,
+            "end": 313.2,
+            "text": " which we will discuss in a little while."
+        },
+        {
+            "start": 313.2,
+            "end": 315.2,
+            "text": " So, we have partitioned here."
+        },
+        {
+            "start": 315.2,
+            "end": 318.2,
+            "text": " Now, from the second, we will call our left hand,"
+        },
+        {
+            "start": 318.2,
+            "end": 322.2,
+            "text": " which means, we will start with this area, which is within the two and one."
+        },
+        {
+            "start": 322.2,
+            "end": 324.2,
+            "text": " So, we will call this a quick sort here."
+        },
+        {
+            "start": 324.2,
+            "end": 328.2,
+            "text": " Here, we will choose the pivot as a pivot, and we will choose the pivot as a pivot."
+        },
+        {
+            "start": 328.2,
+            "end": 330.2,
+            "text": " So, we will sort out the elements of the one,"
+        },
+        {
+            "start": 330.2,
+            "end": 333.2,
+            "text": " there is no element in the left hand, there is no greater element in the two."
+        },
+        {
+            "start": 333.2,
+            "end": 336.2,
+            "text": " So, here we have one and two, sorting."
+        },
+        {
+            "start": 336.2,
+            "end": 340.2,
+            "text": " There is only single element in the right hand, so we need to choose the pivot."
+        },
+        {
+            "start": 340.2,
+            "end": 343.2,
+            "text": " We will talk about this right hand, so here also recursively,"
+        },
+        {
+            "start": 343.2,
+            "end": 346.2,
+            "text": " we have a small area, which is within the elements,"
+        },
+        {
+            "start": 346.2,
+            "end": 349.2,
+            "text": " we will repeat this for 5, 6 and 4."
+        },
+        {
+            "start": 349.2,
+            "end": 351.2,
+            "text": " We will repeat this for a quick sort."
+        },
+        {
+            "start": 351.2,
+            "end": 352.2,
+            "text": " So, we will choose the pivot,"
+        },
+        {
+            "start": 352.2,
+            "end": 354.2,
+            "text": " we will not come to the left,"
+        },
+        {
+            "start": 354.2,
+            "end": 358.2,
+            "text": " we will come to the right, so we will have 5 and 6."
+        },
+        {
+            "start": 358.2,
+            "end": 360.2,
+            "text": " So, we will call the pivot from the right hand,"
+        },
+        {
+            "start": 360.2,
+            "end": 363.2,
+            "text": " so this time, we will have an area, 5 and 6."
+        },
+        {
+            "start": 363.2,
+            "end": 366.2,
+            "text": " We will choose the pivot as a pivot, so we will have 6 pivot."
+        },
+        {
+            "start": 366.2,
+            "end": 369.2,
+            "text": " There is no element in the right hand, we will have 5."
+        },
+        {
+            "start": 369.2,
+            "end": 372.2,
+            "text": " So, here we have 5 and 6, sorted."
+        },
+        {
+            "start": 372.2,
+            "end": 375.2,
+            "text": " Before 5 and 6, we already had 4, so we will have 4, 5 and 6."
+        },
+        {
+            "start": 375.2,
+            "end": 377.2,
+            "text": " Here, 1 and 2 are here."
+        },
+        {
+            "start": 377.2,
+            "end": 380.2,
+            "text": " When we go back tracking, we will go back to the reverse."
+        },
+        {
+            "start": 380.2,
+            "end": 383.2,
+            "text": " So, here, 2 and 1 and 2 will be replaced."
+        },
+        {
+            "start": 383.2,
+            "end": 386.2,
+            "text": " Here, 5, 6, 4, 4, 5, 6 will be replaced."
+        },
+        {
+            "start": 386.2,
+            "end": 391.2,
+            "text": " Eventually, our area will be 1, 2, 3, 4, 5 and 6."
+        },
+        {
+            "start": 391.2,
+            "end": 395.2,
+            "text": " So, the area we have is going to be sorted in sending order."
+        },
+        {
+            "start": 395.2,
+            "end": 398.2,
+            "text": " So, first of all, let's talk about quick sort recursively."
+        },
+        {
+            "start": 398.2,
+            "end": 403.2,
+            "text": " Basically, to write quick sort, we will have to make a recursive function."
+        },
+        {
+            "start": 403.2,
+            "end": 406.2,
+            "text": " Let us call this function quick sort."
+        },
+        {
+            "start": 406.2,
+            "end": 409.2,
+            "text": " In the quick sort function, we have an area, which is a parameter."
+        },
+        {
+            "start": 409.2,
+            "end": 413.2,
+            "text": " With that, we have to track every recursion level"
+        },
+        {
+            "start": 413.2,
+            "end": 415.2,
+            "text": " what our area is."
+        },
+        {
+            "start": 415.2,
+            "end": 419.2,
+            "text": " Basically, in the beginning, we call our quick sort for the entire area."
+        },
+        {
+            "start": 419.2,
+            "end": 424.2,
+            "text": " But, in the next step, we call the quick sort for the left half and for the right half."
+        },
+        {
+            "start": 424.2,
+            "end": 428.2,
+            "text": " So, every time, our area size is changing and we track the changing size."
+        },
+        {
+            "start": 428.2,
+            "end": 433.2,
+            "text": " We pass our area start and ending index to the quick sort algorithm."
+        },
+        {
+            "start": 433.2,
+            "end": 437.2,
+            "text": " So, here, we have a start, this will end."
+        },
+        {
+            "start": 437.2,
+            "end": 440.2,
+            "text": " Basically, our area is starting and ending index."
+        },
+        {
+            "start": 440.2,
+            "end": 444.2,
+            "text": " Now, in the quick sort algorithm, first of all, we have to pick the pivot"
+        },
+        {
+            "start": 444.2,
+            "end": 446.2,
+            "text": " and partition the area."
+        },
+        {
+            "start": 446.2,
+            "end": 449.2,
+            "text": " These two are the functions we have to do for our partition function."
+        },
+        {
+            "start": 449.2,
+            "end": 451.2,
+            "text": " This function will be discussed in logic."
+        },
+        {
+            "start": 451.2,
+            "end": 454.2,
+            "text": " But, for now, let's assume that there is a partition function"
+        },
+        {
+            "start": 454.2,
+            "end": 456.2,
+            "text": " that already exists."
+        },
+        {
+            "start": 456.2,
+            "end": 460.2,
+            "text": " So, if we pass the area start and end to the area,"
+        },
+        {
+            "start": 460.2,
+            "end": 463.2,
+            "text": " then we will choose our pivot from our area"
+        },
+        {
+            "start": 463.2,
+            "end": 465.2,
+            "text": " and we will shift the small elements to the left,"
+        },
+        {
+            "start": 465.2,
+            "end": 468.2,
+            "text": " like the larger elements, like the right, like the shift."
+        },
+        {
+            "start": 468.2,
+            "end": 472.2,
+            "text": " And, this will return to the point where the pivot index is called."
+        },
+        {
+            "start": 472.2,
+            "end": 476.2,
+            "text": " Pivot index is the correct index which should be the actual position of pivot."
+        },
+        {
+            "start": 476.2,
+            "end": 477.2,
+            "text": " In the sorted area."
+        },
+        {
+            "start": 477.2,
+            "end": 480.2,
+            "text": " Now, the next step is to reach the pivot on the right position."
+        },
+        {
+            "start": 480.2,
+            "end": 482.2,
+            "text": " We have reached the right position."
+        },
+        {
+            "start": 482.2,
+            "end": 485.2,
+            "text": " Now, we should call the left half and right half for the quick sort."
+        },
+        {
+            "start": 485.2,
+            "end": 489.2,
+            "text": " Now, we should exist in the terms of the right half and right half in the index terms."
+        },
+        {
+            "start": 489.2,
+            "end": 491.2,
+            "text": " Let us talk about that."
+        },
+        {
+            "start": 491.2,
+            "end": 494.2,
+            "text": " Basically, we know that this is our index."
+        },
+        {
+            "start": 494.2,
+            "end": 496.2,
+            "text": " This is pivot index."
+        },
+        {
+            "start": 496.2,
+            "end": 497.2,
+            "text": " So, what can we say?"
+        },
+        {
+            "start": 497.2,
+            "end": 498.2,
+            "text": " Where is the left half ending?"
+        },
+        {
+            "start": 498.2,
+            "end": 500.2,
+            "text": " Left half pivot index minus one on the right half."
+        },
+        {
+            "start": 500.2,
+            "end": 504.2,
+            "text": " The right half is where the start is at pivot index plus one."
+        },
+        {
+            "start": 504.2,
+            "end": 509.2,
+            "text": " So, the left half of the starting position is start and pivot index is minus one."
+        },
+        {
+            "start": 509.2,
+            "end": 513.2,
+            "text": " The right half of the pivot index is start at the end plus one."
+        },
+        {
+            "start": 513.2,
+            "end": 517.2,
+            "text": " And, the end is the start and end position of the pivot index."
+        },
+        {
+            "start": 517.2,
+            "end": 519.2,
+            "text": " On the left and right half."
+        },
+        {
+            "start": 519.2,
+            "end": 521.2,
+            "text": " So, when the first step of the left half is called,"
+        },
+        {
+            "start": 521.2,
+            "end": 528.2,
+            "text": " we will call the quick sort only for the area start from the pivot index minus one."
+        },
+        {
+            "start": 529.2,
+            "end": 536.2,
+            "text": " And, for the quick sort, we will call for the area pivot index plus one on the right and the end."
+        },
+        {
+            "start": 536.2,
+            "end": 541.2,
+            "text": " This is basically our left half call and this is basically our right half call."
+        },
+        {
+            "start": 541.2,
+            "end": 544.2,
+            "text": " And, recursively, this way, our quick sort call will be the end."
+        },
+        {
+            "start": 544.2,
+            "end": 548.2,
+            "text": " Finally, when we implement the quick sort, we are eventually going to hit a base case."
+        },
+        {
+            "start": 548.2,
+            "end": 550.2,
+            "text": " How can we track the base case?"
+        },
+        {
+            "start": 550.2,
+            "end": 554.2,
+            "text": " Basically, our area size determines our starting and ending index."
+        },
+        {
+            "start": 554.2,
+            "end": 556.2,
+            "text": " We will start our quick sort with this area."
+        },
+        {
+            "start": 557.2,
+            "end": 561.2,
+            "text": " We will know that our starting will be equal to zero."
+        },
+        {
+            "start": 561.2,
+            "end": 563.2,
+            "text": " Our ending will be equal to five."
+        },
+        {
+            "start": 563.2,
+            "end": 565.2,
+            "text": " Then, we will choose three as the pivot."
+        },
+        {
+            "start": 565.2,
+            "end": 568.2,
+            "text": " So, if we choose three as the pivot, we will get the correct position."
+        },
+        {
+            "start": 568.2,
+            "end": 572.2,
+            "text": " Three smaller values are left, and three larger values are left."
+        },
+        {
+            "start": 572.2,
+            "end": 575.2,
+            "text": " And, these changes will be the original area in the area."
+        },
+        {
+            "start": 575.2,
+            "end": 580.2,
+            "text": " Then, we will call for the left half and for the right half."
+        },
+        {
+            "start": 580.2,
+            "end": 584.2,
+            "text": " So, the next call that we will call is only pass to two and one."
+        },
+        {
+            "start": 585.2,
+            "end": 589.2,
+            "text": " Now, when two and one pass will pass, our starting index will be zero."
+        },
+        {
+            "start": 589.2,
+            "end": 591.2,
+            "text": " The ending index will be one."
+        },
+        {
+            "start": 591.2,
+            "end": 593.2,
+            "text": " From the second, we will pick the one as the pivot."
+        },
+        {
+            "start": 593.2,
+            "end": 595.2,
+            "text": " And, we will reach the right of the one."
+        },
+        {
+            "start": 595.2,
+            "end": 599.2,
+            "text": " That means, one will come here and the greater values will be in the right side."
+        },
+        {
+            "start": 599.2,
+            "end": 603.2,
+            "text": " Now, we don't have any elements left in this half, so we don't need to call."
+        },
+        {
+            "start": 603.2,
+            "end": 607.2,
+            "text": " And, if we talk about the right half, then we will call for a single element."
+        },
+        {
+            "start": 607.2,
+            "end": 611.2,
+            "text": " Where, starting index and ending index will be the same, which is equal to one."
+        },
+        {
+            "start": 611.2,
+            "end": 614.2,
+            "text": " Now, we are going to see that in the different levels of quicksort,"
+        },
+        {
+            "start": 614.2,
+            "end": 617.2,
+            "text": " our area is divided into two different sizes."
+        },
+        {
+            "start": 617.2,
+            "end": 620.2,
+            "text": " And, eventually, the size of the area will be one."
+        },
+        {
+            "start": 620.2,
+            "end": 623.2,
+            "text": " When our starting index will become equal to the ending index."
+        },
+        {
+            "start": 623.2,
+            "end": 625.2,
+            "text": " Now, starting index and ending index are equal."
+        },
+        {
+            "start": 625.2,
+            "end": 629.2,
+            "text": " That means, we have a single element, which is not needed for such quicksort."
+        },
+        {
+            "start": 629.2,
+            "end": 632.2,
+            "text": " Because, a single element already is sorted."
+        },
+        {
+            "start": 632.2,
+            "end": 635.2,
+            "text": " Starting index, if greater than ending index, then we need to perform quicksort."
+        },
+        {
+            "start": 635.2,
+            "end": 638.2,
+            "text": " Because, we need to work in a invalid condition."
+        },
+        {
+            "start": 638.2,
+            "end": 641.2,
+            "text": " Our starting value is less than my ending value."
+        },
+        {
+            "start": 641.2,
+            "end": 645.2,
+            "text": " That means, when our area is greater than one element,"
+        },
+        {
+            "start": 645.2,
+            "end": 648.2,
+            "text": " then we need to perform quicksort."
+        },
+        {
+            "start": 648.2,
+            "end": 652.2,
+            "text": " So, we will apply this condition in our entire recursion."
+        },
+        {
+            "start": 652.2,
+            "end": 661.2,
+            "text": " That means, the entire process of the recursion is only if our starting value is less than my ending value."
+        },
+        {
+            "start": 661.2,
+            "end": 665.2,
+            "text": " So, we will perform the whole quicksort recursively."
+        },
+        {
+            "start": 665.2,
+            "end": 668.2,
+            "text": " So, eventually, if start becomes greater than equal to end,"
+        },
+        {
+            "start": 668.2,
+            "end": 671.2,
+            "text": " in that case, we will simply return in that case."
+        },
+        {
+            "start": 671.2,
+            "end": 674.2,
+            "text": " So, we have an implicit base case, which we have created logically for ourselves."
+        },
+        {
+            "start": 674.2,
+            "end": 677.2,
+            "text": " So, this is the recursive logic to perform quicksort."
+        },
+        {
+            "start": 677.2,
+            "end": 679.2,
+            "text": " So, this is our pseudo code's first part."
+        },
+        {
+            "start": 679.2,
+            "end": 683.2,
+            "text": " But, in the quicksort, we have discussed so much that we will apply the left and right calls."
+        },
+        {
+            "start": 683.2,
+            "end": 686.2,
+            "text": " And, eventually, we will partition the area that we are going to be sorted."
+        },
+        {
+            "start": 686.2,
+            "end": 689.2,
+            "text": " But, how does the partition model exactly perform?"
+        },
+        {
+            "start": 689.2,
+            "end": 690.2,
+            "text": " Let's think about it in detail."
+        },
+        {
+            "start": 690.2,
+            "end": 694.2,
+            "text": " For the partition step, we will use two iterators."
+        },
+        {
+            "start": 694.2,
+            "end": 697.2,
+            "text": " In this first iterator is our index."
+        },
+        {
+            "start": 697.2,
+            "end": 701.2,
+            "text": " Index iterator is the work of our pivot, which is equal to the element of the pivot."
+        },
+        {
+            "start": 701.2,
+            "end": 704.2,
+            "text": " They have to assign their correct position."
+        },
+        {
+            "start": 704.2,
+            "end": 708.2,
+            "text": " That means, the pivot is in the middle of the area."
+        },
+        {
+            "start": 708.2,
+            "end": 713.2,
+            "text": " But, in the left, this two and one, which is the lesser values, or equal to values that we should have."
+        },
+        {
+            "start": 713.2,
+            "end": 717.2,
+            "text": " They have to assign their position to the index iterator."
+        },
+        {
+            "start": 717.2,
+            "end": 722.2,
+            "text": " And, the index iterator is initialized with the value start-minus-1."
+        },
+        {
+            "start": 722.2,
+            "end": 725.2,
+            "text": " So, if we start here, we are pointing at the point."
+        },
+        {
+            "start": 725.2,
+            "end": 729.2,
+            "text": " So, our index iterator will start from here, or minus-1."
+        },
+        {
+            "start": 729.2,
+            "end": 734.2,
+            "text": " Basically, imagine here, there is some empty position, which is minus-1."
+        },
+        {
+            "start": 734.2,
+            "end": 737.2,
+            "text": " And, our index iterator is starting from here."
+        },
+        {
+            "start": 737.2,
+            "end": 742.2,
+            "text": " And, we take another iterator, which is myj, which is basically our index,"
+        },
+        {
+            "start": 742.2,
+            "end": 745.2,
+            "text": " which is the value of the index, which is equal to the end-minus-1."
+        },
+        {
+            "start": 745.2,
+            "end": 747.2,
+            "text": " What is the end? The end-minus-1 is our pivot."
+        },
+        {
+            "start": 748.2,
+            "end": 753.2,
+            "text": " So, basically, we know that our pivot is always equal to array of ending index."
+        },
+        {
+            "start": 753.2,
+            "end": 758.2,
+            "text": " So, we take our j-iterator from the start, and then, the second-last position, and minus-1."
+        },
+        {
+            "start": 758.2,
+            "end": 761.2,
+            "text": " So, let's create this j-iterator."
+        },
+        {
+            "start": 761.2,
+            "end": 764.2,
+            "text": " Now, we know that our pivot should be placed in our center,"
+        },
+        {
+            "start": 764.2,
+            "end": 767.2,
+            "text": " we should go to the left, and we should go to the right, and the greater elements should go to the right."
+        },
+        {
+            "start": 767.2,
+            "end": 772.2,
+            "text": " So, who are the elements? To recognize that, we have to compare our single element to our pivot."
+        },
+        {
+            "start": 773.2,
+            "end": 779.2,
+            "text": " That means, we should compare this pivot with 5, and 2, and 6, and 4, and 1."
+        },
+        {
+            "start": 779.2,
+            "end": 785.2,
+            "text": " And, the elements that are small, that is, 2 and 1, for them, we will make this index place."
+        },
+        {
+            "start": 785.2,
+            "end": 791.2,
+            "text": " So, j-iterator is the whole array of iterators, and we should compare all the elements with the pivot."
+        },
+        {
+            "start": 791.2,
+            "end": 794.2,
+            "text": " The index is the work of the element, and we should make this place for lesser elements."
+        },
+        {
+            "start": 794.2,
+            "end": 797.2,
+            "text": " So, we start our comparison with the first element."
+        },
+        {
+            "start": 797.2,
+            "end": 799.2,
+            "text": " First, we compare the pivot with 5."
+        },
+        {
+            "start": 800.2,
+            "end": 804.2,
+            "text": " 5 is greater than pivot, so we don't have to do anything, we simply have to do j-iterator plus plus."
+        },
+        {
+            "start": 804.2,
+            "end": 808.2,
+            "text": " After that, we compare 2 to our pivot, 2 is less than pivot."
+        },
+        {
+            "start": 808.2,
+            "end": 814.2,
+            "text": " Whenever we get an element like this, the array of j, which is equal to our pivot, is the value of the pivot."
+        },
+        {
+            "start": 814.2,
+            "end": 821.2,
+            "text": " So, that means, we need to make this array of j-iterator for the element, and for this, our index will be placed in this."
+        },
+        {
+            "start": 821.2,
+            "end": 825.2,
+            "text": " Now, the index, where we are pointing, that is an invalid position."
+        },
+        {
+            "start": 826.2,
+            "end": 831.2,
+            "text": " So, we need to get the first index in the valid position, so we will do the first index in the first place."
+        },
+        {
+            "start": 831.2,
+            "end": 834.2,
+            "text": " Index plus plus will be in the 0th position."
+        },
+        {
+            "start": 834.2,
+            "end": 843.2,
+            "text": " And after that, we swap array of j with my array of index."
+        },
+        {
+            "start": 843.2,
+            "end": 848.2,
+            "text": " So, basically, index is the first place, where our smaller value, lesser value, should come down."
+        },
+        {
+            "start": 849.2,
+            "end": 858.2,
+            "text": " So, here, there is already a 5, which can exist, so what we will do is, we will take the smaller element of 5 and then we will move the smaller element to the left."
+        },
+        {
+            "start": 858.2,
+            "end": 862.2,
+            "text": " Because we want to move the smaller element to the left."
+        },
+        {
+            "start": 862.2,
+            "end": 871.2,
+            "text": " So, here, we work with swapping, where 2, which is the smaller element, we will take it to the left, and the greater element of 5, we will take it to the right."
+        },
+        {
+            "start": 871.2,
+            "end": 875.2,
+            "text": " In fact, let's highlight that both of us have swaps."
+        },
+        {
+            "start": 875.2,
+            "end": 882.2,
+            "text": " So, when we get the smaller element, we will use this index to push the left side and swap the left side."
+        },
+        {
+            "start": 882.2,
+            "end": 885.2,
+            "text": " Then, we are going to increase j again."
+        },
+        {
+            "start": 885.2,
+            "end": 889.2,
+            "text": " Now, we will compare 6 to 3, 6 to 3, no swapping will happen."
+        },
+        {
+            "start": 889.2,
+            "end": 894.2,
+            "text": " We will update j again, we will compare 4 to 3, 4 to 4, no swapping will happen."
+        },
+        {
+            "start": 894.2,
+            "end": 899.2,
+            "text": " Then, we will update j again, and this time, when we compare 1 to 3, we know 1 is smaller than 3."
+        },
+        {
+            "start": 899.2,
+            "end": 904.2,
+            "text": " So, 1 should come to our pivot left, before 3 to 3, we should come to the left."
+        },
+        {
+            "start": 904.2,
+            "end": 907.2,
+            "text": " So, which place will we make, which one will we make, and which one will we make for index."
+        },
+        {
+            "start": 907.2,
+            "end": 912.2,
+            "text": " First of all, we have to make the index plus plus plus, which means, we will come to index position."
+        },
+        {
+            "start": 912.2,
+            "end": 915.2,
+            "text": " And then, we will swap with the area of j, the area of index."
+        },
+        {
+            "start": 915.2,
+            "end": 919.2,
+            "text": " This means, we will have 5 here, and we will have to come to our point."
+        },
+        {
+            "start": 919.2,
+            "end": 925.2,
+            "text": " So, from here, we can write 5 to 1, or we can write 5 to 1 to our point."
+        },
+        {
+            "start": 925.2,
+            "end": 930.2,
+            "text": " And finally, as the value of j is minus 1, we will stop our loop."
+        },
+        {
+            "start": 931.2,
+            "end": 937.2,
+            "text": " So, basically, we have to run a loop, our outer loop, which will start from j equal to start."
+        },
+        {
+            "start": 937.2,
+            "end": 945.2,
+            "text": " Where j will be less than equal to n minus 1, how can we say, less than n to the point."
+        },
+        {
+            "start": 945.2,
+            "end": 948.2,
+            "text": " And, every time, we will increase our j by 1."
+        },
+        {
+            "start": 948.2,
+            "end": 951.2,
+            "text": " So, this is the entire loop for the partition."
+        },
+        {
+            "start": 951.2,
+            "end": 956.2,
+            "text": " Now, we have got lesser values here, we have got greater values like right, but we have missing one thing."
+        },
+        {
+            "start": 956.2,
+            "end": 959.2,
+            "text": " Which is to correctly position this pivot element."
+        },
+        {
+            "start": 959.2,
+            "end": 964.2,
+            "text": " Now, we have got the pivot element, which will be the correct position, and index."
+        },
+        {
+            "start": 964.2,
+            "end": 967.2,
+            "text": " Basically, index is given in the smaller values, where we have given them."
+        },
+        {
+            "start": 967.2,
+            "end": 971.2,
+            "text": " Now, we have got all the values of our pivot."
+        },
+        {
+            "start": 971.2,
+            "end": 974.2,
+            "text": " So, next, we should get this pivot element here."
+        },
+        {
+            "start": 974.2,
+            "end": 977.2,
+            "text": " So, basically, we should get a pivot element."
+        },
+        {
+            "start": 977.2,
+            "end": 982.2,
+            "text": " So, the same thing we have done for the smaller values, we will repeat the same thing for our pivot."
+        },
+        {
+            "start": 982.2,
+            "end": 986.2,
+            "text": " After the loop is finished, let us minimize this."
+        },
+        {
+            "start": 986.2,
+            "end": 1010.46,
+            "text": " ب tas ek gk"
+        },
+        {
+            "start": 1016.2,
+            "end": 1019.9000000000001,
+            "text": " اب اگر ام دیان سے دیکھیں تو ہمارے یہ جو 3 ہے یہ کریکлипوزیشن ہو گیا ہے"
+        },
+        {
+            "start": 1019.9000000000001,
+            "end": 1024.0,
+            "text": " اس سے چھوٹی values left کی طرف چلی گئیں اس سے بڑی values right کی طرف چلی گئیں"
+        },
+        {
+            "start": 1024.0,
+            "end": 1025.0,
+            "text": " اور recursively"
+        },
+        {
+            "start": 1025.0,
+            "end": 1025.9,
+            "text": " اب next time"
+        },
+        {
+            "start": 1025.9,
+            "end": 1027.9,
+            "text": " ہم اس کے لی بھی pivot and partition کریں گے"
+        },
+        {
+            "start": 1027.9,
+            "end": 1030.6000000000001,
+            "text": " ہم اس small array ke li b pivot and partition کریں گے"
+        },
+        {
+            "start": 1030.6000000000001,
+            "end": 1032.3,
+            "text": " اور وہی same kam repeat hoga"
+        },
+        {
+            "start": 1032.3,
+            "end": 1035.0,
+            "text": " جو ابھی ہم نے اس 3 کے لے کیا ہے پورے array ke ender"
+        },
+        {
+            "start": 1035.0,
+            "end": 1036.2,
+            "text": " تو ہمیں basically"
+        },
+        {
+            "start": 1036.2,
+            "end": 1038.4,
+            "text": " اپنے لیے ایک partition name کا function create"
+        },
+        {
+            "start": 1038.4,
+            "end": 1038.8,
+            "text": " کرنا ہے"
+        },
+        {
+            "start": 1038.8,
+            "end": 1040.0,
+            "text": " let us create that function"
+        },
+        {
+            "start": 1040.8,
+            "end": 1042.6000000000001,
+            "text": " ہمارے function کا name ہے partition"
+        },
+        {
+            "start": 1042.6000000000001,
+            "end": 1044.7,
+            "text": " اس کا return type ہم integer ھکیں گے"
+        },
+        {
+            "start": 1044.7,
+            "end": 1045.82,
+            "text": " کیوں کی partition function"
+        },
+        {
+            "start": 1045.82,
+            "end": 1047.7,
+            "text": " ہمارے pivot key correct position return"
+        },
+        {
+            "start": 1047.7,
+            "end": 1051.1000000000001,
+            "text": " کرتا ہے یہاں پر pseudo code ke ender it is returning the pivot index"
+        },
+        {
+            "start": 1051.1000000000001,
+            "end": 1052.7,
+            "text": " اس partition function ke ender"
+        },
+        {
+            "start": 1052.7,
+            "end": 1053.9,
+            "text": " ہم اپنا array بھی جیں گے"
+        },
+        {
+            "start": 1053.9,
+            "end": 1056.4,
+            "text": " ہم 7 میں اریکہ size بھیجنے والے ہیں"
+        },
+        {
+            "start": 1056.4,
+            "end": 1058.4,
+            "text": " start and end جنگی ہمیں ضرورت ہوگی"
+        },
+        {
+            "start": 1058.4,
+            "end": 1059.5,
+            "text": " ہم شروعات کریں گے"
+        },
+        {
+            "start": 1059.5,
+            "end": 1060.9,
+            "text": " اپنی index value ke saat"
+        },
+        {
+            "start": 1060.9,
+            "end": 1063.4,
+            "text": " جسے initialize karengi start minus 1 سے"
+        },
+        {
+            "start": 1063.4,
+            "end": 1064.16,
+            "text": " and"
+        },
+        {
+            "start": 1064.16,
+            "end": 1065.7,
+            "text": " ایک pivot value ke saat"
+        },
+        {
+            "start": 1065.7,
+            "end": 1067.5,
+            "text": " جس کے ساتھ ہم اپنے ساری کے ساری"
+        },
+        {
+            "start": 1067.5,
+            "end": 1068.5,
+            "text": " کم باریزنس کریں گے"
+        },
+        {
+            "start": 1068.5,
+            "end": 1069.7,
+            "text": " pivot homey already"
+        },
+        {
+            "start": 1069.7,
+            "end": 1071.5,
+            "text": " پتا ہے ہمارے array of end"
+        },
+        {
+            "start": 1071.5,
+            "end": 1073.1000000000001,
+            "text": " کو ہم اپنے pivot assign karengi"
+        },
+        {
+            "start": 1073.5,
+            "end": 1074.56,
+            "text": " اس کے بعد ساری کی ساری"
+        },
+        {
+            "start": 1074.56,
+            "end": 1075.56,
+            "text": " smaller values کو left"
+        },
+        {
+            "start": 1075.56,
+            "end": 1076.5,
+            "text": " کی طرف پش کریں گے"
+        },
+        {
+            "start": 1076.5,
+            "end": 1078.3,
+            "text": " پھر pivot کو اس کی correct position"
+        },
+        {
+            "start": 1078.3,
+            "end": 1079.1999999999998,
+            "text": " پر assign karengi"
+        },
+        {
+            "start": 1079.1999999999998,
+            "end": 1079.8999999999999,
+            "text": " اپ pivot"
+        },
+        {
+            "start": 1079.8999999999999,
+            "end": 1081.1999999999998,
+            "text": " جسے ہم اپنی correct position"
+        },
+        {
+            "start": 1081.1999999999998,
+            "end": 1081.6999999999998,
+            "text": " پر آگیا"
+        },
+        {
+            "start": 1081.6999999999998,
+            "end": 1082.6999999999998,
+            "text": " last میں ہم اپنے اس کا index"
+        },
+        {
+            "start": 1082.6999999999998,
+            "end": 1083.3999999999999,
+            "text": " return karengi"
+        },
+        {
+            "start": 1083.3999999999999,
+            "end": 1084.3999999999999,
+            "text": " اور pivot karengi"
+        },
+        {
+            "start": 1084.3999999999999,
+            "end": 1085.3999999999999,
+            "text": " کیا ہے pivot karengi"
+        },
+        {
+            "start": 1085.3999999999999,
+            "end": 1086.8999999999999,
+            "text": " index ہے this index value"
+        },
+        {
+            "start": 1086.8999999999999,
+            "end": 1087.6999999999998,
+            "text": " تو یہاں سے"
+        },
+        {
+            "start": 1087.6999999999998,
+            "end": 1088.6999999999998,
+            "text": " simply last"
+        },
+        {
+            "start": 1088.6999999999998,
+            "end": 1089.6999999999998,
+            "text": " میں ہم return"
+        },
+        {
+            "start": 1089.6999999999998,
+            "end": 1090.3999999999999,
+            "text": " کر سکنے"
+        },
+        {
+            "start": 1090.3999999999999,
+            "end": 1091.8999999999999,
+            "text": " اپنی index value"
+        },
+        {
+            "start": 1091.8999999999999,
+            "end": 1093.8999999999999,
+            "text": " which is my pivot index"
+        },
+        {
+            "start": 1093.8999999999999,
+            "end": 1095.8999999999999,
+            "text": " so this is the entire logic"
+        },
+        {
+            "start": 1095.8999999999999,
+            "end": 1097.1999999999998,
+            "text": " for my partition step"
+        },
+        {
+            "start": 1097.1999999999998,
+            "end": 1098.8,
+            "text": " so this is the second part"
+        },
+        {
+            "start": 1098.8,
+            "end": 1099.6999999999998,
+            "text": " of my pseudo code"
+        },
+        {
+            "start": 1099.6999999999998,
+            "end": 1100.8,
+            "text": " یہاں our first part"
+        },
+        {
+            "start": 1100.8,
+            "end": 1101.5,
+            "text": " ہے quixot ka"
+        },
+        {
+            "start": 1101.6,
+            "end": 1102.5,
+            "text": " یہ our second part"
+        },
+        {
+            "start": 1102.5,
+            "end": 1103.3,
+            "text": " ہے quixot ka"
+        },
+        {
+            "start": 1103.3,
+            "end": 1104.3,
+            "text": " اور انی both of our parts"
+        },
+        {
+            "start": 1104.3,
+            "end": 1104.8,
+            "text": " ho combine"
+        },
+        {
+            "start": 1104.8,
+            "end": 1105.4,
+            "text": " کر کے ہماری"
+        },
+        {
+            "start": 1105.4,
+            "end": 1106.22,
+            "text": " پوری quixot"
+        },
+        {
+            "start": 1106.22,
+            "end": 1106.9,
+            "text": " algorithm work"
+        },
+        {
+            "start": 1106.9,
+            "end": 1107.3,
+            "text": " کر دیئے"
+        },
+        {
+            "start": 1107.3,
+            "end": 1108.7,
+            "text": " so iqbar let us write the code"
+        },
+        {
+            "start": 1108.7,
+            "end": 1109.7,
+            "text": " for the quixot algorithm"
+        },
+        {
+            "start": 1109.7,
+            "end": 1110.4,
+            "text": " and then we will also"
+        },
+        {
+            "start": 1110.4,
+            "end": 1111.36,
+            "text": " analyze the time-gum"
+        },
+        {
+            "start": 1111.36,
+            "end": 1111.7,
+            "text": " lexity."
+        },
+        {
+            "start": 1111.7,
+            "end": 1112.6,
+            "text": " تو سوال گے اندر"
+        },
+        {
+            "start": 1112.6,
+            "end": 1113.04,
+            "text": " ہماری پس"
+        },
+        {
+            "start": 1113.04,
+            "end": 1113.7,
+            "text": " already given"
+        },
+        {
+            "start": 1113.7,
+            "end": 1114.4,
+            "text": " ہے یہ vector"
+        },
+        {
+            "start": 1114.4,
+            "end": 1116.4,
+            "text": " let us create a function"
+        },
+        {
+            "start": 1117.9,
+            "end": 1119.7,
+            "text": " called void"
+        },
+        {
+            "start": 1119.7,
+            "end": 1120.6,
+            "text": " quixot"
+        },
+        {
+            "start": 1120.6,
+            "end": 1121.36,
+            "text": " quixot ke"
+        },
+        {
+            "start": 1121.36,
+            "end": 1121.8,
+            "text": " اندر ایک تو"
+        },
+        {
+            "start": 1121.8,
+            "end": 1122.56,
+            "text": " ہماری پس ہماری"
+        },
+        {
+            "start": 1122.56,
+            "end": 1124.3,
+            "text": " vector of integer area"
+        },
+        {
+            "start": 1124.3,
+            "end": 1124.6,
+            "text": " ayagah"
+        },
+        {
+            "start": 1124.6,
+            "end": 1125.7,
+            "text": " جسے ہم بائی reference"
+        },
+        {
+            "start": 1125.7,
+            "end": 1126.3,
+            "text": " parts karengi"
+        },
+        {
+            "start": 1126.3,
+            "end": 1127.2,
+            "text": " because we are going to make"
+        },
+        {
+            "start": 1127.2,
+            "end": 1128.1,
+            "text": " changes to this area"
+        },
+        {
+            "start": 1128.1,
+            "end": 1128.6,
+            "text": " جام جاتے میں"
+        },
+        {
+            "start": 1128.6,
+            "end": 1129.2,
+            "text": " in function ke"
+        },
+        {
+            "start": 1130.2,
+            "end": 1130.8,
+            "text": " اس کے ساتھ میں"
+        },
+        {
+            "start": 1130.8,
+            "end": 1131.8,
+            "text": " ہم integer start"
+        },
+        {
+            "start": 1131.8,
+            "end": 1132.6000000000001,
+            "text": " and ending value"
+        },
+        {
+            "start": 1132.6000000000001,
+            "end": 1133.6000000000001,
+            "text": " ko pass karengi"
+        },
+        {
+            "start": 1133.6000000000001,
+            "end": 1134.3,
+            "text": " the main function"
+        },
+        {
+            "start": 1134.3,
+            "end": 1135.1000000000001,
+            "text": " sejap quixot call"
+        },
+        {
+            "start": 1135.1000000000001,
+            "end": 1135.6000000000001,
+            "text": " hoga"
+        },
+        {
+            "start": 1135.6000000000001,
+            "end": 1136.4,
+            "text": " array pass"
+        },
+        {
+            "start": 1136.4,
+            "end": 1137.6000000000001,
+            "text": " hoga starting value"
+        },
+        {
+            "start": 1137.6000000000001,
+            "end": 1138.2,
+            "text": " zero pass"
+        },
+        {
+            "start": 1138.2,
+            "end": 1139.6000000000001,
+            "text": " hogi and ending value"
+        },
+        {
+            "start": 1139.6000000000001,
+            "end": 1140.6000000000001,
+            "text": " array dot size"
+        },
+        {
+            "start": 1140.6000000000001,
+            "end": 1141.2,
+            "text": " minus one"
+        },
+        {
+            "start": 1141.2,
+            "end": 1142.2,
+            "text": " i.e. n minus one"
+        },
+        {
+            "start": 1142.2,
+            "end": 1143.1000000000001,
+            "text": " ko hemme as the"
+        },
+        {
+            "start": 1143.1000000000001,
+            "end": 1144.2,
+            "text": " ending value pass karengi"
+        },
+        {
+            "start": 1144.2,
+            "end": 1145.2,
+            "text": " quixot"
+        },
+        {
+            "start": 1145.2,
+            "end": 1145.9,
+            "text": " algorithm ke"
+        },
+        {
+            "start": 1145.9,
+            "end": 1146.4,
+            "text": " andar japtaq"
+        },
+        {
+            "start": 1146.4,
+            "end": 1148.0,
+            "text": " my start is less than my end"
+        },
+        {
+            "start": 1148.8,
+            "end": 1149.6000000000001,
+            "text": " taptak hum assume"
+        },
+        {
+            "start": 1149.6000000000001,
+            "end": 1150.2,
+            "text": " karengi ki"
+        },
+        {
+            "start": 1150.2,
+            "end": 1150.8,
+            "text": " quip partition"
+        },
+        {
+            "start": 1150.8,
+            "end": 1151.6000000000001,
+            "text": " nam ka function"
+        },
+        {
+            "start": 1151.6000000000001,
+            "end": 1152.2,
+            "text": " hai"
+        },
+        {
+            "start": 1152.2,
+            "end": 1153.2,
+            "text": " jo already exist"
+        },
+        {
+            "start": 1153.2,
+            "end": 1153.7,
+            "text": " karengi"
+        },
+        {
+            "start": 1153.7,
+            "end": 1154.4,
+            "text": " jasme array pass karengi"
+        },
+        {
+            "start": 1154.4,
+            "end": 1155.4,
+            "text": " start end pass karengi"
+        },
+        {
+            "start": 1155.4,
+            "end": 1156.2,
+            "text": " karengi"
+        },
+        {
+            "start": 1156.2,
+            "end": 1156.8400000000001,
+            "text": " to yeh humme"
+        },
+        {
+            "start": 1156.8400000000001,
+            "end": 1158.2,
+            "text": " our"
+        },
+        {
+            "start": 1158.2,
+            "end": 1159.0,
+            "text": " pivot"
+        },
+        {
+            "start": 1159.0,
+            "end": 1160.0,
+            "text": " index return"
+        },
+        {
+            "start": 1160.0,
+            "end": 1161.0,
+            "text": " karengi"
+        },
+        {
+            "start": 1161.0,
+            "end": 1161.8,
+            "text": " karengi"
+        },
+        {
+            "start": 1161.8,
+            "end": 1162.2,
+            "text": " quixot"
+        },
+        {
+            "start": 1162.2,
+            "end": 1162.6,
+            "text": " karengi"
+        },
+        {
+            "start": 1162.6,
+            "end": 1163.2,
+            "text": " rikardzavly"
+        },
+        {
+            "start": 1163.2,
+            "end": 1163.8,
+            "text": " hoga call karengi"
+        },
+        {
+            "start": 1163.8,
+            "end": 1164.4,
+            "text": " for the left half"
+        },
+        {
+            "start": 1164.4,
+            "end": 1165.2,
+            "text": " left half"
+        },
+        {
+            "start": 1165.2,
+            "end": 1165.8,
+            "text": " just start"
+        },
+        {
+            "start": 1165.8,
+            "end": 1166.2,
+            "text": " saikaar"
+        },
+        {
+            "start": 1166.2,
+            "end": 1167.08,
+            "text": " pivot index minus"
+        },
+        {
+            "start": 1167.08,
+            "end": 1167.8,
+            "text": " manta kjata"
+        },
+        {
+            "start": 1167.8,
+            "end": 1168.0,
+            "text": " karengi"
+        },
+        {
+            "start": 1168.0,
+            "end": 1169.2,
+            "text": " to use my"
+        },
+        {
+            "start": 1169.2,
+            "end": 1169.7,
+            "text": " left half call"
+        },
+        {
+            "start": 1169.7,
+            "end": 1171.0,
+            "text": " karengi"
+        },
+        {
+            "start": 1171.0,
+            "end": 1172.0,
+            "text": " to use"
+        },
+        {
+            "start": 1172.0,
+            "end": 1173.0,
+            "text": " similar call"
+        },
+        {
+            "start": 1173.0,
+            "end": 1173.6,
+            "text": " karengi"
+        },
+        {
+            "start": 1173.6,
+            "end": 1174.2,
+            "text": " rite half"
+        },
+        {
+            "start": 1174.2,
+            "end": 1174.6,
+            "text": " karengi"
+        },
+        {
+            "start": 1174.6,
+            "end": 1175.6,
+            "text": " karengi"
+        },
+        {
+            "start": 1175.6,
+            "end": 1176.6,
+            "text": " karengi"
+        },
+        {
+            "start": 1176.6,
+            "end": 1177.4,
+            "text": " to use"
+        },
+        {
+            "start": 1177.4,
+            "end": 1178.2,
+            "text": " sate"
+        },
+        {
+            "start": 1178.2,
+            "end": 1179.4,
+            "text": " array pass karengi"
+        },
+        {
+            "start": 1179.4,
+            "end": 1180.2,
+            "text": " to use"
+        },
+        {
+            "start": 1180.2,
+            "end": 1180.84,
+            "text": " our"
+        },
+        {
+            "start": 1180.84,
+            "end": 1181.84,
+            "text": " pivot index"
+        },
+        {
+            "start": 1181.84,
+            "end": 1183.0,
+            "text": " plus one pass karengi"
+        },
+        {
+            "start": 1183.0,
+            "end": 1184.0,
+            "text": " and the ending value"
+        },
+        {
+            "start": 1184.0,
+            "end": 1184.4,
+            "text": " to use"
+        },
+        {
+            "start": 1184.4,
+            "end": 1185.4,
+            "text": " the call for my"
+        },
+        {
+            "start": 1185.4,
+            "end": 1186.9,
+            "text": " rite half"
+        },
+        {
+            "start": 1186.9,
+            "end": 1187.8,
+            "text": " now let us complete"
+        },
+        {
+            "start": 1217.8,
+            "end": 1219.8,
+            "text": " we will compare array of j with the pivot"
+        },
+        {
+            "start": 1219.8,
+            "end": 1222.8,
+            "text": " array of j if less than equal to my pivot value"
+        },
+        {
+            "start": 1222.8,
+            "end": 1227.8,
+            "text": " so we will use index for the right place to assign"
+        },
+        {
+            "start": 1227.8,
+            "end": 1231.8,
+            "text": " and we will swap array of j with the"
+        },
+        {
+            "start": 1231.8,
+            "end": 1234.8,
+            "text": " array of index value"
+        },
+        {
+            "start": 1234.8,
+            "end": 1238.8,
+            "text": " and as this is our loop complete"
+        },
+        {
+            "start": 1238.8,
+            "end": 1241.8,
+            "text": " then in the last we will assign pivot to the right position"
+        },
+        {
+            "start": 1241.8,
+            "end": 1244.8,
+            "text": " and we will also swap index plus plus and array of"
+        },
+        {
+            "start": 1244.8,
+            "end": 1248.8,
+            "text": " end which is the pivot value with array of index"
+        },
+        {
+            "start": 1248.8,
+            "end": 1250.8,
+            "text": " in the last we will return the right position"
+        },
+        {
+            "start": 1250.8,
+            "end": 1252.8,
+            "text": " and we will return index from this function"
+        },
+        {
+            "start": 1252.8,
+            "end": 1254.8,
+            "text": " so this is how our partition function works"
+        },
+        {
+            "start": 1254.8,
+            "end": 1257.8,
+            "text": " this is how our entire quicksort algorithm works"
+        },
+        {
+            "start": 1257.8,
+            "end": 1259.8,
+            "text": " after calling quicksort"
+        },
+        {
+            "start": 1259.8,
+            "end": 1263.8,
+            "text": " let us create a for each loop for the array"
+        },
+        {
+            "start": 1263.8,
+            "end": 1267.8,
+            "text": " and print our sorted elements"
+        },
+        {
+            "start": 1267.8,
+            "end": 1272.8,
+            "text": " let us see out end of line"
+        },
+        {
+            "start": 1272.8,
+            "end": 1274.8,
+            "text": " save and run"
+        },
+        {
+            "start": 1274.8,
+            "end": 1278.8,
+            "text": " in this way our entire array is sorted in the form"
+        },
+        {
+            "start": 1278.8,
+            "end": 1281.8,
+            "text": " if we consider the array we have dry run"
+        },
+        {
+            "start": 1281.8,
+            "end": 1284.8,
+            "text": " 5264 1 and 3"
+        },
+        {
+            "start": 1284.8,
+            "end": 1286.8,
+            "text": " save it"
+        },
+        {
+            "start": 1286.8,
+            "end": 1288.8,
+            "text": " and clear and run"
+        },
+        {
+            "start": 1288.8,
+            "end": 1291.8,
+            "text": " in this way we will have all the elements"
+        },
+        {
+            "start": 1291.8,
+            "end": 1294.8,
+            "text": " in this array we have to sort the order in the descending order"
+        },
+        {
+            "start": 1294.8,
+            "end": 1298.8,
+            "text": " so we have to change the comparison statement"
+        },
+        {
+            "start": 1298.8,
+            "end": 1302.8,
+            "text": " if we simply create greater than the array"
+        },
+        {
+            "start": 1302.8,
+            "end": 1306.8,
+            "text": " then our entire array will be sorted in the descending order"
+        },
+        {
+            "start": 1306.8,
+            "end": 1310.8,
+            "text": " so for the ascending we have to add less than equal to the condition"
+        },
+        {
+            "start": 1310.8,
+            "end": 1313.8,
+            "text": " and for descending we have to add greater than equal to the condition"
+        },
+        {
+            "start": 1313.8,
+            "end": 1315.8,
+            "text": " because we want to add greater elements in the left"
+        },
+        {
+            "start": 1315.8,
+            "end": 1319.8,
+            "text": " whatever order we want we can modify our condition"
+        },
+        {
+            "start": 1319.8,
+            "end": 1322.8,
+            "text": " so this is how the entire quicksort algorithm works"
+        },
+        {
+            "start": 1322.8,
+            "end": 1325.8,
+            "text": " once we talk about time and space complexity"
+        },
+        {
+            "start": 1325.8,
+            "end": 1328.8,
+            "text": " the average or practical cases"
+        },
+        {
+            "start": 1328.8,
+            "end": 1332.8,
+            "text": " is basically time complexity"
+        },
+        {
+            "start": 1332.8,
+            "end": 1334.8,
+            "text": " it is the end login"
+        },
+        {
+            "start": 1334.8,
+            "end": 1339.8,
+            "text": " i.e. the time complexity is the best, average and worst case scenario"
+        },
+        {
+            "start": 1339.8,
+            "end": 1343.8,
+            "text": " and the average of all the time and space complexity"
+        },
+        {
+            "start": 1343.8,
+            "end": 1346.8,
+            "text": " like this the average and practical cases are equal in the end login"
+        },
+        {
+            "start": 1346.8,
+            "end": 1349.8,
+            "text": " but the catch is the worst case"
+        },
+        {
+            "start": 1349.8,
+            "end": 1352.8,
+            "text": " our time complexity is the best login"
+        },
+        {
+            "start": 1352.8,
+            "end": 1354.8,
+            "text": " and this is the big off n square"
+        },
+        {
+            "start": 1354.8,
+            "end": 1356.8,
+            "text": " اب this is also an important interview problem"
+        },
+        {
+            "start": 1356.8,
+            "end": 1357.8,
+            "text": " ki kond se wo cases hootin"
+        },
+        {
+            "start": 1357.8,
+            "end": 1358.8,
+            "text": " jambhama rha quick sort"
+        },
+        {
+            "start": 1358.8,
+            "end": 1359.8,
+            "text": " hume worst time complexity"
+        },
+        {
+            "start": 1359.8,
+            "end": 1361.8,
+            "text": " raidai, which is big of n square."
+        },
+        {
+            "start": 1361.8,
+            "end": 1363.8,
+            "text": " BASICALLY, ye case tab hootin"
+        },
+        {
+            "start": 1363.8,
+            "end": 1364.8,
+            "text": " jamb repeatedly"
+        },
+        {
+            "start": 1364.8,
+            "end": 1366.8,
+            "text": " huma ra jo pivot element hai."
+        },
+        {
+            "start": 1367.8,
+            "end": 1369.8,
+            "text": " wo repeatedly ya to our"
+        },
+        {
+            "start": 1369.8,
+            "end": 1371.8,
+            "text": " array ka smallest element hootin"
+        },
+        {
+            "start": 1371.8,
+            "end": 1374.8,
+            "text": " ya for our array ka largest element hootin."
+        },
+        {
+            "start": 1374.8,
+            "end": 1376.8,
+            "text": " Example kele let us suppose"
+        },
+        {
+            "start": 1376.8,
+            "end": 1377.8,
+            "text": " huma re pas ek array hai."
+        },
+        {
+            "start": 1377.8,
+            "end": 1379.8,
+            "text": " Jiske an dhar we have elements"
+        },
+        {
+            "start": 1379.8,
+            "end": 1381.8,
+            "text": " 1, 2, 3, 4, 5 and 6."
+        },
+        {
+            "start": 1382.8,
+            "end": 1383.3,
+            "text": " Abh here,"
+        },
+        {
+            "start": 1383.3,
+            "end": 1384.8,
+            "text": " agar amne 6 ko as the pivot pick"
+        },
+        {
+            "start": 1384.8,
+            "end": 1385.8,
+            "text": " karlia."
+        },
+        {
+            "start": 1385.8,
+            "end": 1387.8,
+            "text": " To hume pata hai ki ye saare"
+        },
+        {
+            "start": 1387.8,
+            "end": 1388.8,
+            "text": " kisare elements ke jo comparisons"
+        },
+        {
+            "start": 1388.8,
+            "end": 1389.8,
+            "text": " hoongi wo 6 ke saat hoongi."
+        },
+        {
+            "start": 1389.8,
+            "end": 1391.8,
+            "text": " To agar amare array ka size n hai."
+        },
+        {
+            "start": 1391.8,
+            "end": 1392.8,
+            "text": " To first level me,"
+        },
+        {
+            "start": 1392.8,
+            "end": 1394.8,
+            "text": " huma re pas on average"
+        },
+        {
+            "start": 1394.8,
+            "end": 1396.8,
+            "text": " n operations hoongi jo performu ne wale."
+        },
+        {
+            "start": 1396.8,
+            "end": 1398.8,
+            "text": " Use ke baat hume pata hai pivot"
+        },
+        {
+            "start": 1398.8,
+            "end": 1399.8,
+            "text": " ki sahi position already ye ye ye ye."
+        },
+        {
+            "start": 1399.8,
+            "end": 1400.8,
+            "text": " Mata pivot already"
+        },
+        {
+            "start": 1400.8,
+            "end": 1401.8,
+            "text": " apne sahi position pa re hai."
+        },
+        {
+            "start": 1401.8,
+            "end": 1402.8,
+            "text": " To hume quick sort ko call karene"
+        },
+        {
+            "start": 1402.8,
+            "end": 1404.8,
+            "text": " for the left half and right half."
+        },
+        {
+            "start": 1404.8,
+            "end": 1405.8,
+            "text": " Right half ke under"
+        },
+        {
+            "start": 1405.8,
+            "end": 1406.8,
+            "text": " kui element to hai ni."
+        },
+        {
+            "start": 1406.8,
+            "end": 1407.8,
+            "text": " To left half ke le jambh ama"
+        },
+        {
+            "start": 1407.8,
+            "end": 1408.8,
+            "text": " karene kui sort ko call karene."
+        },
+        {
+            "start": 1408.8,
+            "end": 1410.8,
+            "text": " To dobara se huma re pas same element"
+        },
+        {
+            "start": 1410.8,
+            "end": 1411.8,
+            "text": " sahi inge."
+        },
+        {
+            "start": 1411.8,
+            "end": 1413.8,
+            "text": " 1,2,3,4 and 5."
+        },
+        {
+            "start": 1413.8,
+            "end": 1415.8,
+            "text": " Isbar hama ra pivot hoga 5 ke ekul."
+        },
+        {
+            "start": 1415.8,
+            "end": 1416.8,
+            "text": " To isbar dobara se saare"
+        },
+        {
+            "start": 1416.8,
+            "end": 1418.8,
+            "text": " kisare elements ka comparison"
+        },
+        {
+            "start": 1418.8,
+            "end": 1419.8,
+            "text": " 5 ke saat hoga for partition."
+        },
+        {
+            "start": 1419.8,
+            "end": 1421.8,
+            "text": " Abh even do hama ra jo array"
+        },
+        {
+            "start": 1421.8,
+            "end": 1422.8,
+            "text": " hai."
+        },
+        {
+            "start": 1422.8,
+            "end": 1423.8,
+            "text": " Ola re de karakli place hai."
+        },
+        {
+            "start": 1423.8,
+            "end": 1424.8,
+            "text": " Par fir bhi yeha par."
+        },
+        {
+            "start": 1424.8,
+            "end": 1427.8,
+            "text": " Hame on average n minus 1 operations"
+        },
+        {
+            "start": 1427.8,
+            "end": 1428.8,
+            "text": " karene pa re."
+        },
+        {
+            "start": 1428.8,
+            "end": 1430.8,
+            "text": " An dobara se jo array ka left half hai"
+        },
+        {
+            "start": 1430.8,
+            "end": 1432.8,
+            "text": " iske le dobara se quick sort ko call kia jai ka."
+        },
+        {
+            "start": 1432.8,
+            "end": 1435.8,
+            "text": " To next time hama re quick sort ko hama call karene."
+        },
+        {
+            "start": 1435.8,
+            "end": 1436.8,
+            "text": " For 1,2,3,4 elements,"
+        },
+        {
+            "start": 1436.8,
+            "end": 1438.8,
+            "text": " jambh e for ko as the pivot pick karene."
+        },
+        {
+            "start": 1438.8,
+            "end": 1442.8,
+            "text": " An dobara se yeh same cheeserepe toge aur yeh"
+        },
+        {
+            "start": 1442.8,
+            "end": 1443.8,
+            "text": " taptak repi tote rege."
+        },
+        {
+            "start": 1443.8,
+            "end": 1444.8,
+            "text": " Jyapta kha maare pas finally."
+        },
+        {
+            "start": 1444.8,
+            "end": 1446.8,
+            "text": " Last miss single operation"
+        },
+        {
+            "start": 1446.8,
+            "end": 1447.8,
+            "text": " ni yata."
+        },
+        {
+            "start": 1447.8,
+            "end": 1448.8,
+            "text": " Single operation kiane ka matla be."
+        },
+        {
+            "start": 1448.8,
+            "end": 1450.8,
+            "text": " Jyapta kha maare pas single element"
+        },
+        {
+            "start": 1450.8,
+            "end": 1451.8,
+            "text": " ni yata."
+        },
+        {
+            "start": 1451.8,
+            "end": 1452.8,
+            "text": " To hai baar agar am notice karene."
+        },
+        {
+            "start": 1452.8,
+            "end": 1455.8,
+            "text": " Hame aare kik sort ke anar korn hame aar pivot"
+        },
+        {
+            "start": 1455.8,
+            "end": 1456.8,
+            "text": " ban rai."
+        },
+        {
+            "start": 1456.8,
+            "end": 1458.8,
+            "text": " Her baar hama ra largest element hamaaripas pivot ban rai."
+        },
+        {
+            "start": 1458.8,
+            "end": 1461.8,
+            "text": " Nia pa total number of operations ko agar am analyz karene."
+        },
+        {
+            "start": 1461.8,
+            "end": 1463.8,
+            "text": " To first step mai jabha maare erika saiz n hai."
+        },
+        {
+            "start": 1463.8,
+            "end": 1465.8,
+            "text": " Hame aar i to total number of operations n hai."
+        },
+        {
+            "start": 1465.8,
+            "end": 1467.8,
+            "text": " Nia pa total number of operations n hai."
+        },
+        {
+            "start": 1467.8,
+            "end": 1470.8,
+            "text": " Next time mait total number of operations n minus one hai."
+        },
+        {
+            "start": 1470.8,
+            "end": 1471.8,
+            "text": " These are average operations."
+        },
+        {
+            "start": 1471.8,
+            "end": 1474.8,
+            "text": " Yen n minus one hai n plus one bhi osakta hai."
+        },
+        {
+            "start": 1474.8,
+            "end": 1476.8,
+            "text": " Yapar n minus two plus n minus three."
+        },
+        {
+            "start": 1476.8,
+            "end": 1479.8,
+            "text": " And is ther e ke se last me hamaaripas ik single operation o gah."
+        },
+        {
+            "start": 1479.8,
+            "end": 1482.8,
+            "text": " In sarei numbers ka jabha maam samlingi."
+        },
+        {
+            "start": 1482.8,
+            "end": 1484.8,
+            "text": " So these numbers are forming an erhythmatik progression."
+        },
+        {
+            "start": 1484.8,
+            "end": 1487.8,
+            "text": " Jyapra bhaas ikali hama maan se lekar n taksarei kisarei"
+        },
+        {
+            "start": 1487.8,
+            "end": 1489.8,
+            "text": " nambus ka sam calculat karene."
+        },
+        {
+            "start": 1489.8,
+            "end": 1492.8,
+            "text": " An that is equal to n in to n plus one divided by two."
+        },
+        {
+            "start": 1493.8,
+            "end": 1495.8,
+            "text": " Which is equal to big of n square."
+        },
+        {
+            "start": 1495.8,
+            "end": 1500.8,
+            "text": " So big of n square hamaar i worst case time complexity aati a quicksort ke anthar."
+        },
+        {
+            "start": 1500.8,
+            "end": 1505.8,
+            "text": " And i worst case time complexity tab aati a jabha maare el goradham ko kui aisa test case diya jah tha hai."
+        },
+        {
+            "start": 1505.8,
+            "end": 1508.8,
+            "text": " Jis me bailak aur mebi bhai design."
+        },
+        {
+            "start": 1508.8,
+            "end": 1510.8,
+            "text": " Her baar hamaar aaju pivoto tha hai."
+        },
+        {
+            "start": 1510.8,
+            "end": 1513.8,
+            "text": " It is either the smallest element or the largest element."
+        },
+        {
+            "start": 1513.8,
+            "end": 1517.8,
+            "text": " To quicksort ki time complexity ki terms me hamai do important cheezen hai jo yadrakne hai."
+        },
+        {
+            "start": 1517.8,
+            "end": 1521.8,
+            "text": " Ki quicksort ki average yap praktikl generali jo time complexity"
+        },
+        {
+            "start": 1521.8,
+            "end": 1523.8,
+            "text": " azum ki jati hai wo n log in uthi hai."
+        },
+        {
+            "start": 1523.8,
+            "end": 1526.8,
+            "text": " Par worst cases mein kuch kuch cases mein n square biya asakti hai."
+        },
+        {
+            "start": 1526.8,
+            "end": 1529.8,
+            "text": " Spays complexity ki agar baat karene to quicksort ki anthar."
+        },
+        {
+            "start": 1529.8,
+            "end": 1532.8,
+            "text": " Kui ekstra as such auxiliary space ko use nahi kiya."
+        },
+        {
+            "start": 1532.8,
+            "end": 1536.8,
+            "text": " To space complexity ki terms me bi consider the space complexity of quicksort to be big of one."
+        },
+        {
+            "start": 1536.8,
+            "end": 1539.8,
+            "text": " Jis ke anthar hama pne recursion call stack ki space ko ignore karene."
+        },
+        {
+            "start": 1539.8,
+            "end": 1542.8,
+            "text": " So this is the space complexity for quicksort."
+        },
+        {
+            "start": 1542.8,
+            "end": 1546.8,
+            "text": " And yeh ek one of the major factors hai jis ki vajse hamaam quicksort ko use karene."
+        },
+        {
+            "start": 1546.8,
+            "end": 1550.8,
+            "text": " Bheasakali merge sort ki anthar aal rhe di hamaar i pas ek better time complexity aati hai."
+        },
+        {
+            "start": 1550.8,
+            "end": 1555.8,
+            "text": " But because merge sort ki anthar ek extra space occupaiy ho ti hai big of n ke equal."
+        },
+        {
+            "start": 1555.8,
+            "end": 1559.8,
+            "text": " Dat is vai jabi hamaaripas kui asi situation aati hai jis mein hamaaripas bhooth large data hai."
+        },
+        {
+            "start": 1559.8,
+            "end": 1562.8,
+            "text": " And our priority hai hamaar i space complexity ki."
+        },
+        {
+            "start": 1562.8,
+            "end": 1565.8,
+            "text": " Waapar merge sort ki kumparizen mein hama quicksort ko zahada prifar karene."
+        },
+        {
+            "start": 1565.8,
+            "end": 1568.8,
+            "text": " To i hope that we have successfully understood everything regarding the quicksort algorithm"
+        },
+        {
+            "start": 1568.8,
+            "end": 1571.8,
+            "text": " and we have completed our chapter of our chapter."
+        },
+        {
+            "start": 1571.8,
+            "end": 1574.8,
+            "text": " If you have completed the lecture you can mark your tenets down in the comments."
+        },
+        {
+            "start": 1574.8,
+            "end": 1577.8,
+            "text": " Iske lava you kuna also share your progress with me on twitter jis ka link up ko niche"
+        },
+        {
+            "start": 1577.8,
+            "end": 1579.8,
+            "text": " your description box canter mil jayega."
+        },
+        {
+            "start": 1579.8,
+            "end": 1582.8,
+            "text": " Aaj ke leit naim miltenek selekture canter till in keep learning and keep exploring."
+        }
+    ]
+}

@@ -1,0 +1,2398 @@
+{
+    "video_id": "BdSJnIdR-4s",
+    "title": "N-Queens Problem | using Backtracking | Leetcode Hard",
+    "language": "hi",
+    "text": " Hi everyone and welcome to the complete DSC series which is going to be in the next one we will be doing one more important recursion and backtracking problem called end queens. Now end queens is a very classical problem which helps in deep deep dive in recursion and also helps in detailed backtracking. Now if we talk about DSC, we will get another concept to learn. The channel's express playlist will be available in the next one. Also there is a link for a company-wise DSC sheet in the description box. So let's start with our question. This problem is called end queens and this problem is based on a chess board. If we don't know the rules of chess, we will discuss them. Basically we have a n cross n size board in the question. For example, if n is equal to 4, then we will show some of our board. Which we have n rows and n columns. Now for our problem, we have n cross n size board. We have n queens to place the board. Queen is basically a chess piece which has some particular set of moves. When we place the queen in the chess, let's suppose if we place the queen in any way. And then we have to place the n queens in this way. Such that they do not attack each other. Which means if we place the queen here, then we will attack the other chess piece. When the piece is vertically in its direction, or diagonally in its direction. So if we place the queen in this box, then we cannot place the queen vertically in this cell. We cannot place the queen horizontally in this cell. If we talk about the left diagonal, then we cannot place the right diagonal. If we place the inside of the cell, then we will attack the other two queens. So for our problem, we have n queens to place the right diagonal. Such that they do not attack each other. Now we will solve this problem. Now logically, what we are going to do is, we have 4 queens that we have to place. We can start with our first cell. And we can try to place the first queen here. Let's suppose we have taken the first queen and we have placed the 0,0 cell on it. Now as soon as we place the queen here, we know that no one can enter the row. Neither can we enter the column, nor can we directly enter the row. Because as soon as we try to place the second queen in the row, then we will attack each other. If we place the second queen here, then we will attack each other diagonally. Now this is an important point in the problem. Because here we will redefine our problem. Basically, if we know that any queen has placed the row in the row, then we cannot place the same row in the row. Or we will attack each other. So what we can redefine our problem is that we cannot place the end queens in the row. Our problem is that we have to place the end queens in the row. Because if we don't attack each other, we have to place the end queens in the row. And we cannot place the same row in the row. So basically, we need to find a arrangement that we can place the end queens in the row. And as soon as we redefine our problem, our problem will be simple. So basically, once we have placed the queen here, then we will replace the next queen in the row. Then we will replace the next queen in the row. So we will replace the other one in the row. Let's suppose we placed the first queen in the row. This is my row number 1, row number 2, row number 3. Let's say we are saying this is queen 2, this is queen 3, this is queen 4. Now, when we place the next queen, let's suppose we have placed the queue 2 here. As soon as we place the queen 2, we will place the queue 2 here. We know that both of us are attacking each other. So we cannot place the queue here. We will check the next place. We know that we are attacking each other diagonally. So we will not place the queue here. We will pick the next place. Now this is what we call a safe place. This is a safe place for our queen because we are not attacking each other. So we have placed the second row in the queue 2 for a proper position. Now, we have also got a problem that why we have to place the queue 3 here in the second row? Or in the third row? So why we have to place the queue 3 here? First of all, we will find the second row here. Then we are going to try to place it in the second row. Here, we are attacking each other. If we place the queue 2 here, we will also attack vertically. And if we try to place it in the last cell, then we will also attack each other diagonally. Now this is an important moment. We know that we have placed the queue 2 in the arrangement. That is not a correct arrangement. Why is it not a correct arrangement? Because if we place the queue 3 here, then we will not place the third row in the third row. There is no such space for the safe. And that is why we are going to track back here. The third row can not be placed in the third row. But the second row can be placed in the second row. Let me just change the row numbers. This is my row 1. This is my row 2. Row 3. Row 4. The second row can be placed in the second row. This is a wrong position. So, we cannot place the queue here. We cannot place the queue here. Because we can't place the queue here. Because we can't place the queue here. So what we will do? Here, we are going to move the second queue to this place. Now, we have a new arrangement. We will try to place the queue 3 again. So, the first queue 3 will come here. We will see that this is not safe. Because this is a track. The second position will come here. This is a safe space for us. Because there is no other queue here. So, we have placed the three queens. Now, we will place the fourth queue in the fourth row. The first position is here. But here, we will also attack the queue. We will also attack the second position. Here, we will attack the third position. Here, we will attack the third position. Here, we will attack the queue. So, basically, we have no safe space to place the fourth queue. The first thing we have to do is not place the last queen. That is not the correct position. So, we will also track the back. We will track the back. We can place the queue 4 here. We will place the queue 3 on the other side. We can place the queue here. We have already checked the queue. This is apparently also unsafe. Now, we will try to position the next cell. We are also attacking. This is also attacking. That is, the queue 3 is not a way to place the other queue. So, we will try to change the queue 2 by back. We saw that this and this position are not safe. Now, this is not safe. We have not found out that the queue 2 is not safe. So, we will go back and try to change the queue 1. Because if we place the queue 1 in this cell, we will not find any way to place the end queens. So, what we will do is, we will try to place the queue 1 in the second column now. Now, as we have placed the queue 2 here, we will try to place the queue 2 here. This is attacking. This is attacking position. This is attacking position. This cell is safe for us. We will place the queue 3 here. We will check the first one here. This is a safe cell. Because there is no queen here. We will place the queue 4 here. We will attack queue 3 here. We will attack queue 1 here. This is a safe space where no one is attacking. So, this is a unique position for us. Where the end queens are placed in their cell. And no queen is attacking one another. This is our only possible solution that we have. So, we will solve the end queens problem in 2 steps. The first step is to redefine our problem. We have redefined the problem and said that we cannot place the end queens in the end. We are placing the end queens in different rows. And the second part of the problem is that we will place the queue on the cell. Where the queen is safe. Where no one is attacking another queen. So, first of all, we solve the first part of the problem. Which is to create this recursive function. To write this recursive function, we can make a function called end queens. End queens will come in our border. The second part of the problem is that the row which we want to place in the row in the row we want to place in the row. So, we can pass the end value in this. And let's make this function of void type. To place the end queens, we need to place the end queens in this row in a particular position. So, what we will do? We can run a loop from J equal to n. And here, we will try to place the end queens in the row and try to place the end queens in each column. The end queens will basically place the end queens in the row. We will make a board from this way. We can assign a character in which we can assign a equal to n. If we have a queen in the row, then what is the character? That means, there is a queen in the row. Now, when we place the queen, we will place the queen in the row when we place the queen in this particular position. So, here, we can place a check. We will create a separate function called a safe. We will check the queen here. Is it safe? In which we can pass the board. We can pass the end and the end of the column value. And if the queen is to place the queen here, then we will place the queen here. And once we place the queen in this particular row, then we can place the queen in the row next to the row. So, for the next row, we can place the same function called in the row. Which is n queens. Just that we will pass the board. The row plus 1. And we will place the end value. So, recursively, first of all, we will place the row equal to 0. Then, row equal to 1 will place the end of the row equal to 2 which is equal to 3. And that is why, after the number of rows will be equal to n. function call can enter a core parameter which is my answer which is the answer to all the answers which will store all the possible board configurations. Now the most important step is the backtracking step. Now what does backtracking step mean? Suppose if we look at our chess board in a way which has empty spaces, we are trying to represent them using a dot. At first we placed our queen in the cell. After placing the queen in this cell, we saw all the possible configurations. After that we have to place our queen in the cell. So we will send our queen in the cell. So the last cell which was placed in the first queen, when we come back and come back from the school, we have to create an empty cell from there and create a new queen. So that we can place the queen in the next cell. So in the backtracking step, where we placed the queen, we have placed the board of row, which is our column, we will place a dot character which represents that we placed the queen in the first row. Then we have called the recursive call, we have made the configuration of further queens and when we come back, we are creating our empty spaces here. So this is what the if statement and the for loop is going to look like. This is our if statement, we will check before placing the queen. We will place the queen in the second row. If it is safe, we will place the queen in the next row. And we will come back and come back and come back and create the empty space there. So that we can place the queen in the next cell in the next row. So this is the first part of the problem. Let's write a code for this. The code in the chest board is basically a vector of string. So we have given a vector of string. So we will do this on our board. And the board in our chest is shown in this way. In which we represent a string, we represent a row. Now in the question, we have a board and we have to store all the possible board configurations in our answer. We get a possible solution. So let's make a function. Let's call it N queens. We will pass the N queens in one of the two. So vector of string board. Let's pass it using reference. We will pass our row number. We will pass our integer N. And we are going to pass this answer value in which we can store all the board configurations. Now let's find out the function in all the possible columns. We have to check J0 and Jn. If we can place our queen at the position board, row, comma, j. If we can place the queen here, we will place our queen in that case. And the condition of placing the queen is called as a guard. We will make a second function called as a safe. This function will check that the queen is not safe to place the queen on this position. We can pass the board in this function and the row and Jn are the values of the queen. If the queen is safe to place the queen here, we will place the queen here and we will place the call in the second row. We will pass the queen by passing our board this time. N and our answer. And when we come back and track it back, we will place this space with the dot. Now we have placed the queen here. The base is for us that if the value of the row is equal to N, we will put the word in the answer in the case of the board configuration. This is the answer and we will do it from here. So this is the logic to place the queen's recursively in N different rows. We can call our N queen's value function. We will pass the board, we will pass the row number which is equal to 0, our N and our answer. And last we can return our answer to the last question. Now the logic in the logic is missing one thing that how we will check that we will place the queen in any row safe. Now we will check the queen's safety. We will have to check three things. First we need to save our queen horizontally. Secondly we need to save vertically vertically. And third, our queen is diagonally safe. How we will check this? Let us take an example of an arbitrary queen. Let us suppose we want to place our queen here. Now how we will check if this queen is going to be horizontally safe? Basically we need to place the queen here. We can check that there is no more queen in the same row which exists. So whatever we have has the same value, that is, within this cell, if we have the same row given and we have the column given. So for the same row, we will check all the columns that there is no more queen in the same row. So to check horizontally, we can run a loop from J is equal to 0 to N. Where we will check that if we have the same row in the board, then we will have the same row in any other column. If there is another queen that exists, in that case we will get to know that this is an unsafe position. And here we will return our false value. So in this way we will check horizontally. To check vertically, we can check the same column inside. For all the different rows, there is no more queen in the same row. So to check vertically, we can run a loop from J is equal to 0 to N. Where we will check that on the same board, for all the different rows and the same column. Here the row is the same, here the column is the same. Is there any other queen that exists? And if there exists, in that case we are going to return the false value. So these are very easy steps to check horizontally and vertically. Now how we will check diagonally? Let's check diagonally. Let's take an example of this cell. Now we know that we are placing row-wise queens. So if queen is trying to place here, then we know that there is no other queen in the bottom. So we need to check diagonally on both the rows. First of all, we will take our left diagonal. For our queen, let's suppose we take the example of cell. For this cell, the left diagonal exists, that is this diagonal. Now the special thing is that if this value is R comma C, that is, if this cell is R comma C, then this value that will be the cell diagonally up, this is equal to R minus 1 comma C minus 1. This will have another value that will be R minus 2 comma C minus 2. So in this way, how we can go diagonally? Let's go to row and column minus minus minus. Basically, what it means is that if we want to check the left diagonal, then we can go to a loop, where the value of i will start with R, j value will start with C. Every time we will do i minus minus, j will do minus minus, until i is greater than 0, and my j is also greater than 0. And we have to check every time that if we have a position in our board, i comma j, if we have a position in j, then we will return the false value in that case. So in this way, we will check our left diagonal. If we have a right diagonal, then let's suppose we have placed our queen here. Now in the right diagonal, if this is my cell R comma C, then this cell is R minus 1 over the column plus 1 over the row. This cell is R minus 1 C plus 1. Similarly, this is R minus 2 C plus 2. So we consider the right diagonal, we are going to minus the row and column plus 1 over the column. So the pseudo code we have, that will be equal to this is my case for right diagonal. Where we will start our i value with R, j value with C. The row value is because we are decreasing it. So until i is greater than equal to 0, and we are increasing the column value. So until j, that is my column is less than n, then we will minus i and our j plus plus. And we will check every time that if our board of i comma j is already a queen place, then we will return our false value. Here we will place another queen, R comma C, and we will place another queen. Otherwise the queens are going to attack each other. So these are the four configurations, which we will check for vertical, horizontal and diagonal left and right. So once we write this safe function, this safe function will be a Boolean function, which will return the true or false value. First of all, we will pass our board. This is our row and j. And we will pass the value of n. First of all, we will check horizontally. And to check horizontally, we will get different columns for the same row. j is equal to 0, j less than n, j plus plus. If we find out that our board of row, j, there is a queen who already exists. So in this case, we will return the false value. Similarly, we will check vertically for one loop. Similarly, we will get our loop. So let's paste it. We will vary our row, i. So our row will be variable, but our column will be fixed. We will go to the left side of the column, to start our i. We will start our i. So we will go to the right side of the column, till the i is greater than equal to 0, and j is greater than equal to 0. Till the i is minus minus, and j is minus minus minus. If we find out that our board of i, j, there is already a queen who already exists. So in that case, we will return the false value. Paste it. In the right diagonal case, we will increase the column, till the j is less than n, j will be plus plus plus, and we will check the same thing every time. If this function does not return the false value from all four conditions, then in that case, we will return the queen to be possible. So here we will return our true value. Similarly, this will work only on this function. Now if we talk about the time complexity of this function, this is the end loop. All the loops of our big-off end are only the time complexity of this function. Now before calling our function, we want to initialize our empty chest board. Basically, the question in us is given that we should have a board type. Our board vector of string type. In which our particular row is in a string form. So if we want to initialize our board, then in our board, in starting, we should have a dot character, every single cell, to indicate that there is no queen on the board. So the first row, we will initialize our four dots for the second row, and we will initialize our four dots for the second row. So basically, we want to create our vector in the four strings in our vector. So for that, whatever we create, our starting parameter can be n, and we are creating a vector. With n strings, what value will be the string? To initialize it, we want to initialize our string. With four characters, n characters, where each character is a dot. So we will pass n, and here we are going to initialize this with n dots. So the board initialization will be in some way. So here, in the board, we will pass the size, and we will initialize our dots. So this is the entire logic. Let us run it, and let's submit the code. So in this way, we solve our n queens problem. Now, if we talk about the time complexity, we can think that we are going to calculate the time complexity. Basically, our problem is that we have to place n queens in n different rows. Now we know that our first queen is n choices. So here, here, here, here, and here, we can also place n choices. So here, we can also place n choices. So here, we can't place n choices. So here, our second queen can't place n. So the choices of the two queens are by one degrees. Similarly, the third queen has n minus two choices. The fourth queen has n minus three choices. So the total combinations are n factorial. The time complexity of this problem is also n factorial. So let us solve our n queens problem. So I hope that today's lecture we will understand in detail that n queens problem is in the way recursion and backtracking play an important role. In the way we can check every time for some reason, if it is safe to place a queen in that position. Now, if we have successfully completed the chapter, we can mark our attendance down in the comments. There is a related problem to n queens, which is called n knights. If n queens are in good sense, we can solve n knights problem and solve it. And that too, we will solve it very easily. So I hope that we have learnt something new from today's lecture. You can also share your progress with me on Twitter, which will be available in the description box. Today, we will meet a next lecture and then keep learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 8.0,
+            "text": " Hi everyone and welcome to the complete DSC series which is going to be in the next one"
+        },
+        {
+            "start": 8.0,
+            "end": 12.0,
+            "text": " we will be doing one more important recursion and backtracking problem called end queens."
+        },
+        {
+            "start": 12.0,
+            "end": 18.0,
+            "text": " Now end queens is a very classical problem which helps in deep deep dive in recursion and"
+        },
+        {
+            "start": 18.0,
+            "end": 21.0,
+            "text": " also helps in detailed backtracking."
+        },
+        {
+            "start": 21.0,
+            "end": 24.0,
+            "text": " Now if we talk about DSC, we will get another concept to learn."
+        },
+        {
+            "start": 24.0,
+            "end": 26.0,
+            "text": " The channel's express playlist will be available in the next one."
+        },
+        {
+            "start": 26.0,
+            "end": 29.0,
+            "text": " Also there is a link for a company-wise DSC sheet in the description box."
+        },
+        {
+            "start": 30.0,
+            "end": 32.0,
+            "text": " So let's start with our question."
+        },
+        {
+            "start": 32.0,
+            "end": 37.0,
+            "text": " This problem is called end queens and this problem is based on a chess board."
+        },
+        {
+            "start": 37.0,
+            "end": 40.0,
+            "text": " If we don't know the rules of chess, we will discuss them."
+        },
+        {
+            "start": 40.0,
+            "end": 45.0,
+            "text": " Basically we have a n cross n size board in the question."
+        },
+        {
+            "start": 45.0,
+            "end": 50.0,
+            "text": " For example, if n is equal to 4, then we will show some of our board."
+        },
+        {
+            "start": 50.0,
+            "end": 53.0,
+            "text": " Which we have n rows and n columns."
+        },
+        {
+            "start": 54.0,
+            "end": 58.0,
+            "text": " Now for our problem, we have n cross n size board."
+        },
+        {
+            "start": 58.0,
+            "end": 60.0,
+            "text": " We have n queens to place the board."
+        },
+        {
+            "start": 60.0,
+            "end": 64.0,
+            "text": " Queen is basically a chess piece which has some particular set of moves."
+        },
+        {
+            "start": 64.0,
+            "end": 69.0,
+            "text": " When we place the queen in the chess, let's suppose if we place the queen in any way."
+        },
+        {
+            "start": 69.0,
+            "end": 72.0,
+            "text": " And then we have to place the n queens in this way."
+        },
+        {
+            "start": 72.0,
+            "end": 74.0,
+            "text": " Such that they do not attack each other."
+        },
+        {
+            "start": 74.0,
+            "end": 80.0,
+            "text": " Which means if we place the queen here, then we will attack the other chess piece."
+        },
+        {
+            "start": 81.0,
+            "end": 89.0,
+            "text": " When the piece is vertically in its direction, or diagonally in its direction."
+        },
+        {
+            "start": 89.0,
+            "end": 98.0,
+            "text": " So if we place the queen in this box, then we cannot place the queen vertically in this cell."
+        },
+        {
+            "start": 98.0,
+            "end": 101.0,
+            "text": " We cannot place the queen horizontally in this cell."
+        },
+        {
+            "start": 101.0,
+            "end": 107.0,
+            "text": " If we talk about the left diagonal, then we cannot place the right diagonal."
+        },
+        {
+            "start": 108.0,
+            "end": 112.0,
+            "text": " If we place the inside of the cell, then we will attack the other two queens."
+        },
+        {
+            "start": 112.0,
+            "end": 116.0,
+            "text": " So for our problem, we have n queens to place the right diagonal."
+        },
+        {
+            "start": 116.0,
+            "end": 118.0,
+            "text": " Such that they do not attack each other."
+        },
+        {
+            "start": 118.0,
+            "end": 120.0,
+            "text": " Now we will solve this problem."
+        },
+        {
+            "start": 120.0,
+            "end": 125.0,
+            "text": " Now logically, what we are going to do is, we have 4 queens that we have to place."
+        },
+        {
+            "start": 125.0,
+            "end": 128.0,
+            "text": " We can start with our first cell."
+        },
+        {
+            "start": 128.0,
+            "end": 131.0,
+            "text": " And we can try to place the first queen here."
+        },
+        {
+            "start": 132.0,
+            "end": 137.0,
+            "text": " Let's suppose we have taken the first queen and we have placed the 0,0 cell on it."
+        },
+        {
+            "start": 137.0,
+            "end": 143.0,
+            "text": " Now as soon as we place the queen here, we know that no one can enter the row."
+        },
+        {
+            "start": 143.0,
+            "end": 150.0,
+            "text": " Neither can we enter the column, nor can we directly enter the row."
+        },
+        {
+            "start": 150.0,
+            "end": 157.0,
+            "text": " Because as soon as we try to place the second queen in the row, then we will attack each other."
+        },
+        {
+            "start": 157.0,
+            "end": 163.0,
+            "text": " If we place the second queen here, then we will attack each other diagonally."
+        },
+        {
+            "start": 163.0,
+            "end": 166.0,
+            "text": " Now this is an important point in the problem."
+        },
+        {
+            "start": 166.0,
+            "end": 168.0,
+            "text": " Because here we will redefine our problem."
+        },
+        {
+            "start": 168.0,
+            "end": 178.0,
+            "text": " Basically, if we know that any queen has placed the row in the row, then we cannot place the same row in the row."
+        },
+        {
+            "start": 178.0,
+            "end": 180.0,
+            "text": " Or we will attack each other."
+        },
+        {
+            "start": 180.0,
+            "end": 189.0,
+            "text": " So what we can redefine our problem is that we cannot place the end queens in the row."
+        },
+        {
+            "start": 189.0,
+            "end": 195.0,
+            "text": " Our problem is that we have to place the end queens in the row."
+        },
+        {
+            "start": 195.0,
+            "end": 203.0,
+            "text": " Because if we don't attack each other, we have to place the end queens in the row."
+        },
+        {
+            "start": 203.0,
+            "end": 206.0,
+            "text": " And we cannot place the same row in the row."
+        },
+        {
+            "start": 206.0,
+            "end": 212.0,
+            "text": " So basically, we need to find a arrangement that we can place the end queens in the row."
+        },
+        {
+            "start": 212.0,
+            "end": 216.0,
+            "text": " And as soon as we redefine our problem, our problem will be simple."
+        },
+        {
+            "start": 216.0,
+            "end": 223.0,
+            "text": " So basically, once we have placed the queen here, then we will replace the next queen in the row."
+        },
+        {
+            "start": 223.0,
+            "end": 225.0,
+            "text": " Then we will replace the next queen in the row."
+        },
+        {
+            "start": 225.0,
+            "end": 229.0,
+            "text": " So we will replace the other one in the row."
+        },
+        {
+            "start": 229.0,
+            "end": 233.0,
+            "text": " Let's suppose we placed the first queen in the row."
+        },
+        {
+            "start": 233.0,
+            "end": 237.0,
+            "text": " This is my row number 1, row number 2, row number 3."
+        },
+        {
+            "start": 237.0,
+            "end": 242.0,
+            "text": " Let's say we are saying this is queen 2, this is queen 3, this is queen 4."
+        },
+        {
+            "start": 242.0,
+            "end": 246.0,
+            "text": " Now, when we place the next queen, let's suppose we have placed the queue 2 here."
+        },
+        {
+            "start": 246.0,
+            "end": 248.0,
+            "text": " As soon as we place the queen 2, we will place the queue 2 here."
+        },
+        {
+            "start": 248.0,
+            "end": 250.0,
+            "text": " We know that both of us are attacking each other."
+        },
+        {
+            "start": 250.0,
+            "end": 252.0,
+            "text": " So we cannot place the queue here."
+        },
+        {
+            "start": 252.0,
+            "end": 254.0,
+            "text": " We will check the next place."
+        },
+        {
+            "start": 254.0,
+            "end": 256.0,
+            "text": " We know that we are attacking each other diagonally."
+        },
+        {
+            "start": 256.0,
+            "end": 257.0,
+            "text": " So we will not place the queue here."
+        },
+        {
+            "start": 257.0,
+            "end": 259.0,
+            "text": " We will pick the next place."
+        },
+        {
+            "start": 259.0,
+            "end": 262.0,
+            "text": " Now this is what we call a safe place."
+        },
+        {
+            "start": 262.0,
+            "end": 266.0,
+            "text": " This is a safe place for our queen because we are not attacking each other."
+        },
+        {
+            "start": 266.0,
+            "end": 271.0,
+            "text": " So we have placed the second row in the queue 2 for a proper position."
+        },
+        {
+            "start": 271.0,
+            "end": 277.0,
+            "text": " Now, we have also got a problem that why we have to place the queue 3 here in the second row?"
+        },
+        {
+            "start": 277.0,
+            "end": 278.0,
+            "text": " Or in the third row?"
+        },
+        {
+            "start": 278.0,
+            "end": 280.0,
+            "text": " So why we have to place the queue 3 here?"
+        },
+        {
+            "start": 280.0,
+            "end": 283.0,
+            "text": " First of all, we will find the second row here."
+        },
+        {
+            "start": 283.0,
+            "end": 286.0,
+            "text": " Then we are going to try to place it in the second row."
+        },
+        {
+            "start": 286.0,
+            "end": 288.0,
+            "text": " Here, we are attacking each other."
+        },
+        {
+            "start": 288.0,
+            "end": 291.0,
+            "text": " If we place the queue 2 here, we will also attack vertically."
+        },
+        {
+            "start": 291.0,
+            "end": 297.0,
+            "text": " And if we try to place it in the last cell, then we will also attack each other diagonally."
+        },
+        {
+            "start": 297.0,
+            "end": 299.0,
+            "text": " Now this is an important moment."
+        },
+        {
+            "start": 299.0,
+            "end": 303.0,
+            "text": " We know that we have placed the queue 2 in the arrangement."
+        },
+        {
+            "start": 303.0,
+            "end": 305.0,
+            "text": " That is not a correct arrangement."
+        },
+        {
+            "start": 305.0,
+            "end": 307.0,
+            "text": " Why is it not a correct arrangement?"
+        },
+        {
+            "start": 307.0,
+            "end": 310.0,
+            "text": " Because if we place the queue 3 here,"
+        },
+        {
+            "start": 310.0,
+            "end": 313.0,
+            "text": " then we will not place the third row in the third row."
+        },
+        {
+            "start": 313.0,
+            "end": 316.0,
+            "text": " There is no such space for the safe."
+        },
+        {
+            "start": 316.0,
+            "end": 319.0,
+            "text": " And that is why we are going to track back here."
+        },
+        {
+            "start": 319.0,
+            "end": 323.0,
+            "text": " The third row can not be placed in the third row."
+        },
+        {
+            "start": 323.0,
+            "end": 326.0,
+            "text": " But the second row can be placed in the second row."
+        },
+        {
+            "start": 326.0,
+            "end": 328.0,
+            "text": " Let me just change the row numbers."
+        },
+        {
+            "start": 328.0,
+            "end": 330.0,
+            "text": " This is my row 1."
+        },
+        {
+            "start": 330.0,
+            "end": 331.0,
+            "text": " This is my row 2."
+        },
+        {
+            "start": 331.0,
+            "end": 332.0,
+            "text": " Row 3."
+        },
+        {
+            "start": 332.0,
+            "end": 333.0,
+            "text": " Row 4."
+        },
+        {
+            "start": 333.0,
+            "end": 335.0,
+            "text": " The second row can be placed in the second row."
+        },
+        {
+            "start": 335.0,
+            "end": 336.0,
+            "text": " This is a wrong position."
+        },
+        {
+            "start": 336.0,
+            "end": 338.0,
+            "text": " So, we cannot place the queue here."
+        },
+        {
+            "start": 338.0,
+            "end": 340.0,
+            "text": " We cannot place the queue here."
+        },
+        {
+            "start": 340.0,
+            "end": 342.0,
+            "text": " Because we can't place the queue here."
+        },
+        {
+            "start": 342.0,
+            "end": 343.0,
+            "text": " Because we can't place the queue here."
+        },
+        {
+            "start": 343.0,
+            "end": 344.0,
+            "text": " So what we will do?"
+        },
+        {
+            "start": 344.0,
+            "end": 348.0,
+            "text": " Here, we are going to move the second queue to this place."
+        },
+        {
+            "start": 348.0,
+            "end": 350.0,
+            "text": " Now, we have a new arrangement."
+        },
+        {
+            "start": 350.0,
+            "end": 353.0,
+            "text": " We will try to place the queue 3 again."
+        },
+        {
+            "start": 353.0,
+            "end": 355.0,
+            "text": " So, the first queue 3 will come here."
+        },
+        {
+            "start": 355.0,
+            "end": 356.0,
+            "text": " We will see that this is not safe."
+        },
+        {
+            "start": 356.0,
+            "end": 357.0,
+            "text": " Because this is a track."
+        },
+        {
+            "start": 357.0,
+            "end": 359.0,
+            "text": " The second position will come here."
+        },
+        {
+            "start": 359.0,
+            "end": 361.0,
+            "text": " This is a safe space for us."
+        },
+        {
+            "start": 361.0,
+            "end": 363.0,
+            "text": " Because there is no other queue here."
+        },
+        {
+            "start": 363.0,
+            "end": 365.0,
+            "text": " So, we have placed the three queens."
+        },
+        {
+            "start": 365.0,
+            "end": 368.0,
+            "text": " Now, we will place the fourth queue in the fourth row."
+        },
+        {
+            "start": 368.0,
+            "end": 370.0,
+            "text": " The first position is here."
+        },
+        {
+            "start": 370.0,
+            "end": 371.0,
+            "text": " But here, we will also attack the queue."
+        },
+        {
+            "start": 371.0,
+            "end": 373.0,
+            "text": " We will also attack the second position."
+        },
+        {
+            "start": 373.0,
+            "end": 375.0,
+            "text": " Here, we will attack the third position."
+        },
+        {
+            "start": 375.0,
+            "end": 377.0,
+            "text": " Here, we will attack the third position."
+        },
+        {
+            "start": 377.0,
+            "end": 379.0,
+            "text": " Here, we will attack the queue."
+        },
+        {
+            "start": 379.0,
+            "end": 384.0,
+            "text": " So, basically, we have no safe space to place the fourth queue."
+        },
+        {
+            "start": 384.0,
+            "end": 388.0,
+            "text": " The first thing we have to do is not place the last queen."
+        },
+        {
+            "start": 388.0,
+            "end": 390.0,
+            "text": " That is not the correct position."
+        },
+        {
+            "start": 390.0,
+            "end": 392.0,
+            "text": " So, we will also track the back."
+        },
+        {
+            "start": 392.0,
+            "end": 393.0,
+            "text": " We will track the back."
+        },
+        {
+            "start": 393.0,
+            "end": 395.0,
+            "text": " We can place the queue 4 here."
+        },
+        {
+            "start": 395.0,
+            "end": 398.0,
+            "text": " We will place the queue 3 on the other side."
+        },
+        {
+            "start": 398.0,
+            "end": 400.0,
+            "text": " We can place the queue here."
+        },
+        {
+            "start": 400.0,
+            "end": 402.0,
+            "text": " We have already checked the queue."
+        },
+        {
+            "start": 402.0,
+            "end": 404.0,
+            "text": " This is apparently also unsafe."
+        },
+        {
+            "start": 404.0,
+            "end": 407.0,
+            "text": " Now, we will try to position the next cell."
+        },
+        {
+            "start": 407.0,
+            "end": 409.0,
+            "text": " We are also attacking."
+        },
+        {
+            "start": 409.0,
+            "end": 410.0,
+            "text": " This is also attacking."
+        },
+        {
+            "start": 410.0,
+            "end": 413.0,
+            "text": " That is, the queue 3 is not a way to place the other queue."
+        },
+        {
+            "start": 413.0,
+            "end": 417.0,
+            "text": " So, we will try to change the queue 2 by back."
+        },
+        {
+            "start": 417.0,
+            "end": 421.0,
+            "text": " We saw that this and this position are not safe."
+        },
+        {
+            "start": 421.0,
+            "end": 423.0,
+            "text": " Now, this is not safe."
+        },
+        {
+            "start": 423.0,
+            "end": 426.0,
+            "text": " We have not found out that the queue 2 is not safe."
+        },
+        {
+            "start": 426.0,
+            "end": 430.0,
+            "text": " So, we will go back and try to change the queue 1."
+        },
+        {
+            "start": 430.0,
+            "end": 433.0,
+            "text": " Because if we place the queue 1 in this cell,"
+        },
+        {
+            "start": 433.0,
+            "end": 436.0,
+            "text": " we will not find any way to place the end queens."
+        },
+        {
+            "start": 436.0,
+            "end": 440.0,
+            "text": " So, what we will do is, we will try to place the queue 1 in the second column now."
+        },
+        {
+            "start": 440.0,
+            "end": 443.0,
+            "text": " Now, as we have placed the queue 2 here,"
+        },
+        {
+            "start": 443.0,
+            "end": 445.0,
+            "text": " we will try to place the queue 2 here."
+        },
+        {
+            "start": 445.0,
+            "end": 446.0,
+            "text": " This is attacking."
+        },
+        {
+            "start": 446.0,
+            "end": 448.0,
+            "text": " This is attacking position."
+        },
+        {
+            "start": 448.0,
+            "end": 450.0,
+            "text": " This is attacking position."
+        },
+        {
+            "start": 450.0,
+            "end": 451.0,
+            "text": " This cell is safe for us."
+        },
+        {
+            "start": 451.0,
+            "end": 453.0,
+            "text": " We will place the queue 3 here."
+        },
+        {
+            "start": 453.0,
+            "end": 455.0,
+            "text": " We will check the first one here."
+        },
+        {
+            "start": 455.0,
+            "end": 456.0,
+            "text": " This is a safe cell."
+        },
+        {
+            "start": 456.0,
+            "end": 458.0,
+            "text": " Because there is no queen here."
+        },
+        {
+            "start": 458.0,
+            "end": 460.0,
+            "text": " We will place the queue 4 here."
+        },
+        {
+            "start": 460.0,
+            "end": 462.0,
+            "text": " We will attack queue 3 here."
+        },
+        {
+            "start": 462.0,
+            "end": 464.0,
+            "text": " We will attack queue 1 here."
+        },
+        {
+            "start": 464.0,
+            "end": 466.0,
+            "text": " This is a safe space where no one is attacking."
+        },
+        {
+            "start": 466.0,
+            "end": 469.0,
+            "text": " So, this is a unique position for us."
+        },
+        {
+            "start": 469.0,
+            "end": 472.0,
+            "text": " Where the end queens are placed in their cell."
+        },
+        {
+            "start": 472.0,
+            "end": 475.0,
+            "text": " And no queen is attacking one another."
+        },
+        {
+            "start": 475.0,
+            "end": 478.0,
+            "text": " This is our only possible solution that we have."
+        },
+        {
+            "start": 478.0,
+            "end": 482.0,
+            "text": " So, we will solve the end queens problem in 2 steps."
+        },
+        {
+            "start": 482.0,
+            "end": 485.0,
+            "text": " The first step is to redefine our problem."
+        },
+        {
+            "start": 485.0,
+            "end": 488.0,
+            "text": " We have redefined the problem and said that"
+        },
+        {
+            "start": 488.0,
+            "end": 492.0,
+            "text": " we cannot place the end queens in the end."
+        },
+        {
+            "start": 492.0,
+            "end": 496.0,
+            "text": " We are placing the end queens in different rows."
+        },
+        {
+            "start": 496.0,
+            "end": 498.0,
+            "text": " And the second part of the problem is that"
+        },
+        {
+            "start": 498.0,
+            "end": 501.0,
+            "text": " we will place the queue on the cell."
+        },
+        {
+            "start": 501.0,
+            "end": 503.0,
+            "text": " Where the queen is safe."
+        },
+        {
+            "start": 503.0,
+            "end": 505.0,
+            "text": " Where no one is attacking another queen."
+        },
+        {
+            "start": 505.0,
+            "end": 508.0,
+            "text": " So, first of all, we solve the first part of the problem."
+        },
+        {
+            "start": 508.0,
+            "end": 511.0,
+            "text": " Which is to create this recursive function."
+        },
+        {
+            "start": 511.0,
+            "end": 515.0,
+            "text": " To write this recursive function, we can make a function called end queens."
+        },
+        {
+            "start": 515.0,
+            "end": 518.0,
+            "text": " End queens will come in our border."
+        },
+        {
+            "start": 518.0,
+            "end": 521.0,
+            "text": " The second part of the problem is that the row"
+        },
+        {
+            "start": 521.0,
+            "end": 524.0,
+            "text": " which we want to place in the row in the row"
+        },
+        {
+            "start": 524.0,
+            "end": 526.0,
+            "text": " we want to place in the row."
+        },
+        {
+            "start": 526.0,
+            "end": 528.0,
+            "text": " So, we can pass the end value in this."
+        },
+        {
+            "start": 528.0,
+            "end": 531.0,
+            "text": " And let's make this function of void type."
+        },
+        {
+            "start": 531.0,
+            "end": 535.0,
+            "text": " To place the end queens, we need to place the end queens in this row"
+        },
+        {
+            "start": 535.0,
+            "end": 537.0,
+            "text": " in a particular position."
+        },
+        {
+            "start": 537.0,
+            "end": 538.0,
+            "text": " So, what we will do?"
+        },
+        {
+            "start": 538.0,
+            "end": 543.0,
+            "text": " We can run a loop from J equal to n."
+        },
+        {
+            "start": 543.0,
+            "end": 549.0,
+            "text": " And here, we will try to place the end queens in the row"
+        },
+        {
+            "start": 549.0,
+            "end": 552.0,
+            "text": " and try to place the end queens in each column."
+        },
+        {
+            "start": 552.0,
+            "end": 555.0,
+            "text": " The end queens will basically place the end queens in the row."
+        },
+        {
+            "start": 555.0,
+            "end": 558.0,
+            "text": " We will make a board from this way."
+        },
+        {
+            "start": 558.0,
+            "end": 561.0,
+            "text": " We can assign a character in which we can assign a equal to n."
+        },
+        {
+            "start": 561.0,
+            "end": 564.0,
+            "text": " If we have a queen in the row, then what is the character?"
+        },
+        {
+            "start": 564.0,
+            "end": 566.0,
+            "text": " That means, there is a queen in the row."
+        },
+        {
+            "start": 566.0,
+            "end": 569.0,
+            "text": " Now, when we place the queen, we will place the queen in the row"
+        },
+        {
+            "start": 569.0,
+            "end": 572.0,
+            "text": " when we place the queen in this particular position."
+        },
+        {
+            "start": 572.0,
+            "end": 575.0,
+            "text": " So, here, we can place a check."
+        },
+        {
+            "start": 575.0,
+            "end": 578.0,
+            "text": " We will create a separate function called a safe."
+        },
+        {
+            "start": 578.0,
+            "end": 580.0,
+            "text": " We will check the queen here."
+        },
+        {
+            "start": 580.0,
+            "end": 581.0,
+            "text": " Is it safe?"
+        },
+        {
+            "start": 581.0,
+            "end": 583.0,
+            "text": " In which we can pass the board."
+        },
+        {
+            "start": 583.0,
+            "end": 587.0,
+            "text": " We can pass the end and the end of the column value."
+        },
+        {
+            "start": 587.0,
+            "end": 592.0,
+            "text": " And if the queen is to place the queen here, then we will place the queen here."
+        },
+        {
+            "start": 592.0,
+            "end": 596.0,
+            "text": " And once we place the queen in this particular row,"
+        },
+        {
+            "start": 596.0,
+            "end": 599.0,
+            "text": " then we can place the queen in the row next to the row."
+        },
+        {
+            "start": 599.0,
+            "end": 603.0,
+            "text": " So, for the next row, we can place the same function called in the row."
+        },
+        {
+            "start": 603.0,
+            "end": 605.0,
+            "text": " Which is n queens."
+        },
+        {
+            "start": 605.0,
+            "end": 607.0,
+            "text": " Just that we will pass the board."
+        },
+        {
+            "start": 607.0,
+            "end": 609.0,
+            "text": " The row plus 1."
+        },
+        {
+            "start": 609.0,
+            "end": 611.0,
+            "text": " And we will place the end value."
+        },
+        {
+            "start": 611.0,
+            "end": 615.0,
+            "text": " So, recursively, first of all, we will place the row equal to 0."
+        },
+        {
+            "start": 615.0,
+            "end": 620.0,
+            "text": " Then, row equal to 1 will place the end of the row equal to 2 which is equal to 3."
+        },
+        {
+            "start": 620.0,
+            "end": 624.0,
+            "text": " And that is why, after the number of rows will be equal to n."
+        },
+        {
+            "start": 654.0,
+            "end": 658.8,
+            "text": " function call can enter a core parameter which is my answer which is the answer to all the answers"
+        },
+        {
+            "start": 658.8,
+            "end": 663.0,
+            "text": " which will store all the possible board configurations."
+        },
+        {
+            "start": 663.0,
+            "end": 666.0,
+            "text": " Now the most important step is the backtracking step."
+        },
+        {
+            "start": 666.0,
+            "end": 669.0,
+            "text": " Now what does backtracking step mean?"
+        },
+        {
+            "start": 669.0,
+            "end": 674.0,
+            "text": " Suppose if we look at our chess board in a way which has empty spaces,"
+        },
+        {
+            "start": 674.0,
+            "end": 676.0,
+            "text": " we are trying to represent them using a dot."
+        },
+        {
+            "start": 676.0,
+            "end": 679.0,
+            "text": " At first we placed our queen in the cell."
+        },
+        {
+            "start": 679.0,
+            "end": 681.0,
+            "text": " After placing the queen in this cell,"
+        },
+        {
+            "start": 681.0,
+            "end": 683.0,
+            "text": " we saw all the possible configurations."
+        },
+        {
+            "start": 683.0,
+            "end": 687.0,
+            "text": " After that we have to place our queen in the cell."
+        },
+        {
+            "start": 687.0,
+            "end": 689.0,
+            "text": " So we will send our queen in the cell."
+        },
+        {
+            "start": 689.0,
+            "end": 692.0,
+            "text": " So the last cell which was placed in the first queen,"
+        },
+        {
+            "start": 692.0,
+            "end": 696.0,
+            "text": " when we come back and come back from the school,"
+        },
+        {
+            "start": 696.0,
+            "end": 700.0,
+            "text": " we have to create an empty cell from there and create a new queen."
+        },
+        {
+            "start": 700.0,
+            "end": 704.0,
+            "text": " So that we can place the queen in the next cell."
+        },
+        {
+            "start": 704.0,
+            "end": 707.0,
+            "text": " So in the backtracking step, where we placed the queen,"
+        },
+        {
+            "start": 707.0,
+            "end": 712.0,
+            "text": " we have placed the board of row,"
+        },
+        {
+            "start": 712.0,
+            "end": 714.0,
+            "text": " which is our column,"
+        },
+        {
+            "start": 714.0,
+            "end": 718.0,
+            "text": " we will place a dot character which represents"
+        },
+        {
+            "start": 718.0,
+            "end": 720.0,
+            "text": " that we placed the queen in the first row."
+        },
+        {
+            "start": 720.0,
+            "end": 722.0,
+            "text": " Then we have called the recursive call,"
+        },
+        {
+            "start": 722.0,
+            "end": 725.0,
+            "text": " we have made the configuration of further queens and when we come back,"
+        },
+        {
+            "start": 725.0,
+            "end": 729.0,
+            "text": " we are creating our empty spaces here."
+        },
+        {
+            "start": 729.0,
+            "end": 733.0,
+            "text": " So this is what the if statement and the for loop is going to look like."
+        },
+        {
+            "start": 733.0,
+            "end": 735.0,
+            "text": " This is our if statement,"
+        },
+        {
+            "start": 735.0,
+            "end": 737.0,
+            "text": " we will check before placing the queen."
+        },
+        {
+            "start": 737.0,
+            "end": 739.0,
+            "text": " We will place the queen in the second row."
+        },
+        {
+            "start": 739.0,
+            "end": 742.0,
+            "text": " If it is safe, we will place the queen in the next row."
+        },
+        {
+            "start": 742.0,
+            "end": 746.0,
+            "text": " And we will come back and come back and come back and create the empty space there."
+        },
+        {
+            "start": 746.0,
+            "end": 750.0,
+            "text": " So that we can place the queen in the next cell in the next row."
+        },
+        {
+            "start": 750.0,
+            "end": 752.0,
+            "text": " So this is the first part of the problem."
+        },
+        {
+            "start": 752.0,
+            "end": 754.0,
+            "text": " Let's write a code for this."
+        },
+        {
+            "start": 754.0,
+            "end": 759.0,
+            "text": " The code in the chest board is basically a vector of string."
+        },
+        {
+            "start": 759.0,
+            "end": 761.0,
+            "text": " So we have given a vector of string."
+        },
+        {
+            "start": 761.0,
+            "end": 763.0,
+            "text": " So we will do this on our board."
+        },
+        {
+            "start": 763.0,
+            "end": 766.0,
+            "text": " And the board in our chest is shown in this way."
+        },
+        {
+            "start": 766.0,
+            "end": 768.0,
+            "text": " In which we represent a string,"
+        },
+        {
+            "start": 768.0,
+            "end": 770.0,
+            "text": " we represent a row."
+        },
+        {
+            "start": 770.0,
+            "end": 775.0,
+            "text": " Now in the question, we have a board and we have to store all the possible board configurations"
+        },
+        {
+            "start": 775.0,
+            "end": 777.0,
+            "text": " in our answer."
+        },
+        {
+            "start": 777.0,
+            "end": 779.0,
+            "text": " We get a possible solution."
+        },
+        {
+            "start": 779.0,
+            "end": 781.0,
+            "text": " So let's make a function."
+        },
+        {
+            "start": 781.0,
+            "end": 783.0,
+            "text": " Let's call it N queens."
+        },
+        {
+            "start": 783.0,
+            "end": 786.0,
+            "text": " We will pass the N queens in one of the two."
+        },
+        {
+            "start": 786.0,
+            "end": 788.0,
+            "text": " So vector of string board."
+        },
+        {
+            "start": 788.0,
+            "end": 790.0,
+            "text": " Let's pass it using reference."
+        },
+        {
+            "start": 790.0,
+            "end": 792.0,
+            "text": " We will pass our row number."
+        },
+        {
+            "start": 792.0,
+            "end": 794.0,
+            "text": " We will pass our integer N."
+        },
+        {
+            "start": 794.0,
+            "end": 800.0,
+            "text": " And we are going to pass this answer value in which we can store all the board configurations."
+        },
+        {
+            "start": 800.0,
+            "end": 806.0,
+            "text": " Now let's find out the function in all the possible columns."
+        },
+        {
+            "start": 806.0,
+            "end": 808.0,
+            "text": " We have to check J0 and Jn."
+        },
+        {
+            "start": 808.0,
+            "end": 813.0,
+            "text": " If we can place our queen at the position board,"
+        },
+        {
+            "start": 813.0,
+            "end": 815.0,
+            "text": " row, comma, j."
+        },
+        {
+            "start": 816.0,
+            "end": 818.0,
+            "text": " If we can place the queen here,"
+        },
+        {
+            "start": 818.0,
+            "end": 820.0,
+            "text": " we will place our queen in that case."
+        },
+        {
+            "start": 820.0,
+            "end": 823.0,
+            "text": " And the condition of placing the queen is called as a guard."
+        },
+        {
+            "start": 823.0,
+            "end": 825.0,
+            "text": " We will make a second function called as a safe."
+        },
+        {
+            "start": 825.0,
+            "end": 830.0,
+            "text": " This function will check that the queen is not safe"
+        },
+        {
+            "start": 830.0,
+            "end": 832.0,
+            "text": " to place the queen on this position."
+        },
+        {
+            "start": 832.0,
+            "end": 836.0,
+            "text": " We can pass the board in this function and the row and Jn are the values of the queen."
+        },
+        {
+            "start": 836.0,
+            "end": 839.0,
+            "text": " If the queen is safe to place the queen here,"
+        },
+        {
+            "start": 839.0,
+            "end": 842.0,
+            "text": " we will place the queen here and we will place the call in the second row."
+        },
+        {
+            "start": 842.0,
+            "end": 846.0,
+            "text": " We will pass the queen by passing our board this time."
+        },
+        {
+            "start": 846.0,
+            "end": 848.0,
+            "text": " N and our answer."
+        },
+        {
+            "start": 848.0,
+            "end": 851.0,
+            "text": " And when we come back and track it back,"
+        },
+        {
+            "start": 851.0,
+            "end": 855.0,
+            "text": " we will place this space with the dot."
+        },
+        {
+            "start": 855.0,
+            "end": 857.0,
+            "text": " Now we have placed the queen here."
+        },
+        {
+            "start": 857.0,
+            "end": 861.0,
+            "text": " The base is for us that if the value of the row is equal to N,"
+        },
+        {
+            "start": 861.0,
+            "end": 867.0,
+            "text": " we will put the word in the answer in the case of the board configuration."
+        },
+        {
+            "start": 867.0,
+            "end": 870.0,
+            "text": " This is the answer and we will do it from here."
+        },
+        {
+            "start": 870.0,
+            "end": 875.0,
+            "text": " So this is the logic to place the queen's recursively in N different rows."
+        },
+        {
+            "start": 875.0,
+            "end": 879.0,
+            "text": " We can call our N queen's value function."
+        },
+        {
+            "start": 879.0,
+            "end": 881.0,
+            "text": " We will pass the board,"
+        },
+        {
+            "start": 881.0,
+            "end": 883.0,
+            "text": " we will pass the row number which is equal to 0,"
+        },
+        {
+            "start": 883.0,
+            "end": 886.0,
+            "text": " our N and our answer."
+        },
+        {
+            "start": 886.0,
+            "end": 889.0,
+            "text": " And last we can return our answer to the last question."
+        },
+        {
+            "start": 889.0,
+            "end": 891.0,
+            "text": " Now the logic in the logic is missing one thing"
+        },
+        {
+            "start": 891.0,
+            "end": 897.0,
+            "text": " that how we will check that we will place the queen in any row safe."
+        },
+        {
+            "start": 897.0,
+            "end": 899.0,
+            "text": " Now we will check the queen's safety."
+        },
+        {
+            "start": 899.0,
+            "end": 901.0,
+            "text": " We will have to check three things."
+        },
+        {
+            "start": 901.0,
+            "end": 905.0,
+            "text": " First we need to save our queen horizontally."
+        },
+        {
+            "start": 905.0,
+            "end": 908.0,
+            "text": " Secondly we need to save vertically vertically."
+        },
+        {
+            "start": 908.0,
+            "end": 912.0,
+            "text": " And third, our queen is diagonally safe."
+        },
+        {
+            "start": 912.0,
+            "end": 914.0,
+            "text": " How we will check this?"
+        },
+        {
+            "start": 914.0,
+            "end": 916.0,
+            "text": " Let us take an example of an arbitrary queen."
+        },
+        {
+            "start": 916.0,
+            "end": 919.0,
+            "text": " Let us suppose we want to place our queen here."
+        },
+        {
+            "start": 919.0,
+            "end": 923.0,
+            "text": " Now how we will check if this queen is going to be horizontally safe?"
+        },
+        {
+            "start": 923.0,
+            "end": 925.0,
+            "text": " Basically we need to place the queen here."
+        },
+        {
+            "start": 925.0,
+            "end": 930.0,
+            "text": " We can check that there is no more queen in the same row which exists."
+        },
+        {
+            "start": 930.0,
+            "end": 933.0,
+            "text": " So whatever we have has the same value,"
+        },
+        {
+            "start": 933.0,
+            "end": 934.0,
+            "text": " that is, within this cell,"
+        },
+        {
+            "start": 934.0,
+            "end": 938.0,
+            "text": " if we have the same row given and we have the column given."
+        },
+        {
+            "start": 938.0,
+            "end": 941.0,
+            "text": " So for the same row, we will check all the columns"
+        },
+        {
+            "start": 941.0,
+            "end": 944.0,
+            "text": " that there is no more queen in the same row."
+        },
+        {
+            "start": 944.0,
+            "end": 949.0,
+            "text": " So to check horizontally, we can run a loop from J is equal to 0 to N."
+        },
+        {
+            "start": 949.0,
+            "end": 953.0,
+            "text": " Where we will check that if we have the same row in the board,"
+        },
+        {
+            "start": 953.0,
+            "end": 956.0,
+            "text": " then we will have the same row in any other column."
+        },
+        {
+            "start": 956.0,
+            "end": 958.0,
+            "text": " If there is another queen that exists,"
+        },
+        {
+            "start": 958.0,
+            "end": 961.0,
+            "text": " in that case we will get to know that this is an unsafe position."
+        },
+        {
+            "start": 961.0,
+            "end": 963.0,
+            "text": " And here we will return our false value."
+        },
+        {
+            "start": 963.0,
+            "end": 965.0,
+            "text": " So in this way we will check horizontally."
+        },
+        {
+            "start": 965.0,
+            "end": 969.0,
+            "text": " To check vertically, we can check the same column inside."
+        },
+        {
+            "start": 969.0,
+            "end": 972.0,
+            "text": " For all the different rows, there is no more queen in the same row."
+        },
+        {
+            "start": 972.0,
+            "end": 977.0,
+            "text": " So to check vertically, we can run a loop from J is equal to 0 to N."
+        },
+        {
+            "start": 977.0,
+            "end": 980.0,
+            "text": " Where we will check that on the same board,"
+        },
+        {
+            "start": 980.0,
+            "end": 982.0,
+            "text": " for all the different rows and the same column."
+        },
+        {
+            "start": 982.0,
+            "end": 985.0,
+            "text": " Here the row is the same, here the column is the same."
+        },
+        {
+            "start": 985.0,
+            "end": 988.0,
+            "text": " Is there any other queen that exists?"
+        },
+        {
+            "start": 988.0,
+            "end": 992.0,
+            "text": " And if there exists, in that case we are going to return the false value."
+        },
+        {
+            "start": 992.0,
+            "end": 995.0,
+            "text": " So these are very easy steps to check horizontally and vertically."
+        },
+        {
+            "start": 995.0,
+            "end": 997.0,
+            "text": " Now how we will check diagonally?"
+        },
+        {
+            "start": 997.0,
+            "end": 1000.0,
+            "text": " Let's check diagonally. Let's take an example of this cell."
+        },
+        {
+            "start": 1000.0,
+            "end": 1003.0,
+            "text": " Now we know that we are placing row-wise queens."
+        },
+        {
+            "start": 1003.0,
+            "end": 1006.0,
+            "text": " So if queen is trying to place here,"
+        },
+        {
+            "start": 1006.0,
+            "end": 1009.0,
+            "text": " then we know that there is no other queen in the bottom."
+        },
+        {
+            "start": 1009.0,
+            "end": 1013.0,
+            "text": " So we need to check diagonally on both the rows."
+        },
+        {
+            "start": 1013.0,
+            "end": 1016.0,
+            "text": " First of all, we will take our left diagonal."
+        },
+        {
+            "start": 1016.0,
+            "end": 1019.0,
+            "text": " For our queen, let's suppose we take the example of cell."
+        },
+        {
+            "start": 1019.0,
+            "end": 1022.0,
+            "text": " For this cell, the left diagonal exists,"
+        },
+        {
+            "start": 1022.0,
+            "end": 1023.0,
+            "text": " that is this diagonal."
+        },
+        {
+            "start": 1023.0,
+            "end": 1030.0,
+            "text": " Now the special thing is that if this value is R comma C,"
+        },
+        {
+            "start": 1030.0,
+            "end": 1032.0,
+            "text": " that is, if this cell is R comma C,"
+        },
+        {
+            "start": 1032.0,
+            "end": 1035.0,
+            "text": " then this value that will be the cell diagonally up,"
+        },
+        {
+            "start": 1035.0,
+            "end": 1038.0,
+            "text": " this is equal to R minus 1 comma C minus 1."
+        },
+        {
+            "start": 1038.0,
+            "end": 1043.0,
+            "text": " This will have another value that will be R minus 2 comma C minus 2."
+        },
+        {
+            "start": 1043.0,
+            "end": 1045.0,
+            "text": " So in this way, how we can go diagonally?"
+        },
+        {
+            "start": 1045.0,
+            "end": 1048.0,
+            "text": " Let's go to row and column minus minus minus."
+        },
+        {
+            "start": 1048.0,
+            "end": 1053.0,
+            "text": " Basically, what it means is that if we want to check the left diagonal,"
+        },
+        {
+            "start": 1053.0,
+            "end": 1056.0,
+            "text": " then we can go to a loop, where the value of i will start with R,"
+        },
+        {
+            "start": 1056.0,
+            "end": 1058.0,
+            "text": " j value will start with C."
+        },
+        {
+            "start": 1058.0,
+            "end": 1062.0,
+            "text": " Every time we will do i minus minus, j will do minus minus,"
+        },
+        {
+            "start": 1062.0,
+            "end": 1066.0,
+            "text": " until i is greater than 0, and my j is also greater than 0."
+        },
+        {
+            "start": 1067.0,
+            "end": 1070.0,
+            "text": " And we have to check every time that if we have a position in our board,"
+        },
+        {
+            "start": 1070.0,
+            "end": 1076.0,
+            "text": " i comma j, if we have a position in j, then we will return the false value in that case."
+        },
+        {
+            "start": 1076.0,
+            "end": 1079.0,
+            "text": " So in this way, we will check our left diagonal."
+        },
+        {
+            "start": 1079.0,
+            "end": 1083.0,
+            "text": " If we have a right diagonal, then let's suppose we have placed our queen here."
+        },
+        {
+            "start": 1083.0,
+            "end": 1088.0,
+            "text": " Now in the right diagonal, if this is my cell R comma C,"
+        },
+        {
+            "start": 1088.0,
+            "end": 1092.0,
+            "text": " then this cell is R minus 1 over the column plus 1 over the row."
+        },
+        {
+            "start": 1092.0,
+            "end": 1096.0,
+            "text": " This cell is R minus 1 C plus 1."
+        },
+        {
+            "start": 1096.0,
+            "end": 1100.0,
+            "text": " Similarly, this is R minus 2 C plus 2."
+        },
+        {
+            "start": 1100.0,
+            "end": 1102.0,
+            "text": " So we consider the right diagonal,"
+        },
+        {
+            "start": 1102.0,
+            "end": 1106.0,
+            "text": " we are going to minus the row and column plus 1 over the column."
+        },
+        {
+            "start": 1106.0,
+            "end": 1109.0,
+            "text": " So the pseudo code we have,"
+        },
+        {
+            "start": 1109.0,
+            "end": 1114.0,
+            "text": " that will be equal to this is my case for right diagonal."
+        },
+        {
+            "start": 1114.0,
+            "end": 1118.0,
+            "text": " Where we will start our i value with R,"
+        },
+        {
+            "start": 1118.0,
+            "end": 1120.0,
+            "text": " j value with C."
+        },
+        {
+            "start": 1120.0,
+            "end": 1123.0,
+            "text": " The row value is because we are decreasing it."
+        },
+        {
+            "start": 1123.0,
+            "end": 1126.0,
+            "text": " So until i is greater than equal to 0,"
+        },
+        {
+            "start": 1126.0,
+            "end": 1129.0,
+            "text": " and we are increasing the column value."
+        },
+        {
+            "start": 1129.0,
+            "end": 1132.0,
+            "text": " So until j, that is my column is less than n,"
+        },
+        {
+            "start": 1132.0,
+            "end": 1137.0,
+            "text": " then we will minus i and our j plus plus."
+        },
+        {
+            "start": 1137.0,
+            "end": 1141.0,
+            "text": " And we will check every time that if our board of i comma j"
+        },
+        {
+            "start": 1141.0,
+            "end": 1144.0,
+            "text": " is already a queen place,"
+        },
+        {
+            "start": 1144.0,
+            "end": 1146.0,
+            "text": " then we will return our false value."
+        },
+        {
+            "start": 1146.0,
+            "end": 1149.0,
+            "text": " Here we will place another queen,"
+        },
+        {
+            "start": 1149.0,
+            "end": 1152.0,
+            "text": " R comma C, and we will place another queen."
+        },
+        {
+            "start": 1152.0,
+            "end": 1155.0,
+            "text": " Otherwise the queens are going to attack each other."
+        },
+        {
+            "start": 1155.0,
+            "end": 1158.0,
+            "text": " So these are the four configurations,"
+        },
+        {
+            "start": 1158.0,
+            "end": 1162.0,
+            "text": " which we will check for vertical, horizontal and diagonal left and right."
+        },
+        {
+            "start": 1162.0,
+            "end": 1164.0,
+            "text": " So once we write this safe function,"
+        },
+        {
+            "start": 1164.0,
+            "end": 1167.0,
+            "text": " this safe function will be a Boolean function,"
+        },
+        {
+            "start": 1167.0,
+            "end": 1170.0,
+            "text": " which will return the true or false value."
+        },
+        {
+            "start": 1170.0,
+            "end": 1173.0,
+            "text": " First of all, we will pass our board."
+        },
+        {
+            "start": 1173.0,
+            "end": 1176.0,
+            "text": " This is our row and j."
+        },
+        {
+            "start": 1176.0,
+            "end": 1180.0,
+            "text": " And we will pass the value of n."
+        },
+        {
+            "start": 1180.0,
+            "end": 1183.0,
+            "text": " First of all, we will check horizontally."
+        },
+        {
+            "start": 1183.0,
+            "end": 1185.0,
+            "text": " And to check horizontally,"
+        },
+        {
+            "start": 1185.0,
+            "end": 1188.0,
+            "text": " we will get different columns for the same row."
+        },
+        {
+            "start": 1188.0,
+            "end": 1191.0,
+            "text": " j is equal to 0, j less than n, j plus plus."
+        },
+        {
+            "start": 1191.0,
+            "end": 1195.0,
+            "text": " If we find out that our board of row,"
+        },
+        {
+            "start": 1195.0,
+            "end": 1199.0,
+            "text": " j, there is a queen who already exists."
+        },
+        {
+            "start": 1199.0,
+            "end": 1202.0,
+            "text": " So in this case, we will return the false value."
+        },
+        {
+            "start": 1202.0,
+            "end": 1205.0,
+            "text": " Similarly, we will check vertically for one loop."
+        },
+        {
+            "start": 1205.0,
+            "end": 1208.0,
+            "text": " Similarly, we will get our loop."
+        },
+        {
+            "start": 1208.0,
+            "end": 1210.0,
+            "text": " So let's paste it."
+        },
+        {
+            "start": 1210.0,
+            "end": 1213.0,
+            "text": " We will vary our row, i."
+        },
+        {
+            "start": 1213.0,
+            "end": 1216.0,
+            "text": " So our row will be variable,"
+        },
+        {
+            "start": 1216.0,
+            "end": 1219.0,
+            "text": " but our column will be fixed."
+        },
+        {
+            "start": 1219.0,
+            "end": 1222.0,
+            "text": " We will go to the left side of the column,"
+        },
+        {
+            "start": 1222.0,
+            "end": 1225.0,
+            "text": " to start our i."
+        },
+        {
+            "start": 1225.0,
+            "end": 1228.0,
+            "text": " We will start our i."
+        },
+        {
+            "start": 1228.0,
+            "end": 1231.0,
+            "text": " So we will go to the right side of the column,"
+        },
+        {
+            "start": 1231.0,
+            "end": 1234.0,
+            "text": " till the i is greater than equal to 0,"
+        },
+        {
+            "start": 1234.0,
+            "end": 1237.0,
+            "text": " and j is greater than equal to 0."
+        },
+        {
+            "start": 1237.0,
+            "end": 1240.0,
+            "text": " Till the i is minus minus,"
+        },
+        {
+            "start": 1240.0,
+            "end": 1243.0,
+            "text": " and j is minus minus minus."
+        },
+        {
+            "start": 1243.0,
+            "end": 1247.0,
+            "text": " If we find out that our board of i, j,"
+        },
+        {
+            "start": 1247.0,
+            "end": 1251.0,
+            "text": " there is already a queen who already exists."
+        },
+        {
+            "start": 1251.0,
+            "end": 1255.0,
+            "text": " So in that case, we will return the false value."
+        },
+        {
+            "start": 1255.0,
+            "end": 1256.0,
+            "text": " Paste it."
+        },
+        {
+            "start": 1256.0,
+            "end": 1258.0,
+            "text": " In the right diagonal case,"
+        },
+        {
+            "start": 1258.0,
+            "end": 1260.0,
+            "text": " we will increase the column,"
+        },
+        {
+            "start": 1260.0,
+            "end": 1262.0,
+            "text": " till the j is less than n,"
+        },
+        {
+            "start": 1262.0,
+            "end": 1264.0,
+            "text": " j will be plus plus plus,"
+        },
+        {
+            "start": 1264.0,
+            "end": 1266.0,
+            "text": " and we will check the same thing every time."
+        },
+        {
+            "start": 1266.0,
+            "end": 1268.0,
+            "text": " If this function does not return the false value"
+        },
+        {
+            "start": 1268.0,
+            "end": 1270.0,
+            "text": " from all four conditions,"
+        },
+        {
+            "start": 1270.0,
+            "end": 1272.0,
+            "text": " then in that case, we will return the queen"
+        },
+        {
+            "start": 1272.0,
+            "end": 1273.0,
+            "text": " to be possible."
+        },
+        {
+            "start": 1273.0,
+            "end": 1276.0,
+            "text": " So here we will return our true value."
+        },
+        {
+            "start": 1276.0,
+            "end": 1279.0,
+            "text": " Similarly, this will work only on this function."
+        },
+        {
+            "start": 1279.0,
+            "end": 1282.0,
+            "text": " Now if we talk about the time complexity of this function,"
+        },
+        {
+            "start": 1282.0,
+            "end": 1284.0,
+            "text": " this is the end loop."
+        },
+        {
+            "start": 1284.0,
+            "end": 1288.0,
+            "text": " All the loops of our big-off end are only the time complexity"
+        },
+        {
+            "start": 1288.0,
+            "end": 1290.0,
+            "text": " of this function."
+        },
+        {
+            "start": 1290.0,
+            "end": 1292.0,
+            "text": " Now before calling our function,"
+        },
+        {
+            "start": 1292.0,
+            "end": 1295.0,
+            "text": " we want to initialize our empty chest board."
+        },
+        {
+            "start": 1295.0,
+            "end": 1297.0,
+            "text": " Basically, the question in us is given"
+        },
+        {
+            "start": 1297.0,
+            "end": 1299.0,
+            "text": " that we should have a board type."
+        },
+        {
+            "start": 1299.0,
+            "end": 1303.0,
+            "text": " Our board vector of string type."
+        },
+        {
+            "start": 1303.0,
+            "end": 1307.0,
+            "text": " In which our particular row is in a string form."
+        },
+        {
+            "start": 1307.0,
+            "end": 1310.0,
+            "text": " So if we want to initialize our board,"
+        },
+        {
+            "start": 1310.0,
+            "end": 1312.0,
+            "text": " then in our board,"
+        },
+        {
+            "start": 1312.0,
+            "end": 1314.0,
+            "text": " in starting,"
+        },
+        {
+            "start": 1314.0,
+            "end": 1316.0,
+            "text": " we should have a dot character,"
+        },
+        {
+            "start": 1316.0,
+            "end": 1318.0,
+            "text": " every single cell,"
+        },
+        {
+            "start": 1318.0,
+            "end": 1320.0,
+            "text": " to indicate that there is no queen on the board."
+        },
+        {
+            "start": 1320.0,
+            "end": 1322.0,
+            "text": " So the first row,"
+        },
+        {
+            "start": 1322.0,
+            "end": 1324.0,
+            "text": " we will initialize our four dots"
+        },
+        {
+            "start": 1324.0,
+            "end": 1326.0,
+            "text": " for the second row,"
+        },
+        {
+            "start": 1326.0,
+            "end": 1329.0,
+            "text": " and we will initialize our four dots for the second row."
+        },
+        {
+            "start": 1329.0,
+            "end": 1332.0,
+            "text": " So basically, we want to create our vector"
+        },
+        {
+            "start": 1332.0,
+            "end": 1334.0,
+            "text": " in the four strings in our vector."
+        },
+        {
+            "start": 1334.0,
+            "end": 1336.0,
+            "text": " So for that, whatever we create,"
+        },
+        {
+            "start": 1336.0,
+            "end": 1339.0,
+            "text": " our starting parameter can be n,"
+        },
+        {
+            "start": 1339.0,
+            "end": 1341.0,
+            "text": " and we are creating a vector."
+        },
+        {
+            "start": 1341.0,
+            "end": 1343.0,
+            "text": " With n strings,"
+        },
+        {
+            "start": 1343.0,
+            "end": 1345.0,
+            "text": " what value will be the string?"
+        },
+        {
+            "start": 1345.0,
+            "end": 1348.0,
+            "text": " To initialize it, we want to initialize our string."
+        },
+        {
+            "start": 1348.0,
+            "end": 1350.0,
+            "text": " With four characters,"
+        },
+        {
+            "start": 1350.0,
+            "end": 1352.0,
+            "text": " n characters,"
+        },
+        {
+            "start": 1352.0,
+            "end": 1354.0,
+            "text": " where each character is a dot."
+        },
+        {
+            "start": 1354.0,
+            "end": 1356.0,
+            "text": " So we will pass n,"
+        },
+        {
+            "start": 1356.0,
+            "end": 1359.0,
+            "text": " and here we are going to initialize this with n dots."
+        },
+        {
+            "start": 1359.0,
+            "end": 1362.0,
+            "text": " So the board initialization will be in some way."
+        },
+        {
+            "start": 1362.0,
+            "end": 1364.0,
+            "text": " So here, in the board,"
+        },
+        {
+            "start": 1364.0,
+            "end": 1366.0,
+            "text": " we will pass the size,"
+        },
+        {
+            "start": 1366.0,
+            "end": 1368.0,
+            "text": " and we will initialize our dots."
+        },
+        {
+            "start": 1368.0,
+            "end": 1370.0,
+            "text": " So this is the entire logic."
+        },
+        {
+            "start": 1370.0,
+            "end": 1372.0,
+            "text": " Let us run it,"
+        },
+        {
+            "start": 1372.0,
+            "end": 1374.0,
+            "text": " and let's submit the code."
+        },
+        {
+            "start": 1374.0,
+            "end": 1377.0,
+            "text": " So in this way, we solve our n queens problem."
+        },
+        {
+            "start": 1377.0,
+            "end": 1380.0,
+            "text": " Now, if we talk about the time complexity,"
+        },
+        {
+            "start": 1380.0,
+            "end": 1384.0,
+            "text": " we can think that we are going to calculate the time complexity."
+        },
+        {
+            "start": 1384.0,
+            "end": 1388.0,
+            "text": " Basically, our problem is that we have to place n queens"
+        },
+        {
+            "start": 1388.0,
+            "end": 1391.0,
+            "text": " in n different rows."
+        },
+        {
+            "start": 1391.0,
+            "end": 1393.0,
+            "text": " Now we know that our first queen is"
+        },
+        {
+            "start": 1393.0,
+            "end": 1395.0,
+            "text": " n choices."
+        },
+        {
+            "start": 1395.0,
+            "end": 1397.0,
+            "text": " So here, here, here, here,"
+        },
+        {
+            "start": 1397.0,
+            "end": 1399.0,
+            "text": " and here, we can also place n choices."
+        },
+        {
+            "start": 1399.0,
+            "end": 1401.0,
+            "text": " So here, we can also place n choices."
+        },
+        {
+            "start": 1401.0,
+            "end": 1403.0,
+            "text": " So here, we can't place n choices."
+        },
+        {
+            "start": 1403.0,
+            "end": 1405.0,
+            "text": " So here, our second queen can't place n."
+        },
+        {
+            "start": 1405.0,
+            "end": 1408.0,
+            "text": " So the choices of the two queens are by one degrees."
+        },
+        {
+            "start": 1408.0,
+            "end": 1411.0,
+            "text": " Similarly, the third queen has n minus two choices."
+        },
+        {
+            "start": 1411.0,
+            "end": 1413.0,
+            "text": " The fourth queen has n minus three choices."
+        },
+        {
+            "start": 1413.0,
+            "end": 1416.0,
+            "text": " So the total combinations are n factorial."
+        },
+        {
+            "start": 1416.0,
+            "end": 1419.0,
+            "text": " The time complexity of this problem"
+        },
+        {
+            "start": 1419.0,
+            "end": 1421.0,
+            "text": " is also n factorial."
+        },
+        {
+            "start": 1421.0,
+            "end": 1423.0,
+            "text": " So let us solve our n queens problem."
+        },
+        {
+            "start": 1423.0,
+            "end": 1425.0,
+            "text": " So I hope that today's lecture"
+        },
+        {
+            "start": 1425.0,
+            "end": 1427.0,
+            "text": " we will understand in detail that"
+        },
+        {
+            "start": 1427.0,
+            "end": 1429.0,
+            "text": " n queens problem is in the way"
+        },
+        {
+            "start": 1429.0,
+            "end": 1431.0,
+            "text": " recursion and backtracking play an important role."
+        },
+        {
+            "start": 1431.0,
+            "end": 1433.0,
+            "text": " In the way we can check every time"
+        },
+        {
+            "start": 1433.0,
+            "end": 1435.0,
+            "text": " for some reason,"
+        },
+        {
+            "start": 1435.0,
+            "end": 1437.0,
+            "text": " if it is safe to place a queen in that position."
+        },
+        {
+            "start": 1437.0,
+            "end": 1439.0,
+            "text": " Now, if we have successfully completed the chapter,"
+        },
+        {
+            "start": 1439.0,
+            "end": 1442.0,
+            "text": " we can mark our attendance down in the comments."
+        },
+        {
+            "start": 1442.0,
+            "end": 1445.0,
+            "text": " There is a related problem to n queens,"
+        },
+        {
+            "start": 1445.0,
+            "end": 1447.0,
+            "text": " which is called n knights."
+        },
+        {
+            "start": 1447.0,
+            "end": 1449.0,
+            "text": " If n queens are in good sense,"
+        },
+        {
+            "start": 1449.0,
+            "end": 1451.0,
+            "text": " we can solve n knights problem"
+        },
+        {
+            "start": 1451.0,
+            "end": 1453.0,
+            "text": " and solve it."
+        },
+        {
+            "start": 1453.0,
+            "end": 1455.0,
+            "text": " And that too, we will solve it very easily."
+        },
+        {
+            "start": 1455.0,
+            "end": 1457.0,
+            "text": " So I hope that we have learnt something new from today's lecture."
+        },
+        {
+            "start": 1457.0,
+            "end": 1459.0,
+            "text": " You can also share your progress with me on Twitter,"
+        },
+        {
+            "start": 1459.0,
+            "end": 1461.0,
+            "text": " which will be available in the description box."
+        },
+        {
+            "start": 1461.0,
+            "end": 1463.0,
+            "text": " Today, we will meet a next lecture"
+        },
+        {
+            "start": 1463.0,
+            "end": 1465.0,
+            "text": " and then keep learning and keep exploring."
+        }
+    ]
+}

@@ -1,0 +1,3683 @@
+{
+    "video_id": "6h1SucBNxgc",
+    "title": "Bridge in Graph using Tarjan's Algorithm | Critical Connections",
+    "language": "hi",
+    "text": " Hi, Do you want to develop your complete DSS series? And today we're going to learn about an important graph concept which is called Bridge in a Graph using Targins in Borton. Now if we want to ask any other question about this then we'll get a well-known word in this place. Also, there is a link for a company-wise DSS sheet in the description box. So let's talk about the concept first. We have to find out Bridge in a Graph. And what exactly is Bridge? The bridge in the Graph is a such edge that if we remove it, then our number of connected components will increase in Graph. Now what does it mean? Connected components means we have a graph in which all the graphs are available. Like if we see this graph so this is one single connected component because all of the vertices are connected with each other and we'll remove some edges inside it. Let's suppose we removed this edge after removing this edge we have a whole graph connected. So all the vertices are connected together. Similarly, if I remove this edge then all the vertices are connected. If we remove this edge, then all the vertices are connected. But if I remove this edge then we have this vertices connected into one connected component and this three-valve vertex is the second connected component. So, our graph has increased in the number of connected components because as we have increased this edge these two components are disconnected. So this edge going from the vertex 0 to vertex 3 is actually a bridge in the graph. Now what is the bridge basically? Conceptually, if we talk about it then we have the concept of the undidectored graphs and this is the concept of the bridge. And this is the edge which we removed. So, we have to remove this vertex from V vertex. We have to remove some of the vertices and V vertex is to remove some of the vertices but bridge is the single point of connection between these two subgraphs. Which we have removed as we have removed from these two vertices we have removed them so connection removes them. So, this connection removes them so, this subgraph will separate and this subgraph will separate and there is no alternate path between these two subgraphs. So, in today's lecture we basically have to solve this bridge problem where we have to figure out which edge of our edges are our bridge. And to solve this we are going to learn about a new algorithm which is called Targins algorithm. Now, Targins algorithm is actually very popular in terms of graph. Targins algorithm can be used for multiple things. Targins algorithm can be used for bridge problems. Targins algorithm can be used for finding an articulation point in graph which can be used for next lecture. And we will see what exactly is an articulation point and how Targins can be used. Targins algorithm can be used for finding the strong connected components. But today's lecture will focus on how to use Targins algorithm to find out the bridge in a graph. And this is a very important algorithm in graphs especially if we want to solve hard-level problems within graphs. So, in Targins algorithm, we basically use a DFS for depth search and with that we will use some additional properties and additional variables to solve the bridge problem. Now, the code of DFS, the code of DFS if we want to solve the problem within the medium-level hard-level then we should have our tips on DFS. And DFS is already discussing many lectures in our previous lecture. So, I hope that we will be able to remember the DFS in the next lecture. So, let's talk about Targins algorithm. Targins algorithm has two important things which we store for each single vertex. First important thing, the first important property is discovery time. So, for each vertex, we store a area for each vertex for discovery time. Now, what exactly is this discovery time? Discovery time is the first time when we discover our DFS. That is, whenever we do DFS we travel from one vertex to the other vertex. So, the first time we reach that vertex is going to become that discovery time. As soon as we can get a time variable and initialize it with zero. As soon as we reach one vertex we update the time, so the time value of the time will be 1. And we will visit zero which means that the time of the zero will be equal to 1. Similarly, we will go to our next vertex and we will go to zero from one vertex. So, now we will update our time and the time of the discovery will be 2k. Now, we will see the neighbors of one. Now, we definitely enter DFS. We already visit neighbors and we will not go back to our parent neighbor. As soon as we see our neighbors we will see zero. But because zero already visited and the parent of zero already is one. So, we reached the point where we were. At least we will not go back. But when we see two, two is unvisited. So, we will go to two from one to two using DFS and for discovery time we will update the time and two of the discovery time. Similarly, two of the neighbors will be given two of the first neighbor already visited. Second neighbor already visited. So, there is no unvisited neighbor. So, we will come back and come back. And then we will go to the next neighbor which is three. We will reach three to the first time. So, we will also do discovery time. So, in this way, DFS is going to get a discovery time. With this, we will try to find one more value which is called the low value. The value of low value is the lowest discovery time of all reachable nodes. It means that any node can reach all reachable nodes which can reach them. All of them are the lowest discovery time. We will store it in our low value. And we are also including you itself and the node itself. That means, you will also see the value of this. If we talk about zero, then the reachable nodes are the lowest discovery time is actually the lowest discovery time. So, for this, the low value will be one-k equal and in this way, we try to find out the low value for every single node in the graph. Now, to find out the low value we have two-k equal conditions. One condition is that when we are looking at reachable nodes we will ignore the parent. So, in this way, there are two conditions which we will see in the search code. But the idea is that for any node, all reachable neighbors the lowest discovery time will be the lowest discovery time of our node. As I am an example of one more. As I talk about one, then for one reachable nodes, which is the lowest discovery time of zero. So, for one, the low value will be one-k equal to one. Because one can reach directly to one node. So, the low value will be one-k equal to one node. In this way, we will find out the low value. Now, these two values, which we store in the DFS, we will see the target. But how do we find out the bridge? Basically, we compare these values. We say that in any graph, if we have u vertex, and if we have any v vertex, then we have a v vertex. And there is a subgraph that exists. That means, we can see node here. This vertex is connected to node. And in this way, there is a complete subgraph. This way, we can see the left and v vertex. So, we say that this particular edge bridge will be the bridge. When one condition will meet, and that condition is, if the low of v is greater than the discovery time of u, then we say that this is the condition of bridge in Tarjez. And what is the logic? The logic is that, suppose we are going from u to v. So, we are saying that v and v's subgraph are the same vertices. We can see the lowest discovery time in the sub-message. But, we can see that discovery time is always greater than the discovery time of u. Because without u, v and subgraph are not possible to visit. And that is exactly what a bridge says. Bridge says that I am the single connection between these two subgraphs. So, if we are coming through u, then first, u will visit the same way. The discovery time will always be smaller. Then, v will come, and then v will come, and then v will come, and then v will come, and then v will come, and then sub-me. If we take lowest discovery time and take lowest value of group, then that value is our quick discovery time because of the single connection, this must exist outside, so at the same time, there are some back-edge that往 back commitment in the perceptivist. Because there is a carrot discovered in the place that is not possible. And this is the exact condition for Brich of Tarjez lord. tájain zilgordon ke ender, hmaripas ye do konsepto thin discovery time ke and lowest discovery time ke and hmaripas ek proper condition huti hai of finding out a bridge in the graph. So let's once talk about the DFS logic of tájain zilgordon. Besically tájain zilgordon ke ju kour logic hai, uske ender, hmaripas ko perform kare ye. And DFS mein ek to hmaripas hmaripas amari no-dhu ajayegi, uske hmaripas hmaripas hmaripas hmaripas hmaripulian visited matrix ajayegi hmarip mamy en discovery time matrix h debe, jsko bhi conos kennen lois riske ve incit di co bakt vi raison, df es laji ke ender am quiha karyayegi metsething Fate k. thajain zilgantly. And here we will store the discovery time of you which will also be equal to the lowest time of you. So all the vertices in the beginning are for them, and discovery time will be the same value. So in the beginning if we go on zero, then for zero discovery time will be 1, and will be 1, and will be 1. First time we will go on one, and then we will also have 2, and then we will have 2. But the low time will be 1 update after 2, and this will be update, when we will analyze the new already visited neighbours. But initially when we will go on any node, then we will have discovery time will be equal to the lowest time, because we have not seen the neighbours yet. So for people, we will see themselves and the neighbours. So the neighbours will not see the neighbours, so if the time is the same, then they will analyze them in low. Then in the DFS, we visit all the neighbours, so whatever V vertex will be in all the neighbours, we will analyze them. So all the neighbours in the margins of the algorithm, they divide them into 3 categories. In fact, initially we divide them into 2 categories. In the margins of the algorithm, whatever the neighbours are V, then there will be 2 conditions. Either the neighbours are going to be unvisited, or they are going to be unvisited. The neighbours are not visited, or the neighbours are visited. So the two cases that can be used, if the neighbours are already visited, then there will be 2 cases that will be used. Either the neighbours are parent, that is V is equal to parent of you, or V is not equal to parent of you. Let's look at all 3 cases. For example, let's come to this graph. If we talk about this graph, then we will start with 0 and we will visit 0. If we see the neighbours of the neighbours, then 1 is in 0 and 1 is unvisited. So this is the first case, that no neighbours are visited. Unvisited neighbours, let's suppose we have visited this. Now we will analyse all the neighbours of 1. 1 is one neighbour, unvisited. We have already seen this condition. 1 is the second neighbour, already visited. 0. But in already visited, what is the first condition that is the parent of 0? That is 0 is the parent of 1. So we have not seen this condition. Now let's suppose, once we go and visit 2, we will see 2 conditions. 2 is 2 neighbours, which are already visited. 1 is 0, which is already visited. 2 is not 1, which is already visited. But 0 is not the parent of 2. But 1 is the parent of 2. So whenever a node is visited, or it is the parent of our original U, or it is not the parent of it. So there are 3 cases, which can exist for any node. This is the case, where V is the parent of you. We have to ignore this case, we have to ignore our node. So we do not take any action in the parent case. We do not check the low value of our parent. We do not check the discovery time. Basically, if we go to 0 and then we go to 1, so when we see the neighbours of 1, we will see the lowest time of the discovery time. We will see the lowest time of the discovery time. So this is exactly what we do in this particular case. And we ignore the parent, because if we check the bridge condition, then we will see that all the edges of our edges will be bridged. Even though the bridge condition does not satisfy the bridge condition. So we have to ignore the parent. Now let's talk about this condition. If we are not unvisited, then what do we do in the DFS? First of all, we visit. So if we visit of V, in this case, first of all, we will visit V in the DFS. In which we will pass the visit and what will happen in the parent of V? You will now become the parent of V. Now take some extra steps. Basically, if we visit any node, first of all, we will visit it. After that, this node has visited the node in the subgraph. We will compare all the lowest nodes with our low. For example, if I start with you, you will start with u, the discovery time will be equal to 1. The lowest time will also be equal to 1. Then, from 0 to 1, we will go to 1. On 1, for 1, discovery time is equal to 2. Low time is also equal to 2. Now, one of our neighbors will see all the nodes. One of our neighbors will see the one of our neighbors. The parent we already visited, we will ignore it. Now, on our second neighbor, which is going to be equal to 2. When the two will go to 2, then discovery time will be 3. And the lowest time will also be equal to 3. Now, the two of our neighbors will see the two of our neighbors. The two of our neighbors is 1, which is already visited. But also its parent, so we will have to ignore it. So, the second neighbor, which is already visited, in this case, we will not visit it again. But what will we do? We will compare our lowest to 0. With the discovery time. Here, we will note that we will not compare our lowest to the lowest. We will compare our lowest to 0. We will compare our lowest to 0. Because, 2, from 0 to 5, we can go to the next node. The one behind which is the insistors node, we will not talk about 2. So, basically, whenever we have a node that is already visited and is not parent, in that case, we will do what we do. That is, the same case, which is the else, if it is the case. Where, visited of v is already true and v is not equal to parent of u. So, in that case, we will calculate the low of u. Or to update it. We will compare the low of u with discovery time of v. So, whatever is already visited to us, we will compare our lowest to 0. Because, already visited, we will not see the nodes of v here. So, we will not see the lowest. Because, the lowest means we will also analyze the nodes of v. So, we will only analyze the discovery time. So, 2 will not see that the lowest time is 3. But, the discovery time is 1. So, what will we do? We will update the lowest time to 1. And then, it is going to backtrack. Because, there is no other neighbor. So, 2 to 1, we will go back to 1. So, 1, what we have done? 1 has visited one node. One un-visited node 2 has visited it. And, what will we do now? Now, we will see the lowest discovery time of 2. So, the un-visited nodes that we visit, we will see all the lowest time points for them. But, the node that is already visited, we will only see the discovery time of it. So, 1, 2k, now the lowest time will be seen. And, we will compare the lowest time. Because, 2k, the lowest time is lesser than 1. So, here, we will update the lowest time of 1. So, basically, when we visit one node un-visited, we will visit it. Then, we will update our people according to that node. So, in the visited case, we will compare the low of u with the low of v. And, whatever minimum value is, now, our u value node will be the lowest visited time. And, this is the only condition that we will check for ourselves. Basically, what is this? This is our case 1. This condition is our case 1. And, this condition is our case 1. If this case is 1 or case 2 or case 3, then we can say this is our case 3. For case 2, we don't need to write the code as we need to analyze the case 2. In fact, the first condition is that we should already visit it. We don't need to check it as we are coming to the ELSE. If we are already in the un-visited case, then we will come to the ELSE when we are already visited. So, from here, I can remove this particular condition. And, we have a condition that the value of v in the ELSE case should not be equal to parent. So, whenever our un-visited node is first, we will visit it with the DFS. We will update our people. And, after that, we will check for the bridge condition. So, what is the bridge condition? The bridge condition says that if the low of v is greater than the discovery time of u, then what we have in that case is our bridge. And, what is the bridge? The bridge is basically this edge from u2 v. So, this is our complete case 1. This is our complete case 3. If we had to do something in case 2, we would have to ignore it. So, this is our first if condition. This is our second condition ELSE. And, this is the for loop. And, we have to do something in the DFS only in the logic that we find out from our bridge. So, this is the core logic of the target. We will go on to find out the bridge in a graph. If we apply this whole logic to our particular graph, then we already know what we want to do. We will perform the DFS within the DFS. We can start from here. The discovery time is equal to 1. And, the lowest time will start at 1. What we will do now? We will visit it. We will visit it with the first neighbor. We will visit 1 with the first neighbor. We will visit it with the first neighbor. The discovery time will be 2. The low time will be 2. Then, we will see our neighbors. 1 has a neighbor. Which is the parent who has already visited us. We will not take any action. 1 will go on the second neighbor. The second neighbor will visit us. The discovery time will be 3. The low time will be 3. So, 2 will see. The first neighbor is the parent who wants to ignore it. 2 will see. The second neighbor is the one who has already visited us. So, we will compare this with the discovery time. And, it will update at 2.1. Then, we will track back. And, 1 will come. 1 will see that 2 who had an unvisited neighbor. He has already visited us. What will happen after that? 1 will compare his people with him. And, then it is going to update its low. So, here the low update was here. Here the low update is here. Plus, when we have an unvisited neighbor, we will check our bridge condition. Already, the neighbor's case has not been checked. And, what is the logic for that? The logic is very simple. If we go to any node, we will go to any node V. And, the next one is a subgraph. The next one is a subgraph. And, we will see that we already visited. So, this means that, from our ancestor, we have a back edge. We have already read the cycle in the under-indirector graph. Back edge. Or, alternate edge. Or, alternate path exists. This means, there is a cycle in this graph. And, here if there is a cycle, it means, if we remove this edge, then, there is no way to reach V from the use. This means, this edge can never be a bridge. The neighbor's case has already been visited. In that case, the edge of the use of V from the use, it cannot be bridge. Because, there is an alternate path. The V or V's incisor, the subgraph node exists until any of the incisor. That is why, we only check the bridge condition in that node, in that case, where V is going to be unvisited. So, what will one do? One saw that, two unvisited ones were visited. They have visited the place, they have updated the place, they have updated all the things. Now, one bridge condition will check. To check the bridge condition, one will see, is it greater than one's discovery time? One is it greater than one's discovery time? Which is two? Definitely, no. So, this condition is false. This edge is not a bridge. Now, one will see, the second neighbor is going to be three. Three unvisited ones will visit it. This means, it will be discovery time four, it will be low time four. And three will visit it. Now, three will visit it. So, three will visit its neighbors. Three will see, the same neighbor is one, which is the parent. But, what will the parent case do? They completely ignore it. Because of which, three will not be the date of the low. And we will have to backtrack. Backtrack and come on the first one. Now, one will analyze this edge. This is a bridge or not. To analyze this edge, one will check, is it greater than three's low, which is four? It is greater than one's discovery time. Which is two. So, this condition is going to be true. Which means, this particular edge is going to be a bridge. So, in this way, we will figure out the condition of our bridge. And this is the main logic to find out bridge in a graph using Tajans algorithm. And this is basically what Tajans algorithm is. So, Tajans algorithm has two important things which we need to remember. First of all, whenever we visit an un-visited node, then we will check the number of people to update the place. Because we are all visiting the graph. But if we have any already visited neighbor, then we will only see the discovery time of the neighbor's discovery time. Because we are not reversing the entire sub-graph. And second thing that we have to remember is, in the bridge condition, we always check for greater than, we check for greater than equal to. Because equal to means, equal to means, that the low of V becomes equal to discovery time of you. This is the case in which, if we want to go to any V to the sub-graph, then there is a sub-graph that exists. So, here, there is a V point, there is a point, there is a package, which directly links to the U. Which means, there is another alternate path that exists. So, we don't want to alternate paths in this way. Whether it is only V to the U, or V to the sub-graph. That is why, we need that our bridge is the edge. This is just a single path, the edge of the U, and V to the sub-graph. That is why, we don't consider equal to the condition here. There is only the greater than condition that we consider in the target, for finding out the bridge. So, this is the entire logic. Now, let's convert this logic into CPSS code and use it and solve a hard-level problem. So, this is a graph problem that we are going to solve. And this problem is directly bridge in a graph problem. The question is, there is an end-servor information given in the sub-graph. The end-minus 1 is connected to the sub-graph. They are connected to the sub-graph. Basically, it is indirectly said that there is a graph that exists in the end number of vertices. Plus, there is an edge of the edge of the edge of the edge. So, if there is one connection from the zero, that means, there is one edge from the zero to the one from the zero, that exists until the one from the zero, so, there is an edge of the connections given in the connection. And this is basically the same thing in our question. We have to find out a critical connection which is a connection that is removed. So, our servers will be unusable, that is, we will directly reach all the servers directly. That means, our graph has a number of connected components. So, return all critical connections in the network in any order. Basically, critical connections, which are being said in this question, are two-row graph bridges. So, in our graph, we have to return all the bridge connections that exist. So, if we take this graph example, then this one from the three-row connection, that is a critical connection, a bridge connection. So, we have to return it in the form of a vector. So, let us solve this problem. To solve this problem, first of all, the information given to us is converted into our graph. Basically, we have to find the adjacency list in it. The adjacency list in it will create a vector of integer, which we call adjacency. And, we will run all our connections on a loop. And, we will store all the edges information in the adjacency list. So, i less than connections dot size, which we have edges given, i plus plus. In our every edge, we will find out the u, we will find out the v. So, connections of i, 0 is the u value, connections of i, 1 is the v value. In the adjacency list, u, we have to push back the value v. In the adjacency list, v, we have to push back the value v. Basically, the connections that we have used to store all edges in our adjacency list, and this list represents our graph. After this, we simply need to call our DFS for all the unvisited vvers. Now, before we do that, let's write the logic for Tajans. For Tajans, for all the unvisited vvers, we will need a time value, so we will make a time variable for the integer. We will need a vector of integer values for our discovery time plus our low time. So, for both the values, we will make vectors. We will initialize both the company, we will initialize them for all of the calls for critical connections. So, for every graph, we will initialize a new time value, we will initialize the discovery time, and then we will initialize all the graphs. So, we can initialize the time, and we will resize the discovery time to value n. Because we have n vertices. So, for every vertex, we will have a discovery time. And for every vertex, we will have a low time available. So, if I create a DFS function, and we will have a U of DFS, for U, we will have a parent of U of the value of U. Plus, we will have a visited Boolean area. So, let us call it visited. What is the DFS doing in the Tagen's algorithm? First of all, we will mark the visited of U as true. Then, we will initialize the discovery time of U as the lowest time of U as plus plus time value. We already have access to this time value. So, let us create a loop for all of the neighbors. We also need to pass this edge-sincereously. Basically, our graph. For integer i equals 0, i list n edge-sincere list of U dot size i plus plus. We have a V, where V is V, the neighbor of U is available at edge-sincere list of U i. So, we will check for V condition, if not of visited of V. So, this is our first case. In this case, we will visit it and we will check for our bridge. We will update the lower curve. The second case is the parent, which we need to ignore. And the third case is where V is not equal to parent of U. So, let us talk about the first case. First case, first case, we will visit V in DFS. Next time V will be the parent U. We will pass the visited, we will pass the edge-sincere list. Now, let us update the low value. So, here we have to update low. Low of U will basically be minimum of low of U and low of V. And then we will check for the bridge condition. So, bridge cany is, if the low of V becomes greater, then discovery time of U. In that case, we have a bridge. To store this bridge, we need some sort of data structure. So, one of our answers is the name of bridges. We are going to store the vector of Indieger. For each bridge, we will store U and V values of each bridge. So, we will pass this. Let us copy this. And let us pass it by reference. By reference. And by reference. Basically, in our bridges, or let us call it critical connections. In critical connections, we will push back our U and V values. So, this is how we find our critical connections or our bridges. And in the case of L.C. We will update the low value, which will be minimum of low of U and discovery time of V. So, this is our entire DFS logic of Tajiz algorithm. And there is one more change that we can make here. Basically, we need to take a visited Boolean array. We can only track the discovery time value from our conconse notes. Basically, within our graph, whenever we visit our node, we update the discovery time. So, if we initialize the discovery time with minus 1. So, for the node, discovery time minus 1 will be unvisited. And for the node, discovery time will be greater than minus 1. And for the node, we will be missing the visitor node. So, we cannot track our visited Boolean vector. And instead of using visited, we can track the visitor time by our discovery time. If I want to check if V is visited or not, I will simply write that discovery time of V equal to equal to minus 1. So, if the discovery time is minus 1, then V is not visited. Same thing we will see here. So, we will remove V. So, now we have an adjacent list. Plus, we have the critical connections. So, we are not using visited matrix anywhere else. Here, we will come here for our bridges. We are going to create a loop. We will call the DFS all the notes. So, if we call the discovery time of I becomes equal to minus 1. So, in that case, what we want to do? In that case, we will call the DFS. That is, we have an unvisited IIT node. We will call the DFS in DFS. In the beginning, IIT parent will be minus 1. And in that case, we need to pass adjacency, list and our bridges. That is, our critical connections. And lastly, we are going to return all the bridges and all the critical connections in the code. So, this is our whole logic of how we first of all are converting our entire connections and entire server information into a graph adjacent list. Our discovery time and low value are initializing. We are creating bridges and returning answers to them and calling the DFS for all the unvisited nodes. This is our proper logic for the complete target zilgordom. And these are some variables that we have initialized to implement target zilgordom. Also, before we run the code, let's also initialize our adjacent list with n values because we have n vertices. And let's run it. And also, let's try to submit it. Our code successfully submit. And this is how we solve this particular problem of critical connections in a network. This is a bridge problem which we could solve with the dhagin zilgordom. And in this way, we find our bridges in a graph using dhagin zilgordom. Now, next lecture, we will see how we can use the same logic in the same logic in the graph to find out the articulation point. So, if we have successfully completed today's lecture, then we can mark our attendance down in the comments. This is how we can also share our progress with me on Twitter. Just calling up for each description box and then we will be able to get up. Today, we will have a more dynamic lecture and the telling key learning and keep exploring.",
+    "segments": [
+        {
+            "start": 0.0,
+            "end": 2.0,
+            "text": " Hi, Do you want to develop your complete DSS series?"
+        },
+        {
+            "start": 2.0,
+            "end": 4.5600000000000005,
+            "text": " And today we're going to learn about an important graph concept"
+        },
+        {
+            "start": 4.5600000000000005,
+            "end": 7.36,
+            "text": " which is called Bridge in a Graph using Targins in Borton."
+        },
+        {
+            "start": 7.36,
+            "end": 10.0,
+            "text": " Now if we want to ask any other question about this"
+        },
+        {
+            "start": 10.0,
+            "end": 11.8,
+            "text": " then we'll get a well-known word in this place."
+        },
+        {
+            "start": 11.8,
+            "end": 15.0,
+            "text": " Also, there is a link for a company-wise DSS sheet in the description box."
+        },
+        {
+            "start": 15.0,
+            "end": 17.0,
+            "text": " So let's talk about the concept first."
+        },
+        {
+            "start": 17.0,
+            "end": 19.8,
+            "text": " We have to find out Bridge in a Graph."
+        },
+        {
+            "start": 19.8,
+            "end": 21.400000000000002,
+            "text": " And what exactly is Bridge?"
+        },
+        {
+            "start": 21.400000000000002,
+            "end": 24.0,
+            "text": " The bridge in the Graph is a such edge"
+        },
+        {
+            "start": 24.0,
+            "end": 25.6,
+            "text": " that if we remove it,"
+        },
+        {
+            "start": 25.6,
+            "end": 28.0,
+            "text": " then our number of connected components"
+        },
+        {
+            "start": 28.0,
+            "end": 30.0,
+            "text": " will increase in Graph."
+        },
+        {
+            "start": 30.0,
+            "end": 31.0,
+            "text": " Now what does it mean?"
+        },
+        {
+            "start": 31.0,
+            "end": 33.0,
+            "text": " Connected components means"
+        },
+        {
+            "start": 33.0,
+            "end": 36.0,
+            "text": " we have a graph in which all the graphs are available."
+        },
+        {
+            "start": 36.0,
+            "end": 38.0,
+            "text": " Like if we see this graph"
+        },
+        {
+            "start": 38.0,
+            "end": 40.0,
+            "text": " so this is one single connected component"
+        },
+        {
+            "start": 40.0,
+            "end": 43.0,
+            "text": " because all of the vertices are connected with each other"
+        },
+        {
+            "start": 43.0,
+            "end": 46.0,
+            "text": " and we'll remove some edges inside it."
+        },
+        {
+            "start": 46.0,
+            "end": 48.0,
+            "text": " Let's suppose we removed this edge"
+        },
+        {
+            "start": 48.0,
+            "end": 50.0,
+            "text": " after removing this edge"
+        },
+        {
+            "start": 50.0,
+            "end": 52.0,
+            "text": " we have a whole graph connected."
+        },
+        {
+            "start": 52.0,
+            "end": 54.0,
+            "text": " So all the vertices are connected together."
+        },
+        {
+            "start": 54.0,
+            "end": 56.0,
+            "text": " Similarly, if I remove this edge"
+        },
+        {
+            "start": 56.0,
+            "end": 59.0,
+            "text": " then all the vertices are connected."
+        },
+        {
+            "start": 59.0,
+            "end": 61.0,
+            "text": " If we remove this edge,"
+        },
+        {
+            "start": 61.0,
+            "end": 63.0,
+            "text": " then all the vertices are connected."
+        },
+        {
+            "start": 63.0,
+            "end": 65.0,
+            "text": " But if I remove this edge"
+        },
+        {
+            "start": 65.0,
+            "end": 68.0,
+            "text": " then we have this vertices connected"
+        },
+        {
+            "start": 68.0,
+            "end": 70.0,
+            "text": " into one connected component"
+        },
+        {
+            "start": 70.0,
+            "end": 73.0,
+            "text": " and this three-valve vertex"
+        },
+        {
+            "start": 73.0,
+            "end": 75.0,
+            "text": " is the second connected component."
+        },
+        {
+            "start": 75.0,
+            "end": 78.0,
+            "text": " So, our graph has increased in the number of connected components"
+        },
+        {
+            "start": 78.0,
+            "end": 81.0,
+            "text": " because as we have increased this edge"
+        },
+        {
+            "start": 81.0,
+            "end": 84.0,
+            "text": " these two components are disconnected."
+        },
+        {
+            "start": 84.0,
+            "end": 87.0,
+            "text": " So this edge going from the vertex 0 to vertex 3"
+        },
+        {
+            "start": 87.0,
+            "end": 89.0,
+            "text": " is actually a bridge in the graph."
+        },
+        {
+            "start": 89.0,
+            "end": 91.0,
+            "text": " Now what is the bridge basically?"
+        },
+        {
+            "start": 91.0,
+            "end": 93.0,
+            "text": " Conceptually, if we talk about it"
+        },
+        {
+            "start": 93.0,
+            "end": 95.0,
+            "text": " then we have the concept of the undidectored graphs"
+        },
+        {
+            "start": 95.0,
+            "end": 97.0,
+            "text": " and this is the concept of the bridge."
+        },
+        {
+            "start": 97.0,
+            "end": 98.0,
+            "text": " And this is the edge"
+        },
+        {
+            "start": 98.0,
+            "end": 99.0,
+            "text": " which we removed."
+        },
+        {
+            "start": 99.0,
+            "end": 101.0,
+            "text": " So, we have to remove this vertex"
+        },
+        {
+            "start": 101.0,
+            "end": 102.0,
+            "text": " from V vertex."
+        },
+        {
+            "start": 102.0,
+            "end": 104.0,
+            "text": " We have to remove some of the vertices"
+        },
+        {
+            "start": 104.0,
+            "end": 106.0,
+            "text": " and V vertex is to remove some of the vertices"
+        },
+        {
+            "start": 106.0,
+            "end": 108.0,
+            "text": " but bridge is the single point of connection"
+        },
+        {
+            "start": 108.0,
+            "end": 110.0,
+            "text": " between these two subgraphs."
+        },
+        {
+            "start": 110.0,
+            "end": 111.0,
+            "text": " Which we have removed"
+        },
+        {
+            "start": 111.0,
+            "end": 113.0,
+            "text": " as we have removed from these two vertices"
+        },
+        {
+            "start": 113.0,
+            "end": 114.0,
+            "text": " we have removed them"
+        },
+        {
+            "start": 114.0,
+            "end": 116.0,
+            "text": " so connection removes them."
+        },
+        {
+            "start": 116.0,
+            "end": 118.0,
+            "text": " So, this connection removes them"
+        },
+        {
+            "start": 118.0,
+            "end": 120.0,
+            "text": " so, this subgraph will separate"
+        },
+        {
+            "start": 120.0,
+            "end": 122.0,
+            "text": " and this subgraph will separate"
+        },
+        {
+            "start": 122.0,
+            "end": 124.0,
+            "text": " and there is no alternate path"
+        },
+        {
+            "start": 124.0,
+            "end": 126.0,
+            "text": " between these two subgraphs."
+        },
+        {
+            "start": 126.0,
+            "end": 130.0,
+            "text": " So, in today's lecture we basically have to solve this bridge problem"
+        },
+        {
+            "start": 130.0,
+            "end": 132.0,
+            "text": " where we have to figure out"
+        },
+        {
+            "start": 132.0,
+            "end": 135.0,
+            "text": " which edge of our edges are our bridge."
+        },
+        {
+            "start": 135.0,
+            "end": 137.0,
+            "text": " And to solve this"
+        },
+        {
+            "start": 137.0,
+            "end": 139.0,
+            "text": " we are going to learn about a new algorithm"
+        },
+        {
+            "start": 139.0,
+            "end": 141.0,
+            "text": " which is called Targins algorithm."
+        },
+        {
+            "start": 141.0,
+            "end": 144.0,
+            "text": " Now, Targins algorithm is actually very popular"
+        },
+        {
+            "start": 144.0,
+            "end": 145.0,
+            "text": " in terms of graph."
+        },
+        {
+            "start": 145.0,
+            "end": 148.0,
+            "text": " Targins algorithm can be used for multiple things."
+        },
+        {
+            "start": 148.0,
+            "end": 151.0,
+            "text": " Targins algorithm can be used for bridge problems."
+        },
+        {
+            "start": 151.0,
+            "end": 154.0,
+            "text": " Targins algorithm can be used for finding"
+        },
+        {
+            "start": 154.0,
+            "end": 156.0,
+            "text": " an articulation point in graph"
+        },
+        {
+            "start": 156.0,
+            "end": 157.0,
+            "text": " which can be used for next lecture."
+        },
+        {
+            "start": 157.0,
+            "end": 159.0,
+            "text": " And we will see what exactly"
+        },
+        {
+            "start": 159.0,
+            "end": 161.0,
+            "text": " is an articulation point and how Targins can be used."
+        },
+        {
+            "start": 161.0,
+            "end": 163.0,
+            "text": " Targins algorithm can be used for finding"
+        },
+        {
+            "start": 163.0,
+            "end": 165.0,
+            "text": " the strong connected components."
+        },
+        {
+            "start": 165.0,
+            "end": 168.0,
+            "text": " But today's lecture will focus on how to use"
+        },
+        {
+            "start": 168.0,
+            "end": 171.0,
+            "text": " Targins algorithm to find out the bridge in a graph."
+        },
+        {
+            "start": 171.0,
+            "end": 173.0,
+            "text": " And this is a very important algorithm"
+        },
+        {
+            "start": 173.0,
+            "end": 175.0,
+            "text": " in graphs especially if we want to solve"
+        },
+        {
+            "start": 175.0,
+            "end": 178.0,
+            "text": " hard-level problems within graphs."
+        },
+        {
+            "start": 178.0,
+            "end": 180.0,
+            "text": " So, in Targins algorithm, we basically use"
+        },
+        {
+            "start": 180.0,
+            "end": 182.0,
+            "text": " a DFS for depth search"
+        },
+        {
+            "start": 182.0,
+            "end": 184.0,
+            "text": " and with that we will use"
+        },
+        {
+            "start": 184.0,
+            "end": 186.0,
+            "text": " some additional properties"
+        },
+        {
+            "start": 186.0,
+            "end": 189.0,
+            "text": " and additional variables to solve the bridge problem."
+        },
+        {
+            "start": 189.0,
+            "end": 191.0,
+            "text": " Now, the code of DFS, the code of DFS"
+        },
+        {
+            "start": 191.0,
+            "end": 193.0,
+            "text": " if we want to solve the problem within the"
+        },
+        {
+            "start": 193.0,
+            "end": 194.0,
+            "text": " medium-level hard-level"
+        },
+        {
+            "start": 194.0,
+            "end": 196.0,
+            "text": " then we should have our tips on DFS."
+        },
+        {
+            "start": 196.0,
+            "end": 198.0,
+            "text": " And DFS is already discussing"
+        },
+        {
+            "start": 198.0,
+            "end": 200.0,
+            "text": " many lectures in our previous lecture."
+        },
+        {
+            "start": 200.0,
+            "end": 202.0,
+            "text": " So, I hope that we will be able to remember"
+        },
+        {
+            "start": 202.0,
+            "end": 204.0,
+            "text": " the DFS in the next lecture."
+        },
+        {
+            "start": 204.0,
+            "end": 206.0,
+            "text": " So, let's talk about Targins algorithm."
+        },
+        {
+            "start": 206.0,
+            "end": 209.0,
+            "text": " Targins algorithm has two important things"
+        },
+        {
+            "start": 209.0,
+            "end": 213.0,
+            "text": " which we store for each single vertex."
+        },
+        {
+            "start": 213.0,
+            "end": 215.0,
+            "text": " First important thing,"
+        },
+        {
+            "start": 215.0,
+            "end": 218.0,
+            "text": " the first important property is discovery time."
+        },
+        {
+            "start": 218.0,
+            "end": 220.0,
+            "text": " So, for each vertex, we store"
+        },
+        {
+            "start": 220.0,
+            "end": 223.0,
+            "text": " a area for each vertex for discovery time."
+        },
+        {
+            "start": 223.0,
+            "end": 225.0,
+            "text": " Now, what exactly is this discovery time?"
+        },
+        {
+            "start": 225.0,
+            "end": 228.0,
+            "text": " Discovery time is the first time"
+        },
+        {
+            "start": 228.0,
+            "end": 232.0,
+            "text": " when we discover our DFS."
+        },
+        {
+            "start": 232.0,
+            "end": 234.0,
+            "text": " That is, whenever we do DFS"
+        },
+        {
+            "start": 234.0,
+            "end": 236.0,
+            "text": " we travel from one vertex to the other vertex."
+        },
+        {
+            "start": 236.0,
+            "end": 239.0,
+            "text": " So, the first time we reach that vertex"
+        },
+        {
+            "start": 239.0,
+            "end": 241.0,
+            "text": " is going to become that discovery time."
+        },
+        {
+            "start": 241.0,
+            "end": 243.0,
+            "text": " As soon as we can get a time variable"
+        },
+        {
+            "start": 243.0,
+            "end": 245.0,
+            "text": " and initialize it with zero."
+        },
+        {
+            "start": 245.0,
+            "end": 247.0,
+            "text": " As soon as we reach one vertex"
+        },
+        {
+            "start": 247.0,
+            "end": 250.0,
+            "text": " we update the time, so the time value of the time will be 1."
+        },
+        {
+            "start": 250.0,
+            "end": 252.0,
+            "text": " And we will visit zero"
+        },
+        {
+            "start": 252.0,
+            "end": 255.0,
+            "text": " which means that the time of the zero"
+        },
+        {
+            "start": 255.0,
+            "end": 257.0,
+            "text": " will be equal to 1."
+        },
+        {
+            "start": 257.0,
+            "end": 259.0,
+            "text": " Similarly, we will go to our next vertex"
+        },
+        {
+            "start": 259.0,
+            "end": 261.0,
+            "text": " and we will go to zero from one vertex."
+        },
+        {
+            "start": 261.0,
+            "end": 262.0,
+            "text": " So, now we will update our time"
+        },
+        {
+            "start": 262.0,
+            "end": 264.0,
+            "text": " and the time of the discovery will be 2k."
+        },
+        {
+            "start": 264.0,
+            "end": 266.0,
+            "text": " Now, we will see the neighbors of one."
+        },
+        {
+            "start": 266.0,
+            "end": 268.0,
+            "text": " Now, we definitely enter DFS."
+        },
+        {
+            "start": 268.0,
+            "end": 270.0,
+            "text": " We already visit neighbors"
+        },
+        {
+            "start": 270.0,
+            "end": 272.0,
+            "text": " and we will not go back to our parent neighbor."
+        },
+        {
+            "start": 272.0,
+            "end": 274.0,
+            "text": " As soon as we see our neighbors"
+        },
+        {
+            "start": 274.0,
+            "end": 276.0,
+            "text": " we will see zero."
+        },
+        {
+            "start": 276.0,
+            "end": 278.0,
+            "text": " But because zero already visited"
+        },
+        {
+            "start": 278.0,
+            "end": 280.0,
+            "text": " and the parent of zero already is one."
+        },
+        {
+            "start": 280.0,
+            "end": 282.0,
+            "text": " So, we reached the point where we were."
+        },
+        {
+            "start": 282.0,
+            "end": 284.0,
+            "text": " At least we will not go back."
+        },
+        {
+            "start": 284.0,
+            "end": 286.0,
+            "text": " But when we see two, two is unvisited."
+        },
+        {
+            "start": 286.0,
+            "end": 288.0,
+            "text": " So, we will go to two from one to two"
+        },
+        {
+            "start": 288.0,
+            "end": 290.0,
+            "text": " using DFS and for discovery time"
+        },
+        {
+            "start": 290.0,
+            "end": 293.0,
+            "text": " we will update the time and two of the discovery time."
+        },
+        {
+            "start": 293.0,
+            "end": 295.0,
+            "text": " Similarly, two of the neighbors will be given"
+        },
+        {
+            "start": 295.0,
+            "end": 297.0,
+            "text": " two of the first neighbor already visited."
+        },
+        {
+            "start": 297.0,
+            "end": 299.0,
+            "text": " Second neighbor already visited."
+        },
+        {
+            "start": 299.0,
+            "end": 301.0,
+            "text": " So, there is no unvisited neighbor."
+        },
+        {
+            "start": 301.0,
+            "end": 303.0,
+            "text": " So, we will come back and come back."
+        },
+        {
+            "start": 303.0,
+            "end": 305.0,
+            "text": " And then we will go to the next neighbor"
+        },
+        {
+            "start": 305.0,
+            "end": 306.0,
+            "text": " which is three."
+        },
+        {
+            "start": 306.0,
+            "end": 308.0,
+            "text": " We will reach three to the first time."
+        },
+        {
+            "start": 308.0,
+            "end": 309.0,
+            "text": " So, we will also do discovery time."
+        },
+        {
+            "start": 309.0,
+            "end": 313.0,
+            "text": " So, in this way, DFS is going to get a discovery time."
+        },
+        {
+            "start": 313.0,
+            "end": 317.0,
+            "text": " With this, we will try to find one more value"
+        },
+        {
+            "start": 317.0,
+            "end": 319.0,
+            "text": " which is called the low value."
+        },
+        {
+            "start": 319.0,
+            "end": 323.0,
+            "text": " The value of low value is the lowest discovery time"
+        },
+        {
+            "start": 323.0,
+            "end": 326.0,
+            "text": " of all reachable nodes."
+        },
+        {
+            "start": 326.0,
+            "end": 328.0,
+            "text": " It means that any node"
+        },
+        {
+            "start": 328.0,
+            "end": 331.0,
+            "text": " can reach all reachable nodes"
+        },
+        {
+            "start": 331.0,
+            "end": 333.0,
+            "text": " which can reach them."
+        },
+        {
+            "start": 333.0,
+            "end": 336.0,
+            "text": " All of them are the lowest discovery time."
+        },
+        {
+            "start": 336.0,
+            "end": 339.0,
+            "text": " We will store it in our low value."
+        },
+        {
+            "start": 339.0,
+            "end": 342.0,
+            "text": " And we are also including you itself"
+        },
+        {
+            "start": 342.0,
+            "end": 345.0,
+            "text": " and the node itself."
+        },
+        {
+            "start": 345.0,
+            "end": 347.0,
+            "text": " That means, you will also see the value of this."
+        },
+        {
+            "start": 347.0,
+            "end": 349.0,
+            "text": " If we talk about zero,"
+        },
+        {
+            "start": 349.0,
+            "end": 352.0,
+            "text": " then the reachable nodes are the lowest discovery time"
+        },
+        {
+            "start": 352.0,
+            "end": 354.0,
+            "text": " is actually the lowest discovery time."
+        },
+        {
+            "start": 354.0,
+            "end": 357.0,
+            "text": " So, for this, the low value will be one-k equal"
+        },
+        {
+            "start": 357.0,
+            "end": 360.0,
+            "text": " and in this way, we try to find out the low value"
+        },
+        {
+            "start": 360.0,
+            "end": 362.0,
+            "text": " for every single node in the graph."
+        },
+        {
+            "start": 362.0,
+            "end": 364.0,
+            "text": " Now, to find out the low value"
+        },
+        {
+            "start": 364.0,
+            "end": 367.0,
+            "text": " we have two-k equal conditions."
+        },
+        {
+            "start": 367.0,
+            "end": 370.0,
+            "text": " One condition is that when we are looking at reachable nodes"
+        },
+        {
+            "start": 370.0,
+            "end": 372.0,
+            "text": " we will ignore the parent."
+        },
+        {
+            "start": 372.0,
+            "end": 374.0,
+            "text": " So, in this way, there are two conditions"
+        },
+        {
+            "start": 374.0,
+            "end": 376.0,
+            "text": " which we will see in the search code."
+        },
+        {
+            "start": 376.0,
+            "end": 378.0,
+            "text": " But the idea is that"
+        },
+        {
+            "start": 378.0,
+            "end": 380.0,
+            "text": " for any node,"
+        },
+        {
+            "start": 380.0,
+            "end": 382.0,
+            "text": " all reachable neighbors"
+        },
+        {
+            "start": 382.0,
+            "end": 384.0,
+            "text": " the lowest discovery time"
+        },
+        {
+            "start": 384.0,
+            "end": 386.0,
+            "text": " will be the lowest discovery time of our node."
+        },
+        {
+            "start": 386.0,
+            "end": 388.0,
+            "text": " As I am an example of one more."
+        },
+        {
+            "start": 388.0,
+            "end": 389.0,
+            "text": " As I talk about one,"
+        },
+        {
+            "start": 389.0,
+            "end": 391.0,
+            "text": " then for one reachable nodes,"
+        },
+        {
+            "start": 391.0,
+            "end": 393.0,
+            "text": " which is the lowest discovery time of zero."
+        },
+        {
+            "start": 393.0,
+            "end": 395.0,
+            "text": " So, for one,"
+        },
+        {
+            "start": 395.0,
+            "end": 398.0,
+            "text": " the low value will be one-k equal to one."
+        },
+        {
+            "start": 398.0,
+            "end": 401.0,
+            "text": " Because one can reach directly to one node."
+        },
+        {
+            "start": 401.0,
+            "end": 403.0,
+            "text": " So, the low value will be one-k equal to one node."
+        },
+        {
+            "start": 403.0,
+            "end": 405.0,
+            "text": " In this way, we will find out the low value."
+        },
+        {
+            "start": 405.0,
+            "end": 407.0,
+            "text": " Now, these two values,"
+        },
+        {
+            "start": 407.0,
+            "end": 409.0,
+            "text": " which we store in the DFS,"
+        },
+        {
+            "start": 409.0,
+            "end": 411.0,
+            "text": " we will see the target."
+        },
+        {
+            "start": 411.0,
+            "end": 413.0,
+            "text": " But how do we find out the bridge?"
+        },
+        {
+            "start": 413.0,
+            "end": 415.0,
+            "text": " Basically, we compare these values."
+        },
+        {
+            "start": 415.0,
+            "end": 417.0,
+            "text": " We say that in any graph,"
+        },
+        {
+            "start": 417.0,
+            "end": 419.0,
+            "text": " if we have u vertex,"
+        },
+        {
+            "start": 419.0,
+            "end": 421.0,
+            "text": " and if we have any v vertex,"
+        },
+        {
+            "start": 421.0,
+            "end": 423.0,
+            "text": " then we have a v vertex."
+        },
+        {
+            "start": 423.0,
+            "end": 425.0,
+            "text": " And there is a subgraph that exists."
+        },
+        {
+            "start": 425.0,
+            "end": 427.0,
+            "text": " That means, we can see node here."
+        },
+        {
+            "start": 427.0,
+            "end": 429.0,
+            "text": " This vertex is connected to node."
+        },
+        {
+            "start": 429.0,
+            "end": 431.0,
+            "text": " And in this way, there is a complete subgraph."
+        },
+        {
+            "start": 431.0,
+            "end": 433.0,
+            "text": " This way, we can see the left and v vertex."
+        },
+        {
+            "start": 433.0,
+            "end": 437.0,
+            "text": " So, we say that this particular edge bridge will be the bridge."
+        },
+        {
+            "start": 437.0,
+            "end": 440.0,
+            "text": " When one condition will meet,"
+        },
+        {
+            "start": 440.0,
+            "end": 442.0,
+            "text": " and that condition is,"
+        },
+        {
+            "start": 442.0,
+            "end": 448.0,
+            "text": " if the low of v is greater than the discovery time of u,"
+        },
+        {
+            "start": 448.0,
+            "end": 452.0,
+            "text": " then we say that this is the condition of bridge in Tarjez."
+        },
+        {
+            "start": 452.0,
+            "end": 454.0,
+            "text": " And what is the logic?"
+        },
+        {
+            "start": 454.0,
+            "end": 456.0,
+            "text": " The logic is that,"
+        },
+        {
+            "start": 456.0,
+            "end": 458.0,
+            "text": " suppose we are going from u to v."
+        },
+        {
+            "start": 458.0,
+            "end": 462.0,
+            "text": " So, we are saying that v and v's subgraph"
+        },
+        {
+            "start": 462.0,
+            "end": 464.0,
+            "text": " are the same vertices."
+        },
+        {
+            "start": 464.0,
+            "end": 468.0,
+            "text": " We can see the lowest discovery time in the sub-message."
+        },
+        {
+            "start": 468.0,
+            "end": 470.0,
+            "text": " But, we can see that discovery time"
+        },
+        {
+            "start": 470.0,
+            "end": 474.0,
+            "text": " is always greater than the discovery time of u."
+        },
+        {
+            "start": 474.0,
+            "end": 477.0,
+            "text": " Because without u, v and subgraph"
+        },
+        {
+            "start": 477.0,
+            "end": 479.0,
+            "text": " are not possible to visit."
+        },
+        {
+            "start": 479.0,
+            "end": 481.0,
+            "text": " And that is exactly what a bridge says."
+        },
+        {
+            "start": 481.0,
+            "end": 485.0,
+            "text": " Bridge says that I am the single connection between these two subgraphs."
+        },
+        {
+            "start": 485.0,
+            "end": 487.0,
+            "text": " So, if we are coming through u,"
+        },
+        {
+            "start": 487.0,
+            "end": 490.0,
+            "text": " then first, u will visit the same way."
+        },
+        {
+            "start": 490.0,
+            "end": 492.0,
+            "text": " The discovery time will always be smaller."
+        },
+        {
+            "start": 492.0,
+            "end": 494.0,
+            "text": " Then, v will come,"
+        },
+        {
+            "start": 494.0,
+            "end": 496.0,
+            "text": " and then v will come,"
+        },
+        {
+            "start": 496.0,
+            "end": 498.0,
+            "text": " and then v will come,"
+        },
+        {
+            "start": 498.0,
+            "end": 500.0,
+            "text": " and then v will come,"
+        },
+        {
+            "start": 500.0,
+            "end": 502.0,
+            "text": " and then v will come,"
+        },
+        {
+            "start": 502.0,
+            "end": 504.0,
+            "text": " and then sub-me."
+        },
+        {
+            "start": 504.0,
+            "end": 506.0,
+            "text": " If we take lowest discovery time"
+        },
+        {
+            "start": 506.0,
+            "end": 508.0,
+            "text": " and take lowest value of group,"
+        },
+        {
+            "start": 508.0,
+            "end": 511.0,
+            "text": " then that value is our quick discovery time"
+        },
+        {
+            "start": 511.0,
+            "end": 513.0,
+            "text": " because of the single connection,"
+        },
+        {
+            "start": 513.0,
+            "end": 515.0,
+            "text": " this must exist outside,"
+        },
+        {
+            "start": 515.0,
+            "end": 516.0,
+            "text": " so at the same time,"
+        },
+        {
+            "start": 516.0,
+            "end": 518.0,
+            "text": " there are some back-edge"
+        },
+        {
+            "start": 518.0,
+            "end": 520.0,
+            "text": " that往 back commitment in the perceptivist."
+        },
+        {
+            "start": 520.0,
+            "end": 522.58,
+            "text": " Because there is a carrot discovered"
+        },
+        {
+            "start": 522.58,
+            "end": 524.58,
+            "text": " in the place that is not possible."
+        },
+        {
+            "start": 524.58,
+            "end": 526.92,
+            "text": " And this is the exact condition for Brich"
+        },
+        {
+            "start": 526.92,
+            "end": 529.0,
+            "text": " of Tarjez lord."
+        },
+        {
+            "start": 529.0,
+            "end": 533.62,
+            "text": " tájain zilgordon ke ender, hmaripas ye do konsepto thin discovery time ke and lowest discovery time ke"
+        },
+        {
+            "start": 533.62,
+            "end": 538.94,
+            "text": " and hmaripas ek proper condition huti hai of finding out a bridge in the graph."
+        },
+        {
+            "start": 538.94,
+            "end": 542.2,
+            "text": " So let's once talk about the DFS logic of tájain zilgordon."
+        },
+        {
+            "start": 542.2,
+            "end": 547.08,
+            "text": " Besically tájain zilgordon ke ju kour logic hai, uske ender, hmaripas ko perform kare ye."
+        },
+        {
+            "start": 547.08,
+            "end": 553.74,
+            "text": " And DFS mein ek to hmaripas hmaripas amari no-dhu ajayegi, uske hmaripas hmaripas hmaripas hmaripas hmaripulian visited matrix ajayegi"
+        },
+        {
+            "start": 583.74,
+            "end": 604.12,
+            "text": " hmarip mamy en discovery time matrix h debe, jsko bhi conos kennen lois riske ve incit"
+        },
+        {
+            "start": 604.12,
+            "end": 610.5,
+            "text": " di co bakt vi raison, df es laji ke ender am quiha karyayegi metsething Fate k."
+        },
+        {
+            "start": 610.5,
+            "end": 611.76,
+            "text": " thajain zilgantly."
+        },
+        {
+            "start": 611.76,
+            "end": 617.76,
+            "text": " And here we will store the discovery time of you which will also be equal to the lowest time of you."
+        },
+        {
+            "start": 617.76,
+            "end": 622.76,
+            "text": " So all the vertices in the beginning are for them, and discovery time will be the same value."
+        },
+        {
+            "start": 622.76,
+            "end": 627.76,
+            "text": " So in the beginning if we go on zero, then for zero discovery time will be 1, and will be 1, and will be 1."
+        },
+        {
+            "start": 627.76,
+            "end": 630.76,
+            "text": " First time we will go on one, and then we will also have 2, and then we will have 2."
+        },
+        {
+            "start": 630.76,
+            "end": 637.76,
+            "text": " But the low time will be 1 update after 2, and this will be update, when we will analyze the new already visited neighbours."
+        },
+        {
+            "start": 638.76,
+            "end": 646.76,
+            "text": " But initially when we will go on any node, then we will have discovery time will be equal to the lowest time, because we have not seen the neighbours yet."
+        },
+        {
+            "start": 646.76,
+            "end": 649.76,
+            "text": " So for people, we will see themselves and the neighbours."
+        },
+        {
+            "start": 649.76,
+            "end": 652.76,
+            "text": " So the neighbours will not see the neighbours, so if the time is the same, then they will analyze them in low."
+        },
+        {
+            "start": 652.76,
+            "end": 660.76,
+            "text": " Then in the DFS, we visit all the neighbours, so whatever V vertex will be in all the neighbours, we will analyze them."
+        },
+        {
+            "start": 660.76,
+            "end": 665.76,
+            "text": " So all the neighbours in the margins of the algorithm, they divide them into 3 categories."
+        },
+        {
+            "start": 665.76,
+            "end": 668.76,
+            "text": " In fact, initially we divide them into 2 categories."
+        },
+        {
+            "start": 668.76,
+            "end": 672.76,
+            "text": " In the margins of the algorithm, whatever the neighbours are V, then there will be 2 conditions."
+        },
+        {
+            "start": 672.76,
+            "end": 679.76,
+            "text": " Either the neighbours are going to be unvisited, or they are going to be unvisited."
+        },
+        {
+            "start": 679.76,
+            "end": 685.76,
+            "text": " The neighbours are not visited, or the neighbours are visited."
+        },
+        {
+            "start": 685.76,
+            "end": 692.76,
+            "text": " So the two cases that can be used, if the neighbours are already visited, then there will be 2 cases that will be used."
+        },
+        {
+            "start": 692.76,
+            "end": 699.76,
+            "text": " Either the neighbours are parent, that is V is equal to parent of you, or V is not equal to parent of you."
+        },
+        {
+            "start": 699.76,
+            "end": 701.76,
+            "text": " Let's look at all 3 cases."
+        },
+        {
+            "start": 701.76,
+            "end": 704.76,
+            "text": " For example, let's come to this graph."
+        },
+        {
+            "start": 704.76,
+            "end": 708.76,
+            "text": " If we talk about this graph, then we will start with 0 and we will visit 0."
+        },
+        {
+            "start": 708.76,
+            "end": 713.76,
+            "text": " If we see the neighbours of the neighbours, then 1 is in 0 and 1 is unvisited."
+        },
+        {
+            "start": 713.76,
+            "end": 716.76,
+            "text": " So this is the first case, that no neighbours are visited."
+        },
+        {
+            "start": 716.76,
+            "end": 719.76,
+            "text": " Unvisited neighbours, let's suppose we have visited this."
+        },
+        {
+            "start": 719.76,
+            "end": 722.76,
+            "text": " Now we will analyse all the neighbours of 1."
+        },
+        {
+            "start": 722.76,
+            "end": 724.76,
+            "text": " 1 is one neighbour, unvisited."
+        },
+        {
+            "start": 724.76,
+            "end": 725.76,
+            "text": " We have already seen this condition."
+        },
+        {
+            "start": 725.76,
+            "end": 728.76,
+            "text": " 1 is the second neighbour, already visited."
+        },
+        {
+            "start": 728.76,
+            "end": 733.76,
+            "text": " 0. But in already visited, what is the first condition that is the parent of 0?"
+        },
+        {
+            "start": 733.76,
+            "end": 736.76,
+            "text": " That is 0 is the parent of 1."
+        },
+        {
+            "start": 736.76,
+            "end": 737.76,
+            "text": " So we have not seen this condition."
+        },
+        {
+            "start": 737.76,
+            "end": 743.76,
+            "text": " Now let's suppose, once we go and visit 2, we will see 2 conditions."
+        },
+        {
+            "start": 743.76,
+            "end": 746.76,
+            "text": " 2 is 2 neighbours, which are already visited."
+        },
+        {
+            "start": 746.76,
+            "end": 748.76,
+            "text": " 1 is 0, which is already visited."
+        },
+        {
+            "start": 748.76,
+            "end": 750.76,
+            "text": " 2 is not 1, which is already visited."
+        },
+        {
+            "start": 750.76,
+            "end": 753.76,
+            "text": " But 0 is not the parent of 2."
+        },
+        {
+            "start": 753.76,
+            "end": 755.76,
+            "text": " But 1 is the parent of 2."
+        },
+        {
+            "start": 755.76,
+            "end": 761.76,
+            "text": " So whenever a node is visited, or it is the parent of our original U, or it is not the parent of it."
+        },
+        {
+            "start": 761.76,
+            "end": 764.76,
+            "text": " So there are 3 cases, which can exist for any node."
+        },
+        {
+            "start": 764.76,
+            "end": 769.76,
+            "text": " This is the case, where V is the parent of you."
+        },
+        {
+            "start": 769.76,
+            "end": 774.76,
+            "text": " We have to ignore this case, we have to ignore our node."
+        },
+        {
+            "start": 774.76,
+            "end": 777.76,
+            "text": " So we do not take any action in the parent case."
+        },
+        {
+            "start": 777.76,
+            "end": 780.76,
+            "text": " We do not check the low value of our parent."
+        },
+        {
+            "start": 780.76,
+            "end": 782.76,
+            "text": " We do not check the discovery time."
+        },
+        {
+            "start": 782.76,
+            "end": 786.76,
+            "text": " Basically, if we go to 0 and then we go to 1,"
+        },
+        {
+            "start": 786.76,
+            "end": 789.76,
+            "text": " so when we see the neighbours of 1,"
+        },
+        {
+            "start": 789.76,
+            "end": 792.76,
+            "text": " we will see the lowest time of the discovery time."
+        },
+        {
+            "start": 792.76,
+            "end": 794.76,
+            "text": " We will see the lowest time of the discovery time."
+        },
+        {
+            "start": 794.76,
+            "end": 797.76,
+            "text": " So this is exactly what we do in this particular case."
+        },
+        {
+            "start": 797.76,
+            "end": 801.76,
+            "text": " And we ignore the parent, because if we check the bridge condition,"
+        },
+        {
+            "start": 801.76,
+            "end": 806.76,
+            "text": " then we will see that all the edges of our edges will be bridged."
+        },
+        {
+            "start": 806.76,
+            "end": 810.76,
+            "text": " Even though the bridge condition does not satisfy the bridge condition."
+        },
+        {
+            "start": 810.76,
+            "end": 812.76,
+            "text": " So we have to ignore the parent."
+        },
+        {
+            "start": 812.76,
+            "end": 814.76,
+            "text": " Now let's talk about this condition."
+        },
+        {
+            "start": 814.76,
+            "end": 818.76,
+            "text": " If we are not unvisited, then what do we do in the DFS?"
+        },
+        {
+            "start": 818.76,
+            "end": 819.76,
+            "text": " First of all, we visit."
+        },
+        {
+            "start": 819.76,
+            "end": 826.76,
+            "text": " So if we visit of V, in this case, first of all, we will visit V in the DFS."
+        },
+        {
+            "start": 826.76,
+            "end": 829.76,
+            "text": " In which we will pass the visit and what will happen in the parent of V?"
+        },
+        {
+            "start": 829.76,
+            "end": 831.76,
+            "text": " You will now become the parent of V."
+        },
+        {
+            "start": 831.76,
+            "end": 834.76,
+            "text": " Now take some extra steps."
+        },
+        {
+            "start": 834.76,
+            "end": 838.76,
+            "text": " Basically, if we visit any node, first of all, we will visit it."
+        },
+        {
+            "start": 838.76,
+            "end": 842.76,
+            "text": " After that, this node has visited the node in the subgraph."
+        },
+        {
+            "start": 842.76,
+            "end": 846.76,
+            "text": " We will compare all the lowest nodes with our low."
+        },
+        {
+            "start": 846.76,
+            "end": 849.76,
+            "text": " For example, if I start with you,"
+        },
+        {
+            "start": 849.76,
+            "end": 852.76,
+            "text": " you will start with u, the discovery time will be equal to 1."
+        },
+        {
+            "start": 852.76,
+            "end": 855.76,
+            "text": " The lowest time will also be equal to 1."
+        },
+        {
+            "start": 855.76,
+            "end": 857.76,
+            "text": " Then, from 0 to 1, we will go to 1."
+        },
+        {
+            "start": 857.76,
+            "end": 860.76,
+            "text": " On 1, for 1, discovery time is equal to 2."
+        },
+        {
+            "start": 860.76,
+            "end": 862.76,
+            "text": " Low time is also equal to 2."
+        },
+        {
+            "start": 862.76,
+            "end": 864.76,
+            "text": " Now, one of our neighbors will see all the nodes."
+        },
+        {
+            "start": 864.76,
+            "end": 866.76,
+            "text": " One of our neighbors will see the one of our neighbors."
+        },
+        {
+            "start": 866.76,
+            "end": 868.76,
+            "text": " The parent we already visited, we will ignore it."
+        },
+        {
+            "start": 868.76,
+            "end": 871.76,
+            "text": " Now, on our second neighbor, which is going to be equal to 2."
+        },
+        {
+            "start": 871.76,
+            "end": 874.76,
+            "text": " When the two will go to 2, then discovery time will be 3."
+        },
+        {
+            "start": 874.76,
+            "end": 876.76,
+            "text": " And the lowest time will also be equal to 3."
+        },
+        {
+            "start": 876.76,
+            "end": 878.76,
+            "text": " Now, the two of our neighbors will see the two of our neighbors."
+        },
+        {
+            "start": 878.76,
+            "end": 881.76,
+            "text": " The two of our neighbors is 1, which is already visited."
+        },
+        {
+            "start": 881.76,
+            "end": 883.76,
+            "text": " But also its parent, so we will have to ignore it."
+        },
+        {
+            "start": 883.76,
+            "end": 885.76,
+            "text": " So, the second neighbor, which is already visited,"
+        },
+        {
+            "start": 885.76,
+            "end": 887.76,
+            "text": " in this case, we will not visit it again."
+        },
+        {
+            "start": 887.76,
+            "end": 889.76,
+            "text": " But what will we do?"
+        },
+        {
+            "start": 889.76,
+            "end": 891.76,
+            "text": " We will compare our lowest to 0."
+        },
+        {
+            "start": 891.76,
+            "end": 893.76,
+            "text": " With the discovery time."
+        },
+        {
+            "start": 893.76,
+            "end": 897.76,
+            "text": " Here, we will note that we will not compare our lowest to the lowest."
+        },
+        {
+            "start": 897.76,
+            "end": 899.76,
+            "text": " We will compare our lowest to 0."
+        },
+        {
+            "start": 899.76,
+            "end": 902.76,
+            "text": " We will compare our lowest to 0."
+        },
+        {
+            "start": 902.76,
+            "end": 904.76,
+            "text": " Because, 2, from 0 to 5, we can go to the next node."
+        },
+        {
+            "start": 904.76,
+            "end": 908.76,
+            "text": " The one behind which is the insistors node, we will not talk about 2."
+        },
+        {
+            "start": 908.76,
+            "end": 911.76,
+            "text": " So, basically, whenever we have a node that is already visited"
+        },
+        {
+            "start": 911.76,
+            "end": 913.76,
+            "text": " and is not parent, in that case, we will do what we do."
+        },
+        {
+            "start": 913.76,
+            "end": 916.76,
+            "text": " That is, the same case, which is the else, if it is the case."
+        },
+        {
+            "start": 916.76,
+            "end": 923.76,
+            "text": " Where, visited of v is already true and v is not equal to parent of u."
+        },
+        {
+            "start": 923.76,
+            "end": 928.76,
+            "text": " So, in that case, we will calculate the low of u."
+        },
+        {
+            "start": 928.76,
+            "end": 930.76,
+            "text": " Or to update it."
+        },
+        {
+            "start": 930.76,
+            "end": 934.76,
+            "text": " We will compare the low of u with discovery time of v."
+        },
+        {
+            "start": 934.76,
+            "end": 939.76,
+            "text": " So, whatever is already visited to us, we will compare our lowest to 0."
+        },
+        {
+            "start": 939.76,
+            "end": 944.76,
+            "text": " Because, already visited, we will not see the nodes of v here."
+        },
+        {
+            "start": 944.76,
+            "end": 946.76,
+            "text": " So, we will not see the lowest."
+        },
+        {
+            "start": 946.76,
+            "end": 949.76,
+            "text": " Because, the lowest means we will also analyze the nodes of v."
+        },
+        {
+            "start": 949.76,
+            "end": 952.76,
+            "text": " So, we will only analyze the discovery time."
+        },
+        {
+            "start": 952.76,
+            "end": 954.76,
+            "text": " So, 2 will not see that the lowest time is 3."
+        },
+        {
+            "start": 954.76,
+            "end": 956.76,
+            "text": " But, the discovery time is 1."
+        },
+        {
+            "start": 956.76,
+            "end": 957.76,
+            "text": " So, what will we do?"
+        },
+        {
+            "start": 957.76,
+            "end": 959.76,
+            "text": " We will update the lowest time to 1."
+        },
+        {
+            "start": 959.76,
+            "end": 961.76,
+            "text": " And then, it is going to backtrack."
+        },
+        {
+            "start": 961.76,
+            "end": 962.76,
+            "text": " Because, there is no other neighbor."
+        },
+        {
+            "start": 962.76,
+            "end": 964.76,
+            "text": " So, 2 to 1, we will go back to 1."
+        },
+        {
+            "start": 964.76,
+            "end": 966.76,
+            "text": " So, 1, what we have done?"
+        },
+        {
+            "start": 966.76,
+            "end": 969.76,
+            "text": " 1 has visited one node."
+        },
+        {
+            "start": 969.76,
+            "end": 972.76,
+            "text": " One un-visited node 2 has visited it."
+        },
+        {
+            "start": 972.76,
+            "end": 973.76,
+            "text": " And, what will we do now?"
+        },
+        {
+            "start": 973.76,
+            "end": 977.76,
+            "text": " Now, we will see the lowest discovery time of 2."
+        },
+        {
+            "start": 977.76,
+            "end": 980.76,
+            "text": " So, the un-visited nodes that we visit,"
+        },
+        {
+            "start": 980.76,
+            "end": 983.76,
+            "text": " we will see all the lowest time points for them."
+        },
+        {
+            "start": 983.76,
+            "end": 985.76,
+            "text": " But, the node that is already visited,"
+        },
+        {
+            "start": 985.76,
+            "end": 987.76,
+            "text": " we will only see the discovery time of it."
+        },
+        {
+            "start": 987.76,
+            "end": 990.76,
+            "text": " So, 1, 2k, now the lowest time will be seen."
+        },
+        {
+            "start": 990.76,
+            "end": 992.76,
+            "text": " And, we will compare the lowest time."
+        },
+        {
+            "start": 992.76,
+            "end": 995.76,
+            "text": " Because, 2k, the lowest time is lesser than 1."
+        },
+        {
+            "start": 995.76,
+            "end": 998.76,
+            "text": " So, here, we will update the lowest time of 1."
+        },
+        {
+            "start": 998.76,
+            "end": 1001.76,
+            "text": " So, basically, when we visit one node un-visited,"
+        },
+        {
+            "start": 1001.76,
+            "end": 1003.76,
+            "text": " we will visit it."
+        },
+        {
+            "start": 1003.76,
+            "end": 1006.76,
+            "text": " Then, we will update our people according to that node."
+        },
+        {
+            "start": 1006.76,
+            "end": 1013.76,
+            "text": " So, in the visited case, we will compare the low of u with the low of v."
+        },
+        {
+            "start": 1013.76,
+            "end": 1015.76,
+            "text": " And, whatever minimum value is,"
+        },
+        {
+            "start": 1015.76,
+            "end": 1018.76,
+            "text": " now, our u value node will be the lowest visited time."
+        },
+        {
+            "start": 1018.76,
+            "end": 1024.76,
+            "text": " And, this is the only condition that we will check for ourselves."
+        },
+        {
+            "start": 1024.76,
+            "end": 1027.76,
+            "text": " Basically, what is this? This is our case 1."
+        },
+        {
+            "start": 1027.76,
+            "end": 1030.76,
+            "text": " This condition is our case 1."
+        },
+        {
+            "start": 1030.76,
+            "end": 1033.76,
+            "text": " And, this condition is our case 1."
+        },
+        {
+            "start": 1033.76,
+            "end": 1035.76,
+            "text": " If this case is 1 or case 2 or case 3,"
+        },
+        {
+            "start": 1035.76,
+            "end": 1037.76,
+            "text": " then we can say this is our case 3."
+        },
+        {
+            "start": 1037.76,
+            "end": 1042.76,
+            "text": " For case 2, we don't need to write the code as we need to analyze the case 2."
+        },
+        {
+            "start": 1042.76,
+            "end": 1045.76,
+            "text": " In fact, the first condition is that we should already visit it."
+        },
+        {
+            "start": 1045.76,
+            "end": 1048.76,
+            "text": " We don't need to check it as we are coming to the ELSE."
+        },
+        {
+            "start": 1048.76,
+            "end": 1051.76,
+            "text": " If we are already in the un-visited case,"
+        },
+        {
+            "start": 1051.76,
+            "end": 1054.76,
+            "text": " then we will come to the ELSE when we are already visited."
+        },
+        {
+            "start": 1054.76,
+            "end": 1057.76,
+            "text": " So, from here, I can remove this particular condition."
+        },
+        {
+            "start": 1057.76,
+            "end": 1064.76,
+            "text": " And, we have a condition that the value of v in the ELSE case should not be equal to parent."
+        },
+        {
+            "start": 1064.76,
+            "end": 1068.76,
+            "text": " So, whenever our un-visited node is first, we will visit it with the DFS."
+        },
+        {
+            "start": 1068.76,
+            "end": 1070.76,
+            "text": " We will update our people."
+        },
+        {
+            "start": 1070.76,
+            "end": 1072.76,
+            "text": " And, after that, we will check for the bridge condition."
+        },
+        {
+            "start": 1072.76,
+            "end": 1074.76,
+            "text": " So, what is the bridge condition?"
+        },
+        {
+            "start": 1074.76,
+            "end": 1079.76,
+            "text": " The bridge condition says that if the low of v is greater than the discovery time of u,"
+        },
+        {
+            "start": 1079.76,
+            "end": 1082.76,
+            "text": " then what we have in that case is our bridge."
+        },
+        {
+            "start": 1082.76,
+            "end": 1084.76,
+            "text": " And, what is the bridge?"
+        },
+        {
+            "start": 1084.76,
+            "end": 1086.76,
+            "text": " The bridge is basically this edge from u2 v."
+        },
+        {
+            "start": 1086.76,
+            "end": 1088.76,
+            "text": " So, this is our complete case 1."
+        },
+        {
+            "start": 1088.76,
+            "end": 1090.76,
+            "text": " This is our complete case 3."
+        },
+        {
+            "start": 1090.76,
+            "end": 1093.76,
+            "text": " If we had to do something in case 2, we would have to ignore it."
+        },
+        {
+            "start": 1093.76,
+            "end": 1095.76,
+            "text": " So, this is our first if condition."
+        },
+        {
+            "start": 1095.76,
+            "end": 1097.76,
+            "text": " This is our second condition ELSE."
+        },
+        {
+            "start": 1097.76,
+            "end": 1099.76,
+            "text": " And, this is the for loop."
+        },
+        {
+            "start": 1099.76,
+            "end": 1104.76,
+            "text": " And, we have to do something in the DFS only in the logic that we find out from our bridge."
+        },
+        {
+            "start": 1104.76,
+            "end": 1106.76,
+            "text": " So, this is the core logic of the target."
+        },
+        {
+            "start": 1106.76,
+            "end": 1108.76,
+            "text": " We will go on to find out the bridge in a graph."
+        },
+        {
+            "start": 1108.76,
+            "end": 1111.76,
+            "text": " If we apply this whole logic to our particular graph,"
+        },
+        {
+            "start": 1111.76,
+            "end": 1113.76,
+            "text": " then we already know what we want to do."
+        },
+        {
+            "start": 1113.76,
+            "end": 1116.76,
+            "text": " We will perform the DFS within the DFS."
+        },
+        {
+            "start": 1116.76,
+            "end": 1118.76,
+            "text": " We can start from here."
+        },
+        {
+            "start": 1118.76,
+            "end": 1120.76,
+            "text": " The discovery time is equal to 1."
+        },
+        {
+            "start": 1120.76,
+            "end": 1122.76,
+            "text": " And, the lowest time will start at 1."
+        },
+        {
+            "start": 1122.76,
+            "end": 1123.76,
+            "text": " What we will do now?"
+        },
+        {
+            "start": 1123.76,
+            "end": 1124.76,
+            "text": " We will visit it."
+        },
+        {
+            "start": 1124.76,
+            "end": 1126.76,
+            "text": " We will visit it with the first neighbor."
+        },
+        {
+            "start": 1126.76,
+            "end": 1128.76,
+            "text": " We will visit 1 with the first neighbor."
+        },
+        {
+            "start": 1128.76,
+            "end": 1129.76,
+            "text": " We will visit it with the first neighbor."
+        },
+        {
+            "start": 1129.76,
+            "end": 1131.76,
+            "text": " The discovery time will be 2."
+        },
+        {
+            "start": 1131.76,
+            "end": 1132.76,
+            "text": " The low time will be 2."
+        },
+        {
+            "start": 1132.76,
+            "end": 1134.76,
+            "text": " Then, we will see our neighbors."
+        },
+        {
+            "start": 1134.76,
+            "end": 1135.76,
+            "text": " 1 has a neighbor."
+        },
+        {
+            "start": 1135.76,
+            "end": 1138.76,
+            "text": " Which is the parent who has already visited us."
+        },
+        {
+            "start": 1138.76,
+            "end": 1139.76,
+            "text": " We will not take any action."
+        },
+        {
+            "start": 1139.76,
+            "end": 1141.76,
+            "text": " 1 will go on the second neighbor."
+        },
+        {
+            "start": 1141.76,
+            "end": 1143.76,
+            "text": " The second neighbor will visit us."
+        },
+        {
+            "start": 1143.76,
+            "end": 1145.76,
+            "text": " The discovery time will be 3."
+        },
+        {
+            "start": 1145.76,
+            "end": 1146.76,
+            "text": " The low time will be 3."
+        },
+        {
+            "start": 1146.76,
+            "end": 1147.76,
+            "text": " So, 2 will see."
+        },
+        {
+            "start": 1147.76,
+            "end": 1150.76,
+            "text": " The first neighbor is the parent who wants to ignore it."
+        },
+        {
+            "start": 1150.76,
+            "end": 1151.76,
+            "text": " 2 will see."
+        },
+        {
+            "start": 1151.76,
+            "end": 1153.76,
+            "text": " The second neighbor is the one who has already visited us."
+        },
+        {
+            "start": 1153.76,
+            "end": 1157.76,
+            "text": " So, we will compare this with the discovery time."
+        },
+        {
+            "start": 1157.76,
+            "end": 1159.76,
+            "text": " And, it will update at 2.1."
+        },
+        {
+            "start": 1159.76,
+            "end": 1161.76,
+            "text": " Then, we will track back."
+        },
+        {
+            "start": 1161.76,
+            "end": 1162.76,
+            "text": " And, 1 will come."
+        },
+        {
+            "start": 1162.76,
+            "end": 1165.76,
+            "text": " 1 will see that 2 who had an unvisited neighbor."
+        },
+        {
+            "start": 1165.76,
+            "end": 1167.76,
+            "text": " He has already visited us."
+        },
+        {
+            "start": 1167.76,
+            "end": 1168.76,
+            "text": " What will happen after that?"
+        },
+        {
+            "start": 1168.76,
+            "end": 1171.76,
+            "text": " 1 will compare his people with him."
+        },
+        {
+            "start": 1171.76,
+            "end": 1173.76,
+            "text": " And, then it is going to update its low."
+        },
+        {
+            "start": 1173.76,
+            "end": 1175.76,
+            "text": " So, here the low update was here."
+        },
+        {
+            "start": 1175.76,
+            "end": 1176.76,
+            "text": " Here the low update is here."
+        },
+        {
+            "start": 1176.76,
+            "end": 1179.76,
+            "text": " Plus, when we have an unvisited neighbor,"
+        },
+        {
+            "start": 1179.76,
+            "end": 1182.76,
+            "text": " we will check our bridge condition."
+        },
+        {
+            "start": 1182.76,
+            "end": 1186.76,
+            "text": " Already, the neighbor's case has not been checked."
+        },
+        {
+            "start": 1186.76,
+            "end": 1188.76,
+            "text": " And, what is the logic for that?"
+        },
+        {
+            "start": 1188.76,
+            "end": 1189.76,
+            "text": " The logic is very simple."
+        },
+        {
+            "start": 1189.76,
+            "end": 1192.76,
+            "text": " If we go to any node, we will go to any node V."
+        },
+        {
+            "start": 1192.76,
+            "end": 1194.76,
+            "text": " And, the next one is a subgraph."
+        },
+        {
+            "start": 1194.76,
+            "end": 1196.76,
+            "text": " The next one is a subgraph."
+        },
+        {
+            "start": 1196.76,
+            "end": 1199.76,
+            "text": " And, we will see that we already visited."
+        },
+        {
+            "start": 1199.76,
+            "end": 1202.76,
+            "text": " So, this means that, from our ancestor,"
+        },
+        {
+            "start": 1202.76,
+            "end": 1204.76,
+            "text": " we have a back edge."
+        },
+        {
+            "start": 1204.76,
+            "end": 1208.76,
+            "text": " We have already read the cycle in the under-indirector graph."
+        },
+        {
+            "start": 1208.76,
+            "end": 1209.76,
+            "text": " Back edge."
+        },
+        {
+            "start": 1209.76,
+            "end": 1210.76,
+            "text": " Or, alternate edge."
+        },
+        {
+            "start": 1210.76,
+            "end": 1212.76,
+            "text": " Or, alternate path exists."
+        },
+        {
+            "start": 1212.76,
+            "end": 1215.76,
+            "text": " This means, there is a cycle in this graph."
+        },
+        {
+            "start": 1215.76,
+            "end": 1217.76,
+            "text": " And, here if there is a cycle,"
+        },
+        {
+            "start": 1217.76,
+            "end": 1220.76,
+            "text": " it means, if we remove this edge,"
+        },
+        {
+            "start": 1220.76,
+            "end": 1223.76,
+            "text": " then, there is no way to reach V from the use."
+        },
+        {
+            "start": 1223.76,
+            "end": 1227.76,
+            "text": " This means, this edge can never be a bridge."
+        },
+        {
+            "start": 1227.76,
+            "end": 1230.76,
+            "text": " The neighbor's case has already been visited."
+        },
+        {
+            "start": 1230.76,
+            "end": 1233.76,
+            "text": " In that case, the edge of the use of V from the use,"
+        },
+        {
+            "start": 1233.76,
+            "end": 1234.76,
+            "text": " it cannot be bridge."
+        },
+        {
+            "start": 1234.76,
+            "end": 1236.76,
+            "text": " Because, there is an alternate path."
+        },
+        {
+            "start": 1236.76,
+            "end": 1239.76,
+            "text": " The V or V's incisor,"
+        },
+        {
+            "start": 1239.76,
+            "end": 1243.76,
+            "text": " the subgraph node exists until any of the incisor."
+        },
+        {
+            "start": 1243.76,
+            "end": 1244.76,
+            "text": " That is why,"
+        },
+        {
+            "start": 1244.76,
+            "end": 1247.76,
+            "text": " we only check the bridge condition in that node,"
+        },
+        {
+            "start": 1247.76,
+            "end": 1251.76,
+            "text": " in that case, where V is going to be unvisited."
+        },
+        {
+            "start": 1251.76,
+            "end": 1252.76,
+            "text": " So, what will one do?"
+        },
+        {
+            "start": 1252.76,
+            "end": 1254.76,
+            "text": " One saw that, two unvisited ones were visited."
+        },
+        {
+            "start": 1254.76,
+            "end": 1256.76,
+            "text": " They have visited the place, they have updated the place,"
+        },
+        {
+            "start": 1256.76,
+            "end": 1257.76,
+            "text": " they have updated all the things."
+        },
+        {
+            "start": 1257.76,
+            "end": 1259.76,
+            "text": " Now, one bridge condition will check."
+        },
+        {
+            "start": 1259.76,
+            "end": 1260.76,
+            "text": " To check the bridge condition,"
+        },
+        {
+            "start": 1260.76,
+            "end": 1261.76,
+            "text": " one will see,"
+        },
+        {
+            "start": 1261.76,
+            "end": 1265.76,
+            "text": " is it greater than one's discovery time?"
+        },
+        {
+            "start": 1265.76,
+            "end": 1269.76,
+            "text": " One is it greater than one's discovery time?"
+        },
+        {
+            "start": 1269.76,
+            "end": 1270.76,
+            "text": " Which is two?"
+        },
+        {
+            "start": 1270.76,
+            "end": 1271.76,
+            "text": " Definitely, no."
+        },
+        {
+            "start": 1271.76,
+            "end": 1272.76,
+            "text": " So, this condition is false."
+        },
+        {
+            "start": 1272.76,
+            "end": 1275.76,
+            "text": " This edge is not a bridge."
+        },
+        {
+            "start": 1275.76,
+            "end": 1279.76,
+            "text": " Now, one will see, the second neighbor is going to be three."
+        },
+        {
+            "start": 1279.76,
+            "end": 1281.76,
+            "text": " Three unvisited ones will visit it."
+        },
+        {
+            "start": 1281.76,
+            "end": 1282.76,
+            "text": " This means,"
+        },
+        {
+            "start": 1282.76,
+            "end": 1284.76,
+            "text": " it will be discovery time four,"
+        },
+        {
+            "start": 1284.76,
+            "end": 1285.76,
+            "text": " it will be low time four."
+        },
+        {
+            "start": 1285.76,
+            "end": 1287.76,
+            "text": " And three will visit it."
+        },
+        {
+            "start": 1287.76,
+            "end": 1288.76,
+            "text": " Now, three will visit it."
+        },
+        {
+            "start": 1288.76,
+            "end": 1290.76,
+            "text": " So, three will visit its neighbors."
+        },
+        {
+            "start": 1290.76,
+            "end": 1291.76,
+            "text": " Three will see,"
+        },
+        {
+            "start": 1291.76,
+            "end": 1293.76,
+            "text": " the same neighbor is one,"
+        },
+        {
+            "start": 1293.76,
+            "end": 1294.76,
+            "text": " which is the parent."
+        },
+        {
+            "start": 1294.76,
+            "end": 1295.76,
+            "text": " But, what will the parent case do?"
+        },
+        {
+            "start": 1295.76,
+            "end": 1296.76,
+            "text": " They completely ignore it."
+        },
+        {
+            "start": 1296.76,
+            "end": 1297.76,
+            "text": " Because of which,"
+        },
+        {
+            "start": 1297.76,
+            "end": 1299.76,
+            "text": " three will not be the date of the low."
+        },
+        {
+            "start": 1299.76,
+            "end": 1301.76,
+            "text": " And we will have to backtrack."
+        },
+        {
+            "start": 1301.76,
+            "end": 1303.76,
+            "text": " Backtrack and come on the first one."
+        },
+        {
+            "start": 1303.76,
+            "end": 1305.76,
+            "text": " Now, one will analyze this edge."
+        },
+        {
+            "start": 1305.76,
+            "end": 1306.76,
+            "text": " This is a bridge or not."
+        },
+        {
+            "start": 1306.76,
+            "end": 1308.76,
+            "text": " To analyze this edge,"
+        },
+        {
+            "start": 1308.76,
+            "end": 1309.76,
+            "text": " one will check,"
+        },
+        {
+            "start": 1309.76,
+            "end": 1310.76,
+            "text": " is it greater than three's low,"
+        },
+        {
+            "start": 1310.76,
+            "end": 1311.76,
+            "text": " which is four?"
+        },
+        {
+            "start": 1311.76,
+            "end": 1314.76,
+            "text": " It is greater than one's discovery time."
+        },
+        {
+            "start": 1314.76,
+            "end": 1315.76,
+            "text": " Which is two."
+        },
+        {
+            "start": 1315.76,
+            "end": 1316.76,
+            "text": " So, this condition is going to be true."
+        },
+        {
+            "start": 1316.76,
+            "end": 1317.76,
+            "text": " Which means,"
+        },
+        {
+            "start": 1317.76,
+            "end": 1320.76,
+            "text": " this particular edge is going to be a bridge."
+        },
+        {
+            "start": 1320.76,
+            "end": 1321.76,
+            "text": " So, in this way,"
+        },
+        {
+            "start": 1321.76,
+            "end": 1323.76,
+            "text": " we will figure out the condition of our bridge."
+        },
+        {
+            "start": 1323.76,
+            "end": 1327.76,
+            "text": " And this is the main logic to find out bridge in a graph"
+        },
+        {
+            "start": 1327.76,
+            "end": 1328.76,
+            "text": " using Tajans algorithm."
+        },
+        {
+            "start": 1328.76,
+            "end": 1330.76,
+            "text": " And this is basically what Tajans algorithm is."
+        },
+        {
+            "start": 1330.76,
+            "end": 1333.76,
+            "text": " So, Tajans algorithm has two important things"
+        },
+        {
+            "start": 1333.76,
+            "end": 1334.76,
+            "text": " which we need to remember."
+        },
+        {
+            "start": 1334.76,
+            "end": 1335.76,
+            "text": " First of all,"
+        },
+        {
+            "start": 1335.76,
+            "end": 1338.76,
+            "text": " whenever we visit an un-visited node,"
+        },
+        {
+            "start": 1338.76,
+            "end": 1341.76,
+            "text": " then we will check the number of people to update the place."
+        },
+        {
+            "start": 1341.76,
+            "end": 1343.76,
+            "text": " Because we are all visiting the graph."
+        },
+        {
+            "start": 1343.76,
+            "end": 1346.76,
+            "text": " But if we have any already visited neighbor,"
+        },
+        {
+            "start": 1346.76,
+            "end": 1349.76,
+            "text": " then we will only see the discovery time of the neighbor's discovery time."
+        },
+        {
+            "start": 1349.76,
+            "end": 1352.76,
+            "text": " Because we are not reversing the entire sub-graph."
+        },
+        {
+            "start": 1352.76,
+            "end": 1354.76,
+            "text": " And second thing that we have to remember is,"
+        },
+        {
+            "start": 1354.76,
+            "end": 1355.76,
+            "text": " in the bridge condition,"
+        },
+        {
+            "start": 1355.76,
+            "end": 1357.76,
+            "text": " we always check for greater than,"
+        },
+        {
+            "start": 1357.76,
+            "end": 1359.76,
+            "text": " we check for greater than equal to."
+        },
+        {
+            "start": 1359.76,
+            "end": 1360.76,
+            "text": " Because equal to means,"
+        },
+        {
+            "start": 1360.76,
+            "end": 1361.76,
+            "text": " equal to means,"
+        },
+        {
+            "start": 1361.76,
+            "end": 1366.76,
+            "text": " that the low of V becomes equal to discovery time of you."
+        },
+        {
+            "start": 1366.76,
+            "end": 1367.76,
+            "text": " This is the case in which,"
+        },
+        {
+            "start": 1367.76,
+            "end": 1370.76,
+            "text": " if we want to go to any V to the sub-graph,"
+        },
+        {
+            "start": 1370.76,
+            "end": 1372.76,
+            "text": " then there is a sub-graph that exists."
+        },
+        {
+            "start": 1372.76,
+            "end": 1373.76,
+            "text": " So, here,"
+        },
+        {
+            "start": 1373.76,
+            "end": 1374.76,
+            "text": " there is a V point,"
+        },
+        {
+            "start": 1374.76,
+            "end": 1375.76,
+            "text": " there is a point,"
+        },
+        {
+            "start": 1375.76,
+            "end": 1376.76,
+            "text": " there is a package,"
+        },
+        {
+            "start": 1376.76,
+            "end": 1378.76,
+            "text": " which directly links to the U."
+        },
+        {
+            "start": 1378.76,
+            "end": 1379.76,
+            "text": " Which means,"
+        },
+        {
+            "start": 1379.76,
+            "end": 1381.76,
+            "text": " there is another alternate path that exists."
+        },
+        {
+            "start": 1381.76,
+            "end": 1384.76,
+            "text": " So, we don't want to alternate paths in this way."
+        },
+        {
+            "start": 1384.76,
+            "end": 1387.76,
+            "text": " Whether it is only V to the U,"
+        },
+        {
+            "start": 1387.76,
+            "end": 1388.76,
+            "text": " or V to the sub-graph."
+        },
+        {
+            "start": 1388.76,
+            "end": 1389.76,
+            "text": " That is why,"
+        },
+        {
+            "start": 1389.76,
+            "end": 1391.76,
+            "text": " we need that our bridge is the edge."
+        },
+        {
+            "start": 1391.76,
+            "end": 1393.76,
+            "text": " This is just a single path,"
+        },
+        {
+            "start": 1393.76,
+            "end": 1394.76,
+            "text": " the edge of the U,"
+        },
+        {
+            "start": 1394.76,
+            "end": 1397.76,
+            "text": " and V to the sub-graph."
+        },
+        {
+            "start": 1397.76,
+            "end": 1398.76,
+            "text": " That is why,"
+        },
+        {
+            "start": 1398.76,
+            "end": 1400.76,
+            "text": " we don't consider equal to the condition here."
+        },
+        {
+            "start": 1400.76,
+            "end": 1404.76,
+            "text": " There is only the greater than condition that we consider in the target,"
+        },
+        {
+            "start": 1404.76,
+            "end": 1406.76,
+            "text": " for finding out the bridge."
+        },
+        {
+            "start": 1406.76,
+            "end": 1409.76,
+            "text": " So, this is the entire logic."
+        },
+        {
+            "start": 1409.76,
+            "end": 1411.76,
+            "text": " Now, let's convert this logic into CPSS code"
+        },
+        {
+            "start": 1411.76,
+            "end": 1415.76,
+            "text": " and use it and solve a hard-level problem."
+        },
+        {
+            "start": 1415.76,
+            "end": 1417.76,
+            "text": " So, this is a graph problem that we are going to solve."
+        },
+        {
+            "start": 1417.76,
+            "end": 1420.76,
+            "text": " And this problem is directly bridge in a graph problem."
+        },
+        {
+            "start": 1420.76,
+            "end": 1421.76,
+            "text": " The question is,"
+        },
+        {
+            "start": 1421.76,
+            "end": 1424.76,
+            "text": " there is an end-servor information given in the sub-graph."
+        },
+        {
+            "start": 1424.76,
+            "end": 1426.76,
+            "text": " The end-minus 1 is connected to the sub-graph."
+        },
+        {
+            "start": 1426.76,
+            "end": 1429.76,
+            "text": " They are connected to the sub-graph."
+        },
+        {
+            "start": 1429.76,
+            "end": 1431.76,
+            "text": " Basically, it is indirectly said that"
+        },
+        {
+            "start": 1431.76,
+            "end": 1435.76,
+            "text": " there is a graph that exists in the end number of vertices."
+        },
+        {
+            "start": 1435.76,
+            "end": 1436.76,
+            "text": " Plus,"
+        },
+        {
+            "start": 1436.76,
+            "end": 1439.76,
+            "text": " there is an edge of the edge of the edge of the edge."
+        },
+        {
+            "start": 1439.76,
+            "end": 1441.76,
+            "text": " So, if there is one connection from the zero,"
+        },
+        {
+            "start": 1441.76,
+            "end": 1442.76,
+            "text": " that means,"
+        },
+        {
+            "start": 1442.76,
+            "end": 1445.76,
+            "text": " there is one edge from the zero to the one from the zero,"
+        },
+        {
+            "start": 1445.76,
+            "end": 1447.76,
+            "text": " that exists until the one from the zero,"
+        },
+        {
+            "start": 1447.76,
+            "end": 1450.76,
+            "text": " so, there is an edge of the connections given in the connection."
+        },
+        {
+            "start": 1450.76,
+            "end": 1453.76,
+            "text": " And this is basically the same thing in our question."
+        },
+        {
+            "start": 1453.76,
+            "end": 1456.76,
+            "text": " We have to find out a critical connection which is"
+        },
+        {
+            "start": 1456.76,
+            "end": 1458.76,
+            "text": " a connection that is removed."
+        },
+        {
+            "start": 1458.76,
+            "end": 1460.76,
+            "text": " So, our servers will be unusable,"
+        },
+        {
+            "start": 1460.76,
+            "end": 1463.76,
+            "text": " that is, we will directly reach all the servers directly."
+        },
+        {
+            "start": 1463.76,
+            "end": 1464.76,
+            "text": " That means,"
+        },
+        {
+            "start": 1464.76,
+            "end": 1467.76,
+            "text": " our graph has a number of connected components."
+        },
+        {
+            "start": 1467.76,
+            "end": 1471.76,
+            "text": " So, return all critical connections in the network in any order."
+        },
+        {
+            "start": 1471.76,
+            "end": 1474.76,
+            "text": " Basically, critical connections, which are being said in this question,"
+        },
+        {
+            "start": 1474.76,
+            "end": 1477.76,
+            "text": " are two-row graph bridges."
+        },
+        {
+            "start": 1477.76,
+            "end": 1478.76,
+            "text": " So, in our graph,"
+        },
+        {
+            "start": 1478.76,
+            "end": 1481.76,
+            "text": " we have to return all the bridge connections that exist."
+        },
+        {
+            "start": 1481.76,
+            "end": 1483.76,
+            "text": " So, if we take this graph example,"
+        },
+        {
+            "start": 1483.76,
+            "end": 1485.76,
+            "text": " then this one from the three-row connection,"
+        },
+        {
+            "start": 1485.76,
+            "end": 1487.76,
+            "text": " that is a critical connection, a bridge connection."
+        },
+        {
+            "start": 1487.76,
+            "end": 1490.76,
+            "text": " So, we have to return it in the form of a vector."
+        },
+        {
+            "start": 1490.76,
+            "end": 1492.76,
+            "text": " So, let us solve this problem."
+        },
+        {
+            "start": 1492.76,
+            "end": 1494.76,
+            "text": " To solve this problem,"
+        },
+        {
+            "start": 1494.76,
+            "end": 1496.76,
+            "text": " first of all, the information given to us"
+        },
+        {
+            "start": 1496.76,
+            "end": 1498.76,
+            "text": " is converted into our graph."
+        },
+        {
+            "start": 1498.76,
+            "end": 1499.76,
+            "text": " Basically,"
+        },
+        {
+            "start": 1499.76,
+            "end": 1501.76,
+            "text": " we have to find the adjacency list in it."
+        },
+        {
+            "start": 1501.76,
+            "end": 1504.76,
+            "text": " The adjacency list in it will create a vector of integer,"
+        },
+        {
+            "start": 1504.76,
+            "end": 1506.76,
+            "text": " which we call adjacency."
+        },
+        {
+            "start": 1506.76,
+            "end": 1509.76,
+            "text": " And, we will run all our connections on a loop."
+        },
+        {
+            "start": 1509.76,
+            "end": 1514.76,
+            "text": " And, we will store all the edges information in the adjacency list."
+        },
+        {
+            "start": 1514.76,
+            "end": 1516.76,
+            "text": " So, i less than connections dot size,"
+        },
+        {
+            "start": 1516.76,
+            "end": 1519.76,
+            "text": " which we have edges given, i plus plus."
+        },
+        {
+            "start": 1519.76,
+            "end": 1520.76,
+            "text": " In our every edge,"
+        },
+        {
+            "start": 1520.76,
+            "end": 1522.76,
+            "text": " we will find out the u, we will find out the v."
+        },
+        {
+            "start": 1522.76,
+            "end": 1526.76,
+            "text": " So, connections of i, 0 is the u value,"
+        },
+        {
+            "start": 1526.76,
+            "end": 1531.76,
+            "text": " connections of i, 1 is the v value."
+        },
+        {
+            "start": 1531.76,
+            "end": 1533.76,
+            "text": " In the adjacency list, u,"
+        },
+        {
+            "start": 1533.76,
+            "end": 1536.76,
+            "text": " we have to push back the value v."
+        },
+        {
+            "start": 1536.76,
+            "end": 1543.76,
+            "text": " In the adjacency list, v, we have to push back the value v."
+        },
+        {
+            "start": 1543.76,
+            "end": 1545.76,
+            "text": " Basically, the connections that we have used"
+        },
+        {
+            "start": 1545.76,
+            "end": 1548.76,
+            "text": " to store all edges in our adjacency list,"
+        },
+        {
+            "start": 1548.76,
+            "end": 1550.76,
+            "text": " and this list represents our graph."
+        },
+        {
+            "start": 1550.76,
+            "end": 1553.76,
+            "text": " After this, we simply need to call our DFS"
+        },
+        {
+            "start": 1553.76,
+            "end": 1555.76,
+            "text": " for all the unvisited vvers."
+        },
+        {
+            "start": 1555.76,
+            "end": 1558.76,
+            "text": " Now, before we do that, let's write the logic for Tajans."
+        },
+        {
+            "start": 1558.76,
+            "end": 1560.76,
+            "text": " For Tajans, for all the unvisited vvers,"
+        },
+        {
+            "start": 1560.76,
+            "end": 1562.76,
+            "text": " we will need a time value,"
+        },
+        {
+            "start": 1562.76,
+            "end": 1564.76,
+            "text": " so we will make a time variable for the integer."
+        },
+        {
+            "start": 1564.76,
+            "end": 1567.76,
+            "text": " We will need a vector of integer values for our discovery time"
+        },
+        {
+            "start": 1567.76,
+            "end": 1568.76,
+            "text": " plus our low time."
+        },
+        {
+            "start": 1568.76,
+            "end": 1571.76,
+            "text": " So, for both the values, we will make vectors."
+        },
+        {
+            "start": 1571.76,
+            "end": 1573.76,
+            "text": " We will initialize both the company,"
+        },
+        {
+            "start": 1573.76,
+            "end": 1576.76,
+            "text": " we will initialize them for all of the calls for critical connections."
+        },
+        {
+            "start": 1576.76,
+            "end": 1578.76,
+            "text": " So, for every graph,"
+        },
+        {
+            "start": 1578.76,
+            "end": 1580.76,
+            "text": " we will initialize a new time value,"
+        },
+        {
+            "start": 1580.76,
+            "end": 1582.76,
+            "text": " we will initialize the discovery time,"
+        },
+        {
+            "start": 1582.76,
+            "end": 1584.76,
+            "text": " and then we will initialize all the graphs."
+        },
+        {
+            "start": 1584.76,
+            "end": 1587.76,
+            "text": " So, we can initialize the time,"
+        },
+        {
+            "start": 1587.76,
+            "end": 1590.76,
+            "text": " and we will resize the discovery time to value n."
+        },
+        {
+            "start": 1590.76,
+            "end": 1592.76,
+            "text": " Because we have n vertices."
+        },
+        {
+            "start": 1592.76,
+            "end": 1594.76,
+            "text": " So, for every vertex, we will have a discovery time."
+        },
+        {
+            "start": 1594.76,
+            "end": 1596.76,
+            "text": " And for every vertex,"
+        },
+        {
+            "start": 1596.76,
+            "end": 1599.76,
+            "text": " we will have a low time available."
+        },
+        {
+            "start": 1599.76,
+            "end": 1602.76,
+            "text": " So, if I create a DFS function,"
+        },
+        {
+            "start": 1602.76,
+            "end": 1605.76,
+            "text": " and we will have a U of DFS,"
+        },
+        {
+            "start": 1605.76,
+            "end": 1608.76,
+            "text": " for U, we will have a parent of U of the value of U."
+        },
+        {
+            "start": 1608.76,
+            "end": 1611.76,
+            "text": " Plus, we will have a visited Boolean area."
+        },
+        {
+            "start": 1611.76,
+            "end": 1614.76,
+            "text": " So, let us call it visited."
+        },
+        {
+            "start": 1614.76,
+            "end": 1616.76,
+            "text": " What is the DFS doing in the Tagen's algorithm?"
+        },
+        {
+            "start": 1616.76,
+            "end": 1620.76,
+            "text": " First of all, we will mark the visited of U as true."
+        },
+        {
+            "start": 1620.76,
+            "end": 1628.76,
+            "text": " Then, we will initialize the discovery time of U as the lowest time of U as plus plus time value."
+        },
+        {
+            "start": 1628.76,
+            "end": 1632.76,
+            "text": " We already have access to this time value."
+        },
+        {
+            "start": 1632.76,
+            "end": 1636.76,
+            "text": " So, let us create a loop for all of the neighbors."
+        },
+        {
+            "start": 1636.76,
+            "end": 1639.76,
+            "text": " We also need to pass this edge-sincereously."
+        },
+        {
+            "start": 1639.76,
+            "end": 1640.76,
+            "text": " Basically, our graph."
+        },
+        {
+            "start": 1641.76,
+            "end": 1643.76,
+            "text": " For integer i equals 0,"
+        },
+        {
+            "start": 1643.76,
+            "end": 1648.76,
+            "text": " i list n edge-sincere list of U dot size i plus plus."
+        },
+        {
+            "start": 1649.76,
+            "end": 1651.76,
+            "text": " We have a V, where V is V,"
+        },
+        {
+            "start": 1651.76,
+            "end": 1657.76,
+            "text": " the neighbor of U is available at edge-sincere list of U i."
+        },
+        {
+            "start": 1657.76,
+            "end": 1659.76,
+            "text": " So, we will check for V condition,"
+        },
+        {
+            "start": 1659.76,
+            "end": 1663.76,
+            "text": " if not of visited of V."
+        },
+        {
+            "start": 1663.76,
+            "end": 1665.76,
+            "text": " So, this is our first case."
+        },
+        {
+            "start": 1665.76,
+            "end": 1668.76,
+            "text": " In this case, we will visit it and we will check for our bridge."
+        },
+        {
+            "start": 1668.76,
+            "end": 1669.76,
+            "text": " We will update the lower curve."
+        },
+        {
+            "start": 1669.76,
+            "end": 1672.76,
+            "text": " The second case is the parent, which we need to ignore."
+        },
+        {
+            "start": 1672.76,
+            "end": 1676.76,
+            "text": " And the third case is where V is not equal to parent of U."
+        },
+        {
+            "start": 1676.76,
+            "end": 1678.76,
+            "text": " So, let us talk about the first case."
+        },
+        {
+            "start": 1678.76,
+            "end": 1681.76,
+            "text": " First case, first case, we will visit V in DFS."
+        },
+        {
+            "start": 1681.76,
+            "end": 1684.76,
+            "text": " Next time V will be the parent U."
+        },
+        {
+            "start": 1684.76,
+            "end": 1688.76,
+            "text": " We will pass the visited, we will pass the edge-sincere list."
+        },
+        {
+            "start": 1688.76,
+            "end": 1691.76,
+            "text": " Now, let us update the low value."
+        },
+        {
+            "start": 1691.76,
+            "end": 1694.76,
+            "text": " So, here we have to update low."
+        },
+        {
+            "start": 1694.76,
+            "end": 1700.76,
+            "text": " Low of U will basically be minimum of low of U and low of V."
+        },
+        {
+            "start": 1702.76,
+            "end": 1705.76,
+            "text": " And then we will check for the bridge condition."
+        },
+        {
+            "start": 1705.76,
+            "end": 1710.76,
+            "text": " So, bridge cany is, if the low of V becomes greater,"
+        },
+        {
+            "start": 1710.76,
+            "end": 1712.76,
+            "text": " then discovery time of U."
+        },
+        {
+            "start": 1712.76,
+            "end": 1714.76,
+            "text": " In that case, we have a bridge."
+        },
+        {
+            "start": 1714.76,
+            "end": 1719.76,
+            "text": " To store this bridge, we need some sort of data structure."
+        },
+        {
+            "start": 1719.76,
+            "end": 1724.76,
+            "text": " So, one of our answers is the name of bridges."
+        },
+        {
+            "start": 1724.76,
+            "end": 1727.76,
+            "text": " We are going to store the vector of Indieger."
+        },
+        {
+            "start": 1727.76,
+            "end": 1731.76,
+            "text": " For each bridge, we will store U and V values of each bridge."
+        },
+        {
+            "start": 1731.76,
+            "end": 1733.76,
+            "text": " So, we will pass this."
+        },
+        {
+            "start": 1733.76,
+            "end": 1735.76,
+            "text": " Let us copy this."
+        },
+        {
+            "start": 1735.76,
+            "end": 1740.76,
+            "text": " And let us pass it by reference."
+        },
+        {
+            "start": 1740.76,
+            "end": 1741.76,
+            "text": " By reference."
+        },
+        {
+            "start": 1741.76,
+            "end": 1742.76,
+            "text": " And by reference."
+        },
+        {
+            "start": 1742.76,
+            "end": 1745.76,
+            "text": " Basically, in our bridges,"
+        },
+        {
+            "start": 1745.76,
+            "end": 1747.76,
+            "text": " or let us call it critical connections."
+        },
+        {
+            "start": 1747.76,
+            "end": 1754.76,
+            "text": " In critical connections, we will push back our U and V values."
+        },
+        {
+            "start": 1754.76,
+            "end": 1758.76,
+            "text": " So, this is how we find our critical connections or our bridges."
+        },
+        {
+            "start": 1758.76,
+            "end": 1760.76,
+            "text": " And in the case of L.C."
+        },
+        {
+            "start": 1760.76,
+            "end": 1767.76,
+            "text": " We will update the low value, which will be minimum of low of U and discovery time of V."
+        },
+        {
+            "start": 1767.76,
+            "end": 1772.76,
+            "text": " So, this is our entire DFS logic of Tajiz algorithm."
+        },
+        {
+            "start": 1772.76,
+            "end": 1775.76,
+            "text": " And there is one more change that we can make here."
+        },
+        {
+            "start": 1775.76,
+            "end": 1779.76,
+            "text": " Basically, we need to take a visited Boolean array."
+        },
+        {
+            "start": 1779.76,
+            "end": 1784.76,
+            "text": " We can only track the discovery time value from our conconse notes."
+        },
+        {
+            "start": 1784.76,
+            "end": 1786.76,
+            "text": " Basically, within our graph,"
+        },
+        {
+            "start": 1786.76,
+            "end": 1789.76,
+            "text": " whenever we visit our node,"
+        },
+        {
+            "start": 1789.76,
+            "end": 1791.76,
+            "text": " we update the discovery time."
+        },
+        {
+            "start": 1791.76,
+            "end": 1795.76,
+            "text": " So, if we initialize the discovery time with minus 1."
+        },
+        {
+            "start": 1795.76,
+            "end": 1799.76,
+            "text": " So, for the node, discovery time minus 1 will be unvisited."
+        },
+        {
+            "start": 1799.76,
+            "end": 1802.76,
+            "text": " And for the node, discovery time will be greater than minus 1."
+        },
+        {
+            "start": 1802.76,
+            "end": 1805.76,
+            "text": " And for the node, we will be missing the visitor node."
+        },
+        {
+            "start": 1805.76,
+            "end": 1810.76,
+            "text": " So, we cannot track our visited Boolean vector."
+        },
+        {
+            "start": 1810.76,
+            "end": 1812.76,
+            "text": " And instead of using visited,"
+        },
+        {
+            "start": 1812.76,
+            "end": 1815.76,
+            "text": " we can track the visitor time by our discovery time."
+        },
+        {
+            "start": 1815.76,
+            "end": 1818.76,
+            "text": " If I want to check if V is visited or not,"
+        },
+        {
+            "start": 1818.76,
+            "end": 1825.76,
+            "text": " I will simply write that discovery time of V equal to equal to minus 1."
+        },
+        {
+            "start": 1825.76,
+            "end": 1827.76,
+            "text": " So, if the discovery time is minus 1,"
+        },
+        {
+            "start": 1827.76,
+            "end": 1830.76,
+            "text": " then V is not visited."
+        },
+        {
+            "start": 1830.76,
+            "end": 1832.76,
+            "text": " Same thing we will see here."
+        },
+        {
+            "start": 1832.76,
+            "end": 1833.76,
+            "text": " So, we will remove V."
+        },
+        {
+            "start": 1833.76,
+            "end": 1835.76,
+            "text": " So, now we have an adjacent list."
+        },
+        {
+            "start": 1835.76,
+            "end": 1837.76,
+            "text": " Plus, we have the critical connections."
+        },
+        {
+            "start": 1837.76,
+            "end": 1841.76,
+            "text": " So, we are not using visited matrix anywhere else."
+        },
+        {
+            "start": 1841.76,
+            "end": 1843.76,
+            "text": " Here, we will come here for our bridges."
+        },
+        {
+            "start": 1843.76,
+            "end": 1845.76,
+            "text": " We are going to create a loop."
+        },
+        {
+            "start": 1845.76,
+            "end": 1848.76,
+            "text": " We will call the DFS all the notes."
+        },
+        {
+            "start": 1848.76,
+            "end": 1853.76,
+            "text": " So, if we call the discovery time of I becomes equal to minus 1."
+        },
+        {
+            "start": 1853.76,
+            "end": 1855.76,
+            "text": " So, in that case, what we want to do?"
+        },
+        {
+            "start": 1855.76,
+            "end": 1857.76,
+            "text": " In that case, we will call the DFS."
+        },
+        {
+            "start": 1857.76,
+            "end": 1859.76,
+            "text": " That is, we have an unvisited IIT node."
+        },
+        {
+            "start": 1859.76,
+            "end": 1862.76,
+            "text": " We will call the DFS in DFS."
+        },
+        {
+            "start": 1862.76,
+            "end": 1865.76,
+            "text": " In the beginning, IIT parent will be minus 1."
+        },
+        {
+            "start": 1865.76,
+            "end": 1869.76,
+            "text": " And in that case, we need to pass adjacency,"
+        },
+        {
+            "start": 1869.76,
+            "end": 1871.76,
+            "text": " list and our bridges."
+        },
+        {
+            "start": 1871.76,
+            "end": 1873.76,
+            "text": " That is, our critical connections."
+        },
+        {
+            "start": 1873.76,
+            "end": 1877.76,
+            "text": " And lastly, we are going to return all the bridges"
+        },
+        {
+            "start": 1877.76,
+            "end": 1881.76,
+            "text": " and all the critical connections in the code."
+        },
+        {
+            "start": 1881.76,
+            "end": 1884.76,
+            "text": " So, this is our whole logic of how we first of all"
+        },
+        {
+            "start": 1884.76,
+            "end": 1887.76,
+            "text": " are converting our entire connections"
+        },
+        {
+            "start": 1887.76,
+            "end": 1890.76,
+            "text": " and entire server information into a graph adjacent list."
+        },
+        {
+            "start": 1890.76,
+            "end": 1894.76,
+            "text": " Our discovery time and low value are initializing."
+        },
+        {
+            "start": 1894.76,
+            "end": 1896.76,
+            "text": " We are creating bridges and returning answers to them"
+        },
+        {
+            "start": 1896.76,
+            "end": 1899.76,
+            "text": " and calling the DFS for all the unvisited nodes."
+        },
+        {
+            "start": 1899.76,
+            "end": 1902.76,
+            "text": " This is our proper logic for the complete target zilgordom."
+        },
+        {
+            "start": 1902.76,
+            "end": 1905.76,
+            "text": " And these are some variables that we have initialized"
+        },
+        {
+            "start": 1905.76,
+            "end": 1906.76,
+            "text": " to implement target zilgordom."
+        },
+        {
+            "start": 1906.76,
+            "end": 1909.76,
+            "text": " Also, before we run the code, let's also initialize our adjacent"
+        },
+        {
+            "start": 1909.76,
+            "end": 1912.76,
+            "text": " list with n values because we have n vertices."
+        },
+        {
+            "start": 1912.76,
+            "end": 1913.76,
+            "text": " And let's run it."
+        },
+        {
+            "start": 1914.76,
+            "end": 1917.76,
+            "text": " And also, let's try to submit it."
+        },
+        {
+            "start": 1917.76,
+            "end": 1919.76,
+            "text": " Our code successfully submit."
+        },
+        {
+            "start": 1919.76,
+            "end": 1922.76,
+            "text": " And this is how we solve this particular problem"
+        },
+        {
+            "start": 1922.76,
+            "end": 1924.76,
+            "text": " of critical connections in a network."
+        },
+        {
+            "start": 1924.76,
+            "end": 1928.76,
+            "text": " This is a bridge problem which we could solve with the"
+        },
+        {
+            "start": 1928.76,
+            "end": 1930.76,
+            "text": " dhagin zilgordom."
+        },
+        {
+            "start": 1930.76,
+            "end": 1934.76,
+            "text": " And in this way, we find our bridges in a graph using dhagin zilgordom."
+        },
+        {
+            "start": 1934.76,
+            "end": 1938.76,
+            "text": " Now, next lecture, we will see how we can use the same logic"
+        },
+        {
+            "start": 1938.76,
+            "end": 1942.76,
+            "text": " in the same logic in the graph to find out the articulation point."
+        },
+        {
+            "start": 1942.76,
+            "end": 1944.76,
+            "text": " So, if we have successfully completed today's lecture,"
+        },
+        {
+            "start": 1944.76,
+            "end": 1946.76,
+            "text": " then we can mark our attendance down in the comments."
+        },
+        {
+            "start": 1946.76,
+            "end": 1948.76,
+            "text": " This is how we can also share our progress with me on Twitter."
+        },
+        {
+            "start": 1948.76,
+            "end": 1951.76,
+            "text": " Just calling up for each description box and then we will"
+        },
+        {
+            "start": 1951.76,
+            "end": 1952.76,
+            "text": " be able to get up."
+        },
+        {
+            "start": 1952.76,
+            "end": 1954.76,
+            "text": " Today, we will have a more dynamic lecture and the telling key"
+        },
+        {
+            "start": 1954.76,
+            "end": 1955.76,
+            "text": " learning and keep exploring."
+        }
+    ]
+}
